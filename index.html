@@ -388,7 +388,65 @@
 
     .list-overlay {
       padding-top: 114px;
-      padding-bottom: 98px;
+      padding-bottom: 112px;
+    }
+
+    .list-gps-inline {
+      border: 1px solid rgba(27, 94, 32, 0.22);
+      background: var(--surface);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+
+    .list-gps-inline.gps-active {
+      background: #EFF6FF;
+      color: var(--blue-gps);
+      border-color: #93C5FD;
+    }
+
+    .banner-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+      flex-shrink: 0;
+    }
+
+    .fav-mode-pill-btn {
+      border: 1px solid rgba(225, 29, 72, 0.28);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--rose-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+    }
+
+    .fav-mode-pill-btn.visible {
+      display: inline-flex;
+    }
+
+    .hours-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13.5px;
+      line-height: 1.4;
     }
 
     .list-overlay.has-banner {
@@ -854,6 +912,32 @@
       border-radius: 5px;
       line-height: 1;
       box-shadow: 0 1px 2px rgba(0,0,0,0.22);
+    }
+
+    .rf-pin.is-fav-pin {
+      width: 32px;
+      height: 32px;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 0 0 2.5px var(--rose-main), 0 4px 10px rgba(225, 29, 72, 0.38);
+    }
+
+    .rf-pin-fav-badge {
+      position: absolute;
+      top: -7px;
+      left: -6px;
+      transform: rotate(45deg);
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--rose-main);
+      color: #FFFFFF;
+      border: 1.5px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      line-height: 1;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
     }
 
     .rf-cluster {
@@ -1512,10 +1596,13 @@
     <!-- Active Filter Indicator (shown only when filters/search are applied) -->
     <div id="activeBannerRow" class="active-banner-row">
       <div id="activeFilterSummary" class="active-filter-pill"></div>
-      <button id="resetAllBtn" class="reset-pill-btn" type="button">
-        <svg class="icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        <span>Сбросить</span>
-      </button>
+      <div class="banner-actions">
+        <button id="favModeToggleBtn" class="fav-mode-pill-btn" type="button">Только избранное</button>
+        <button id="resetAllBtn" class="reset-pill-btn" type="button">
+          <svg class="icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          <span>Сбросить</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1539,7 +1626,13 @@
   <div id="listView" class="tab-page list-overlay">
     <div class="page-inner">
       <div class="list-sort-note">
-        <span id="listSortLabel">Ближайшие к центру карты</span>
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;">
+          <span id="listSortLabel">Ближайшие к центру карты</span>
+          <button id="listGpsBtn" class="list-gps-inline" type="button">
+            <svg class="icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span>GPS</span>
+          </button>
+        </div>
         <span id="listUpdatedLabel"></span>
       </div>
       <div id="listContainer"></div>
@@ -1926,9 +2019,11 @@
       let filteredPoints = [];
       let updatedAtStr = "";
 
+      let dataLoaded = false;
       let activeTab = "map";
       let mapSubView = "map";
       let onlyFavoritesOnMap = false;
+      let favFocusBanner = false;
 
       let activeRegion = "all";
       let activeProdL1 = new Set();
@@ -1967,7 +2062,9 @@
 
       const activeBannerRow = document.getElementById("activeBannerRow");
       const activeFilterSummary = document.getElementById("activeFilterSummary");
+      const favModeToggleBtn = document.getElementById("favModeToggleBtn");
       const resetAllBtn = document.getElementById("resetAllBtn");
+      const listGpsBtn = document.getElementById("listGpsBtn");
 
       const gpsBtn = document.getElementById("gpsBtn");
       const fitAllBtn = document.getElementById("fitAllBtn");
@@ -2065,6 +2162,7 @@
         }
       });
       map.addLayer(clusterGroup);
+      const favLayerGroup = L.featureGroup().addTo(map);
 
       // ================= STORAGE & UTILS =================
       function loadFavorites() {
@@ -2094,8 +2192,12 @@
         } catch (e) {}
       }
 
+      function getActiveFavoritePoints() {
+        return allPoints.filter(function (p) { return favorites.has(p.id); });
+      }
+
       function updateFavBadge() {
-        const count = favorites.size;
+        const count = dataLoaded ? getActiveFavoritePoints().length : 0;
         favNavBadge.textContent = count > 99 ? "99+" : String(count);
         favNavBadge.classList.toggle("visible", count > 0);
       }
@@ -2165,8 +2267,66 @@
         return p.region_id || country || "";
       }
 
-      // ================= LIGHTWEIGHT OSM OPENING HOURS PARSER =================
+      // ================= LIGHTWEIGHT OSM OPENING HOURS PARSER & RU FORMATTER =================
       const DAY_IDX = { mo: 1, tu: 2, we: 3, th: 4, fr: 5, sa: 6, su: 0 };
+
+      const OSM_TOKEN_RU = {
+        mo: "Пн", tu: "Вт", we: "Ср", th: "Чт", fr: "Пт", sa: "Сб", su: "Вс",
+        ph: "Праздники", sh: "Каникулы",
+        jan: "Янв", feb: "Фев", mar: "Мар", apr: "Апр", may: "Май", jun: "Июн",
+        jul: "Июл", aug: "Авг", sep: "Сен", oct: "Окт", nov: "Ноя", dec: "Дек"
+      };
+
+      function formatSingleHoursRuleRu(rule) {
+        let s = rule.trim();
+        if (!s) return "";
+        if (/^24\s*\/\s*7$/i.test(s)) return "Круглосуточно (24/7)";
+
+        // Replace day/month/holiday abbreviations (case-insensitive word boundaries)
+        s = s.replace(/(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/gi, function (m) {
+          return OSM_TOKEN_RU[m.toLowerCase()] || m;
+        });
+
+        // Replace common English phrases
+        s = s.replace(/by appointment/gi, "по записи");
+        s = s.replace(/sunrise/gi, "рассвет");
+        s = s.replace(/sunset/gi, "закат");
+        s = s.replace(/open/gi, "открыто");
+        s = s.replace(/(off|closed)/gi, "выходной");
+
+        // Clean punctuation spacing: "Чт,Пт" -> "Чт, Пт", "13:00,14:30" -> "13:00, 14:30"
+        s = s.replace(/,(?=\S)/g, ", ");
+        // Replace hyphen in ranges like "Пн-Пт" or "09:00-18:00" with en-dash
+        s = s.replace(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/g, "$1–$2");
+        s = s.replace(/(Пн|Вт|Ср|Чт|Пт|Сб|Вс|Янв|Фев|Мар|Апр|Май|Июн|Июл|Авг|Сен|Окт|Ноя|Дек)\s*-\s*(Пн|Вт|Ср|Чт|Пт|Сб|Вс|Янв|Фев|Мар|Апр|Май|Июн|Июл|Авг|Сен|Окт|Ноя|Дек)/g, "$1–$2");
+        // Make "Праздники выходной" read naturally as "Праздники: выходной"
+        s = s.replace(/Праздники\s+выходной/g, "Праздники: выходной");
+        s = s.replace(/,\s*Праздники/g, ", праздники");
+        return s;
+      }
+
+      function formatOpeningHoursRu(rawStr) {
+        if (!rawStr) return "";
+        const str = String(rawStr).trim();
+        if (!str) return "";
+        if (/^24\s*\/\s*7$/i.test(str)) return "Круглосуточно (24/7)";
+        return str
+          .split(";")
+          .map(formatSingleHoursRuleRu)
+          .filter(Boolean)
+          .join(" • ");
+      }
+
+      function formatOpeningHoursLinesRu(rawStr) {
+        if (!rawStr) return [];
+        const str = String(rawStr).trim();
+        if (!str) return [];
+        if (/^24\s*\/\s*7$/i.test(str)) return ["Круглосуточно (24/7)"];
+        return str
+          .split(";")
+          .map(formatSingleHoursRuleRu)
+          .filter(Boolean);
+      }
 
       function expandDayToken(token) {
         const clean = token.trim().toLowerCase();
@@ -2268,6 +2428,7 @@
 
       function createPinIcon(p) {
         const info = getPrimaryPinType(p);
+        const isFav = favorites.has(p.id);
         let pinClass = "rf-pin-farm";
         let glyph = LEAF_PIN_SVG;
 
@@ -2279,12 +2440,16 @@
           glyph = CRAFT_PIN_SVG;
         }
 
-        const badgeHtml = info.badge24 ? '<span class="rf-pin-dot24">24</span>' : "";
+        const badge24Html = info.badge24 ? '<span class="rf-pin-dot24">24</span>' : "";
+        const favBadgeHtml = isFav ? '<span class="rf-pin-fav-badge">♥</span>' : "";
+        const size = isFav ? [32, 36] : [28, 32];
+        const anchor = isFav ? [16, 34] : [14, 30];
+
         return L.divIcon({
           className: "rf-pin-wrapper",
-          html: '<div class="rf-pin ' + pinClass + '"><div class="rf-pin-inner">' + glyph + "</div>" + badgeHtml + "</div>",
-          iconSize: [28, 32],
-          iconAnchor: [14, 30]
+          html: '<div class="rf-pin ' + pinClass + (isFav ? " is-fav-pin" : "") + '"><div class="rf-pin-inner">' + glyph + "</div>" + badge24Html + favBadgeHtml + "</div>",
+          iconSize: size,
+          iconAnchor: anchor
         });
       }
 
@@ -2423,34 +2588,50 @@
           moreFiltersBadge.style.display = "none";
         }
 
-        const hasAnyFilter =
+        const hasStandardFilter =
           activeRegion !== "all" ||
           prodCount > 0 ||
           activeSellerType !== "all" ||
           activeHoursMode !== "all" ||
           activePayments.size > 0 ||
           activeRadiusKm > 0 ||
-          onlyFavoritesOnMap ||
           searchQuery.trim().length > 0;
 
-        activeBannerRow.classList.toggle("visible", hasAnyFilter);
-        listView.classList.toggle("has-banner", hasAnyFilter);
+        const showBanner = hasStandardFilter || onlyFavoritesOnMap || favFocusBanner;
+        activeBannerRow.classList.toggle("visible", showBanner);
+        listView.classList.toggle("has-banner", showBanner);
 
-        if (hasAnyFilter) {
+        const activeFavCount = getActiveFavoritePoints().length;
+        const showFavToggle = (favFocusBanner || onlyFavoritesOnMap) && activeFavCount > 0;
+        favModeToggleBtn.classList.toggle("visible", showFavToggle);
+        if (showFavToggle) {
+          favModeToggleBtn.textContent = onlyFavoritesOnMap ? "Все рядом" : "Только ❤️";
+        }
+
+        if (showBanner) {
           const summaryParts = [];
-          if (onlyFavoritesOnMap) summaryParts.push("❤️ Избранное");
-          summaryParts.push("Найдено: " + filteredPoints.length);
+          if (onlyFavoritesOnMap) {
+            summaryParts.push("❤️ Только избранное (" + filteredPoints.length + ")");
+          } else if (favFocusBanner && !hasStandardFilter) {
+            summaryParts.push("❤️ Ваши места и точки рядом");
+          } else {
+            summaryParts.push("Найдено: " + filteredPoints.length);
+          }
           if (activeRadiusKm > 0) summaryParts.push("до " + activeRadiusKm + " км");
           if (activeHoursMode === "open_now") summaryParts.push("открыто сейчас");
           activeFilterSummary.textContent = summaryParts.join(" • ");
         }
 
         if (mapSubView === "map") {
+          gpsBtn.style.visibility = "visible";
+          gpsBtn.style.pointerEvents = "auto";
           fitAllBtn.style.visibility = "visible";
           fitAllBtn.style.pointerEvents = "auto";
           listSwitchLabel.textContent = "Список (" + filteredPoints.length + ")";
           listSwitchIcon.innerHTML = '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/>';
         } else {
+          gpsBtn.style.visibility = "hidden";
+          gpsBtn.style.pointerEvents = "none";
           fitAllBtn.style.visibility = "hidden";
           fitAllBtn.style.pointerEvents = "none";
           listSwitchLabel.textContent = "На карту (" + filteredPoints.length + ")";
@@ -2481,6 +2662,7 @@
         activePayments.clear();
         activeRadiusKm = 0;
         onlyFavoritesOnMap = false;
+        favFocusBanner = false;
         searchQuery = "";
         searchInput.value = "";
         searchClear.classList.remove("visible");
@@ -2488,23 +2670,41 @@
       }
 
       // ================= RENDERING: MAP, LIST, PRODUCTS, FAVORITES =================
+      function getCombinedMarkerBounds() {
+        const bounds = L.latLngBounds();
+        const cb = getCombinedMarkerBounds();
+        if (cb && cb.isValid()) bounds.extend(cb);
+        const fb = favLayerGroup.getBounds();
+        if (fb && fb.isValid()) bounds.extend(fb);
+        return bounds;
+      }
+
       function renderMapMarkers(shouldFit) {
         clusterGroup.clearLayers();
-        const markers = [];
+        favLayerGroup.clearLayers();
+        const regularMarkers = [];
 
         for (let i = 0; i < filteredPoints.length; i++) {
           const p = filteredPoints[i];
-          const m = L.marker([p.lat, p.lon], { icon: createPinIcon(p) });
+          const isFav = favorites.has(p.id);
+          const m = L.marker([p.lat, p.lon], {
+            icon: createPinIcon(p),
+            zIndexOffset: isFav ? 700 : 0
+          });
           m.on("click", function () {
             openDetailSheet(p);
           });
-          markers.push(m);
+          if (isFav) {
+            favLayerGroup.addLayer(m);
+          } else {
+            regularMarkers.push(m);
+          }
         }
 
-        clusterGroup.addLayers(markers);
+        clusterGroup.addLayers(regularMarkers);
 
-        if (shouldFit && markers.length > 0) {
-          const bounds = clusterGroup.getBounds();
+        if (shouldFit && filteredPoints.length > 0) {
+          const bounds = getCombinedMarkerBounds();
           if (bounds.isValid()) {
             map.fitBounds(bounds.pad(0.08), { maxZoom: 13 });
           }
@@ -2537,7 +2737,8 @@
         }
 
         const locStr = formatLocationLine(p);
-        const hoursPreview = (p.hours && (p.hours.shop || p.hours.self_service || p.hours.raw)) || "";
+        const hoursRawPreview = (p.hours && (p.hours.shop || p.hours.self_service || p.hours.raw)) || "";
+        const hoursPreview = formatOpeningHoursRu(hoursRawPreview);
         const subLine = [locStr, hoursPreview].filter(Boolean).join(" • ");
 
         const tagKeys = (p.products_l2 && p.products_l2.length > 0)
@@ -2873,10 +3074,13 @@
 
         if (hShop && hSelf && hShop !== hSelf) {
           hoursHtml =
-            '<div class="hours-row"><strong>Магазин:</strong><span>' + escapeHtml(hShop) + "</span></div>" +
-            '<div class="hours-row"><strong>Автомат / 24/7:</strong><span>' + escapeHtml(hSelf) + "</span></div>";
+            '<div class="hours-row"><strong>Магазин:</strong><span>' + escapeHtml(formatOpeningHoursRu(hShop)) + "</span></div>" +
+            '<div class="hours-row"><strong>Автомат / 24/7:</strong><span>' + escapeHtml(formatOpeningHoursRu(hSelf)) + "</span></div>";
         } else if (hRaw || hShop || hSelf) {
-          hoursHtml = '<div class="info-value">' + escapeHtml(hRaw || hShop || hSelf) + "</div>";
+          const hLines = formatOpeningHoursLinesRu(hRaw || hShop || hSelf);
+          hoursHtml = '<div class="hours-lines">' + hLines.map(function (ln) {
+            return "<div>" + escapeHtml(ln) + "</div>";
+          }).join("") + "</div>";
         } else if (p.is_24_7 || cats.indexOf("vending_247") !== -1) {
           hoursHtml = '<div class="info-muted">График в OSM не указан — торговые автоматы обычно работают круглосуточно.</div>';
         } else if (p.contacts && p.contacts.website) {
@@ -2982,8 +3186,12 @@
         }
         if (onlyFavoritesOnMap) {
           applyFilters(false);
-        } else if (mapSubView === "list" && activeTab === "map") {
-          renderList();
+        } else {
+          renderMapMarkers(false);
+          updateFilterButtonsUI();
+          if (mapSubView === "list" && activeTab === "map") {
+            renderList();
+          }
         }
         if (activeTab === "favorites") {
           renderFavoritesTab();
@@ -3053,6 +3261,7 @@
           function (pos) {
             userLocation = { lat: pos.coords.latitude, lon: pos.coords.longitude };
             gpsBtn.classList.add("gps-active");
+            listGpsBtn.classList.add("gps-active");
 
             if (userMarker) {
               userMarker.setLatLng([userLocation.lat, userLocation.lon]);
@@ -3096,8 +3305,8 @@
       });
 
       brandReset.addEventListener("click", function () {
-        if (clusterGroup.getBounds().isValid()) {
-          map.fitBounds(clusterGroup.getBounds().pad(0.08), { maxZoom: 12 });
+        if (getCombinedMarkerBounds().isValid()) {
+          map.fitBounds(getCombinedMarkerBounds().pad(0.08), { maxZoom: 12 });
         }
       });
 
@@ -3118,8 +3327,8 @@
       gpsBtn.addEventListener("click", locateUser);
       fitAllBtn.addEventListener("click", function () {
         if (mapSubView === "list") toggleMapListSubView();
-        if (clusterGroup.getBounds().isValid()) {
-          map.fitBounds(clusterGroup.getBounds().pad(0.08), { maxZoom: 12 });
+        if (getCombinedMarkerBounds().isValid()) {
+          map.fitBounds(getCombinedMarkerBounds().pad(0.08), { maxZoom: 12 });
         }
       });
 
@@ -3134,6 +3343,7 @@
         if (!btn) return;
         activeRegion = btn.getAttribute("data-reg");
         onlyFavoritesOnMap = false;
+        favFocusBanner = false;
         closeAllSheets();
         applyFilters(true);
       });
@@ -3168,7 +3378,7 @@
       applyProductsSheetBtn.addEventListener("click", function () {
         closeAllSheets();
         if (filteredPoints.length > 0) {
-          const b = clusterGroup.getBounds();
+          const b = getCombinedMarkerBounds();
           if (b.isValid()) map.fitBounds(b.pad(0.08), { maxZoom: 13 });
         }
       });
@@ -3230,6 +3440,7 @@
         activeProdL1.clear();
         activeProdL2.clear();
         onlyFavoritesOnMap = false;
+        favFocusBanner = false;
         if (card.l1) card.l1.forEach(function (k) { activeProdL1.add(k); });
         if (card.l2) card.l2.forEach(function (k) { activeProdL2.add(k); });
 
@@ -3249,6 +3460,7 @@
         activeProdL2.clear();
         activePayments.clear();
         onlyFavoritesOnMap = false;
+        favFocusBanner = false;
 
         if (sq.action === "247") {
           activeHoursMode = "247";
@@ -3264,12 +3476,50 @@
       });
 
       showFavsOnMapBtn.addEventListener("click", function () {
-        onlyFavoritesOnMap = true;
+        const favPts = getActiveFavoritePoints();
+        if (favPts.length === 0) return;
+
+        // Clear stale filters so favorites AND points along the route are visible
+        activeRegion = "all";
+        activeProdL1.clear();
+        activeProdL2.clear();
+        activeSellerType = "all";
+        activeHoursMode = "all";
+        activePayments.clear();
+        activeRadiusKm = 0;
+        searchQuery = "";
+        searchInput.value = "";
+        searchClear.classList.remove("visible");
+
+        onlyFavoritesOnMap = false;
+        favFocusBanner = true;
         mapSubView = "map";
         setMainTab("map");
-        applyFilters(true);
-        showToast("На карте показаны ваши сохранённые места");
+        applyFilters(false);
+
+        setTimeout(function () {
+          map.invalidateSize();
+          if (favPts.length === 1) {
+            map.flyTo([favPts[0].lat, favPts[0].lon], 11, { duration: 0.7 });
+          } else {
+            const fb = L.latLngBounds(favPts.map(function (p) { return [p.lat, p.lon]; }));
+            if (fb.isValid()) {
+              map.fitBounds(fb.pad(0.28), { maxZoom: 12 });
+            }
+          }
+        }, 80);
+
+        showToast("Ваши места выделены ❤️ — точки по дороге тоже видны");
       });
+
+      favModeToggleBtn.addEventListener("click", function () {
+        onlyFavoritesOnMap = !onlyFavoritesOnMap;
+        favFocusBanner = true;
+        applyFilters(false);
+        showToast(onlyFavoritesOnMap ? "Показано только избранное" : "Показаны все точки рядом");
+      });
+
+      listGpsBtn.addEventListener("click", locateUser);
 
       function handleCardContainerClick(e) {
         const favBtn = e.target.closest("[data-fav-id]");
@@ -3366,6 +3616,8 @@
             }
           }
 
+          dataLoaded = true;
+          updateFavBadge();
           applyFilters(true);
           loader.classList.add("hidden");
         })
