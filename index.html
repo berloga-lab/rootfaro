@@ -1193,8 +1193,9 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
+      visibility: hidden;
       transform: translateY(106%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.24s;
     }
 
     .prod-tag-inferred {
@@ -1300,12 +1301,18 @@
     }
 
     @media (max-width: 340px) {
-      .product-grid { grid-template-columns: 1fr; }
+      .product-grid, .lang-grid { grid-template-columns: 1fr; }
       .f-btn { font-size: 11.5px; padding: 7px 6px; }
     }
 
     .bottom-sheet.open {
+      visibility: visible;
       transform: translateY(0);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    }
+
+    .bottom-sheet.has-footer .sheet-body {
+      padding-bottom: 14px;
     }
 
     .sheet-handle-bar {
@@ -1768,10 +1775,15 @@
       gap: 12px;
       padding: 24px;
       text-align: center;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.25s ease, visibility 0s linear 0s;
     }
 
-    .loader-overlay.hidden { opacity: 0; pointer-events: none; }
+    .loader-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+    }
 
     .spinner {
       width: 38px;
@@ -1786,7 +1798,7 @@
 
     .toast {
       position: fixed;
-      top: 112px;
+      top: 134px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       z-index: 980;
@@ -1799,7 +1811,7 @@
       box-shadow: var(--shadow-md);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
       max-width: 90vw;
       text-align: center;
     }
@@ -1853,7 +1865,7 @@
         </button>
       </div>
 
-      <button id="langSettingsBtn" class="lang-chip-btn" type="button" data-i18n-aria="btn_settings_aria" aria-label="Language & App Info">
+      <button id="langSettingsBtn" class="lang-chip-btn" type="button" data-i18n-aria="btn_settings_aria" data-i18n-title="btn_settings_aria" aria-label="Language & App Info" title="Language & App Info">
         <svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         <span id="langBtnCode">EN</span>
       </button>
@@ -2023,7 +2035,7 @@
   </div>
 
   <!-- SHEET 2: Products Picker -->
-  <div id="productsSheet" class="bottom-sheet" role="dialog" aria-modal="true">
+  <div id="productsSheet" class="bottom-sheet has-footer" role="dialog" aria-modal="true">
     <div class="sheet-handle-bar" data-close-sheet><div class="sheet-handle"></div></div>
     <div class="sheet-header">
       <div class="sheet-title-block">
@@ -2051,7 +2063,7 @@
   </div>
 
   <!-- SHEET 3: Advanced Filters -->
-  <div id="filtersSheet" class="bottom-sheet" role="dialog" aria-modal="true">
+  <div id="filtersSheet" class="bottom-sheet has-footer" role="dialog" aria-modal="true">
     <div class="sheet-handle-bar" data-close-sheet><div class="sheet-handle"></div></div>
     <div class="sheet-header">
       <div class="sheet-title-block">
@@ -2116,7 +2128,7 @@
   </div>
 
   <!-- SHEET 4: Producer Detail Card -->
-  <div id="detailSheet" class="bottom-sheet" role="dialog" aria-modal="true">
+  <div id="detailSheet" class="bottom-sheet has-footer" role="dialog" aria-modal="true">
     <div class="sheet-handle-bar" data-close-sheet><div class="sheet-handle"></div></div>
     <div class="sheet-header">
       <div class="sheet-title-block">
@@ -2425,7 +2437,10 @@
             loadedDicts[langCode] = dict;
             return dict;
           })
-          .catch(function () {
+          .catch(function (err) {
+            if (typeof console !== "undefined" && console.warn) {
+              console.warn("RootFaro i18n load failed for", langCode, err);
+            }
             return EN_FALLBACK;
           });
       }
@@ -2460,9 +2475,12 @@
         }
 
         // Payment filter pills
-        document.getElementById("payOptCash").textContent = getPaymentLabel("cash");
-        document.getElementById("payOptCard").textContent = getPaymentLabel("card");
-        document.getElementById("payOptHonesty").textContent = getPaymentLabel("honesty_box");
+        const payCashEl = document.getElementById("payOptCash");
+        const payCardEl = document.getElementById("payOptCard");
+        const payHonestyEl = document.getElementById("payOptHonesty");
+        if (payCashEl) payCashEl.textContent = getPaymentLabel("cash");
+        if (payCardEl) payCardEl.textContent = getPaymentLabel("card");
+        if (payHonestyEl) payHonestyEl.textContent = getPaymentLabel("honesty_box");
 
         // Radius filter pills
         filterRadiusGroup.querySelectorAll("[data-radius]").forEach(function (btn) {
@@ -2483,16 +2501,16 @@
 
       function setLanguage(langCode, showNotification) {
         return loadLanguagePack(langCode).then(function (dict) {
-          currentLang = (dict === EN_FALLBACK && langCode !== "en") ? "en" : langCode;
+          const fellBackToEn = (dict === EN_FALLBACK && langCode !== "en");
+          currentLang = fellBackToEn ? "en" : langCode;
           currentDict = dict;
-          try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (e) {}
+          if (!fellBackToEn) {
+            try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (e) {}
+          }
 
           applyStaticTranslations();
 
           if (dataLoaded) {
-            for (let i = 0; i < allPoints.length; i++) {
-              allPoints[i]._searchBlob = buildSearchBlob(allPoints[i]);
-            }
             updateFilterButtonsUI();
             if (mapSubView === "list" && activeTab === "map") renderList();
             if (activeTab === "products") renderProductsTab();
@@ -2500,7 +2518,7 @@
             if (activeSheetId === "regionSheet") renderRegionOptionsList(regionSearchInput.value);
             if (activeSheetId === "productsSheet") renderProductsSheetContent();
             if (activeSheetId === "filtersSheet") renderMoreFiltersSheetContent();
-            if (activeSheetId === "detailSheet" && selectedPoint) openDetailSheet(selectedPoint);
+            if (activeSheetId === "detailSheet" && selectedPoint) openDetailSheet(selectedPoint, true);
             if (activeSheetId === "settingsSheet") renderSettingsSheetContent();
           } else {
             updateFilterButtonsUI();
@@ -2650,6 +2668,7 @@
 
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
+        maxNativeZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
       }).addTo(map);
 
@@ -2733,7 +2752,7 @@
         return Boolean(p.is_vending || isPoint247(p) || cats.indexOf("vending") !== -1);
       }
 
-      const HOSPITALITY_NAME_HINT_RE = /(brauhaus|hausbrauerei|gasthofbrauerei|brauereigasthof|braugaststätte|braugaststaette|brauereiausschank|braukeller|schankwirtschaft|gasthaus|gasthof|gaststätte|gaststaette|biergarten|brewpub|taproom|proeflokaal|wirtshaus|wirtschaft|kneipe|taverne|estaminet|weinstube|straußwirtschaft|strausswirtschaft|buschenschank|besenwirtschaft|heuriger)/i;
+      const HOSPITALITY_NAME_HINT_RE = /(^|[^a-zäöüß])(brauhaus|hausbrauerei|gasthofbrauerei|brauereigasthof|braugaststätte|braugaststaette|brauereiausschank|braukeller|schankwirtschaft|gasthaus|gasthof|gaststätte|gaststaette|biergarten|brewpub|taproom|proeflokaal|wirtshaus|wirtschaft|kneipe|taverne|estaminet|weinstube|straußwirtschaft|strausswirtschaft|buschenschank|besenwirtschaft|heuriger)(?=[^a-zäöüß]|$)/i;
 
       function isTakeawayUncertain(p) {
         if (!p) return false;
@@ -2863,10 +2882,18 @@
         return { lat: c.lat, lon: c.lng, isGps: false, placeName: "" };
       }
 
+      function humanizeRegionId(rid) {
+        const clean = String(rid || "").replace(/^[a-z]{2}-/i, "").replace(/-/g, " ").trim();
+        if (!clean) return String(rid || "");
+        return clean.replace(/(^|\s)([a-zäöüß])/gi, function (_, sp, ch) {
+          return sp + ch.toUpperCase();
+        });
+      }
+
       function getRegionMeta(rid) {
         const cur = currentDict.regions && currentDict.regions[rid];
         const fb = EN_FALLBACK.regions && EN_FALLBACK.regions[rid];
-        const name = (cur && cur.name) || (fb && fb.name) || rid || "";
+        const name = (cur && cur.name) || (fb && fb.name) || humanizeRegionId(rid);
         const shortName = (cur && cur.short) || (fb && fb.short) || name;
         const country = REGION_COUNTRY_FALLBACK[rid] || String(rid || "").split("-")[0].toUpperCase();
         return { name: name, short: shortName, country: country };
@@ -3356,6 +3383,10 @@
         }
 
         if (q) {
+          if (p._searchBlobLang !== currentLang) {
+            p._searchBlob = buildSearchBlob(p);
+            p._searchBlobLang = currentLang;
+          }
           const tokens = q.split(/\s+/).filter(Boolean);
           for (let i = 0; i < tokens.length; i++) {
             if (p._searchBlob.indexOf(tokens[i]) === -1) return false;
@@ -3751,9 +3782,13 @@
           );
         }).join("");
 
-        const dbLine = t("settings_points_count", { n: allPoints.length });
-        const datePart = listUpdatedLabel.textContent ? (" • " + listUpdatedLabel.textContent) : "";
-        settingsDbSummary.textContent = dbLine + datePart;
+        if (!dataLoaded) {
+          settingsDbSummary.textContent = t("loading_data");
+        } else {
+          const dbLine = t("settings_points_count", { n: allPoints.length });
+          const datePart = listUpdatedLabel.textContent ? (" • " + listUpdatedLabel.textContent) : "";
+          settingsDbSummary.textContent = dbLine + datePart;
+        }
       }
 
       function openSettingsSheet() {
@@ -3917,7 +3952,7 @@
         openSheet(filtersSheet);
       }
 
-      function openDetailSheet(p) {
+      function openDetailSheet(p, inPlace) {
         selectedPoint = p;
         const ref = getReferencePoint();
         const distStr = formatDistance(haversineKm(ref.lat, ref.lon, p.lat, p.lon));
@@ -4163,8 +4198,10 @@
           });
         }
 
-        sheetBody.scrollTop = 0;
-        openSheet(detailSheet);
+        if (!inPlace) {
+          sheetBody.scrollTop = 0;
+          openSheet(detailSheet);
+        }
       }
 
       // ================= FAVORITES, TABS & NAVIGATION =================
@@ -4179,7 +4216,7 @@
         saveFavorites();
 
         if (selectedPoint && selectedPoint.id === pointId && activeSheetId === "detailSheet") {
-          openDetailSheet(selectedPoint);
+          openDetailSheet(selectedPoint, true);
         }
         if (onlyFavoritesOnMap) {
           applyFilters(false);
@@ -4953,6 +4990,14 @@
         if (selectedPoint) openNavigatorModal(selectedPoint);
       });
 
+      [navWaze, navGoogle, navApple].forEach(function (linkEl) {
+        linkEl.addEventListener("click", function (e) {
+          if (!selectedPoint || linkEl.getAttribute("href") === "#") {
+            e.preventDefault();
+          }
+        });
+      });
+
       navCancel.addEventListener("click", closeNavigatorModal);
       navModalBackdrop.addEventListener("click", function (e) {
         if (e.target === navModalBackdrop) closeNavigatorModal();
@@ -5021,6 +5066,7 @@
               .filter(function (p) { return p && typeof p.lat === "number" && typeof p.lon === "number"; })
               .map(function (p) {
                 p._searchBlob = buildSearchBlob(p);
+                p._searchBlobLang = currentLang;
                 return p;
               });
 
