@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v2.4)
+RootFaro OSM Data Scraper & Quality Pipeline (v2.5)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -47,7 +47,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.4 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/2.5 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -746,9 +746,11 @@ def build_fallback_name(
 HOSPITALITY_AMENITIES = {"pub", "bar", "restaurant", "biergarten", "cafe"}
 HOSPITALITY_NAME_RE = re.compile(
     r"(?<![a-zäöüß])("
-    r"brauhaus|gasthaus|gasthof|gaststätte|gaststaette|biergarten|"
-    r"brewpub|taproom|proeflokaal|wirtshaus|wirtschaft|kneipe|taverne|"
-    r"estaminet|brasserie|schänke|schaenke|schenke|lokal|pub"
+    r"brauhaus|hausbrauerei|gasthofbrauerei|brauereigasthof|braugaststätte|braugaststaette|"
+    r"brauereiausschank|braukeller|schankwirtschaft|gasthaus|gasthof|gaststätte|gaststaette|"
+    r"biergarten|brewpub|taproom|proeflokaal|wirtshaus|wirtschaft|kneipe|taverne|"
+    r"estaminet|brasserie|schänke|schaenke|schenke|lokal|pub|"
+    r"weinstube|straußwirtschaft|strausswirtschaft|buschenschank|besenwirtschaft|heuriger"
     r")(?![a-zäöüß])",
     re.I,
 )
@@ -1340,7 +1342,7 @@ def rebuild_global_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.4")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.5")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")

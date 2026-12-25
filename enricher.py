@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.2)
+RootFaro Bot-Enricher (v1.3)
 - Visits farm/producer websites from data/all_points.json with strict SSL validation
 - SSRF protection: blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes, non-standard ports, and caps redirects at 3 hops (validating every hop)
 - Smart status-based cache TTL: ok=30d, dead/ssl_error=7d, temporary error/timeout=12h
@@ -35,7 +35,7 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.2 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.3 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 ALLOWED_PORTS = {None, 80, 443}
@@ -207,6 +207,112 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
         return new_req
 
 
+
+DAY_WORD_TO_OSM = {
+    "mo": "Mo", "montag": "Mo", "montags": "Mo", "ma": "Mo", "maandag": "Mo", "mon": "Mo", "monday": "Mo", "lun": "Mo", "lundi": "Mo",
+    "di": "Tu", "dienstag": "Tu", "dienstags": "Tu", "dinsdag": "Tu", "tu": "Tu", "tue": "Tu", "tuesday": "Tu", "mar": "Tu", "mardi": "Tu",
+    "mi": "We", "mittwoch": "We", "mittwochs": "We", "wo": "We", "woensdag": "We", "we": "We", "wed": "We", "wednesday": "We", "mer": "We", "mercredi": "We",
+    "do": "Th", "donnerstag": "Th", "donnerstags": "Th", "donderdag": "Th", "th": "Th", "thu": "Th", "thursday": "Th", "jeu": "Th", "jeudi": "Th",
+    "fr": "Fr", "freitag": "Fr", "freitags": "Fr", "vr": "Fr", "vrijdag": "Fr", "fri": "Fr", "friday": "Fr", "ven": "Fr", "vendredi": "Fr",
+    "sa": "Sa", "samstag": "Sa", "samstags": "Sa", "sonnabend": "Sa", "za": "Sa", "zaterdag": "Sa", "sat": "Sa", "saturday": "Sa", "sam": "Sa", "samedi": "Sa",
+    "so": "Su", "sonntag": "Su", "sonntags": "Su", "zo": "Su", "zondag": "Su", "su": "Su", "sun": "Su", "sunday": "Su", "dim": "Su", "dimanche": "Su",
+    "feiertag": "PH", "feiertage": "PH", "feiertags": "PH", "feestdag": "PH", "feestdagen": "PH", "ph": "PH", "holiday": "PH", "holidays": "PH",
+}
+
+_DAY_ALT = "|".join(sorted(DAY_WORD_TO_OSM.keys(), key=len, reverse=True))
+SITE_HOURS_RULE_RE = re.compile(
+    rf"(?<![a-zäöüß])"
+    rf"(?P<days>(?:{_DAY_ALT})(?:\s*(?:[-–—]|bis|tot|to|/|&|,|\+|und|en|and)\s*(?:{_DAY_ALT})){{0,4}})"
+    rf"\s*[:.]?\s*"
+    rf"(?P<times>\d{{1,2}}[:.]\d{{2}}\s*(?:[-–—]|bis|tot|to)\s*\d{{1,2}}[:.]\d{{2}}"
+    rf"(?:\s*(?:,|&|und|en|and)\s*\d{{1,2}}[:.]\d{{2}}\s*(?:[-–—]|bis|tot|to)\s*\d{{1,2}}[:.]\d{{2}})?)",
+    re.I,
+)
+
+
+def _normalize_site_days(days_raw: str) -> str:
+    tokens = re.split(r"(\s*(?:[-–—]|bis|tot|to|/|&|,|\+|und|en|and)\s*)", days_raw.strip(), flags=re.I)
+    out: list[str] = []
+    for tok in tokens:
+        t_clean = tok.strip().lower()
+        if not t_clean:
+            continue
+        if t_clean in DAY_WORD_TO_OSM:
+            out.append(DAY_WORD_TO_OSM[t_clean])
+        elif t_clean in ("-", "–", "—", "bis", "tot", "to"):
+            out.append("-")
+        else:
+            out.append(",")
+    joined = "".join(out)
+    # Clean duplicate separators
+    joined = re.sub(r",+", ",", joined).strip(",-")
+    return joined
+
+
+def _normalize_site_times(times_raw: str) -> str | None:
+    pairs = re.findall(r"(\d{1,2})[:.](\d{2})\s*(?:[-–—]|bis|tot|to)\s*(\d{1,2})[:.](\d{2})", times_raw, flags=re.I)
+    if not pairs:
+        return None
+    norm_ranges = []
+    for h1, m1, h2, m2 in pairs:
+        ih1, im1, ih2, im2 = int(h1), int(m1), int(h2), int(m2)
+        if not (0 <= ih1 <= 24 and 0 <= im1 <= 59 and 0 <= ih2 <= 24 and 0 <= im2 <= 59):
+            return None
+        # Convert 00:00 end time to 24:00 (standard OSM format)
+        if ih2 == 0 and im2 == 0 and ih1 > 0:
+            ih2 = 24
+        norm_ranges.append(f"{ih1:02d}:{im1:02d}-{ih2:02d}:{im2:02d}")
+    return ", ".join(norm_ranges)
+
+
+def extract_jsonld_hours(raw_html: str) -> str | None:
+    blocks = re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', raw_html, flags=re.I | re.S)
+    for blk in blocks:
+        try:
+            obj = json.loads(blk.strip())
+        except Exception:
+            continue
+        nodes = obj if isinstance(obj, list) else [obj]
+        expanded: list[dict[str, Any]] = []
+        for n in nodes:
+            if isinstance(n, dict):
+                if isinstance(n.get("@graph"), list):
+                    expanded.extend([g for g in n["@graph"] if isinstance(g, dict)])
+                else:
+                    expanded.append(n)
+        for node in expanded:
+            oh = node.get("openingHours")
+            if isinstance(oh, str) and len(oh.strip()) >= 6:
+                return oh.strip()[:160]
+            if isinstance(oh, list):
+                strs = [str(x).strip() for x in oh if isinstance(x, str) and x.strip()]
+                if strs:
+                    return "; ".join(strs)[:220]
+    return None
+
+
+def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
+    if raw_html:
+        jld = extract_jsonld_hours(raw_html)
+        if jld:
+            return jld
+
+    found: list[str] = []
+    seen: set[str] = set()
+    for m in SITE_HOURS_RULE_RE.finditer(text):
+        days_norm = _normalize_site_days(m.group("days"))
+        times_norm = _normalize_site_times(m.group("times"))
+        if not days_norm or not times_norm:
+            continue
+        entry = f"{days_norm} {times_norm}"
+        if entry not in seen:
+            seen.add(entry)
+            found.append(entry)
+        if len(found) >= 6:
+            break
+    return "; ".join(found) if found else None
+
+
 def html_to_clean_text(raw_html: str) -> str:
     cleaned = re.sub(r"<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw_html, flags=re.I | re.S)
     cleaned = re.sub(r"<[^>]+>", " ", cleaned)
@@ -215,7 +321,7 @@ def html_to_clean_text(raw_html: str) -> str:
     return cleaned
 
 
-def extract_from_text(text: str) -> dict[str, Any]:
+def extract_from_text(text: str, raw_html: str = "") -> dict[str, Any]:
     blob = " " + text.lower() + " "
 
     l1_found: list[str] = []
@@ -245,6 +351,8 @@ def extract_from_text(text: str) -> dict[str, Any]:
     self_service = any(kw in blob for kw in SELF_SERVICE_KEYWORDS)
     is_24_7 = bool(re.search(r"24\s*/\s*7|rund um die uhr|24\s*stunden|24\s*uur", blob))
 
+    opening_hours = extract_hours_from_text(text, raw_html)
+
     return {
         "products_l1": l1_found,
         "products_l2": l2_found,
@@ -252,6 +360,7 @@ def extract_from_text(text: str) -> dict[str, Any]:
         "organic": organic,
         "self_service": self_service,
         "is_24_7": is_24_7,
+        "opening_hours": opening_hours,
     }
 
 
@@ -306,7 +415,7 @@ def fetch_and_analyze(url: str) -> dict[str, Any]:
                 raw_html = raw_bytes.decode("utf-8", errors="replace")
 
             text = html_to_clean_text(raw_html)
-            extracted = extract_from_text(text)
+            extracted = extract_from_text(text, raw_html)
             return {
                 "status": "ok",
                 "http_code": resp.status,
@@ -444,6 +553,16 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
                 p["hours"] = hours
                 changed = True
 
+    # 5. Website opening hours (stored separately in hours.from_site when OSM hours are missing)
+    site_hours = ext.get("opening_hours")
+    if site_hours:
+        hours = dict(p.get("hours") or {})
+        if not hours.get("raw") and not hours.get("shop") and not hours.get("self_service"):
+            if hours.get("from_site") != site_hours:
+                hours["from_site"] = site_hours
+                p["hours"] = hours
+                changed = True
+
     return changed, newly_added
 
 
@@ -466,7 +585,7 @@ def save_json(path: Path, data: Any, compact: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.2")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.3")
     parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=8, help="Количество потоков")
     args = parser.parse_args()
@@ -491,6 +610,8 @@ def main() -> None:
             prio += 10
         if not p.get("payments"):
             prio += 5
+        if not (p.get("hours") or {}).get("raw"):
+            prio += 6
         if url not in url_priority or prio > url_priority[url]:
             url_priority[url] = prio
 
@@ -498,7 +619,7 @@ def main() -> None:
         u for u, _ in sorted(url_priority.items(), key=lambda kv: kv[1], reverse=True)[: args.limit]
     ]
 
-    print(f"=== RootFaro Bot-Enricher v1.2: сайтов в очереди на проверку: {len(to_fetch)} (всего в кэше: {len(cache)}) ===", flush=True)
+    print(f"=== RootFaro Bot-Enricher v1.3: сайтов в очереди на проверку: {len(to_fetch)} (всего в кэше: {len(cache)}) ===", flush=True)
 
     checked_now = 0
     ok_now = 0

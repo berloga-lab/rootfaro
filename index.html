@@ -2345,7 +2345,7 @@
         return "en";
       }
 
-      const BUILTIN_EXTRA_UI = {"en":{"badge_takeaway_check":"⚠️ Check takeaway","detail_takeaway_warn_title":"⚠️ On-site venue — check takeaway","detail_takeaway_warn_body":"This looks like a brewpub or hospitality venue attached to a producer. Please check their website or call ahead to confirm takeaway sales and bottle/container availability."},"de":{"badge_takeaway_check":"⚠️ Mitnahme prüfen","detail_takeaway_warn_title":"⚠️ Gastronomie / Brauhaus — Mitnahme prüfen","detail_takeaway_warn_body":"Dies ist vermutlich ein Ausschank oder Brauhaus. Bitte prüfe vorab auf der Website oder telefonisch, ob Verkauf außer Haus und Flaschen/Gebinde verfügbar sind."},"nl":{"badge_takeaway_check":"⚠️ Meenemen checken","detail_takeaway_warn_title":"⚠️ Proeflokaal / horeca — check meenemen","detail_takeaway_warn_body":"Dit lijkt een proeflokaal of brouwcafé te zijn. Controleer vooraf op de website of telefonisch of je flessen kunt meenemen."},"fr":{"badge_takeaway_check":"⚠️ Vérifier à emporter","detail_takeaway_warn_title":"⚠️ Bar / brasserie — vérifier la vente à emporter","detail_takeaway_warn_body":"Ce lieu semble être un bar ou restaurant sur place. Vérifiez sur le site ou par téléphone la vente à emporter et la disponibilité des bouteilles."},"ru":{"badge_takeaway_check":"⚠️ Уточнить навынос","detail_takeaway_warn_title":"⚠️ Пивная / зал — уточняйте продажу навынос","detail_takeaway_warn_body":"Похоже, это заведение при производстве (паб/зал). Перед поездкой лучше проверить на сайте или по телефону, продают ли продукцию с собой и есть ли у них тара."},"uk":{"badge_takeaway_check":"⚠️ Уточнити навинос","detail_takeaway_warn_title":"⚠️ Пивна / зал — уточнюйте продаж навинос","detail_takeaway_warn_body":"Схоже, це заклад при виробництві (паб/зал). Перед поїздкою краще перевірити на сайті або телефоном, чи продають із собою та чи є тара."}};
+      const BUILTIN_EXTRA_UI = {"en":{"badge_takeaway_check":"⚠️ Check takeaway","detail_takeaway_warn_title":"⚠️ On-site venue — check takeaway","detail_takeaway_warn_body":"This looks like a brewpub or hospitality venue attached to a producer. Please check their website or call ahead to confirm takeaway sales and bottle/container availability.","detail_hours_vending_no_site":"Vending machine hours are not listed in OSM — please check on-site.","detail_hours_site_note":"🌐 Found on website:","detail_hours_website_hint_neutral":"Opening hours are not listed in OSM — check the website before visiting.","badge_vending_clean":"Vending machine"},"de":{"badge_takeaway_check":"⚠️ Mitnahme prüfen","detail_takeaway_warn_title":"⚠️ Gastronomie / Brauhaus — Mitnahme prüfen","detail_takeaway_warn_body":"Dies ist vermutlich ein Ausschank oder Brauhaus. Bitte prüfe vorab auf der Website oder telefonisch, ob Verkauf außer Haus und Flaschen/Gebinde verfügbar sind.","detail_hours_vending_no_site":"Automatenzeiten sind in OSM nicht angegeben — bitte vor Ort prüfen.","detail_hours_site_note":"🌐 Auf der Website gefunden:","detail_hours_website_hint_neutral":"Öffnungszeiten sind in OSM nicht angegeben — vor der Abfahrt auf der Website prüfen.","badge_vending_clean":"Verkaufsautomat"},"nl":{"badge_takeaway_check":"⚠️ Meenemen checken","detail_takeaway_warn_title":"⚠️ Proeflokaal / horeca — check meenemen","detail_takeaway_warn_body":"Dit lijkt een proeflokaal of brouwcafé te zijn. Controleer vooraf op de website of telefonisch of je flessen kunt meenemen.","detail_hours_vending_no_site":"Openingstijden van de automaat ontbreken in OSM — controleer ter plaatse.","detail_hours_site_note":"🌐 Gevonden op de website:","detail_hours_website_hint_neutral":"Openingstijden ontbreken in OSM — check de website voor vertrek.","badge_vending_clean":"Verkoopautomaat"},"fr":{"badge_takeaway_check":"⚠️ Vérifier à emporter","detail_takeaway_warn_title":"⚠️ Bar / brasserie — vérifier la vente à emporter","detail_takeaway_warn_body":"Ce lieu semble être un bar ou restaurant sur place. Vérifiez sur le site ou par téléphone la vente à emporter et la disponibilité des bouteilles.","detail_hours_vending_no_site":"Horaires du distributeur non précisés dans OSM — vérifiez sur place.","detail_hours_site_note":"🌐 Trouvé sur le site :","detail_hours_website_hint_neutral":"Horaires non précisés dans OSM — consultez le site avant de partir.","badge_vending_clean":"Distributeur automatique"},"ru":{"badge_takeaway_check":"⚠️ Уточнить навынос","detail_takeaway_warn_title":"⚠️ Пивная / зал — уточняйте продажу навынос","detail_takeaway_warn_body":"Похоже, это заведение при производстве (паб/зал). Перед поездкой лучше проверить на сайте или по телефону, продают ли продукцию с собой и есть ли у них тара.","detail_hours_vending_no_site":"График работы автомата в OSM не указан — уточните на месте.","detail_hours_site_note":"🌐 Найдено на сайте:","detail_hours_website_hint_neutral":"Часы работы в OSM не указаны — лучше проверить на сайте перед выездом.","badge_vending_clean":"Торговый автомат"},"uk":{"badge_takeaway_check":"⚠️ Уточнити навинос","detail_takeaway_warn_title":"⚠️ Пивна / зал — уточнюйте продаж навинос","detail_takeaway_warn_body":"Схоже, це заклад при виробництві (паб/зал). Перед поїздкою краще перевірити на сайті або телефоном, чи продають із собою та чи є тара.","detail_hours_vending_no_site":"Графік автомата в OSM не вказано — уточніть на місці.","detail_hours_site_note":"🌐 Знайдено на сайті:","detail_hours_website_hint_neutral":"Години роботи в OSM не вказано — перевірте на сайті перед поїздкою.","badge_vending_clean":"Торговий автомат"}};
 
       function t(key, vars) {
         let str = (currentDict.ui && currentDict.ui[key] !== undefined)
@@ -2451,6 +2451,13 @@
           const k = el.getAttribute("data-i18n-aria");
           if (k) el.setAttribute("aria-label", t(k));
         });
+
+        // Replace convenience-store emoji (which renders a tiny "24" on Android) in vending filter pill with clean SVG
+        const vendFilterBtn = filterTypeGroup.querySelector('[data-type="vending_247"]');
+        if (vendFilterBtn) {
+          const cleanLabel = t("filter_vending").replace(/^🏪\s*/, "");
+          vendFilterBtn.innerHTML = VENDING_PIN_SVG + " " + escapeHtml(cleanLabel);
+        }
 
         // Payment filter pills
         document.getElementById("payOptCash").textContent = getPaymentLabel("cash");
@@ -2726,12 +2733,12 @@
         return Boolean(p.is_vending || isPoint247(p) || cats.indexOf("vending") !== -1);
       }
 
-      const HOSPITALITY_NAME_HINT_RE = /(brauhaus|gasthaus|gasthof|gaststätte|biergarten|brewpub|taproom|proeflokaal|wirtshaus|wirtschaft|kneipe|taverne|estaminet)/i;
+      const HOSPITALITY_NAME_HINT_RE = /(brauhaus|hausbrauerei|gasthofbrauerei|brauereigasthof|braugaststätte|braugaststaette|brauereiausschank|braukeller|schankwirtschaft|gasthaus|gasthof|gaststätte|gaststaette|biergarten|brewpub|taproom|proeflokaal|wirtshaus|wirtschaft|kneipe|taverne|estaminet|weinstube|straußwirtschaft|strausswirtschaft|buschenschank|besenwirtschaft|heuriger)/i;
 
       function isTakeawayUncertain(p) {
         if (!p) return false;
-        if (typeof p.takeaway_uncertain === "boolean") return p.takeaway_uncertain;
-        // Graceful fallback for existing data collected before scraper v2.4
+        if (p.takeaway_uncertain === true) return true;
+        // Also catch hospitality names (e.g. Hausbrauerei) before next scraper run
         const cats = p.categories || [];
         if (cats.indexOf("producer") === -1 || cats.indexOf("farm_shop") !== -1 || isPointVending(p)) return false;
         return HOSPITALITY_NAME_HINT_RE.test(String(p.name || ""));
@@ -3141,7 +3148,7 @@
         if (!nowDate && p._openNowTs && (nowMs - p._openNowTs) < 60000) {
           return p._openNowVal;
         }
-        const raw = (p.hours && (p.hours.self_service || p.hours.shop || p.hours.raw)) || "";
+        const raw = (p.hours && (p.hours.self_service || p.hours.shop || p.hours.raw || p.hours.from_site)) || "";
         const str = raw.trim();
         if (!str) {
           if (!nowDate) { p._openNowTs = nowMs; p._openNowVal = null; }
@@ -3938,7 +3945,7 @@
             badges.push('<span class="mini-badge badge-closed">' + escapeHtml(t("badge_closed_now")) + "</span>");
           }
           if (isPointVending(p)) {
-            badges.push('<span class="mini-badge badge-vending">' + escapeHtml(t("badge_vending_full")) + "</span>");
+            badges.push('<span class="mini-badge badge-vending">' + VENDING_PIN_SVG + " " + escapeHtml(t("badge_vending_clean")) + "</span>");
           }
         }
 
@@ -4026,6 +4033,8 @@
         const hShop = p.hours && p.hours.shop;
         const hSelf = p.hours && p.hours.self_service;
         const hRaw = p.hours && p.hours.raw;
+        const hSite = p.hours && p.hours.from_site;
+        const hasValidWebsite = Boolean(p.contacts && isSafeHttpUrl(p.contacts.website));
 
         if (hShop && hSelf && hShop !== hSelf) {
           hoursHtml =
@@ -4036,12 +4045,19 @@
           hoursHtml = '<div class="hours-lines">' + hLines.map(function (ln) {
             return "<div>" + escapeHtml(ln) + "</div>";
           }).join("") + "</div>";
+        } else if (hSite) {
+          const sLines = formatOpeningHoursLinesLocalized(hSite);
+          hoursHtml =
+            '<div class="inferred-note" style="margin-top:0;">' + escapeHtml(t("detail_hours_site_note")) + "</div>" +
+            '<div class="hours-lines">' + sLines.map(function (ln) {
+              return "<div>" + escapeHtml(ln) + "</div>";
+            }).join("") + "</div>";
         } else if (isPoint247(p)) {
           hoursHtml = '<div class="info-value">' + escapeHtml(t("detail_hours_247")) + "</div>";
         } else if (isPointVending(p)) {
-          hoursHtml = '<div class="info-muted">' + escapeHtml(t("detail_hours_vending_unknown")) + "</div>";
-        } else if (p.contacts && isSafeHttpUrl(p.contacts.website)) {
-          hoursHtml = '<div class="info-muted">' + escapeHtml(t("detail_hours_website_hint")) + "</div>";
+          hoursHtml = '<div class="info-muted">' + escapeHtml(t(hasValidWebsite ? "detail_hours_vending_unknown" : "detail_hours_vending_no_site")) + "</div>";
+        } else if (hasValidWebsite) {
+          hoursHtml = '<div class="info-muted">' + escapeHtml(t("detail_hours_website_hint_neutral")) + "</div>";
         } else {
           hoursHtml = '<div class="info-muted">' + escapeHtml(t("detail_hours_unknown")) + "</div>";
         }
