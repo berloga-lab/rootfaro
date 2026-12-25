@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v2.3)
+RootFaro OSM Data Scraper & Quality Pipeline (v2.4)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
 - Accurate 24/7 detection (distinguishes confirmed 24/7 vs daytime vending machines)
 - Confirmed vs inferred product extraction + per-point data_quality score
+- Soft hospitality check: flags brewpubs/Brauhaus for takeaway check, quarantines those with no contacts
 - Spatial-hash O(N) deduplication & careful manual merge (stable MD5 IDs, non-empty updates)
 - Compact JSON output for data/all_points.json + --dry-run / --max-regions CLI flags
 """
@@ -46,7 +47,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.3 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/2.4 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -742,6 +743,77 @@ def build_fallback_name(
     return "Фермерская лавка"
 
 
+HOSPITALITY_AMENITIES = {"pub", "bar", "restaurant", "biergarten", "cafe"}
+HOSPITALITY_NAME_RE = re.compile(
+    r"(?<![a-zäöüß])("
+    r"brauhaus|gasthaus|gasthof|gaststätte|gaststaette|biergarten|"
+    r"brewpub|taproom|proeflokaal|wirtshaus|wirtschaft|kneipe|taverne|"
+    r"estaminet|brasserie|schänke|schaenke|schenke|lokal|pub"
+    r")(?![a-zäöüß])",
+    re.I,
+)
+RETAIL_CUE_RE = re.compile(
+    r"(hofladen|ab\s+hof|direktverkauf|flaschenverkauf|rampenverkauf|"
+    r"werksverkauf|getränkeverkauf|verkauf\s+ab|winkel|takeaway|to\s*go|bottle\s*shop)",
+    re.I,
+)
+TIME_START_RE = re.compile(r"(\d{1,2}):(\d{2})\s*-\s*\d{1,2}:\d{2}")
+
+
+def _is_evening_only_hours(oh_raw: str) -> bool:
+    if not oh_raw:
+        return False
+    starts = [int(m.group(1)) * 60 + int(m.group(2)) for m in TIME_START_RE.finditer(oh_raw)]
+    if not starts:
+        return False
+    return min(starts) >= 16 * 60
+
+
+def is_uncertain_takeaway_venue(
+    tags: dict[str, str],
+    categories: list[str],
+    is_vending: bool,
+    oh_raw: str,
+) -> bool:
+    """
+    Soft check for hospitality-style producers (e.g. brewpubs / Brauhaus / wine taverns):
+    returns True when the place looks like an on-site pub/restaurant without explicit
+    takeaway/retail confirmation in OSM tags.
+    """
+    if "producer" not in categories or "farm_shop" in categories or is_vending:
+        return False
+
+    # Explicit takeaway or retail shop tags clear the warning
+    if tags.get("takeaway", "").strip().lower() in ("yes", "only"):
+        return False
+    if tags.get("direct_sale", "").strip().lower() in ("yes", "only"):
+        return False
+    if tags.get("retail", "").strip().lower() in ("yes", "only"):
+        return False
+    if tags.get("shop", "").strip().lower() not in ("", "no"):
+        return False
+
+    text_blob = " ".join([
+        tags.get("name", ""),
+        tags.get("description", ""),
+        tags.get("note", ""),
+    ])
+    if RETAIL_CUE_RE.search(text_blob):
+        return False
+
+    amenity = tags.get("amenity", "").strip().lower()
+    if amenity in HOSPITALITY_AMENITIES:
+        return True
+    if tags.get("tourism", "").strip().lower() in ("hotel", "guest_house"):
+        return True
+    if HOSPITALITY_NAME_RE.search(tags.get("name", "")):
+        return True
+    if tags.get("craft", "").strip().lower() in ("brewery", "winery", "distillery", "cider") and _is_evening_only_hours(oh_raw):
+        return True
+
+    return False
+
+
 def normalize_osm_element(
     el: dict[str, Any],
     region: dict[str, Any],
@@ -847,7 +919,18 @@ def normalize_osm_element(
     phone = (tags.get("phone") or tags.get("contact:phone") or "").strip() or None
     email = (tags.get("email") or tags.get("contact:email") or "").strip() or None
 
+    takeaway_uncertain = is_uncertain_takeaway_venue(tags, categories, is_vending, oh_raw)
+
     if "producer" in categories and "farm_shop" not in categories and not is_24_7:
+        if takeaway_uncertain and not website and not phone and not email:
+            return {
+                "id": point_id,
+                "name": tags.get("name") or point_id,
+                "region_id": region["id"],
+                "osm_url": osm_url,
+                "tags": tags,
+                "quarantine_reason": "hospitality_no_contacts_or_takeaway",
+            }, "hospitality_no_contacts_or_takeaway"
         if not website and not phone and not email and not oh_raw:
             return {
                 "id": point_id,
@@ -979,6 +1062,7 @@ def normalize_osm_element(
         "self_service": self_service,
         "own_production": own_production,
         "preorder": tags.get("reservation", "").lower() in ("yes", "required"),
+        "takeaway_uncertain": takeaway_uncertain,
         "photos": photos,
         "data_quality": {
             "score": quality_score,
@@ -1256,7 +1340,7 @@ def rebuild_global_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.3")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.4")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")
