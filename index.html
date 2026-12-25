@@ -2554,29 +2554,113 @@
         jul: "Июл", aug: "Авг", sep: "Сен", oct: "Окт", nov: "Ноя", dec: "Дек"
       };
 
+      const HOURS_PHRASES_RU = [
+        // Multi-word German / Dutch / English phrases first
+        [/nach\s+vereinbarung|nach\s+absprache|auf\s+anfrage|by\s+appointment|op\s+afspraak/gi, "по договорённости"],
+        [/rund\s+um\s+die\s+uhr|24\s*stunden|24\s*uur/gi, "круглосуточно"],
+        [/an\s+feiertagen/gi, "в праздники"],
+        [/in\s+der\s+saison|während\s+der\s+saison/gi, "в сезон"],
+        [/im\s+sommer/gi, "летом"],
+        [/im\s+winter/gi, "зимой"],
+        [/im\s+frühjahr|im\s+frühling/gi, "весной"],
+        [/im\s+herbst/gi, "осенью"],
+        [/kasse\s+des\s+vertrauens|vertrauenskasse|honesty\s+box/gi, "касса доверия"],
+        [/selbstbedienung|zelfbediening|self[- ]service/gi, "самообслуживание"],
+        // Places / departments inside farm hours comments
+        [/hofbäckerei|bäckerei|bakkerij|bakery/gi, "Пекарня"],
+        [/hofladen|bauernladen|boerderijwinkel|farm\s*shop/gi, "Фермерская лавка"],
+        [/hofcafé|hofcafe|bauerncafé|bauerncafe|café|cafe/gi, "Кафе"],
+        [/hofmetzgerei|metzgerei|fleischerei|slagerij/gi, "Мясная лавка"],
+        [/käserei|kaasmakerij/gi, "Сыроварня"],
+        [/milchtankstelle|milchautomat|melktap/gi, "Молокомат"],
+        [/verkaufsautomat|hofautomat|regiomat|eierautomat|automat/gi, "Автомат"],
+        [/biergarten/gi, "Пивной сад"],
+        [/restaurant|gaststätte|gastronomie/gi, "Ресторан"],
+        // Full weekday names (DE / NL / EN)
+        [/montags/gi, "по понедельникам"],
+        [/dienstags/gi, "по вторникам"],
+        [/mittwochs/gi, "по средам"],
+        [/donnerstags/gi, "по четвергам"],
+        [/freitags/gi, "по пятницам"],
+        [/samstags|sonnabends/gi, "по субботам"],
+        [/sonntags/gi, "по воскресеньям"],
+        [/feiertags/gi, "в праздники"],
+        [/werktags/gi, "по будням"],
+        [/täglich|dagelijks|daily/gi, "ежедневно"],
+        [/montag|maandag|monday/gi, "Пн"],
+        [/dienstag|dinsdag|tuesday/gi, "Вт"],
+        [/mittwoch|woensdag|wednesday/gi, "Ср"],
+        [/donnerstag|donderdag|thursday/gi, "Чт"],
+        [/freitag|vrijdag|friday/gi, "Пт"],
+        [/samstag|sonnabend|zaterdag|saturday/gi, "Сб"],
+        [/sonntag|zondag|sunday/gi, "Вс"],
+        [/feiertage|feiertag|feestdagen/gi, "Праздники"],
+        // Full month names (DE / NL)
+        [/januar|januari/gi, "Янв"],
+        [/februar|februari/gi, "Фев"],
+        [/märz|maart|march/gi, "Мар"],
+        [/april/gi, "Апр"],
+        [/mai|mei/gi, "Май"],
+        [/juni|june/gi, "Июн"],
+        [/juli|july/gi, "Июл"],
+        [/august|augustus/gi, "Авг"],
+        [/september/gi, "Сен"],
+        [/oktober|october/gi, "Окт"],
+        [/november/gi, "Ноя"],
+        [/dezember|december/gi, "Дек"],
+        // Status & prepositions (universal iOS-safe boundaries without lookbehind)
+        [/geschlossen|ruhetag|gesloten/gi, "выходной"],
+        [/geöffnet|geopend/gi, "открыто"],
+        [/sommer/gi, "лето"],
+        [/winter/gi, "зима"],
+        [/saison/gi, "сезон"],
+        [/(^|[^A-Za-zÄÖÜäöüß])(ab|vanaf)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "$1с"],
+        [/(^|[^A-Za-zÄÖÜäöüß])(bis|tot)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "$1до"],
+        [/(^|[^A-Za-zÄÖÜäöüß])(und|en|and)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "$1и"],
+        [/(^|[^A-Za-zÄÖÜäöüß])(oder|of|or)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "$1или"],
+        [/(^|[^A-Za-zÄÖÜäöüß])(nur|alleen|only)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "$1только"],
+        [/(^|[^A-Za-zÄÖÜäöüß])(uhr|uur)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "$1"]
+      ];
+
+      function splitOpeningHoursRules(rawStr) {
+        return String(rawStr || "")
+          .split(/\s*(?:;|\|\|)\s*/)
+          .map(function (s) { return s.trim(); })
+          .filter(Boolean);
+      }
+
       function formatSingleHoursRuleRu(rule) {
         let s = rule.trim();
         if (!s) return "";
         if (/^24\s*\/\s*7$/i.test(s)) return "Круглосуточно (24/7)";
 
-        // Replace day/month/holiday abbreviations (case-insensitive word boundaries)
-        s = s.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/gi, function (m) {
-          return OSM_TOKEN_RU[m.toLowerCase()] || m;
+        // Strip wrapping quotes on OSM comment rules like "Bäckerei ab 07:00"
+        s = s.replace(/^["'«»„“]+|["'«»„“]+$/g, "").trim();
+        // Clean inline quotes inside a rule: Mo-Fr 09:00-18:00 "comment" -> Mo-Fr 09:00-18:00 (comment)
+        s = s.replace(/"([^"]+)"/g, "($1)");
+
+        // Translate German / Dutch / English free-text phrases first
+        for (let i = 0; i < HOURS_PHRASES_RU.length; i++) {
+          s = s.replace(HOURS_PHRASES_RU[i][0], HOURS_PHRASES_RU[i][1]);
+        }
+
+        // Replace short OSM day/month/holiday abbreviations (iOS-safe, handles umlauts)
+        s = s.replace(/(^|[^A-Za-zÄÖÜäöüß])(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, function (_, pre, tok) {
+          return pre + (OSM_TOKEN_RU[tok.toLowerCase()] || tok);
         });
 
-        // Replace common English phrases
-        s = s.replace(/\bby appointment\b/gi, "по записи");
-        s = s.replace(/\bsunrise\b/gi, "рассвет");
-        s = s.replace(/\bsunset\b/gi, "закат");
-        s = s.replace(/\bopen\b/gi, "открыто");
-        s = s.replace(/\b(off|closed)\b/gi, "выходной");
+        // Replace remaining English OSM keywords
+        s = s.replace(/(^|[^A-Za-zÄÖÜäöüß])sunrise(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "$1рассвет");
+        s = s.replace(/(^|[^A-Za-zÄÖÜäöüß])sunset(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "$1закат");
+        s = s.replace(/(^|[^A-Za-zÄÖÜäöüß])open(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "$1открыто");
+        s = s.replace(/(^|[^A-Za-zÄÖÜäöüß])(off|closed)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "$1выходной");
 
-        // Clean punctuation spacing: "Чт,Пт" -> "Чт, Пт", "13:00,14:30" -> "13:00, 14:30"
+        // Clean punctuation & spaces
+        s = s.replace(/\s+/g, " ").trim();
+        s = s.replace(/\s+,/g, ",");
         s = s.replace(/,(?=\S)/g, ", ");
-        // Replace hyphen in ranges like "Пн-Пт" or "09:00-18:00" with en-dash
         s = s.replace(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/g, "$1–$2");
         s = s.replace(/(Пн|Вт|Ср|Чт|Пт|Сб|Вс|Янв|Фев|Мар|Апр|Май|Июн|Июл|Авг|Сен|Окт|Ноя|Дек)\s*-\s*(Пн|Вт|Ср|Чт|Пт|Сб|Вс|Янв|Фев|Мар|Апр|Май|Июн|Июл|Авг|Сен|Окт|Ноя|Дек)/g, "$1–$2");
-        // Make "Праздники выходной" read naturally as "Праздники: выходной"
         s = s.replace(/Праздники\s+выходной/g, "Праздники: выходной");
         s = s.replace(/,\s*Праздники/g, ", праздники");
         return s;
@@ -2587,8 +2671,7 @@
         const str = String(rawStr).trim();
         if (!str) return "";
         if (/^24\s*\/\s*7$/i.test(str)) return "Круглосуточно (24/7)";
-        return str
-          .split(";")
+        return splitOpeningHoursRules(str)
           .map(formatSingleHoursRuleRu)
           .filter(Boolean)
           .join(" • ");
@@ -2599,8 +2682,7 @@
         const str = String(rawStr).trim();
         if (!str) return [];
         if (/^24\s*\/\s*7$/i.test(str)) return ["Круглосуточно (24/7)"];
-        return str
-          .split(";")
+        return splitOpeningHoursRules(str)
           .map(formatSingleHoursRuleRu)
           .filter(Boolean);
       }
@@ -2647,7 +2729,7 @@
         const today = now.getDay();
         const nowMin = now.getHours() * 60 + now.getMinutes();
 
-        const rules = str.split(";").map(function (s) { return s.trim(); }).filter(Boolean);
+        const rules = splitOpeningHoursRules(str);
         let matchedAnyRule = false;
         let result = null;
 
@@ -3428,7 +3510,15 @@
         let productsHtml = "";
         if (hasSplitProducts) {
           const confSet = new Set(p.products_confirmed || []);
-          const siteList = (p.products_from_site || []).filter(function (k) { return !confSet.has(k); });
+          const rawInfSet = new Set(p.products_inferred || []);
+          // Support both enricher v1.2 (products_from_site) and v1.1 (extra items in products_l2)
+          const siteList = [];
+          (p.products_from_site || []).forEach(function (k) {
+            if (!confSet.has(k) && siteList.indexOf(k) === -1) siteList.push(k);
+          });
+          (p.products_l2 || []).forEach(function (k) {
+            if (!confSet.has(k) && !rawInfSet.has(k) && siteList.indexOf(k) === -1) siteList.push(k);
+          });
           const siteSet = new Set(siteList);
           const infList = (p.products_inferred || []).filter(function (k) { return !confSet.has(k) && !siteSet.has(k); });
           const confirmedTags = (p.products_confirmed || []).map(function (k) {
@@ -3768,6 +3858,112 @@
         }
       }
 
+      const RU_CITY_EXONYMS = {
+        "ахен": "Aachen",
+        "мюнстер": "Münster",
+        "мюнхен": "München",
+        "кёльн": "Köln",
+        "кельн": "Köln",
+        "дюссельдорф": "Düsseldorf",
+        "дортмунд": "Dortmund",
+        "эссен": "Essen",
+        "бохум": "Bochum",
+        "бонн": "Bonn",
+        "дюрен": "Düren",
+        "дюльмен": "Dülmen",
+        "людингхаузен": "Lüdinghausen",
+        "косфельд": "Coesfeld",
+        "ноттульн": "Nottuln",
+        "люнен": "Lünen",
+        "зенден": "Senden",
+        "аурих": "Aurich",
+        "клеве": "Kleve",
+        "валкенбюрг": "Valkenburg",
+        "валькенбург": "Valkenburg",
+        "маастрихт": "Maastricht",
+        "энсхеде": "Enschede",
+        "эйндховен": "Eindhoven",
+        "тилбург": "Tilburg",
+        "бреда": "Breda",
+        "венло": "Venlo",
+        "рурмонд": "Roermond",
+        "херлен": "Heerlen",
+        "антверпен": "Antwerpen",
+        "гент": "Gent",
+        "брюгге": "Brugge",
+        "брюссель": "Brussel",
+        "лёвен": "Leuven",
+        "левен": "Leuven",
+        "хасселт": "Hasselt",
+        "аугсбург": "Augsburg",
+        "нюрнберг": "Nürnberg",
+        "регенсбург": "Regensburg",
+        "пассау": "Passau",
+        "росенхайм": "Rosenheim",
+        "розенхайм": "Rosenheim",
+        "гармиш": "Garmisch-Partenkirchen",
+        "вена": "Wien",
+        "цюрих": "Zürich",
+        "базель": "Basel",
+        "женева": "Genève",
+        "прага": "Praha",
+        "либерец": "Liberec",
+        "люксембург": "Luxembourg"
+      };
+
+      function transliterateRuToEuropean(input, germanStyle) {
+        let s = input.trim().toLowerCase();
+        if (RU_CITY_EXONYMS[s]) return RU_CITY_EXONYMS[s];
+
+        if (germanStyle) {
+          s = s.replace(/(^|[\s\-])з(?=[аеёиоуыэюя])/g, "$1s");
+          s = s.replace(/ш(?=[тп])/g, "s");
+          s = s.replace(/ай/g, "ei");
+          s = s.replace(/ой/g, "eu");
+          s = s.replace(/ау/g, "au");
+          s = s.replace(/хен(?=$|[\s\-])/g, "chen");
+          s = s.replace(/хаузен(?=$|[\s\-])/g, "hausen");
+          s = s.replace(/бург(?=$|[\s\-])/g, "burg");
+          s = s.replace(/берг(?=$|[\s\-])/g, "berg");
+          s = s.replace(/фельд(?=$|[\s\-])/g, "feld");
+          s = s.replace(/дорф(?=$|[\s\-])/g, "dorf");
+          s = s.replace(/штадт(?=$|[\s\-])/g, "stadt");
+          s = s.replace(/кирхен(?=$|[\s\-])/g, "kirchen");
+          s = s.replace(/брюк(?=$|[\s\-])/g, "brück");
+        }
+
+        const map = germanStyle
+          ? {
+              "а": "a", "б": "b", "в": "w", "г": "g", "д": "d", "е": "e", "ё": "ö",
+              "ж": "sch", "з": "s", "и": "i", "й": "j", "к": "k", "л": "l", "м": "m",
+              "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u",
+              "ф": "f", "х": "h", "ц": "z", "ч": "tsch", "ш": "sch", "щ": "sch",
+              "ъ": "", "ы": "y", "ь": "", "э": "e", "ю": "ü", "я": "ja"
+            }
+          : {
+              "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "e",
+              "ж": "zh", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m",
+              "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u",
+              "ф": "f", "х": "h", "ц": "c", "ч": "ch", "ш": "sh", "щ": "sch",
+              "ъ": "", "ы": "y", "ь": "", "э": "e", "ю": "u", "я": "a"
+            };
+
+        let out = "";
+        for (let i = 0; i < s.length; i++) {
+          const ch = s[i];
+          out += (map[ch] !== undefined) ? map[ch] : ch;
+        }
+        return out;
+      }
+
+      function getActiveCountrySet() {
+        const set = new Set(["DE", "NL", "BE"]);
+        for (let i = 0; i < allPoints.length; i++) {
+          if (allPoints[i].country) set.add(String(allPoints[i].country).toUpperCase());
+        }
+        return set;
+      }
+
       function formatPhotonPlace(feat) {
         const props = feat.properties || {};
         const coords = (feat.geometry && feat.geometry.coordinates) || [];
@@ -3779,6 +3975,7 @@
         const mainName = props.name || props.city || props.town || props.village || props.postcode || "";
         if (!mainName) return null;
 
+        const cc = String(props.countrycode || "").toUpperCase();
         const cityPart = (props.city && props.city !== mainName) ? props.city : "";
         const subParts = [props.postcode, cityPart, props.state, props.country].filter(Boolean);
         const uniqSub = [];
@@ -3791,6 +3988,8 @@
           title: mainName,
           sub: uniqSub.join(" • "),
           shortName: shortName,
+          countrycode: cc,
+          osmType: props.type || "",
           lat: lat,
           lon: lon
         };
@@ -3839,35 +4038,66 @@
         photonAbortCtrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
 
         const ref = userLocation || (function () { const c = map.getCenter(); return { lat: c.lat, lon: c.lng }; })();
-        const url =
-          PHOTON_URL +
-          "?q=" + encodeURIComponent(q) +
-          "&limit=6&lang=default" +
-          "&lat=" + ref.lat.toFixed(4) +
-          "&lon=" + ref.lon.toFixed(4) +
-          "&bbox=-11,35,32,71";
+        const isCyrillic = /[а-яё]/i.test(q);
+        const queryVariants = [];
+
+        if (isCyrillic) {
+          const deTr = transliterateRuToEuropean(q, true);
+          const latTr = transliterateRuToEuropean(q, false);
+          if (deTr) queryVariants.push(deTr);
+          if (latTr && latTr.toLowerCase() !== deTr.toLowerCase()) queryVariants.push(latTr);
+          queryVariants.push(q);
+        } else {
+          queryVariants.push(q);
+        }
 
         const fetchOpts = photonAbortCtrl ? { signal: photonAbortCtrl.signal } : {};
-        fetch(url, fetchOpts)
-          .then(function (resp) {
-            if (!resp.ok) throw new Error("HTTP " + resp.status);
-            return resp.json();
-          })
-          .then(function (data) {
+        const reqs = queryVariants.map(function (qv) {
+          const url =
+            PHOTON_URL +
+            "?q=" + encodeURIComponent(qv) +
+            "&limit=6&lang=default" +
+            "&lat=" + ref.lat.toFixed(4) +
+            "&lon=" + ref.lon.toFixed(4) +
+            "&bbox=-11,35,32,71";
+          return fetch(url, fetchOpts)
+            .then(function (resp) { return resp.ok ? resp.json() : { features: [] }; })
+            .catch(function () { return { features: [] }; });
+        });
+
+        Promise.all(reqs)
+          .then(function (responses) {
             if (searchInput.value.trim() !== q) return;
-            const feats = (data && data.features) || [];
+
+            const activeCountries = getActiveCountrySet();
             const seen = new Set();
-            const places = [];
-            for (let i = 0; i < feats.length; i++) {
-              const pl = formatPhotonPlace(feats[i]);
-              if (!pl) continue;
-              const dedKey = (pl.title + "|" + pl.sub).toLowerCase();
-              if (seen.has(dedKey)) continue;
-              seen.add(dedKey);
-              places.push(pl);
-              if (places.length >= 5) break;
-            }
+            const candidates = [];
+
+            responses.forEach(function (data, variantIdx) {
+              const feats = (data && data.features) || [];
+              for (let i = 0; i < feats.length; i++) {
+                const pl = formatPhotonPlace(feats[i]);
+                if (!pl) continue;
+                const dedKey = (pl.title + "|" + pl.countrycode + "|" + Math.round(pl.lat * 20) + "|" + Math.round(pl.lon * 20)).toLowerCase();
+                if (seen.has(dedKey)) continue;
+                seen.add(dedKey);
+
+                let score = 0;
+                if (activeCountries.has(pl.countrycode)) score += 100;
+                if (pl.osmType === "city" || pl.osmType === "town" || pl.osmType === "municipality" || pl.osmType === "village") score += 25;
+                if (variantIdx === 0) score += 20;
+                const distKm = haversineKm(ref.lat, ref.lon, pl.lat, pl.lon);
+                score -= Math.min(60, distKm / 20);
+
+                pl._score = score;
+                candidates.push(pl);
+              }
+            });
+
+            candidates.sort(function (a, b) { return b._score - a._score; });
+            const places = candidates.slice(0, 5);
             lastPhotonResults = places;
+
             if (autoPickFirst && places.length > 0) {
               selectSearchPlace(places[0]);
             } else {
