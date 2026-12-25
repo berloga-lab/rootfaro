@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline
-- Exact country-bounded Overpass queries (prevents cross-border leakage e.g. NL <-> DE)
-- Multi-mirror Overpass failover with exponential backoff
-- Quality filtering: quarantines ghost craft producers without contacts/hours & retail chains
-- Blacklist support: data/manual/exclude.json
-- Layer 2 merge: data/manual/points.json
-- Meaningful Russian fallback names (replaces generic "Farm Shop")
-- Extracts organic, seasonal, self_service, own_production, payments, and valid photo URLs
+RootFaro OSM Data Scraper & Quality Pipeline (v2.1)
+- Fast country-bounded Overpass queries (single area.c intersection on bbox result)
+- Strict European ISO country validation (prevents silent cross-border leakage)
+- Multi-mirror Overpass failover with per-region deadline and mirror timing logs
+- Accurate 24/7 detection (distinguishes confirmed 24/7 vs daytime vending machines)
+- Confirmed vs inferred product extraction + per-point data_quality score
+- Spatial-hash O(N) deduplication & careful manual merge (stable MD5 IDs, non-empty updates)
+- Compact JSON output for data/all_points.json + --dry-run / --max-regions CLI flags
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -21,7 +22,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -45,28 +46,47 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.0 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/2.1 (+https://github.com/berloga-lab/rootfaro)"
+OVERPASS_QUERY_TIMEOUT = 85
+HTTP_TIMEOUT = 90
+REGION_DEADLINE_SEC = 240
 
-# Valid 2-letter ISO country codes for Overpass area filtering
-VALID_ISO_COUNTRIES = {
-    "DE", "NL", "BE", "LU", "FR", "AT", "CH", "IT", "ES", "PT",
-    "PL", "CZ", "SK", "DK", "SE", "NO", "FI", "GB", "IE", "HR", "SI", "HU",
+# Country code aliases -> ISO 3166-1 alpha-2
+COUNTRY_ALIASES = {
+    "UK": "GB",
+    "EL": "GR",
 }
 
-# Retail chains / non-farm stopwords
+# Full European ISO 3166-1 alpha-2 coverage for Overpass area filtering
+VALID_ISO_COUNTRIES = {
+    "AD", "AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ",
+    "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU",
+    "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME",
+    "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "SE", "SI",
+    "SK", "SM", "UA", "VA", "XK",
+}
+
+# Substring stopwords (safe multi-character retail/non-farm chains)
 CHAIN_STOPWORDS = [
     "rewe", "edeka", "aldi", "lidl", "netto", "penny", "kaufland", "marktkauf",
     "real,-", "hit markt", "globus", "dm-drogerie", "rossmann", "müller",
-    "albert heijn", "jumbo", "dirk van den broek", "hoogvliet", "spar ",
+    "albert heijn", "jumbo", "dirk van den broek", "hoogvliet",
     "plus supermarkt", "coop supermarkt", "dekamarkt", "vomar", "ekoplaza",
     "trinkgut", "getränke hoffmann", "dursty", "getränkemarkt", "getränkeland",
     "flaschenpost", "großhandel", "grosshandel", "metro cash", "selgros",
     "aral", "shell", "esso", "totalenergies", "jet tankstelle", "star tankstelle",
     "bft tankstelle", "avd tankstelle", "tankstelle", "tankshop",
-    "selecta", "kiosk ", "späti", "trinkhalle", "tabak", "shisha", "vape",
-    "cbd ", "cannabis", "snackautomat", "süßigkeitenautomat", "zigaretten",
+    "selecta", "späti", "trinkhalle", "tabak", "shisha", "vape",
+    "cannabis", "snackautomat", "süßigkeitenautomat", "zigaretten",
     "burger king", "mcdonald", "subway", "starbucks", "backwerk", "kamps",
+    "famila", "combi-markt", "markant markt",
 ]
+
+# Short stopwords requiring strict word boundaries (e.g. "spar" must NOT match "spargel")
+CHAIN_WORD_STOPWORDS_RE = re.compile(
+    r"(?<![a-zäöüß])(spar|kiosk|cbd)(?![a-zäöüß])",
+    re.I,
+)
 
 # Non-agricultural vending values to reject
 BAD_VENDING_TOKENS = {
@@ -92,7 +112,7 @@ DISUSED_PREFIXES = (
     "disused:", "abandoned:", "was:", "demolished:", "removed:", "razed:",
 )
 
-# Product keyword mapping -> (L1, L2)
+# Product keyword mapping -> (L1, L2) (also imported by enricher.py)
 PRODUCT_RULES: list[tuple[list[str], str, str]] = [
     # Dairy & Eggs
     (["rohmilch", "raw_milk", "raw milk", "rauwe melk", "milchtankstelle", "melktap"], "dairy_eggs", "raw_milk"),
@@ -175,6 +195,9 @@ L2_RU_SHORT = {
     "juice": "Сок",
 }
 
+EXPLICIT_247_RE = re.compile(r"24\s*/\s*7|00:00\s*-\s*24:00", re.I)
+TEXT_247_RE = re.compile(r"24\s*/\s*7|rund um die uhr|24\s*stunden|24\s*uur", re.I)
+
 
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -189,6 +212,17 @@ def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return r * 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
 
 
+def normalize_country_code(raw_country: str, rid: str) -> str:
+    code = raw_country.strip().upper()
+    code = COUNTRY_ALIASES.get(code, code)
+    if code not in VALID_ISO_COUNTRIES:
+        raise ValueError(
+            f"Неподдерживаемый ISO-код страны '{raw_country}' для региона '{rid}'. "
+            f"Добавьте код в VALID_ISO_COUNTRIES или исправьте regions.json."
+        )
+    return code
+
+
 def load_regions() -> list[dict[str, Any]]:
     raw = json.loads(REGIONS_FILE.read_text(encoding="utf-8"))
     items = raw if isinstance(raw, list) else raw.get("regions", [])
@@ -197,7 +231,9 @@ def load_regions() -> list[dict[str, Any]]:
         if not isinstance(r, dict) or not r.get("id"):
             continue
         rid = str(r["id"]).strip()
-        country = str(r.get("country") or rid.split("-")[0]).strip().upper()
+        raw_country = str(r.get("country") or rid.split("-")[0])
+        country = normalize_country_code(raw_country, rid)
+
         bbox_raw = r.get("bbox")
         if isinstance(bbox_raw, dict):
             bbox = [
@@ -213,6 +249,10 @@ def load_regions() -> list[dict[str, Any]]:
         else:
             raise ValueError(f"Некорректный bbox для региона {rid}: {bbox_raw}")
 
+        s, w, n, e = bbox
+        if not (-90 <= s < n <= 90 and -180 <= w < e <= 180):
+            raise ValueError(f"Инвертированный или некорректный bbox для региона {rid}: {bbox}")
+
         normalized.append({
             "id": rid,
             "name": str(r.get("name") or rid),
@@ -224,7 +264,7 @@ def load_regions() -> list[dict[str, Any]]:
 
 
 def normalize_exclude_tokens(entry: Any) -> set[str]:
-    """Extract normalized ID variants so 5188799506, node/5188799506, osm-node-5188799506 all match."""
+    """Extract normalized ID variants so 5188799506, node/5188799506, osm-node-5188799506, osm.org/node/... all match."""
     val = entry.get("id") if isinstance(entry, dict) else entry
     if val is None:
         return set()
@@ -232,8 +272,7 @@ def normalize_exclude_tokens(entry: Any) -> set[str]:
     if not s:
         return set()
     tokens = {s}
-    # Extract OSM URL if someone pasted openstreetmap.org/node/5188799506
-    url_m = re.search(r"openstreetmap\.org/(node|way|relation)/(\d+)", s)
+    url_m = re.search(r"(?:openstreetmap\.org|osm\.org)/(node|way|relation)/(\d+)", s)
     if url_m:
         t, num = url_m.group(1), url_m.group(2)
         tokens.update({f"osm-{t}-{num}", f"{t}/{num}", num})
@@ -277,70 +316,92 @@ def load_manual_points() -> list[dict[str, Any]]:
             continue
         if p.get("status") == "disabled" or p.get("enabled") is False:
             continue
-        if isinstance(p.get("lat"), (int, float)) and isinstance(p.get("lon"), (int, float)):
+        lat, lon = p.get("lat"), p.get("lon")
+        if (
+            isinstance(lat, (int, float))
+            and isinstance(lon, (int, float))
+            and -90.0 <= float(lat) <= 90.0
+            and -180.0 <= float(lon) <= 180.0
+        ):
             p.setdefault("source", "manual")
             valid.append(p)
     return valid
 
 
 def build_overpass_query(region: dict[str, Any]) -> str:
+    """
+    Fast two-step Overpass query:
+    1. Fetch candidate objects by bbox into .raw
+    2. Intersect .raw with country polygon (area.c) ONCE at the end
+    This drastically reduces Overpass CPU/timeout load in dense regions like Flanders.
+    """
     s, w, n, e = region["bbox"]
     bbox_str = f"{s},{w},{n},{e}"
-    country = region["country"].upper()
-
-    if country in VALID_ISO_COUNTRIES:
-        area_def = f'area["ISO3166-1"="{country}"]["admin_level"="2"]->.c;\n'
-        loc = f"(area.c)({bbox_str})"
-    else:
-        area_def = ""
-        loc = f"({bbox_str})"
+    country = normalize_country_code(region["country"], region["id"])
 
     return (
-        "[out:json][timeout:110];\n"
-        f"{area_def}"
+        f"[out:json][timeout:{OVERPASS_QUERY_TIMEOUT}];\n"
+        f'area["ISO3166-1"="{country}"]["admin_level"="2"]->.c;\n'
         "(\n"
-        f'  nwr["shop"="farm"]{loc};\n'
-        f'  nwr["farm_shop"="yes"]{loc};\n'
-        f'  nwr["shop"="honey"]{loc};\n'
-        f'  nwr["craft"~"^(brewery|winery|distillery|beekeeper|cider|oil_mill|cheese|dairy)$"]{loc};\n'
-        f'  nwr["amenity"="vending_machine"]["vending"~"milk|egg|food|cheese|meat|sausage|potato|vegetable|fruit|apple|strawberr|berr|asparagus|honey|bread|ice_cream|dairy|butter|farm|regional|juice|wine|cider|bbq|grill",i]{loc};\n'
-        f'  nwr["amenity"="vending_machine"]["name"~"milch|melk|eier|kartoffel|hof|boerderij|regiomat|frische|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer",i]{loc};\n'
-        f'  nwr["building"="farm"]["produce"]{loc};\n'
-        f'  nwr["place"="farm"]["produce"]{loc};\n'
-        f'  nwr["landuse"="farmyard"]["produce"]{loc};\n'
-        ");\n"
+        f'  nwr["shop"="farm"]({bbox_str});\n'
+        f'  nwr["farm_shop"="yes"]({bbox_str});\n'
+        f'  nwr["shop"="honey"]({bbox_str});\n'
+        f'  nwr["craft"~"^(brewery|winery|distillery|beekeeper|cider|oil_mill|cheese|dairy)$"]({bbox_str});\n'
+        f'  nwr["amenity"="vending_machine"]["vending"~"milk|egg|food|cheese|meat|sausage|potato|vegetable|fruit|apple|strawberr|berr|asparagus|honey|bread|ice_cream|dairy|butter|farm|regional|juice|wine|cider|bbq|grill",i]({bbox_str});\n'
+        f'  nwr["amenity"="vending_machine"]["name"~"milch|melk|eier|kartoffel|hof|boerderij|regiomat|frische|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer",i]({bbox_str});\n'
+        f'  nwr["building"="farm"]["produce"]({bbox_str});\n'
+        f'  nwr["place"="farm"]["produce"]({bbox_str});\n'
+        f'  nwr["landuse"="farmyard"]["produce"]({bbox_str});\n'
+        ")->.raw;\n"
+        "nwr.raw(area.c);\n"
         "out center tags;\n"
     )
 
 
-def fetch_overpass(query: str) -> dict[str, Any]:
+def fetch_overpass(query: str, deadline_sec: int = REGION_DEADLINE_SEC) -> dict[str, Any]:
     data = urllib.parse.urlencode({"data": query}).encode("utf-8")
     last_err: Exception | None = None
+    deadline = time.monotonic() + deadline_sec
 
     for mirror in OVERPASS_MIRRORS:
         for attempt in (1, 2):
+            remaining = deadline - time.monotonic()
+            if remaining <= 5:
+                raise RuntimeError(f"Истёк лимит времени региона ({deadline_sec}с). Последняя ошибка: {last_err}")
+
+            t0 = time.monotonic()
             try:
                 req = urllib.request.Request(
                     mirror,
                     data=data,
-                    headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+                    headers={
+                        "User-Agent": USER_AGENT,
+                        "Accept": "application/json",
+                        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                    },
                     method="POST",
                 )
-                with urllib.request.urlopen(req, timeout=120) as resp:
+                req_timeout = min(HTTP_TIMEOUT, max(15, int(remaining)))
+                with urllib.request.urlopen(req, timeout=req_timeout) as resp:
                     body = resp.read().decode("utf-8", errors="replace")
                     parsed = json.loads(body)
-                    # Пустой или оборванный ответ считаем сбоем зеркала
-                    remark = str(parsed.get("remark", ""))
-                    if "runtime error" in remark:
+
+                    if "elements" not in parsed:
+                        raise RuntimeError("Overpass: ответ не содержит ключ elements")
+
+                    remark = str(parsed.get("remark", "")).strip()
+                    if remark and ("runtime error" in remark.lower() or "timed out" in remark.lower() or not parsed["elements"]):
                         raise RuntimeError(f"Overpass: {remark}")
-                    if not parsed.get("elements"):
-                        raise RuntimeError("Overpass вернул пустой ответ")
+
+                    elapsed = time.monotonic() - t0
+                    print(f"  [ok] {mirror} ответил за {elapsed:.1f}с", flush=True)
                     return parsed
             except Exception as exc:
                 last_err = exc
-                pause = 5 * attempt
+                pause = min(5 * attempt, max(1, int(deadline - time.monotonic() - 5)))
                 print(f"  [!] Ошибка {mirror} (попытка {attempt}): {exc}. Пауза {pause}с...", flush=True)
-                time.sleep(pause)
+                if time.monotonic() + pause < deadline:
+                    time.sleep(pause)
 
     raise RuntimeError(f"Все зеркала Overpass недоступны. Последняя ошибка: {last_err}")
 
@@ -351,9 +412,13 @@ def clean_url(url: str | None) -> str | None:
     u = url.strip()
     if not u:
         return None
-    if not re.match(r"^https?://", u, re.I):
-        u = "https://" + u
-    return u
+    if re.match(r"^[a-z][a-z0-9+.-]*://", u, re.I):
+        if not re.match(r"^https?://", u, re.I):
+            return None
+        return u
+    if re.match(r"^(javascript|mailto|tel|data):", u, re.I):
+        return None
+    return "https://" + u
 
 
 def clean_photo_url(val: str | None) -> str | None:
@@ -369,16 +434,17 @@ def has_disused_tag(tags: dict[str, str]) -> bool:
     for k in tags:
         if k.startswith(DISUSED_PREFIXES):
             return True
-    if tags.get("shop") in ("vacant", "no") or tags.get("abandoned") == "yes" or tags.get("disused") == "yes":
+    if tags.get("shop", "").lower() == "vacant":
+        return True
+    if tags.get("abandoned", "").lower() == "yes" or tags.get("disused", "").lower() == "yes":
         return True
     return False
 
 
 def matches_chain_stopword(tags: dict[str, str]) -> bool:
-    shop = (tags.get("shop") or "").lower()
+    shop = tags.get("shop", "").lower()
     if shop in ("supermarket", "convenience", "beverages", "alcohol", "kiosk", "tobacco", "fuel", "department_store", "wholesale"):
-        # Allow only if explicitly marked as farm shop or farm vending
-        if tags.get("farm_shop") != "yes" and tags.get("amenity") != "vending_machine":
+        if tags.get("farm_shop", "").lower() != "yes" and tags.get("amenity", "").lower() != "vending_machine":
             return True
 
     haystack = " ".join([
@@ -391,73 +457,62 @@ def matches_chain_stopword(tags: dict[str, str]) -> bool:
     for sw in CHAIN_STOPWORDS:
         if sw in haystack:
             return True
+    if CHAIN_WORD_STOPWORDS_RE.search(haystack):
+        return True
+    return False
+
+
+def _token_matches_good_vending(token: str) -> bool:
+    for g in GOOD_VENDING_TOKENS:
+        if token == g or token.startswith(g + "_") or token.endswith("_" + g):
+            return True
     return False
 
 
 def is_valid_vending(tags: dict[str, str]) -> bool:
-    if tags.get("amenity") != "vending_machine":
+    if tags.get("amenity", "").lower() != "vending_machine":
         return True
-    vending_raw = (tags.get("vending") or "").lower()
+    vending_raw = tags.get("vending", "").lower()
     tokens = {t.strip() for t in re.split(r"[;,\s]+", vending_raw) if t.strip()}
     name_blob = " ".join([
         tags.get("name", ""),
-        tags.get("description", ""),
+        tags.get("brand", ""),
         tags.get("operator", ""),
+        tags.get("description", ""),
         tags.get("produce", ""),
     ]).lower()
 
-    # Reject obvious non-farm vending machines unless they explicitly contain good farm tokens
-    has_good = any(any(g in t for g in GOOD_VENDING_TOKENS) for t in tokens)
+    has_good = any(_token_matches_good_vending(t) for t in tokens)
     has_farm_name = bool(re.search(
-        r"milch|melk|eier|kartoffel|hof|boerderij|regiomat|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer|apfel|gemüse|obst|rohmilch",
+        r"milch|melk|eier|kartoffel|hof|boerderij|regiomat|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer|apfel|gemüse|obst|rohmilch|brood|boer",
         name_blob,
     ))
 
     if tokens and tokens.issubset(BAD_VENDING_TOKENS) and not has_farm_name:
         return False
 
-    # Generic "food" or "drinks" vending machine without farm cues -> check if it's just a city snack machine
     if tokens == {"drinks"} and not has_farm_name:
         return False
     if tokens in ({"food"}, {"food", "drinks"}, {"drinks", "food"}) and not has_farm_name:
-        # Keep only if brand/operator mentions a farm or Regiomat/Hof
-        if not re.search(r"hof|farm|boer|land|regiomat|metzg|fleisch|bauern|milch|eier|imker", name_blob):
+        if not re.search(r"hof|farm|boer|land|regiomat|metzg|fleisch|bauern|milch|eier|imker|bakker|brood", name_blob):
             return False
 
     return has_good or has_farm_name
 
 
-def extract_products(tags: dict[str, str]) -> tuple[list[str], list[str]]:
-    blob_parts = [
-        tags.get("produce", ""),
-        tags.get("product", ""),
-        tags.get("vending", ""),
-        tags.get("craft", ""),
-        tags.get("shop", ""),
-        tags.get("food", ""),
-        tags.get("drink", ""),
-        tags.get("name", ""),
-        tags.get("description", ""),
-        tags.get("note", ""),
-    ]
-    # Also include drink:*=yes / produce:*=yes style tags
-    for k, v in tags.items():
-        if v and v.lower() in ("yes", "only") and (k.startswith("drink:") or k.startswith("produce:") or k.startswith("vending:")):
-            blob_parts.append(k.split(":", 1)[1])
-
-    blob = " " + " ".join(blob_parts).lower() + " "
-
+def _match_rules_on_blob(blob: str) -> tuple[list[str], list[str]]:
     l1_set: list[str] = []
     l2_set: list[str] = []
+    padded = " " + blob.lower() + " "
 
     for keywords, l1, l2 in PRODUCT_RULES:
         matched = False
         for kw in keywords:
             if len(kw) <= 3:
-                if re.search(rf"(?<![a-zäöüß]){re.escape(kw)}(?![a-zäöüß])", blob):
+                if re.search(rf"(?<![a-zäöüß]){re.escape(kw)}(?![a-zäöüß])", padded):
                     matched = True
                     break
-            elif kw in blob:
+            elif kw in padded:
                 matched = True
                 break
         if matched:
@@ -466,14 +521,65 @@ def extract_products(tags: dict[str, str]) -> tuple[list[str], list[str]]:
             if l2 not in l2_set:
                 l2_set.append(l2)
 
-    # Specific tag boosts
-    if tags.get("shop") == "honey" or tags.get("craft") == "beekeeper":
-        if "honey_pantry" not in l1_set:
-            l1_set.append("honey_pantry")
-        if "honey" not in l2_set:
-            l2_set.append("honey")
-
     return l1_set, l2_set
+
+
+def extract_products_detailed(tags: dict[str, str]) -> dict[str, list[str]]:
+    """
+    Separate confirmed products (from structured OSM tags) from inferred products
+    (matched by keywords in name/description/note), while providing combined L1/L2 lists.
+    """
+    structured_parts = [
+        tags.get("produce", ""),
+        tags.get("product", ""),
+        tags.get("vending", ""),
+        tags.get("craft", ""),
+        tags.get("shop", ""),
+        tags.get("food", ""),
+        tags.get("drink", ""),
+    ]
+    for k, v in tags.items():
+        if v.lower() in ("yes", "only") and (k.startswith("drink:") or k.startswith("produce:") or k.startswith("vending:")):
+            structured_parts.append(k.split(":", 1)[1])
+
+    inferred_parts = [
+        tags.get("name", ""),
+        tags.get("description", ""),
+        tags.get("note", ""),
+    ]
+
+    conf_l1, conf_l2 = _match_rules_on_blob(" ".join(structured_parts))
+    inf_l1, inf_l2 = _match_rules_on_blob(" ".join(inferred_parts))
+
+    if tags.get("shop", "").lower() == "honey" or tags.get("craft", "").lower() == "beekeeper":
+        if "honey_pantry" not in conf_l1:
+            conf_l1.append("honey_pantry")
+        if "honey" not in conf_l2:
+            conf_l2.append("honey")
+
+    all_l1 = list(conf_l1)
+    for k in inf_l1:
+        if k not in all_l1:
+            all_l1.append(k)
+
+    all_l2 = list(conf_l2)
+    only_inferred_l2: list[str] = []
+    for k in inf_l2:
+        if k not in all_l2:
+            all_l2.append(k)
+            only_inferred_l2.append(k)
+
+    return {
+        "products_l1": all_l1,
+        "products_l2": all_l2,
+        "confirmed_l2": conf_l2,
+        "inferred_l2": only_inferred_l2,
+    }
+
+
+def extract_products(tags: dict[str, str]) -> tuple[list[str], list[str]]:
+    res = extract_products_detailed(tags)
+    return res["products_l1"], res["products_l2"]
 
 
 def extract_payments(tags: dict[str, str]) -> list[str]:
@@ -515,34 +621,33 @@ def build_fallback_name(
     categories: list[str],
     products_l2: list[str],
     is_24_7: bool,
+    is_vending: bool,
 ) -> str:
-    # 1. Explicit name, operator, or brand
     for k in ("name", "official_name", "short_name"):
-        v = (tags.get(k) or "").strip()
+        v = tags.get(k, "").strip()
         if v and v.lower() not in ("farm shop", "hofladen", "vending machine", "automat"):
             return v
 
-    op = (tags.get("operator") or "").strip()
+    op = tags.get("operator", "").strip()
     if op and len(op) >= 3 and op.lower() not in ("private", "privat", "unknown"):
-        if "vending_247" in categories and "farm_shop" not in categories:
+        if is_vending and "farm_shop" not in categories:
             return f"Автомат • {op}"
         return op
 
-    # 2. Meaningful Russian fallback by category + product
     prod_names = [L2_RU_SHORT[k] for k in products_l2 if k in L2_RU_SHORT][:2]
     prod_suffix = f" • {', '.join(prod_names)}" if prod_names else ""
+    l2_set = set(products_l2)
 
-    if "vending_247" in categories and "farm_shop" not in categories:
-        if "raw_milk" in products_l2 or "milk" in products_l2:
-            if len(products_l2) == 1 or set(products_l2) <= {"milk", "raw_milk"}:
-                return "Молокомат 24/7" if is_24_7 else "Молокомат"
-        if products_l2 == ["eggs"]:
+    if is_vending and "farm_shop" not in categories:
+        if l2_set and l2_set <= {"milk", "raw_milk"}:
+            return "Молокомат 24/7" if is_24_7 else "Молокомат"
+        if l2_set == {"eggs"}:
             return "Автомат с яйцами 24/7" if is_24_7 else "Автомат с яйцами"
         return f"Фермерский автомат{prod_suffix}"
 
     if "producer" in categories and "farm_shop" not in categories:
-        craft = (tags.get("craft") or "").lower()
-        if craft == "beekeeper" or products_l2 == ["honey"]:
+        craft = tags.get("craft", "").lower()
+        if craft == "beekeeper" or l2_set == {"honey"}:
             return "Пасека • Мёд"
         if craft == "brewery":
             return "Крафтовая пивоварня"
@@ -554,12 +659,12 @@ def build_fallback_name(
             return "Сыроварня"
         return f"Фермерское производство{prod_suffix}"
 
-    if products_l2 == ["honey"]:
+    if l2_set == {"honey"}:
         return "Пасека • Мёд"
     if prod_suffix:
         return f"Фермерская лавка{prod_suffix}"
 
-    street = (tags.get("addr:street") or "").strip()
+    street = tags.get("addr:street", "").strip()
     if street:
         return f"Фермерская лавка ({street})"
     return "Фермерская лавка"
@@ -573,7 +678,8 @@ def normalize_osm_element(
     """Return (point_dict, quarantine_reason). If reason is None, point is active."""
     el_type = el.get("type", "node")
     el_id = el.get("id")
-    tags = el.get("tags") or {}
+    raw_tags = el.get("tags") or {}
+    tags: dict[str, str] = {str(k): str(v) for k, v in raw_tags.items() if v is not None}
 
     lat = el.get("lat")
     lon = el.get("lon")
@@ -587,7 +693,6 @@ def normalize_osm_element(
     point_id = f"osm-{el_type}-{el_id}"
     osm_url = f"https://www.openstreetmap.org/{el_type}/{el_id}"
 
-    # Check manual blacklist
     id_candidates = {point_id.lower(), f"{el_type}/{el_id}".lower(), str(el_id)}
     if id_candidates & exclude_ids:
         return {
@@ -625,47 +730,52 @@ def normalize_osm_element(
             "quarantine_reason": "non_farm_vending",
         }, "non_farm_vending"
 
-    # Cross-border safety check against explicit addr:country tag
-    addr_country = (tags.get("addr:country") or "").strip().upper()
+    addr_country = tags.get("addr:country", "").strip().upper()
+    addr_country = COUNTRY_ALIASES.get(addr_country, addr_country)
     if addr_country and len(addr_country) == 2 and addr_country != region["country"]:
         return None, "wrong_country_tag"
 
-    # Determine categories
     categories: list[str] = []
-    shop = (tags.get("shop") or "").lower()
-    craft = (tags.get("craft") or "").lower()
-    amenity = (tags.get("amenity") or "").lower()
+    shop = tags.get("shop", "").lower()
+    craft = tags.get("craft", "").lower()
+    amenity = tags.get("amenity", "").lower()
+    has_produce = tags.get("produce", "").strip().lower() not in ("", "no")
 
-    if shop in ("farm", "honey") or tags.get("farm_shop") == "yes" or (
-        (tags.get("building") == "farm" or tags.get("place") == "farm" or tags.get("landuse") == "farmyard")
-        and tags.get("produce")
+    if shop in ("farm", "honey") or tags.get("farm_shop", "").lower() == "yes" or (
+        (tags.get("building", "").lower() == "farm"
+         or tags.get("place", "").lower() == "farm"
+         or tags.get("landuse", "").lower() == "farmyard")
+        and has_produce
     ):
         categories.append("farm_shop")
 
     if craft in ("brewery", "winery", "distillery", "beekeeper", "cider", "oil_mill", "cheese", "dairy"):
         categories.append("producer")
 
-    oh_raw = (tags.get("opening_hours") or "").strip()
+    oh_raw = tags.get("opening_hours", "").strip()
     oh_self = (tags.get("opening_hours:self_service") or tags.get("opening_hours:vending") or "").strip()
-    is_24_7 = (
-        amenity == "vending_machine"
-        or bool(re.search(r"24\s*/\s*7|00:00\s*-\s*24:00", oh_raw, re.I))
-        or bool(re.search(r"24\s*/\s*7|00:00\s*-\s*24:00", oh_self, re.I))
-    )
-    if amenity == "vending_machine" or is_24_7:
-        if "vending_247" not in categories:
-            categories.append("vending_247")
+
+    has_247_hours = bool(EXPLICIT_247_RE.search(oh_raw)) or bool(EXPLICIT_247_RE.search(oh_self))
+    has_restricted_hours = bool(oh_raw) and not has_247_hours
+    text_247_blob = " ".join([tags.get("name", ""), tags.get("description", "")])
+    has_247_text = bool(TEXT_247_RE.search(text_247_blob))
+
+    is_24_7 = has_247_hours or (amenity == "vending_machine" and has_247_text and not has_restricted_hours)
+    is_vending = (amenity == "vending_machine") or bool(oh_self)
+
+    if is_24_7:
+        categories.append("vending_247")
+    elif amenity == "vending_machine":
+        categories.append("vending")
 
     if not categories:
         categories.append("farm_shop")
 
-    # Contacts & hours
     website = clean_url(tags.get("website") or tags.get("contact:website") or tags.get("url"))
     phone = (tags.get("phone") or tags.get("contact:phone") or "").strip() or None
     email = (tags.get("email") or tags.get("contact:email") or "").strip() or None
 
-    # Quality gate for craft/producer-only points: quarantine "ghost" entries without any contact or hours
-    if categories == ["producer"]:
+    if "producer" in categories and "farm_shop" not in categories and not is_24_7:
         if not website and not phone and not email and not oh_raw:
             return {
                 "id": point_id,
@@ -676,21 +786,29 @@ def normalize_osm_element(
                 "quarantine_reason": "producer_no_contacts_or_hours",
             }, "producer_no_contacts_or_hours"
 
-    # Products
-    products_l1, products_l2 = extract_products(tags)
+    prod_info = extract_products_detailed(tags)
+    products_l1 = prod_info["products_l1"]
+    products_l2 = prod_info["products_l2"]
+    confirmed_l2 = prod_info["confirmed_l2"]
+    inferred_l2 = prod_info["inferred_l2"]
+
     payments = extract_payments(tags)
 
-    # Address
-    street = (tags.get("addr:street") or "").strip()
-    housenumber = (tags.get("addr:housenumber") or "").strip()
-    postcode = (tags.get("addr:postcode") or "").strip()
-    city = (tags.get("addr:city") or tags.get("addr:village") or tags.get("addr:town") or tags.get("addr:hamlet") or "").strip()
+    street = tags.get("addr:street", "").strip()
+    housenumber = tags.get("addr:housenumber", "").strip()
+    postcode = tags.get("addr:postcode", "").strip()
+    city = (
+        tags.get("addr:city")
+        or tags.get("addr:village")
+        or tags.get("addr:town")
+        or tags.get("addr:hamlet")
+        or ""
+    ).strip()
 
     street_part = " ".join(x for x in (street, housenumber) if x)
     city_part = " ".join(x for x in (postcode, city) if x)
     formatted_addr = ", ".join(x for x in (street_part, city_part) if x) or None
 
-    # Extra rich attributes
     name_and_desc = " ".join([
         tags.get("name", ""),
         tags.get("description", ""),
@@ -699,12 +817,12 @@ def normalize_osm_element(
     ]).lower()
 
     organic = (
-        (tags.get("organic") or "").lower() in ("yes", "only")
-        or (tags.get("bio") or "").lower() == "yes"
+        tags.get("organic", "").lower() in ("yes", "only")
+        or tags.get("bio", "").lower() == "yes"
         or any(k in name_and_desc for k in ("bioland", "demeter", "naturland", "biohof", "bio-hof", "biologisch"))
     )
 
-    seasonal_tag = (tags.get("seasonal") or "").strip().lower()
+    seasonal_tag = tags.get("seasonal", "").strip().lower()
     seasonal = (
         (bool(seasonal_tag) and seasonal_tag != "no")
         or (bool(products_l2) and set(products_l2).issubset({"strawberries", "asparagus"}))
@@ -712,34 +830,43 @@ def normalize_osm_element(
     )
 
     self_service = (
-        (tags.get("self_service") or "").lower() in ("yes", "only")
+        tags.get("self_service", "").lower() in ("yes", "only")
         or "honesty_box" in payments
         or amenity == "vending_machine"
     )
 
     own_production = (
         "producer" in categories
-        or tags.get("farm") == "yes"
-        or tags.get("direct_sale") == "yes"
-        or bool(tags.get("produce"))
+        or tags.get("farm", "").lower() == "yes"
+        or tags.get("direct_sale", "").lower() == "yes"
+        or has_produce
     )
 
-    # Photos (only valid direct https image links)
     photos = []
     for img_key in ("image", "image:0"):
         purl = clean_photo_url(tags.get(img_key))
         if purl and purl not in photos:
             photos.append(purl)
 
-    # Amenities & notes
     amenities = {
-        "tasting": (tags.get("tasting") or "").lower() == "yes",
-        "tours": (tags.get("tourism") == "attraction" or (tags.get("guided_tours") or "").lower() == "yes"),
-        "parking": (tags.get("parking") or "").lower() in ("yes", "surface", "customers"),
+        "tasting": tags.get("tasting", "").lower() == "yes",
+        "tours": (tags.get("tourism", "").lower() == "attraction" or tags.get("guided_tours", "").lower() == "yes"),
+        "parking": tags.get("parking", "").lower() in ("yes", "surface", "customers"),
     }
     notes = (tags.get("description:ru") or tags.get("description") or "").strip() or None
 
-    name = build_fallback_name(tags, categories, products_l2, is_24_7)
+    name = build_fallback_name(tags, categories, products_l2, is_24_7, is_vending)
+
+    has_address = bool(formatted_addr)
+    has_hours = bool(oh_raw or oh_self)
+    has_contact = bool(website or phone)
+    has_confirmed_products = bool(confirmed_l2)
+    quality_score = (
+        (25 if has_address else 0)
+        + (25 if has_hours else 0)
+        + (25 if has_contact else 0)
+        + (25 if has_confirmed_products else (10 if products_l2 else 0))
+    )
 
     point: dict[str, Any] = {
         "id": point_id,
@@ -750,11 +877,14 @@ def normalize_osm_element(
         "country": region["country"],
         "categories": categories,
         "is_24_7": is_24_7,
+        "is_vending": is_vending,
         "products_l1": products_l1,
         "products_l2": products_l2,
+        "products_confirmed": confirmed_l2,
+        "products_inferred": inferred_l2,
         "hours": {
             "shop": oh_raw if ("farm_shop" in categories or "producer" in categories) and oh_raw else None,
-            "self_service": oh_self or (oh_raw if is_24_7 and oh_raw else None),
+            "self_service": oh_self or (oh_raw if is_vending and oh_raw else None),
             "raw": oh_raw or oh_self or None,
         },
         "payments": payments,
@@ -774,48 +904,19 @@ def normalize_osm_element(
         "seasonal": seasonal,
         "self_service": self_service,
         "own_production": own_production,
-        "preorder": (tags.get("reservation") or "").lower() in ("yes", "required"),
+        "preorder": tags.get("reservation", "").lower() in ("yes", "required"),
         "photos": photos,
+        "data_quality": {
+            "score": quality_score,
+            "has_address": has_address,
+            "has_hours": has_hours,
+            "has_contact": has_contact,
+            "has_confirmed_products": has_confirmed_products,
+        },
         "source": "osm",
         "osm_url": osm_url,
     }
     return point, None
-
-
-def dedupe_points(points: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Deduplicate by exact ID first, then by close proximity (<35m) with same/similar name."""
-    by_id: dict[str, dict[str, Any]] = {}
-    for p in points:
-        pid = p["id"]
-        if pid not in by_id:
-            by_id[pid] = p
-        else:
-            # Prefer manual over auto, or richer record
-            existing = by_id[pid]
-            if str(p.get("source", "")).startswith("manual") and not str(existing.get("source", "")).startswith("manual"):
-                by_id[pid] = p
-            elif richness_score(p) > richness_score(existing):
-                by_id[pid] = p
-
-    unique = list(by_id.values())
-    # Secondary proximity dedupe for same-named node+way duplicates inside 35m
-    kept: list[dict[str, Any]] = []
-    for p in sorted(unique, key=richness_score, reverse=True):
-        is_dup = False
-        pname = (p.get("name") or "").strip().lower()
-        for k in kept:
-            if k.get("country") != p.get("country"):
-                continue
-            if abs(k["lat"] - p["lat"]) > 0.0005 or abs(k["lon"] - p["lon"]) > 0.0008:
-                continue
-            if haversine_m(k["lat"], k["lon"], p["lat"], p["lon"]) <= 35:
-                kname = (k.get("name") or "").strip().lower()
-                if pname == kname or pname in kname or kname in pname:
-                    is_dup = True
-                    break
-        if not is_dup:
-            kept.append(p)
-    return kept
 
 
 def richness_score(p: dict[str, Any]) -> int:
@@ -830,10 +931,97 @@ def richness_score(p: dict[str, Any]) -> int:
         score += 8
     if p.get("address", {}).get("formatted"):
         score += 6
-    score += len(p.get("products_l2") or []) * 3
+    score += len(p.get("products_confirmed") or p.get("products_l2") or []) * 3
     score += len(p.get("payments") or []) * 2
     score += len(p.get("photos") or []) * 10
     return score
+
+
+def _names_similar(a: str, b: str) -> bool:
+    na = re.sub(r"[^\w\s]", " ", (a or "").lower()).strip()
+    nb = re.sub(r"[^\w\s]", " ", (b or "").lower()).strip()
+    na = re.sub(r"\s+", " ", na)
+    nb = re.sub(r"\s+", " ", nb)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    if len(na) >= 5 and len(nb) >= 5 and (na in nb or nb in na):
+        return True
+    ta = {t for t in na.split() if len(t) >= 3}
+    tb = {t for t in nb.split() if len(t) >= 3}
+    if ta and tb:
+        overlap = len(ta & tb) / min(len(ta), len(tb))
+        return overlap >= 0.6
+    return False
+
+
+def dedupe_points(points: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """
+    O(N) deduplication:
+    1. Exact ID deduplication (keeping manual or richest record)
+    2. Spatial-hash proximity deduplication:
+       - Exact name match within 25m (node+way OSM duplicate)
+       - Similar name within 18m with overlapping category/product
+    """
+    by_id: dict[str, dict[str, Any]] = {}
+    for p in points:
+        pid = p["id"]
+        if pid not in by_id:
+            by_id[pid] = p
+        else:
+            existing = by_id[pid]
+            if str(p.get("source", "")).startswith("manual") and not str(existing.get("source", "")).startswith("manual"):
+                by_id[pid] = p
+            elif richness_score(p) > richness_score(existing):
+                by_id[pid] = p
+
+    unique = list(by_id.values())
+    cell_scale = 2000.0
+    grid: dict[tuple[str, int, int], list[dict[str, Any]]] = defaultdict(list)
+    kept: list[dict[str, Any]] = []
+
+    for p in sorted(unique, key=richness_score, reverse=True):
+        country = str(p.get("country") or "")
+        plat, plon = float(p["lat"]), float(p["lon"])
+        gx, gy = int(math.floor(plat * cell_scale)), int(math.floor(plon * cell_scale))
+        pname = (p.get("name") or "").strip().lower()
+        pcats = set(p.get("categories") or [])
+        pprods = set(p.get("products_l2") or [])
+
+        is_dup = False
+        for dx in (-1, 0, 1):
+            if is_dup:
+                break
+            for dy in (-1, 0, 1):
+                for k in grid.get((country, gx + dx, gy + dy), ()):
+                    dist = haversine_m(k["lat"], k["lon"], plat, plon)
+                    if dist > 25.0:
+                        continue
+                    kname = (k.get("name") or "").strip().lower()
+                    if pname and pname == kname:
+                        is_dup = True
+                        break
+                    if dist <= 18.0 and _names_similar(pname, kname):
+                        kcats = set(k.get("categories") or [])
+                        kprods = set(k.get("products_l2") or [])
+                        if (pcats & kcats) or (pprods & kprods) or (not pprods and not kprods):
+                            is_dup = True
+                            break
+                if is_dup:
+                    break
+
+        if not is_dup:
+            kept.append(p)
+            grid[(country, gx, gy)].append(p)
+
+    return kept
+
+
+def stable_manual_id(rid: str, mp: dict[str, Any]) -> str:
+    raw_key = f"{mp.get('name', '')}|{round(float(mp['lat']), 6)}|{round(float(mp['lon']), 6)}"
+    digest = hashlib.md5(raw_key.encode("utf-8")).hexdigest()[:10]
+    return f"manual-{rid}-{digest}"
 
 
 def merge_manual_for_region(
@@ -859,34 +1047,56 @@ def merge_manual_for_region(
     merged = list(auto_points)
     for mp in region_manuals:
         matched_idx = None
-        for idx, ap in enumerate(merged):
-            if mp.get("id") and ap.get("id") == mp.get("id"):
-                matched_idx = idx
-                break
-            if haversine_m(ap["lat"], ap["lon"], mp["lat"], mp["lon"]) <= 40:
-                matched_idx = idx
-                break
+        mp_id = mp.get("id")
+        mp_name = str(mp.get("name") or "")
+        force_nearby = bool(mp.get("override_nearby"))
+
+        if mp_id:
+            for idx, ap in enumerate(merged):
+                if ap.get("id") == mp_id:
+                    matched_idx = idx
+                    break
+
+        if matched_idx is None:
+            best_dist = 40.0
+            for idx, ap in enumerate(merged):
+                dist = haversine_m(ap["lat"], ap["lon"], mp["lat"], mp["lon"])
+                if dist <= best_dist:
+                    if force_nearby or (mp_name and _names_similar(mp_name, str(ap.get("name") or ""))):
+                        best_dist = dist
+                        matched_idx = idx
+
         if matched_idx is not None:
             combined = dict(merged[matched_idx])
-            combined.update({k: v for k, v in mp.items() if v is not None})
+            for k, v in mp.items():
+                if k == "override_nearby":
+                    continue
+                if v not in (None, "", [], {}):
+                    combined[k] = v
             combined["source"] = "manual_override"
             merged[matched_idx] = combined
         else:
-            mp.setdefault("id", f"manual-{rid}-{abs(hash((mp.get('name'), mp['lat'], mp['lon']))) % 10**8}")
+            mp.pop("override_nearby", None)
+            mp.setdefault("id", stable_manual_id(rid, mp))
             merged.append(mp)
 
     return dedupe_points(merged)
 
 
-def write_json(path: Path, payload: Any) -> None:
+def write_json(path: Path, payload: Any, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if compact:
+        text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+    else:
+        text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    path.write_text(text, encoding="utf-8")
 
 
 def rebuild_global_outputs(
     all_regions: list[dict[str, Any]],
     quarantine_reasons_by_region: dict[str, Counter],
     excluded_counts_by_region: dict[str, int],
+    partial_run: bool = False,
 ) -> int:
     updated_at = utc_now_iso()
     all_merged_points: list[dict[str, Any]] = []
@@ -910,7 +1120,8 @@ def rebuild_global_outputs(
 
         farm_cnt = sum(1 for p in pts if "farm_shop" in (p.get("categories") or []))
         prod_cnt = sum(1 for p in pts if "producer" in (p.get("categories") or []))
-        v247_cnt = sum(1 for p in pts if p.get("is_24_7") or "vending_247" in (p.get("categories") or []))
+        v247_cnt = sum(1 for p in pts if p.get("is_24_7"))
+        vending_cnt = sum(1 for p in pts if p.get("is_vending") or "vending" in (p.get("categories") or []) or "vending_247" in (p.get("categories") or []))
 
         region_summaries.append({
             "id": rid,
@@ -920,6 +1131,7 @@ def rebuild_global_outputs(
             "farm_shop": farm_cnt,
             "producer": prod_cnt,
             "vending_247": v247_cnt,
+            "vending_total": vending_cnt,
             "quarantine": q_count,
             "excluded": excluded_counts_by_region.get(rid, 0),
         })
@@ -927,37 +1139,45 @@ def rebuild_global_outputs(
     unique_all = dedupe_points(all_merged_points)
     unique_all.sort(key=lambda p: (p.get("country", ""), p.get("region_id", ""), p.get("name", "")))
 
-    write_json(ALL_POINTS_FILE, {
-        "updated_at": updated_at,
-        "total_unique_points": len(unique_all),
-        "points": unique_all,
-    })
+    write_json(
+        ALL_POINTS_FILE,
+        {
+            "updated_at": updated_at,
+            "total_unique_points": len(unique_all),
+            "points": unique_all,
+        },
+        compact=True,
+    )
 
-    write_json(INDEX_FILE, {
-        "updated_at": updated_at,
-        "total_unique_points": len(unique_all),
-        "regions": region_summaries,
-    })
+    write_json(
+        INDEX_FILE,
+        {
+            "updated_at": updated_at,
+            "total_unique_points": len(unique_all),
+            "regions": region_summaries,
+        },
+        compact=False,
+    )
 
-    # Write REPORT.md
     lines = [
         "# RootFaro Data Report",
         "",
         f"- **Обновлено (UTC):** `{updated_at}`",
         f"- **Всего уникальных точек в базе:** **{len(unique_all)}**",
         "",
-        "| Регион | Страна | Активных | Фермы | Производства | 24/7 | Карантин |",
-        "| :--- | :---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Регион | Страна | Активных | Фермы | Производства | Автоматы | Подтв. 24/7 | Карантин |",
+        "| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for rs in region_summaries:
         lines.append(
             f"| {rs['name']} (`{rs['id']}`) | {rs['country']} | **{rs['active']}** | "
-            f"{rs['farm_shop']} | {rs['producer']} | {rs['vending_247']} | {rs['quarantine']} |"
+            f"{rs['farm_shop']} | {rs['producer']} | {rs['vending_total']} | {rs['vending_247']} | {rs['quarantine']} |"
         )
 
     if quarantine_reasons_by_region:
+        scope_note = "только для выбранных регионов" if partial_run else "по итогам последнего прогона"
         lines.append("")
-        lines.append("## Причины отсева (карантин последнего прогона)")
+        lines.append(f"## Причины отсева (карантин — {scope_note})")
         total_reasons: Counter = Counter()
         for c in quarantine_reasons_by_region.values():
             total_reasons.update(c)
@@ -969,8 +1189,10 @@ def rebuild_global_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.1")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
+    parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
+    parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")
     args = parser.parse_args()
 
     all_regions = load_regions()
@@ -984,15 +1206,19 @@ def main() -> None:
     else:
         selected = [r for r in all_regions if r["enabled"]]
 
+    if args.max_regions and args.max_regions > 0:
+        selected = selected[: args.max_regions]
+
     exclude_ids = load_exclude_ids()
     manual_points = load_manual_points()
     if exclude_ids:
         print(f"Загружен чёрный список исключений (токенов: {len(exclude_ids)})", flush=True)
+    if args.dry_run:
+        print("Режим --dry-run: файлы на диск записываться не будут.", flush=True)
 
     quarantine_reasons_by_region: dict[str, Counter] = {}
     excluded_counts_by_region: dict[str, int] = {}
 
-    # Очередь: регион, не ответивший с первого раза, повторяется в конце прогона
     queue = [(r, 1) for r in selected]
     failed: list[str] = []
     done = 0
@@ -1000,7 +1226,10 @@ def main() -> None:
     while queue:
         region, round_no = queue.pop(0)
         rid = region["id"]
-        print(f"=== [{done + 1}/{len(selected)}] Сбор: {region['name']} ({rid}, страна: {region['country']}) ===", flush=True)
+        print(
+            f"=== [{done + 1}/{len(selected)}] Сбор (раунд {round_no}): {region['name']} ({rid}, страна: {region['country']}) ===",
+            flush=True,
+        )
         query = build_overpass_query(region)
         try:
             payload = fetch_overpass(query)
@@ -1008,10 +1237,12 @@ def main() -> None:
             print(f"  [!] {rid}: {exc}", flush=True)
             if round_no == 1:
                 queue.append((region, 2))
-                time.sleep(60)
+                if queue and queue[0][1] == 2:
+                    time.sleep(20)
             else:
                 failed.append(rid)
             continue
+
         done += 1
         elements = payload.get("elements") or []
         print(f"  Получено сырых объектов из OSM (внутри границ {region['country']}): {len(elements)}", flush=True)
@@ -1032,40 +1263,50 @@ def main() -> None:
         auto_points = dedupe_points(auto_points)
         merged_points = merge_manual_for_region(auto_points, manual_points, region)
 
-        # Защита: резкое падение числа точек не должно затирать прежние данные
         old_file = AUTO_DIR / f"{rid}.json"
         if old_file.exists():
             old_raw = json.loads(old_file.read_text(encoding="utf-8"))
             old_pts = old_raw if isinstance(old_raw, list) else old_raw.get("points", [])
-            if len(auto_points) < len(old_pts) * 0.5:
-                print(f"::warning::{rid}: получено {len(auto_points)} точек вместо {len(old_pts)}, оставлены прежние данные", flush=True)
+            if old_pts and len(auto_points) < len(old_pts) * 0.5:
+                print(
+                    f"::warning::{rid}: получено {len(auto_points)} точек вместо {len(old_pts)}, оставлены прежние данные",
+                    flush=True,
+                )
                 continue
 
-        write_json(AUTO_DIR / f"{rid}.json", auto_points)
-        write_json(MERGED_DIR / f"{rid}.json", merged_points)
-        write_json(QUARANTINE_DIR / f"{rid}.json", quarantine_items)
+        if not args.dry_run:
+            write_json(AUTO_DIR / f"{rid}.json", auto_points)
+            write_json(MERGED_DIR / f"{rid}.json", merged_points)
+            write_json(QUARANTINE_DIR / f"{rid}.json", quarantine_items)
 
         quarantine_reasons_by_region[rid] = reasons
         excluded_counts_by_region[rid] = reasons.get("manual_blacklist", 0)
 
         farm_cnt = sum(1 for p in merged_points if "farm_shop" in p["categories"])
         prod_cnt = sum(1 for p in merged_points if "producer" in p["categories"])
-        v247_cnt = sum(1 for p in merged_points if p["is_24_7"] or "vending_247" in p["categories"])
+        v247_cnt = sum(1 for p in merged_points if p["is_24_7"])
+        vend_cnt = sum(1 for p in merged_points if p.get("is_vending"))
         print(
-            f"  Активных: {len(merged_points)} (фермы: {farm_cnt}, производства: {prod_cnt}, 24/7: {v247_cnt}) "
-            f"| Карантин: {len(quarantine_items)} {dict(reasons) if reasons else ''}",
+            f"  Активных: {len(merged_points)} (фермы: {farm_cnt}, производства: {prod_cnt}, "
+            f"автоматы: {vend_cnt}, подтв. 24/7: {v247_cnt}) | Карантин: {len(quarantine_items)} "
+            f"{dict(reasons) if reasons else ''}",
             flush=True,
         )
 
-        if queue:
-            time.sleep(10)
+        if queue and queue[0][0]["id"] != rid:
+            time.sleep(3)
 
     if failed:
         print(f"::warning::Не собраны регионы (оставлены прежние данные, если были): {', '.join(failed)}", flush=True)
     if selected and not done:
         sys.exit("Ни один регион не собран: Overpass недоступен")
 
-    total_unique = rebuild_global_outputs(all_regions, quarantine_reasons_by_region, excluded_counts_by_region)
+    if args.dry_run:
+        print("\nРежим --dry-run завершён успешно (файлы не изменялись).", flush=True)
+        return
+
+    partial = bool(target_rid or (args.max_regions and args.max_regions > 0))
+    total_unique = rebuild_global_outputs(all_regions, quarantine_reasons_by_region, excluded_counts_by_region, partial_run=partial)
     print(f"\nГотово! Всего уникальных точек: {total_unique}. Отчёт сохранён в REPORT.md", flush=True)
 
 
