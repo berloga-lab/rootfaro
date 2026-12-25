@@ -1,204 +1,142 @@
-{
-  "region": {
-    "id": "nl-limburg",
-    "name": "Нидерланды — Лимбург",
-    "country": "NL",
-    "bbox": [
-      50.75,
-      5.6,
-      51.78,
-      6.22
-    ],
-    "enabled": true
+[
+  {
+    "id": "osm-node-1079298184",
+    "name": "Fruitautomaat",
+    "region_id": "nl-limburg",
+    "osm_url": "https://www.openstreetmap.org/node/1079298184",
+    "quarantine_reason": "non_farm_vending"
   },
-  "updated_at": "2026-12-25T07:21:33Z",
-  "count": 4,
-  "points": [
-    {
-      "id": "osm-node-11641285003",
-      "osm_url": "https://www.openstreetmap.org/node/11641285003",
-      "name": "Farm Shop (Wijlre)",
-      "name_is_generated": true,
-      "lat": 50.846361,
-      "lon": 5.883078,
-      "region_id": "nl-limburg",
-      "country": "NL",
-      "categories": [
-        "farm_shop"
-      ],
-      "products_l1": [],
-      "products_l2": [],
-      "hours": {
-        "shop": "\"call us\"",
-        "self_service": null,
-        "raw": "\"call us\""
-      },
-      "is_24_7": false,
-      "has_self_service": true,
-      "seasonal": false,
-      "payments": [
-        "cash"
-      ],
-      "amenities": {
-        "tasting": false,
-        "tours": false,
-        "parking": false
-      },
-      "address": {
-        "formatted": "Tuinstraat 1, 6321EJ Wijlre",
-        "city": "Wijlre",
-        "postcode": "6321EJ",
-        "country": "NL"
-      },
-      "contacts": {
-        "website": null,
-        "phone": "+31 6 11285067",
-        "email": null
-      },
-      "notes": null,
-      "completeness": 55,
-      "source": "osm",
-      "status": "quarantine",
-      "updated_at": "2026-12-25T07:21:33Z",
-      "quarantine_reason": "no_name_and_no_products"
+  {
+    "id": "osm-node-1420414288",
+    "name": "osm-node-1420414288",
+    "region_id": "nl-limburg",
+    "osm_url": "https://www.openstreetmap.org/node/1420414288",
+    "quarantine_reason": "non_farm_vending"
+  },
+  {
+    "id": "osm-node-2767720029",
+    "name": "Alfa brouwerij",
+    "region_id": "nl-limburg",
+    "osm_url": "https://www.openstreetmap.org/node/2767720029",
+    "tags": {
+      "addr:city": "Schinnen",
+      "addr:housenumber": "19",
+      "addr:postcode": "6365AC",
+      "addr:street": "Thull",
+      "craft": "brewery",
+      "name": "Alfa brouwerij",
+      "source": "BAG",
+      "source:date": "2014-03-24"
     },
-    {
-      "id": "osm-node-13136100483",
-      "osm_url": "https://www.openstreetmap.org/node/13136100483",
-      "name": "Farm Shop",
-      "name_is_generated": true,
-      "lat": 51.137622,
-      "lon": 6.108606,
-      "region_id": "nl-limburg",
-      "country": "NL",
-      "categories": [
-        "farm_shop"
-      ],
-      "products_l1": [],
-      "products_l2": [],
-      "hours": {
-        "shop": null,
-        "self_service": null,
-        "raw": null
-      },
-      "is_24_7": false,
-      "has_self_service": false,
-      "seasonal": false,
-      "payments": [],
-      "amenities": {
-        "tasting": false,
-        "tours": false,
-        "parking": false
-      },
-      "address": {
-        "formatted": null,
-        "city": null,
-        "postcode": null,
-        "country": "NL"
-      },
-      "contacts": {
-        "website": null,
-        "phone": null,
-        "email": null
-      },
-      "notes": null,
-      "completeness": 0,
-      "source": "osm",
-      "status": "quarantine",
-      "updated_at": "2026-12-25T07:21:33Z",
-      "quarantine_reason": "no_name_and_no_products"
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-node-2849093369",
+    "name": "JD Brewery",
+    "region_id": "nl-limburg",
+    "osm_url": "https://www.openstreetmap.org/node/2849093369",
+    "quarantine_reason": "retail_or_chain_stopword"
+  },
+  {
+    "id": "osm-node-5163707108",
+    "name": "Gerlachus Bierbrouwerij en Whiskystokerij",
+    "region_id": "nl-limburg",
+    "osm_url": "https://www.openstreetmap.org/node/5163707108",
+    "tags": {
+      "addr:city": "Hulsberg",
+      "addr:housenumber": "17a",
+      "addr:postcode": "6336BN",
+      "addr:street": "Burgemeester à Campostraat",
+      "craft": "brewery",
+      "name": "Gerlachus Bierbrouwerij en Whiskystokerij",
+      "source": "BAG",
+      "source:date": "2017-09-08"
     },
-    {
-      "id": "osm-node-13139793362",
-      "osm_url": "https://www.openstreetmap.org/node/13139793362",
-      "name": "Farm Shop",
-      "name_is_generated": true,
-      "lat": 51.260229,
-      "lon": 6.181706,
-      "region_id": "nl-limburg",
-      "country": "NL",
-      "categories": [
-        "farm_shop"
-      ],
-      "products_l1": [],
-      "products_l2": [],
-      "hours": {
-        "shop": null,
-        "self_service": null,
-        "raw": null
-      },
-      "is_24_7": false,
-      "has_self_service": false,
-      "seasonal": false,
-      "payments": [],
-      "amenities": {
-        "tasting": false,
-        "tours": false,
-        "parking": false
-      },
-      "address": {
-        "formatted": null,
-        "city": null,
-        "postcode": null,
-        "country": "NL"
-      },
-      "contacts": {
-        "website": null,
-        "phone": null,
-        "email": null
-      },
-      "notes": null,
-      "completeness": 0,
-      "source": "osm",
-      "status": "quarantine",
-      "updated_at": "2026-12-25T07:21:33Z",
-      "quarantine_reason": "no_name_and_no_products"
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-node-7814767473",
+    "name": "Wijngaard Petrusberg",
+    "region_id": "nl-limburg",
+    "osm_url": "https://www.openstreetmap.org/node/7814767473",
+    "tags": {
+      "craft": "winery",
+      "name": "Wijngaard Petrusberg"
     },
-    {
-      "id": "osm-way-487068414",
-      "osm_url": "https://www.openstreetmap.org/way/487068414",
-      "name": "Farm Shop",
-      "name_is_generated": true,
-      "lat": 50.999501,
-      "lon": 5.722905,
-      "region_id": "nl-limburg",
-      "country": "NL",
-      "categories": [
-        "farm_shop"
-      ],
-      "products_l1": [],
-      "products_l2": [],
-      "hours": {
-        "shop": null,
-        "self_service": null,
-        "raw": null
-      },
-      "is_24_7": false,
-      "has_self_service": false,
-      "seasonal": false,
-      "payments": [],
-      "amenities": {
-        "tasting": false,
-        "tours": false,
-        "parking": false
-      },
-      "address": {
-        "formatted": null,
-        "city": null,
-        "postcode": null,
-        "country": "NL"
-      },
-      "contacts": {
-        "website": null,
-        "phone": null,
-        "email": null
-      },
-      "notes": null,
-      "completeness": 0,
-      "source": "osm",
-      "status": "quarantine",
-      "updated_at": "2026-12-25T07:21:33Z",
-      "quarantine_reason": "no_name_and_no_products"
-    }
-  ]
-}
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-way-49952502",
+    "name": "Hertog Jan Bierbrouwerij & Winkel",
+    "region_id": "nl-limburg",
+    "osm_url": "https://www.openstreetmap.org/way/49952502",
+    "tags": {
+      "building": "industrial",
+      "craft": "brewery",
+      "man_made": "works",
+      "name": "Hertog Jan Bierbrouwerij & Winkel",
+      "ref:bag": "0983100000061494",
+      "source": "BAG",
+      "source:date": "2014-05-30",
+      "start_date": "1915"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-way-271828401",
+    "name": "osm-way-271828401",
+    "region_id": "nl-limburg",
+    "osm_url": "https://www.openstreetmap.org/way/271828401",
+    "tags": {
+      "building": "yes",
+      "craft": "brewery",
+      "ref:bag": "0962100000206242",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "start_date": "1958"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-way-271828444",
+    "name": "osm-way-271828444",
+    "region_id": "nl-limburg",
+    "osm_url": "https://www.openstreetmap.org/way/271828444",
+    "tags": {
+      "building": "industrial",
+      "craft": "brewery",
+      "ref:bag": "0962100000206258",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "start_date": "1958"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-way-296884170",
+    "name": "osm-way-296884170",
+    "region_id": "nl-limburg",
+    "osm_url": "https://www.openstreetmap.org/way/296884170",
+    "tags": {
+      "building": "yes",
+      "craft": "beekeeper",
+      "name:signed": "no",
+      "ref:bag": "0815100000008103",
+      "source": "BAG",
+      "source:date": "2014-08-09",
+      "start_date": "1978"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-way-1379410158",
+    "name": "osm-way-1379410158",
+    "region_id": "nl-limburg",
+    "osm_url": "https://www.openstreetmap.org/way/1379410158",
+    "tags": {
+      "building": "roof",
+      "craft": "beekeeper"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  }
+]

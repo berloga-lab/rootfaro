@@ -1,386 +1,131 @@
-{
-  "region": {
-    "id": "nl-twente-achterhoek",
-    "name": "Нидерланды — Твенте и Ахтерхук",
-    "country": "NL",
-    "bbox": [
-      51.85,
-      6.1,
-      52.5,
-      7.08
-    ],
-    "enabled": true
+[
+  {
+    "id": "osm-node-2739193234",
+    "name": "De Fiere Wijnakker",
+    "region_id": "nl-twente-achterhoek",
+    "osm_url": "https://www.openstreetmap.org/node/2739193234",
+    "quarantine_reason": "retail_or_chain_stopword"
   },
-  "updated_at": "2026-12-25T06:55:40Z",
-  "count": 8,
-  "points": [
-    {
-      "id": "osm-node-842446729",
-      "osm_url": "https://www.openstreetmap.org/node/842446729",
-      "name": "Farm Shop",
-      "name_is_generated": true,
-      "lat": 51.858397,
-      "lon": 6.225287,
-      "region_id": "nl-twente-achterhoek",
-      "country": "NL",
-      "categories": [
-        "farm_shop"
-      ],
-      "products_l1": [],
-      "products_l2": [],
-      "hours": {
-        "shop": null,
-        "self_service": null,
-        "raw": null
-      },
-      "is_24_7": false,
-      "has_self_service": false,
-      "seasonal": false,
-      "payments": [],
-      "amenities": {
-        "tasting": false,
-        "tours": false,
-        "parking": false
-      },
-      "address": {
-        "formatted": null,
-        "city": null,
-        "postcode": null,
-        "country": "NL"
-      },
-      "contacts": {
-        "website": null,
-        "phone": null,
-        "email": null
-      },
-      "notes": null,
-      "completeness": 0,
-      "source": "osm",
-      "status": "quarantine",
-      "updated_at": "2026-12-25T06:55:40Z",
-      "quarantine_reason": "no_name_and_no_products"
+  {
+    "id": "osm-node-2798759656",
+    "name": "Wijngaard Hesselink",
+    "region_id": "nl-twente-achterhoek",
+    "osm_url": "https://www.openstreetmap.org/node/2798759656",
+    "quarantine_reason": "retail_or_chain_stopword"
+  },
+  {
+    "id": "osm-node-2831507670",
+    "name": "Stokerij Sculte",
+    "region_id": "nl-twente-achterhoek",
+    "osm_url": "https://www.openstreetmap.org/node/2831507670",
+    "quarantine_reason": "retail_or_chain_stopword"
+  },
+  {
+    "id": "osm-node-5435997155",
+    "name": "Brouwersnös",
+    "region_id": "nl-twente-achterhoek",
+    "osm_url": "https://www.openstreetmap.org/node/5435997155",
+    "tags": {
+      "addr:city": "Groenlo",
+      "addr:housenumber": "1a",
+      "addr:postcode": "7141CD",
+      "addr:street": "Eibergseweg",
+      "craft": "brewery",
+      "name": "Brouwersnös",
+      "source": "BAG",
+      "source:date": "2018-02-08"
     },
-    {
-      "id": "osm-node-2403454979",
-      "osm_url": "https://www.openstreetmap.org/node/2403454979",
-      "name": "Farm Shop",
-      "name_is_generated": true,
-      "lat": 52.118549,
-      "lon": 6.976425,
-      "region_id": "nl-twente-achterhoek",
-      "country": "NL",
-      "categories": [
-        "farm_shop"
-      ],
-      "products_l1": [],
-      "products_l2": [],
-      "hours": {
-        "shop": null,
-        "self_service": null,
-        "raw": null
-      },
-      "is_24_7": false,
-      "has_self_service": false,
-      "seasonal": false,
-      "payments": [],
-      "amenities": {
-        "tasting": false,
-        "tours": false,
-        "parking": false
-      },
-      "address": {
-        "formatted": null,
-        "city": null,
-        "postcode": null,
-        "country": "NL"
-      },
-      "contacts": {
-        "website": null,
-        "phone": null,
-        "email": null
-      },
-      "notes": null,
-      "completeness": 0,
-      "source": "osm",
-      "status": "quarantine",
-      "updated_at": "2026-12-25T06:55:40Z",
-      "quarantine_reason": "no_name_and_no_products"
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-node-5624427457",
+    "name": "osm-node-5624427457",
+    "region_id": "nl-twente-achterhoek",
+    "osm_url": "https://www.openstreetmap.org/node/5624427457",
+    "tags": {
+      "craft": "beekeeper"
     },
-    {
-      "id": "osm-node-2805304160",
-      "osm_url": "https://www.openstreetmap.org/node/2805304160",
-      "name": "Farm Shop",
-      "name_is_generated": true,
-      "lat": 51.921666,
-      "lon": 6.719219,
-      "region_id": "nl-twente-achterhoek",
-      "country": "NL",
-      "categories": [
-        "farm_shop"
-      ],
-      "products_l1": [],
-      "products_l2": [],
-      "hours": {
-        "shop": null,
-        "self_service": null,
-        "raw": null
-      },
-      "is_24_7": false,
-      "has_self_service": false,
-      "seasonal": false,
-      "payments": [],
-      "amenities": {
-        "tasting": false,
-        "tours": false,
-        "parking": false
-      },
-      "address": {
-        "formatted": null,
-        "city": null,
-        "postcode": null,
-        "country": "NL"
-      },
-      "contacts": {
-        "website": "https://www.brommels.nl/",
-        "phone": null,
-        "email": null
-      },
-      "notes": null,
-      "completeness": 10,
-      "source": "osm",
-      "status": "quarantine",
-      "updated_at": "2026-12-25T06:55:40Z",
-      "quarantine_reason": "no_name_and_no_products"
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-node-5818741241",
+    "name": "Het Promillage / De Zwarte Parochie",
+    "region_id": "nl-twente-achterhoek",
+    "osm_url": "https://www.openstreetmap.org/node/5818741241",
+    "quarantine_reason": "retail_or_chain_stopword"
+  },
+  {
+    "id": "osm-node-6405105504",
+    "name": "osm-node-6405105504",
+    "region_id": "nl-twente-achterhoek",
+    "osm_url": "https://www.openstreetmap.org/node/6405105504",
+    "tags": {
+      "craft": "brewery"
     },
-    {
-      "id": "osm-node-2853845605",
-      "osm_url": "https://www.openstreetmap.org/node/2853845605",
-      "name": "Farm Shop (Spankeren)",
-      "name_is_generated": true,
-      "lat": 52.067983,
-      "lon": 6.108482,
-      "region_id": "nl-twente-achterhoek",
-      "country": "NL",
-      "categories": [
-        "farm_shop"
-      ],
-      "products_l1": [],
-      "products_l2": [],
-      "hours": {
-        "shop": null,
-        "self_service": null,
-        "raw": null
-      },
-      "is_24_7": false,
-      "has_self_service": false,
-      "seasonal": false,
-      "payments": [],
-      "amenities": {
-        "tasting": false,
-        "tours": false,
-        "parking": false
-      },
-      "address": {
-        "formatted": "Kappersweg 3, 6956CC Spankeren",
-        "city": "Spankeren",
-        "postcode": "6956CC",
-        "country": "NL"
-      },
-      "contacts": {
-        "website": "http://scharrelvarken.info/",
-        "phone": null,
-        "email": "ronenmajola@hotmail.nl"
-      },
-      "notes": null,
-      "completeness": 25,
-      "source": "osm",
-      "status": "quarantine",
-      "updated_at": "2026-12-25T06:55:40Z",
-      "quarantine_reason": "no_name_and_no_products"
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-node-6439046030",
+    "name": "'t Bruil",
+    "region_id": "nl-twente-achterhoek",
+    "osm_url": "https://www.openstreetmap.org/node/6439046030",
+    "tags": {
+      "addr:city": "Hengelo (Gld)",
+      "addr:housenumber": "1",
+      "addr:postcode": "7255KR",
+      "addr:street": "Koningsweg",
+      "craft": "winery",
+      "fixme": "survey required",
+      "name": "'t Bruil",
+      "name:prefix": "Wijnboerderij",
+      "source": "BAG",
+      "source:date": "2019-04-30"
     },
-    {
-      "id": "osm-node-3646635588",
-      "osm_url": "https://www.openstreetmap.org/node/3646635588",
-      "name": "Farm Shop",
-      "name_is_generated": true,
-      "lat": 52.101944,
-      "lon": 6.243183,
-      "region_id": "nl-twente-achterhoek",
-      "country": "NL",
-      "categories": [
-        "farm_shop"
-      ],
-      "products_l1": [],
-      "products_l2": [],
-      "hours": {
-        "shop": null,
-        "self_service": null,
-        "raw": null
-      },
-      "is_24_7": false,
-      "has_self_service": false,
-      "seasonal": false,
-      "payments": [],
-      "amenities": {
-        "tasting": false,
-        "tours": false,
-        "parking": false
-      },
-      "address": {
-        "formatted": null,
-        "city": null,
-        "postcode": null,
-        "country": "NL"
-      },
-      "contacts": {
-        "website": null,
-        "phone": null,
-        "email": null
-      },
-      "notes": null,
-      "completeness": 0,
-      "source": "osm",
-      "status": "quarantine",
-      "updated_at": "2026-12-25T06:55:40Z",
-      "quarantine_reason": "no_name_and_no_products"
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-node-13390418484",
+    "name": "Bijenstand Jerry Bosma Harculo",
+    "region_id": "nl-twente-achterhoek",
+    "osm_url": "https://www.openstreetmap.org/node/13390418484",
+    "tags": {
+      "craft": "beekeeper",
+      "name": "Bijenstand Jerry Bosma Harculo",
+      "note": "Bijenstand voor 2 volken, overdekt."
     },
-    {
-      "id": "osm-node-5444580403",
-      "osm_url": "https://www.openstreetmap.org/node/5444580403",
-      "name": "Farm Shop (Vorden)",
-      "name_is_generated": true,
-      "lat": 52.114655,
-      "lon": 6.376316,
-      "region_id": "nl-twente-achterhoek",
-      "country": "NL",
-      "categories": [
-        "farm_shop"
-      ],
-      "products_l1": [],
-      "products_l2": [],
-      "hours": {
-        "shop": null,
-        "self_service": null,
-        "raw": null
-      },
-      "is_24_7": false,
-      "has_self_service": false,
-      "seasonal": false,
-      "payments": [],
-      "amenities": {
-        "tasting": false,
-        "tours": false,
-        "parking": false
-      },
-      "address": {
-        "formatted": "Kapelweg 10A, 7251KM Vorden",
-        "city": "Vorden",
-        "postcode": "7251KM",
-        "country": "NL"
-      },
-      "contacts": {
-        "website": null,
-        "phone": null,
-        "email": null
-      },
-      "notes": null,
-      "completeness": 15,
-      "source": "osm",
-      "status": "quarantine",
-      "updated_at": "2026-12-25T06:55:40Z",
-      "quarantine_reason": "no_name_and_no_products"
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-node-13609093196",
+    "name": "Het Bijeneiland",
+    "region_id": "nl-twente-achterhoek",
+    "osm_url": "https://www.openstreetmap.org/node/13609093196",
+    "tags": {
+      "craft": "beekeeper",
+      "name": "Het Bijeneiland"
     },
-    {
-      "id": "osm-node-5615049485",
-      "osm_url": "https://www.openstreetmap.org/node/5615049485",
-      "name": "Farm Shop (Gescher)",
-      "name_is_generated": true,
-      "lat": 51.990604,
-      "lon": 7.029721,
-      "region_id": "nl-twente-achterhoek",
-      "country": "NL",
-      "categories": [
-        "farm_shop"
-      ],
-      "products_l1": [],
-      "products_l2": [],
-      "hours": {
-        "shop": "We-Su 10:00-19:00",
-        "self_service": null,
-        "raw": "We-Su 10:00-19:00"
-      },
-      "is_24_7": false,
-      "has_self_service": false,
-      "seasonal": false,
-      "payments": [],
-      "amenities": {
-        "tasting": false,
-        "tours": false,
-        "parking": false
-      },
-      "address": {
-        "formatted": "Büren 20, 48712 Gescher",
-        "city": "Gescher",
-        "postcode": "48712",
-        "country": "NL"
-      },
-      "contacts": {
-        "website": "https://miasbackhaus.de/der-hofladen/",
-        "phone": null,
-        "email": null
-      },
-      "notes": null,
-      "completeness": 45,
-      "source": "osm",
-      "status": "quarantine",
-      "updated_at": "2026-12-25T06:55:40Z",
-      "quarantine_reason": "no_name_and_no_products"
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-node-14482295743",
+    "name": "osm-node-14482295743",
+    "region_id": "nl-twente-achterhoek",
+    "osm_url": "https://www.openstreetmap.org/node/14482295743",
+    "quarantine_reason": "non_farm_vending"
+  },
+  {
+    "id": "osm-way-564132502",
+    "name": "osm-way-564132502",
+    "region_id": "nl-twente-achterhoek",
+    "osm_url": "https://www.openstreetmap.org/way/564132502",
+    "tags": {
+      "building": "yes",
+      "craft": "brewery",
+      "ref:bag": "1586100000025445",
+      "source": "BAG",
+      "source:date": "2019-04-30",
+      "start_date": "2018"
     },
-    {
-      "id": "osm-node-12816738060",
-      "osm_url": "https://www.openstreetmap.org/node/12816738060",
-      "name": "Farm Shop",
-      "name_is_generated": true,
-      "lat": 52.061494,
-      "lon": 6.78654,
-      "region_id": "nl-twente-achterhoek",
-      "country": "NL",
-      "categories": [
-        "farm_shop"
-      ],
-      "products_l1": [],
-      "products_l2": [],
-      "hours": {
-        "shop": null,
-        "self_service": null,
-        "raw": null
-      },
-      "is_24_7": false,
-      "has_self_service": false,
-      "seasonal": false,
-      "payments": [],
-      "amenities": {
-        "tasting": false,
-        "tours": false,
-        "parking": false
-      },
-      "address": {
-        "formatted": null,
-        "city": null,
-        "postcode": null,
-        "country": "NL"
-      },
-      "contacts": {
-        "website": null,
-        "phone": null,
-        "email": null
-      },
-      "notes": null,
-      "completeness": 0,
-      "source": "osm",
-      "status": "quarantine",
-      "updated_at": "2026-12-25T06:55:40Z",
-      "quarantine_reason": "no_name_and_no_products"
-    }
-  ]
-}
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  }
+]
