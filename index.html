@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#1B5E20" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>RootFaro — Local. Fresh. Near You.</title>
+  <title>RootFaro — Discover local. Buy directly.</title>
 
-  <!-- Inline SVG Favicon (RootFaro pin + sprout + sunrise arc) -->
+  <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B5E20'/%3E%3Cpath d='M14 34 A18 18 0 0 1 50 34' fill='none' stroke='%23FBBF24' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M32 18 C24.3 18 18 24.3 18 32 C18 41.5 32 54 32 54 C32 54 46 41.5 46 32 C46 24.3 39.7 18 32 18 Z' fill='%23FFFFFF'/%3E%3Cpath d='M32 41 L32 30 M32 34 C27 33 25 28 27 25 C30 26 32 29 32 34 Z M32 33 C37 32 39 27 37 24 C34 25 32 28 32 33 Z' fill='%232E7D32' stroke='%232E7D32' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <!-- Leaflet & MarkerCluster -->
@@ -22,22 +22,26 @@
       --green-main: #2E7D32;
       --green-bright: #43A047;
       --green-soft: #E8F5E9;
-      --amber-main: #E68A00;
+      --amber-main: #D97706;
       --amber-bright: #FBBF24;
       --amber-soft: #FEF3C7;
       --craft-main: #9A3412;
       --craft-soft: #FFEDD5;
-      --bg-cream: #F7F5EE;
+      --rose-main: #E11D48;
+      --rose-soft: #FFE4E6;
+      --blue-gps: #1D4ED8;
+      --bg-cream: #F6F4EC;
       --surface: #FFFFFF;
-      --text-main: #1C241E;
+      --text-main: #1A231C;
       --text-muted: #5C6B60;
       --border: #E2DFD5;
-      --shadow-sm: 0 2px 8px rgba(20, 40, 22, 0.10);
-      --shadow-md: 0 6px 20px rgba(20, 40, 22, 0.16);
-      --shadow-lg: 0 12px 32px rgba(20, 40, 22, 0.24);
+      --shadow-sm: 0 2px 8px rgba(20, 40, 22, 0.09);
+      --shadow-md: 0 6px 20px rgba(20, 40, 22, 0.15);
+      --shadow-lg: 0 12px 32px rgba(20, 40, 22, 0.22);
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 22px;
+      --nav-height: 62px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -58,24 +62,33 @@
       color: var(--text-main);
     }
 
-    /* Map Container */
+    svg.icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* ================= MAP CONTAINER ================= */
     #map {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--nav-height) + var(--safe-bottom));
       z-index: 1;
-      background: #E8EDE6;
+      background: #E7ECE5;
     }
 
     .leaflet-control-attribution {
-      font-size: 10px !important;
+      font-size: 9.5px !important;
       background: rgba(255, 255, 255, 0.78) !important;
-      padding: 2px 6px !important;
+      padding: 1px 6px !important;
       border-radius: 6px 0 0 0;
     }
 
-    /* Top Floating Header & Controls */
+    /* ================= TOP FLOATING BAR (MAP TAB) ================= */
     .top-overlay {
       position: fixed;
       top: 0;
@@ -86,20 +99,28 @@
       pointer-events: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       max-width: 720px;
       margin: 0 auto;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .top-overlay.hidden-tab {
+      opacity: 0;
+      pointer-events: none !important;
+      transform: translateY(-10px);
+      visibility: hidden;
     }
 
     .search-bar-card {
       pointer-events: auto;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(27, 94, 32, 0.14);
-      border-radius: 18px;
+      border-radius: 16px;
       box-shadow: var(--shadow-md);
-      padding: 6px 8px 6px 10px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -110,16 +131,15 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
-      text-decoration: none;
       cursor: pointer;
     }
 
     .brand-icon {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 9px;
       flex-shrink: 0;
-      box-shadow: 0 1px 4px rgba(20, 73, 24, 0.25);
+      box-shadow: 0 1px 4px rgba(20, 73, 24, 0.22);
     }
 
     .brand-title {
@@ -130,15 +150,11 @@
       display: none;
     }
 
-    @media (min-width: 480px) {
-      .brand-title {
-        display: inline;
-      }
+    @media (min-width: 500px) {
+      .brand-title { display: inline; }
     }
 
-    .brand-title span {
-      color: var(--green-bright);
-    }
+    .brand-title span { color: var(--green-bright); }
 
     .search-input-wrap {
       flex: 1;
@@ -153,15 +169,13 @@
       border: none;
       outline: none;
       background: transparent;
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--text-main);
-      padding: 6px 26px 6px 4px;
+      padding: 6px 28px 6px 2px;
       font-family: inherit;
     }
 
-    .search-input::placeholder {
-      color: #849287;
-    }
+    .search-input::placeholder { color: #839187; }
 
     .search-clear {
       position: absolute;
@@ -172,7 +186,6 @@
       background: #ECEAE2;
       color: var(--text-muted);
       border-radius: 50%;
-      font-size: 13px;
       cursor: pointer;
       display: none;
       align-items: center;
@@ -180,268 +193,385 @@
       padding: 0;
     }
 
-    .search-clear.visible {
-      display: flex;
+    .search-clear.visible { display: flex; }
+
+    /* Compact 4-button filter row (fits cleanly without horizontal scroll) */
+    .filter-bar-row {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto auto;
+      gap: 6px;
+      align-items: center;
     }
 
-    .region-select-wrap {
-      flex-shrink: 0;
-      position: relative;
-    }
-
-    .region-select {
-      appearance: none;
-      -webkit-appearance: none;
-      border: 1px solid var(--border);
-      background: var(--bg-cream);
-      color: var(--green-dark);
-      font-weight: 700;
+    .f-btn {
+      border: 1px solid rgba(28, 36, 30, 0.12);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      color: var(--text-main);
       font-size: 12.5px;
-      padding: 7px 22px 7px 9px;
+      font-weight: 700;
+      padding: 8px 9px;
       border-radius: 12px;
       cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       font-family: inherit;
-      max-width: 126px;
+      white-space: nowrap;
+      overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.1s ease;
     }
 
-    .region-select-wrap::after {
-      content: "▾";
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
+    .f-btn span.f-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .f-btn:active { transform: scale(0.97); }
+
+    .f-btn.active {
+      background: var(--green-main);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+
+    .f-btn.active-amber {
+      background: var(--amber-main);
+      color: #FFFFFF;
+      border-color: #B45309;
+    }
+
+    .f-badge {
+      background: rgba(255, 255, 255, 0.26);
+      color: inherit;
       font-size: 11px;
-      color: var(--green-dark);
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .active-banner-row {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       pointer-events: none;
     }
 
-    /* Filter Chips Row */
-    .chips-scroll {
-      pointer-events: auto;
+    .active-banner-row.visible {
       display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 2px 2px 6px;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
     }
 
-    .chips-scroll::-webkit-scrollbar {
+    .active-filter-pill {
+      pointer-events: auto;
+      background: rgba(20, 73, 24, 0.92);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 72%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .reset-pill-btn {
+      pointer-events: auto;
+      border: 1px solid rgba(154, 52, 18, 0.22);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--craft-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+
+    /* ================= MAP FLOATING ACTIONS (ABOVE TAB BAR) ================= */
+    .map-fab-bar {
+      position: fixed;
+      bottom: calc(var(--nav-height) + var(--safe-bottom) + 14px);
+      left: 0;
+      right: 0;
+      z-index: 480;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      pointer-events: none;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .map-fab-bar.hidden-tab {
       display: none;
     }
 
-    .chip {
+    .fab-btn {
+      pointer-events: auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(27, 94, 32, 0.14);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--green-dark);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .fab-btn:active { transform: scale(0.93); }
+
+    .fab-btn.gps-active {
+      background: #EFF6FF;
+      color: var(--blue-gps);
+      border-color: #93C5FD;
+    }
+
+    .list-switch-pill {
+      pointer-events: auto;
+      border: none;
+      background: var(--green-dark);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+      transition: transform 0.12s ease;
+    }
+
+    .list-switch-pill:active { transform: scale(0.96); }
+
+    /* ================= FULLSCREEN OVERLAYS (LIST / PRODUCTS / FAVORITES) ================= */
+    .tab-page {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--nav-height) + var(--safe-bottom));
+      z-index: 450;
+      background: var(--bg-cream);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-page.open { display: flex; }
+
+    .list-overlay {
+      padding-top: 114px;
+      padding-bottom: 72px;
+    }
+
+    .list-overlay.has-banner {
+      padding-top: 146px;
+    }
+
+    .page-inner {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .page-header {
+      padding: 16px 14px 10px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .page-header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .page-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--green-dark);
+      letter-spacing: -0.3px;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .page-action-btn {
+      border: 1px solid var(--green-main);
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
       flex-shrink: 0;
-      border: 1px solid rgba(28, 36, 30, 0.12);
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+    }
+
+    /* ================= PRODUCTS CATALOG TAB ================= */
+    .section-heading {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--text-muted);
+      margin: 4px 2px 0;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .product-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 12px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: inherit;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .product-tile:active {
+      transform: scale(0.97);
+      border-color: var(--green-main);
+    }
+
+    .product-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .product-tile-emoji {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--bg-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+
+    .product-tile-count {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .product-tile-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .product-tile-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .quick-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .quick-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text-main);
       font-size: 13px;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 8px 12px;
       border-radius: 999px;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
-      font-family: inherit;
-      white-space: nowrap;
-    }
-
-    .chip:active {
-      transform: scale(0.96);
-    }
-
-    .chip.active {
-      background: var(--green-main);
-      color: #FFFFFF;
-      border-color: var(--green-dark);
-    }
-
-    .chip.active-amber {
-      background: var(--amber-main);
-      color: #FFFFFF;
-      border-color: #B45309;
-    }
-
-    .chip.active-craft {
-      background: var(--craft-main);
-      color: #FFFFFF;
-      border-color: #7C2D12;
-    }
-
-    .chip.active-fav {
-      background: #D92D4B;
-      color: #FFFFFF;
-      border-color: #9F1239;
-    }
-
-    .chip-divider {
-      width: 1px;
-      height: 22px;
-      background: rgba(28, 36, 30, 0.18);
-      flex-shrink: 0;
-      margin: 0 2px;
-    }
-
-    /* Counter Pill */
-    .status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-      margin-top: -4px;
-    }
-
-    .count-pill {
-      pointer-events: auto;
-      background: rgba(20, 73, 24, 0.88);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      box-shadow: var(--shadow-sm);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .reset-btn {
-      pointer-events: auto;
-      border: none;
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--craft-main);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      display: none;
       font-family: inherit;
     }
 
-    .reset-btn.visible {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* Bottom Floating Controls */
-    .bottom-controls {
-      position: fixed;
-      bottom: calc(18px + var(--safe-bottom));
-      left: 0;
-      right: 0;
-      z-index: 520;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      pointer-events: none;
-      padding: 0 14px;
-    }
-
-    .view-toggle {
-      pointer-events: auto;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(27, 94, 32, 0.15);
-      border-radius: 999px;
-      padding: 4px;
-      display: inline-flex;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .view-toggle button {
-      border: none;
-      background: transparent;
+    .quick-pill .qp-cnt {
+      font-size: 11.5px;
       color: var(--text-muted);
       font-weight: 700;
-      font-size: 14px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: inherit;
-      transition: all 0.16s ease;
     }
 
-    .view-toggle button.active {
-      background: var(--green-main);
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(46, 125, 50, 0.35);
-    }
-
-    .fab-btn {
-      pointer-events: auto;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1px solid rgba(27, 94, 32, 0.15);
-      background: rgba(255, 255, 255, 0.96);
-      color: var(--green-dark);
-      box-shadow: var(--shadow-lg);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .fab-btn:active {
-      transform: scale(0.93);
-    }
-
-    .fab-btn.gps-active {
-      background: #E3F2FD;
-      color: #1565C0;
-      border-color: #90CAF9;
-    }
-
-    /* List View Overlay */
-    .list-view {
-      position: fixed;
-      inset: 0;
-      z-index: 450;
-      background: var(--bg-cream);
-      display: none;
-      flex-direction: column;
-      padding-top: 138px;
-      padding-bottom: calc(86px + var(--safe-bottom));
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .list-view.open {
-      display: flex;
-    }
-
-    .list-inner {
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 6px 12px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    /* ================= PLACE CARDS (LIST & FAVORITES) ================= */
     .list-sort-note {
       font-size: 12.5px;
       color: var(--text-muted);
-      padding: 2px 4px 4px;
+      padding: 0 2px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .place-card {
@@ -477,7 +607,7 @@
     .dist-badge {
       background: var(--green-dark);
       color: #FFFFFF;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 8px;
@@ -490,7 +620,7 @@
       border-radius: 8px;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
     }
 
     .badge-farm { background: var(--green-soft); color: var(--green-dark); }
@@ -498,6 +628,9 @@
     .badge-craft { background: var(--craft-soft); color: var(--craft-main); }
     .badge-seasonal { background: #E0F2FE; color: #075985; }
     .badge-verified { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+    .badge-open { background: #DCFCE7; color: #15803D; }
+    .badge-closed { background: #F3F4F6; color: #6B7280; }
+    .badge-bio { background: #ECFCCB; color: #3F6212; }
 
     .fav-icon-btn {
       border: none;
@@ -509,18 +642,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
       flex-shrink: 0;
       color: #9CA3AF;
     }
 
     .fav-icon-btn.is-fav {
-      color: #E11D48;
-      background: #FFE4E6;
+      color: var(--rose-main);
+      background: var(--rose-soft);
     }
 
     .place-card-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       margin: 0 0 3px;
       color: var(--text-main);
@@ -549,6 +681,35 @@
       font-weight: 500;
     }
 
+    .fav-note-box {
+      margin-top: 9px;
+      padding: 8px 10px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: #78350F;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fav-note-btn {
+      border: none;
+      background: transparent;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 0;
+      margin-top: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     .load-more-btn {
       border: 1px solid var(--green-main);
       background: var(--surface);
@@ -558,26 +719,109 @@
       padding: 12px;
       border-radius: var(--radius-md);
       cursor: pointer;
-      margin-top: 4px;
       font-family: inherit;
     }
 
-    /* Custom Leaflet Markers */
+    /* ================= BOTTOM NAVIGATION BAR (3 TABS) ================= */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(var(--nav-height) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      z-index: 600;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 640px;
+      height: var(--nav-height);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: inherit;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-tab.active {
+      color: var(--green-main);
+    }
+
+    .nav-tab-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 26px;
+      border-radius: 999px;
+      transition: background 0.16s ease;
+    }
+
+    .nav-tab.active .nav-tab-icon-wrap {
+      background: var(--green-soft);
+    }
+
+    .nav-tab-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .nav-tab-badge {
+      position: absolute;
+      top: -3px;
+      right: -6px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--rose-main);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .nav-tab-badge.visible { display: flex; }
+
+    /* ================= COMPACT LEAFLET MARKERS & CLUSTERS ================= */
     .rf-pin-wrapper {
       background: transparent;
       border: none;
     }
 
     .rf-pin {
-      width: 34px;
-      height: 34px;
+      width: 28px;
+      height: 28px;
       border-radius: 50% 50% 50% 0;
       transform: rotate(-45deg);
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2.5px solid #FFFFFF;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.30);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
       position: relative;
     }
 
@@ -587,8 +831,8 @@
       align-items: center;
       justify-content: center;
       color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 800;
+      font-size: 10.5px;
+      font-weight: 900;
       line-height: 1;
     }
 
@@ -604,17 +848,16 @@
       background: var(--amber-bright);
       color: #451A03;
       border: 1.5px solid #FFFFFF;
-      font-size: 8.5px;
+      font-size: 7.5px;
       font-weight: 900;
-      padding: 1px 3px;
-      border-radius: 6px;
-      line-height: 1.1;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+      padding: 1px 2.5px;
+      border-radius: 5px;
+      line-height: 1;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.22);
     }
 
-    /* Custom Cluster Styling */
     .rf-cluster {
-      background: rgba(46, 125, 50, 0.22);
+      background: rgba(46, 125, 50, 0.20);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -622,50 +865,49 @@
     }
 
     .rf-cluster-inner {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: linear-gradient(135deg, #2E7D32, #1B5E20);
       color: #FFFFFF;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2.5px solid #FFFFFF;
-      box-shadow: 0 3px 10px rgba(20, 73, 24, 0.35);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(20, 73, 24, 0.32);
     }
 
     .rf-cluster-md .rf-cluster-inner {
-      width: 40px;
-      height: 40px;
-      font-size: 14px;
+      width: 36px;
+      height: 36px;
+      font-size: 13px;
       background: linear-gradient(135deg, #2E7D32, #D97706);
     }
 
     .rf-cluster-lg .rf-cluster-inner {
-      width: 46px;
-      height: 46px;
-      font-size: 14px;
-      background: linear-gradient(135deg, #E68A00, #B45309);
+      width: 42px;
+      height: 42px;
+      font-size: 13px;
+      background: linear-gradient(135deg, #D97706, #B45309);
     }
 
-    /* User Location Pulse */
     .user-dot {
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: #1D4ED8;
+      background: var(--blue-gps);
       border: 3px solid #FFFFFF;
       box-shadow: 0 0 0 6px rgba(29, 78, 216, 0.25);
     }
 
-    /* Detail Bottom Sheet */
+    /* ================= BOTTOM SHEETS (GENERIC + DETAIL) ================= */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
       z-index: 800;
-      background: rgba(15, 25, 17, 0.42);
+      background: rgba(15, 25, 17, 0.44);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
@@ -676,7 +918,7 @@
       pointer-events: auto;
     }
 
-    .detail-sheet {
+    .bottom-sheet {
       position: fixed;
       left: 0;
       right: 0;
@@ -685,16 +927,16 @@
       background: var(--surface);
       border-radius: 24px 24px 0 0;
       box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.22);
-      max-height: 84dvh;
+      max-height: 85dvh;
       max-width: 640px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      transform: translateY(105%);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(106%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .detail-sheet.open {
+    .bottom-sheet.open {
       transform: translateY(0);
     }
 
@@ -706,8 +948,8 @@
     }
 
     .sheet-handle {
-      width: 42px;
-      height: 5px;
+      width: 40px;
+      height: 4.5px;
       border-radius: 999px;
       background: #D6D3C9;
     }
@@ -721,14 +963,11 @@
       gap: 10px;
     }
 
-    .sheet-title-block {
-      min-width: 0;
-      flex: 1;
-    }
+    .sheet-title-block { min-width: 0; flex: 1; }
 
     .sheet-title {
       margin: 0 0 4px;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       line-height: 1.2;
       color: var(--text-main);
@@ -757,7 +996,6 @@
       border: none;
       background: var(--bg-cream);
       color: var(--text-main);
-      font-size: 17px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -770,7 +1008,195 @@
       -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
+    }
+
+    .sheet-footer {
+      padding: 10px 16px calc(12px + var(--safe-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 9px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      border: none;
+      background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.25);
+      font-family: inherit;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Sheet Options (Region, Products, Filters) */
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-row {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .option-row.selected {
+      background: var(--green-soft);
+      border-color: var(--green-main);
+      color: var(--green-dark);
+    }
+
+    .option-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .option-row.selected .option-count {
+      background: var(--green-main);
+      color: #FFFFFF;
+      border-color: var(--green-main);
+    }
+
+    .sheet-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .grid-check-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 11px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .grid-check-btn.selected {
+      background: var(--green-soft);
+      border-color: var(--green-main);
+      color: var(--green-dark);
+    }
+
+    .grid-check-btn .gc-cnt {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .grid-check-btn.selected .gc-cnt {
+      color: var(--green-dark);
+    }
+
+    .filter-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-opt {
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pill-opt.selected {
+      background: var(--green-main);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+
+    .pill-opt.selected-amber {
+      background: var(--amber-main);
+      color: #FFFFFF;
+      border-color: #B45309;
+    }
+
+    /* Detail Sheet Blocks */
+    .photo-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .photo-strip::-webkit-scrollbar { display: none; }
+
+    .photo-strip img {
+      height: 150px;
+      width: auto;
+      min-width: 210px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .info-block {
@@ -789,7 +1215,7 @@
       margin-bottom: 6px;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .info-value {
@@ -812,15 +1238,33 @@
       font-size: 13.5px;
     }
 
-    .hours-row strong {
-      color: var(--green-dark);
-      flex-shrink: 0;
+    .hours-row strong { color: var(--green-dark); flex-shrink: 0; }
+
+    .price-table {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
     }
 
-    .pay-chips {
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+    }
+
+    .price-val {
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .pay-chips, .links-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
     }
 
     .pay-pill {
@@ -833,12 +1277,6 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-    }
-
-    .links-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
     }
 
     .link-chip {
@@ -855,37 +1293,36 @@
       gap: 5px;
     }
 
-    .sheet-footer {
-      padding: 10px 16px calc(12px + var(--safe-bottom));
-      border-top: 1px solid var(--border);
-      background: var(--surface);
+    .note-input-row {
       display: flex;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .btn-primary {
+    .note-input {
       flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .note-save-btn {
       border: none;
-      background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+      background: var(--green-main);
       color: #FFFFFF;
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 13px 16px;
-      border-radius: 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.28);
       font-family: inherit;
     }
 
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
-    /* Navigator Picker Modal */
+    /* ================= NAVIGATOR PICKER MODAL ================= */
     .nav-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -898,9 +1335,7 @@
       padding-bottom: calc(14px + var(--safe-bottom));
     }
 
-    .nav-modal-backdrop.open {
-      display: flex;
-    }
+    .nav-modal-backdrop.open { display: flex; }
 
     .nav-modal {
       width: 100%;
@@ -920,19 +1355,8 @@
       to { transform: translateY(0); opacity: 1; }
     }
 
-    .nav-modal-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 0 0 2px;
-      text-align: center;
-    }
-
-    .nav-modal-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      text-align: center;
-      margin: 0 0 6px;
-    }
+    .nav-modal-title { font-size: 16px; font-weight: 800; margin: 0 0 2px; text-align: center; }
+    .nav-modal-sub { font-size: 12.5px; color: var(--text-muted); text-align: center; margin: 0 0 6px; }
 
     .nav-option {
       text-decoration: none;
@@ -963,7 +1387,7 @@
       margin-top: 2px;
     }
 
-    /* Loading & Toast */
+    /* ================= LOADER, TOAST, EMPTY ================= */
     .loader-overlay {
       position: fixed;
       inset: 0;
@@ -973,37 +1397,32 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       padding: 24px;
       text-align: center;
       transition: opacity 0.25s ease;
     }
 
-    .loader-overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
+    .loader-overlay.hidden { opacity: 0; pointer-events: none; }
 
     .spinner {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border: 4px solid #D9E5DA;
       border-top-color: var(--green-main);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .toast {
       position: fixed;
-      top: 130px;
+      top: 112px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       z-index: 980;
-      background: rgba(28, 36, 30, 0.92);
+      background: rgba(26, 35, 28, 0.94);
       color: #FFFFFF;
       font-size: 13px;
       font-weight: 600;
@@ -1017,15 +1436,14 @@
       text-align: center;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .empty-state {
       text-align: center;
       padding: 40px 20px;
       color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -1038,18 +1456,19 @@
       <path d="M32 18 C24.3 18 18 24.3 18 32 C18 41.5 32 54 32 54 C32 54 46 41.5 46 32 C46 24.3 39.7 18 32 18 Z" fill="#FFFFFF"/>
       <path d="M32 41 L32 30 M32 34 C27 33 25 28 27 25 C30 26 32 29 32 34 Z M32 33 C37 32 39 27 37 24 C34 25 32 28 32 33 Z" fill="#2E7D32" stroke="#2E7D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <div style="font-size:20px;font-weight:800;color:#144918;">RootFaro</div>
-    <div class="spinner"></div>
-    <div id="loaderText" style="font-size:14px;color:#5C6B60;">Загружаем базу ферм и автоматов 24/7…</div>
+    <div style="font-size:22px;font-weight:800;color:#144918;letter-spacing:-0.4px;">RootFaro</div>
+    <div style="font-size:13px;font-weight:600;color:#5C6B60;margin-top:-6px;">Discover local. Buy directly.</div>
+    <div class="spinner" style="margin-top:6px;"></div>
+    <div id="loaderText" style="font-size:13.5px;color:#5C6B60;">Загружаем фермы, лавки и автоматы 24/7…</div>
   </div>
 
   <!-- Map -->
   <div id="map"></div>
 
-  <!-- Top Controls -->
-  <div class="top-overlay">
+  <!-- Top Floating Controls (Map Tab) -->
+  <div id="topOverlay" class="top-overlay">
     <div class="search-bar-card">
-      <div class="brand-mark" id="brandReset" title="Показать всю базу">
+      <div class="brand-mark" id="brandReset" title="Показать всю карту">
         <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="14" fill="#1B5E20"/>
           <path d="M14 34 A18 18 0 0 1 50 34" fill="none" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round"/>
@@ -1060,43 +1479,67 @@
       </div>
 
       <div class="search-input-wrap">
-        <input id="searchInput" class="search-input" type="search" placeholder="Поиск: город, молоко, мясо, ферма…" autocomplete="off" />
-        <button id="searchClear" class="search-clear" type="button" aria-label="Очистить поиск">✕</button>
-      </div>
-
-      <div class="region-select-wrap">
-        <select id="regionSelect" class="region-select" aria-label="Выбор региона">
-          <option value="all">Все регионы</option>
-        </select>
+        <input id="searchInput" class="search-input" type="search" placeholder="Яйца, молоко, город или индекс…" autocomplete="off" />
+        <button id="searchClear" class="search-clear" type="button" aria-label="Очистить поиск">
+          <svg class="icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
     </div>
 
-    <div class="chips-scroll" id="chipsRow">
-      <button class="chip active" data-cat="all" type="button">Все</button>
-      <button class="chip" data-cat="vending_247" type="button">🕒 24/7 и автоматы</button>
-      <button class="chip" data-cat="farm_shop" type="button">🌿 Фермы</button>
-      <button class="chip" data-cat="producer" type="button">🍷 Производства</button>
-      <button class="chip" data-cat="favorites" type="button">❤️ Избранное</button>
-      <div class="chip-divider"></div>
-      <button class="chip" data-prod="dairy_eggs" type="button">🥛 Молочка и яйца</button>
-      <button class="chip" data-prod="meat" type="button">🥩 Мясо</button>
-      <button class="chip" data-prod="produce" type="button">🥕 Овощи и фрукты</button>
-      <button class="chip" data-prod="bakery" type="button">🍞 Хлеб</button>
-      <button class="chip" data-prod="honey_pantry" type="button">🍯 Мёд и бакалея</button>
-      <button class="chip" data-prod="drinks" type="button">🍺 Напитки</button>
+    <!-- Clean 4-button Filter Row -->
+    <div class="filter-bar-row">
+      <button id="btnRegionFilter" class="f-btn" type="button">
+        <span class="f-label" id="regionBtnLabel">Регион</span>
+        <svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+
+      <button id="btnProductsFilter" class="f-btn" type="button">
+        <span class="f-label" id="productsBtnLabel">Товары</span>
+        <svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+
+      <button id="btn247Toggle" class="f-btn" type="button">
+        <svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>24/7</span>
+      </button>
+
+      <button id="btnMoreFilters" class="f-btn" type="button" aria-label="Расширенные фильтры">
+        <svg class="icon" style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+        <span id="moreFiltersBadge" class="f-badge" style="display:none;"></span>
+      </button>
     </div>
 
-    <div class="status-row">
-      <div id="countPill" class="count-pill">Загрузка…</div>
-      <button id="resetFiltersBtn" class="reset-btn" type="button">✕ Сбросить</button>
+    <!-- Active Filter Indicator (shown only when filters/search are applied) -->
+    <div id="activeBannerRow" class="active-banner-row">
+      <div id="activeFilterSummary" class="active-filter-pill"></div>
+      <button id="resetAllBtn" class="reset-pill-btn" type="button">
+        <svg class="icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        <span>Сбросить</span>
+      </button>
     </div>
   </div>
 
-  <!-- List View -->
-  <div id="listView" class="list-view">
-    <div class="list-inner">
+  <!-- Map Floating Action Bar -->
+  <div id="mapFabBar" class="map-fab-bar">
+    <button id="gpsBtn" class="fab-btn" type="button" title="Моё местоположение" aria-label="Моё местоположение">
+      <svg class="icon" style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+    </button>
+
+    <button id="btnToggleMapList" class="list-switch-pill" type="button">
+      <svg id="listSwitchIcon" class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>
+      <span id="listSwitchLabel">Список (0)</span>
+    </button>
+
+    <button id="fitAllBtn" class="fab-btn" type="button" title="Показать найденные точки" aria-label="Показать найденные точки">
+      <svg class="icon" style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+    </button>
+  </div>
+
+  <!-- List Overlay (within Map Tab) -->
+  <div id="listView" class="tab-page list-overlay">
+    <div class="page-inner">
       <div class="list-sort-note">
-        <span id="listSortLabel">Сортировка по расстоянию от центра карты</span>
+        <span id="listSortLabel">Ближайшие к центру карты</span>
         <span id="listUpdatedLabel"></span>
       </div>
       <div id="listContainer"></div>
@@ -1104,33 +1547,203 @@
     </div>
   </div>
 
-  <!-- Bottom Floating Controls -->
-  <div class="bottom-controls">
-    <button id="gpsBtn" class="fab-btn" type="button" title="Моё местоположение" aria-label="Моё местоположение">📍</button>
-    <div class="view-toggle" role="tablist">
-      <button id="btnMapView" class="active" type="button">🗺️ Карта</button>
-      <button id="btnListView" type="button">📋 Список</button>
+  <!-- TAB 2: Products Discovery Page -->
+  <div id="productsPage" class="tab-page">
+    <div class="page-header">
+      <div class="page-header-inner">
+        <h1 class="page-title">Найти продукт</h1>
+        <p class="page-subtitle">Discover local. Buy directly. Выберите товар — покажем ближайшие фермы и автоматы.</p>
+      </div>
     </div>
-    <button id="fitAllBtn" class="fab-btn" type="button" title="Показать все точки" aria-label="Показать все точки">🧭</button>
+    <div class="page-inner">
+      <div class="section-heading">Популярные продукты</div>
+      <div id="productsCatalogGrid" class="product-grid"></div>
+
+      <div class="section-heading" style="margin-top:6px;">Сезонное и форматы</div>
+      <div id="seasonalQuickPills" class="quick-pills-wrap"></div>
+    </div>
   </div>
 
-  <!-- Detail Bottom Sheet -->
+  <!-- TAB 3: Favorites Page -->
+  <div id="favoritesPage" class="tab-page">
+    <div class="page-header">
+      <div class="page-header-inner">
+        <div class="page-title-row">
+          <h1 class="page-title">Мои места</h1>
+          <button id="showFavsOnMapBtn" class="page-action-btn" type="button" style="display:none;">
+            <svg class="icon" style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
+            <span>На карте</span>
+          </button>
+        </div>
+        <p class="page-subtitle">Любимые фермы, автоматы и личные заметки к ним.</p>
+      </div>
+    </div>
+    <div class="page-inner">
+      <div id="favoritesContainer"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Bar (3 Primary Sections) -->
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <div class="bottom-nav-inner">
+      <button class="nav-tab active" data-tab="map" type="button">
+        <div class="nav-tab-icon-wrap">
+          <svg class="icon" style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        </div>
+        <span class="nav-tab-label">Карта</span>
+      </button>
+
+      <button class="nav-tab" data-tab="products" type="button">
+        <div class="nav-tab-icon-wrap">
+          <svg class="icon" style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <span class="nav-tab-label">Продукты</span>
+      </button>
+
+      <button class="nav-tab" data-tab="favorites" type="button">
+        <div class="nav-tab-icon-wrap">
+          <svg class="icon" style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span id="favNavBadge" class="nav-tab-badge">0</span>
+        </div>
+        <span class="nav-tab-label">Избранное</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Shared Backdrop -->
   <div id="sheetBackdrop" class="sheet-backdrop"></div>
-  <div id="detailSheet" class="detail-sheet" role="dialog" aria-modal="true">
-    <div class="sheet-handle-bar" id="sheetHandleBar"><div class="sheet-handle"></div></div>
+
+  <!-- SHEET 1: Region Picker -->
+  <div id="regionSheet" class="bottom-sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle-bar" data-close-sheet><div class="sheet-handle"></div></div>
+    <div class="sheet-header">
+      <div class="sheet-title-block">
+        <h2 class="sheet-title">Выбор региона</h2>
+        <div class="sheet-sub">Выберите регион или смотрите всю базу сразу</div>
+      </div>
+      <button class="close-btn" data-close-sheet type="button" aria-label="Закрыть">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div id="regionOptionsList" class="option-list"></div>
+    </div>
+  </div>
+
+  <!-- SHEET 2: Products Picker -->
+  <div id="productsSheet" class="bottom-sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle-bar" data-close-sheet><div class="sheet-handle"></div></div>
+    <div class="sheet-header">
+      <div class="sheet-title-block">
+        <h2 class="sheet-title">Фильтр по товарам</h2>
+        <div class="sheet-sub">Можно выбрать сразу несколько категорий или продуктов</div>
+      </div>
+      <button class="close-btn" data-close-sheet type="button" aria-label="Закрыть">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div>
+        <div class="filter-group-title"><span>Категории</span></div>
+        <div id="sheetProdL1Grid" class="sheet-grid-2"></div>
+      </div>
+      <div>
+        <div class="filter-group-title"><span>Конкретные продукты</span></div>
+        <div id="sheetProdL2Pills" class="pill-group"></div>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button id="clearProductsSheetBtn" class="btn-secondary" type="button">Очистить</button>
+      <button id="applyProductsSheetBtn" class="btn-primary" type="button">Показать точки</button>
+    </div>
+  </div>
+
+  <!-- SHEET 3: Advanced Filters -->
+  <div id="filtersSheet" class="bottom-sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle-bar" data-close-sheet><div class="sheet-handle"></div></div>
+    <div class="sheet-header">
+      <div class="sheet-title-block">
+        <h2 class="sheet-title">Фильтры</h2>
+        <div class="sheet-sub">Тип продавца, график работы, оплата и радиус</div>
+      </div>
+      <button class="close-btn" data-close-sheet type="button" aria-label="Закрыть">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div>
+        <div class="filter-group-title"><span>Тип продавца</span></div>
+        <div id="filterTypeGroup" class="pill-group">
+          <button class="pill-opt" data-type="all" type="button">Все</button>
+          <button class="pill-opt" data-type="farm_shop" type="button">🌿 Фермы и лавки</button>
+          <button class="pill-opt" data-type="vending_247" type="button">🕒 Автоматы 24/7</button>
+          <button class="pill-opt" data-type="producer" type="button">🍷 Производители</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="filter-group-title">
+          <span>Время работы</span>
+          <span id="openNowStatsHint" style="font-weight:600;text-transform:none;letter-spacing:0;"></span>
+        </div>
+        <div id="filterHoursGroup" class="pill-group">
+          <button class="pill-opt" data-hours="all" type="button">Любое</button>
+          <button class="pill-opt" data-hours="open_now" type="button">● Открыто сейчас</button>
+          <button class="pill-opt" data-hours="247" type="button">🕒 Только 24/7</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="filter-group-title"><span>Оплата</span></div>
+        <div id="filterPayGroup" class="pill-group">
+          <button class="pill-opt" data-pay="cash" type="button">💵 Наличные</button>
+          <button class="pill-opt" data-pay="card" type="button">💳 Карта</button>
+          <button class="pill-opt" data-pay="honesty_box" type="button">🪙 Касса доверия</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="filter-group-title">
+          <span>Расстояние</span>
+          <span id="radiusRefHint" style="font-weight:600;text-transform:none;letter-spacing:0;">от центра карты</span>
+        </div>
+        <div id="filterRadiusGroup" class="pill-group">
+          <button class="pill-opt" data-radius="0" type="button">Любое</button>
+          <button class="pill-opt" data-radius="5" type="button">до 5 км</button>
+          <button class="pill-opt" data-radius="10" type="button">до 10 км</button>
+          <button class="pill-opt" data-radius="25" type="button">до 25 км</button>
+          <button class="pill-opt" data-radius="50" type="button">до 50 км</button>
+          <button class="pill-opt" data-radius="100" type="button">до 100 км</button>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button id="clearMoreFiltersBtn" class="btn-secondary" type="button">Сбросить</button>
+      <button id="applyMoreFiltersBtn" class="btn-primary" type="button">Показать точки</button>
+    </div>
+  </div>
+
+  <!-- SHEET 4: Producer Detail Card -->
+  <div id="detailSheet" class="bottom-sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle-bar" data-close-sheet><div class="sheet-handle"></div></div>
     <div class="sheet-header">
       <div class="sheet-title-block">
         <h2 id="sheetTitle" class="sheet-title"></h2>
         <div id="sheetSub" class="sheet-sub"></div>
       </div>
       <div class="sheet-header-actions">
-        <button id="sheetFavBtn" class="fav-icon-btn" type="button" aria-label="В избранное">♡</button>
-        <button id="sheetCloseBtn" class="close-btn" type="button" aria-label="Закрыть">✕</button>
+        <button id="sheetFavBtn" class="fav-icon-btn" type="button" aria-label="В избранное"></button>
+        <button class="close-btn" data-close-sheet type="button" aria-label="Закрыть">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
     </div>
     <div id="sheetBody" class="sheet-body"></div>
     <div class="sheet-footer">
-      <button id="sheetRouteBtn" class="btn-primary" type="button">🧭 Построить маршрут</button>
+      <button id="sheetRouteBtn" class="btn-primary" type="button">
+        <svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        <span>Построить маршрут</span>
+      </button>
     </div>
   </div>
 
@@ -1149,7 +1762,8 @@
         <span>🍎 Apple Maps</span><span>Открыть →</span>
       </a>
       <button id="navCopyCoords" class="nav-option" type="button">
-        <span>📋 Скопировать координаты</span><span id="navCoordsPreview" style="font-size:12px;color:#5C6B60;"></span>
+        <span>📋 Скопировать координаты</span>
+        <span id="navCoordsPreview" style="font-size:12px;color:#5C6B60;"></span>
       </button>
       <button id="navCancel" class="nav-option cancel" type="button">Отмена</button>
     </div>
@@ -1165,26 +1779,35 @@
 
       const DATA_URL = "./data/all_points.json";
       const FAV_STORAGE_KEY = "rootfaro_favorites_v1";
+      const NOTES_STORAGE_KEY = "rootfaro_fav_notes_v1";
 
-      const REGION_NAMES = {
-        "de-nrw-muensterland": "Мюнстерланд (DE)",
-        "de-nrw-aachen-eifel": "Ахен и Айфель (DE)",
-        "nl-limburg": "Лимбург (NL)",
-        "nl-twente-achterhoek": "Твенте (NL)",
-        "de-nrw-ruhr-rhein": "Рур и Рейнланд (DE)",
-        "nl-brabant": "Брабант (NL)",
-        "be-flanders-east": "Фландрия (BE)",
-        "de-bayern-sued": "Южная Бавария (DE)"
+      const HEART_OUTLINE_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+      const HEART_FILLED_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+      const LEAF_PIN_SVG = '<svg style="width:13px;height:13px;" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>';
+      const CRAFT_PIN_SVG = '<svg style="width:13px;height:13px;" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v2h1v4.5A5.5 5.5 0 0 0 11 13.7V20H8v2h8v-2h-3v-6.3a5.5 5.5 0 0 0 3-5.2V4h1V2H7z"/></svg>';
+
+      const REGION_META = {
+        "de-nrw-muensterland": { name: "Мюнстерланд", short: "Мюнстерланд", country: "DE" },
+        "de-nrw-aachen-eifel": { name: "Ахен и Айфель", short: "Ахен / Айфель", country: "DE" },
+        "nl-limburg": { name: "Лимбург", short: "Лимбург", country: "NL" },
+        "nl-twente-achterhoek": { name: "Твенте и Ахтерхук", short: "Твенте", country: "NL" },
+        "de-nrw-ruhr-rhein": { name: "Рур и Рейнланд", short: "Рур / Рейн", country: "DE" },
+        "nl-brabant": { name: "Брабант", short: "Брабант", country: "NL" },
+        "be-flanders-east": { name: "Фландрия", short: "Фландрия", country: "BE" },
+        "de-bayern-sued": { name: "Южная Бавария", short: "Бавария", country: "DE" }
       };
 
-      const PRODUCT_L1_LABELS = {
-        meat: "🥩 Мясо и птица",
-        dairy_eggs: "🥛 Молочка и яйца",
-        produce: "🥕 Овощи и фрукты",
-        bakery: "🍞 Хлеб и выпечка",
-        honey_pantry: "🍯 Мёд и бакалея",
-        drinks: "🍺 Напитки"
-      };
+      const PRODUCT_L1_META = [
+        { key: "dairy_eggs", label: "Молочка и яйца", emoji: "🥛" },
+        { key: "meat", label: "Мясо и птица", emoji: "🥩" },
+        { key: "produce", label: "Овощи и фрукты", emoji: "🥕" },
+        { key: "bakery", label: "Хлеб и выпечка", emoji: "🍞" },
+        { key: "honey_pantry", label: "Мёд и бакалея", emoji: "🍯" },
+        { key: "drinks", label: "Напитки и крафт", emoji: "🍺" }
+      ];
+
+      const PRODUCT_L1_MAP = {};
+      PRODUCT_L1_META.forEach(function (item) { PRODUCT_L1_MAP[item.key] = item; });
 
       const PRODUCT_L2_LABELS = {
         beef: "Говядина",
@@ -1224,6 +1847,73 @@
         juice: "Сок"
       };
 
+      const POPULAR_L2_KEYS = [
+        { key: "eggs", label: "🥚 Яйца" },
+        { key: "milk", label: "🥛 Молоко" },
+        { key: "raw_milk", label: "🐄 Сырое молоко" },
+        { key: "cheese", label: "🧀 Сыр" },
+        { key: "potatoes", label: "🥔 Картофель" },
+        { key: "honey", label: "🍯 Мёд" },
+        { key: "sausages", label: "🌭 Колбасы" },
+        { key: "beef", label: "🥩 Говядина" },
+        { key: "strawberries", label: "🍓 Клубника" },
+        { key: "asparagus", label: "🌿 Спаржа" },
+        { key: "apples", label: "🍎 Яблоки" },
+        { key: "bread", label: "🍞 Хлеб" },
+        { key: "ice_cream", label: "🍨 Мороженое" },
+        { key: "beer", label: "🍺 Пиво" }
+      ];
+
+      const CATALOG_CARDS = [
+        { id: "eggs", title: "Яйца", sub: "Фермерские и из автоматов", emoji: "🥚", l2: ["eggs"] },
+        { id: "milk", title: "Молоко", sub: "Свежее и сырое (Milchtankstelle)", emoji: "🥛", l2: ["milk", "raw_milk"] },
+        { id: "cheese", title: "Сыр и молочка", sub: "Сыроварни, масло, йогурт", emoji: "🧀", l2: ["cheese", "butter", "yogurt", "ice_cream"], fallbackL1: ["dairy_eggs"] },
+        { id: "meat", title: "Мясо и колбасы", sub: "Говядина, свинина, птица, гриль", emoji: "🥩", l1: ["meat"] },
+        { id: "potatoes", title: "Картофель", sub: "Свежий урожай в мешках", emoji: "🥔", l2: ["potatoes"] },
+        { id: "vegetables", title: "Овощи", sub: "Сезонные с поля и теплиц", emoji: "🥕", l2: ["vegetables", "asparagus"], fallbackL1: ["produce"] },
+        { id: "fruit", title: "Фрукты и ягоды", sub: "Яблоки, клубника, груши", emoji: "🍎", l2: ["fruit", "apples", "strawberries", "berries"] },
+        { id: "honey", title: "Мёд", sub: "Пасеки и прямые продажи", emoji: "🍯", l2: ["honey"] },
+        { id: "bakery", title: "Хлеб и выпечка", sub: "Ремесленные пекарни и мука", emoji: "🍞", l1: ["bakery"] },
+        { id: "drinks", title: "Напитки", sub: "Соки, крафтовое пиво, вино, сидр", emoji: "🍺", l1: ["drinks"] }
+      ];
+
+      const SEASONAL_QUICK = [
+        { label: "🕒 Автоматы 24/7", action: "247" },
+        { label: "🪙 Касса доверия", action: "pay", val: "honesty_box" },
+        { label: "🍓 Клубника", action: "l2", val: "strawberries" },
+        { label: "🌿 Спаржа", action: "l2", val: "asparagus" },
+        { label: "🐄 Сырое молоко", action: "l2", val: "raw_milk" },
+        { label: "🍨 Фермерское мороженое", action: "l2", val: "ice_cream" },
+        { label: "🍷 Вино и дистилляты", action: "l2", val: "wine" }
+      ];
+
+      const SEARCH_SYNONYMS = {
+        eggs: "яйца яйцо eier ei eieren eggs",
+        milk: "молоко milch melk milk milchtankstelle",
+        raw_milk: "сырое молоко rohmilch milchtankstelle raw milk",
+        cheese: "сыр käse kaas cheese",
+        butter: "масло butter boter",
+        yogurt: "йогурт творог joghurt quark",
+        ice_cream: "мороженое eis ijs ice cream",
+        potatoes: "картофель картошка kartoffeln aardappelen potatoes",
+        asparagus: "спаржа spargel asperges asparagus",
+        strawberries: "клубника erdbeeren aardbeien strawberries",
+        berries: "ягоды beeren bessen berries",
+        apples: "яблоки груши äpfel birnen appels apples",
+        vegetables: "овощи gemüse groenten vegetables",
+        fruit: "фрукты obst fruit",
+        meat: "мясо fleisch vlees meat",
+        beef: "говядина rindfleisch rundvlees beef",
+        pork: "свинина schweinefleisch pork",
+        poultry: "птица курица geflügel kip poultry",
+        sausages: "колбаса колбасы ветчина wurst schinken grillwurst",
+        honey: "мёд мед пасека honig honing imkerei honey",
+        bread: "хлеб выпечка brot brötchen bakkerij bread",
+        drinks: "напитки пиво вино сок bier wein saft drinks",
+        beer: "пиво пивоварня bier brauerei brouwerij beer",
+        wine: "вино винодельня wein weingut wine"
+      };
+
       const PAYMENT_LABELS = {
         cash: "💵 Наличные",
         card: "💳 Карта",
@@ -1231,48 +1921,99 @@
         mobile: "📱 Телефон / QR"
       };
 
-      // App State
+      // ================= STATE =================
       let allPoints = [];
       let filteredPoints = [];
       let updatedAtStr = "";
-      let activeCategory = "all";
-      let activeProducts = new Set();
+
+      let activeTab = "map";
+      let mapSubView = "map";
+      let onlyFavoritesOnMap = false;
+
       let activeRegion = "all";
+      let activeProdL1 = new Set();
+      let activeProdL2 = new Set();
+      let activeSellerType = "all";
+      let activeHoursMode = "all";
+      let activePayments = new Set();
+      let activeRadiusKm = 0;
       let searchQuery = "";
-      let currentView = "map";
+
       let userLocation = null;
       let userMarker = null;
       let selectedPoint = null;
+      let activeSheetId = null;
       let listRenderLimit = 40;
-      let favorites = loadFavorites();
 
-      // DOM elements
+      let favorites = loadFavorites();
+      let favNotes = loadFavNotes();
+
+      // ================= DOM =================
       const loader = document.getElementById("loader");
       const loaderText = document.getElementById("loaderText");
+      const topOverlay = document.getElementById("topOverlay");
+      const mapFabBar = document.getElementById("mapFabBar");
       const searchInput = document.getElementById("searchInput");
       const searchClear = document.getElementById("searchClear");
-      const regionSelect = document.getElementById("regionSelect");
-      const chipsRow = document.getElementById("chipsRow");
-      const countPill = document.getElementById("countPill");
-      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+      const brandReset = document.getElementById("brandReset");
+
+      const btnRegionFilter = document.getElementById("btnRegionFilter");
+      const regionBtnLabel = document.getElementById("regionBtnLabel");
+      const btnProductsFilter = document.getElementById("btnProductsFilter");
+      const productsBtnLabel = document.getElementById("productsBtnLabel");
+      const btn247Toggle = document.getElementById("btn247Toggle");
+      const btnMoreFilters = document.getElementById("btnMoreFilters");
+      const moreFiltersBadge = document.getElementById("moreFiltersBadge");
+
+      const activeBannerRow = document.getElementById("activeBannerRow");
+      const activeFilterSummary = document.getElementById("activeFilterSummary");
+      const resetAllBtn = document.getElementById("resetAllBtn");
+
+      const gpsBtn = document.getElementById("gpsBtn");
+      const fitAllBtn = document.getElementById("fitAllBtn");
+      const btnToggleMapList = document.getElementById("btnToggleMapList");
+      const listSwitchIcon = document.getElementById("listSwitchIcon");
+      const listSwitchLabel = document.getElementById("listSwitchLabel");
+
       const listView = document.getElementById("listView");
       const listContainer = document.getElementById("listContainer");
       const listSortLabel = document.getElementById("listSortLabel");
       const listUpdatedLabel = document.getElementById("listUpdatedLabel");
       const loadMoreBtn = document.getElementById("loadMoreBtn");
-      const btnMapView = document.getElementById("btnMapView");
-      const btnListView = document.getElementById("btnListView");
-      const gpsBtn = document.getElementById("gpsBtn");
-      const fitAllBtn = document.getElementById("fitAllBtn");
-      const brandReset = document.getElementById("brandReset");
+
+      const productsPage = document.getElementById("productsPage");
+      const productsCatalogGrid = document.getElementById("productsCatalogGrid");
+      const seasonalQuickPills = document.getElementById("seasonalQuickPills");
+
+      const favoritesPage = document.getElementById("favoritesPage");
+      const favoritesContainer = document.getElementById("favoritesContainer");
+      const showFavsOnMapBtn = document.getElementById("showFavsOnMapBtn");
+      const favNavBadge = document.getElementById("favNavBadge");
 
       const sheetBackdrop = document.getElementById("sheetBackdrop");
+      const regionSheet = document.getElementById("regionSheet");
+      const regionOptionsList = document.getElementById("regionOptionsList");
+
+      const productsSheet = document.getElementById("productsSheet");
+      const sheetProdL1Grid = document.getElementById("sheetProdL1Grid");
+      const sheetProdL2Pills = document.getElementById("sheetProdL2Pills");
+      const clearProductsSheetBtn = document.getElementById("clearProductsSheetBtn");
+      const applyProductsSheetBtn = document.getElementById("applyProductsSheetBtn");
+
+      const filtersSheet = document.getElementById("filtersSheet");
+      const filterTypeGroup = document.getElementById("filterTypeGroup");
+      const filterHoursGroup = document.getElementById("filterHoursGroup");
+      const filterPayGroup = document.getElementById("filterPayGroup");
+      const filterRadiusGroup = document.getElementById("filterRadiusGroup");
+      const openNowStatsHint = document.getElementById("openNowStatsHint");
+      const radiusRefHint = document.getElementById("radiusRefHint");
+      const clearMoreFiltersBtn = document.getElementById("clearMoreFiltersBtn");
+      const applyMoreFiltersBtn = document.getElementById("applyMoreFiltersBtn");
+
       const detailSheet = document.getElementById("detailSheet");
-      const sheetHandleBar = document.getElementById("sheetHandleBar");
-      const sheetCloseBtn = document.getElementById("sheetCloseBtn");
-      const sheetFavBtn = document.getElementById("sheetFavBtn");
       const sheetTitle = document.getElementById("sheetTitle");
       const sheetSub = document.getElementById("sheetSub");
+      const sheetFavBtn = document.getElementById("sheetFavBtn");
       const sheetBody = document.getElementById("sheetBody");
       const sheetRouteBtn = document.getElementById("sheetRouteBtn");
 
@@ -1284,36 +2025,37 @@
       const navCopyCoords = document.getElementById("navCopyCoords");
       const navCoordsPreview = document.getElementById("navCoordsPreview");
       const navCancel = document.getElementById("navCancel");
+
       const toastEl = document.getElementById("toast");
 
-      // Map setup
+      // ================= MAP INIT (FREE OPENSTREETMAP TILES — NO API KEY) =================
       const map = L.map("map", {
         zoomControl: false,
         preferCanvas: true,
         tapTolerance: 20
       }).setView([51.45, 6.75], 8);
 
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
-        subdomains: "abcd",
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> &copy; CARTO'
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
       }).addTo(map);
 
       const clusterGroup = L.markerClusterGroup({
-        maxClusterRadius: 52,
+        maxClusterRadius: 48,
+        zoomToBoundsOnClick: true,
         spiderfyOnMaxZoom: true,
         showCoverageOnHover: false,
         chunkedLoading: true,
         iconCreateFunction: function (cluster) {
           const count = cluster.getChildCount();
           let cls = "rf-cluster";
-          let size = 44;
+          let size = 38;
           if (count >= 100) {
             cls += " rf-cluster-lg";
-            size = 56;
+            size = 50;
           } else if (count >= 20) {
             cls += " rf-cluster-md";
-            size = 50;
+            size = 44;
           }
           return L.divIcon({
             html: '<div class="rf-cluster-inner">' + count + "</div>",
@@ -1324,20 +2066,38 @@
       });
       map.addLayer(clusterGroup);
 
-      // Helpers
+      // ================= STORAGE & UTILS =================
       function loadFavorites() {
         try {
           const raw = localStorage.getItem(FAV_STORAGE_KEY);
           return new Set(raw ? JSON.parse(raw) : []);
-        } catch (e) {
-          return new Set();
-        }
+        } catch (e) { return new Set(); }
       }
 
       function saveFavorites() {
         try {
           localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(favorites)));
         } catch (e) {}
+        updateFavBadge();
+      }
+
+      function loadFavNotes() {
+        try {
+          const raw = localStorage.getItem(NOTES_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) { return {}; }
+      }
+
+      function saveFavNotes() {
+        try {
+          localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(favNotes));
+        } catch (e) {}
+      }
+
+      function updateFavBadge() {
+        const count = favorites.size;
+        favNavBadge.textContent = count > 99 ? "99+" : String(count);
+        favNavBadge.classList.toggle("visible", count > 0);
       }
 
       function escapeHtml(str) {
@@ -1357,7 +2117,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           toastEl.classList.remove("show");
-        }, 2600);
+        }, 2500);
       }
 
       function haversineKm(lat1, lon1, lat2, lon2) {
@@ -1383,6 +2143,118 @@
         return { lat: c.lat, lon: c.lng, isGps: false };
       }
 
+      function getRegionDisplayName(rid) {
+        if (REGION_META[rid]) return REGION_META[rid].name + " (" + REGION_META[rid].country + ")";
+        return rid || "";
+      }
+
+      function getRegionShortName(rid) {
+        if (REGION_META[rid]) return REGION_META[rid].short;
+        return rid || "Регион";
+      }
+
+      function formatLocationLine(p) {
+        const city = p.address && p.address.city;
+        const country = p.country || (REGION_META[p.region_id] && REGION_META[p.region_id].country) || "";
+        if (city) {
+          return country ? (city + " • " + country) : city;
+        }
+        if (REGION_META[p.region_id]) {
+          return REGION_META[p.region_id].name + " • " + REGION_META[p.region_id].country;
+        }
+        return p.region_id || country || "";
+      }
+
+      // ================= LIGHTWEIGHT OSM OPENING HOURS PARSER =================
+      const DAY_IDX = { mo: 1, tu: 2, we: 3, th: 4, fr: 5, sa: 6, su: 0 };
+
+      function expandDayToken(token) {
+        const clean = token.trim().toLowerCase();
+        if (!clean || clean === "ph" || clean === "sh") return [];
+        if (clean.indexOf("-") !== -1) {
+          const parts = clean.split("-");
+          const a = DAY_IDX[parts[0].slice(0, 2)];
+          const b = DAY_IDX[parts[1].slice(0, 2)];
+          if (a === undefined || b === undefined) return [];
+          const res = [];
+          let cur = a;
+          for (let guard = 0; guard < 7; guard++) {
+            res.push(cur);
+            if (cur === b) break;
+            cur = (cur + 1) % 7;
+          }
+          return res;
+        }
+        const single = DAY_IDX[clean.slice(0, 2)];
+        return single !== undefined ? [single] : [];
+      }
+
+      function isOpenNow(p, nowDate) {
+        if (p.is_24_7) return true;
+        const raw = (p.hours && (p.hours.self_service || p.hours.shop || p.hours.raw)) || "";
+        const str = raw.trim();
+        if (!str) return null;
+        if (/^24\s*\/\s*7/i.test(str) || /00:00\s*-\s*24:00/.test(str)) return true;
+
+        const now = nowDate || new Date();
+        const today = now.getDay();
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+
+        const rules = str.split(";").map(function (s) { return s.trim(); }).filter(Boolean);
+        let matchedAnyRule = false;
+        let result = null;
+
+        for (let i = 0; i < rules.length; i++) {
+          const rule = rules[i];
+          if (/^ph\b/i.test(rule)) continue;
+
+          const m = rule.match(/^([A-Za-z,\-\s]+?)\s+(off|closed|[\d:,\-\s+]+)$/i);
+          let days = [0, 1, 2, 3, 4, 5, 6];
+          let timesPart = "";
+
+          if (m) {
+            const dayChunks = m[1].split(",");
+            days = [];
+            dayChunks.forEach(function (ch) {
+              expandDayToken(ch).forEach(function (d) { days.push(d); });
+            });
+            if (days.length === 0) continue;
+            timesPart = m[2].trim().toLowerCase();
+          } else if (/^\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}/.test(rule)) {
+            timesPart = rule.toLowerCase();
+          } else {
+            continue;
+          }
+
+          matchedAnyRule = true;
+          if (days.indexOf(today) === -1) continue;
+
+          if (timesPart === "off" || timesPart === "closed") {
+            result = false;
+            continue;
+          }
+
+          const ranges = timesPart.split(",");
+          let openInRule = false;
+          for (let j = 0; j < ranges.length; j++) {
+            const rm = ranges[j].trim().match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+            if (!rm) continue;
+            const startMin = parseInt(rm[1], 10) * 60 + parseInt(rm[2], 10);
+            const endMin = parseInt(rm[3], 10) * 60 + parseInt(rm[4], 10);
+            if (endMin >= startMin) {
+              if (nowMin >= startMin && nowMin <= endMin) openInRule = true;
+            } else {
+              if (nowMin >= startMin || nowMin <= endMin) openInRule = true;
+            }
+          }
+          result = openInRule;
+        }
+
+        if (!matchedAnyRule) return null;
+        return result === null ? false : result;
+      }
+
+      // ================= PIN CREATION =================
       function getPrimaryPinType(p) {
         const cats = p.categories || [];
         const hasFarm = cats.indexOf("farm_shop") !== -1;
@@ -1397,22 +2269,22 @@
       function createPinIcon(p) {
         const info = getPrimaryPinType(p);
         let pinClass = "rf-pin-farm";
-        let glyph = "🌿";
+        let glyph = LEAF_PIN_SVG;
 
         if (info.type === "247") {
           pinClass = "rf-pin-247";
           glyph = "24";
         } else if (info.type === "craft") {
           pinClass = "rf-pin-craft";
-          glyph = "🍷";
+          glyph = CRAFT_PIN_SVG;
         }
 
         const badgeHtml = info.badge24 ? '<span class="rf-pin-dot24">24</span>' : "";
         return L.divIcon({
           className: "rf-pin-wrapper",
           html: '<div class="rf-pin ' + pinClass + '"><div class="rf-pin-inner">' + glyph + "</div>" + badgeHtml + "</div>",
-          iconSize: [34, 38],
-          iconAnchor: [17, 36]
+          iconSize: [28, 32],
+          iconAnchor: [14, 30]
         });
       }
 
@@ -1424,96 +2296,194 @@
           (p.address && p.address.postcode) || "",
           p.country || "",
           p.notes || "",
-          REGION_NAMES[p.region_id] || p.region_id || ""
+          getRegionDisplayName(p.region_id)
         ];
         (p.products_l1 || []).forEach(function (k) {
           parts.push(k);
-          if (PRODUCT_L1_LABELS[k]) parts.push(PRODUCT_L1_LABELS[k]);
+          if (PRODUCT_L1_MAP[k]) parts.push(PRODUCT_L1_MAP[k].label);
+          if (SEARCH_SYNONYMS[k]) parts.push(SEARCH_SYNONYMS[k]);
         });
         (p.products_l2 || []).forEach(function (k) {
           parts.push(k);
           if (PRODUCT_L2_LABELS[k]) parts.push(PRODUCT_L2_LABELS[k]);
+          if (SEARCH_SYNONYMS[k]) parts.push(SEARCH_SYNONYMS[k]);
         });
         return parts.join(" ").toLowerCase();
       }
 
-      function populateRegions(points) {
-        const counts = {};
-        points.forEach(function (p) {
-          const rid = p.region_id || "other";
-          counts[rid] = (counts[rid] || 0) + 1;
-        });
+      // ================= FILTERING ENGINE =================
+      function pointMatchesFilters(p, opts) {
+        const o = opts || {};
+        const region = o.region !== undefined ? o.region : activeRegion;
+        const prodL1 = o.prodL1 !== undefined ? o.prodL1 : activeProdL1;
+        const prodL2 = o.prodL2 !== undefined ? o.prodL2 : activeProdL2;
+        const sellerType = o.sellerType !== undefined ? o.sellerType : activeSellerType;
+        const hoursMode = o.hoursMode !== undefined ? o.hoursMode : activeHoursMode;
+        const payments = o.payments !== undefined ? o.payments : activePayments;
+        const radiusKm = o.radiusKm !== undefined ? o.radiusKm : activeRadiusKm;
+        const favOnly = o.favOnly !== undefined ? o.favOnly : onlyFavoritesOnMap;
+        const q = (o.query !== undefined ? o.query : searchQuery).trim().toLowerCase();
 
-        regionSelect.innerHTML = '<option value="all">Все (' + points.length + ")</option>";
-        Object.keys(counts).sort().forEach(function (rid) {
-          const opt = document.createElement("option");
-          opt.value = rid;
-          const label = REGION_NAMES[rid] || rid;
-          opt.textContent = label + " (" + counts[rid] + ")";
-          regionSelect.appendChild(opt);
-        });
+        if (favOnly && !favorites.has(p.id)) return false;
+        if (region !== "all" && p.region_id !== region) return false;
+
+        const cats = p.categories || [];
+        if (sellerType === "vending_247") {
+          if (!p.is_24_7 && cats.indexOf("vending_247") === -1) return false;
+        } else if (sellerType !== "all") {
+          if (cats.indexOf(sellerType) === -1) return false;
+        }
+
+        if (hoursMode === "247") {
+          if (!p.is_24_7 && cats.indexOf("vending_247") === -1) return false;
+        } else if (hoursMode === "open_now") {
+          if (isOpenNow(p) !== true) return false;
+        }
+
+        if (payments.size > 0) {
+          const pPays = p.payments || [];
+          let payMatched = false;
+          payments.forEach(function (pk) {
+            if (pPays.indexOf(pk) !== -1) payMatched = true;
+          });
+          if (!payMatched) return false;
+        }
+
+        if (prodL1.size > 0 || prodL2.size > 0) {
+          const pL1 = p.products_l1 || [];
+          const pL2 = p.products_l2 || [];
+          let matched = false;
+          prodL1.forEach(function (k) {
+            if (pL1.indexOf(k) !== -1) matched = true;
+          });
+          prodL2.forEach(function (k) {
+            if (pL2.indexOf(k) !== -1) matched = true;
+          });
+          if (!matched) return false;
+        }
+
+        if (radiusKm > 0) {
+          const ref = getReferencePoint();
+          if (haversineKm(ref.lat, ref.lon, p.lat, p.lon) > radiusKm) return false;
+        }
+
+        if (q) {
+          const tokens = q.split(/\s+/).filter(Boolean);
+          for (let i = 0; i < tokens.length; i++) {
+            if (p._searchBlob.indexOf(tokens[i]) === -1) return false;
+          }
+        }
+
+        return true;
       }
 
-      function updateChipStyles() {
-        const buttons = chipsRow.querySelectorAll(".chip");
-        buttons.forEach(function (btn) {
-          btn.classList.remove("active", "active-amber", "active-craft", "active-fav");
-          const cat = btn.getAttribute("data-cat");
-          const prod = btn.getAttribute("data-prod");
+      function updateFilterButtonsUI() {
+        if (activeRegion === "all") {
+          regionBtnLabel.textContent = "Регион";
+          btnRegionFilter.classList.remove("active");
+        } else {
+          regionBtnLabel.textContent = getRegionShortName(activeRegion);
+          btnRegionFilter.classList.add("active");
+        }
 
-          if (cat) {
-            if (cat === activeCategory) {
-              if (cat === "vending_247") btn.classList.add("active-amber");
-              else if (cat === "producer") btn.classList.add("active-craft");
-              else if (cat === "favorites") btn.classList.add("active-fav");
-              else btn.classList.add("active");
-            }
-          } else if (prod && activeProducts.has(prod)) {
-            btn.classList.add("active");
+        const prodCount = activeProdL1.size + activeProdL2.size;
+        if (prodCount === 0) {
+          productsBtnLabel.textContent = "Товары";
+          btnProductsFilter.classList.remove("active");
+        } else if (prodCount === 1) {
+          let singleName = "Товары (1)";
+          if (activeProdL2.size === 1) {
+            const k2 = Array.from(activeProdL2)[0];
+            singleName = PRODUCT_L2_LABELS[k2] || "Товары (1)";
+          } else {
+            const k1 = Array.from(activeProdL1)[0];
+            singleName = (PRODUCT_L1_MAP[k1] && PRODUCT_L1_MAP[k1].label) || "Товары (1)";
           }
-        });
+          productsBtnLabel.textContent = singleName;
+          btnProductsFilter.classList.add("active");
+        } else {
+          productsBtnLabel.textContent = "Товары (" + prodCount + ")";
+          btnProductsFilter.classList.add("active");
+        }
 
-        const hasFilters = activeCategory !== "all" || activeProducts.size > 0 || activeRegion !== "all" || searchQuery.length > 0;
-        resetFiltersBtn.classList.toggle("visible", hasFilters);
+        const is247On = activeHoursMode === "247";
+        btn247Toggle.classList.toggle("active-amber", is247On);
+
+        let extraCount = 0;
+        if (activeSellerType !== "all") extraCount++;
+        if (activeHoursMode === "open_now") extraCount++;
+        if (activePayments.size > 0) extraCount += activePayments.size;
+        if (activeRadiusKm > 0) extraCount++;
+
+        btnMoreFilters.classList.toggle("active", extraCount > 0);
+        if (extraCount > 0) {
+          moreFiltersBadge.textContent = String(extraCount);
+          moreFiltersBadge.style.display = "inline-block";
+        } else {
+          moreFiltersBadge.style.display = "none";
+        }
+
+        const hasAnyFilter =
+          activeRegion !== "all" ||
+          prodCount > 0 ||
+          activeSellerType !== "all" ||
+          activeHoursMode !== "all" ||
+          activePayments.size > 0 ||
+          activeRadiusKm > 0 ||
+          onlyFavoritesOnMap ||
+          searchQuery.trim().length > 0;
+
+        activeBannerRow.classList.toggle("visible", hasAnyFilter);
+        listView.classList.toggle("has-banner", hasAnyFilter);
+
+        if (hasAnyFilter) {
+          const summaryParts = [];
+          if (onlyFavoritesOnMap) summaryParts.push("❤️ Избранное");
+          summaryParts.push("Найдено: " + filteredPoints.length);
+          if (activeRadiusKm > 0) summaryParts.push("до " + activeRadiusKm + " км");
+          if (activeHoursMode === "open_now") summaryParts.push("открыто сейчас");
+          activeFilterSummary.textContent = summaryParts.join(" • ");
+        }
+
+        if (mapSubView === "map") {
+          listSwitchLabel.textContent = "Список (" + filteredPoints.length + ")";
+          listSwitchIcon.innerHTML = '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/>';
+        } else {
+          listSwitchLabel.textContent = "На карту (" + filteredPoints.length + ")";
+          listSwitchIcon.innerHTML = '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>';
+        }
       }
 
       function applyFilters(shouldFit) {
-        const q = searchQuery.trim().toLowerCase();
-
         filteredPoints = allPoints.filter(function (p) {
-          if (activeRegion !== "all" && p.region_id !== activeRegion) return false;
-
-          if (activeCategory === "favorites") {
-            if (!favorites.has(p.id)) return false;
-          } else if (activeCategory === "vending_247") {
-            if (!p.is_24_7 && (!p.categories || p.categories.indexOf("vending_247") === -1)) return false;
-          } else if (activeCategory !== "all") {
-            if (!p.categories || p.categories.indexOf(activeCategory) === -1) return false;
-          }
-
-          if (activeProducts.size > 0) {
-            const pL1 = p.products_l1 || [];
-            let matched = false;
-            activeProducts.forEach(function (ap) {
-              if (pL1.indexOf(ap) !== -1) matched = true;
-            });
-            if (!matched) return false;
-          }
-
-          if (q && p._searchBlob.indexOf(q) === -1) return false;
-          return true;
+          return pointMatchesFilters(p);
         });
 
-        updateChipStyles();
-        countPill.textContent = "Найдено: " + filteredPoints.length + " из " + allPoints.length;
-
+        updateFilterButtonsUI();
         renderMapMarkers(shouldFit);
-        if (currentView === "list") {
+
+        if (mapSubView === "list" && activeTab === "map") {
           listRenderLimit = 40;
           renderList();
         }
       }
 
+      function resetAllFilters(shouldFit) {
+        activeRegion = "all";
+        activeProdL1.clear();
+        activeProdL2.clear();
+        activeSellerType = "all";
+        activeHoursMode = "all";
+        activePayments.clear();
+        activeRadiusKm = 0;
+        onlyFavoritesOnMap = false;
+        searchQuery = "";
+        searchInput.value = "";
+        searchClear.classList.remove("visible");
+        applyFilters(shouldFit !== false);
+      }
+
+      // ================= RENDERING: MAP, LIST, PRODUCTS, FAVORITES =================
       function renderMapMarkers(shouldFit) {
         clusterGroup.clearLayers();
         const markers = [];
@@ -1537,68 +2507,88 @@
         }
       }
 
+      function buildPlaceCardHtml(p, distKm, showNoteControls) {
+        const cats = p.categories || [];
+        const isFav = favorites.has(p.id);
+        const badges = ['<span class="dist-badge">' + formatDistance(distKm) + "</span>"];
+
+        const openState = isOpenNow(p);
+        if (p.is_24_7 || cats.indexOf("vending_247") !== -1) {
+          badges.push('<span class="mini-badge badge-247">24/7</span>');
+        } else if (openState === true) {
+          badges.push('<span class="mini-badge badge-open">● Открыто</span>');
+        }
+
+        if (cats.indexOf("farm_shop") !== -1) {
+          badges.push('<span class="mini-badge badge-farm">Ферма</span>');
+        }
+        if (cats.indexOf("producer") !== -1) {
+          badges.push('<span class="mini-badge badge-craft">Крафт</span>');
+        }
+        if (p.organic) {
+          badges.push('<span class="mini-badge badge-bio">Био</span>');
+        }
+        if (p.payments && p.payments.indexOf("honesty_box") !== -1) {
+          badges.push('<span class="mini-badge badge-seasonal">Касса доверия</span>');
+        }
+
+        const locStr = formatLocationLine(p);
+        const hoursPreview = (p.hours && (p.hours.shop || p.hours.self_service || p.hours.raw)) || "";
+        const subLine = [locStr, hoursPreview].filter(Boolean).join(" • ");
+
+        const tagKeys = (p.products_l2 && p.products_l2.length > 0)
+          ? p.products_l2.slice(0, 5).map(function (k) { return PRODUCT_L2_LABELS[k] || k; })
+          : (p.products_l1 || []).map(function (k) { return PRODUCT_L1_MAP[k] ? (PRODUCT_L1_MAP[k].emoji + " " + PRODUCT_L1_MAP[k].label) : k; });
+
+        const prodTags = tagKeys.map(function (label) {
+          return '<span class="prod-tag">' + escapeHtml(label) + "</span>";
+        }).join("");
+
+        let noteHtml = "";
+        if (showNoteControls) {
+          const existingNote = favNotes[p.id] || "";
+          if (existingNote) {
+            noteHtml = '<div class="fav-note-box"><span>📝 ' + escapeHtml(existingNote) + '</span></div>';
+          } else {
+            noteHtml = '<button class="fav-note-btn" data-edit-note="' + escapeHtml(p.id) + '" type="button">+ Добавить личную заметку</button>';
+          }
+        }
+
+        return (
+          '<div class="place-card" data-id="' + escapeHtml(p.id) + '">' +
+            '<div class="place-card-top">' +
+              '<div class="place-card-badges">' + badges.join("") + "</div>" +
+              '<button class="fav-icon-btn ' + (isFav ? "is-fav" : "") + '" data-fav-id="' + escapeHtml(p.id) + '" type="button" aria-label="Избранное">' + (isFav ? HEART_FILLED_SVG : HEART_OUTLINE_SVG) + "</button>" +
+            "</div>" +
+            '<h3 class="place-card-title">' + escapeHtml(p.name) + "</h3>" +
+            (subLine ? '<div class="place-card-sub">' + escapeHtml(subLine) + "</div>" : "") +
+            (prodTags ? '<div class="tag-row">' + prodTags + "</div>" : "") +
+            noteHtml +
+          "</div>"
+        );
+      }
+
       function renderList() {
         const ref = getReferencePoint();
         listSortLabel.textContent = ref.isGps
           ? "Ближайшие к вам (по GPS)"
-          : "Ближайшие к текущему центру карты";
+          : "Ближайшие к центру карты";
 
         const withDist = filteredPoints.map(function (p) {
-          return {
-            point: p,
-            dist: haversineKm(ref.lat, ref.lon, p.lat, p.lon)
-          };
+          return { point: p, dist: haversineKm(ref.lat, ref.lon, p.lat, p.lon) };
         });
         withDist.sort(function (a, b) { return a.dist - b.dist; });
 
         if (withDist.length === 0) {
-          listContainer.innerHTML = '<div class="empty-state">По выбранным фильтрам точек нет.<br/>Попробуйте сбросить фильтр или изменить поиск.</div>';
+          listContainer.innerHTML = '<div class="empty-state">По выбранным параметрам точек нет.<br/>Попробуйте ослабить фильтры или расширить радиус.</div>';
           loadMoreBtn.style.display = "none";
           return;
         }
 
         const slice = withDist.slice(0, listRenderLimit);
-        const htmlParts = slice.map(function (item) {
-          const p = item.point;
-          const cats = p.categories || [];
-          const isFav = favorites.has(p.id);
-          const badges = ['<span class="dist-badge">' + formatDistance(item.dist) + "</span>"];
-
-          if (p.is_24_7 || cats.indexOf("vending_247") !== -1) {
-            badges.push('<span class="mini-badge badge-247">🕒 24/7</span>');
-          }
-          if (cats.indexOf("farm_shop") !== -1) {
-            badges.push('<span class="mini-badge badge-farm">🌿 Ферма</span>');
-          }
-          if (cats.indexOf("producer") !== -1) {
-            badges.push('<span class="mini-badge badge-craft">🍷 Крафт</span>');
-          }
-          if (p.payments && p.payments.indexOf("honesty_box") !== -1) {
-            badges.push('<span class="mini-badge badge-seasonal">🪙 Касса доверия</span>');
-          }
-
-          const cityPart = (p.address && p.address.city) ? p.address.city : (REGION_NAMES[p.region_id] || p.country || "");
-          const hoursPreview = (p.hours && (p.hours.shop || p.hours.self_service || p.hours.raw)) || (p.is_24_7 ? "Обычно 24/7" : "");
-          const subLine = [cityPart, hoursPreview].filter(Boolean).join(" • ");
-
-          const prodTags = (p.products_l1 || []).map(function (k) {
-            return '<span class="prod-tag">' + escapeHtml(PRODUCT_L1_LABELS[k] || k) + "</span>";
-          }).join("");
-
-          return (
-            '<div class="place-card" data-id="' + escapeHtml(p.id) + '">' +
-              '<div class="place-card-top">' +
-                '<div class="place-card-badges">' + badges.join("") + "</div>" +
-                '<button class="fav-icon-btn ' + (isFav ? "is-fav" : "") + '" data-fav-id="' + escapeHtml(p.id) + '" type="button" aria-label="Избранное">' + (isFav ? "♥" : "♡") + "</button>" +
-              "</div>" +
-              '<h3 class="place-card-title">' + escapeHtml(p.name) + "</h3>" +
-              (subLine ? '<div class="place-card-sub">' + escapeHtml(subLine) + "</div>" : "") +
-              (prodTags ? '<div class="tag-row">' + prodTags + "</div>" : "") +
-            "</div>"
-          );
-        });
-
-        listContainer.innerHTML = htmlParts.join("");
+        listContainer.innerHTML = slice.map(function (item) {
+          return buildPlaceCardHtml(item.point, item.dist, false);
+        }).join("");
 
         if (withDist.length > listRenderLimit) {
           loadMoreBtn.style.display = "block";
@@ -1606,6 +2596,206 @@
         } else {
           loadMoreBtn.style.display = "none";
         }
+      }
+
+      function countCatalogCardMatches(card) {
+        let count = 0;
+        for (let i = 0; i < allPoints.length; i++) {
+          const p = allPoints[i];
+          const pL1 = p.products_l1 || [];
+          const pL2 = p.products_l2 || [];
+          let ok = false;
+          if (card.l1) {
+            for (let a = 0; a < card.l1.length; a++) {
+              if (pL1.indexOf(card.l1[a]) !== -1) { ok = true; break; }
+            }
+          }
+          if (!ok && card.l2) {
+            for (let b = 0; b < card.l2.length; b++) {
+              if (pL2.indexOf(card.l2[b]) !== -1) { ok = true; break; }
+            }
+          }
+          if (!ok && card.fallbackL1 && pL2.length === 0) {
+            for (let c = 0; c < card.fallbackL1.length; c++) {
+              if (pL1.indexOf(card.fallbackL1[c]) !== -1) { ok = true; break; }
+            }
+          }
+          if (ok) count++;
+        }
+        return count;
+      }
+
+      function renderProductsTab() {
+        productsCatalogGrid.innerHTML = CATALOG_CARDS.map(function (card) {
+          const cnt = countCatalogCardMatches(card);
+          return (
+            '<button class="product-tile" data-catalog-id="' + card.id + '" type="button">' +
+              '<div class="product-tile-top">' +
+                '<div class="product-tile-emoji">' + card.emoji + "</div>" +
+                '<span class="product-tile-count">' + cnt + "</span>" +
+              "</div>" +
+              '<div class="product-tile-name">' + escapeHtml(card.title) + "</div>" +
+              '<div class="product-tile-sub">' + escapeHtml(card.sub) + "</div>" +
+            "</button>"
+          );
+        }).join("");
+
+        seasonalQuickPills.innerHTML = SEASONAL_QUICK.map(function (sq, idx) {
+          let cnt = 0;
+          if (sq.action === "247") {
+            cnt = allPoints.filter(function (p) { return p.is_24_7 || (p.categories && p.categories.indexOf("vending_247") !== -1); }).length;
+          } else if (sq.action === "pay") {
+            cnt = allPoints.filter(function (p) { return p.payments && p.payments.indexOf(sq.val) !== -1; }).length;
+          } else if (sq.action === "l2") {
+            cnt = allPoints.filter(function (p) { return p.products_l2 && p.products_l2.indexOf(sq.val) !== -1; }).length;
+          }
+          return '<button class="quick-pill" data-sq-idx="' + idx + '" type="button"><span>' + escapeHtml(sq.label) + '</span><span class="qp-cnt">' + cnt + "</span></button>";
+        }).join("");
+      }
+
+      function renderFavoritesTab() {
+        const favPoints = allPoints.filter(function (p) { return favorites.has(p.id); });
+        showFavsOnMapBtn.style.display = favPoints.length > 0 ? "inline-flex" : "none";
+
+        if (favPoints.length === 0) {
+          favoritesContainer.innerHTML =
+            '<div class="empty-state">' +
+              '<div style="font-size:34px;margin-bottom:8px;">❤️</div>' +
+              '<strong>Список любимых мест пока пуст</strong><br/>' +
+              'Нажимайте на сердечко в карточке фермы или автомата, чтобы быстро возвращаться к проверенным местам и оставлять заметки.' +
+            "</div>";
+          return;
+        }
+
+        const ref = getReferencePoint();
+        const withDist = favPoints.map(function (p) {
+          return { point: p, dist: haversineKm(ref.lat, ref.lon, p.lat, p.lon) };
+        });
+        withDist.sort(function (a, b) { return a.dist - b.dist; });
+
+        favoritesContainer.innerHTML = withDist.map(function (item) {
+          return buildPlaceCardHtml(item.point, item.dist, true);
+        }).join("");
+      }
+
+      // ================= SHEETS MANAGEMENT =================
+      function openSheet(sheetEl) {
+        closeAllSheets(true);
+        activeSheetId = sheetEl.id;
+        sheetBackdrop.classList.add("open");
+        sheetEl.classList.add("open");
+      }
+
+      function closeAllSheets(keepBackdrop) {
+        [regionSheet, productsSheet, filtersSheet, detailSheet].forEach(function (el) {
+          el.classList.remove("open");
+        });
+        activeSheetId = null;
+        if (!keepBackdrop) {
+          sheetBackdrop.classList.remove("open");
+        }
+      }
+
+      function openRegionSheet() {
+        const counts = {};
+        allPoints.forEach(function (p) {
+          const rid = p.region_id || "other";
+          counts[rid] = (counts[rid] || 0) + 1;
+        });
+
+        let html =
+          '<button class="option-row ' + (activeRegion === "all" ? "selected" : "") + '" data-reg="all" type="button">' +
+            '<span>🌍 Все регионы</span>' +
+            '<span class="option-count">' + allPoints.length + "</span>" +
+          "</button>";
+
+        Object.keys(counts).sort().forEach(function (rid) {
+          const isSel = activeRegion === rid;
+          html +=
+            '<button class="option-row ' + (isSel ? "selected" : "") + '" data-reg="' + escapeHtml(rid) + '" type="button">' +
+              "<span>" + escapeHtml(getRegionDisplayName(rid)) + "</span>" +
+              '<span class="option-count">' + counts[rid] + "</span>" +
+            "</button>";
+        });
+
+        regionOptionsList.innerHTML = html;
+        openSheet(regionSheet);
+      }
+
+      function renderProductsSheetContent() {
+        sheetProdL1Grid.innerHTML = PRODUCT_L1_META.map(function (item) {
+          const isSel = activeProdL1.has(item.key);
+          const cnt = allPoints.filter(function (p) {
+            if (activeRegion !== "all" && p.region_id !== activeRegion) return false;
+            return p.products_l1 && p.products_l1.indexOf(item.key) !== -1;
+          }).length;
+          return (
+            '<button class="grid-check-btn ' + (isSel ? "selected" : "") + '" data-sheet-l1="' + item.key + '" type="button">' +
+              "<span>" + item.emoji + " " + escapeHtml(item.label) + "</span>" +
+              '<span class="gc-cnt">' + cnt + "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        sheetProdL2Pills.innerHTML = POPULAR_L2_KEYS.map(function (item) {
+          const isSel = activeProdL2.has(item.key);
+          const cnt = allPoints.filter(function (p) {
+            if (activeRegion !== "all" && p.region_id !== activeRegion) return false;
+            return p.products_l2 && p.products_l2.indexOf(item.key) !== -1;
+          }).length;
+          if (cnt === 0 && !isSel) return "";
+          return (
+            '<button class="pill-opt ' + (isSel ? "selected" : "") + '" data-sheet-l2="' + item.key + '" type="button">' +
+              escapeHtml(item.label) + ' <span style="opacity:0.75;font-size:11.5px;">(' + cnt + ")</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        const previewCount = allPoints.filter(function (p) { return pointMatchesFilters(p); }).length;
+        applyProductsSheetBtn.textContent = "Показать (" + previewCount + ")";
+      }
+
+      function openProductsSheet() {
+        renderProductsSheetContent();
+        openSheet(productsSheet);
+      }
+
+      function renderMoreFiltersSheetContent() {
+        filterTypeGroup.querySelectorAll("[data-type]").forEach(function (btn) {
+          btn.classList.toggle("selected", btn.getAttribute("data-type") === activeSellerType);
+        });
+
+        filterHoursGroup.querySelectorAll("[data-hours]").forEach(function (btn) {
+          const v = btn.getAttribute("data-hours");
+          btn.classList.remove("selected", "selected-amber");
+          if (v === activeHoursMode) {
+            btn.classList.add(v === "247" ? "selected-amber" : "selected");
+          }
+        });
+
+        filterPayGroup.querySelectorAll("[data-pay]").forEach(function (btn) {
+          btn.classList.toggle("selected", activePayments.has(btn.getAttribute("data-pay")));
+        });
+
+        filterRadiusGroup.querySelectorAll("[data-radius]").forEach(function (btn) {
+          btn.classList.toggle("selected", Number(btn.getAttribute("data-radius")) === activeRadiusKm);
+        });
+
+        const openCount = allPoints.filter(function (p) {
+          if (activeRegion !== "all" && p.region_id !== activeRegion) return false;
+          return isOpenNow(p) === true;
+        }).length;
+        openNowStatsHint.textContent = "сейчас открыто с графиком: " + openCount;
+
+        radiusRefHint.textContent = userLocation ? "от вашего GPS" : "от центра карты";
+
+        const previewCount = allPoints.filter(function (p) { return pointMatchesFilters(p); }).length;
+        applyMoreFiltersBtn.textContent = "Показать (" + previewCount + ")";
+      }
+
+      function openFiltersSheet() {
+        renderMoreFiltersSheetContent();
+        openSheet(filtersSheet);
       }
 
       function openDetailSheet(p) {
@@ -1616,34 +2806,62 @@
 
         sheetTitle.textContent = p.name;
         sheetFavBtn.classList.toggle("is-fav", isFav);
-        sheetFavBtn.textContent = isFav ? "♥" : "♡";
+        sheetFavBtn.innerHTML = isFav ? HEART_FILLED_SVG : HEART_OUTLINE_SVG;
 
-        const locLabel = (p.address && p.address.city) ? p.address.city : (REGION_NAMES[p.region_id] || p.country || "");
+        const locLabel = formatLocationLine(p);
         sheetSub.innerHTML =
           '<span class="dist-badge">' + distStr + "</span>" +
-          (locLabel ? "<span>" + escapeHtml(locLabel) + "</span>" : "") +
-          (p.country ? "<span>• " + escapeHtml(p.country) + "</span>" : "");
+          (locLabel ? "<span>" + escapeHtml(locLabel) + "</span>" : "");
 
         const cats = p.categories || [];
         const badges = [];
+        const openState = isOpenNow(p);
+
+        if (p.is_24_7 || cats.indexOf("vending_247") !== -1) {
+          badges.push('<span class="mini-badge badge-247">🕒 24/7 и автоматы</span>');
+        } else if (openState === true) {
+          badges.push('<span class="mini-badge badge-open">● Открыто сейчас</span>');
+        } else if (openState === false) {
+          badges.push('<span class="mini-badge badge-closed">● Сейчас закрыто</span>');
+        }
+
         if (cats.indexOf("farm_shop") !== -1) badges.push('<span class="mini-badge badge-farm">🌿 Фермерская лавка</span>');
-        if (p.is_24_7 || cats.indexOf("vending_247") !== -1) badges.push('<span class="mini-badge badge-247">🕒 24/7 и автоматы</span>');
         if (cats.indexOf("producer") !== -1) badges.push('<span class="mini-badge badge-craft">🍷 Производство / крафт</span>');
+        if (p.organic) badges.push('<span class="mini-badge badge-bio">🌱 Органическая продукция</span>');
+        if (p.own_production) badges.push('<span class="mini-badge badge-farm">🏡 Собственное производство</span>');
+        if (p.self_service) badges.push('<span class="mini-badge badge-247">🧺 Самообслуживание</span>');
+        if (p.preorder) badges.push('<span class="mini-badge badge-seasonal">📦 Предзаказ</span>');
         if (p.seasonal) badges.push('<span class="mini-badge badge-seasonal">☀️ Сезонная точка</span>');
         if (p.source && p.source.indexOf("manual") === 0) badges.push('<span class="mini-badge badge-verified">✓ Проверено вручную</span>');
 
-        // Products section
+        let photosHtml = "";
+        if (Array.isArray(p.photos) && p.photos.length > 0) {
+          photosHtml = '<div class="photo-strip">' + p.photos.map(function (url) {
+            return '<img src="' + escapeHtml(url) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" />';
+          }).join("") + "</div>";
+        }
+
         const l1Tags = (p.products_l1 || []).map(function (k) {
-          return '<span class="prod-tag" style="font-weight:700;">' + escapeHtml(PRODUCT_L1_LABELS[k] || k) + "</span>";
+          const m = PRODUCT_L1_MAP[k];
+          const lbl = m ? (m.emoji + " " + m.label) : k;
+          return '<span class="prod-tag" style="font-weight:700;">' + escapeHtml(lbl) + "</span>";
         });
         const l2Tags = (p.products_l2 || []).map(function (k) {
           return '<span class="prod-tag">' + escapeHtml(PRODUCT_L2_LABELS[k] || k) + "</span>";
         });
-        const productsHtml = (l1Tags.length || l2Tags.length)
+
+        let productsHtml = (l1Tags.length || l2Tags.length)
           ? '<div class="tag-row">' + l1Tags.join("") + l2Tags.join("") + "</div>"
           : '<div class="info-muted">Точный список продуктов в OpenStreetMap пока не заполнен.</div>';
 
-        // Hours section
+        if (Array.isArray(p.price_list) && p.price_list.length > 0) {
+          productsHtml += '<div class="price-table">' + p.price_list.map(function (row) {
+            const left = escapeHtml(row.name || "") + (row.unit ? ' <span style="color:#5C6B60;">(' + escapeHtml(row.unit) + ")</span>" : "");
+            const right = row.price ? '<span class="price-val">' + escapeHtml(row.price) + "</span>" : "";
+            return '<div class="price-row"><span>' + left + "</span>" + right + "</div>";
+          }).join("") + "</div>";
+        }
+
         let hoursHtml = "";
         const hShop = p.hours && p.hours.shop;
         const hSelf = p.hours && p.hours.self_service;
@@ -1661,7 +2879,6 @@
           hoursHtml = '<div class="info-muted">Часы работы в OSM не указаны — лучше проверить сайт хозяйства перед выездом.</div>';
         }
 
-        // Payments section
         const pays = p.payments || [];
         const payHtml = pays.length
           ? '<div class="pay-chips">' + pays.map(function (k) {
@@ -1669,7 +2886,19 @@
             }).join("") + "</div>"
           : '<div class="info-muted">Способы оплаты не указаны — на всякий случай захватите наличные (монеты/мелкие купюры).</div>';
 
-        // Notes & amenities
+        let favNoteBlock = "";
+        if (isFav) {
+          const curNote = favNotes[p.id] || "";
+          favNoteBlock =
+            '<div class="info-block" style="background:#FFFBEB;border-color:#FDE68A;">' +
+              '<div class="info-label" style="color:#92400E;">📝 Личная заметка</div>' +
+              '<div class="note-input-row">' +
+                '<input id="detailFavNoteInput" class="note-input" type="text" placeholder="Например: беру здесь яйца по субботам" value="' + escapeHtml(curNote) + '" />' +
+                '<button id="detailFavNoteSave" class="note-save-btn" type="button">Сохранить</button>' +
+              "</div>" +
+            "</div>";
+        }
+
         let notesBlock = "";
         const am = p.amenities || {};
         const amChips = [];
@@ -1680,13 +2909,12 @@
         if (p.notes || amChips.length) {
           notesBlock =
             '<div class="info-block">' +
-              '<div class="info-label">📝 Важно знать</div>' +
+              '<div class="info-label">ℹ️ О точке</div>' +
               (p.notes ? '<div class="info-value" style="margin-bottom:' + (amChips.length ? "8px" : "0") + ';">' + escapeHtml(p.notes) + "</div>" : "") +
               (amChips.length ? '<div class="pay-chips">' + amChips.join("") + "</div>" : "") +
             "</div>";
         }
 
-        // Address & contacts
         const addrText = p.address && p.address.formatted;
         const website = p.contacts && p.contacts.website;
         const phone = p.contacts && p.contacts.phone;
@@ -1698,14 +2926,16 @@
           links.push('<a class="link-chip" href="tel:' + escapeHtml(phone.replace(/\s+/g, "")) + '">📞 ' + escapeHtml(phone) + "</a>");
         }
         if (p.osm_url) {
-          links.push('<a class="link-chip" href="' + escapeHtml(p.osm_url) + '" target="_blank" rel="noopener">✏️ Проверить / поправить в OSM</a>');
+          links.push('<a class="link-chip" href="' + escapeHtml(p.osm_url) + '" target="_blank" rel="noopener">✏️ Поправить в OSM</a>');
         }
 
         sheetBody.innerHTML =
+          photosHtml +
           '<div class="tag-row">' + badges.join("") + "</div>" +
           '<div class="info-block"><div class="info-label">🧺 Ассортимент</div>' + productsHtml + "</div>" +
           '<div class="info-block"><div class="info-label">🕒 График работы</div>' + hoursHtml + "</div>" +
           '<div class="info-block"><div class="info-label">💳 Оплата</div>' + payHtml + "</div>" +
+          favNoteBlock +
           notesBlock +
           '<div class="info-block">' +
             '<div class="info-label">📍 Адрес и контакты</div>' +
@@ -1713,35 +2943,82 @@
             '<div class="links-row">' + links.join("") + "</div>" +
           "</div>";
 
+        const noteSaveBtn = document.getElementById("detailFavNoteSave");
+        if (noteSaveBtn) {
+          noteSaveBtn.addEventListener("click", function () {
+            const inp = document.getElementById("detailFavNoteInput");
+            const val = inp ? inp.value.trim() : "";
+            if (val) favNotes[p.id] = val;
+            else delete favNotes[p.id];
+            saveFavNotes();
+            showToast("Заметка сохранена");
+            if (activeTab === "favorites") renderFavoritesTab();
+          });
+        }
+
         sheetBody.scrollTop = 0;
-        sheetBackdrop.classList.add("open");
-        detailSheet.classList.add("open");
+        openSheet(detailSheet);
       }
 
-      function closeDetailSheet() {
-        sheetBackdrop.classList.remove("open");
-        detailSheet.classList.remove("open");
-      }
-
+      // ================= FAVORITES, TABS & NAVIGATION =================
       function toggleFavorite(pointId) {
         if (favorites.has(pointId)) {
           favorites.delete(pointId);
           showToast("Убрано из избранного");
         } else {
           favorites.add(pointId);
-          showToast("Сохранено в избранное ❤️");
+          showToast("Сохранено в «Мои места» ❤️");
         }
         saveFavorites();
 
-        if (selectedPoint && selectedPoint.id === pointId) {
-          const isFav = favorites.has(pointId);
-          sheetFavBtn.classList.toggle("is-fav", isFav);
-          sheetFavBtn.textContent = isFav ? "♥" : "♡";
+        if (selectedPoint && selectedPoint.id === pointId && activeSheetId === "detailSheet") {
+          openDetailSheet(selectedPoint);
         }
-        if (activeCategory === "favorites") {
+        if (onlyFavoritesOnMap) {
           applyFilters(false);
-        } else if (currentView === "list") {
+        } else if (mapSubView === "list" && activeTab === "map") {
           renderList();
+        }
+        if (activeTab === "favorites") {
+          renderFavoritesTab();
+        }
+      }
+
+      function setMainTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll(".nav-tab").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tab);
+        });
+
+        const isMapTab = tab === "map";
+        topOverlay.classList.toggle("hidden-tab", !isMapTab);
+        mapFabBar.classList.toggle("hidden-tab", !isMapTab);
+        listView.classList.toggle("open", isMapTab && mapSubView === "list");
+        productsPage.classList.toggle("open", tab === "products");
+        favoritesPage.classList.toggle("open", tab === "favorites");
+
+        if (tab === "products") {
+          renderProductsTab();
+        } else if (tab === "favorites") {
+          renderFavoritesTab();
+        } else if (tab === "map") {
+          if (mapSubView === "list") {
+            renderList();
+          } else {
+            setTimeout(function () { map.invalidateSize(); }, 50);
+          }
+        }
+      }
+
+      function toggleMapListSubView() {
+        mapSubView = (mapSubView === "map") ? "list" : "map";
+        listView.classList.toggle("open", mapSubView === "list");
+        updateFilterButtonsUI();
+        if (mapSubView === "list") {
+          listRenderLimit = 40;
+          renderList();
+        } else {
+          setTimeout(function () { map.invalidateSize(); }, 50);
         }
       }
 
@@ -1758,19 +3035,6 @@
 
       function closeNavigatorModal() {
         navModalBackdrop.classList.remove("open");
-      }
-
-      function setView(mode) {
-        currentView = mode;
-        btnMapView.classList.toggle("active", mode === "map");
-        btnListView.classList.toggle("active", mode === "list");
-        listView.classList.toggle("open", mode === "list");
-        if (mode === "list") {
-          listRenderLimit = 40;
-          renderList();
-        } else {
-          setTimeout(function () { map.invalidateSize(); }, 50);
-        }
       }
 
       function locateUser() {
@@ -1796,7 +3060,8 @@
 
             map.flyTo([userLocation.lat, userLocation.lon], 12, { duration: 0.9 });
             showToast("Показаны точки рядом с вами");
-            if (currentView === "list") renderList();
+            if (activeRadiusKm > 0) applyFilters(false);
+            else if (mapSubView === "list") renderList();
           },
           function () {
             showToast("Нет доступа к GPS — разрешите геолокацию в браузере");
@@ -1805,7 +3070,7 @@
         );
       }
 
-      // Event Listeners
+      // ================= EVENT LISTENERS =================
       let searchDebounce = null;
       searchInput.addEventListener("input", function () {
         searchQuery = searchInput.value;
@@ -1824,83 +3089,227 @@
         searchInput.focus();
       });
 
-      regionSelect.addEventListener("change", function () {
-        activeRegion = regionSelect.value;
-        applyFilters(true);
-      });
-
-      chipsRow.addEventListener("click", function (e) {
-        const btn = e.target.closest(".chip");
-        if (!btn) return;
-        const cat = btn.getAttribute("data-cat");
-        const prod = btn.getAttribute("data-prod");
-
-        if (cat) {
-          if (cat === "all") {
-            activeCategory = "all";
-            activeProducts.clear();
-          } else {
-            activeCategory = (activeCategory === cat) ? "all" : cat;
-          }
-        } else if (prod) {
-          if (activeProducts.has(prod)) activeProducts.delete(prod);
-          else activeProducts.add(prod);
-        }
-        applyFilters(false);
-      });
-
-      resetFiltersBtn.addEventListener("click", function () {
-        activeCategory = "all";
-        activeProducts.clear();
-        activeRegion = "all";
-        regionSelect.value = "all";
-        searchInput.value = "";
-        searchQuery = "";
-        searchClear.classList.remove("visible");
-        applyFilters(true);
-      });
-
       brandReset.addEventListener("click", function () {
         if (clusterGroup.getBounds().isValid()) {
           map.fitBounds(clusterGroup.getBounds().pad(0.08), { maxZoom: 12 });
         }
       });
 
-      btnMapView.addEventListener("click", function () { setView("map"); });
-      btnListView.addEventListener("click", function () { setView("list"); });
+      btnRegionFilter.addEventListener("click", openRegionSheet);
+      btnProductsFilter.addEventListener("click", openProductsSheet);
+      btnMoreFilters.addEventListener("click", openFiltersSheet);
+
+      btn247Toggle.addEventListener("click", function () {
+        activeHoursMode = (activeHoursMode === "247") ? "all" : "247";
+        applyFilters(false);
+      });
+
+      resetAllBtn.addEventListener("click", function () {
+        resetAllFilters(true);
+      });
+
+      btnToggleMapList.addEventListener("click", toggleMapListSubView);
       gpsBtn.addEventListener("click", locateUser);
       fitAllBtn.addEventListener("click", function () {
-        if (currentView === "list") setView("map");
+        if (mapSubView === "list") toggleMapListSubView();
         if (clusterGroup.getBounds().isValid()) {
           map.fitBounds(clusterGroup.getBounds().pad(0.08), { maxZoom: 12 });
         }
       });
 
-      listContainer.addEventListener("click", function (e) {
+      document.querySelectorAll(".nav-tab").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setMainTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      regionOptionsList.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-reg]");
+        if (!btn) return;
+        activeRegion = btn.getAttribute("data-reg");
+        onlyFavoritesOnMap = false;
+        closeAllSheets();
+        applyFilters(true);
+      });
+
+      sheetProdL1Grid.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-sheet-l1]");
+        if (!btn) return;
+        const k = btn.getAttribute("data-sheet-l1");
+        if (activeProdL1.has(k)) activeProdL1.delete(k);
+        else activeProdL1.add(k);
+        renderProductsSheetContent();
+        applyFilters(false);
+      });
+
+      sheetProdL2Pills.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-sheet-l2]");
+        if (!btn) return;
+        const k = btn.getAttribute("data-sheet-l2");
+        if (activeProdL2.has(k)) activeProdL2.delete(k);
+        else activeProdL2.add(k);
+        renderProductsSheetContent();
+        applyFilters(false);
+      });
+
+      clearProductsSheetBtn.addEventListener("click", function () {
+        activeProdL1.clear();
+        activeProdL2.clear();
+        renderProductsSheetContent();
+        applyFilters(false);
+      });
+
+      applyProductsSheetBtn.addEventListener("click", function () {
+        closeAllSheets();
+        if (filteredPoints.length > 0) {
+          const b = clusterGroup.getBounds();
+          if (b.isValid()) map.fitBounds(b.pad(0.08), { maxZoom: 13 });
+        }
+      });
+
+      filterTypeGroup.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-type]");
+        if (!btn) return;
+        activeSellerType = btn.getAttribute("data-type");
+        renderMoreFiltersSheetContent();
+        applyFilters(false);
+      });
+
+      filterHoursGroup.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-hours]");
+        if (!btn) return;
+        activeHoursMode = btn.getAttribute("data-hours");
+        renderMoreFiltersSheetContent();
+        applyFilters(false);
+      });
+
+      filterPayGroup.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-pay]");
+        if (!btn) return;
+        const k = btn.getAttribute("data-pay");
+        if (activePayments.has(k)) activePayments.delete(k);
+        else activePayments.add(k);
+        renderMoreFiltersSheetContent();
+        applyFilters(false);
+      });
+
+      filterRadiusGroup.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-radius]");
+        if (!btn) return;
+        activeRadiusKm = Number(btn.getAttribute("data-radius"));
+        renderMoreFiltersSheetContent();
+        applyFilters(false);
+      });
+
+      clearMoreFiltersBtn.addEventListener("click", function () {
+        activeSellerType = "all";
+        activeHoursMode = "all";
+        activePayments.clear();
+        activeRadiusKm = 0;
+        renderMoreFiltersSheetContent();
+        applyFilters(false);
+      });
+
+      applyMoreFiltersBtn.addEventListener("click", function () {
+        closeAllSheets();
+      });
+
+      productsCatalogGrid.addEventListener("click", function (e) {
+        const tile = e.target.closest("[data-catalog-id]");
+        if (!tile) return;
+        const cid = tile.getAttribute("data-catalog-id");
+        const card = CATALOG_CARDS.find(function (c) { return c.id === cid; });
+        if (!card) return;
+
+        activeProdL1.clear();
+        activeProdL2.clear();
+        onlyFavoritesOnMap = false;
+        if (card.l1) card.l1.forEach(function (k) { activeProdL1.add(k); });
+        if (card.l2) card.l2.forEach(function (k) { activeProdL2.add(k); });
+
+        mapSubView = "map";
+        setMainTab("map");
+        applyFilters(true);
+        showToast("Показаны точки: " + card.title);
+      });
+
+      seasonalQuickPills.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-sq-idx]");
+        if (!btn) return;
+        const sq = SEASONAL_QUICK[Number(btn.getAttribute("data-sq-idx"))];
+        if (!sq) return;
+
+        activeProdL1.clear();
+        activeProdL2.clear();
+        activePayments.clear();
+        onlyFavoritesOnMap = false;
+
+        if (sq.action === "247") {
+          activeHoursMode = "247";
+        } else if (sq.action === "pay") {
+          activePayments.add(sq.val);
+        } else if (sq.action === "l2") {
+          activeProdL2.add(sq.val);
+        }
+
+        mapSubView = "map";
+        setMainTab("map");
+        applyFilters(true);
+      });
+
+      showFavsOnMapBtn.addEventListener("click", function () {
+        onlyFavoritesOnMap = true;
+        mapSubView = "map";
+        setMainTab("map");
+        applyFilters(true);
+        showToast("На карте показаны ваши сохранённые места");
+      });
+
+      function handleCardContainerClick(e) {
         const favBtn = e.target.closest("[data-fav-id]");
         if (favBtn) {
           e.stopPropagation();
           toggleFavorite(favBtn.getAttribute("data-fav-id"));
           return;
         }
+        const editNoteBtn = e.target.closest("[data-edit-note]");
+        if (editNoteBtn) {
+          e.stopPropagation();
+          const pid = editNoteBtn.getAttribute("data-edit-note");
+          const pFound = allPoints.find(function (x) { return x.id === pid; });
+          if (pFound) {
+            openDetailSheet(pFound);
+            setTimeout(function () {
+              const inp = document.getElementById("detailFavNoteInput");
+              if (inp) inp.focus();
+            }, 260);
+          }
+          return;
+        }
         const card = e.target.closest(".place-card");
         if (!card) return;
         const id = card.getAttribute("data-id");
-        const found = filteredPoints.find(function (x) { return x.id === id; });
+        const found = allPoints.find(function (x) { return x.id === id; });
         if (found) openDetailSheet(found);
-      });
+      }
+
+      listContainer.addEventListener("click", handleCardContainerClick);
+      favoritesContainer.addEventListener("click", handleCardContainerClick);
 
       loadMoreBtn.addEventListener("click", function () {
         listRenderLimit += 40;
         renderList();
       });
 
-      sheetBackdrop.addEventListener("click", closeDetailSheet);
-      sheetCloseBtn.addEventListener("click", closeDetailSheet);
-      sheetHandleBar.addEventListener("click", closeDetailSheet);
+      sheetBackdrop.addEventListener("click", function () { closeAllSheets(); });
+      document.querySelectorAll("[data-close-sheet]").forEach(function (el) {
+        el.addEventListener("click", function () { closeAllSheets(); });
+      });
+
       sheetFavBtn.addEventListener("click", function () {
         if (selectedPoint) toggleFavorite(selectedPoint.id);
       });
+
       sheetRouteBtn.addEventListener("click", function () {
         if (selectedPoint) openNavigatorModal(selectedPoint);
       });
@@ -1909,6 +3318,7 @@
       navModalBackdrop.addEventListener("click", function (e) {
         if (e.target === navModalBackdrop) closeNavigatorModal();
       });
+
       navCopyCoords.addEventListener("click", function () {
         if (!selectedPoint) return;
         const txt = Number(selectedPoint.lat).toFixed(6) + ", " + Number(selectedPoint.lon).toFixed(6);
@@ -1924,7 +3334,9 @@
         }
       });
 
-      // Load Data
+      // ================= LOAD DATA =================
+      updateFavBadge();
+
       fetch(DATA_URL + "?v=" + Math.floor(Date.now() / 60000))
         .then(function (resp) {
           if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -1948,14 +3360,13 @@
             }
           }
 
-          populateRegions(allPoints);
           applyFilters(true);
           loader.classList.add("hidden");
         })
         .catch(function (err) {
           loaderText.innerHTML =
             "<strong>Не удалось загрузить базу точек.</strong><br/><br/>" +
-            "Убедитесь, что файл <code>data/all_points.json</code> есть в репозитории и сайт открыт через GitHub Pages.<br/>" +
+            "Проверьте, что файл <code>data/all_points.json</code> есть в репозитории и сайт открыт через GitHub Pages.<br/>" +
             "<span style='font-size:12px;color:#888;'>(" + escapeHtml(err.message) + ")</span>";
           const sp = loader.querySelector(".spinner");
           if (sp) sp.style.display = "none";
