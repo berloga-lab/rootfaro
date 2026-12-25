@@ -329,9 +329,13 @@ def fetch_overpass(query: str) -> dict[str, Any]:
                 with urllib.request.urlopen(req, timeout=120) as resp:
                     body = resp.read().decode("utf-8", errors="replace")
                     parsed = json.loads(body)
-                    if "elements" in parsed:
-                        return parsed
-                    raise RuntimeError("Ответ Overpass не содержит поле elements")
+                    # Пустой или оборванный ответ считаем сбоем зеркала
+                    remark = str(parsed.get("remark", ""))
+                    if "runtime error" in remark:
+                        raise RuntimeError(f"Overpass: {remark}")
+                    if not parsed.get("elements"):
+                        raise RuntimeError("Overpass вернул пустой ответ")
+                    return parsed
             except Exception as exc:
                 last_err = exc
                 pause = 5 * attempt
@@ -1027,6 +1031,15 @@ def main() -> None:
 
         auto_points = dedupe_points(auto_points)
         merged_points = merge_manual_for_region(auto_points, manual_points, region)
+
+        # Защита: резкое падение числа точек не должно затирать прежние данные
+        old_file = AUTO_DIR / f"{rid}.json"
+        if old_file.exists():
+            old_raw = json.loads(old_file.read_text(encoding="utf-8"))
+            old_pts = old_raw if isinstance(old_raw, list) else old_raw.get("points", [])
+            if len(auto_points) < len(old_pts) * 0.5:
+                print(f"::warning::{rid}: получено {len(auto_points)} точек вместо {len(old_pts)}, оставлены прежние данные", flush=True)
+                continue
 
         write_json(AUTO_DIR / f"{rid}.json", auto_points)
         write_json(MERGED_DIR / f"{rid}.json", merged_points)
