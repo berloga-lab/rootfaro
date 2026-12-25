@@ -388,7 +388,7 @@
 
     .list-overlay {
       padding-top: 114px;
-      padding-bottom: 72px;
+      padding-bottom: 98px;
     }
 
     .list-overlay.has-banner {
@@ -1798,12 +1798,12 @@
       };
 
       const PRODUCT_L1_META = [
-        { key: "dairy_eggs", label: "Молочка и яйца", emoji: "🥛" },
-        { key: "meat", label: "Мясо и птица", emoji: "🥩" },
-        { key: "produce", label: "Овощи и фрукты", emoji: "🥕" },
-        { key: "bakery", label: "Хлеб и выпечка", emoji: "🍞" },
-        { key: "honey_pantry", label: "Мёд и бакалея", emoji: "🍯" },
-        { key: "drinks", label: "Напитки и крафт", emoji: "🍺" }
+        { key: "dairy_eggs", label: "Молочка и яйца", short: "Молочка", emoji: "🥛" },
+        { key: "meat", label: "Мясо и птица", short: "Мясо", emoji: "🥩" },
+        { key: "produce", label: "Овощи и фрукты", short: "Овощи", emoji: "🥕" },
+        { key: "bakery", label: "Хлеб и выпечка", short: "Хлеб", emoji: "🍞" },
+        { key: "honey_pantry", label: "Мёд и бакалея", short: "Мёд", emoji: "🍯" },
+        { key: "drinks", label: "Напитки и крафт", short: "Напитки", emoji: "🍺" }
       ];
 
       const PRODUCT_L1_MAP = {};
@@ -2397,7 +2397,7 @@
             singleName = PRODUCT_L2_LABELS[k2] || "Товары (1)";
           } else {
             const k1 = Array.from(activeProdL1)[0];
-            singleName = (PRODUCT_L1_MAP[k1] && PRODUCT_L1_MAP[k1].label) || "Товары (1)";
+            singleName = (PRODUCT_L1_MAP[k1] && (PRODUCT_L1_MAP[k1].short || PRODUCT_L1_MAP[k1].label)) || "Товары (1)";
           }
           productsBtnLabel.textContent = singleName;
           btnProductsFilter.classList.add("active");
@@ -2446,9 +2446,13 @@
         }
 
         if (mapSubView === "map") {
+          fitAllBtn.style.visibility = "visible";
+          fitAllBtn.style.pointerEvents = "auto";
           listSwitchLabel.textContent = "Список (" + filteredPoints.length + ")";
           listSwitchIcon.innerHTML = '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/>';
         } else {
+          fitAllBtn.style.visibility = "hidden";
+          fitAllBtn.style.pointerEvents = "none";
           listSwitchLabel.textContent = "На карту (" + filteredPoints.length + ")";
           listSwitchIcon.innerHTML = '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>';
         }
@@ -2875,8 +2879,10 @@
           hoursHtml = '<div class="info-value">' + escapeHtml(hRaw || hShop || hSelf) + "</div>";
         } else if (p.is_24_7 || cats.indexOf("vending_247") !== -1) {
           hoursHtml = '<div class="info-muted">График в OSM не указан — торговые автоматы обычно работают круглосуточно.</div>';
+        } else if (p.contacts && p.contacts.website) {
+          hoursHtml = '<div class="info-muted">Часы работы в OSM не указаны — лучше проверить на сайте хозяйства перед выездом.</div>';
         } else {
-          hoursHtml = '<div class="info-muted">Часы работы в OSM не указаны — лучше проверить сайт хозяйства перед выездом.</div>';
+          hoursHtml = '<div class="info-muted">Часы работы в OSM не указаны.</div>';
         }
 
         const pays = p.payments || [];

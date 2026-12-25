@@ -1,174 +1,183 @@
 #!/usr/bin/env python3
 """
-RootFaro — Автоматический сборщик точек из OpenStreetMap (Overpass API).
-Схема данных: v1.0
-Зависимости: только стандартная библиотека Python 3.
+RootFaro OSM Data Scraper & Quality Pipeline
+- Exact country-bounded Overpass queries (prevents cross-border leakage e.g. NL <-> DE)
+- Multi-mirror Overpass failover with exponential backoff
+- Quality filtering: quarantines ghost craft producers without contacts/hours & retail chains
+- Blacklist support: data/manual/exclude.json
+- Layer 2 merge: data/manual/points.json
+- Meaningful Russian fallback names (replaces generic "Farm Shop")
+- Extracts organic, seasonal, self_service, own_production, payments, and valid photo URLs
 """
 
+from __future__ import annotations
+
 import argparse
-import datetime
 import json
 import math
-import os
 import re
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent
 REGIONS_FILE = ROOT_DIR / "regions.json"
 DATA_DIR = ROOT_DIR / "data"
 AUTO_DIR = DATA_DIR / "auto"
-MANUAL_FILE = DATA_DIR / "manual" / "points.json"
 MERGED_DIR = DATA_DIR / "merged"
 QUARANTINE_DIR = DATA_DIR / "quarantine"
+MANUAL_POINTS_FILE = DATA_DIR / "manual" / "points.json"
+MANUAL_EXCLUDE_FILE = DATA_DIR / "manual" / "exclude.json"
+ALL_POINTS_FILE = DATA_DIR / "all_points.json"
+INDEX_FILE = DATA_DIR / "index.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
 OVERPASS_MIRRORS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-DataCollector/1.0 (+https://github.com/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/2.0 (+https://github.com/berloga-lab/rootfaro)"
 
-# Сетевые супермаркеты, которые не должны попадать в каталог прямых продаж
-SUPERMARKET_BLOCKLIST = re.compile(
-    r"\b(aldi|lidl|rewe|edeka|kaufland|penny|netto|norma|albert\s*heijn|"
-    r"jumbo|dirk|vomar|spar|carrefour|leclerc|intermarche|auchan|delhaize|"
-    r"colruyt|billa|hofer|coop|migros|tesco|sainsbury|asda|morrisons|waitrose)\b",
-    re.IGNORECASE,
-)
-
-# Нерелевантные автоматы (если нет явных фермерских товаров)
-VENDING_BLOCK_VALUES = {
-    "cigarettes", "drinks", "sweets", "coffee", "condoms", "parking_tickets",
-    "public_transport_tickets", "stamps", "fuel", "bicycle_tube", "newspapers",
-    "chemist", "parcel_pickup", "parcel_mail_in", "excrement_bags", "elongated_coin",
-    "sim_cards", "vapes", "cbd", "cannabis", "electronics", "toys",
+# Valid 2-letter ISO country codes for Overpass area filtering
+VALID_ISO_COUNTRIES = {
+    "DE", "NL", "BE", "LU", "FR", "AT", "CH", "IT", "ES", "PT",
+    "PL", "CZ", "SK", "DK", "SE", "NO", "FI", "GB", "IE", "HR", "SI", "HU",
 }
 
-FARM_VENDING_KEYWORDS = {
-    "milk", "raw_milk", "eggs", "egg", "food", "potatoes", "potato", "honey",
-    "bread", "meat", "cheese", "fruit", "fruits", "vegetables", "ice_cream",
-    "sausages", "sausage", "farm", "apple", "apples", "berries", "asparagus",
-    "strawberries", "strawberry", "dairy", "butter", "yogurt", "jam", "juice",
-    "wine", "beer", "cider", "flour", "pasta", "oil", "bbq", "grill",
-}
-
-# Двухуровневый словарь продукции (EN / DE / NL / FR) -> (level_1, level_2)
-PRODUCT_KEYWORDS: List[Tuple[re.Pattern, str, str]] = [
-    # Мясо и птица
-    (re.compile(r"\b(beef|rind|rundvlees|boeuf|angus|limousin|galloway)\b", re.I), "meat", "beef"),
-    (re.compile(r"\b(pork|schwein|varkensvlees|porc)\b", re.I), "meat", "pork"),
-    (re.compile(r"\b(poultry|chicken|hähnchen|geflügel|kip|gevogelte|volaille|duck|ente|goose|gans)\b", re.I), "meat", "poultry"),
-    (re.compile(r"\b(game|wild|wildfleisch|wildbraad|gibier|venison|hirsch|reh)\b", re.I), "meat", "game"),
-    (re.compile(r"\b(sausage|sausages|wurst|bratwurst|worst|saucisse|salami|schinken|ham)\b", re.I), "meat", "sausages"),
-    (re.compile(r"\b(grill|bbq|grillfleisch|grillgut)\b", re.I), "meat", "bbq_meat"),
-    (re.compile(r"\b(meat|fleisch|vlees|viande|metzgerei|slagerij|boucherie)\b", re.I), "meat", "meat_general"),
-
-    # Молочка и яйца
-    (re.compile(r"\b(raw[_\s-]?milk|rohmilch|rauwe\s*melk|lait\s*cru|milchtankstelle|melktap|milchautomat)\b", re.I), "dairy_eggs", "raw_milk"),
-    (re.compile(r"\b(milk|milch|melk|lait)\b", re.I), "dairy_eggs", "milk"),
-    (re.compile(r"\b(cheese|käse|kaas|fromage|käserei|kaasmakerij)\b", re.I), "dairy_eggs", "cheese"),
-    (re.compile(r"\b(butter|boter|beurre)\b", re.I), "dairy_eggs", "butter"),
-    (re.compile(r"\b(yogurt|yoghurt|joghurt|yaourt|quark|kwark)\b", re.I), "dairy_eggs", "yogurt"),
-    (re.compile(r"\b(eggs?|eier|eieren|oeufs?|eierautomat)\b", re.I), "dairy_eggs", "eggs"),
-    (re.compile(r"\b(ice[_\s-]?cream|eis|bauernhofeis|ijs|ijsboerderij|glace)\b", re.I), "dairy_eggs", "ice_cream"),
-    (re.compile(r"\b(dairy|molkerei|zuivel|laiterie)\b", re.I), "dairy_eggs", "dairy_general"),
-
-    # Овощи и фрукты
-    (re.compile(r"\b(potato|potatoes|kartoffel|kartoffeln|aardappel|aardappelen|pommes\s*de\s*terre)\b", re.I), "produce", "potatoes"),
-    (re.compile(r"\b(asparagus|spargel|asperge|asperges)\b", re.I), "produce", "asparagus"),
-    (re.compile(r"\b(strawberr(?:y|ies)|erdbeer|erdbeeren|aardbei|aardbeien|fraise|fraises)\b", re.I), "produce", "strawberries"),
-    (re.compile(r"\b(berr(?:y|ies)|beeren|blaubeer|heidelbeer|himbeer|bessen|framboos|myrtille)\b", re.I), "produce", "berries"),
-    (re.compile(r"\b(apples?|äpfel|apfel|appel|appels|pomme|pommes|pear|birne|peer)\b", re.I), "produce", "apples"),
-    (re.compile(r"\b(vegetables?|gemüse|groente|groenten|légumes|kürbis|pumpkin|pompoen|tomato|tomaten)\b", re.I), "produce", "vegetables"),
-    (re.compile(r"\b(fruits?|obst|fruit|fruits|kirschen|cherries|kersen)\b", re.I), "produce", "fruit"),
-
-    # Хлеб и выпечка
-    (re.compile(r"\b(bread|brot|brood|pain|sourdough|sauerteig)\b", re.I), "bakery", "bread"),
-    (re.compile(r"\b(bakery|bäckerei|bakkerij|boulangerie|kuchen|cake|gebäck|pastry|tarte)\b", re.I), "bakery", "pastry"),
-    (re.compile(r"\b(flour|mehl|meel|farine|mühle|molen)\b", re.I), "bakery", "flour"),
-
-    # Мёд и бакалея
-    (re.compile(r"\b(honey|honig|honing|miel|imker|imkerei|beekeeper|bijen)\b", re.I), "honey_pantry", "honey"),
-    (re.compile(r"\b(jam|marmelade|konfitüre|confiture|gelee)\b", re.I), "honey_pantry", "jam"),
-    (re.compile(r"\b(oil|öl|olie|huile|rapsöl|olivenöl)\b", re.I), "honey_pantry", "oil"),
-    (re.compile(r"\b(pasta|nudeln|eiernudeln|pâtes)\b", re.I), "honey_pantry", "pasta"),
-    (re.compile(r"\b(preserves|eingemachtes|feinkost|streekproducten|regional|hofprodukte)\b", re.I), "honey_pantry", "preserves"),
-
-    # Напитки и алкоголь
-    (re.compile(r"\b(wine|wein|wijn|vin|winery|weingut|wijngaard|vignoble)\b", re.I), "drinks", "wine"),
-    (re.compile(r"\b(beer|bier|bière|brewery|brauerei|brouwerij|brasserie|craft\s*beer)\b", re.I), "drinks", "beer"),
-    (re.compile(r"\b(spirits|distillery|brennerei|destillerie|stokerij|schnaps|obstbrand|likör|liqueur|gin|whisky|brandy)\b", re.I), "drinks", "spirits"),
-    (re.compile(r"\b(cider|apfelwein|most|cidre)\b", re.I), "drinks", "cider"),
-    (re.compile(r"\b(juice|saft|apfelsaft|sap|jus)\b", re.I), "drinks", "juice"),
+# Retail chains / non-farm stopwords
+CHAIN_STOPWORDS = [
+    "rewe", "edeka", "aldi", "lidl", "netto", "penny", "kaufland", "marktkauf",
+    "real,-", "hit markt", "globus", "dm-drogerie", "rossmann", "müller",
+    "albert heijn", "jumbo", "dirk van den broek", "hoogvliet", "spar ",
+    "plus supermarkt", "coop supermarkt", "dekamarkt", "vomar", "ekoplaza",
+    "trinkgut", "getränke hoffmann", "dursty", "getränkemarkt", "getränkeland",
+    "flaschenpost", "großhandel", "grosshandel", "metro cash", "selgros",
+    "aral", "shell", "esso", "totalenergies", "jet tankstelle", "star tankstelle",
+    "bft tankstelle", "avd tankstelle", "tankstelle", "tankshop",
+    "selecta", "kiosk ", "späti", "trinkhalle", "tabak", "shisha", "vape",
+    "cbd ", "cannabis", "snackautomat", "süßigkeitenautomat", "zigaretten",
+    "burger king", "mcdonald", "subway", "starbucks", "backwerk", "kamps",
 ]
 
-AUTO_NAME_HINTS = re.compile(
-    r"(automat|regiomat|milchtankstelle|melktap|self[\s-]?service|selbstbedienung|"
-    r"24/7|24\s*h|vend|kiosk|stall|stalletje|hofladenbox)",
-    re.IGNORECASE,
+# Non-agricultural vending values to reject
+BAD_VENDING_TOKENS = {
+    "cigarettes", "tobacco", "condoms", "parking_tickets", "public_transport_tickets",
+    "tickets", "excrement_bags", "fuel", "stamps", "newspapers", "parcel_pickup",
+    "parcel_mail_in", "bicycle_tube", "electronics", "sim_cards", "vapes",
+    "e-cigarettes", "cannabis", "cbd", "toys", "chewing_gum", "coffee",
+    "sweets", "snacks", "candy", "sex_toys", "medicine", "first_aid",
+    "fishing_bait", "animal_food", "dog_food", "water", "bottle_return",
+}
+
+# Agricultural vending values we accept
+GOOD_VENDING_TOKENS = {
+    "food", "milk", "raw_milk", "eggs", "cheese", "meat", "sausages", "bbq",
+    "potatoes", "vegetables", "fruit", "apples", "strawberries", "berries",
+    "asparagus", "honey", "bread", "bakery", "ice_cream", "dairy", "butter",
+    "yogurt", "jam", "pasta", "farm", "farm_products", "regional_products",
+    "juice", "apple_juice", "wine", "cider", "oil", "flour", "pumpkins",
+}
+
+# Disused / abandoned OSM prefixes
+DISUSED_PREFIXES = (
+    "disused:", "abandoned:", "was:", "demolished:", "removed:", "razed:",
 )
 
-HONESTY_BOX_HINTS = re.compile(
-    r"(vertrauenskasse|kasse\s+des\s+vertrauens|honesty|eerlijkheid|"
-    r"geldkistje|potje|sparschwein|kasse\s+steht|geldbox|trust\s*box)",
-    re.IGNORECASE,
-)
+# Product keyword mapping -> (L1, L2)
+PRODUCT_RULES: list[tuple[list[str], str, str]] = [
+    # Dairy & Eggs
+    (["rohmilch", "raw_milk", "raw milk", "rauwe melk", "milchtankstelle", "melktap"], "dairy_eggs", "raw_milk"),
+    (["milch", "milk", "melk", "milchautomat"], "dairy_eggs", "milk"),
+    (["eier", "egg", "eggs", "eieren", "eierautomat", "eierhütte", "eierhof"], "dairy_eggs", "eggs"),
+    (["käse", "kaese", "cheese", "kaas", "käserei", "kaasmakerij", "boerenkaas"], "dairy_eggs", "cheese"),
+    (["butter", "boter"], "dairy_eggs", "butter"),
+    (["joghurt", "yogurt", "yoghurt", "quark", "kwark", "kefir"], "dairy_eggs", "yogurt"),
+    (["bauernhofeis", "hofeis", "boerenijs", "ice_cream", "ice cream", "eisautomat", "ijsboerderij", "milcheis"], "dairy_eggs", "ice_cream"),
+    (["molkerei", "dairy", "zuivel", "milchprodukte"], "dairy_eggs", "dairy_general"),
+    # Meat & Poultry
+    (["rindfleisch", "rind", "beef", "rundvlees", "angus", "galloway", "limousin", "highland"], "meat", "beef"),
+    (["schweinefleisch", "schwein", "pork", "varkensvlees"], "meat", "pork"),
+    (["geflügel", "gefluegel", "hähnchen", "hühner", "pute", "ente", "gans", "poultry", "kip", "pluimvee"], "meat", "poultry"),
+    (["wildfleisch", "wildbret", "hirsch", "reh", "wildschwein", "game", "venison"], "meat", "game"),
+    (["wurst", "würstchen", "schinken", "salami", "mettwurst", "bratwurst", "sausage", "sausages", "worst"], "meat", "sausages"),
+    (["grillfleisch", "grillgut", "grillautomat", "bbq", "steak"], "meat", "bbq_meat"),
+    (["fleisch", "meat", "vlees", "metzgerei", "fleischerei", "hofmetzgerei", "slagerij"], "meat", "meat_general"),
+    # Produce
+    (["kartoffel", "kartoffeln", "potato", "potatoes", "aardappel", "aardappelen"], "produce", "potatoes"),
+    (["spargel", "asparagus", "asperge", "asperges"], "produce", "asparagus"),
+    (["erdbeer", "erdbeeren", "strawberry", "strawberries", "aardbei", "aardbeien"], "produce", "strawberries"),
+    (["beeren", "blaubeer", "heidelbeer", "himbeer", "brombeer", "johannisbeer", "berries", "bessen", "frambozen"], "produce", "berries"),
+    (["apfel", "äpfel", "aepfel", "birne", "birnen", "apple", "apples", "appel", "appels", "peren", "streuobst"], "produce", "apples"),
+    (["gemüse", "gemuese", "vegetable", "vegetables", "groente", "groenten", "kürbis", "kuerbis", "pompoen", "kohl", "tomaten", "salat", "zwiebel"], "produce", "vegetables"),
+    (["obst", "fruit", "kirschen", "pflaumen", "zwetschgen", "kersen"], "produce", "fruit"),
+    # Bakery
+    (["brot", "brötchen", "bread", "brood", "hofbäckerei", "holzofenbrot", "bäckerei", "bakkerij", "bakery"], "bakery", "bread"),
+    (["kuchen", "torte", "gebäck", "pastry", "taart", "waffel"], "bakery", "pastry"),
+    (["mehl", "mühle", "muehle", "flour", "meel", "molen", "getreide"], "bakery", "flour"),
+    # Honey & Pantry
+    (["honig", "imker", "imkerei", "bienen", "honey", "honing", "beekeeper", "imkerij"], "honey_pantry", "honey"),
+    (["marmelade", "konfitüre", "fruchtaufstrich", "jam", "gelee"], "honey_pantry", "jam"),
+    (["rapsöl", "leinöl", "walnussöl", "ölmühle", "oelmuehle", "oil_mill", "speiseöl"], "honey_pantry", "oil"),
+    (["nudeln", "eiernudeln", "pasta"], "honey_pantry", "pasta"),
+    (["eingemachtes", "konserven", "senf", "essig", "chutney", "preserves", "eintopf"], "honey_pantry", "preserves"),
+    # Drinks
+    (["wein", "weingut", "winery", "wijngaard", "wijn", "vin", "sekt"], "drinks", "wine"),
+    (["bier", "brauerei", "brauhaus", "brauwerk", "brewery", "microbrewery", "brouwerij", "beer", "craftbeer"], "drinks", "beer"),
+    (["brennerei", "destillerie", "distillery", "schnaps", "likör", "likoer", "korn", "obstbrand", "gin", "whisky", "spirits", "stokerij"], "drinks", "spirits"),
+    (["cider", "apfelwein", "viez", "mosterei", "cidre"], "drinks", "cider"),
+    (["apfelsaft", "saft", "juice", "sap", "fruchtsaft"], "drinks", "juice"),
+]
 
-SEASONAL_OH_PATTERN = re.compile(
-    r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s*-\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b",
-    re.IGNORECASE,
-)
+L2_RU_SHORT = {
+    "eggs": "Яйца",
+    "raw_milk": "Сырое молоко",
+    "milk": "Молоко",
+    "cheese": "Сыр",
+    "butter": "Масло",
+    "yogurt": "Йогурт",
+    "ice_cream": "Мороженое",
+    "dairy_general": "Молочка",
+    "beef": "Говядина",
+    "pork": "Свинина",
+    "poultry": "Птица",
+    "game": "Дичь",
+    "sausages": "Колбасы",
+    "bbq_meat": "Мясо для гриля",
+    "meat_general": "Мясо",
+    "potatoes": "Картофель",
+    "asparagus": "Спаржа",
+    "strawberries": "Клубника",
+    "berries": "Ягоды",
+    "apples": "Яблоки",
+    "vegetables": "Овощи",
+    "fruit": "Фрукты",
+    "bread": "Хлеб",
+    "pastry": "Выпечка",
+    "flour": "Мука",
+    "honey": "Мёд",
+    "jam": "Варенье",
+    "oil": "Масло",
+    "pasta": "Паста",
+    "preserves": "Заготовки",
+    "wine": "Вино",
+    "beer": "Пиво",
+    "spirits": "Дистилляты",
+    "cider": "Сидр",
+    "juice": "Сок",
+}
 
 
-def build_overpass_query(bbox: List[float]) -> str:
-    s, w, n, e = bbox
-    bb = f"{s},{w},{n},{e}"
-    return f"""[out:json][timeout:90];
-(
-  nwr["shop"="farm"]({bb});
-  nwr["farm_shop"="yes"]({bb});
-  nwr["craft"~"^(beekeeper|distillery|brewery|winery|cheese|cider)$"]({bb});
-  nwr["amenity"="vending_machine"]["vending"~"milk|eggs|egg|food|potatoes|potato|honey|bread|meat|cheese|fruit|vegetables|ice_cream|sausages|farm|apple|berries|asparagus|strawberries|dairy"]({bb});
-  nwr["shop"~"^(dairy|cheese|eggs|honey)$"]["farm"="yes"]({bb});
-);
-out center tags;
-"""
-
-
-def fetch_overpass(query: str) -> Dict[str, Any]:
-    encoded = urllib.parse.urlencode({"data": query}).encode("utf-8")
-    last_error: Optional[Exception] = None
-
-    for mirror in OVERPASS_MIRRORS:
-        for attempt in range(1, 3):
-            try:
-                req = urllib.request.Request(
-                    mirror,
-                    data=encoded,
-                    headers={
-                        "User-Agent": USER_AGENT,
-                        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-                    },
-                    method="POST",
-                )
-                with urllib.request.urlopen(req, timeout=110) as resp:
-                    raw = resp.read().decode("utf-8")
-                    return json.loads(raw)
-            except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError) as exc:
-                last_error = exc
-                wait_sec = 5 * attempt
-                print(f"  [!] Ошибка {mirror} (попытка {attempt}): {exc}. Пауза {wait_sec}с...", file=sys.stderr)
-                time.sleep(wait_sec)
-
-    raise RuntimeError(f"Не удалось получить ответ ни от одного зеркала Overpass API: {last_error}")
+def utc_now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -177,199 +186,390 @@ def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     dp = math.radians(lat2 - lat1)
     dl = math.radians(lon2 - lon1)
     a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 2 * r * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+    return r * 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
 
 
-def normalize_website(url: Optional[str]) -> Optional[str]:
+def load_regions() -> list[dict[str, Any]]:
+    raw = json.loads(REGIONS_FILE.read_text(encoding="utf-8"))
+    items = raw if isinstance(raw, list) else raw.get("regions", [])
+    normalized = []
+    for r in items:
+        if not isinstance(r, dict) or not r.get("id"):
+            continue
+        rid = str(r["id"]).strip()
+        country = str(r.get("country") or rid.split("-")[0]).strip().upper()
+        bbox_raw = r.get("bbox")
+        if isinstance(bbox_raw, dict):
+            bbox = [
+                float(bbox_raw["south"]),
+                float(bbox_raw["west"]),
+                float(bbox_raw["north"]),
+                float(bbox_raw["east"]),
+            ]
+        elif isinstance(bbox_raw, str):
+            bbox = [float(x.strip()) for x in bbox_raw.split(",")]
+        elif isinstance(bbox_raw, (list, tuple)) and len(bbox_raw) == 4:
+            bbox = [float(x) for x in bbox_raw]
+        else:
+            raise ValueError(f"Некорректный bbox для региона {rid}: {bbox_raw}")
+
+        normalized.append({
+            "id": rid,
+            "name": str(r.get("name") or rid),
+            "country": country,
+            "enabled": bool(r.get("enabled", True)),
+            "bbox": bbox,
+        })
+    return normalized
+
+
+def normalize_exclude_tokens(entry: Any) -> set[str]:
+    """Extract normalized ID variants so 5188799506, node/5188799506, osm-node-5188799506 all match."""
+    val = entry.get("id") if isinstance(entry, dict) else entry
+    if val is None:
+        return set()
+    s = str(val).strip().lower()
+    if not s:
+        return set()
+    tokens = {s}
+    # Extract OSM URL if someone pasted openstreetmap.org/node/5188799506
+    url_m = re.search(r"openstreetmap\.org/(node|way|relation)/(\d+)", s)
+    if url_m:
+        t, num = url_m.group(1), url_m.group(2)
+        tokens.update({f"osm-{t}-{num}", f"{t}/{num}", num})
+    m = re.match(r"^(?:osm-)?(node|way|relation)[-/](\d+)$", s)
+    if m:
+        t, num = m.group(1), m.group(2)
+        tokens.update({f"osm-{t}-{num}", f"{t}/{num}", num})
+    elif s.isdigit():
+        tokens.update({f"osm-node-{s}", f"osm-way-{s}", f"osm-relation-{s}", s})
+    return tokens
+
+
+def load_exclude_ids() -> set[str]:
+    if not MANUAL_EXCLUDE_FILE.exists():
+        return set()
+    try:
+        raw = json.loads(MANUAL_EXCLUDE_FILE.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"  [!] Не удалось прочитать {MANUAL_EXCLUDE_FILE}: {exc}")
+        return set()
+
+    entries = raw if isinstance(raw, list) else raw.get("exclude", raw.get("ids", []))
+    result: set[str] = set()
+    for item in entries:
+        result.update(normalize_exclude_tokens(item))
+    return result
+
+
+def load_manual_points() -> list[dict[str, Any]]:
+    if not MANUAL_POINTS_FILE.exists():
+        return []
+    try:
+        raw = json.loads(MANUAL_POINTS_FILE.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"  [!] Не удалось прочитать {MANUAL_POINTS_FILE}: {exc}")
+        return []
+    items = raw if isinstance(raw, list) else raw.get("points", [])
+    valid = []
+    for p in items:
+        if not isinstance(p, dict):
+            continue
+        if p.get("status") == "disabled" or p.get("enabled") is False:
+            continue
+        if isinstance(p.get("lat"), (int, float)) and isinstance(p.get("lon"), (int, float)):
+            p.setdefault("source", "manual")
+            valid.append(p)
+    return valid
+
+
+def build_overpass_query(region: dict[str, Any]) -> str:
+    s, w, n, e = region["bbox"]
+    bbox_str = f"{s},{w},{n},{e}"
+    country = region["country"].upper()
+
+    if country in VALID_ISO_COUNTRIES:
+        area_def = f'area["ISO3166-1"="{country}"]["admin_level"="2"]->.c;\n'
+        loc = f"(area.c)({bbox_str})"
+    else:
+        area_def = ""
+        loc = f"({bbox_str})"
+
+    return (
+        "[out:json][timeout:110];\n"
+        f"{area_def}"
+        "(\n"
+        f'  nwr["shop"="farm"]{loc};\n'
+        f'  nwr["farm_shop"="yes"]{loc};\n'
+        f'  nwr["shop"="honey"]{loc};\n'
+        f'  nwr["craft"~"^(brewery|winery|distillery|beekeeper|cider|oil_mill|cheese|dairy)$"]{loc};\n'
+        f'  nwr["amenity"="vending_machine"]["vending"~"milk|egg|food|cheese|meat|sausage|potato|vegetable|fruit|apple|strawberr|berr|asparagus|honey|bread|ice_cream|dairy|butter|farm|regional|juice|wine|cider|bbq|grill",i]{loc};\n'
+        f'  nwr["amenity"="vending_machine"]["name"~"milch|melk|eier|kartoffel|hof|boerderij|regiomat|frische|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer",i]{loc};\n'
+        f'  nwr["building"="farm"]["produce"]{loc};\n'
+        f'  nwr["place"="farm"]["produce"]{loc};\n'
+        f'  nwr["landuse"="farmyard"]["produce"]{loc};\n'
+        ");\n"
+        "out center tags;\n"
+    )
+
+
+def fetch_overpass(query: str) -> dict[str, Any]:
+    data = urllib.parse.urlencode({"data": query}).encode("utf-8")
+    last_err: Exception | None = None
+
+    for mirror in OVERPASS_MIRRORS:
+        for attempt in (1, 2):
+            try:
+                req = urllib.request.Request(
+                    mirror,
+                    data=data,
+                    headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    body = resp.read().decode("utf-8", errors="replace")
+                    parsed = json.loads(body)
+                    if "elements" in parsed:
+                        return parsed
+                    raise RuntimeError("Ответ Overpass не содержит поле elements")
+            except Exception as exc:
+                last_err = exc
+                pause = 5 * attempt
+                print(f"  [!] Ошибка {mirror} (попытка {attempt}): {exc}. Пауза {pause}с...", flush=True)
+                time.sleep(pause)
+
+    raise RuntimeError(f"Все зеркала Overpass недоступны. Последняя ошибка: {last_err}")
+
+
+def clean_url(url: str | None) -> str | None:
     if not url:
         return None
     u = url.strip()
     if not u:
         return None
-    if not re.match(r"^https?://", u, re.IGNORECASE):
+    if not re.match(r"^https?://", u, re.I):
         u = "https://" + u
     return u
 
 
-def is_noise_element(tags: Dict[str, str]) -> Optional[str]:
-    name = tags.get("name", "")
-    if name and SUPERMARKET_BLOCKLIST.search(name):
-        return "supermarket_chain"
-
-    if tags.get("industrial") in {"factory", "warehouse", "logistics"}:
-        return "industrial_facility"
-
-    if tags.get("disused:shop") or tags.get("abandoned:shop") or tags.get("disused:amenity"):
-        return "disused"
-
-    # Проверка автоматов: отсекаем сигареты/снеки/кофе, если нет фермерского товара
-    if tags.get("amenity") == "vending_machine" and tags.get("shop") != "farm":
-        vending_raw = tags.get("vending", "").lower()
-        tokens = {t.strip() for t in re.split(r"[;,\s]+", vending_raw) if t.strip()}
-        has_farm_token = bool(tokens & FARM_VENDING_KEYWORDS)
-        has_blocked_only = bool(tokens) and tokens.issubset(VENDING_BLOCK_VALUES)
-        if has_blocked_only or (not has_farm_token):
-            return "non_farm_vending"
-
-        # Автомат просто с тегом vending=food часто оказывается снековым у вокзала — проверяем признаки
-        if tokens == {"food"} or tokens.issubset({"food", "drinks", "sweets", "coffee"}):
-            text_blob = " ".join([
-                tags.get("name", ""),
-                tags.get("description", ""),
-                tags.get("operator", ""),
-                tags.get("produce", ""),
-                tags.get("product", ""),
-                tags.get("food", ""),
-                tags.get("brand", ""),
-            ]).lower()
-            farm_cues = re.search(
-                r"(hof|farm|bauer|boer|land|regiomat|milch|melk|eier|egg|käse|kaas|"
-                r"kartoffel|aardappel|fleisch|vlees|wurst|honig|honing|obst|fruit|bio|direkt)",
-                text_blob,
-            )
-            if not farm_cues:
-                return "generic_snack_vending"
-
+def clean_photo_url(val: str | None) -> str | None:
+    if not val:
+        return None
+    u = val.strip()
+    if re.match(r"^https://.+\.(jpg|jpeg|png|webp)(\?.*)?$", u, re.I):
+        return u
     return None
 
 
-def extract_categories(tags: Dict[str, str]) -> List[str]:
-    cats: Set[str] = set()
-    shop = tags.get("shop", "").lower()
-    craft = tags.get("craft", "").lower()
-    amenity = tags.get("amenity", "").lower()
-    oh = tags.get("opening_hours", "")
-    name_desc = f"{tags.get('name', '')} {tags.get('description', '')}"
-
-    if shop in {"farm", "dairy", "cheese", "eggs", "honey"} or tags.get("farm_shop") == "yes" or craft == "beekeeper":
-        cats.add("farm_shop")
-
-    if craft in {"distillery", "brewery", "winery", "cheese", "cider", "bakery"} or tags.get("microbrewery") == "yes":
-        cats.add("producer")
-
-    if (
-        amenity == "vending_machine"
-        or tags.get("vending_machine") == "yes"
-        or tags.get("self_service") == "only"
-        or "24/7" in oh
-        or AUTO_NAME_HINTS.search(name_desc)
-    ):
-        cats.add("vending_247")
-
-    if not cats:
-        cats.add("farm_shop")
-
-    order = ["farm_shop", "producer", "vending_247"]
-    return [c for c in order if c in cats]
+def has_disused_tag(tags: dict[str, str]) -> bool:
+    for k in tags:
+        if k.startswith(DISUSED_PREFIXES):
+            return True
+    if tags.get("shop") in ("vacant", "no") or tags.get("abandoned") == "yes" or tags.get("disused") == "yes":
+        return True
+    return False
 
 
-def extract_products(tags: Dict[str, str]) -> Tuple[List[str], List[str]]:
-    fields = [
+def matches_chain_stopword(tags: dict[str, str]) -> bool:
+    shop = (tags.get("shop") or "").lower()
+    if shop in ("supermarket", "convenience", "beverages", "alcohol", "kiosk", "tobacco", "fuel", "department_store", "wholesale"):
+        # Allow only if explicitly marked as farm shop or farm vending
+        if tags.get("farm_shop") != "yes" and tags.get("amenity") != "vending_machine":
+            return True
+
+    haystack = " ".join([
+        tags.get("name", ""),
+        tags.get("brand", ""),
+        tags.get("operator", ""),
+        tags.get("description", ""),
+    ]).lower()
+
+    for sw in CHAIN_STOPWORDS:
+        if sw in haystack:
+            return True
+    return False
+
+
+def is_valid_vending(tags: dict[str, str]) -> bool:
+    if tags.get("amenity") != "vending_machine":
+        return True
+    vending_raw = (tags.get("vending") or "").lower()
+    tokens = {t.strip() for t in re.split(r"[;,\s]+", vending_raw) if t.strip()}
+    name_blob = " ".join([
+        tags.get("name", ""),
+        tags.get("description", ""),
+        tags.get("operator", ""),
+        tags.get("produce", ""),
+    ]).lower()
+
+    # Reject obvious non-farm vending machines unless they explicitly contain good farm tokens
+    has_good = any(any(g in t for g in GOOD_VENDING_TOKENS) for t in tokens)
+    has_farm_name = bool(re.search(
+        r"milch|melk|eier|kartoffel|hof|boerderij|regiomat|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer|apfel|gemüse|obst|rohmilch",
+        name_blob,
+    ))
+
+    if tokens and tokens.issubset(BAD_VENDING_TOKENS) and not has_farm_name:
+        return False
+
+    # Generic "food" or "drinks" vending machine without farm cues -> check if it's just a city snack machine
+    if tokens == {"drinks"} and not has_farm_name:
+        return False
+    if tokens in ({"food"}, {"food", "drinks"}, {"drinks", "food"}) and not has_farm_name:
+        # Keep only if brand/operator mentions a farm or Regiomat/Hof
+        if not re.search(r"hof|farm|boer|land|regiomat|metzg|fleisch|bauern|milch|eier|imker", name_blob):
+            return False
+
+    return has_good or has_farm_name
+
+
+def extract_products(tags: dict[str, str]) -> tuple[list[str], list[str]]:
+    blob_parts = [
         tags.get("produce", ""),
         tags.get("product", ""),
-        tags.get("food", ""),
         tags.get("vending", ""),
-        tags.get("drink", ""),
         tags.get("craft", ""),
         tags.get("shop", ""),
+        tags.get("food", ""),
+        tags.get("drink", ""),
         tags.get("name", ""),
         tags.get("description", ""),
         tags.get("note", ""),
     ]
-    blob = " ; ".join(f for f in fields if f)
+    # Also include drink:*=yes / produce:*=yes style tags
+    for k, v in tags.items():
+        if v and v.lower() in ("yes", "only") and (k.startswith("drink:") or k.startswith("produce:") or k.startswith("vending:")):
+            blob_parts.append(k.split(":", 1)[1])
 
-    l1: Set[str] = set()
-    l2: Set[str] = set()
+    blob = " " + " ".join(blob_parts).lower() + " "
 
-    for pattern, cat_l1, cat_l2 in PRODUCT_KEYWORDS:
-        if pattern.search(blob):
-            l1.add(cat_l1)
-            l2.add(cat_l2)
+    l1_set: list[str] = []
+    l2_set: list[str] = []
 
-    # Убираем общие заглушки, если нашлись конкретные товары в той же группе
-    if "meat_general" in l2 and len(l2 & {"beef", "pork", "poultry", "game", "sausages", "bbq_meat"}) > 0:
-        l2.discard("meat_general")
-    if "dairy_general" in l2 and len(l2 & {"raw_milk", "milk", "cheese", "butter", "yogurt", "eggs", "ice_cream"}) > 0:
-        l2.discard("dairy_general")
+    for keywords, l1, l2 in PRODUCT_RULES:
+        matched = False
+        for kw in keywords:
+            if len(kw) <= 3:
+                if re.search(rf"(?<![a-zäöüß]){re.escape(kw)}(?![a-zäöüß])", blob):
+                    matched = True
+                    break
+            elif kw in blob:
+                matched = True
+                break
+        if matched:
+            if l1 not in l1_set:
+                l1_set.append(l1)
+            if l2 not in l2_set:
+                l2_set.append(l2)
 
-    l1_order = ["meat", "dairy_eggs", "produce", "bakery", "honey_pantry", "drinks"]
-    return [x for x in l1_order if x in l1], sorted(l2)
+    # Specific tag boosts
+    if tags.get("shop") == "honey" or tags.get("craft") == "beekeeper":
+        if "honey_pantry" not in l1_set:
+            l1_set.append("honey_pantry")
+        if "honey" not in l2_set:
+            l2_set.append("honey")
+
+    return l1_set, l2_set
 
 
-def extract_payments(tags: Dict[str, str]) -> List[str]:
-    pays: Set[str] = set()
-    yes_vals = {"yes", "only"}
-
-    if any(tags.get(k) in yes_vals for k in ("payment:cash", "payment:coins", "payment:notes")):
-        pays.add("cash")
-
+def extract_payments(tags: dict[str, str]) -> list[str]:
+    pays: list[str] = []
+    cash_keys = ("payment:cash", "payment:coins", "payment:notes")
     card_keys = (
         "payment:cards", "payment:debit_cards", "payment:credit_cards",
-        "payment:contactless", "payment:girocard", "payment:maestro",
-        "payment:visa", "payment:mastercard", "payment:pin", "payment:v_pay",
+        "payment:girocard", "payment:maestro", "payment:visa", "payment:mastercard",
+        "payment:contactless", "payment:ec_cards", "payment:v_pay",
     )
-    if any(tags.get(k) in yes_vals for k in card_keys):
-        pays.add("card")
+    mobile_keys = ("payment:apple_pay", "payment:google_pay", "payment:paypal", "payment:qr_code")
 
-    mobile_keys = (
-        "payment:paypal", "payment:tikkie", "payment:qr_code",
-        "payment:apple_pay", "payment:google_pay", "payment:twint", "payment:wero",
-    )
-    if any(tags.get(k) in yes_vals for k in mobile_keys):
-        pays.add("mobile")
+    if any(tags.get(k, "").lower() in ("yes", "only") for k in cash_keys):
+        pays.append("cash")
+    if any(tags.get(k, "").lower() in ("yes", "only") for k in card_keys):
+        pays.append("card")
+    if any(tags.get(k, "").lower() in ("yes", "only") for k in mobile_keys):
+        pays.append("mobile")
 
-    text_blob = f"{tags.get('description', '')} {tags.get('note', '')} {tags.get('payment:notes', '')}"
-    if tags.get("payment:honesty_box") in yes_vals or HONESTY_BOX_HINTS.search(text_blob):
-        pays.add("honesty_box")
+    blob = " ".join([
+        tags.get("payment:honesty_box", ""),
+        tags.get("honesty_box", ""),
+        tags.get("description", ""),
+        tags.get("note", ""),
+        tags.get("name", ""),
+    ]).lower()
+    if (
+        tags.get("payment:honesty_box", "").lower() == "yes"
+        or tags.get("honesty_box", "").lower() == "yes"
+        or any(w in blob for w in ("vertrauenskasse", "kasse des vertrauens", "honesty box", "geldkistje", "zelfbediening"))
+    ):
+        pays.append("honesty_box")
 
-    order = ["cash", "card", "honesty_box", "mobile"]
-    return [p for p in order if p in pays]
-
-
-def build_address(tags: Dict[str, str], default_country: str) -> Dict[str, Optional[str]]:
-    street = tags.get("addr:street", "").strip()
-    hn = tags.get("addr:housenumber", "").strip()
-    postcode = tags.get("addr:postcode", "").strip()
-    city = (tags.get("addr:city") or tags.get("addr:town") or tags.get("addr:village") or tags.get("addr:hamlet") or "").strip()
-    country = (tags.get("addr:country") or default_country or "").strip().upper()
-
-    line1 = f"{street} {hn}".strip() if street else ""
-    line2 = f"{postcode} {city}".strip()
-    formatted = ", ".join(p for p in (line1, line2) if p) or None
-
-    return {
-        "formatted": formatted,
-        "city": city or None,
-        "postcode": postcode or None,
-        "country": country or None,
-    }
+    return pays
 
 
-def make_fallback_name(categories: List[str], products_l2: List[str], city: Optional[str]) -> str:
-    if "vending_247" in categories:
+def build_fallback_name(
+    tags: dict[str, str],
+    categories: list[str],
+    products_l2: list[str],
+    is_24_7: bool,
+) -> str:
+    # 1. Explicit name, operator, or brand
+    for k in ("name", "official_name", "short_name"):
+        v = (tags.get(k) or "").strip()
+        if v and v.lower() not in ("farm shop", "hofladen", "vending machine", "automat"):
+            return v
+
+    op = (tags.get("operator") or "").strip()
+    if op and len(op) >= 3 and op.lower() not in ("private", "privat", "unknown"):
+        if "vending_247" in categories and "farm_shop" not in categories:
+            return f"Автомат • {op}"
+        return op
+
+    # 2. Meaningful Russian fallback by category + product
+    prod_names = [L2_RU_SHORT[k] for k in products_l2 if k in L2_RU_SHORT][:2]
+    prod_suffix = f" • {', '.join(prod_names)}" if prod_names else ""
+
+    if "vending_247" in categories and "farm_shop" not in categories:
         if "raw_milk" in products_l2 or "milk" in products_l2:
-            base = "Milk Vending Machine"
-        elif "eggs" in products_l2:
-            base = "Egg Vending Machine"
-        elif "potatoes" in products_l2:
-            base = "Potato Vending Machine"
-        elif "meat" in products_l2 or "sausages" in products_l2 or "bbq_meat" in products_l2:
-            base = "Farm Meat Vending Machine"
-        else:
-            base = "Farm Vending Machine"
-    elif "producer" in categories:
-        base = "Local Craft Producer"
-    else:
-        base = "Farm Shop"
+            if len(products_l2) == 1 or set(products_l2) <= {"milk", "raw_milk"}:
+                return "Молокомат 24/7" if is_24_7 else "Молокомат"
+        if products_l2 == ["eggs"]:
+            return "Автомат с яйцами 24/7" if is_24_7 else "Автомат с яйцами"
+        return f"Фермерский автомат{prod_suffix}"
 
-    return f"{base} ({city})" if city else base
+    if "producer" in categories and "farm_shop" not in categories:
+        craft = (tags.get("craft") or "").lower()
+        if craft == "beekeeper" or products_l2 == ["honey"]:
+            return "Пасека • Мёд"
+        if craft == "brewery":
+            return "Крафтовая пивоварня"
+        if craft == "winery":
+            return "Винодельня"
+        if craft == "distillery":
+            return "Винокурня"
+        if craft in ("cheese", "dairy"):
+            return "Сыроварня"
+        return f"Фермерское производство{prod_suffix}"
+
+    if products_l2 == ["honey"]:
+        return "Пасека • Мёд"
+    if prod_suffix:
+        return f"Фермерская лавка{prod_suffix}"
+
+    street = (tags.get("addr:street") or "").strip()
+    if street:
+        return f"Фермерская лавка ({street})"
+    return "Фермерская лавка"
 
 
-def parse_osm_element(el: Dict[str, Any], region: Dict[str, Any], now_iso: str) -> Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]]]:
+def normalize_osm_element(
+    el: dict[str, Any],
+    region: dict[str, Any],
+    exclude_ids: set[str],
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Return (point_dict, quarantine_reason). If reason is None, point is active."""
+    el_type = el.get("type", "node")
+    el_id = el.get("id")
     tags = el.get("tags") or {}
-    noise_reason = is_noise_element(tags)
-    if noise_reason:
-        return None, None
 
     lat = el.get("lat")
     lon = el.get("lon")
@@ -378,361 +578,462 @@ def parse_osm_element(el: Dict[str, Any], region: Dict[str, Any], now_iso: str) 
         lat = center.get("lat")
         lon = center.get("lon")
     if lat is None or lon is None:
-        return None, None
+        return None, "no_coordinates"
 
-    osm_type = el.get("type", "node")
-    osm_id = el.get("id")
-    point_id = f"osm-{osm_type}-{osm_id}"
+    point_id = f"osm-{el_type}-{el_id}"
+    osm_url = f"https://www.openstreetmap.org/{el_type}/{el_id}"
 
-    raw_name = (tags.get("name") or tags.get("operator") or "").strip()
-    has_real_name = bool(raw_name)
+    # Check manual blacklist
+    id_candidates = {point_id.lower(), f"{el_type}/{el_id}".lower(), str(el_id)}
+    if id_candidates & exclude_ids:
+        return {
+            "id": point_id,
+            "name": tags.get("name") or point_id,
+            "region_id": region["id"],
+            "osm_url": osm_url,
+            "quarantine_reason": "manual_blacklist",
+        }, "manual_blacklist"
 
-    categories = extract_categories(tags)
-    products_l1, products_l2 = extract_products(tags)
-    payments = extract_payments(tags)
-    address = build_address(tags, region.get("country", ""))
+    if has_disused_tag(tags):
+        return {
+            "id": point_id,
+            "name": tags.get("name") or point_id,
+            "region_id": region["id"],
+            "osm_url": osm_url,
+            "quarantine_reason": "disused_or_closed",
+        }, "disused_or_closed"
 
-    oh = (tags.get("opening_hours") or "").strip() or None
-    is_24_7 = bool((oh and "24/7" in oh) or (tags.get("amenity") == "vending_machine" and oh is None))
-    has_self_service = bool(
-        "vending_247" in categories
-        or tags.get("self_service") in {"yes", "only"}
-        or tags.get("amenity") == "vending_machine"
+    if matches_chain_stopword(tags):
+        return {
+            "id": point_id,
+            "name": tags.get("name") or point_id,
+            "region_id": region["id"],
+            "osm_url": osm_url,
+            "quarantine_reason": "retail_or_chain_stopword",
+        }, "retail_or_chain_stopword"
+
+    if not is_valid_vending(tags):
+        return {
+            "id": point_id,
+            "name": tags.get("name") or point_id,
+            "region_id": region["id"],
+            "osm_url": osm_url,
+            "quarantine_reason": "non_farm_vending",
+        }, "non_farm_vending"
+
+    # Cross-border safety check against explicit addr:country tag
+    addr_country = (tags.get("addr:country") or "").strip().upper()
+    if addr_country and len(addr_country) == 2 and addr_country != region["country"]:
+        return None, "wrong_country_tag"
+
+    # Determine categories
+    categories: list[str] = []
+    shop = (tags.get("shop") or "").lower()
+    craft = (tags.get("craft") or "").lower()
+    amenity = (tags.get("amenity") or "").lower()
+
+    if shop in ("farm", "honey") or tags.get("farm_shop") == "yes" or (
+        (tags.get("building") == "farm" or tags.get("place") == "farm" or tags.get("landuse") == "farmyard")
+        and tags.get("produce")
+    ):
+        categories.append("farm_shop")
+
+    if craft in ("brewery", "winery", "distillery", "beekeeper", "cider", "oil_mill", "cheese", "dairy"):
+        categories.append("producer")
+
+    oh_raw = (tags.get("opening_hours") or "").strip()
+    oh_self = (tags.get("opening_hours:self_service") or tags.get("opening_hours:vending") or "").strip()
+    is_24_7 = (
+        amenity == "vending_machine"
+        or bool(re.search(r"24\s*/\s*7|00:00\s*-\s*24:00", oh_raw, re.I))
+        or bool(re.search(r"24\s*/\s*7|00:00\s*-\s*24:00", oh_self, re.I))
     )
-    seasonal = bool(tags.get("seasonal") == "yes" or (oh and SEASONAL_OH_PATTERN.search(oh)))
+    if amenity == "vending_machine" or is_24_7:
+        if "vending_247" not in categories:
+            categories.append("vending_247")
 
-    # Раздельный график для магазина и зоны самообслуживания (подсмотрено на разведке)
-    shop_hours = oh if ("farm_shop" in categories or "producer" in categories) else None
-    ss_hours = None
-    if has_self_service:
-        if oh and ("24/7" in oh or tags.get("amenity") == "vending_machine"):
-            ss_hours = oh
-        elif is_24_7:
-            ss_hours = "24/7"
+    if not categories:
+        categories.append("farm_shop")
 
-    website = normalize_website(tags.get("website") or tags.get("contact:website") or tags.get("url"))
+    # Contacts & hours
+    website = clean_url(tags.get("website") or tags.get("contact:website") or tags.get("url"))
     phone = (tags.get("phone") or tags.get("contact:phone") or "").strip() or None
     email = (tags.get("email") or tags.get("contact:email") or "").strip() or None
 
-    notes_parts = [tags.get("description", "").strip(), tags.get("note", "").strip()]
-    notes = " | ".join(p for p in notes_parts if p)[:400] or None
+    # Quality gate for craft/producer-only points: quarantine "ghost" entries without any contact or hours
+    if categories == ["producer"]:
+        if not website and not phone and not email and not oh_raw:
+            return {
+                "id": point_id,
+                "name": tags.get("name") or point_id,
+                "region_id": region["id"],
+                "osm_url": osm_url,
+                "tags": tags,
+                "quarantine_reason": "producer_no_contacts_or_hours",
+            }, "producer_no_contacts_or_hours"
 
+    # Products
+    products_l1, products_l2 = extract_products(tags)
+    payments = extract_payments(tags)
+
+    # Address
+    street = (tags.get("addr:street") or "").strip()
+    housenumber = (tags.get("addr:housenumber") or "").strip()
+    postcode = (tags.get("addr:postcode") or "").strip()
+    city = (tags.get("addr:city") or tags.get("addr:village") or tags.get("addr:town") or tags.get("addr:hamlet") or "").strip()
+
+    street_part = " ".join(x for x in (street, housenumber) if x)
+    city_part = " ".join(x for x in (postcode, city) if x)
+    formatted_addr = ", ".join(x for x in (street_part, city_part) if x) or None
+
+    # Extra rich attributes
+    name_and_desc = " ".join([
+        tags.get("name", ""),
+        tags.get("description", ""),
+        tags.get("organic", ""),
+        tags.get("label", ""),
+    ]).lower()
+
+    organic = (
+        (tags.get("organic") or "").lower() in ("yes", "only")
+        or (tags.get("bio") or "").lower() == "yes"
+        or any(k in name_and_desc for k in ("bioland", "demeter", "naturland", "biohof", "bio-hof", "biologisch"))
+    )
+
+    seasonal_tag = (tags.get("seasonal") or "").strip().lower()
+    seasonal = (
+        (bool(seasonal_tag) and seasonal_tag != "no")
+        or (bool(products_l2) and set(products_l2).issubset({"strawberries", "asparagus"}))
+        or bool(re.search(r"\b(mar|apr|may|jun|jul|aug|sep|oct)\s*-\s*(may|jun|jul|aug|sep|oct|nov)\b", oh_raw, re.I))
+    )
+
+    self_service = (
+        (tags.get("self_service") or "").lower() in ("yes", "only")
+        or "honesty_box" in payments
+        or amenity == "vending_machine"
+    )
+
+    own_production = (
+        "producer" in categories
+        or tags.get("farm") == "yes"
+        or tags.get("direct_sale") == "yes"
+        or bool(tags.get("produce"))
+    )
+
+    # Photos (only valid direct https image links)
+    photos = []
+    for img_key in ("image", "image:0"):
+        purl = clean_photo_url(tags.get(img_key))
+        if purl and purl not in photos:
+            photos.append(purl)
+
+    # Amenities & notes
     amenities = {
-        "tasting": tags.get("tasting") == "yes" or bool(re.search(r"(tasting|verkostung|proeverij|dégustation)", notes or "", re.I)),
-        "tours": tags.get("guided_tours") == "yes" or bool(re.search(r"(führung|rondleiding|tour|besichtigung)", notes or "", re.I)),
-        "parking": tags.get("parking") not in {None, "no"},
+        "tasting": (tags.get("tasting") or "").lower() == "yes",
+        "tours": (tags.get("tourism") == "attraction" or (tags.get("guided_tours") or "").lower() == "yes"),
+        "parking": (tags.get("parking") or "").lower() in ("yes", "surface", "customers"),
     }
+    notes = (tags.get("description:ru") or tags.get("description") or "").strip() or None
 
-    # Оценка полноты карточки (0..100)
-    completeness = 0
-    if has_real_name:
-        completeness += 25
-    if products_l1:
-        completeness += 20
-    if oh or is_24_7:
-        completeness += 20
-    if address["formatted"]:
-        completeness += 15
-    if payments:
-        completeness += 10
-    if website or phone:
-        completeness += 10
+    name = build_fallback_name(tags, categories, products_l2, is_24_7)
 
-    point = {
+    point: dict[str, Any] = {
         "id": point_id,
-        "osm_url": f"https://www.openstreetmap.org/{osm_type}/{osm_id}",
-        "name": raw_name if has_real_name else make_fallback_name(categories, products_l2, address["city"]),
-        "name_is_generated": not has_real_name,
+        "name": name,
         "lat": round(float(lat), 6),
         "lon": round(float(lon), 6),
         "region_id": region["id"],
-        "country": address["country"] or region.get("country"),
+        "country": region["country"],
         "categories": categories,
+        "is_24_7": is_24_7,
         "products_l1": products_l1,
         "products_l2": products_l2,
         "hours": {
-            "shop": shop_hours,
-            "self_service": ss_hours,
-            "raw": oh,
+            "shop": oh_raw if ("farm_shop" in categories or "producer" in categories) and oh_raw else None,
+            "self_service": oh_self or (oh_raw if is_24_7 and oh_raw else None),
+            "raw": oh_raw or oh_self or None,
         },
-        "is_24_7": is_24_7,
-        "has_self_service": has_self_service,
-        "seasonal": seasonal,
         "payments": payments,
-        "amenities": amenities,
-        "address": address,
+        "address": {
+            "street": street_part or None,
+            "postcode": postcode or None,
+            "city": city or None,
+            "formatted": formatted_addr,
+        },
         "contacts": {
             "website": website,
             "phone": phone,
-            "email": email,
         },
+        "amenities": amenities,
         "notes": notes,
-        "completeness": completeness,
+        "organic": organic,
+        "seasonal": seasonal,
+        "self_service": self_service,
+        "own_production": own_production,
+        "preorder": (tags.get("reservation") or "").lower() in ("yes", "required"),
+        "photos": photos,
         "source": "osm",
-        "status": "active",
-        "updated_at": now_iso,
+        "osm_url": osm_url,
     }
-
-    # Карантин: нет реального названия И нет распознанной продукции
-    if not has_real_name and not products_l1:
-        point["status"] = "quarantine"
-        point["quarantine_reason"] = "no_name_and_no_products"
-        return None, point
-
     return point, None
 
 
-def deduplicate_points(points: List[Dict[str, Any]], radius_m: float = 35.0) -> List[Dict[str, Any]]:
-    # Сначала ставим более заполненные карточки, чтобы они побеждали при склейке
-    sorted_pts = sorted(points, key=lambda p: (p.get("source") != "osm", p.get("completeness", 0)), reverse=True)
-    kept: List[Dict[str, Any]] = []
+def dedupe_points(points: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Deduplicate by exact ID first, then by close proximity (<35m) with same/similar name."""
+    by_id: dict[str, dict[str, Any]] = {}
+    for p in points:
+        pid = p["id"]
+        if pid not in by_id:
+            by_id[pid] = p
+        else:
+            # Prefer manual over auto, or richer record
+            existing = by_id[pid]
+            if str(p.get("source", "")).startswith("manual") and not str(existing.get("source", "")).startswith("manual"):
+                by_id[pid] = p
+            elif richness_score(p) > richness_score(existing):
+                by_id[pid] = p
 
-    for pt in sorted_pts:
-        duplicate = False
-        for existing in kept:
-            if abs(pt["lat"] - existing["lat"]) > 0.001 or abs(pt["lon"] - existing["lon"]) > 0.0015:
+    unique = list(by_id.values())
+    # Secondary proximity dedupe for same-named node+way duplicates inside 35m
+    kept: list[dict[str, Any]] = []
+    for p in sorted(unique, key=richness_score, reverse=True):
+        is_dup = False
+        pname = (p.get("name") or "").strip().lower()
+        for k in kept:
+            if k.get("country") != p.get("country"):
                 continue
-            dist = haversine_m(pt["lat"], pt["lon"], existing["lat"], existing["lon"])
-            if dist <= radius_m:
-                same_name = pt["name"].lower() == existing["name"].lower()
-                same_cat = bool(set(pt["categories"]) & set(existing["categories"]))
-                if same_name or same_cat:
-                    # Дообогащаем существующую точку недостающими категориями и тегами
-                    existing["categories"] = sorted(set(existing["categories"]) | set(pt["categories"]))
-                    existing["products_l1"] = sorted(set(existing["products_l1"]) | set(pt["products_l1"]))
-                    existing["products_l2"] = sorted(set(existing["products_l2"]) | set(pt["products_l2"]))
-                    existing["payments"] = sorted(set(existing["payments"]) | set(pt["payments"]))
-                    if pt["is_24_7"]:
-                        existing["is_24_7"] = True
-                    if pt["has_self_service"]:
-                        existing["has_self_service"] = True
-                    duplicate = True
+            if abs(k["lat"] - p["lat"]) > 0.0005 or abs(k["lon"] - p["lon"]) > 0.0008:
+                continue
+            if haversine_m(k["lat"], k["lon"], p["lat"], p["lon"]) <= 35:
+                kname = (k.get("name") or "").strip().lower()
+                if pname == kname or pname in kname or kname in pname:
+                    is_dup = True
                     break
-        if not duplicate:
-            kept.append(pt)
-
+        if not is_dup:
+            kept.append(p)
     return kept
 
 
-def load_manual_points() -> List[Dict[str, Any]]:
-    if not MANUAL_FILE.exists():
-        return []
-    try:
-        data = json.loads(MANUAL_FILE.read_text(encoding="utf-8"))
-        return data.get("points", [])
-    except Exception as exc:
-        print(f"[!] Не удалось прочитать {MANUAL_FILE}: {exc}", file=sys.stderr)
-        return []
+def richness_score(p: dict[str, Any]) -> int:
+    score = 0
+    if str(p.get("source", "")).startswith("manual"):
+        score += 100
+    if p.get("contacts", {}).get("website"):
+        score += 10
+    if p.get("contacts", {}).get("phone"):
+        score += 5
+    if p.get("hours", {}).get("raw"):
+        score += 8
+    if p.get("address", {}).get("formatted"):
+        score += 6
+    score += len(p.get("products_l2") or []) * 3
+    score += len(p.get("payments") or []) * 2
+    score += len(p.get("photos") or []) * 10
+    return score
 
 
-def point_in_bbox(lat: float, lon: float, bbox: List[float]) -> bool:
-    s, w, n, e = bbox
-    return s <= lat <= n and w <= lon <= e
+def merge_manual_for_region(
+    auto_points: list[dict[str, Any]],
+    manual_points: list[dict[str, Any]],
+    region: dict[str, Any],
+) -> list[dict[str, Any]]:
+    rid = region["id"]
+    s, w, n, e = region["bbox"]
+    region_manuals = []
+    for mp in manual_points:
+        m_rid = mp.get("region_id")
+        if m_rid == rid or (not m_rid and s <= mp["lat"] <= n and w <= mp["lon"] <= e):
+            copy_mp = dict(mp)
+            copy_mp.setdefault("region_id", rid)
+            copy_mp.setdefault("country", region["country"])
+            copy_mp.setdefault("source", "manual")
+            region_manuals.append(copy_mp)
 
+    if not region_manuals:
+        return list(auto_points)
 
-def merge_with_manual(auto_points: List[Dict[str, Any]], manual_points: List[Dict[str, Any]], region: Dict[str, Any], now_iso: str) -> List[Dict[str, Any]]:
-    region_manual = [
-        p for p in manual_points
-        if p.get("region_id") == region["id"] or point_in_bbox(float(p["lat"]), float(p["lon"]), region["bbox"])
-    ]
-    merged = [dict(p) for p in auto_points]
-
-    for mp in region_manual:
+    merged = list(auto_points)
+    for mp in region_manuals:
         matched_idx = None
         for idx, ap in enumerate(merged):
-            if haversine_m(float(mp["lat"]), float(mp["lon"]), ap["lat"], ap["lon"]) <= 45.0:
+            if mp.get("id") and ap.get("id") == mp.get("id"):
                 matched_idx = idx
                 break
-
-        enriched = dict(merged[matched_idx]) if matched_idx is not None else {}
-        for k, v in mp.items():
-            if v is not None and v != [] and v != "":
-                enriched[k] = v
-        enriched["region_id"] = region["id"]
-        enriched["source"] = "manual_verified" if matched_idx is not None else "manual"
-        enriched["updated_at"] = mp.get("updated_at") or now_iso
-        enriched["completeness"] = max(enriched.get("completeness", 0), 85)
-
+            if haversine_m(ap["lat"], ap["lon"], mp["lat"], mp["lon"]) <= 40:
+                matched_idx = idx
+                break
         if matched_idx is not None:
-            merged[matched_idx] = enriched
+            combined = dict(merged[matched_idx])
+            combined.update({k: v for k, v in mp.items() if v is not None})
+            combined["source"] = "manual_override"
+            merged[matched_idx] = combined
         else:
-            merged.append(enriched)
+            mp.setdefault("id", f"manual-{rid}-{abs(hash((mp.get('name'), mp['lat'], mp['lon']))) % 10**8}")
+            merged.append(mp)
 
-    return merged
+    return dedupe_points(merged)
 
 
-def write_report(stats_rows: List[Dict[str, Any]], total_unique: int, now_iso: str) -> None:
+def write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def rebuild_global_outputs(
+    all_regions: list[dict[str, Any]],
+    quarantine_reasons_by_region: dict[str, Counter],
+    excluded_counts_by_region: dict[str, int],
+) -> int:
+    updated_at = utc_now_iso()
+    all_merged_points: list[dict[str, Any]] = []
+    region_summaries: list[dict[str, Any]] = []
+
+    for r in all_regions:
+        rid = r["id"]
+        merged_file = MERGED_DIR / f"{rid}.json"
+        if not merged_file.exists():
+            continue
+        raw = json.loads(merged_file.read_text(encoding="utf-8"))
+        pts = raw if isinstance(raw, list) else raw.get("points", [])
+        all_merged_points.extend(pts)
+
+        q_file = QUARANTINE_DIR / f"{rid}.json"
+        q_count = 0
+        if q_file.exists():
+            q_raw = json.loads(q_file.read_text(encoding="utf-8"))
+            q_list = q_raw if isinstance(q_raw, list) else q_raw.get("items", [])
+            q_count = len(q_list)
+
+        farm_cnt = sum(1 for p in pts if "farm_shop" in (p.get("categories") or []))
+        prod_cnt = sum(1 for p in pts if "producer" in (p.get("categories") or []))
+        v247_cnt = sum(1 for p in pts if p.get("is_24_7") or "vending_247" in (p.get("categories") or []))
+
+        region_summaries.append({
+            "id": rid,
+            "name": r["name"],
+            "country": r["country"],
+            "active": len(pts),
+            "farm_shop": farm_cnt,
+            "producer": prod_cnt,
+            "vending_247": v247_cnt,
+            "quarantine": q_count,
+            "excluded": excluded_counts_by_region.get(rid, 0),
+        })
+
+    unique_all = dedupe_points(all_merged_points)
+    unique_all.sort(key=lambda p: (p.get("country", ""), p.get("region_id", ""), p.get("name", "")))
+
+    write_json(ALL_POINTS_FILE, {
+        "updated_at": updated_at,
+        "total_unique_points": len(unique_all),
+        "points": unique_all,
+    })
+
+    write_json(INDEX_FILE, {
+        "updated_at": updated_at,
+        "total_unique_points": len(unique_all),
+        "regions": region_summaries,
+    })
+
+    # Write REPORT.md
     lines = [
-        "# RootFaro — Отчёт по сбору базы",
+        "# RootFaro Data Report",
         "",
-        f"**Последнее обновление (UTC):** `{now_iso}`",
-        f"**Всего уникальных активных точек (после склейки границ):** **{total_unique}**",
+        f"- **Обновлено (UTC):** `{updated_at}`",
+        f"- **Всего уникальных точек в базе:** **{len(unique_all)}**",
         "",
-        "| Регион | Активных | Фермы | Производства | 24/7 и автоматы | Ср. полнота | В карантине |",
-        "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Регион | Страна | Активных | Фермы | Производства | 24/7 | Карантин |",
+        "| :--- | :---: | ---: | ---: | ---: | ---: | ---: |",
     ]
-
-    for row in stats_rows:
+    for rs in region_summaries:
         lines.append(
-            f"| {row['name']} (`{row['id']}`) | **{row['active']}** | "
-            f"{row['farm_shop']} | {row['producer']} | {row['vending_247']} | "
-            f"{row['avg_completeness']}% | {row['quarantine']} |"
+            f"| {rs['name']} (`{rs['id']}`) | {rs['country']} | **{rs['active']}** | "
+            f"{rs['farm_shop']} | {rs['producer']} | {rs['vending_247']} | {rs['quarantine']} |"
         )
 
-    lines.extend([
-        "",
-        "### Как читать цифры",
-        "- Одна точка может одновременно входить в **Фермы** и **24/7 и автоматы** (например, если у фермерского магазина на входе стоит круглосуточный автомат).",
-        "- **В карантине** — объекты OSM без названия и без указанной продукции (сохраняются отдельно в `data/quarantine/`, на основную карту не попадают).",
-        "- **Ср. полнота** — оценка от 0 до 100% (название, продукция, график, адрес, способы оплаты, сайт/телефон).",
-        "",
-        "_Источник данных: OpenStreetMap (ODbL) + ручной слой `data/manual/points.json`._",
-        "",
-    ])
+    if quarantine_reasons_by_region:
+        lines.append("")
+        lines.append("## Причины отсева (карантин последнего прогона)")
+        total_reasons: Counter = Counter()
+        for c in quarantine_reasons_by_region.values():
+            total_reasons.update(c)
+        for reason, cnt in total_reasons.most_common():
+            lines.append(f"- `{reason}`: {cnt}")
 
-    REPORT_FILE.write_text("\n".join(lines), encoding="utf-8")
-
-
-def process_region_elements(elements: List[Dict[str, Any]], region: Dict[str, Any], manual_points: List[Dict[str, Any]], now_iso: str) -> Dict[str, Any]:
-    auto_points: List[Dict[str, Any]] = []
-    quarantine_points: List[Dict[str, Any]] = []
-
-    for el in elements:
-        pt, q_pt = parse_osm_element(el, region, now_iso)
-        if pt:
-            auto_points.append(pt)
-        elif q_pt:
-            quarantine_points.append(q_pt)
-
-    auto_points = deduplicate_points(auto_points, radius_m=35.0)
-    merged_points = merge_with_manual(auto_points, manual_points, region, now_iso)
-
-    AUTO_DIR.mkdir(parents=True, exist_ok=True)
-    MERGED_DIR.mkdir(parents=True, exist_ok=True)
-    QUARANTINE_DIR.mkdir(parents=True, exist_ok=True)
-
-    (AUTO_DIR / f"{region['id']}.json").write_text(
-        json.dumps({"region": region, "updated_at": now_iso, "count": len(auto_points), "points": auto_points}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    (QUARANTINE_DIR / f"{region['id']}.json").write_text(
-        json.dumps({"region": region, "updated_at": now_iso, "count": len(quarantine_points), "points": quarantine_points}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    (MERGED_DIR / f"{region['id']}.json").write_text(
-        json.dumps({"region": region, "updated_at": now_iso, "count": len(merged_points), "points": merged_points}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-
-    avg_comp = round(sum(p.get("completeness", 0) for p in merged_points) / len(merged_points)) if merged_points else 0
-    return {
-        "id": region["id"],
-        "name": region["name"],
-        "country": region["country"],
-        "active": len(merged_points),
-        "farm_shop": sum(1 for p in merged_points if "farm_shop" in p["categories"]),
-        "producer": sum(1 for p in merged_points if "producer" in p["categories"]),
-        "vending_247": sum(1 for p in merged_points if "vending_247" in p["categories"]),
-        "avg_completeness": avg_comp,
-        "quarantine": len(quarantine_points),
-        "points": merged_points,
-    }
+    REPORT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return len(unique_all)
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Data Collector")
-    parser.add_argument("--region", type=str, default="", help="ID конкретного региона (если пусто — все включённые)")
+def main() -> None:
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper")
+    parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     args = parser.parse_args()
 
-    config = json.loads(REGIONS_FILE.read_text(encoding="utf-8"))
-    all_regions = config.get("regions", [])
+    all_regions = load_regions()
+    target_rid = (args.region or "").strip()
 
-    if args.region.strip():
-        target_regions = [r for r in all_regions if r["id"] == args.region.strip()]
-        if not target_regions:
-            print(f"[!] Регион '{args.region}' не найден в regions.json", file=sys.stderr)
-            return 1
+    if target_rid:
+        selected = [r for r in all_regions if r["id"] == target_rid]
+        if not selected:
+            print(f"Ошибка: регион '{target_rid}' не найден в regions.json", file=sys.stderr)
+            sys.exit(1)
     else:
-        target_regions = [r for r in all_regions if r.get("enabled")]
+        selected = [r for r in all_regions if r["enabled"]]
 
-    if not target_regions:
-        print("[!] Нет включённых регионов в regions.json", file=sys.stderr)
-        return 1
-
-    now_iso = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    exclude_ids = load_exclude_ids()
     manual_points = load_manual_points()
-    stats_rows: List[Dict[str, Any]] = []
-    combined_points: List[Dict[str, Any]] = []
+    if exclude_ids:
+        print(f"Загружен чёрный список исключений (токенов: {len(exclude_ids)})", flush=True)
 
-    for idx, region in enumerate(target_regions):
-        print(f"=== [{idx + 1}/{len(target_regions)}] Сбор: {region['name']} ({region['id']}) ===")
-        query = build_overpass_query(region["bbox"])
+    quarantine_reasons_by_region: dict[str, Counter] = {}
+    excluded_counts_by_region: dict[str, int] = {}
+
+    for idx, region in enumerate(selected, 1):
+        rid = region["id"]
+        print(f"=== [{idx}/{len(selected)}] Сбор: {region['name']} ({rid}, страна: {region['country']}) ===", flush=True)
+        query = build_overpass_query(region)
         payload = fetch_overpass(query)
-        elements = payload.get("elements", [])
-        print(f"  Получено сырых объектов из OSM: {len(elements)}")
+        elements = payload.get("elements") or []
+        print(f"  Получено сырых объектов из OSM (внутри границ {region['country']}): {len(elements)}", flush=True)
 
-        result = process_region_elements(elements, region, manual_points, now_iso)
+        auto_points: list[dict[str, Any]] = []
+        quarantine_items: list[dict[str, Any]] = []
+        reasons: Counter = Counter()
+
+        for el in elements:
+            pt, q_reason = normalize_osm_element(el, region, exclude_ids)
+            if q_reason:
+                reasons[q_reason] += 1
+                if pt is not None:
+                    quarantine_items.append(pt)
+            elif pt is not None:
+                auto_points.append(pt)
+
+        auto_points = dedupe_points(auto_points)
+        merged_points = merge_manual_for_region(auto_points, manual_points, region)
+
+        write_json(AUTO_DIR / f"{rid}.json", auto_points)
+        write_json(MERGED_DIR / f"{rid}.json", merged_points)
+        write_json(QUARANTINE_DIR / f"{rid}.json", quarantine_items)
+
+        quarantine_reasons_by_region[rid] = reasons
+        excluded_counts_by_region[rid] = reasons.get("manual_blacklist", 0)
+
+        farm_cnt = sum(1 for p in merged_points if "farm_shop" in p["categories"])
+        prod_cnt = sum(1 for p in merged_points if "producer" in p["categories"])
+        v247_cnt = sum(1 for p in merged_points if p["is_24_7"] or "vending_247" in p["categories"])
         print(
-            f"  Активных: {result['active']} "
-            f"(фермы: {result['farm_shop']}, производства: {result['producer']}, 24/7: {result['vending_247']}) | "
-            f"Карантин: {result['quarantine']}"
+            f"  Активных: {len(merged_points)} (фермы: {farm_cnt}, производства: {prod_cnt}, 24/7: {v247_cnt}) "
+            f"| Карантин: {len(quarantine_items)} {dict(reasons) if reasons else ''}",
+            flush=True,
         )
 
-        combined_points.extend(result["points"])
-        stats_rows.append({k: v for k, v in result.items() if k != "points"})
+        if idx < len(selected):
+            time.sleep(2)
 
-        if idx < len(target_regions) - 1:
-            time.sleep(4)
-
-    # Если запускали один регион — подгружаем уже существующие merged-файлы остальных регионов для общего индекса
-    if args.region.strip() and MERGED_DIR.exists():
-        run_ids = {r["id"] for r in target_regions}
-        for path in sorted(MERGED_DIR.glob("*.json")):
-            rid = path.stem
-            if rid in run_ids:
-                continue
-            try:
-                old = json.loads(path.read_text(encoding="utf-8"))
-                pts = old.get("points", [])
-                reg = old.get("region", {"id": rid, "name": rid, "country": ""})
-                combined_points.extend(pts)
-                avg_comp = round(sum(p.get("completeness", 0) for p in pts) / len(pts)) if pts else 0
-                stats_rows.append({
-                    "id": rid,
-                    "name": reg.get("name", rid),
-                    "country": reg.get("country", ""),
-                    "active": len(pts),
-                    "farm_shop": sum(1 for p in pts if "farm_shop" in p["categories"]),
-                    "producer": sum(1 for p in pts if "producer" in p["categories"]),
-                    "vending_247": sum(1 for p in pts if "vending_247" in p["categories"]),
-                    "avg_completeness": avg_comp,
-                    "quarantine": 0,
-                })
-            except Exception:
-                pass
-
-    unique_all = deduplicate_points(combined_points, radius_m=35.0)
-
-    (DATA_DIR / "all_points.json").write_text(
-        json.dumps({"schema_version": "1.0", "updated_at": now_iso, "count": len(unique_all), "points": unique_all}, ensure_ascii=False),
-        encoding="utf-8",
-    )
-
-    index_payload = {
-        "schema_version": "1.0",
-        "updated_at": now_iso,
-        "total_unique_points": len(unique_all),
-        "regions": stats_rows,
-    }
-    (DATA_DIR / "index.json").write_text(
-        json.dumps(index_payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-
-    write_report(stats_rows, len(unique_all), now_iso)
-    print(f"\nГотово! Всего уникальных точек: {len(unique_all)}. Отчёт сохранён в REPORT.md")
-    return 0
+    total_unique = rebuild_global_outputs(all_regions, quarantine_reasons_by_region, excluded_counts_by_region)
+    print(f"\nГотово! Всего уникальных точек: {total_unique}. Отчёт сохранён в REPORT.md", flush=True)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
