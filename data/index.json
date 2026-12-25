@@ -1,35 +1,320 @@
 {
-  "updated_at": "2026-12-25T19:05:21Z",
-  "total_unique_points": 3946,
+  "updated_at": "2026-12-25T19:18:55Z",
+  "sharded": true,
+  "total_unique_points": 22544,
+  "countries": [
+    {
+      "code": "AT",
+      "count": 2358,
+      "file": "data/countries/at.json",
+      "bbox": [
+        46.37,
+        9.53,
+        49.02,
+        17.16
+      ]
+    },
+    {
+      "code": "BE",
+      "count": 1734,
+      "file": "data/countries/be.json",
+      "bbox": [
+        49.49,
+        2.54,
+        51.51,
+        6.41
+      ]
+    },
+    {
+      "code": "CH",
+      "count": 2664,
+      "file": "data/countries/ch.json",
+      "bbox": [
+        45.81,
+        5.95,
+        47.81,
+        10.5
+      ]
+    },
+    {
+      "code": "DE",
+      "count": 14795,
+      "file": "data/countries/de.json",
+      "bbox": [
+        47.25,
+        5.85,
+        55.1,
+        15.05
+      ]
+    },
+    {
+      "code": "LU",
+      "count": 67,
+      "file": "data/countries/lu.json",
+      "bbox": [
+        49.44,
+        5.73,
+        50.19,
+        6.53
+      ]
+    },
+    {
+      "code": "NL",
+      "count": 926,
+      "file": "data/countries/nl.json",
+      "bbox": [
+        50.74,
+        3.35,
+        53.56,
+        7.25
+      ]
+    }
+  ],
   "regions": [
     {
       "id": "de-nrw-muensterland",
       "name": "Германия — Мюнстерланд (NRW)",
       "country": "DE",
-      "active": 509,
-      "farm_shop": 309,
-      "producer": 36,
-      "vending_247": 52,
-      "vending_total": 198,
-      "quarantine": 107,
+      "bbox": [
+        51.55,
+        6.4,
+        52.55,
+        8.35
+      ],
+      "active": 593,
+      "farm_shop": 367,
+      "producer": 41,
+      "vending_247": 58,
+      "vending_total": 225,
+      "quarantine": 124,
       "excluded": 1
+    },
+    {
+      "id": "de-nrw-ruhr-rhein",
+      "name": "Германия — Рур и Рейнланд (NRW)",
+      "country": "DE",
+      "bbox": [
+        50.85,
+        6.1,
+        51.65,
+        7.75
+      ],
+      "active": 923,
+      "farm_shop": 546,
+      "producer": 79,
+      "vending_247": 106,
+      "vending_total": 326,
+      "quarantine": 154,
+      "excluded": 0
     },
     {
       "id": "de-nrw-aachen-eifel",
       "name": "Германия — Ахен, Дюрен, Айфель (NRW)",
       "country": "DE",
-      "active": 478,
-      "farm_shop": 283,
-      "producer": 66,
-      "vending_247": 54,
-      "vending_total": 153,
-      "quarantine": 89,
+      "bbox": [
+        50.15,
+        5.85,
+        51.05,
+        7.25
+      ],
+      "active": 412,
+      "farm_shop": 251,
+      "producer": 62,
+      "vending_247": 43,
+      "vending_total": 125,
+      "quarantine": 95,
+      "excluded": 0
+    },
+    {
+      "id": "de-nordwest",
+      "name": "Германия — Нижняя Саксония и Бремен",
+      "country": "DE",
+      "bbox": [
+        52.2,
+        6.5,
+        53.95,
+        10.7
+      ],
+      "active": 1643,
+      "farm_shop": 1004,
+      "producer": 98,
+      "vending_247": 170,
+      "vending_total": 635,
+      "quarantine": 350,
+      "excluded": 0
+    },
+    {
+      "id": "de-nord",
+      "name": "Германия — Гамбург, Шлезвиг и Мекленбург",
+      "country": "DE",
+      "bbox": [
+        53.3,
+        8.2,
+        55.1,
+        14.5
+      ],
+      "active": 1139,
+      "farm_shop": 762,
+      "producer": 100,
+      "vending_247": 93,
+      "vending_total": 326,
+      "quarantine": 272,
+      "excluded": 0
+    },
+    {
+      "id": "de-ost-berlin",
+      "name": "Германия — Берлин, Бранденбург и Саксония-Анхальт",
+      "country": "DE",
+      "bbox": [
+        51.3,
+        10.4,
+        53.45,
+        14.8
+      ],
+      "active": 925,
+      "farm_shop": 526,
+      "producer": 204,
+      "vending_247": 57,
+      "vending_total": 261,
+      "quarantine": 249,
+      "excluded": 0
+    },
+    {
+      "id": "de-sachsen-thueringen",
+      "name": "Германия — Саксония и Тюрингия",
+      "country": "DE",
+      "bbox": [
+        50.15,
+        9.85,
+        51.7,
+        15.05
+      ],
+      "active": 1137,
+      "farm_shop": 578,
+      "producer": 312,
+      "vending_247": 76,
+      "vending_total": 300,
+      "quarantine": 360,
+      "excluded": 0
+    },
+    {
+      "id": "de-hessen-mitte",
+      "name": "Германия — Гессен и Центральная Германия",
+      "country": "DE",
+      "bbox": [
+        49.4,
+        7.55,
+        52.35,
+        10.6
+      ],
+      "active": 3213,
+      "farm_shop": 1352,
+      "producer": 868,
+      "vending_247": 243,
+      "vending_total": 1113,
+      "quarantine": 1138,
+      "excluded": 0
+    },
+    {
+      "id": "de-rlp-saar",
+      "name": "Германия — Рейнланд-Пфальц и Саар",
+      "country": "DE",
+      "bbox": [
+        48.95,
+        6.1,
+        50.85,
+        8.55
+      ],
+      "active": 2552,
+      "farm_shop": 633,
+      "producer": 1519,
+      "vending_247": 111,
+      "vending_total": 461,
+      "quarantine": 1103,
+      "excluded": 0
+    },
+    {
+      "id": "de-bw-nord",
+      "name": "Германия — Баден-Вюртемберг (Север)",
+      "country": "DE",
+      "bbox": [
+        48.6,
+        7.7,
+        49.8,
+        10.5
+      ],
+      "active": 2424,
+      "farm_shop": 994,
+      "producer": 727,
+      "vending_247": 230,
+      "vending_total": 805,
+      "quarantine": 928,
+      "excluded": 0
+    },
+    {
+      "id": "de-bw-sued",
+      "name": "Германия — Шварцвальд и Боденское озеро (BW Юг)",
+      "country": "DE",
+      "bbox": [
+        47.5,
+        7.5,
+        48.7,
+        10.5
+      ],
+      "active": 1906,
+      "farm_shop": 904,
+      "producer": 296,
+      "vending_247": 243,
+      "vending_total": 821,
+      "quarantine": 497,
+      "excluded": 0
+    },
+    {
+      "id": "de-bayern-nord",
+      "name": "Германия — Северная Бавария (Франкония)",
+      "country": "DE",
+      "bbox": [
+        48.95,
+        8.95,
+        50.6,
+        13.85
+      ],
+      "active": 1810,
+      "farm_shop": 783,
+      "producer": 500,
+      "vending_247": 160,
+      "vending_total": 619,
+      "quarantine": 651,
+      "excluded": 0
+    },
+    {
+      "id": "de-bayern-sued",
+      "name": "Германия — Южная Бавария",
+      "country": "DE",
+      "bbox": [
+        47.25,
+        9.55,
+        49.05,
+        13.85
+      ],
+      "active": 2279,
+      "farm_shop": 1104,
+      "producer": 248,
+      "vending_247": 290,
+      "vending_total": 1063,
+      "quarantine": 584,
       "excluded": 0
     },
     {
       "id": "nl-limburg",
       "name": "Нидерланды — Лимбург",
       "country": "NL",
+      "bbox": [
+        50.74,
+        5.55,
+        51.8,
+        6.25
+      ],
       "active": 73,
       "farm_shop": 44,
       "producer": 11,
@@ -39,63 +324,219 @@
       "excluded": 0
     },
     {
-      "id": "nl-twente-achterhoek",
-      "name": "Нидерланды — Твенте и Ахтерхук",
-      "country": "NL",
-      "active": 97,
-      "farm_shop": 63,
-      "producer": 16,
-      "vending_247": 2,
-      "vending_total": 18,
-      "quarantine": 12,
-      "excluded": 0
-    },
-    {
-      "id": "de-nrw-ruhr-rhein",
-      "name": "Германия — Рур и Рейнланд (NRW)",
-      "country": "DE",
-      "active": 866,
-      "farm_shop": 504,
-      "producer": 77,
-      "vending_247": 104,
-      "vending_total": 311,
-      "quarantine": 151,
-      "excluded": 0
-    },
-    {
       "id": "nl-brabant",
       "name": "Нидерланды — Северный Брабант",
       "country": "NL",
-      "active": 172,
-      "farm_shop": 104,
-      "producer": 29,
+      "bbox": [
+        51.2,
+        4.15,
+        51.85,
+        6.05
+      ],
+      "active": 187,
+      "farm_shop": 113,
+      "producer": 31,
       "vending_247": 5,
-      "vending_total": 44,
+      "vending_total": 48,
       "quarantine": 28,
       "excluded": 0
     },
     {
-      "id": "be-flanders-east",
-      "name": "Бельгия — Фландрия",
-      "country": "BE",
-      "active": 1031,
-      "farm_shop": 193,
-      "producer": 91,
-      "vending_247": 50,
-      "vending_total": 752,
-      "quarantine": 220,
+      "id": "nl-twente-achterhoek",
+      "name": "Нидерланды — Твенте и Ахтерхук",
+      "country": "NL",
+      "bbox": [
+        51.8,
+        5.95,
+        52.65,
+        7.15
+      ],
+      "active": 127,
+      "farm_shop": 84,
+      "producer": 23,
+      "vending_247": 2,
+      "vending_total": 20,
+      "quarantine": 21,
       "excluded": 0
     },
     {
-      "id": "de-bayern-sued",
-      "name": "Германия — Южная Бавария",
-      "country": "DE",
-      "active": 1028,
-      "farm_shop": 472,
-      "producer": 99,
-      "vending_247": 141,
-      "vending_total": 525,
-      "quarantine": 289,
+      "id": "nl-west-randstad",
+      "name": "Нидерланды — Голландия, Утрехт и Зеландия",
+      "country": "NL",
+      "bbox": [
+        51.2,
+        3.35,
+        53.2,
+        6.1
+      ],
+      "active": 706,
+      "farm_shop": 470,
+      "producer": 106,
+      "vending_247": 26,
+      "vending_total": 156,
+      "quarantine": 139,
+      "excluded": 0
+    },
+    {
+      "id": "nl-nord",
+      "name": "Нидерланды — Фрисландия, Гронинген и Дренте",
+      "country": "NL",
+      "bbox": [
+        52.45,
+        4.7,
+        53.56,
+        7.25
+      ],
+      "active": 145,
+      "farm_shop": 110,
+      "producer": 22,
+      "vending_247": 1,
+      "vending_total": 16,
+      "quarantine": 33,
+      "excluded": 0
+    },
+    {
+      "id": "be-flanders-east",
+      "name": "Бельгия — Фландрия и Брюссель",
+      "country": "BE",
+      "bbox": [
+        50.68,
+        2.54,
+        51.51,
+        5.92
+      ],
+      "active": 1336,
+      "farm_shop": 261,
+      "producer": 135,
+      "vending_247": 105,
+      "vending_total": 949,
+      "quarantine": 307,
+      "excluded": 0
+    },
+    {
+      "id": "be-wallonia",
+      "name": "Бельгия — Валлония",
+      "country": "BE",
+      "bbox": [
+        49.49,
+        2.8,
+        50.85,
+        6.41
+      ],
+      "active": 660,
+      "farm_shop": 295,
+      "producer": 124,
+      "vending_247": 40,
+      "vending_total": 253,
+      "quarantine": 212,
+      "excluded": 0
+    },
+    {
+      "id": "lu-all",
+      "name": "Люксембург",
+      "country": "LU",
+      "bbox": [
+        49.44,
+        5.73,
+        50.19,
+        6.53
+      ],
+      "active": 67,
+      "farm_shop": 24,
+      "producer": 24,
+      "vending_247": 10,
+      "vending_total": 22,
+      "quarantine": 88,
+      "excluded": 0
+    },
+    {
+      "id": "at-west",
+      "name": "Австрия — Тироль, Зальцбург и Форарльберг",
+      "country": "AT",
+      "bbox": [
+        46.65,
+        9.53,
+        48.05,
+        13.85
+      ],
+      "active": 628,
+      "farm_shop": 353,
+      "producer": 58,
+      "vending_247": 107,
+      "vending_total": 282,
+      "quarantine": 233,
+      "excluded": 0
+    },
+    {
+      "id": "at-ost-wien",
+      "name": "Австрия — Вена, Нижняя и Верхняя Австрия",
+      "country": "AT",
+      "bbox": [
+        47.25,
+        12.75,
+        49.02,
+        17.16
+      ],
+      "active": 1406,
+      "farm_shop": 717,
+      "producer": 504,
+      "vending_247": 116,
+      "vending_total": 274,
+      "quarantine": 398,
+      "excluded": 0
+    },
+    {
+      "id": "at-sued",
+      "name": "Австрия — Штирия и Каринтия",
+      "country": "AT",
+      "bbox": [
+        46.37,
+        12.65,
+        47.85,
+        16.3
+      ],
+      "active": 651,
+      "farm_shop": 389,
+      "producer": 130,
+      "vending_247": 89,
+      "vending_total": 183,
+      "quarantine": 247,
+      "excluded": 0
+    },
+    {
+      "id": "ch-west",
+      "name": "Швейцария — Берн, Базель и Запад",
+      "country": "CH",
+      "bbox": [
+        45.85,
+        5.95,
+        47.65,
+        8.2
+      ],
+      "active": 1389,
+      "farm_shop": 1009,
+      "producer": 248,
+      "vending_247": 101,
+      "vending_total": 223,
+      "quarantine": 328,
+      "excluded": 0
+    },
+    {
+      "id": "ch-ost",
+      "name": "Швейцария — Цюрих, Люцерн, Восток и Тичино",
+      "country": "CH",
+      "bbox": [
+        45.81,
+        8.05,
+        47.81,
+        10.5
+      ],
+      "active": 1398,
+      "farm_shop": 1045,
+      "producer": 182,
+      "vending_247": 186,
+      "vending_total": 338,
+      "quarantine": 417,
       "excluded": 0
     }
   ]
