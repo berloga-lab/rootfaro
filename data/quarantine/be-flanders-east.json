@@ -1190,6 +1190,18 @@
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
+    "id": "osm-node-13546517443",
+    "name": "Rebel",
+    "region_id": "be-flanders-east",
+    "osm_url": "https://www.openstreetmap.org/node/13546517443",
+    "tags": {
+      "craft": "winery",
+      "name": "Rebel",
+      "opening_hours": "We-Su 18:00-01:00"
+    },
+    "quarantine_reason": "hospitality_no_contacts_or_takeaway"
+  },
+  {
     "id": "osm-node-13604291060",
     "name": "Vicaris",
     "region_id": "be-flanders-east",
@@ -1397,7 +1409,7 @@
       "craft": "brewery",
       "name": "Brasserie Warsage"
     },
-    "quarantine_reason": "producer_no_contacts_or_hours"
+    "quarantine_reason": "hospitality_no_contacts_or_takeaway"
   },
   {
     "id": "osm-way-58494654",
@@ -1446,6 +1458,13 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
+    "id": "osm-way-160314275",
+    "name": "t' Nieuwhuys",
+    "region_id": "be-flanders-east",
+    "osm_url": "https://www.openstreetmap.org/way/160314275",
+    "quarantine_reason": "disused_or_closed"
+  },
+  {
     "id": "osm-way-240077668",
     "name": "Brouwerij De Swerte Arend",
     "region_id": "be-flanders-east",
@@ -1484,28 +1503,7 @@
     "name": "Brouwerij Bosteels",
     "region_id": "be-flanders-east",
     "osm_url": "https://www.openstreetmap.org/way/263254241",
-    "tags": {
-      "OnroerendErfgoed:criteria": "BE",
-      "addr:city": "Buggenhout",
-      "addr:housenumber": "2",
-      "addr:street": "Hanenstraat",
-      "building": "industrial",
-      "craft": "brewery",
-      "heritage": "4",
-      "heritage:operator": "OnroerendErfgoed",
-      "heritage:website": "https://id.erfgoed.net/erfgoedobjecten/44605",
-      "historic": "building",
-      "industrial": "brewery",
-      "name": "Brouwerij Bosteels",
-      "operator": "AB InBev",
-      "product": "beer",
-      "ref:OnroerendErfgoed": "44605",
-      "source:geometry:date": "2018-12-10",
-      "source:geometry:ref": "Gbg/6537941",
-      "wikidata": "Q2791168",
-      "wikipedia": "nl:Brouwerij Bosteels"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
+    "quarantine_reason": "disused_or_closed"
   },
   {
     "id": "osm-way-289118492",
@@ -1545,16 +1543,7 @@
     "name": "Kasteelbrouwerij De Dool",
     "region_id": "be-flanders-east",
     "osm_url": "https://www.openstreetmap.org/way/298903837",
-    "tags": {
-      "addr:housenumber": "21",
-      "addr:street": "Eikendreef",
-      "building": "farm",
-      "craft": "brewery",
-      "historic": "farm",
-      "name": "Kasteelbrouwerij De Dool",
-      "product": "beer"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
+    "quarantine_reason": "disused_or_closed"
   },
   {
     "id": "osm-way-318802262",
@@ -1638,7 +1627,7 @@
       "landuse": "industrial",
       "name": "Brasserie des Légendes"
     },
-    "quarantine_reason": "producer_no_contacts_or_hours"
+    "quarantine_reason": "hospitality_no_contacts_or_takeaway"
   },
   {
     "id": "osm-way-538324885",
@@ -1737,6 +1726,13 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
+    "id": "osm-way-925070697",
+    "name": "Brouwerij De Block",
+    "region_id": "be-flanders-east",
+    "osm_url": "https://www.openstreetmap.org/way/925070697",
+    "quarantine_reason": "disused_or_closed"
+  },
+  {
     "id": "osm-way-930252668",
     "name": "Brouwerij De Ster",
     "region_id": "be-flanders-east",
@@ -1795,6 +1791,13 @@
       "source:geometry:ref": "Gbg/6934697"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-way-1133758211",
+    "name": "Brouwerij Kestemont",
+    "region_id": "be-flanders-east",
+    "osm_url": "https://www.openstreetmap.org/way/1133758211",
+    "quarantine_reason": "disused_or_closed"
   },
   {
     "id": "osm-way-1184458440",
