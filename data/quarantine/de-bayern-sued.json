@@ -69,13 +69,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-2952389134",
-    "name": "Flötzinger Bräu Rosenheim",
-    "region_id": "de-bayern-sued",
-    "osm_url": "https://www.openstreetmap.org/node/2952389134",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-3107252474",
     "name": "Brennstüberl Geistreich",
     "region_id": "de-bayern-sued",
@@ -472,6 +465,13 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
+    "id": "osm-node-7836978631",
+    "name": "osm-node-7836978631",
+    "region_id": "de-bayern-sued",
+    "osm_url": "https://www.openstreetmap.org/node/7836978631",
+    "quarantine_reason": "non_farm_vending"
+  },
+  {
     "id": "osm-node-7839899199",
     "name": "osm-node-7839899199",
     "region_id": "de-bayern-sued",
@@ -505,13 +505,6 @@
     "region_id": "de-bayern-sued",
     "osm_url": "https://www.openstreetmap.org/node/8274282720",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-8281245986",
-    "name": "osm-node-8281245986",
-    "region_id": "de-bayern-sued",
-    "osm_url": "https://www.openstreetmap.org/node/8281245986",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-8369080873",
@@ -837,13 +830,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-9686471085",
-    "name": "osm-node-9686471085",
-    "region_id": "de-bayern-sued",
-    "osm_url": "https://www.openstreetmap.org/node/9686471085",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-9691965632",
     "name": "osm-node-9691965632",
     "region_id": "de-bayern-sued",
@@ -971,13 +957,6 @@
     "region_id": "de-bayern-sued",
     "osm_url": "https://www.openstreetmap.org/node/10672539626",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-10700035580",
-    "name": "Furthmühle",
-    "region_id": "de-bayern-sued",
-    "osm_url": "https://www.openstreetmap.org/node/10700035580",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-10768990222",
@@ -1118,13 +1097,6 @@
       "name": "Hofbrennerei Oberkorb"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-11782366853",
-    "name": "Geflügelhof Müller",
-    "region_id": "de-bayern-sued",
-    "osm_url": "https://www.openstreetmap.org/node/11782366853",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-11782366856",
@@ -1764,13 +1736,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-13446196259",
-    "name": "Nutztier-Arche",
-    "region_id": "de-bayern-sued",
-    "osm_url": "https://www.openstreetmap.org/node/13446196259",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-13607170825",
     "name": "osm-node-13607170825",
     "region_id": "de-bayern-sued",
@@ -1792,6 +1757,13 @@
     "name": "Snackautomaten Däxle",
     "region_id": "de-bayern-sued",
     "osm_url": "https://www.openstreetmap.org/node/13776564143",
+    "quarantine_reason": "retail_or_chain_stopword"
+  },
+  {
+    "id": "osm-node-13806219031",
+    "name": "Imkereibedarf Linke",
+    "region_id": "de-bayern-sued",
+    "osm_url": "https://www.openstreetmap.org/node/13806219031",
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
@@ -2155,7 +2127,18 @@
     "name": "Müllerbräu",
     "region_id": "de-bayern-sued",
     "osm_url": "https://www.openstreetmap.org/way/207705396",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Neuötting",
+      "addr:country": "DE",
+      "addr:housenumber": "2",
+      "addr:postcode": "84524",
+      "addr:street": "Burghauser Straße",
+      "building": "commercial",
+      "check_date": "2023-08-27",
+      "craft": "brewery",
+      "name": "Müllerbräu"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-219804784",

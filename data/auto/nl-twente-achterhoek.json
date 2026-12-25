@@ -7,13 +7,19 @@
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "raw_milk",
       "milk"
     ],
@@ -45,6 +51,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2778887377"
   },
@@ -59,8 +72,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "May-Nov We, Fr 13:00-16:00",
       "self_service": null,
@@ -92,6 +108,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2778798212"
   },
@@ -106,10 +129,15 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "produce"
     ],
     "products_l2": [
+      "fruit"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "fruit"
     ],
     "hours": {
@@ -140,6 +168,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2748542957"
   },
@@ -154,12 +189,17 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "meat"
     ],
     "products_l2": [
       "meat_general"
     ],
+    "products_confirmed": [
+      "meat_general"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": "We 16:00-18:30; Sa 11:00-16:00",
       "self_service": null,
@@ -188,6 +228,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2759102022"
   },
@@ -202,10 +249,16 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "raw_milk",
       "milk"
     ],
@@ -237,6 +290,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11071339281"
   },
@@ -251,10 +311,15 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "bakery"
     ],
     "products_l2": [
+      "flour"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "flour"
     ],
     "hours": {
@@ -285,6 +350,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/271404377"
   },
@@ -299,8 +371,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "Mo-Tu 13:00-16:30; We-Fr 08:30-16:30",
       "self_service": null,
@@ -329,6 +404,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1750315878"
   },
@@ -343,8 +425,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "We-Fr 13:00-17:00; Sa 10:00-16:00",
       "self_service": null,
@@ -373,6 +458,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2779182797"
   },
@@ -387,12 +479,17 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "meat"
     ],
     "products_l2": [
       "meat_general"
     ],
+    "products_confirmed": [
+      "meat_general"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -421,6 +518,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2792300917"
   },
@@ -435,12 +539,17 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "cheese"
     ],
+    "products_confirmed": [
+      "cheese"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -469,6 +578,13 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2805304147"
   },
@@ -483,8 +599,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "Mo 09:00 - 18:00; Tu-Fr 08:30 - 18:00; Sa 08:30 - 16:00",
       "self_service": null,
@@ -513,6 +632,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2829861721"
   },
@@ -527,8 +653,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "\"zie Facebook\"",
       "self_service": null,
@@ -557,6 +686,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2830791358"
   },
@@ -571,8 +707,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "Sa 09:00-12:00",
       "self_service": null,
@@ -601,6 +740,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2832173356"
   },
@@ -615,10 +761,15 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "produce"
     ],
     "products_l2": [
+      "strawberries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "strawberries"
     ],
     "hours": {
@@ -649,6 +800,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7752696209"
   },
@@ -663,8 +821,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "Mo 10:00-17:00; Tu-Sa 09:00-17:00; PH off",
       "self_service": null,
@@ -693,6 +854,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11777839725"
   },
@@ -707,8 +875,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "We-Fr 09:30-17:00; Sa 09:00-16:00",
       "self_service": null,
@@ -737,6 +908,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14261329101"
   },
@@ -751,8 +929,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "May 10-Oct 10: We-Th 13:00-17:00; Fr-Sa \"op afspraak\"",
       "self_service": null,
@@ -781,108 +962,15 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14283484939"
-  },
-  {
-    "id": "osm-node-2779684712",
-    "name": "Hof van Twente",
-    "lat": 52.228372,
-    "lon": 6.689913,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "producer"
-    ],
-    "is_24_7": false,
-    "products_l1": [
-      "meat",
-      "drinks"
-    ],
-    "products_l2": [
-      "poultry",
-      "wine"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Suetersweg 2a",
-      "postcode": "7497MZ",
-      "city": "Bentelo",
-      "formatted": "Suetersweg 2a, 7497MZ Bentelo"
-    },
-    "contacts": {
-      "website": "https://twentewijn.nl",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "photos": [],
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2779684712"
-  },
-  {
-    "id": "osm-node-2781695999",
-    "name": "Bijenteeltvereniging Hengelo en omstreken",
-    "lat": 52.277624,
-    "lon": 6.810615,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "producer"
-    ],
-    "is_24_7": false,
-    "products_l1": [
-      "meat",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "poultry",
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Landmansweg 141",
-      "postcode": "7557ZA",
-      "city": "Hengelo",
-      "formatted": "Landmansweg 141, 7557ZA Hengelo"
-    },
-    "contacts": {
-      "website": "https://bijenteeltvereniginghengelo.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "photos": [],
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2781695999"
   },
   {
     "id": "osm-node-2812002731",
@@ -895,10 +983,16 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "produce"
     ],
     "products_l2": [
+      "potatoes",
+      "apples"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "potatoes",
       "apples"
     ],
@@ -930,58 +1024,15 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2812002731"
-  },
-  {
-    "id": "osm-node-5821253554",
-    "name": "Black Baron",
-    "lat": 52.359469,
-    "lon": 6.49096,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "producer"
-    ],
-    "is_24_7": false,
-    "products_l1": [
-      "meat",
-      "drinks"
-    ],
-    "products_l2": [
-      "poultry",
-      "spirits"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lochtersweg 59-10",
-      "postcode": "7442BN",
-      "city": "Nijverdal",
-      "formatted": "Lochtersweg 59-10, 7442BN Nijverdal"
-    },
-    "contacts": {
-      "website": "https://black-baron.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Opgericht 2017 Enschede. Sinds 2020 in de gemeente Hellendoorn",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "photos": [],
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5821253554"
   },
   {
     "id": "osm-node-12687627501",
@@ -994,8 +1045,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "08:00-20:00",
       "self_service": null,
@@ -1027,58 +1081,15 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12687627501"
-  },
-  {
-    "id": "osm-way-275460213",
-    "name": "Brouwerij Wentersch",
-    "lat": 51.978327,
-    "lon": 6.709832,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "producer"
-    ],
-    "is_24_7": false,
-    "products_l1": [
-      "meat",
-      "drinks"
-    ],
-    "products_l2": [
-      "poultry",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Groenloseweg 75",
-      "postcode": "7101AD",
-      "city": "Winterswijk",
-      "formatted": "Groenloseweg 75, 7101AD Winterswijk"
-    },
-    "contacts": {
-      "website": "https://www.wentersch.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": true,
-      "parking": false
-    },
-    "notes": "Bierbrouwerij Wentersch beschikt over een gezellig proeflokaal",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "photos": [],
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/275460213"
   },
   {
     "id": "osm-node-7613378086",
@@ -1091,8 +1102,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -1121,6 +1135,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7613378086"
   },
@@ -1135,12 +1156,17 @@
       "vending_247"
     ],
     "is_24_7": true,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "milk"
     ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": "24/7",
@@ -1169,6 +1195,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11071339279"
   },
@@ -1180,9 +1213,10 @@
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
@@ -1191,6 +1225,12 @@
       "milk",
       "ice_cream"
     ],
+    "products_confirmed": [
+      "raw_milk",
+      "milk",
+      "ice_cream"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -1221,6 +1261,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12848569244"
   },
@@ -1235,12 +1282,17 @@
       "producer"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "drinks"
     ],
     "products_l2": [
       "beer"
     ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": "We-Su 11:00-18:00; Mo-Tu off",
       "self_service": null,
@@ -1269,6 +1321,13 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/270727282"
   },
@@ -1283,12 +1342,17 @@
       "producer"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "drinks"
     ],
     "products_l2": [
       "beer"
     ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": "Mo-Th off; Fr-Su 12:00-17:00",
       "self_service": null,
@@ -1317,6 +1381,13 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/462945278"
   },
@@ -1331,6 +1402,7 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "dairy_eggs",
       "meat"
@@ -1339,6 +1411,11 @@
       "ice_cream",
       "meat_general"
     ],
+    "products_confirmed": [
+      "ice_cream",
+      "meat_general"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": "Mo-Fr 09:00-17:00",
       "self_service": null,
@@ -1367,6 +1444,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2740704400"
   },
@@ -1381,8 +1465,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "06:00-22:00",
       "self_service": null,
@@ -1413,6 +1500,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/1136256592"
   },
@@ -1427,12 +1521,17 @@
       "producer"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "drinks"
     ],
     "products_l2": [
       "wine"
     ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -1461,6 +1560,13 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/897242270"
   },
@@ -1475,12 +1581,17 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "meat"
     ],
     "products_l2": [
       "meat_general"
     ],
+    "products_confirmed": [
+      "meat_general"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -1509,6 +1620,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2746172363"
   },
@@ -1523,12 +1641,17 @@
       "producer"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "drinks"
     ],
     "products_l2": [
       "beer"
     ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -1557,8 +1680,143 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2758724288"
+  },
+  {
+    "id": "osm-node-2779684712",
+    "name": "Hof van Twente",
+    "lat": 52.228372,
+    "lon": 6.689913,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks",
+      "meat"
+    ],
+    "products_l2": [
+      "wine",
+      "poultry"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [
+      "poultry"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Suetersweg 2a",
+      "postcode": "7497MZ",
+      "city": "Bentelo",
+      "formatted": "Suetersweg 2a, 7497MZ Bentelo"
+    },
+    "contacts": {
+      "website": "https://twentewijn.nl",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2779684712"
+  },
+  {
+    "id": "osm-node-2781695999",
+    "name": "Bijenteeltvereniging Hengelo en omstreken",
+    "lat": 52.277624,
+    "lon": 6.810615,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "honey_pantry",
+      "meat"
+    ],
+    "products_l2": [
+      "honey",
+      "poultry"
+    ],
+    "products_confirmed": [
+      "honey"
+    ],
+    "products_inferred": [
+      "poultry"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Landmansweg 141",
+      "postcode": "7557ZA",
+      "city": "Hengelo",
+      "formatted": "Landmansweg 141, 7557ZA Hengelo"
+    },
+    "contacts": {
+      "website": "https://bijenteeltvereniginghengelo.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2781695999"
   },
   {
     "id": "osm-node-2811808659",
@@ -1571,12 +1829,17 @@
       "producer"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "drinks"
     ],
     "products_l2": [
       "beer"
     ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -1605,6 +1868,13 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2811808659"
   },
@@ -1619,12 +1889,17 @@
       "producer"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "drinks"
     ],
     "products_l2": [
       "wine"
     ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -1653,6 +1928,13 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2811937215"
   },
@@ -1667,10 +1949,15 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "produce"
     ],
     "products_l2": [
+      "fruit"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "fruit"
     ],
     "hours": {
@@ -1701,6 +1988,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2812003041"
   },
@@ -1715,10 +2009,15 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "meat"
     ],
     "products_l2": [
+      "poultry"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "poultry"
     ],
     "hours": {
@@ -1749,6 +2048,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2831408682"
   },
@@ -1763,12 +2069,17 @@
       "producer"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "drinks"
     ],
     "products_l2": [
       "beer"
     ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -1797,8 +2108,79 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2942996175"
+  },
+  {
+    "id": "osm-node-5821253554",
+    "name": "Black Baron",
+    "lat": 52.359469,
+    "lon": 6.49096,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks",
+      "meat"
+    ],
+    "products_l2": [
+      "spirits",
+      "poultry"
+    ],
+    "products_confirmed": [
+      "spirits"
+    ],
+    "products_inferred": [
+      "poultry"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Lochtersweg 59-10",
+      "postcode": "7442BN",
+      "city": "Nijverdal",
+      "formatted": "Lochtersweg 59-10, 7442BN Nijverdal"
+    },
+    "contacts": {
+      "website": "https://black-baron.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Opgericht 2017 Enschede. Sinds 2020 in de gemeente Hellendoorn",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5821253554"
   },
   {
     "id": "osm-node-8856654278",
@@ -1811,12 +2193,17 @@
       "producer"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "drinks"
     ],
     "products_l2": [
       "beer"
     ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -1845,6 +2232,13 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8856654278"
   },
@@ -1859,12 +2253,17 @@
       "producer"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "drinks"
     ],
     "products_l2": [
       "beer"
     ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -1893,6 +2292,13 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8889959069"
   },
@@ -1907,12 +2313,17 @@
       "producer"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "drinks"
     ],
     "products_l2": [
       "wine"
     ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -1941,8 +2352,79 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/257960824"
+  },
+  {
+    "id": "osm-way-275460213",
+    "name": "Brouwerij Wentersch",
+    "lat": 51.978327,
+    "lon": 6.709832,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks",
+      "meat"
+    ],
+    "products_l2": [
+      "beer",
+      "poultry"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [
+      "poultry"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Groenloseweg 75",
+      "postcode": "7101AD",
+      "city": "Winterswijk",
+      "formatted": "Groenloseweg 75, 7101AD Winterswijk"
+    },
+    "contacts": {
+      "website": "https://www.wentersch.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": true,
+      "parking": false
+    },
+    "notes": "Bierbrouwerij Wentersch beschikt over een gezellig proeflokaal",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/275460213"
   },
   {
     "id": "osm-node-5971944180",
@@ -1955,8 +2437,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "Fr 09:00-18:00; Sa 09:00-12:30",
       "self_service": null,
@@ -1985,6 +2470,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5971944180"
   },
@@ -1999,8 +2491,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "Th-Fr 09:30-17:00; Sa 09:30-16:00; We 13:00-17:00",
       "self_service": null,
@@ -2029,6 +2524,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10982004858"
   },
@@ -2043,12 +2545,17 @@
       "producer"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "drinks"
     ],
     "products_l2": [
       "wine"
     ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -2077,6 +2584,13 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/270933124"
   },
@@ -2091,10 +2605,15 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "produce"
     ],
     "products_l2": [
+      "asparagus"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "asparagus"
     ],
     "hours": {
@@ -2125,6 +2644,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3008898517"
   },
@@ -2139,8 +2665,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -2169,6 +2698,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2652755427"
   },
@@ -2183,8 +2719,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -2213,6 +2752,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2681935279"
   },
@@ -2227,8 +2773,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -2257,6 +2806,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2748403922"
   },
@@ -2271,8 +2827,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -2301,6 +2860,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2853845605"
   },
@@ -2315,8 +2881,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -2345,6 +2914,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2914956078"
   },
@@ -2359,8 +2935,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -2389,6 +2968,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4994183725"
   },
@@ -2403,6 +2989,7 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "dairy_eggs",
       "produce"
@@ -2411,6 +2998,11 @@
       "eggs",
       "vegetables"
     ],
+    "products_confirmed": [
+      "eggs",
+      "vegetables"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -2439,6 +3031,13 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12159587851"
   },
@@ -2453,8 +3052,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -2483,6 +3085,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12726460304"
   },
@@ -2497,8 +3106,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -2527,6 +3139,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10998446440"
   },
@@ -2541,12 +3160,17 @@
       "vending_247"
     ],
     "is_24_7": true,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "eggs"
     ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": "24/7",
@@ -2578,6 +3202,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12640160128"
   },
@@ -2592,8 +3223,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "Th 13:30-18:00; Fr-Sa 10:00-17:00; Su 10:00-15:00",
       "self_service": null,
@@ -2622,106 +3256,15 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2829294182"
-  },
-  {
-    "id": "osm-node-5971955375",
-    "name": "Aardappelautomaat",
-    "lat": 52.080133,
-    "lon": 6.295036,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes",
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Su 08:00-20:00",
-      "raw": "Mo-Su 08:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "photos": [],
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5971955375"
-  },
-  {
-    "id": "osm-node-12914109282",
-    "name": "Melktap",
-    "lat": 52.285462,
-    "lon": 6.120462,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": "08:00-20:00",
-      "raw": "08:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "photos": [],
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12914109282"
   },
   {
     "id": "osm-node-6271676271",
@@ -2734,10 +3277,15 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "produce"
     ],
     "products_l2": [
+      "fruit"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "fruit"
     ],
     "hours": {
@@ -2768,6 +3316,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6271676271"
   },
@@ -2779,15 +3334,20 @@
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "eggs"
     ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": "Mo-Sa 09:00-19:30, Su 10:00-19:30",
@@ -2818,6 +3378,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10982004857"
   },
@@ -2832,10 +3399,15 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "produce"
     ],
     "products_l2": [
+      "fruit"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "fruit"
     ],
     "hours": {
@@ -2866,6 +3438,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11009823967"
   },
@@ -2880,12 +3459,17 @@
       "producer"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "drinks"
     ],
     "products_l2": [
       "wine"
     ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -2914,57 +3498,15 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14066150864"
-  },
-  {
-    "id": "osm-node-2669801247",
-    "name": "Tomesen Pluimveehouderij",
-    "lat": 51.944891,
-    "lon": 6.267609,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry",
-      "meat_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kilderseweg 41A",
-      "postcode": "7007GJ",
-      "city": "Doetinchem",
-      "formatted": "Kilderseweg 41A, 7007GJ Doetinchem"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "photos": [],
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2669801247"
   },
   {
     "id": "osm-way-1161098637",
@@ -2977,10 +3519,16 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "meat"
     ],
     "products_l2": [
+      "beef",
+      "meat_general"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "beef",
       "meat_general"
     ],
@@ -3012,8 +3560,78 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/1161098637"
+  },
+  {
+    "id": "osm-node-5971955375",
+    "name": "Aardappelautomaat",
+    "lat": 52.080133,
+    "lon": 6.295036,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "potatoes",
+      "apples"
+    ],
+    "products_confirmed": [
+      "potatoes"
+    ],
+    "products_inferred": [
+      "apples"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "Mo-Su 08:00-20:00",
+      "raw": "Mo-Su 08:00-20:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5971955375"
   },
   {
     "id": "osm-node-11955950827",
@@ -3026,10 +3644,15 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "meat"
     ],
     "products_l2": [
+      "meat_general"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "meat_general"
     ],
     "hours": {
@@ -3060,8 +3683,78 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11955950827"
+  },
+  {
+    "id": "osm-node-12914109282",
+    "name": "Melktap",
+    "lat": 52.285462,
+    "lon": 6.120462,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "08:00-20:00",
+      "raw": "08:00-20:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12914109282"
   },
   {
     "id": "osm-node-2805304160",
@@ -3074,8 +3767,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3104,6 +3800,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2805304160"
   },
@@ -3118,8 +3821,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3148,6 +3854,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11005449524"
   },
@@ -3162,8 +3875,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3192,8 +3908,78 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13241301226"
+  },
+  {
+    "id": "osm-node-2669801247",
+    "name": "Tomesen Pluimveehouderij",
+    "lat": 51.944891,
+    "lon": 6.267609,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "meat_general",
+      "poultry"
+    ],
+    "products_confirmed": [
+      "meat_general"
+    ],
+    "products_inferred": [
+      "poultry"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Kilderseweg 41A",
+      "postcode": "7007GJ",
+      "city": "Doetinchem",
+      "formatted": "Kilderseweg 41A, 7007GJ Doetinchem"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2669801247"
   },
   {
     "id": "osm-node-2757268973",
@@ -3206,12 +3992,17 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "cheese"
     ],
+    "products_confirmed": [
+      "cheese"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3240,6 +4031,13 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2757268973"
   },
@@ -3254,12 +4052,17 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "produce"
     ],
     "products_l2": [
       "asparagus"
     ],
+    "products_confirmed": [
+      "asparagus"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3288,6 +4091,13 @@
     "own_production": true,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2769868199"
   },
@@ -3302,10 +4112,17 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
+      "eggs",
+      "cheese",
+      "dairy_general"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
       "eggs",
       "cheese",
       "dairy_general"
@@ -3338,6 +4155,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10097988354"
   },
@@ -3352,8 +4176,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "Mo-Th 08:30-18:00, Fr 08:30-20:00, Sa 08:30-16:00",
       "self_service": null,
@@ -3382,6 +4209,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3008909882"
   },
@@ -3396,8 +4230,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "Mo-Su 10:00-17:00",
       "self_service": null,
@@ -3426,6 +4263,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10731021537"
   },
@@ -3440,8 +4284,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": "Mo-Th,Sa 09:00-18:00; Fr 09:00-21:00; Su 10:00-18:00",
       "self_service": null,
@@ -3470,6 +4317,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14075354283"
   },
@@ -3481,15 +4335,20 @@
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "eggs"
     ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3521,6 +4380,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10936285348"
   },
@@ -3532,15 +4398,20 @@
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "cheese"
     ],
+    "products_confirmed": [
+      "cheese"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3572,6 +4443,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13598193274"
   },
@@ -3586,8 +4464,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3616,6 +4497,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2652759734"
   },
@@ -3630,8 +4518,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3660,6 +4551,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5003920820"
   },
@@ -3674,8 +4572,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3704,6 +4605,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5444580403"
   },
@@ -3718,8 +4626,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3748,6 +4659,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8285004123"
   },
@@ -3762,8 +4680,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3792,6 +4713,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8739406480"
   },
@@ -3806,8 +4734,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3836,6 +4767,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13378522806"
   },
@@ -3850,8 +4788,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3880,6 +4821,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14078994257"
   },
@@ -3891,15 +4839,20 @@
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "ice_cream"
     ],
+    "products_confirmed": [
+      "ice_cream"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3930,26 +4883,38 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11862766700"
   },
   {
     "id": "osm-node-4714256675",
-    "name": "Молокомат 24/7",
+    "name": "Молокомат",
     "lat": 52.003784,
     "lon": 6.308928,
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "milk"
     ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3978,26 +4943,38 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4714256675"
   },
   {
     "id": "osm-node-4743992705",
-    "name": "Молокомат 24/7",
+    "name": "Молокомат",
     "lat": 52.262562,
     "lon": 6.526116,
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "milk"
     ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -4026,26 +5003,38 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4743992705"
   },
   {
     "id": "osm-node-4988248635",
-    "name": "Молокомат 24/7",
+    "name": "Молокомат",
     "lat": 51.925024,
     "lon": 6.690078,
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "milk"
     ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -4074,26 +5063,38 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4988248635"
   },
   {
     "id": "osm-node-5067384166",
-    "name": "Молокомат 24/7",
+    "name": "Молокомат",
     "lat": 52.18666,
     "lon": 6.73787,
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "milk"
     ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -4122,26 +5123,38 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5067384166"
   },
   {
     "id": "osm-node-7196253450",
-    "name": "Автомат с яйцами 24/7",
+    "name": "Автомат с яйцами",
     "lat": 52.114652,
     "lon": 6.376405,
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "eggs"
     ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -4170,26 +5183,38 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7196253450"
   },
   {
     "id": "osm-node-8284141190",
-    "name": "Автомат с яйцами 24/7",
+    "name": "Автомат с яйцами",
     "lat": 51.944789,
     "lon": 6.267944,
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "eggs"
     ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -4218,26 +5243,38 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8284141190"
   },
   {
     "id": "osm-node-11862766701",
-    "name": "Молокомат 24/7",
+    "name": "Молокомат",
     "lat": 51.885998,
     "lon": 6.485301,
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "milk"
     ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -4266,6 +5303,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11862766701"
   },
@@ -4277,15 +5321,20 @@
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
-      "vending_247"
+      "vending"
     ],
-    "is_24_7": true,
+    "is_24_7": false,
+    "is_vending": true,
     "products_l1": [
       "dairy_eggs"
     ],
     "products_l2": [
       "ice_cream"
     ],
+    "products_confirmed": [
+      "ice_cream"
+    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -4314,6 +5363,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12739544788"
   },
@@ -4328,8 +5384,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -4358,6 +5417,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3646635588"
   },
@@ -4372,8 +5438,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -4402,6 +5471,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6772131203"
   },
@@ -4416,8 +5492,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -4446,6 +5525,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8266235017"
   },
@@ -4460,8 +5546,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -4490,6 +5579,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8284380843"
   },
@@ -4504,8 +5600,11 @@
       "farm_shop"
     ],
     "is_24_7": false,
+    "is_vending": false,
     "products_l1": [],
     "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -4534,6 +5633,13 @@
     "own_production": false,
     "preorder": false,
     "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13876974234"
   }
