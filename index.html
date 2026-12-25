@@ -2283,16 +2283,16 @@
         if (/^24\s*\/\s*7$/i.test(s)) return "Круглосуточно (24/7)";
 
         // Replace day/month/holiday abbreviations (case-insensitive word boundaries)
-        s = s.replace(/(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/gi, function (m) {
+        s = s.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/gi, function (m) {
           return OSM_TOKEN_RU[m.toLowerCase()] || m;
         });
 
         // Replace common English phrases
-        s = s.replace(/by appointment/gi, "по записи");
-        s = s.replace(/sunrise/gi, "рассвет");
-        s = s.replace(/sunset/gi, "закат");
-        s = s.replace(/open/gi, "открыто");
-        s = s.replace(/(off|closed)/gi, "выходной");
+        s = s.replace(/\bby appointment\b/gi, "по записи");
+        s = s.replace(/\bsunrise\b/gi, "рассвет");
+        s = s.replace(/\bsunset\b/gi, "закат");
+        s = s.replace(/\bopen\b/gi, "открыто");
+        s = s.replace(/\b(off|closed)\b/gi, "выходной");
 
         // Clean punctuation spacing: "Чт,Пт" -> "Чт, Пт", "13:00,14:30" -> "13:00, 14:30"
         s = s.replace(/,(?=\S)/g, ", ");
@@ -2672,7 +2672,7 @@
       // ================= RENDERING: MAP, LIST, PRODUCTS, FAVORITES =================
       function getCombinedMarkerBounds() {
         const bounds = L.latLngBounds();
-        const cb = getCombinedMarkerBounds();
+        const cb = clusterGroup.getBounds();
         if (cb && cb.isValid()) bounds.extend(cb);
         const fb = favLayerGroup.getBounds();
         if (fb && fb.isValid()) bounds.extend(fb);
