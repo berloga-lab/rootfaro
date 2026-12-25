@@ -1,13 +1,13 @@
-name: Update RootFaro Data
+name: Update RootFaro OSM Data
 
 on:
   schedule:
-    # Автообновление каждый понедельник в 03:00 UTC
-    - cron: '0 3 * * 1'
+    # Every Monday at 04:00 UTC
+    - cron: '0 4 * * 1'
   workflow_dispatch:
     inputs:
       region:
-        description: 'ID одного региона (оставьте пустым, чтобы собрать все включённые)'
+        description: 'ID одного региона (оставьте пустым для всех активных регионов)'
         required: false
         default: ''
 
@@ -35,6 +35,10 @@ jobs:
             python scraper.py
           fi
 
+      - name: Run RootFaro Website Bot-Enricher
+        run: |
+          python enricher.py --limit 120
+
       - name: Commit and push updated data
         run: |
           git config user.name "RootFaro Bot"
@@ -43,92 +47,82 @@ jobs:
           if git diff --staged --quiet; then
             echo "Изменений в базе нет."
           else
-            git commit -m "chore(data): update RootFaro OSM points"
+            git commit -m "chore(data): update RootFaro OSM & enriched points"
             git push
           fi
 
       - name: Notify Telegram
         if: always()
         env:
-          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           JOB_STATUS: ${{ job.status }}
+          INPUT_REGION: ${{ github.event.inputs.region }}
           REPO_NAME: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
-          TARGET_REGION: ${{ github.event.inputs.region }}
         run: |
-          python3 - << 'EOF'
+          python - << 'EOF'
           import json
           import os
-          import urllib.error
           import urllib.parse
           import urllib.request
           from pathlib import Path
 
-          token = os.environ.get("BOT_TOKEN", "").strip()
-          chat_id = os.environ.get("CHAT_ID", "").strip()
-          status = os.environ.get("JOB_STATUS", "unknown")
-          repo = os.environ.get("REPO_NAME", "")
-          run_id = os.environ.get("RUN_ID", "")
-          target_region = os.environ.get("TARGET_REGION", "").strip()
-
+          token = os.environ.get("TG_TOKEN", "").strip()
+          chat_id = os.environ.get("TG_CHAT_ID", "").strip()
           if not token or not chat_id:
-              print("Секреты TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID не заданы — уведомление пропущено.")
+              print("Telegram secrets not configured — skipping notification.")
               raise SystemExit(0)
 
-          if status == "success":
-              header = "✅ RootFaro: сбор базы завершён"
-          else:
-              header = f"❌ RootFaro: сбор завершился со статусом ({status})"
+          status = os.environ.get("JOB_STATUS", "unknown")
+          input_region = os.environ.get("INPUT_REGION", "").strip()
+          repo = os.environ.get("REPO_NAME", "berloga-lab/rootfaro")
+          run_id = os.environ.get("RUN_ID", "")
 
-          lines = [header]
-          if target_region:
-              lines.append(f"Регион запуска: {target_region}")
+          lines = []
+          if status == "success":
+              lines.append("✅ RootFaro: сбор и обогащение завершены")
+          else:
+              lines.append(f"⚠️ RootFaro: запуск завершился со статусом {status}")
+
+          if input_region:
+              lines.append(f"Регион запуска: {input_region}")
 
           idx_file = Path("data/index.json")
           if idx_file.exists():
-              try:
-                  idx = json.loads(idx_file.read_text(encoding="utf-8"))
-                  total = idx.get("total_unique_points", 0)
-                  updated = idx.get("updated_at", "")
-                  lines.append(f"Всего уникальных точек: {total}")
-                  if updated:
-                      lines.append(f"Обновлено (UTC): {updated}")
-                  regions = idx.get("regions", [])
-                  if regions:
-                      lines.append("")
-                      for r in regions:
-                          lines.append(
-                              f"• {r.get('name', r.get('id'))}: {r.get('active', 0)} "
-                              f"(фермы: {r.get('farm_shop', 0)}, 24/7: {r.get('vending_247', 0)}, "
-                              f"карантин: {r.get('quarantine', 0)})"
-                          )
-              except Exception as exc:
-                  lines.append(f"Не удалось прочитать сводку index.json: {exc}")
-
-          if repo:
+              idx = json.loads(idx_file.read_text(encoding="utf-8"))
+              lines.append(f"Всего уникальных точек: {idx.get('total_unique_points', 0)}")
+              lines.append(f"Обновлено (UTC): {idx.get('updated_at', '')}")
               lines.append("")
-              lines.append(f"Отчёт: https://github.com/{repo}/blob/main/REPORT.md")
-              if run_id:
-                  lines.append(f"Лог запуска: https://github.com/{repo}/actions/runs/{run_id}")
+              for r in idx.get("regions", []):
+                  lines.append(
+                      f"• {r['name']}: {r['active']} "
+                      f"(фермы: {r.get('farm_shop', 0)}, 24/7: {r.get('vending_247', 0)}, карантин: {r.get('quarantine', 0)})"
+                  )
 
-          text = "\n".join(lines)
+          enr_file = Path("data/enrichment_report.json")
+          if enr_file.exists():
+              enr = json.loads(enr_file.read_text(encoding="utf-8"))
+              lines.append("")
+              lines.append(
+                  f"🤖 Бот-обогатитель: проверено {enr.get('checked_this_run', 0)} сайтов "
+                  f"(дополнено карточек: {enr.get('enriched_points', 0)}, "
+                  f"мёртвых сайтов: {enr.get('dead_sites_total', 0)})"
+              )
+
+          lines.append("")
+          lines.append(f"Отчёт: https://github.com/{repo}/blob/main/REPORT.md")
+          if run_id:
+              lines.append(f"Лог запуска: https://github.com/{repo}/actions/runs/{run_id}")
+
+          msg = "\n".join(lines)
           url = f"https://api.telegram.org/bot{token}/sendMessage"
-          payload = urllib.parse.urlencode({
+          data = urllib.parse.urlencode({
               "chat_id": chat_id,
-              "text": text,
+              "text": msg,
               "disable_web_page_preview": "true",
           }).encode("utf-8")
-
-          try:
-              req = urllib.request.Request(url, data=payload, method="POST")
-              with urllib.request.urlopen(req, timeout=20) as resp:
-                  print("Telegram уведомление отправлено, статус:", resp.status)
-          except urllib.error.HTTPError as exc:
-              body = exc.read().decode("utf-8", errors="replace")
-              print(f"Ошибка Telegram API ({exc.code}): {body}")
-              raise SystemExit(1)
-          except Exception as exc:
-              print(f"Не удалось отправить сообщение в Telegram: {exc}")
-              raise SystemExit(1)
+          req = urllib.request.Request(url, data=data, method="POST")
+          with urllib.request.urlopen(req, timeout=15) as resp:
+              print("Telegram sent:", resp.status)
           EOF
