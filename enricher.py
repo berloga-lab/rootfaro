@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.4)
+RootFaro Bot-Enricher (v1.5)
 - Visits farm/producer websites from data/all_points.json with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -37,11 +37,12 @@ from scraper import PRODUCT_RULES
 ROOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
 ALL_POINTS_FILE = DATA_DIR / "all_points.json"
+COUNTRIES_DIR = DATA_DIR / "countries"
 CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.4 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.5 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 DEFAULT_TIMEOUT_SEC = 15
@@ -858,7 +859,7 @@ def save_json(path: Path, data: Any, compact: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.4")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.5")
     parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=8, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -918,7 +919,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.4: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.5: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (всего в кэше: {len(cache)}) ===",
         flush=True,
     )
@@ -1017,11 +1018,32 @@ def main() -> None:
         )
         return
 
+    updated_at_val = payload.get("updated_at") if isinstance(payload, dict) else utc_now_iso()
     if isinstance(payload, dict):
         payload["points"] = points
         save_json(ALL_POINTS_FILE, payload, compact=True)
     else:
         save_json(ALL_POINTS_FILE, points, compact=True)
+
+    # Sync enriched data into per-country shards (data/countries/<cc>.json)
+    by_country: dict[str, list[dict[str, Any]]] = {}
+    for p in points:
+        cc = str(p.get("country") or "").upper()
+        if cc:
+            by_country.setdefault(cc, []).append(p)
+    if by_country:
+        COUNTRIES_DIR.mkdir(parents=True, exist_ok=True)
+        for cc, c_pts in by_country.items():
+            save_json(
+                COUNTRIES_DIR / f"{cc.lower()}.json",
+                {
+                    "updated_at": updated_at_val or utc_now_iso(),
+                    "country": cc,
+                    "count": len(c_pts),
+                    "points": c_pts,
+                },
+                compact=True,
+            )
 
     report_data = {
         "updated_at": utc_now_iso(),

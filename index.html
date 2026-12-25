@@ -2219,6 +2219,7 @@
     (function () {
       "use strict";
 
+      const INDEX_URL = "./data/index.json";
       const DATA_URL = "./data/all_points.json";
       const FAV_STORAGE_KEY = "rootfaro_favorites_v1";
       const NOTES_STORAGE_KEY = "rootfaro_fav_notes_v1";
@@ -2357,7 +2358,8 @@
         return "en";
       }
 
-      const BUILTIN_EXTRA_UI = {"en":{"badge_takeaway_check":"⚠️ Check takeaway","detail_takeaway_warn_title":"⚠️ On-site venue — check takeaway","detail_takeaway_warn_body":"This looks like a brewpub or hospitality venue attached to a producer. Please check their website or call ahead to confirm takeaway sales and bottle/container availability.","detail_hours_vending_no_site":"Vending machine hours are not listed in OSM — please check on-site.","detail_hours_site_note":"🌐 Found on website:","detail_hours_website_hint_neutral":"Opening hours are not listed in OSM — check the website before visiting.","badge_vending_clean":"Vending machine"},"de":{"badge_takeaway_check":"⚠️ Mitnahme prüfen","detail_takeaway_warn_title":"⚠️ Gastronomie / Brauhaus — Mitnahme prüfen","detail_takeaway_warn_body":"Dies ist vermutlich ein Ausschank oder Brauhaus. Bitte prüfe vorab auf der Website oder telefonisch, ob Verkauf außer Haus und Flaschen/Gebinde verfügbar sind.","detail_hours_vending_no_site":"Automatenzeiten sind in OSM nicht angegeben — bitte vor Ort prüfen.","detail_hours_site_note":"🌐 Auf der Website gefunden:","detail_hours_website_hint_neutral":"Öffnungszeiten sind in OSM nicht angegeben — vor der Abfahrt auf der Website prüfen.","badge_vending_clean":"Verkaufsautomat"},"nl":{"badge_takeaway_check":"⚠️ Meenemen checken","detail_takeaway_warn_title":"⚠️ Proeflokaal / horeca — check meenemen","detail_takeaway_warn_body":"Dit lijkt een proeflokaal of brouwcafé te zijn. Controleer vooraf op de website of telefonisch of je flessen kunt meenemen.","detail_hours_vending_no_site":"Openingstijden van de automaat ontbreken in OSM — controleer ter plaatse.","detail_hours_site_note":"🌐 Gevonden op de website:","detail_hours_website_hint_neutral":"Openingstijden ontbreken in OSM — check de website voor vertrek.","badge_vending_clean":"Verkoopautomaat"},"fr":{"badge_takeaway_check":"⚠️ Vérifier à emporter","detail_takeaway_warn_title":"⚠️ Bar / brasserie — vérifier la vente à emporter","detail_takeaway_warn_body":"Ce lieu semble être un bar ou restaurant sur place. Vérifiez sur le site ou par téléphone la vente à emporter et la disponibilité des bouteilles.","detail_hours_vending_no_site":"Horaires du distributeur non précisés dans OSM — vérifiez sur place.","detail_hours_site_note":"🌐 Trouvé sur le site :","detail_hours_website_hint_neutral":"Horaires non précisés dans OSM — consultez le site avant de partir.","badge_vending_clean":"Distributeur automatique"},"ru":{"badge_takeaway_check":"⚠️ Уточнить навынос","detail_takeaway_warn_title":"⚠️ Пивная / зал — уточняйте продажу навынос","detail_takeaway_warn_body":"Похоже, это заведение при производстве (паб/зал). Перед поездкой лучше проверить на сайте или по телефону, продают ли продукцию с собой и есть ли у них тара.","detail_hours_vending_no_site":"График работы автомата в OSM не указан — уточните на месте.","detail_hours_site_note":"🌐 Найдено на сайте:","detail_hours_website_hint_neutral":"Часы работы в OSM не указаны — лучше проверить на сайте перед выездом.","badge_vending_clean":"Торговый автомат"},"uk":{"badge_takeaway_check":"⚠️ Уточнити навинос","detail_takeaway_warn_title":"⚠️ Пивна / зал — уточнюйте продаж навинос","detail_takeaway_warn_body":"Схоже, це заклад при виробництві (паб/зал). Перед поїздкою краще перевірити на сайті або телефоном, чи продають із собою та чи є тара.","detail_hours_vending_no_site":"Графік автомата в OSM не вказано — уточніть на місці.","detail_hours_site_note":"🌐 Знайдено на сайті:","detail_hours_website_hint_neutral":"Години роботи в OSM не вказано — перевірте на сайті перед поїздкою.","badge_vending_clean":"Торговий автомат"}};
+      const BUILTIN_EXTRA_UI = {"en":{"badge_takeaway_check":"⚠️ Check takeaway","detail_takeaway_warn_title":"⚠️ On-site venue — check takeaway","detail_takeaway_warn_body":"This looks like a brewpub or hospitality venue attached to a producer. Please check their website or call ahead to confirm takeaway sales and bottle/container availability.","detail_hours_vending_no_site":"Vending machine hours are not listed in OSM — please check on-site.","detail_hours_site_note":"🌐 Found on website:","detail_hours_website_hint_neutral":"Opening hours are not listed in OSM — check the website before visiting.","badge_vending_clean":"Vending machine","toast_country_loaded":"🗺️ {country}: +{n} places","settings_points_loaded":"Loaded on map: {loaded} of {total}","toast_loading_region":"Loading {region}…"},"de":{"badge_takeaway_check":"⚠️ Mitnahme prüfen","detail_takeaway_warn_title":"⚠️ Gastronomie / Brauhaus — Mitnahme prüfen","detail_takeaway_warn_body":"Dies ist vermutlich ein Ausschank oder Brauhaus. Bitte prüfe vorab auf der Website oder telefonisch, ob Verkauf außer Haus und Flaschen/Gebinde verfügbar sind.","detail_hours_vending_no_site":"Automatenzeiten sind in OSM nicht angegeben — bitte vor Ort prüfen.","detail_hours_site_note":"🌐 Auf der Website gefunden:","detail_hours_website_hint_neutral":"Öffnungszeiten sind in OSM nicht angegeben — vor der Abfahrt auf der Website prüfen.","badge_vending_clean":"Verkaufsautomat","toast_country_loaded":"🗺️ {country}: +{n} Punkte","settings_points_loaded":"Auf der Karte geladen: {loaded} von {total}","toast_loading_region":"Lade {region}…"},"nl":{"badge_takeaway_check":"⚠️ Meenemen checken","detail_takeaway_warn_title":"⚠️ Proeflokaal / horeca — check meenemen","detail_takeaway_warn_body":"Dit lijkt een proeflokaal of brouwcafé te zijn. Controleer vooraf op de website of telefonisch of je flessen kunt meenemen.","detail_hours_vending_no_site":"Openingstijden van de automaat ontbreken in OSM — controleer ter plaatse.","detail_hours_site_note":"🌐 Gevonden op de website:","detail_hours_website_hint_neutral":"Openingstijden ontbreken in OSM — check de website voor vertrek.","badge_vending_clean":"Verkoopautomaat","toast_country_loaded":"🗺️ {country}: +{n} punten","settings_points_loaded":"Geladen op kaart: {loaded} van {total}","toast_loading_region":"Laden van {region}…"},"fr":{"badge_takeaway_check":"⚠️ Vérifier à emporter","detail_takeaway_warn_title":"⚠️ Bar / brasserie — vérifier la vente à emporter","detail_takeaway_warn_body":"Ce lieu semble être un bar ou restaurant sur place. Vérifiez sur le site ou par téléphone la vente à emporter et la disponibilité des bouteilles.","detail_hours_vending_no_site":"Horaires du distributeur non précisés dans OSM — vérifiez sur place.","detail_hours_site_note":"🌐 Trouvé sur le site :","detail_hours_website_hint_neutral":"Horaires non précisés dans OSM — consultez le site avant de partir.","badge_vending_clean":"Distributeur automatique","toast_country_loaded":"🗺️ {country} : +{n} lieux","settings_points_loaded":"Chargés sur la carte : {loaded} sur {total}","toast_loading_region":"Chargement de {region}…"},"ru":{"badge_takeaway_check":"⚠️ Уточнить навынос","detail_takeaway_warn_title":"⚠️ Пивная / зал — уточняйте продажу навынос","detail_takeaway_warn_body":"Похоже, это заведение при производстве (паб/зал). Перед поездкой лучше проверить на сайте или по телефону, продают ли продукцию с собой и есть ли у них тара.","detail_hours_vending_no_site":"График работы автомата в OSM не указан — уточните на месте.","detail_hours_site_note":"🌐 Найдено на сайте:","detail_hours_website_hint_neutral":"Часы работы в OSM не указаны — лучше проверить на сайте перед выездом.","badge_vending_clean":"Торговый автомат","toast_country_loaded":"🗺️ {country}: +{n} точек","settings_points_loaded":"Загружено на карте: {loaded} из {total}","toast_loading_region":"Загружаем {region}…"},"uk":{"badge_takeaway_check":"⚠️ Уточнити навинос","detail_takeaway_warn_title":"⚠️ Пивна / зал — уточнюйте продаж навинос","detail_takeaway_warn_body":"Схоже, це заклад при виробництві (паб/зал). Перед поїздкою краще перевірити на сайті або телефоном, чи продають із собою та чи є тара.","detail_hours_vending_no_site":"Графік автомата в OSM не вказано — уточніть на місці.","detail_hours_site_note":"🌐 Знайдено на сайті:","detail_hours_website_hint_neutral":"Години роботи в OSM не вказано — перевірте на сайті перед поїздкою.","badge_vending_clean":"Торговий автомат","toast_country_loaded":"🗺️ {country}: +{n} точок","settings_points_loaded":"Завантажено на карті: {loaded} із {total}","toast_loading_region":"Завантажуємо {region}…"}};
+      const BUILTIN_REGIONS_I18N = {"en":{"de-nordwest":{"name":"Lower Saxony & Bremen","short":"Lower Saxony"},"de-nord":{"name":"Hamburg, Schleswig & Mecklenburg","short":"North DE"},"de-ost-berlin":{"name":"Berlin, Brandenburg & Saxony-Anhalt","short":"Berlin / East"},"de-sachsen-thueringen":{"name":"Saxony & Thuringia","short":"Saxony"},"de-hessen-mitte":{"name":"Hesse & Central Germany","short":"Hesse"},"de-rlp-saar":{"name":"Rhineland-Palatinate & Saarland","short":"RLP / Saar"},"de-bw-nord":{"name":"Baden-Württemberg (North)","short":"BW North"},"de-bw-sued":{"name":"Black Forest & Lake Constance","short":"Black Forest"},"de-bayern-nord":{"name":"Northern Bavaria (Franconia)","short":"Franconia"},"nl-west-randstad":{"name":"Holland, Utrecht & Zeeland","short":"Randstad"},"nl-nord":{"name":"Friesland, Groningen & Drenthe","short":"North NL"},"be-wallonia":{"name":"Wallonia","short":"Wallonia"},"lu-all":{"name":"Luxembourg","short":"Luxembourg"},"at-west":{"name":"Tyrol, Salzburg & Vorarlberg","short":"Tyrol / West AT"},"at-ost-wien":{"name":"Vienna, Lower & Upper Austria","short":"Vienna / East AT"},"at-sued":{"name":"Styria & Carinthia","short":"Styria"},"ch-west":{"name":"Bern, Basel & Western Switzerland","short":"West CH"},"ch-ost":{"name":"Zurich, Lucerne, East CH & Ticino","short":"East CH"}},"de":{"de-nordwest":{"name":"Niedersachsen & Bremen","short":"Niedersachsen"},"de-nord":{"name":"Hamburg, Schleswig-Holstein & MV","short":"Norddeutschland"},"de-ost-berlin":{"name":"Berlin, Brandenburg & Sachsen-Anhalt","short":"Berlin / Ost"},"de-sachsen-thueringen":{"name":"Sachsen & Thüringen","short":"Sachsen"},"de-hessen-mitte":{"name":"Hessen & Mitteldeutschland","short":"Hessen"},"de-rlp-saar":{"name":"Rheinland-Pfalz & Saarland","short":"RLP / Saar"},"de-bw-nord":{"name":"Baden-Württemberg (Nord)","short":"BW Nord"},"de-bw-sued":{"name":"Schwarzwald & Bodensee (BW Süd)","short":"Schwarzwald"},"de-bayern-nord":{"name":"Nordbayern (Franken)","short":"Franken"},"nl-west-randstad":{"name":"Holland, Utrecht & Zeeland","short":"Randstad"},"nl-nord":{"name":"Friesland, Groningen & Drenthe","short":"Nord-NL"},"be-wallonia":{"name":"Wallonien","short":"Wallonien"},"lu-all":{"name":"Luxemburg","short":"Luxemburg"},"at-west":{"name":"Tirol, Salzburg & Vorarlberg","short":"Tirol / West-AT"},"at-ost-wien":{"name":"Wien, Nieder- & Oberösterreich","short":"Wien / Ost-AT"},"at-sued":{"name":"Steiermark & Kärnten","short":"Steiermark"},"ch-west":{"name":"Bern, Basel & Westschweiz","short":"Westschweiz"},"ch-ost":{"name":"Zürich, Luzern, Ostschweiz & Tessin","short":"Ostschweiz"}},"nl":{"de-nordwest":{"name":"Nedersaksen & Bremen","short":"Nedersaksen"},"de-nord":{"name":"Hamburg, Sleeswijk & Mecklenburg","short":"Noord-DE"},"de-ost-berlin":{"name":"Berlijn, Brandenburg & Saksen-Anhalt","short":"Berlijn / Oost"},"de-sachsen-thueringen":{"name":"Saksen & Thüringen","short":"Saksen"},"de-hessen-mitte":{"name":"Hessen & Midden-Duitsland","short":"Hessen"},"de-rlp-saar":{"name":"Rijnland-Palts & Saarland","short":"RLP / Saar"},"de-bw-nord":{"name":"Baden-Württemberg (Noord)","short":"BW Noord"},"de-bw-sued":{"name":"Zwarte Woud & Bodenmeer","short":"Zwarte Woud"},"de-bayern-nord":{"name":"Noord-Beieren (Franken)","short":"Franken"},"nl-west-randstad":{"name":"Holland, Utrecht & Zeeland","short":"Randstad"},"nl-nord":{"name":"Friesland, Groningen & Drenthe","short":"Noord-NL"},"be-wallonia":{"name":"Wallonië","short":"Wallonië"},"lu-all":{"name":"Luxemburg","short":"Luxemburg"},"at-west":{"name":"Tirol, Salzburg & Vorarlberg","short":"Tirol"},"at-ost-wien":{"name":"Wenen, Neder- & Opper-Oostenrijk","short":"Wenen / Oost-AT"},"at-sued":{"name":"Stiermarken & Karinthië","short":"Stiermarken"},"ch-west":{"name":"Bern, Bazel & West-Zwitserland","short":"West-CH"},"ch-ost":{"name":"Zürich, Luzern, Oost-CH & Ticino","short":"Oost-CH"}},"fr":{"de-nordwest":{"name":"Basse-Saxe & Brême","short":"Basse-Saxe"},"de-nord":{"name":"Hambourg, Schleswig & Mecklembourg","short":"Nord DE"},"de-ost-berlin":{"name":"Berlin, Brandebourg & Saxe-Anhalt","short":"Berlin / Est"},"de-sachsen-thueringen":{"name":"Saxe & Thuringe","short":"Saxe"},"de-hessen-mitte":{"name":"Hesse & Allemagne centrale","short":"Hesse"},"de-rlp-saar":{"name":"Rhénanie-Palatinat & Sarre","short":"RLP / Sarre"},"de-bw-nord":{"name":"Bade-Wurtemberg (Nord)","short":"BW Nord"},"de-bw-sued":{"name":"Forêt-Noire & Lac de Constance","short":"Forêt-Noire"},"de-bayern-nord":{"name":"Bavière du Nord (Franconie)","short":"Franconie"},"nl-west-randstad":{"name":"Hollande, Utrecht & Zélande","short":"Randstad"},"nl-nord":{"name":"Frise, Groningue & Drenthe","short":"Nord NL"},"be-wallonia":{"name":"Wallonie","short":"Wallonie"},"lu-all":{"name":"Luxembourg","short":"Luxembourg"},"at-west":{"name":"Tyrol, Salzbourg & Vorarlberg","short":"Tyrol"},"at-ost-wien":{"name":"Vienne, Basse & Haute-Autriche","short":"Vienne"},"at-sued":{"name":"Styrie & Carinthie","short":"Styrie"},"ch-west":{"name":"Berne, Bâle & Suisse romande","short":"Suisse Ouest"},"ch-ost":{"name":"Zurich, Lucerne, Est & Tessin","short":"Suisse Est"}},"ru":{"de-nordwest":{"name":"Нижняя Саксония и Бремен","short":"Ниж. Саксония"},"de-nord":{"name":"Гамбург, Шлезвиг и Мекленбург","short":"Север DE"},"de-ost-berlin":{"name":"Берлин, Бранденбург и Саксония-Анхальт","short":"Берлин / Восток"},"de-sachsen-thueringen":{"name":"Саксония и Тюрингия","short":"Саксония"},"de-hessen-mitte":{"name":"Гессен и Центр Германии","short":"Гессен"},"de-rlp-saar":{"name":"Рейнланд-Пфальц и Саар","short":"RLP / Саар"},"de-bw-nord":{"name":"Баден-Вюртемберг (Север)","short":"BW Север"},"de-bw-sued":{"name":"Шварцвальд и Боденское озеро","short":"Шварцвальд"},"de-bayern-nord":{"name":"Северная Бавария (Франкония)","short":"Франкония"},"nl-west-randstad":{"name":"Голландия, Утрехт и Зеландия","short":"Рандстад"},"nl-nord":{"name":"Фрисландия, Гронинген и Дренте","short":"Север NL"},"be-wallonia":{"name":"Валлония","short":"Валлония"},"lu-all":{"name":"Люксембург","short":"Люксембург"},"at-west":{"name":"Тироль, Зальцбург и Форарльберг","short":"Тироль"},"at-ost-wien":{"name":"Вена, Нижняя и Верхняя Австрия","short":"Вена / Восток"},"at-sued":{"name":"Штирия и Каринтия","short":"Штирия"},"ch-west":{"name":"Берн, Базель и Запад Швейцарии","short":"Запад CH"},"ch-ost":{"name":"Цюрих, Люцерн, Восток и Тичино","short":"Восток CH"}},"uk":{"de-nordwest":{"name":"Нижня Саксонія та Бремен","short":"Ниж. Саксонія"},"de-nord":{"name":"Гамбург, Шлезвіг і Мекленбург","short":"Північ DE"},"de-ost-berlin":{"name":"Берлін, Бранденбург і Саксонія-Ангальт","short":"Берлін / Схід"},"de-sachsen-thueringen":{"name":"Саксонія та Тюрингія","short":"Саксонія"},"de-hessen-mitte":{"name":"Гессен і Центр Німеччини","short":"Гессен"},"de-rlp-saar":{"name":"Рейнланд-Пфальц і Саар","short":"RLP / Саар"},"de-bw-nord":{"name":"Баден-Вюртемберг (Північ)","short":"BW Північ"},"de-bw-sued":{"name":"Шварцвальд і Боденське озеро","short":"Шварцвальд"},"de-bayern-nord":{"name":"Північна Баварія (Франконія)","short":"Франконія"},"nl-west-randstad":{"name":"Голландія, Утрехт і Зеландія","short":"Рандстад"},"nl-nord":{"name":"Фрисландія, Гронінген і Дренте","short":"Північ NL"},"be-wallonia":{"name":"Валлонія","short":"Валлонія"},"lu-all":{"name":"Люксембург","short":"Люксембург"},"at-west":{"name":"Тіроль, Зальцбург і Форарльберг","short":"Тіроль"},"at-ost-wien":{"name":"Відень, Нижня та Верхня Австрія","short":"Відень / Схід"},"at-sued":{"name":"Штирія та Каринтія","short":"Штирія"},"ch-west":{"name":"Берн, Базель і Захід Швейцарії","short":"Захід CH"},"ch-ost":{"name":"Цюрих, Люцерн, Схід і Тічино","short":"Схід CH"}}};
 
       function t(key, vars) {
         let str = (currentDict.ui && currentDict.ui[key] !== undefined)
@@ -2534,6 +2536,15 @@
       let allPoints = [];
       let filteredPoints = [];
       let updatedAtStr = "";
+
+      let shardedMode = false;
+      let indexCountries = [];
+      let indexRegions = [];
+      let totalCatalogPoints = 0;
+      let loadedCountries = new Set();
+      let loadingCountries = {};
+      let loadedPointIds = new Set();
+      let dataCacheBust = Math.floor(Date.now() / 60000);
 
       let dataLoaded = false;
       let activeTab = "map";
@@ -2824,8 +2835,12 @@
         return allPoints.filter(function (p) { return favorites.has(p.id); });
       }
 
+      function allShardsLoaded() {
+        return !shardedMode || loadedCountries.size >= indexCountries.length;
+      }
+
       function updateFavBadge() {
-        const count = dataLoaded ? getActiveFavoritePoints().length : 0;
+        const count = !dataLoaded ? 0 : (allShardsLoaded() ? getActiveFavoritePoints().length : favorites.size);
         favNavBadge.textContent = count > 99 ? "99+" : String(count);
         favNavBadge.classList.toggle("visible", count > 0);
       }
@@ -2892,10 +2907,13 @@
 
       function getRegionMeta(rid) {
         const cur = currentDict.regions && currentDict.regions[rid];
+        const biCur = BUILTIN_REGIONS_I18N[currentLang] && BUILTIN_REGIONS_I18N[currentLang][rid];
         const fb = EN_FALLBACK.regions && EN_FALLBACK.regions[rid];
-        const name = (cur && cur.name) || (fb && fb.name) || humanizeRegionId(rid);
-        const shortName = (cur && cur.short) || (fb && fb.short) || name;
-        const country = REGION_COUNTRY_FALLBACK[rid] || String(rid || "").split("-")[0].toUpperCase();
+        const biEn = BUILTIN_REGIONS_I18N.en && BUILTIN_REGIONS_I18N.en[rid];
+        const idxReg = indexRegions.find(function (r) { return r.id === rid; });
+        const name = (cur && cur.name) || (biCur && biCur.name) || (fb && fb.name) || (biEn && biEn.name) || humanizeRegionId(rid);
+        const shortName = (cur && cur.short) || (biCur && biCur.short) || (fb && fb.short) || (biEn && biEn.short) || name;
+        const country = (idxReg && idxReg.country) || REGION_COUNTRY_FALLBACK[rid] || String(rid || "").split("-")[0].toUpperCase();
         return { name: name, short: shortName, country: country };
       }
 
@@ -3728,7 +3746,22 @@
         }).join("");
       }
 
+      let favShardSyncPending = false;
       function renderFavoritesTab() {
+        if (shardedMode && favorites.size > 0 && !allShardsLoaded() && !favShardSyncPending) {
+          let hasUnloadedFav = false;
+          favorites.forEach(function (fid) {
+            if (!loadedPointIds.has(fid)) hasUnloadedFav = true;
+          });
+          if (hasUnloadedFav) {
+            favShardSyncPending = true;
+            ensureAllCountriesLoaded().then(function () {
+              favShardSyncPending = false;
+              updateFavBadge();
+              if (activeTab === "favorites") renderFavoritesTab();
+            });
+          }
+        }
         const favPoints = allPoints.filter(function (p) { return favorites.has(p.id); });
         showFavsOnMapBtn.style.display = favPoints.length > 0 ? "inline-flex" : "none";
 
@@ -3785,9 +3818,13 @@
         if (!dataLoaded) {
           settingsDbSummary.textContent = t("loading_data");
         } else {
-          const dbLine = t("settings_points_count", { n: allPoints.length });
+          const totalN = (shardedMode && totalCatalogPoints > 0) ? totalCatalogPoints : allPoints.length;
+          const dbLine = t("settings_points_count", { n: totalN });
           const datePart = listUpdatedLabel.textContent ? (" • " + listUpdatedLabel.textContent) : "";
-          settingsDbSummary.textContent = dbLine + datePart;
+          const loadedPart = (shardedMode && !allShardsLoaded())
+            ? (" (" + t("settings_points_loaded", { loaded: allPoints.length, total: totalN }) + ")")
+            : "";
+          settingsDbSummary.textContent = dbLine + datePart + loadedPart;
         }
       }
 
@@ -3799,14 +3836,23 @@
       function renderRegionOptionsList(filterText) {
         const counts = {};
         const regionCountry = {};
-        allPoints.forEach(function (p) {
-          const rid = p.region_id || "other";
-          counts[rid] = (counts[rid] || 0) + 1;
-          if (!regionCountry[rid]) {
-            regionCountry[rid] = p.country || getRegionMeta(rid).country || "";
-          }
-        });
+        if (shardedMode && indexRegions.length > 0) {
+          indexRegions.forEach(function (r) {
+            if (!r || !r.id) return;
+            counts[r.id] = typeof r.active === "number" ? r.active : 0;
+            regionCountry[r.id] = r.country || getRegionMeta(r.id).country || "";
+          });
+        } else {
+          allPoints.forEach(function (p) {
+            const rid = p.region_id || "other";
+            counts[rid] = (counts[rid] || 0) + 1;
+            if (!regionCountry[rid]) {
+              regionCountry[rid] = p.country || getRegionMeta(rid).country || "";
+            }
+          });
+        }
 
+        const totalForAll = (shardedMode && totalCatalogPoints > 0) ? totalCatalogPoints : allPoints.length;
         const allIds = Object.keys(counts).sort();
         const q = (filterText || "").trim().toLowerCase();
         regionSearchInput.style.display = allIds.length > 6 ? "block" : "none";
@@ -3816,7 +3862,7 @@
           html +=
             '<button class="option-row ' + (activeRegion === "all" ? "selected" : "") + '" data-reg="all" type="button">' +
               "<span>" + escapeHtml(t("region_all")) + "</span>" +
-              '<span class="option-count">' + allPoints.length + "</span>" +
+              '<span class="option-count">' + totalForAll + "</span>" +
             "</button>";
         }
 
@@ -4309,6 +4355,16 @@
 
             map.flyTo([userLocation.lat, userLocation.lon], 12, { duration: 0.9 });
             showToast(t("toast_gps_ok"));
+            if (shardedMode) {
+              const gpsCountries = getCountriesNearLatLon(userLocation.lat, userLocation.lon, 0.45, "");
+              const missingGps = gpsCountries.filter(function (cc) { return !loadedCountries.has(cc); });
+              if (missingGps.length > 0) {
+                ensureCountriesLoaded(missingGps, true).then(function () {
+                  applyFilters(false);
+                });
+                return;
+              }
+            }
             if (activeRadiusKm > 0) applyFilters(false);
             else if (mapSubView === "list") renderList();
           },
@@ -4354,24 +4410,36 @@
           }).addTo(map);
         }
 
-        applyFilters(false);
+        const finishSelectPlace = function () {
+          applyFilters(false);
 
-        const nearby = filteredPoints.filter(function (p) {
-          return haversineKm(place.lat, place.lon, p.lat, p.lon) <= 20;
-        });
+          const nearby = filteredPoints.filter(function (p) {
+            return haversineKm(place.lat, place.lon, p.lat, p.lon) <= 20;
+          });
 
-        if (mapSubView === "map") {
-          map.flyTo([place.lat, place.lon], nearby.length > 0 ? 11 : 10, { duration: 0.75 });
-        } else {
-          map.setView([place.lat, place.lon], 11, { animate: false });
-          renderList();
+          if (mapSubView === "map") {
+            map.flyTo([place.lat, place.lon], nearby.length > 0 ? 11 : 10, { duration: 0.75 });
+          } else {
+            map.setView([place.lat, place.lon], 11, { animate: false });
+            renderList();
+          }
+
+          if (nearby.length > 0) {
+            showToast(t("toast_place_nearby", { place: place.shortName, n: nearby.length }));
+          } else {
+            showToast(t("toast_place_far", { place: place.shortName }));
+          }
+        };
+
+        if (shardedMode) {
+          const needed = getCountriesNearLatLon(place.lat, place.lon, 0.45, place.countrycode);
+          const missing = needed.filter(function (cc) { return !loadedCountries.has(cc); });
+          if (missing.length > 0) {
+            ensureCountriesLoaded(missing, true).then(finishSelectPlace);
+            return;
+          }
         }
-
-        if (nearby.length > 0) {
-          showToast(t("toast_place_nearby", { place: place.shortName, n: nearby.length }));
-        } else {
-          showToast(t("toast_place_far", { place: place.shortName }));
-        }
+        finishSelectPlace();
       }
 
       const CYR_CITY_EXONYMS = {
@@ -4444,7 +4512,10 @@
       }
 
       function getActiveCountrySet() {
-        const set = new Set(["DE", "NL", "BE"]);
+        const set = new Set(["DE", "NL", "BE", "LU", "AT", "CH"]);
+        for (let i = 0; i < indexCountries.length; i++) {
+          if (indexCountries[i].code) set.add(String(indexCountries[i].code).toUpperCase());
+        }
         for (let i = 0; i < allPoints.length; i++) {
           if (allPoints[i].country) set.add(String(allPoints[i].country).toUpperCase());
         }
@@ -4707,10 +4778,22 @@
       regionOptionsList.addEventListener("click", function (e) {
         const btn = e.target.closest("[data-reg]");
         if (!btn) return;
-        activeRegion = btn.getAttribute("data-reg");
+        const regId = btn.getAttribute("data-reg");
+        activeRegion = regId;
         onlyFavoritesOnMap = false;
         favFocusBanner = false;
         closeAllSheets();
+
+        if (shardedMode && regId !== "all") {
+          const cc = getRegionMeta(regId).country;
+          if (cc && !loadedCountries.has(cc)) {
+            showToast(t("toast_loading_region", { region: getRegionShortName(regId) }));
+            ensureCountriesLoaded([cc], true).then(function () {
+              applyFilters(true);
+            });
+            return;
+          }
+        }
         applyFilters(true);
       });
 
@@ -4955,6 +5038,13 @@
       }
 
       let deepLinkHandled = false;
+      function openDeepLinkedPoint(found) {
+        mapSubView = "map";
+        setMainTab("map");
+        map.setView([found.lat, found.lon], 14, { animate: false });
+        openDetailSheet(found);
+      }
+
       function handleDeepLinkPoint() {
         if (deepLinkHandled) return;
         deepLinkHandled = true;
@@ -4963,14 +5053,20 @@
           const pid = params.get("point");
           if (!pid) return;
           const found = allPoints.find(function (x) { return x.id === pid; });
-          if (!found) {
-            showToast(t("toast_point_not_found"));
+          if (found) {
+            openDeepLinkedPoint(found);
             return;
           }
-          mapSubView = "map";
-          setMainTab("map");
-          map.setView([found.lat, found.lon], 14, { animate: false });
-          openDetailSheet(found);
+          if (shardedMode && !allShardsLoaded()) {
+            ensureAllCountriesLoaded().then(function () {
+              applyFilters(false);
+              const foundAfter = allPoints.find(function (x) { return x.id === pid; });
+              if (foundAfter) openDeepLinkedPoint(foundAfter);
+              else showToast(t("toast_point_not_found"));
+            });
+            return;
+          }
+          showToast(t("toast_point_not_found"));
         } catch (e) {}
       }
 
@@ -5038,46 +5134,198 @@
           });
       });
 
-      // ================= LOAD & REFRESH DATA =================
-      function loadAllPoints(isManualRefresh) {
-        const sp = loader.querySelector(".spinner");
-        if (!isManualRefresh) {
-          loader.classList.remove("hidden");
-          if (sp) sp.style.display = "block";
-          loaderText.textContent = t("loading_data");
-        } else {
-          showToast(t("toast_refreshing"));
-        }
-
+      // ================= SHARDED DATA LOADER & LAZY VIEWPORT LOADING =================
+      function fetchJsonWithTimeout(url, timeoutMs) {
         const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-        const timerId = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
-        const cacheBust = isManualRefresh ? Date.now() : Math.floor(Date.now() / 60000);
-
-        fetch(DATA_URL + "?v=" + cacheBust, ctrl ? { signal: ctrl.signal, cache: "no-cache" } : { cache: "no-cache" })
+        const timerId = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 20000) : null;
+        return fetch(url, ctrl ? { signal: ctrl.signal, cache: "no-cache" } : { cache: "no-cache" })
           .then(function (resp) {
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             return resp.json();
           })
+          .finally(function () {
+            if (timerId) clearTimeout(timerId);
+          });
+      }
+
+      function bboxesIntersect(a, b) {
+        return !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
+      }
+
+      function getCountriesInBounds(bounds, padRatio) {
+        if (!indexCountries.length || !bounds) return [];
+        const b = padRatio ? bounds.pad(padRatio) : bounds;
+        const viewBox = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()];
+        const res = [];
+        for (let i = 0; i < indexCountries.length; i++) {
+          const c = indexCountries[i];
+          if (c.bbox && c.bbox.length === 4 && bboxesIntersect(viewBox, c.bbox)) {
+            res.push(c.code);
+          }
+        }
+        return res;
+      }
+
+      function getCountriesNearLatLon(lat, lon, radiusDeg, preferredCc) {
+        const set = new Set();
+        const pref = String(preferredCc || "").toUpperCase();
+        if (pref && indexCountries.some(function (c) { return c.code === pref; })) {
+          set.add(pref);
+        }
+        const ptBox = [lat - radiusDeg, lon - radiusDeg, lat + radiusDeg, lon + radiusDeg];
+        for (let i = 0; i < indexCountries.length; i++) {
+          const c = indexCountries[i];
+          if (c.bbox && c.bbox.length === 4 && bboxesIntersect(ptBox, c.bbox)) {
+            set.add(c.code);
+          }
+        }
+        return Array.from(set);
+      }
+
+      function ingestPointsBatch(pts) {
+        let added = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          if (!p || typeof p.lat !== "number" || typeof p.lon !== "number") continue;
+          if (loadedPointIds.has(p.id)) continue;
+          loadedPointIds.add(p.id);
+          p._searchBlob = buildSearchBlob(p);
+          p._searchBlobLang = currentLang;
+          allPoints.push(p);
+          added++;
+        }
+        return added;
+      }
+
+      function loadCountryShard(cc) {
+        const code = String(cc || "").toUpperCase();
+        if (!code || loadedCountries.has(code)) return Promise.resolve(0);
+        if (loadingCountries[code]) return loadingCountries[code];
+
+        const meta = indexCountries.find(function (c) { return c.code === code; });
+        if (!meta || !meta.file) return Promise.resolve(0);
+
+        const reqUrl = "./" + meta.file.replace(/^\.?\//, "") + "?v=" + dataCacheBust;
+        const prom = fetchJsonWithTimeout(reqUrl, 20000)
+          .then(function (payload) {
+            const pts = Array.isArray(payload) ? payload : (payload.points || []);
+            const added = ingestPointsBatch(pts);
+            loadedCountries.add(code);
+            return added;
+          })
+          .catch(function (err) {
+            if (typeof console !== "undefined" && console.warn) {
+              console.warn("RootFaro country shard load failed:", code, err);
+            }
+            return 0;
+          })
+          .finally(function () {
+            delete loadingCountries[code];
+          });
+
+        loadingCountries[code] = prom;
+        return prom;
+      }
+
+      function ensureCountriesLoaded(codes, silent) {
+        const unique = [];
+        (codes || []).forEach(function (c) {
+          const up = String(c || "").toUpperCase();
+          if (up && !loadedCountries.has(up) && unique.indexOf(up) === -1) {
+            unique.push(up);
+          }
+        });
+        if (unique.length === 0) return Promise.resolve(0);
+
+        return Promise.all(unique.map(function (code) {
+          return loadCountryShard(code).then(function (added) {
+            return { code: code, added: added };
+          });
+        })).then(function (results) {
+          let totalAdded = 0;
+          const newlyLoaded = [];
+          results.forEach(function (r) {
+            if (r.added > 0) {
+              totalAdded += r.added;
+              newlyLoaded.push(r);
+            }
+          });
+          if (totalAdded > 0) {
+            updateFavBadge();
+            if (!silent && newlyLoaded.length === 1) {
+              showToast(t("toast_country_loaded", {
+                country: getCountryName(newlyLoaded[0].code),
+                n: newlyLoaded[0].added
+              }));
+            }
+          }
+          return totalAdded;
+        });
+      }
+
+      function ensureAllCountriesLoaded() {
+        return ensureCountriesLoaded(indexCountries.map(function (c) { return c.code; }), true);
+      }
+
+      let moveEndShardTimer = null;
+      map.on("moveend", function () {
+        if (!shardedMode || !dataLoaded || allShardsLoaded()) return;
+        clearTimeout(moveEndShardTimer);
+        moveEndShardTimer = setTimeout(function () {
+          const visibleCodes = getCountriesInBounds(map.getBounds(), 0.12);
+          const missing = visibleCodes.filter(function (cc) { return !loadedCountries.has(cc); });
+          if (missing.length === 0) return;
+          ensureCountriesLoaded(missing, false).then(function (added) {
+            if (added > 0) {
+              applyFilters(false);
+              if (activeTab === "products") renderProductsTab();
+              if (activeTab === "favorites") renderFavoritesTab();
+              if (activeSheetId === "settingsSheet") renderSettingsSheetContent();
+            }
+          });
+        }, 280);
+      });
+
+      function updateDateBadgeFromString(isoStr) {
+        if (!isoStr) return;
+        const d = new Date(isoStr);
+        if (!isNaN(d.getTime())) {
+          listUpdatedLabel.textContent = t("db_updated", {
+            date: d.toLocaleDateString(currentDict.locale || "en-GB")
+          });
+        }
+      }
+
+      function showLoadError(err, isManualRefresh) {
+        const sp = loader.querySelector(".spinner");
+        const errMsg = (err && err.name === "AbortError") ? t("err_timeout") : (err && err.message ? err.message : t("err_network"));
+        if (isManualRefresh && dataLoaded) {
+          showToast(t("toast_refresh_err", { err: errMsg }));
+          return;
+        }
+        loaderText.innerHTML =
+          "<strong>" + escapeHtml(t("err_load_title")) + "</strong><br/><br/>" +
+          t("err_load_body") + "<br/>" +
+          "<span style='font-size:12px;color:#6B7A6F;'>(" + escapeHtml(errMsg) + ")</span><br/><br/>" +
+          "<button id='retryLoadBtn' class='btn-primary' type='button' style='padding:10px 18px;font-size:14px;'>" + escapeHtml(t("btn_retry_load")) + "</button>";
+        if (sp) sp.style.display = "none";
+        const retryBtn = document.getElementById("retryLoadBtn");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", function () { loadAllPoints(false); });
+        }
+      }
+
+      function loadLegacyAllPoints(isManualRefresh) {
+        shardedMode = false;
+        return fetchJsonWithTimeout(DATA_URL + "?v=" + dataCacheBust, 20000)
           .then(function (payload) {
             const pts = Array.isArray(payload) ? payload : (payload.points || []);
             updatedAtStr = payload.updated_at || "";
-
-            allPoints = pts
-              .filter(function (p) { return p && typeof p.lat === "number" && typeof p.lon === "number"; })
-              .map(function (p) {
-                p._searchBlob = buildSearchBlob(p);
-                p._searchBlobLang = currentLang;
-                return p;
-              });
-
-            if (updatedAtStr) {
-              const d = new Date(updatedAtStr);
-              if (!isNaN(d.getTime())) {
-                listUpdatedLabel.textContent = t("db_updated", {
-                  date: d.toLocaleDateString(currentDict.locale || "en-GB")
-                });
-              }
-            }
+            allPoints = [];
+            loadedPointIds.clear();
+            ingestPointsBatch(pts);
+            totalCatalogPoints = allPoints.length;
+            updateDateBadgeFromString(updatedAtStr);
 
             dataLoaded = true;
             updateFavBadge();
@@ -5090,26 +5338,83 @@
             if (isManualRefresh) {
               showToast(t("toast_refreshed", { n: allPoints.length }));
             }
+          });
+      }
+
+      function loadAllPoints(isManualRefresh) {
+        const sp = loader.querySelector(".spinner");
+        if (!isManualRefresh) {
+          loader.classList.remove("hidden");
+          if (sp) sp.style.display = "block";
+          loaderText.textContent = t("loading_data");
+        } else {
+          showToast(t("toast_refreshing"));
+        }
+
+        dataCacheBust = isManualRefresh ? Date.now() : Math.floor(Date.now() / 60000);
+
+        fetchJsonWithTimeout(INDEX_URL + "?v=" + dataCacheBust, 12000)
+          .then(function (idx) {
+            if (!idx || !Array.isArray(idx.countries) || idx.countries.length === 0) {
+              return loadLegacyAllPoints(isManualRefresh);
+            }
+
+            shardedMode = true;
+            indexCountries = idx.countries;
+            indexRegions = Array.isArray(idx.regions) ? idx.regions : [];
+            totalCatalogPoints = typeof idx.total_unique_points === "number" ? idx.total_unique_points : 0;
+            updatedAtStr = idx.updated_at || "";
+            updateDateBadgeFromString(updatedAtStr);
+
+            const prevLoaded = isManualRefresh ? Array.from(loadedCountries) : [];
+            allPoints = [];
+            loadedPointIds.clear();
+            loadedCountries.clear();
+            loadingCountries = {};
+
+            const initialSet = new Set(prevLoaded);
+            getCountriesInBounds(map.getBounds(), 0.1).forEach(function (cc) { initialSet.add(cc); });
+            if (activeRegion !== "all") {
+              const rcc = getRegionMeta(activeRegion).country;
+              if (rcc) initialSet.add(rcc);
+            }
+            if (initialSet.size === 0 && indexCountries.length > 0) {
+              // Pick nearest country to map center
+              const center = map.getCenter();
+              let bestCc = indexCountries[0].code;
+              let bestDist = Infinity;
+              indexCountries.forEach(function (c) {
+                if (!c.bbox || c.bbox.length < 4) return;
+                const cLat = (c.bbox[0] + c.bbox[2]) / 2;
+                const cLon = (c.bbox[1] + c.bbox[3]) / 2;
+                const d = haversineKm(center.lat, center.lng, cLat, cLon);
+                if (d < bestDist) { bestDist = d; bestCc = c.code; }
+              });
+              initialSet.add(bestCc);
+            }
+
+            return ensureCountriesLoaded(Array.from(initialSet), true).then(function () {
+              if (allPoints.length === 0) {
+                return loadLegacyAllPoints(isManualRefresh);
+              }
+              dataLoaded = true;
+              updateFavBadge();
+              applyFilters(false);
+              if (activeTab === "products") renderProductsTab();
+              if (activeTab === "favorites") renderFavoritesTab();
+              if (activeSheetId === "settingsSheet") renderSettingsSheetContent();
+              loader.classList.add("hidden");
+              if (!isManualRefresh) handleDeepLinkPoint();
+              if (isManualRefresh) {
+                showToast(t("toast_refreshed", { n: totalCatalogPoints || allPoints.length }));
+              }
+            });
+          })
+          .catch(function () {
+            return loadLegacyAllPoints(isManualRefresh);
           })
           .catch(function (err) {
-            const errMsg = (err && err.name === "AbortError") ? t("err_timeout") : (err && err.message ? err.message : t("err_network"));
-            if (isManualRefresh && dataLoaded) {
-              showToast(t("toast_refresh_err", { err: errMsg }));
-              return;
-            }
-            loaderText.innerHTML =
-              "<strong>" + escapeHtml(t("err_load_title")) + "</strong><br/><br/>" +
-              t("err_load_body") + "<br/>" +
-              "<span style='font-size:12px;color:#6B7A6F;'>(" + escapeHtml(errMsg) + ")</span><br/><br/>" +
-              "<button id='retryLoadBtn' class='btn-primary' type='button' style='padding:10px 18px;font-size:14px;'>" + escapeHtml(t("btn_retry_load")) + "</button>";
-            if (sp) sp.style.display = "none";
-            const retryBtn = document.getElementById("retryLoadBtn");
-            if (retryBtn) {
-              retryBtn.addEventListener("click", function () { loadAllPoints(false); });
-            }
-          })
-          .finally(function () {
-            if (timerId) clearTimeout(timerId);
+            showLoadError(err, isManualRefresh);
           });
       }
 

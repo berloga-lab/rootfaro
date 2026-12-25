@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v2.6)
+RootFaro OSM Data Scraper & Quality Pipeline (v2.7)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -34,6 +34,7 @@ DATA_DIR = ROOT_DIR / "data"
 AUTO_DIR = DATA_DIR / "auto"
 MERGED_DIR = DATA_DIR / "merged"
 QUARANTINE_DIR = DATA_DIR / "quarantine"
+COUNTRIES_DIR = DATA_DIR / "countries"
 MANUAL_POINTS_FILE = DATA_DIR / "manual" / "points.json"
 MANUAL_EXCLUDE_FILE = DATA_DIR / "manual" / "exclude.json"
 ALL_POINTS_FILE = DATA_DIR / "all_points.json"
@@ -47,7 +48,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.6 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/2.7 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -1321,6 +1322,7 @@ def rebuild_global_outputs(
             "id": rid,
             "name": r["name"],
             "country": r["country"],
+            "bbox": r["bbox"],
             "active": len(pts),
             "farm_shop": farm_cnt,
             "producer": prod_cnt,
@@ -1343,11 +1345,61 @@ def rebuild_global_outputs(
         compact=True,
     )
 
+    # Write per-country shards (data/countries/<cc>.json) for scalable lazy-loading
+    points_by_country: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for p in unique_all:
+        cc = str(p.get("country") or "").upper()
+        if cc:
+            points_by_country[cc].append(p)
+
+    region_bboxes_by_country: dict[str, list[list[float]]] = defaultdict(list)
+    for rs in region_summaries:
+        cc = str(rs.get("country") or "").upper()
+        if cc and rs.get("bbox"):
+            region_bboxes_by_country[cc].append(rs["bbox"])
+
+    country_summaries: list[dict[str, Any]] = []
+    COUNTRIES_DIR.mkdir(parents=True, exist_ok=True)
+    for cc in sorted(points_by_country.keys()):
+        c_pts = points_by_country[cc]
+        cc_low = cc.lower()
+        rel_file = f"data/countries/{cc_low}.json"
+        write_json(
+            COUNTRIES_DIR / f"{cc_low}.json",
+            {
+                "updated_at": updated_at,
+                "country": cc,
+                "count": len(c_pts),
+                "points": c_pts,
+            },
+            compact=True,
+        )
+
+        # Country bbox = union of its region bboxes and actual points
+        s_vals = [b[0] for b in region_bboxes_by_country.get(cc, [])] + [float(p["lat"]) for p in c_pts]
+        w_vals = [b[1] for b in region_bboxes_by_country.get(cc, [])] + [float(p["lon"]) for p in c_pts]
+        n_vals = [b[2] for b in region_bboxes_by_country.get(cc, [])] + [float(p["lat"]) for p in c_pts]
+        e_vals = [b[3] for b in region_bboxes_by_country.get(cc, [])] + [float(p["lon"]) for p in c_pts]
+        c_bbox = [
+            round(min(s_vals), 4),
+            round(min(w_vals), 4),
+            round(max(n_vals), 4),
+            round(max(e_vals), 4),
+        ]
+        country_summaries.append({
+            "code": cc,
+            "count": len(c_pts),
+            "file": rel_file,
+            "bbox": c_bbox,
+        })
+
     write_json(
         INDEX_FILE,
         {
             "updated_at": updated_at,
+            "sharded": True,
             "total_unique_points": len(unique_all),
+            "countries": country_summaries,
             "regions": region_summaries,
         },
         compact=False,
@@ -1383,7 +1435,7 @@ def rebuild_global_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.6")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.7")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")
