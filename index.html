@@ -2,10 +2,15 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1B5E20" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="RootFaro" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="RootFaro — карта фермерских лавок, автоматов 24/7 и локальных производителей в Европе. Discover local. Buy directly." />
+  <meta property="og:title" content="RootFaro — Discover local. Buy directly." />
+  <meta property="og:description" content="Находите ближайшие фермерские лавки, молокоматы, автоматы с яйцами и локальных производителей напрямую." />
+  <meta property="og:type" content="website" />
   <title>RootFaro — Discover local. Buy directly.</title>
 
   <!-- Inline SVG Favicon -->
@@ -175,7 +180,13 @@
       font-family: inherit;
     }
 
-    .search-input::placeholder { color: #839187; }
+    .search-input::placeholder { color: #6B7A6F; }
+
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
 
     .search-clear {
       position: absolute;
@@ -194,6 +205,93 @@
     }
 
     .search-clear.visible { display: flex; }
+
+    /* Photon Geocoder Suggestions Dropdown */
+    .search-suggest-box {
+      pointer-events: auto;
+      display: none;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(27, 94, 32, 0.16);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      max-height: 270px;
+      overflow-y: auto;
+    }
+
+    .search-suggest-box.open {
+      display: flex;
+    }
+
+    .suggest-header {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      padding: 8px 12px 4px;
+      background: var(--bg-cream);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .suggest-item {
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: inherit;
+      border-bottom: 1px solid #F1EFE8;
+      color: var(--text-main);
+    }
+
+    .suggest-item:last-child { border-bottom: none; }
+    .suggest-item:active { background: var(--green-soft); }
+
+    .suggest-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+    .suggest-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .suggest-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .suggest-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     /* Compact 4-button filter row (fits cleanly without horizontal scroll) */
     .filter-bar-row {
@@ -828,8 +926,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 26px;
+      width: 38px;
+      height: 28px;
       border-radius: 999px;
       transition: background 0.16s ease;
     }
@@ -841,16 +939,16 @@
     .nav-tab-label {
       font-size: 11.5px;
       font-weight: 700;
-      line-height: 1;
+      line-height: 1.15;
     }
 
     .nav-tab-badge {
       position: absolute;
       top: -3px;
-      right: -6px;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 4px;
+      right: -7px;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 5px;
       border-radius: 999px;
       background: var(--rose-main);
       color: #FFFFFF;
@@ -896,7 +994,17 @@
 
     .rf-pin-farm { background: var(--green-main); }
     .rf-pin-247 { background: var(--amber-main); }
+    .rf-pin-vending { background: #0F766E; }
     .rf-pin-craft { background: var(--craft-main); }
+
+    .search-anchor-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--green-dark);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 6px rgba(46, 125, 50, 0.28);
+    }
 
     .rf-pin-dot24 {
       position: absolute;
@@ -1011,13 +1119,110 @@
       background: var(--surface);
       border-radius: 24px 24px 0 0;
       box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.22);
-      max-height: 85dvh;
+      max-height: 90dvh;
       max-width: 640px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       transform: translateY(106%);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .prod-tag-inferred {
+      font-size: 12px;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px dashed #BDB8AA;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .inferred-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 8px 0 5px;
+    }
+
+    .quality-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .quality-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .quality-chip.ok {
+      background: var(--green-soft);
+      border-color: #A7F3D0;
+      color: var(--green-dark);
+    }
+
+    .quality-score-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .q-high { background: #DCFCE7; color: #166534; }
+    .q-mid { background: #FEF3C7; color: #92400E; }
+    .q-low { background: #F3F4F6; color: #4B5563; }
+
+    .badge-vending { background: #CCFBF1; color: #115E59; }
+
+    .region-search-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+      outline: none;
+      margin-bottom: 4px;
+    }
+
+    .region-country-hdr {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin: 6px 2px 2px;
+    }
+
+    .refresh-inline-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+    }
+
+    @media (max-width: 340px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .f-btn { font-size: 11.5px; padding: 7px 6px; }
     }
 
     .bottom-sheet.open {
@@ -1087,7 +1292,7 @@
     }
 
     .sheet-body {
-      padding: 14px 16px 18px;
+      padding: 14px 16px calc(18px + var(--safe-bottom));
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       display: flex;
@@ -1563,12 +1768,15 @@
       </div>
 
       <div class="search-input-wrap">
-        <input id="searchInput" class="search-input" type="search" placeholder="Яйца, молоко, город или индекс…" autocomplete="off" />
+        <input id="searchInput" class="search-input" type="search" inputmode="search" placeholder="Яйца, молоко, город или индекс…" autocomplete="off" />
         <button id="searchClear" class="search-clear" type="button" aria-label="Очистить поиск">
           <svg class="icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
     </div>
+
+    <!-- Geocoded City / Postcode Suggestions -->
+    <div id="searchSuggestBox" class="search-suggest-box" role="listbox" aria-label="Подсказки городов и адресов"></div>
 
     <!-- Clean 4-button Filter Row -->
     <div class="filter-bar-row">
@@ -1633,7 +1841,10 @@
             <span>GPS</span>
           </button>
         </div>
-        <span id="listUpdatedLabel"></span>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <span id="listUpdatedLabel"></span>
+          <button id="listRefreshBtn" class="refresh-inline-btn" type="button" title="Обновить базу">↻</button>
+        </div>
       </div>
       <div id="listContainer"></div>
       <button id="loadMoreBtn" class="load-more-btn" type="button" style="display:none;">Показать ещё</button>
@@ -1663,10 +1874,13 @@
       <div class="page-header-inner">
         <div class="page-title-row">
           <h1 class="page-title">Мои места</h1>
-          <button id="showFavsOnMapBtn" class="page-action-btn" type="button" style="display:none;">
-            <svg class="icon" style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
-            <span>На карте</span>
-          </button>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button id="favRefreshBtn" class="refresh-inline-btn" type="button" title="Обновить базу">↻ База</button>
+            <button id="showFavsOnMapBtn" class="page-action-btn" type="button" style="display:none;">
+              <svg class="icon" style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
+              <span>На карте</span>
+            </button>
+          </div>
         </div>
         <p class="page-subtitle">Любимые фермы, автоматы и личные заметки к ним.</p>
       </div>
@@ -1719,6 +1933,7 @@
       </button>
     </div>
     <div class="sheet-body">
+      <input id="regionSearchInput" class="region-search-input" type="search" placeholder="Поиск страны или региона…" style="display:none;" autocomplete="off" />
       <div id="regionOptionsList" class="option-list"></div>
     </div>
   </div>
@@ -1769,7 +1984,7 @@
         <div id="filterTypeGroup" class="pill-group">
           <button class="pill-opt" data-type="all" type="button">Все</button>
           <button class="pill-opt" data-type="farm_shop" type="button">🌿 Фермы и лавки</button>
-          <button class="pill-opt" data-type="vending_247" type="button">🕒 Автоматы 24/7</button>
+          <button class="pill-opt" data-type="vending_247" type="button">🏪 Автоматы</button>
           <button class="pill-opt" data-type="producer" type="button">🍷 Производители</button>
         </div>
       </div>
@@ -1878,6 +2093,16 @@
       const HEART_FILLED_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
       const LEAF_PIN_SVG = '<svg style="width:13px;height:13px;" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>';
       const CRAFT_PIN_SVG = '<svg style="width:13px;height:13px;" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v2h1v4.5A5.5 5.5 0 0 0 11 13.7V20H8v2h8v-2h-3v-6.3a5.5 5.5 0 0 0 3-5.2V4h1V2H7z"/></svg>';
+      const VENDING_PIN_SVG = '<svg style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><rect x="8" y="15" width="8" height="3"/></svg>';
+      const PHOTON_URL = "https://photon.komoot.io/api/";
+      const COUNTRY_NAMES_RU = {
+        DE: "Германия", NL: "Нидерланды", BE: "Бельгия", LU: "Люксембург",
+        FR: "Франция", AT: "Австрия", CH: "Швейцария", IT: "Италия",
+        ES: "Испания", PT: "Португалия", PL: "Польша", CZ: "Чехия",
+        SK: "Словакия", DK: "Дания", SE: "Швеция", NO: "Норвегия",
+        FI: "Финляндия", GB: "Великобритания", IE: "Ирландия", HR: "Хорватия",
+        SI: "Словения", HU: "Венгрия", UA: "Украина"
+      };
 
       const REGION_META = {
         "de-nrw-muensterland": { name: "Мюнстерланд", short: "Мюнстерланд", country: "DE" },
@@ -2036,6 +2261,11 @@
 
       let userLocation = null;
       let userMarker = null;
+      let searchPlaceAnchor = null;
+      let searchAnchorMarker = null;
+      let lastPhotonResults = [];
+      let photonAbortCtrl = null;
+      let photonDebounce = null;
       let selectedPoint = null;
       let activeSheetId = null;
       let listRenderLimit = 40;
@@ -2050,6 +2280,7 @@
       const mapFabBar = document.getElementById("mapFabBar");
       const searchInput = document.getElementById("searchInput");
       const searchClear = document.getElementById("searchClear");
+      const searchSuggestBox = document.getElementById("searchSuggestBox");
       const brandReset = document.getElementById("brandReset");
 
       const btnRegionFilter = document.getElementById("btnRegionFilter");
@@ -2076,6 +2307,8 @@
       const listContainer = document.getElementById("listContainer");
       const listSortLabel = document.getElementById("listSortLabel");
       const listUpdatedLabel = document.getElementById("listUpdatedLabel");
+      const listRefreshBtn = document.getElementById("listRefreshBtn");
+      const favRefreshBtn = document.getElementById("favRefreshBtn");
       const loadMoreBtn = document.getElementById("loadMoreBtn");
 
       const productsPage = document.getElementById("productsPage");
@@ -2089,6 +2322,7 @@
 
       const sheetBackdrop = document.getElementById("sheetBackdrop");
       const regionSheet = document.getElementById("regionSheet");
+      const regionSearchInput = document.getElementById("regionSearchInput");
       const regionOptionsList = document.getElementById("regionOptionsList");
 
       const productsSheet = document.getElementById("productsSheet");
@@ -2173,10 +2407,15 @@
       }
 
       function saveFavorites() {
+        let saved = false;
         try {
           localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(favorites)));
-        } catch (e) {}
+          saved = true;
+        } catch (e) {
+          showToast("Не удалось сохранить в память браузера");
+        }
         updateFavBadge();
+        return saved;
       }
 
       function loadFavNotes() {
@@ -2189,7 +2428,27 @@
       function saveFavNotes() {
         try {
           localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(favNotes));
-        } catch (e) {}
+          return true;
+        } catch (e) {
+          showToast("Не удалось сохранить заметку — память переполнена");
+          return false;
+        }
+      }
+
+      function isSafeHttpUrl(url) {
+        return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+      }
+
+      function isPoint247(p) {
+        if (!p) return false;
+        const cats = p.categories || [];
+        return Boolean(p.is_24_7 || cats.indexOf("vending_247") !== -1);
+      }
+
+      function isPointVending(p) {
+        if (!p) return false;
+        const cats = p.categories || [];
+        return Boolean(p.is_vending || isPoint247(p) || cats.indexOf("vending") !== -1);
       }
 
       function getActiveFavoritePoints() {
@@ -2240,9 +2499,17 @@
       }
 
       function getReferencePoint() {
-        if (userLocation) return { lat: userLocation.lat, lon: userLocation.lon, isGps: true };
+        if (searchPlaceAnchor) {
+          return {
+            lat: searchPlaceAnchor.lat,
+            lon: searchPlaceAnchor.lon,
+            isGps: false,
+            placeName: searchPlaceAnchor.name
+          };
+        }
+        if (userLocation) return { lat: userLocation.lat, lon: userLocation.lon, isGps: true, placeName: "" };
         const c = map.getCenter();
-        return { lat: c.lat, lon: c.lng, isGps: false };
+        return { lat: c.lat, lon: c.lng, isGps: false, placeName: "" };
       }
 
       function getRegionDisplayName(rid) {
@@ -2350,13 +2617,23 @@
       }
 
       function isOpenNow(p, nowDate) {
-        if (p.is_24_7) return true;
+        if (isPoint247(p)) return true;
+        const nowMs = nowDate ? nowDate.getTime() : Date.now();
+        if (!nowDate && p._openNowTs && (nowMs - p._openNowTs) < 60000) {
+          return p._openNowVal;
+        }
         const raw = (p.hours && (p.hours.self_service || p.hours.shop || p.hours.raw)) || "";
         const str = raw.trim();
-        if (!str) return null;
-        if (/^24\s*\/\s*7/i.test(str) || /00:00\s*-\s*24:00/.test(str)) return true;
+        if (!str) {
+          if (!nowDate) { p._openNowTs = nowMs; p._openNowVal = null; }
+          return null;
+        }
+        if (/^24\s*\/\s*7/i.test(str) || /00:00\s*-\s*24:00/.test(str)) {
+          if (!nowDate) { p._openNowTs = nowMs; p._openNowVal = true; }
+          return true;
+        }
 
-        const now = nowDate || new Date();
+        const now = nowDate || new Date(nowMs);
         const today = now.getDay();
         const nowMin = now.getHours() * 60 + now.getMinutes();
 
@@ -2366,7 +2643,7 @@
 
         for (let i = 0; i < rules.length; i++) {
           const rule = rules[i];
-          if (/^ph\b/i.test(rule)) continue;
+          if (/^(ph|sh)\b/i.test(rule)) continue;
 
           const m = rule.match(/^([A-Za-z,\-\s]+?)\s+(off|closed|[\d:,\-\s+]+)$/i);
           let days = [0, 1, 2, 3, 4, 5, 6];
@@ -2410,8 +2687,12 @@
           result = openInRule;
         }
 
-        if (!matchedAnyRule) return null;
-        return result === null ? false : result;
+        const finalVal = !matchedAnyRule ? null : (result === null ? false : result);
+        if (!nowDate) {
+          p._openNowTs = nowMs;
+          p._openNowVal = finalVal;
+        }
+        return finalVal;
       }
 
       // ================= PIN CREATION =================
@@ -2419,11 +2700,14 @@
         const cats = p.categories || [];
         const hasFarm = cats.indexOf("farm_shop") !== -1;
         const hasProducer = cats.indexOf("producer") !== -1;
-        const hasVending = cats.indexOf("vending_247") !== -1 || p.is_24_7;
+        const has247 = isPoint247(p);
+        const hasVend = isPointVending(p);
 
-        if (hasFarm) return { type: "farm", badge24: hasVending };
-        if (hasProducer) return { type: "craft", badge24: hasVending };
-        return { type: "247", badge24: false };
+        if (hasFarm) return { type: "farm", badge24: has247 };
+        if (hasProducer) return { type: "craft", badge24: has247 };
+        if (has247) return { type: "247", badge24: false };
+        if (hasVend) return { type: "vending", badge24: false };
+        return { type: "farm", badge24: false };
       }
 
       function createPinIcon(p) {
@@ -2435,6 +2719,9 @@
         if (info.type === "247") {
           pinClass = "rf-pin-247";
           glyph = "24";
+        } else if (info.type === "vending") {
+          pinClass = "rf-pin-vending";
+          glyph = VENDING_PIN_SVG;
         } else if (info.type === "craft") {
           pinClass = "rf-pin-craft";
           glyph = CRAFT_PIN_SVG;
@@ -2494,13 +2781,13 @@
 
         const cats = p.categories || [];
         if (sellerType === "vending_247") {
-          if (!p.is_24_7 && cats.indexOf("vending_247") === -1) return false;
+          if (!isPointVending(p)) return false;
         } else if (sellerType !== "all") {
           if (cats.indexOf(sellerType) === -1) return false;
         }
 
         if (hoursMode === "247") {
-          if (!p.is_24_7 && cats.indexOf("vending_247") === -1) return false;
+          if (!isPoint247(p)) return false;
         } else if (hoursMode === "open_now") {
           if (isOpenNow(p) !== true) return false;
         }
@@ -2595,6 +2882,7 @@
           activeHoursMode !== "all" ||
           activePayments.size > 0 ||
           activeRadiusKm > 0 ||
+          Boolean(searchPlaceAnchor) ||
           searchQuery.trim().length > 0;
 
         const showBanner = hasStandardFilter || onlyFavoritesOnMap || favFocusBanner;
@@ -2612,6 +2900,8 @@
           const summaryParts = [];
           if (onlyFavoritesOnMap) {
             summaryParts.push("❤️ Только избранное (" + filteredPoints.length + ")");
+          } else if (searchPlaceAnchor) {
+            summaryParts.push("📍 Рядом: " + searchPlaceAnchor.name);
           } else if (favFocusBanner && !hasStandardFilter) {
             summaryParts.push("❤️ Ваши места и точки рядом");
           } else {
@@ -2663,6 +2953,8 @@
         activeRadiusKm = 0;
         onlyFavoritesOnMap = false;
         favFocusBanner = false;
+        clearSearchPlaceAnchor();
+        closeSearchSuggestions();
         searchQuery = "";
         searchInput.value = "";
         searchClear.classList.remove("visible");
@@ -2706,7 +2998,7 @@
         if (shouldFit && filteredPoints.length > 0) {
           const bounds = getCombinedMarkerBounds();
           if (bounds.isValid()) {
-            map.fitBounds(bounds.pad(0.08), { maxZoom: 13 });
+            map.fitBounds(bounds.pad(0.08), { maxZoom: 13, animate: filteredPoints.length <= 500 });
           }
         }
       }
@@ -2717,10 +3009,15 @@
         const badges = ['<span class="dist-badge">' + formatDistance(distKm) + "</span>"];
 
         const openState = isOpenNow(p);
-        if (p.is_24_7 || cats.indexOf("vending_247") !== -1) {
+        if (isPoint247(p)) {
           badges.push('<span class="mini-badge badge-247">24/7</span>');
-        } else if (openState === true) {
-          badges.push('<span class="mini-badge badge-open">● Открыто</span>');
+        } else {
+          if (openState === true) {
+            badges.push('<span class="mini-badge badge-open">● Открыто</span>');
+          }
+          if (isPointVending(p)) {
+            badges.push('<span class="mini-badge badge-vending">Автомат</span>');
+          }
         }
 
         if (cats.indexOf("farm_shop") !== -1) {
@@ -2775,9 +3072,13 @@
 
       function renderList() {
         const ref = getReferencePoint();
-        listSortLabel.textContent = ref.isGps
-          ? "Ближайшие к вам (по GPS)"
-          : "Ближайшие к центру карты";
+        if (ref.placeName) {
+          listSortLabel.textContent = "Ближайшие к: " + ref.placeName;
+        } else {
+          listSortLabel.textContent = ref.isGps
+            ? "Ближайшие к вам (по GPS)"
+            : "Ближайшие к центру карты";
+        }
 
         const withDist = filteredPoints.map(function (p) {
           return { point: p, dist: haversineKm(ref.lat, ref.lon, p.lat, p.lon) };
@@ -2848,7 +3149,7 @@
         seasonalQuickPills.innerHTML = SEASONAL_QUICK.map(function (sq, idx) {
           let cnt = 0;
           if (sq.action === "247") {
-            cnt = allPoints.filter(function (p) { return p.is_24_7 || (p.categories && p.categories.indexOf("vending_247") !== -1); }).length;
+            cnt = allPoints.filter(function (p) { return isPoint247(p); }).length;
           } else if (sq.action === "pay") {
             cnt = allPoints.filter(function (p) { return p.payments && p.payments.indexOf(sq.val) !== -1; }).length;
           } else if (sq.action === "l2") {
@@ -2901,29 +3202,79 @@
         }
       }
 
-      function openRegionSheet() {
+      function renderRegionOptionsList(filterText) {
         const counts = {};
+        const regionCountry = {};
         allPoints.forEach(function (p) {
           const rid = p.region_id || "other";
           counts[rid] = (counts[rid] || 0) + 1;
+          if (!regionCountry[rid]) {
+            regionCountry[rid] = p.country || (REGION_META[rid] && REGION_META[rid].country) || "";
+          }
         });
 
-        let html =
-          '<button class="option-row ' + (activeRegion === "all" ? "selected" : "") + '" data-reg="all" type="button">' +
-            '<span>🌍 Все регионы</span>' +
-            '<span class="option-count">' + allPoints.length + "</span>" +
-          "</button>";
+        const allIds = Object.keys(counts).sort();
+        const q = (filterText || "").trim().toLowerCase();
+        regionSearchInput.style.display = allIds.length > 6 ? "block" : "none";
 
-        Object.keys(counts).sort().forEach(function (rid) {
-          const isSel = activeRegion === rid;
+        let html = "";
+        if (!q) {
           html +=
-            '<button class="option-row ' + (isSel ? "selected" : "") + '" data-reg="' + escapeHtml(rid) + '" type="button">' +
-              "<span>" + escapeHtml(getRegionDisplayName(rid)) + "</span>" +
-              '<span class="option-count">' + counts[rid] + "</span>" +
+            '<button class="option-row ' + (activeRegion === "all" ? "selected" : "") + '" data-reg="all" type="button">' +
+              '<span>🌍 Все регионы</span>' +
+              '<span class="option-count">' + allPoints.length + "</span>" +
             "</button>";
+        }
+
+        const matchedIds = allIds.filter(function (rid) {
+          if (!q) return true;
+          const cc = regionCountry[rid] || "";
+          const blob = (getRegionDisplayName(rid) + " " + rid + " " + cc + " " + (COUNTRY_NAMES_RU[cc] || "")).toLowerCase();
+          return blob.indexOf(q) !== -1;
         });
+
+        if (matchedIds.length === 0) {
+          regionOptionsList.innerHTML = '<div class="info-muted" style="padding:12px 4px;">Регион не найден.</div>';
+          return;
+        }
+
+        const groupByCountry = allIds.length > 10;
+        if (groupByCountry) {
+          const byCc = {};
+          matchedIds.forEach(function (rid) {
+            const cc = regionCountry[rid] || "OTHER";
+            if (!byCc[cc]) byCc[cc] = [];
+            byCc[cc].push(rid);
+          });
+          Object.keys(byCc).sort().forEach(function (cc) {
+            const cLabel = COUNTRY_NAMES_RU[cc] ? (COUNTRY_NAMES_RU[cc] + " (" + cc + ")") : cc;
+            html += '<div class="region-country-hdr">' + escapeHtml(cLabel) + "</div>";
+            byCc[cc].forEach(function (rid) {
+              const isSel = activeRegion === rid;
+              html +=
+                '<button class="option-row ' + (isSel ? "selected" : "") + '" data-reg="' + escapeHtml(rid) + '" type="button">' +
+                  "<span>" + escapeHtml(getRegionDisplayName(rid)) + "</span>" +
+                  '<span class="option-count">' + counts[rid] + "</span>" +
+                "</button>";
+            });
+          });
+        } else {
+          matchedIds.forEach(function (rid) {
+            const isSel = activeRegion === rid;
+            html +=
+              '<button class="option-row ' + (isSel ? "selected" : "") + '" data-reg="' + escapeHtml(rid) + '" type="button">' +
+                "<span>" + escapeHtml(getRegionDisplayName(rid)) + "</span>" +
+                '<span class="option-count">' + counts[rid] + "</span>" +
+              "</button>";
+          });
+        }
 
         regionOptionsList.innerHTML = html;
+      }
+
+      function openRegionSheet() {
+        regionSearchInput.value = "";
+        renderRegionOptionsList("");
         openSheet(regionSheet);
       }
 
@@ -2987,12 +3338,15 @@
         });
 
         const openCount = allPoints.filter(function (p) {
-          if (activeRegion !== "all" && p.region_id !== activeRegion) return false;
-          return isOpenNow(p) === true;
+          return pointMatchesFilters(p, { hoursMode: "open_now" });
         }).length;
-        openNowStatsHint.textContent = "сейчас открыто с графиком: " + openCount;
+        openNowStatsHint.textContent = "сейчас открыто по фильтрам: " + openCount;
 
-        radiusRefHint.textContent = userLocation ? "от вашего GPS" : "от центра карты";
+        if (searchPlaceAnchor) {
+          radiusRefHint.textContent = "от " + searchPlaceAnchor.name;
+        } else {
+          radiusRefHint.textContent = userLocation ? "от вашего GPS" : "от центра карты";
+        }
 
         const previewCount = allPoints.filter(function (p) { return pointMatchesFilters(p); }).length;
         applyMoreFiltersBtn.textContent = "Показать (" + previewCount + ")";
@@ -3022,12 +3376,17 @@
         const badges = [];
         const openState = isOpenNow(p);
 
-        if (p.is_24_7 || cats.indexOf("vending_247") !== -1) {
-          badges.push('<span class="mini-badge badge-247">🕒 24/7 и автоматы</span>');
-        } else if (openState === true) {
-          badges.push('<span class="mini-badge badge-open">● Открыто сейчас</span>');
-        } else if (openState === false) {
-          badges.push('<span class="mini-badge badge-closed">● Сейчас закрыто</span>');
+        if (isPoint247(p)) {
+          badges.push('<span class="mini-badge badge-247">🕒 Круглосуточно (24/7)</span>');
+        } else {
+          if (openState === true) {
+            badges.push('<span class="mini-badge badge-open">● Открыто сейчас</span>');
+          } else if (openState === false) {
+            badges.push('<span class="mini-badge badge-closed">● Сейчас закрыто</span>');
+          }
+          if (isPointVending(p)) {
+            badges.push('<span class="mini-badge badge-vending">🏪 Торговый автомат</span>');
+          }
         }
 
         if (cats.indexOf("farm_shop") !== -1) badges.push('<span class="mini-badge badge-farm">🌿 Фермерская лавка</span>');
@@ -3041,9 +3400,12 @@
 
         let photosHtml = "";
         if (Array.isArray(p.photos) && p.photos.length > 0) {
-          photosHtml = '<div class="photo-strip">' + p.photos.map(function (url) {
-            return '<img src="' + escapeHtml(url) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" />';
-          }).join("") + "</div>";
+          const validPhotos = p.photos.filter(isSafeHttpUrl);
+          if (validPhotos.length > 0) {
+            photosHtml = '<div class="photo-strip">' + validPhotos.map(function (url) {
+              return '<img src="' + escapeHtml(url) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" />';
+            }).join("") + "</div>";
+          }
         }
 
         const l1Tags = (p.products_l1 || []).map(function (k) {
@@ -3051,13 +3413,40 @@
           const lbl = m ? (m.emoji + " " + m.label) : k;
           return '<span class="prod-tag" style="font-weight:700;">' + escapeHtml(lbl) + "</span>";
         });
-        const l2Tags = (p.products_l2 || []).map(function (k) {
-          return '<span class="prod-tag">' + escapeHtml(PRODUCT_L2_LABELS[k] || k) + "</span>";
-        });
 
-        let productsHtml = (l1Tags.length || l2Tags.length)
-          ? '<div class="tag-row">' + l1Tags.join("") + l2Tags.join("") + "</div>"
-          : '<div class="info-muted">Точный список продуктов в OpenStreetMap пока не заполнен.</div>';
+        const hasSplitProducts = Array.isArray(p.products_confirmed) || Array.isArray(p.products_inferred);
+        let productsHtml = "";
+        if (hasSplitProducts) {
+          const confSet = new Set(p.products_confirmed || []);
+          const infList = (p.products_inferred || []).filter(function (k) { return !confSet.has(k); });
+          const extraList = (p.products_l2 || []).filter(function (k) {
+            return !confSet.has(k) && infList.indexOf(k) === -1;
+          });
+          const confirmedTags = (p.products_confirmed || []).concat(extraList).map(function (k) {
+            return '<span class="prod-tag">' + escapeHtml(PRODUCT_L2_LABELS[k] || k) + "</span>";
+          });
+          const mainTags = l1Tags.concat(confirmedTags);
+          if (mainTags.length > 0) {
+            productsHtml += '<div class="tag-row">' + mainTags.join("") + "</div>";
+          }
+          if (infList.length > 0) {
+            productsHtml +=
+              '<div class="inferred-note">Определено по названию / описанию:</div>' +
+              '<div class="tag-row">' + infList.map(function (k) {
+                return '<span class="prod-tag-inferred">' + escapeHtml(PRODUCT_L2_LABELS[k] || k) + "</span>";
+              }).join("") + "</div>";
+          }
+          if (!productsHtml) {
+            productsHtml = '<div class="info-muted">Точный список продуктов в OpenStreetMap пока не заполнен.</div>';
+          }
+        } else {
+          const l2Tags = (p.products_l2 || []).map(function (k) {
+            return '<span class="prod-tag">' + escapeHtml(PRODUCT_L2_LABELS[k] || k) + "</span>";
+          });
+          productsHtml = (l1Tags.length || l2Tags.length)
+            ? '<div class="tag-row">' + l1Tags.join("") + l2Tags.join("") + "</div>"
+            : '<div class="info-muted">Точный список продуктов в OpenStreetMap пока не заполнен.</div>';
+        }
 
         if (Array.isArray(p.price_list) && p.price_list.length > 0) {
           productsHtml += '<div class="price-table">' + p.price_list.map(function (row) {
@@ -3075,14 +3464,16 @@
         if (hShop && hSelf && hShop !== hSelf) {
           hoursHtml =
             '<div class="hours-row"><strong>Магазин:</strong><span>' + escapeHtml(formatOpeningHoursRu(hShop)) + "</span></div>" +
-            '<div class="hours-row"><strong>Автомат / 24/7:</strong><span>' + escapeHtml(formatOpeningHoursRu(hSelf)) + "</span></div>";
+            '<div class="hours-row"><strong>Автомат:</strong><span>' + escapeHtml(formatOpeningHoursRu(hSelf)) + "</span></div>";
         } else if (hRaw || hShop || hSelf) {
           const hLines = formatOpeningHoursLinesRu(hRaw || hShop || hSelf);
           hoursHtml = '<div class="hours-lines">' + hLines.map(function (ln) {
             return "<div>" + escapeHtml(ln) + "</div>";
           }).join("") + "</div>";
-        } else if (p.is_24_7 || cats.indexOf("vending_247") !== -1) {
-          hoursHtml = '<div class="info-muted">График в OSM не указан — торговые автоматы обычно работают круглосуточно.</div>';
+        } else if (isPoint247(p)) {
+          hoursHtml = '<div class="info-value">Круглосуточно (24/7)</div>';
+        } else if (isPointVending(p)) {
+          hoursHtml = '<div class="info-muted">График работы автомата в OSM не указан — уточните на месте или на сайте.</div>';
         } else if (p.contacts && p.contacts.website) {
           hoursHtml = '<div class="info-muted">Часы работы в OSM не указаны — лучше проверить на сайте хозяйства перед выездом.</div>';
         } else {
@@ -3129,14 +3520,32 @@
         const website = p.contacts && p.contacts.website;
         const phone = p.contacts && p.contacts.phone;
         const links = [];
-        if (website) {
-          links.push('<a class="link-chip" href="' + escapeHtml(website) + '" target="_blank" rel="noopener">🌐 Сайт</a>');
+        if (isSafeHttpUrl(website)) {
+          links.push('<a class="link-chip" href="' + escapeHtml(website) + '" target="_blank" rel="noopener noreferrer">🌐 Сайт</a>');
         }
         if (phone) {
           links.push('<a class="link-chip" href="tel:' + escapeHtml(phone.replace(/\s+/g, "")) + '">📞 ' + escapeHtml(phone) + "</a>");
         }
-        if (p.osm_url) {
-          links.push('<a class="link-chip" href="' + escapeHtml(p.osm_url) + '" target="_blank" rel="noopener">✏️ Поправить в OSM</a>');
+        if (isSafeHttpUrl(p.osm_url)) {
+          links.push('<a class="link-chip" href="' + escapeHtml(p.osm_url) + '" target="_blank" rel="noopener noreferrer">✏️ Поправить в OSM</a>');
+        }
+
+        // Data quality / reliability card
+        let qualityBlock = "";
+        const dq = p.data_quality;
+        if (dq && typeof dq.score === "number") {
+          const qCls = dq.score >= 75 ? "q-high" : (dq.score >= 50 ? "q-mid" : "q-low");
+          const qTxt = dq.score >= 75 ? "Высокая (" + dq.score + "%)" : (dq.score >= 50 ? "Средняя (" + dq.score + "%)" : "Базовая (" + dq.score + "%)");
+          qualityBlock =
+            '<div class="info-block">' +
+              '<div class="info-label"><span>🛡️ Полнота данных</span><span class="quality-score-badge ' + qCls + '">' + qTxt + "</span></div>" +
+              '<div class="quality-row">' +
+                '<span class="quality-chip ' + (dq.has_address ? "ok" : "") + '">' + (dq.has_address ? "✓" : "–") + " Адрес</span>" +
+                '<span class="quality-chip ' + (dq.has_hours ? "ok" : "") + '">' + (dq.has_hours ? "✓" : "–") + " График</span>" +
+                '<span class="quality-chip ' + (dq.has_contact ? "ok" : "") + '">' + (dq.has_contact ? "✓" : "–") + " Контакты</span>" +
+                '<span class="quality-chip ' + (dq.has_confirmed_products ? "ok" : "") + '">' + (dq.has_confirmed_products ? "✓" : "–") + " Товары</span>" +
+              "</div>" +
+            "</div>";
         }
 
         sheetBody.innerHTML =
@@ -3151,7 +3560,8 @@
             '<div class="info-label">📍 Адрес и контакты</div>' +
             (addrText ? '<div class="info-value" style="margin-bottom:8px;">' + escapeHtml(addrText) + "</div>" : '<div class="info-muted" style="margin-bottom:8px;">Точный адрес не указан — ориентируйтесь по координатам маршрута.</div>') +
             '<div class="links-row">' + links.join("") + "</div>" +
-          "</div>";
+          "</div>" +
+          qualityBlock;
 
         const noteSaveBtn = document.getElementById("detailFavNoteSave");
         if (noteSaveBtn) {
@@ -3285,23 +3695,243 @@
         );
       }
 
+      // ================= LIVE GEOCODING SEARCH (PHOTON / OSM) =================
+      function closeSearchSuggestions() {
+        searchSuggestBox.classList.remove("open");
+      }
+
+      function clearSearchPlaceAnchor() {
+        searchPlaceAnchor = null;
+        if (searchAnchorMarker) {
+          map.removeLayer(searchAnchorMarker);
+          searchAnchorMarker = null;
+        }
+      }
+
+      function selectSearchPlace(place) {
+        searchPlaceAnchor = { name: place.shortName, lat: place.lat, lon: place.lon };
+        searchQuery = "";
+        searchInput.value = place.shortName;
+        searchClear.classList.add("visible");
+        closeSearchSuggestions();
+        searchInput.blur();
+
+        if (activeRegion !== "all") {
+          activeRegion = "all";
+        }
+        onlyFavoritesOnMap = false;
+        favFocusBanner = false;
+
+        if (searchAnchorMarker) {
+          searchAnchorMarker.setLatLng([place.lat, place.lon]);
+        } else {
+          searchAnchorMarker = L.marker([place.lat, place.lon], {
+            icon: L.divIcon({ className: "", html: '<div class="search-anchor-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }),
+            interactive: false,
+            zIndexOffset: 900
+          }).addTo(map);
+        }
+
+        applyFilters(false);
+
+        const nearby = filteredPoints.filter(function (p) {
+          return haversineKm(place.lat, place.lon, p.lat, p.lon) <= 20;
+        });
+
+        if (mapSubView === "map") {
+          map.flyTo([place.lat, place.lon], nearby.length > 0 ? 11 : 10, { duration: 0.75 });
+        } else {
+          map.setView([place.lat, place.lon], 11, { animate: false });
+          renderList();
+        }
+
+        if (nearby.length > 0) {
+          showToast("📍 " + place.shortName + " — в радиусе 20 км найдено: " + nearby.length);
+        } else {
+          showToast("📍 " + place.shortName + " — посмотрите ближайшие точки на карте");
+        }
+      }
+
+      function formatPhotonPlace(feat) {
+        const props = feat.properties || {};
+        const coords = (feat.geometry && feat.geometry.coordinates) || [];
+        if (coords.length < 2) return null;
+        const lon = Number(coords[0]);
+        const lat = Number(coords[1]);
+        if (isNaN(lat) || isNaN(lon)) return null;
+
+        const mainName = props.name || props.city || props.town || props.village || props.postcode || "";
+        if (!mainName) return null;
+
+        const cityPart = (props.city && props.city !== mainName) ? props.city : "";
+        const subParts = [props.postcode, cityPart, props.state, props.country].filter(Boolean);
+        const uniqSub = [];
+        subParts.forEach(function (part) {
+          if (uniqSub.indexOf(part) === -1) uniqSub.push(part);
+        });
+
+        const shortName = props.state ? (mainName + ", " + props.state) : (props.country ? (mainName + ", " + props.country) : mainName);
+        return {
+          title: mainName,
+          sub: uniqSub.join(" • "),
+          shortName: shortName,
+          lat: lat,
+          lon: lon
+        };
+      }
+
+      function renderSearchSuggestions(places) {
+        if (!places || places.length === 0) {
+          closeSearchSuggestions();
+          return;
+        }
+
+        let html = '<div class="suggest-header">Города и индексы — показать точки рядом</div>';
+        html += places.map(function (pl, idx) {
+          return (
+            '<button class="suggest-item" data-suggest-idx="' + idx + '" type="button" role="option">' +
+              '<span class="suggest-pin">📍</span>' +
+              '<span class="suggest-main">' +
+                '<span class="suggest-title">' + escapeHtml(pl.title) + "</span>" +
+                (pl.sub ? '<span class="suggest-sub">' + escapeHtml(pl.sub) + "</span>" : "") +
+              "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        searchSuggestBox.innerHTML = html;
+        searchSuggestBox.classList.add("open");
+      }
+
+      function fetchPhotonSuggestions(queryText, autoPickFirst) {
+        const q = queryText.trim();
+        if (q.length < 2) {
+          lastPhotonResults = [];
+          closeSearchSuggestions();
+          return;
+        }
+        const productWords = /^(яйц|молок|сыр|мяс|мёд|мед|хлеб|овощ|фрукт|карто|клубн|спарж|пиво|вино|сок|eier|milch|käse|fleisch|honig|brot|kartoffel)/i;
+        if (productWords.test(q)) {
+          lastPhotonResults = [];
+          closeSearchSuggestions();
+          return;
+        }
+
+        if (photonAbortCtrl) {
+          try { photonAbortCtrl.abort(); } catch (e) {}
+        }
+        photonAbortCtrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+
+        const ref = userLocation || (function () { const c = map.getCenter(); return { lat: c.lat, lon: c.lng }; })();
+        const url =
+          PHOTON_URL +
+          "?q=" + encodeURIComponent(q) +
+          "&limit=6&lang=default" +
+          "&lat=" + ref.lat.toFixed(4) +
+          "&lon=" + ref.lon.toFixed(4) +
+          "&bbox=-11,35,32,71";
+
+        const fetchOpts = photonAbortCtrl ? { signal: photonAbortCtrl.signal } : {};
+        fetch(url, fetchOpts)
+          .then(function (resp) {
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            return resp.json();
+          })
+          .then(function (data) {
+            if (searchInput.value.trim() !== q) return;
+            const feats = (data && data.features) || [];
+            const seen = new Set();
+            const places = [];
+            for (let i = 0; i < feats.length; i++) {
+              const pl = formatPhotonPlace(feats[i]);
+              if (!pl) continue;
+              const dedKey = (pl.title + "|" + pl.sub).toLowerCase();
+              if (seen.has(dedKey)) continue;
+              seen.add(dedKey);
+              places.push(pl);
+              if (places.length >= 5) break;
+            }
+            lastPhotonResults = places;
+            if (autoPickFirst && places.length > 0) {
+              selectSearchPlace(places[0]);
+            } else {
+              renderSearchSuggestions(places);
+            }
+          })
+          .catch(function () {});
+      }
+
       // ================= EVENT LISTENERS =================
       let searchDebounce = null;
       searchInput.addEventListener("input", function () {
+        if (searchPlaceAnchor) {
+          clearSearchPlaceAnchor();
+        }
         searchQuery = searchInput.value;
         searchClear.classList.toggle("visible", searchQuery.length > 0);
         clearTimeout(searchDebounce);
+        clearTimeout(photonDebounce);
         searchDebounce = setTimeout(function () {
           applyFilters(false);
         }, 160);
+        photonDebounce = setTimeout(function () {
+          fetchPhotonSuggestions(searchQuery, false);
+        }, 320);
+      });
+
+      searchInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const q = searchInput.value.trim();
+          if (!q) return;
+          const looksLikePostcode = /^\d{4,5}$/.test(q);
+          if (lastPhotonResults.length > 0 && (filteredPoints.length <= 2 || looksLikePostcode)) {
+            selectSearchPlace(lastPhotonResults[0]);
+          } else if (filteredPoints.length === 0 || looksLikePostcode) {
+            fetchPhotonSuggestions(q, true);
+          } else {
+            closeSearchSuggestions();
+            searchInput.blur();
+          }
+        } else if (e.key === "Escape") {
+          closeSearchSuggestions();
+        }
+      });
+
+      searchInput.addEventListener("focus", function () {
+        if (lastPhotonResults.length > 0 && searchInput.value.trim().length >= 2 && !searchPlaceAnchor) {
+          renderSearchSuggestions(lastPhotonResults);
+        }
+      });
+
+      searchSuggestBox.addEventListener("click", function (e) {
+        const item = e.target.closest("[data-suggest-idx]");
+        if (!item) return;
+        const idx = Number(item.getAttribute("data-suggest-idx"));
+        if (lastPhotonResults[idx]) {
+          selectSearchPlace(lastPhotonResults[idx]);
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".search-bar-card") && !e.target.closest("#searchSuggestBox")) {
+          closeSearchSuggestions();
+        }
       });
 
       searchClear.addEventListener("click", function () {
+        clearSearchPlaceAnchor();
+        lastPhotonResults = [];
+        closeSearchSuggestions();
         searchInput.value = "";
         searchQuery = "";
         searchClear.classList.remove("visible");
         applyFilters(false);
         searchInput.focus();
+      });
+
+      regionSearchInput.addEventListener("input", function () {
+        renderRegionOptionsList(regionSearchInput.value);
       });
 
       brandReset.addEventListener("click", function () {
@@ -3575,60 +4205,119 @@
         if (e.target === navModalBackdrop) closeNavigatorModal();
       });
 
+      function copyTextWithFallback(txt) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(txt);
+        }
+        return new Promise(function (resolve, reject) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = txt;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            if (ok) resolve();
+            else reject(new Error("execCommand failed"));
+          } catch (e) {
+            reject(e);
+          }
+        });
+      }
+
       navCopyCoords.addEventListener("click", function () {
         if (!selectedPoint) return;
         const txt = Number(selectedPoint.lat).toFixed(6) + ", " + Number(selectedPoint.lon).toFixed(6);
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(function () {
+        copyTextWithFallback(txt)
+          .then(function () {
             showToast("Координаты скопированы: " + txt);
             closeNavigatorModal();
-          }).catch(function () {
+          })
+          .catch(function () {
             showToast("Координаты: " + txt);
           });
-        } else {
-          showToast("Координаты: " + txt);
-        }
       });
 
-      // ================= LOAD DATA =================
+      // ================= LOAD & REFRESH DATA =================
       updateFavBadge();
 
-      fetch(DATA_URL + "?v=" + Math.floor(Date.now() / 60000))
-        .then(function (resp) {
-          if (!resp.ok) throw new Error("HTTP " + resp.status);
-          return resp.json();
-        })
-        .then(function (payload) {
-          const pts = Array.isArray(payload) ? payload : (payload.points || []);
-          updatedAtStr = payload.updated_at || "";
+      function loadAllPoints(isManualRefresh) {
+        const sp = loader.querySelector(".spinner");
+        if (!isManualRefresh) {
+          loader.classList.remove("hidden");
+          if (sp) sp.style.display = "block";
+          loaderText.textContent = "Загружаем фермы, лавки и автоматы 24/7…";
+        } else {
+          showToast("Обновляем базу точек…");
+        }
 
-          allPoints = pts
-            .filter(function (p) { return p && typeof p.lat === "number" && typeof p.lon === "number"; })
-            .map(function (p) {
-              p._searchBlob = buildSearchBlob(p);
-              return p;
-            });
+        const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        const timerId = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+        const cacheBust = isManualRefresh ? Date.now() : Math.floor(Date.now() / 60000);
 
-          if (updatedAtStr) {
-            const d = new Date(updatedAtStr);
-            if (!isNaN(d.getTime())) {
-              listUpdatedLabel.textContent = "База: " + d.toLocaleDateString("ru-RU");
+        fetch(DATA_URL + "?v=" + cacheBust, ctrl ? { signal: ctrl.signal, cache: "no-cache" } : { cache: "no-cache" })
+          .then(function (resp) {
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            return resp.json();
+          })
+          .then(function (payload) {
+            const pts = Array.isArray(payload) ? payload : (payload.points || []);
+            updatedAtStr = payload.updated_at || "";
+
+            allPoints = pts
+              .filter(function (p) { return p && typeof p.lat === "number" && typeof p.lon === "number"; })
+              .map(function (p) {
+                p._searchBlob = buildSearchBlob(p);
+                return p;
+              });
+
+            if (updatedAtStr) {
+              const d = new Date(updatedAtStr);
+              if (!isNaN(d.getTime())) {
+                listUpdatedLabel.textContent = "База: " + d.toLocaleDateString("ru-RU");
+              }
             }
-          }
 
-          dataLoaded = true;
-          updateFavBadge();
-          applyFilters(true);
-          loader.classList.add("hidden");
-        })
-        .catch(function (err) {
-          loaderText.innerHTML =
-            "<strong>Не удалось загрузить базу точек.</strong><br/><br/>" +
-            "Проверьте, что файл <code>data/all_points.json</code> есть в репозитории и сайт открыт через GitHub Pages.<br/>" +
-            "<span style='font-size:12px;color:#888;'>(" + escapeHtml(err.message) + ")</span>";
-          const sp = loader.querySelector(".spinner");
-          if (sp) sp.style.display = "none";
-        });
+            dataLoaded = true;
+            updateFavBadge();
+            applyFilters(!isManualRefresh);
+            if (activeTab === "products") renderProductsTab();
+            if (activeTab === "favorites") renderFavoritesTab();
+            loader.classList.add("hidden");
+            if (isManualRefresh) {
+              showToast("База обновлена (" + allPoints.length + " точек)");
+            }
+          })
+          .catch(function (err) {
+            const errMsg = (err && err.name === "AbortError") ? "Превышено время ожидания (20с)" : (err && err.message ? err.message : "Ошибка сети");
+            if (isManualRefresh && dataLoaded) {
+              showToast("Не удалось обновить: " + errMsg);
+              return;
+            }
+            loaderText.innerHTML =
+              "<strong>Не удалось загрузить базу точек.</strong><br/><br/>" +
+              "Проверьте подключение к интернету и наличие <code>data/all_points.json</code>.<br/>" +
+              "<span style='font-size:12px;color:#6B7A6F;'>(" + escapeHtml(errMsg) + ")</span><br/><br/>" +
+              "<button id='retryLoadBtn' class='btn-primary' type='button' style='padding:10px 18px;font-size:14px;'>Повторить загрузку</button>";
+            if (sp) sp.style.display = "none";
+            const retryBtn = document.getElementById("retryLoadBtn");
+            if (retryBtn) {
+              retryBtn.addEventListener("click", function () {
+                loadAllPoints(false);
+              });
+            }
+          })
+          .finally(function () {
+            if (timerId) clearTimeout(timerId);
+          });
+      }
+
+      listRefreshBtn.addEventListener("click", function () { loadAllPoints(true); });
+      favRefreshBtn.addEventListener("click", function () { loadAllPoints(true); });
+
+      loadAllPoints(false);
     })();
   </script>
 </body>

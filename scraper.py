@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v2.1)
-- Fast country-bounded Overpass queries (single area.c intersection on bbox result)
+RootFaro OSM Data Scraper & Quality Pipeline (v2.2)
+- Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
+- Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
-- Multi-mirror Overpass failover with per-region deadline and mirror timing logs
 - Accurate 24/7 detection (distinguishes confirmed 24/7 vs daytime vending machines)
 - Confirmed vs inferred product extraction + per-point data_quality score
 - Spatial-hash O(N) deduplication & careful manual merge (stable MD5 IDs, non-empty updates)
@@ -46,10 +46,15 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.1 (+https://github.com/berloga-lab/rootfaro)"
-OVERPASS_QUERY_TIMEOUT = 85
-HTTP_TIMEOUT = 90
-REGION_DEADLINE_SEC = 240
+USER_AGENT = "RootFaro-Scraper/2.2 (+https://github.com/berloga-lab/rootfaro)"
+OVERPASS_QUERY_TIMEOUT = 45
+HTTP_TIMEOUT = 55
+REGION_DEADLINE_SEC = 120
+DEAD_MIRROR_COOLDOWN_SEC = 300
+
+# Runtime mirror health tracking (shared across regions in a single run)
+_MIRROR_COOLDOWN_UNTIL: dict[str, float] = {}
+_PREFERRED_MIRROR: str | None = None
 
 # Country code aliases -> ISO 3166-1 alpha-2
 COUNTRY_ALIASES = {
@@ -66,10 +71,10 @@ VALID_ISO_COUNTRIES = {
     "SK", "SM", "UA", "VA", "XK",
 }
 
-# Substring stopwords (safe multi-character retail/non-farm chains)
+# Substring stopwords (retail chains, non-food agricultural supply stores, fuel, fastfood)
 CHAIN_STOPWORDS = [
     "rewe", "edeka", "aldi", "lidl", "netto", "penny", "kaufland", "marktkauf",
-    "real,-", "hit markt", "globus", "dm-drogerie", "rossmann", "müller",
+    "real,-", "hit markt", "globus", "dm-drogerie", "rossmann", "müller drogerie", "drogerie müller",
     "albert heijn", "jumbo", "dirk van den broek", "hoogvliet",
     "plus supermarkt", "coop supermarkt", "dekamarkt", "vomar", "ekoplaza",
     "trinkgut", "getränke hoffmann", "dursty", "getränkemarkt", "getränkeland",
@@ -80,6 +85,9 @@ CHAIN_STOPWORDS = [
     "cannabis", "snackautomat", "süßigkeitenautomat", "zigaretten",
     "burger king", "mcdonald", "subway", "starbucks", "backwerk", "kamps",
     "famila", "combi-markt", "markant markt",
+    # Non-food supply / equipment stores (e.g. beekeeping equipment, animal feed, garden centers)
+    "imkereibedarf", "bienenbedarf", "imkerbedarf", "landhandel", "futterhandel",
+    "gartencenter", "tierbedarf", "reitsport", "baumarkt", "raiffeisen-markt", "raiffeisenmarkt",
 ]
 
 # Short stopwords requiring strict word boundaries (e.g. "spar" must NOT match "spargel")
@@ -330,78 +338,106 @@ def load_manual_points() -> list[dict[str, Any]]:
 
 def build_overpass_query(region: dict[str, Any]) -> str:
     """
-    Fast two-step Overpass query:
-    1. Fetch candidate objects by bbox into .raw
-    2. Intersect .raw with country polygon (area.c) ONCE at the end
-    This drastically reduces Overpass CPU/timeout load in dense regions like Flanders.
+    Fast inline Overpass query:
+    - Uses inline (area.c)(bbox) so Overpass applies the bbox spatial index FIRST
+    - Uses nw (nodes+ways) instead of nwr for shops/vending (avoids heavy relation traversals)
+    - Drops slow building=farm / landuse=farmyard polygon scans that timed out in dense regions like Flanders
     """
     s, w, n, e = region["bbox"]
     bbox_str = f"{s},{w},{n},{e}"
     country = normalize_country_code(region["country"], region["id"])
+    loc = f"(area.c)({bbox_str})"
 
     return (
         f"[out:json][timeout:{OVERPASS_QUERY_TIMEOUT}];\n"
         f'area["ISO3166-1"="{country}"]["admin_level"="2"]->.c;\n'
         "(\n"
-        f'  nwr["shop"="farm"]({bbox_str});\n'
-        f'  nwr["farm_shop"="yes"]({bbox_str});\n'
-        f'  nwr["shop"="honey"]({bbox_str});\n'
-        f'  nwr["craft"~"^(brewery|winery|distillery|beekeeper|cider|oil_mill|cheese|dairy)$"]({bbox_str});\n'
-        f'  nwr["amenity"="vending_machine"]["vending"~"milk|egg|food|cheese|meat|sausage|potato|vegetable|fruit|apple|strawberr|berr|asparagus|honey|bread|ice_cream|dairy|butter|farm|regional|juice|wine|cider|bbq|grill",i]({bbox_str});\n'
-        f'  nwr["amenity"="vending_machine"]["name"~"milch|melk|eier|kartoffel|hof|boerderij|regiomat|frische|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer",i]({bbox_str});\n'
-        f'  nwr["building"="farm"]["produce"]({bbox_str});\n'
-        f'  nwr["place"="farm"]["produce"]({bbox_str});\n'
-        f'  nwr["landuse"="farmyard"]["produce"]({bbox_str});\n'
-        ")->.raw;\n"
-        "nwr.raw(area.c);\n"
+        f'  nw["shop"="farm"]{loc};\n'
+        f'  nw["farm_shop"="yes"]{loc};\n'
+        f'  nw["shop"="honey"]{loc};\n'
+        f'  nw["craft"~"^(brewery|winery|distillery|beekeeper|cider|oil_mill|cheese|dairy)$"]{loc};\n'
+        f'  nw["amenity"="vending_machine"]["vending"~"milk|egg|food|cheese|meat|sausage|potato|vegetable|fruit|apple|strawberr|berr|asparagus|honey|bread|ice_cream|dairy|butter|farm|regional|juice|wine|cider|bbq|grill",i]{loc};\n'
+        f'  node["amenity"="vending_machine"]["name"~"milch|melk|eier|kartoffel|hof|boerderij|regiomat|frische|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer",i]{loc};\n'
+        f'  node["place"="farm"]["produce"]{loc};\n'
+        ");\n"
         "out center tags;\n"
     )
 
 
+def _ordered_mirrors() -> list[str]:
+    now = time.monotonic()
+    active: list[str] = []
+    cooling: list[str] = []
+
+    base = list(OVERPASS_MIRRORS)
+    if _PREFERRED_MIRROR and _PREFERRED_MIRROR in base:
+        base.remove(_PREFERRED_MIRROR)
+        base.insert(0, _PREFERRED_MIRROR)
+
+    for m in base:
+        if _MIRROR_COOLDOWN_UNTIL.get(m, 0.0) > now:
+            cooling.append(m)
+        else:
+            active.append(m)
+
+    return active if active else cooling
+
+
 def fetch_overpass(query: str, deadline_sec: int = REGION_DEADLINE_SEC) -> dict[str, Any]:
+    global _PREFERRED_MIRROR
     data = urllib.parse.urlencode({"data": query}).encode("utf-8")
     last_err: Exception | None = None
     deadline = time.monotonic() + deadline_sec
 
-    for mirror in OVERPASS_MIRRORS:
-        for attempt in (1, 2):
-            remaining = deadline - time.monotonic()
-            if remaining <= 5:
-                raise RuntimeError(f"Истёк лимит времени региона ({deadline_sec}с). Последняя ошибка: {last_err}")
+    mirrors = _ordered_mirrors()
+    for mirror in mirrors:
+        remaining = deadline - time.monotonic()
+        if remaining <= 5:
+            raise RuntimeError(f"Истёк лимит времени региона ({deadline_sec}с). Последняя ошибка: {last_err}")
 
-            t0 = time.monotonic()
-            try:
-                req = urllib.request.Request(
-                    mirror,
-                    data=data,
-                    headers={
-                        "User-Agent": USER_AGENT,
-                        "Accept": "application/json",
-                        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-                    },
-                    method="POST",
-                )
-                req_timeout = min(HTTP_TIMEOUT, max(15, int(remaining)))
-                with urllib.request.urlopen(req, timeout=req_timeout) as resp:
-                    body = resp.read().decode("utf-8", errors="replace")
-                    parsed = json.loads(body)
+        t0 = time.monotonic()
+        try:
+            req = urllib.request.Request(
+                mirror,
+                data=data,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": "application/json",
+                    "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                },
+                method="POST",
+            )
+            req_timeout = min(HTTP_TIMEOUT, max(12, int(remaining)))
+            with urllib.request.urlopen(req, timeout=req_timeout) as resp:
+                body = resp.read().decode("utf-8", errors="replace")
+                parsed = json.loads(body)
 
-                    if "elements" not in parsed:
-                        raise RuntimeError("Overpass: ответ не содержит ключ elements")
+                if "elements" not in parsed:
+                    raise RuntimeError("Overpass: ответ не содержит ключ elements")
 
-                    remark = str(parsed.get("remark", "")).strip()
-                    if remark and ("runtime error" in remark.lower() or "timed out" in remark.lower() or not parsed["elements"]):
-                        raise RuntimeError(f"Overpass: {remark}")
+                remark = str(parsed.get("remark", "")).strip()
+                if remark and ("runtime error" in remark.lower() or "timed out" in remark.lower() or not parsed["elements"]):
+                    raise RuntimeError(f"Overpass: {remark}")
 
-                    elapsed = time.monotonic() - t0
-                    print(f"  [ok] {mirror} ответил за {elapsed:.1f}с", flush=True)
-                    return parsed
-            except Exception as exc:
-                last_err = exc
-                pause = min(5 * attempt, max(1, int(deadline - time.monotonic() - 5)))
-                print(f"  [!] Ошибка {mirror} (попытка {attempt}): {exc}. Пауза {pause}с...", flush=True)
-                if time.monotonic() + pause < deadline:
-                    time.sleep(pause)
+                elapsed = time.monotonic() - t0
+                _PREFERRED_MIRROR = mirror
+                _MIRROR_COOLDOWN_UNTIL.pop(mirror, None)
+                print(f"  [ok] {mirror} ответил за {elapsed:.1f}с", flush=True)
+                return parsed
+        except Exception as exc:
+            last_err = exc
+            err_str = str(exc).lower()
+            if any(k in err_str for k in ("network is unreachable", "errno 101", "name or service not known", "connection refused", "502")):
+                _MIRROR_COOLDOWN_UNTIL[mirror] = time.monotonic() + DEAD_MIRROR_COOLDOWN_SEC
+                print(f"  [!] Ошибка {mirror}: {exc} (пропускаем зеркало на {DEAD_MIRROR_COOLDOWN_SEC}с)", flush=True)
+            elif "429" in err_str:
+                _MIRROR_COOLDOWN_UNTIL[mirror] = time.monotonic() + 60
+                print(f"  [!] Ошибка {mirror}: {exc} (пауза зеркала 60с)", flush=True)
+            else:
+                print(f"  [!] Ошибка {mirror}: {exc}", flush=True)
+
+            if time.monotonic() + 1 < deadline:
+                time.sleep(1)
 
     raise RuntimeError(f"Все зеркала Overpass недоступны. Последняя ошибка: {last_err}")
 
@@ -525,10 +561,6 @@ def _match_rules_on_blob(blob: str) -> tuple[list[str], list[str]]:
 
 
 def extract_products_detailed(tags: dict[str, str]) -> dict[str, list[str]]:
-    """
-    Separate confirmed products (from structured OSM tags) from inferred products
-    (matched by keywords in name/description/note), while providing combined L1/L2 lists.
-    """
     structured_parts = [
         tags.get("produce", ""),
         tags.get("product", ""),
@@ -957,13 +989,6 @@ def _names_similar(a: str, b: str) -> bool:
 
 
 def dedupe_points(points: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """
-    O(N) deduplication:
-    1. Exact ID deduplication (keeping manual or richest record)
-    2. Spatial-hash proximity deduplication:
-       - Exact name match within 25m (node+way OSM duplicate)
-       - Similar name within 18m with overlapping category/product
-    """
     by_id: dict[str, dict[str, Any]] = {}
     for p in points:
         pid = p["id"]
@@ -1189,7 +1214,7 @@ def rebuild_global_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.1")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.2")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")
@@ -1222,9 +1247,15 @@ def main() -> None:
     queue = [(r, 1) for r in selected]
     failed: list[str] = []
     done = 0
+    did_round2_pause = False
 
     while queue:
         region, round_no = queue.pop(0)
+        if round_no == 2 and not did_round2_pause:
+            did_round2_pause = True
+            print("Пауза 10с перед повторной попыткой неудавшихся регионов...", flush=True)
+            time.sleep(10)
+
         rid = region["id"]
         print(
             f"=== [{done + 1}/{len(selected)}] Сбор (раунд {round_no}): {region['name']} ({rid}, страна: {region['country']}) ===",
@@ -1237,8 +1268,6 @@ def main() -> None:
             print(f"  [!] {rid}: {exc}", flush=True)
             if round_no == 1:
                 queue.append((region, 2))
-                if queue and queue[0][1] == 2:
-                    time.sleep(20)
             else:
                 failed.append(rid)
             continue
@@ -1294,7 +1323,7 @@ def main() -> None:
         )
 
         if queue and queue[0][0]["id"] != rid:
-            time.sleep(3)
+            time.sleep(2)
 
     if failed:
         print(f"::warning::Не собраны регионы (оставлены прежние данные, если были): {', '.join(failed)}", flush=True)

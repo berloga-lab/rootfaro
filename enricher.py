@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (enricher.py)
-- Visits farm/producer websites from data/all_points.json
+RootFaro Bot-Enricher (v1.1)
+- Visits farm/producer websites from data/all_points.json with strict SSL validation
 - Caches results in data/enriched_cache.json (refreshes every 30 days)
 - Extracts missing products (L1/L2), payments, organic/bio, self-service / 24/7 cues
-- Detects dead websites (404/410/DNS failure) for manual review
-- Merges enriched attributes back into data/all_points.json and appends summary to REPORT.md
+- Detects dead websites (404/410/DNS) and broken SSL certificates so users never hit red browser warning screens
+- Merges enriched attributes back into compact data/all_points.json and appends summary to REPORT.md
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.0 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.1 (+https://github.com/berloga-lab/rootfaro)"
 CACHE_TTL_DAYS = 30
 MAX_HTML_BYTES = 350_000
 
@@ -94,7 +94,6 @@ def should_skip_url(url: str) -> bool:
 
 
 def html_to_clean_text(raw_html: str) -> str:
-    # Remove script, style, noscript, svg blocks
     cleaned = re.sub(r"<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw_html, flags=re.I | re.S)
     cleaned = re.sub(r"<[^>]+>", " ", cleaned)
     cleaned = html_lib.unescape(cleaned)
@@ -144,8 +143,6 @@ def extract_from_text(text: str) -> dict[str, Any]:
 
 def fetch_and_analyze(url: str) -> dict[str, Any]:
     ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
 
     req = urllib.request.Request(
         url,
@@ -181,6 +178,13 @@ def fetch_and_analyze(url: str) -> dict[str, Any]:
                 "checked_at": utc_now_iso(),
                 "extracted": extracted,
             }
+    except ssl.SSLCertVerificationError as exc:
+        return {
+            "status": "ssl_error",
+            "error": str(exc),
+            "checked_at": utc_now_iso(),
+            "extracted": {},
+        }
     except urllib.error.HTTPError as exc:
         status = "dead" if exc.code in (404, 410) else "error"
         return {
@@ -191,6 +195,13 @@ def fetch_and_analyze(url: str) -> dict[str, Any]:
             "extracted": {},
         }
     except (urllib.error.URLError, socket.gaierror) as exc:
+        if isinstance(getattr(exc, "reason", None), ssl.SSLError):
+            return {
+                "status": "ssl_error",
+                "error": str(exc),
+                "checked_at": utc_now_iso(),
+                "extracted": {},
+            }
         reason_str = str(exc).lower()
         status = "dead" if ("name or service not known" in reason_str or "nodename nor servname" in reason_str or "getaddrinfo failed" in reason_str) else "error"
         return {
@@ -217,13 +228,17 @@ def load_cache() -> dict[str, Any]:
         return {}
 
 
-def save_json(path: Path, data: Any) -> None:
+def save_json(path: Path, data: Any, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if compact:
+        text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+    else:
+        text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    path.write_text(text, encoding="utf-8")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.1")
     parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=8, help="Количество потоков")
     args = parser.parse_args()
@@ -236,7 +251,6 @@ def main() -> None:
     points = payload.get("points", []) if isinstance(payload, dict) else payload
     cache = load_cache()
 
-    # Collect unique URLs to check, prioritizing points with empty products_l2
     url_priority: dict[str, int] = {}
     for p in points:
         url = (p.get("contacts") or {}).get("website")
@@ -261,6 +275,7 @@ def main() -> None:
     checked_now = 0
     ok_now = 0
     dead_now = 0
+    ssl_now = 0
     error_now = 0
 
     if to_fetch:
@@ -276,32 +291,47 @@ def main() -> None:
                     ok_now += 1
                 elif st == "dead":
                     dead_now += 1
+                elif st == "ssl_error":
+                    ssl_now += 1
                 else:
                     error_now += 1
 
         save_json(CACHE_FILE, cache)
-        print(f"  Проверено сейчас: {checked_now} (живых: {ok_now}, не работают: {dead_now}, ошибки/таймауты: {error_now})", flush=True)
+        print(
+            f"  Проверено сейчас: {checked_now} (живых: {ok_now}, не работают: {dead_now}, "
+            f"битый SSL: {ssl_now}, ошибки/таймауты: {error_now})",
+            flush=True,
+        )
 
-    # Apply cached enrichment to all points
     enriched_points_count = 0
     newly_added_products = 0
     dead_site_points: list[dict[str, str]] = []
+    ssl_site_points: list[dict[str, str]] = []
 
     for p in points:
-        url = (p.get("contacts") or {}).get("website")
+        contacts = p.get("contacts") or {}
+        url = contacts.get("website")
         if not url or url not in cache:
             continue
         c = cache[url]
-        if c.get("status") == "dead":
+        st = c.get("status")
+
+        if st == "dead":
             dead_site_points.append({"id": p["id"], "name": p["name"], "url": url})
+            contacts["website"] = None
+            p["contacts"] = contacts
             continue
-        if c.get("status") != "ok":
+        if st == "ssl_error":
+            ssl_site_points.append({"id": p["id"], "name": p["name"], "url": url})
+            contacts["website"] = None
+            p["contacts"] = contacts
+            continue
+        if st != "ok":
             continue
 
         ext = c.get("extracted") or {}
         changed = False
 
-        # Merge L1 & L2 products (only add, never delete OSM tags)
         p_l1 = list(p.get("products_l1") or [])
         p_l2 = list(p.get("products_l2") or [])
         before_l2 = len(p_l2)
@@ -321,7 +351,6 @@ def main() -> None:
         p["products_l1"] = p_l1
         p["products_l2"] = p_l2
 
-        # Merge payments
         p_pays = list(p.get("payments") or [])
         for pk in ext.get("payments") or []:
             if pk not in p_pays:
@@ -329,7 +358,6 @@ def main() -> None:
                 changed = True
         p["payments"] = p_pays
 
-        # Merge boolean flags (only upgrade False -> True)
         if ext.get("organic") and not p.get("organic"):
             p["organic"] = True
             changed = True
@@ -342,25 +370,27 @@ def main() -> None:
 
     if isinstance(payload, dict):
         payload["points"] = points
-        save_json(ALL_POINTS_FILE, payload)
+        save_json(ALL_POINTS_FILE, payload, compact=True)
     else:
-        save_json(ALL_POINTS_FILE, points)
+        save_json(ALL_POINTS_FILE, points, compact=True)
 
     report_data = {
         "updated_at": utc_now_iso(),
         "checked_this_run": checked_now,
         "ok_this_run": ok_now,
         "dead_this_run": dead_now,
+        "ssl_error_this_run": ssl_now,
         "error_this_run": error_now,
         "total_cached_sites": len(cache),
         "enriched_points": enriched_points_count,
         "added_product_tags": newly_added_products,
         "dead_sites_total": len(dead_site_points),
+        "ssl_sites_total": len(ssl_site_points),
         "dead_sites_sample": dead_site_points[:20],
+        "ssl_sites_sample": ssl_site_points[:20],
     }
     save_json(ENRICH_REPORT_FILE, report_data)
 
-    # Append enrichment summary to REPORT.md
     if REPORT_FILE.exists():
         rep = REPORT_FILE.read_text(encoding="utf-8")
         marker = "\n## Бот-обогатитель сайтов"
@@ -369,16 +399,16 @@ def main() -> None:
         extra = [
             "",
             "## Бот-обогатитель сайтов",
-            f"- **Проверено сайтов за запуск:** {checked_now} (живых: {ok_now}, мёртвых: {dead_now}, таймаут/ошибка: {error_now})",
+            f"- **Проверено сайтов за запуск:** {checked_now} (живых: {ok_now}, мёртвых: {dead_now}, битый SSL: {ssl_now}, таймаут/ошибка: {error_now})",
             f"- **Всего в кэше бота:** {len(cache)} сайтов",
             f"- **Дополнено карточек данными с сайтов:** **{enriched_points_count}** (+{newly_added_products} тегов продуктов)",
-            f"- **Точек с неработающими сайтами:** {len(dead_site_points)}",
+            f"- **Скрыто проблемных ссылок (мёртвых / битый SSL):** {len(dead_site_points)} / {len(ssl_site_points)}",
         ]
         REPORT_FILE.write_text(rep.rstrip() + "\n" + "\n".join(extra) + "\n", encoding="utf-8")
 
     print(
         f"Готово! Обогащено карточек: {enriched_points_count} (+{newly_added_products} тегов продуктов). "
-        f"Неработающих сайтов найдено: {len(dead_site_points)}.",
+        f"Скрыто битых ссылок: мёртвых={len(dead_site_points)}, SSL={len(ssl_site_points)}.",
         flush=True,
     )
 
