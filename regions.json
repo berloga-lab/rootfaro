@@ -1,102 +1,100 @@
 {
-  "schema_version": "1.0",
-  "description": "Список регионов для автоматического сбора RootFaro из OpenStreetMap. Чтобы подключить регион, поменяйте enabled на true.",
   "regions": [
     {
       "id": "de-nrw-muensterland",
       "name": "Германия — Мюнстерланд (NRW)",
       "country": "DE",
+      "enabled": true,
       "bbox": [
-        51.68,
-        6.75,
-        52.38,
-        8.05
-      ],
-      "enabled": true
+        51.6,
+        6.4,
+        52.4,
+        8.2
+      ]
     },
     {
       "id": "de-nrw-aachen-eifel",
       "name": "Германия — Ахен, Дюрен, Айфель (NRW)",
       "country": "DE",
+      "enabled": true,
       "bbox": [
-        50.45,
-        5.95,
+        50.3,
+        5.85,
         51.15,
-        6.95
-      ],
-      "enabled": true
+        7.15
+      ]
     },
     {
       "id": "nl-limburg",
       "name": "Нидерланды — Лимбург",
       "country": "NL",
+      "enabled": true,
       "bbox": [
         50.75,
-        5.6,
-        51.78,
-        6.22
-      ],
-      "enabled": true
+        5.55,
+        51.8,
+        6.25
+      ]
     },
     {
       "id": "nl-twente-achterhoek",
       "name": "Нидерланды — Твенте и Ахтерхук",
       "country": "NL",
+      "enabled": true,
       "bbox": [
         51.85,
         6.1,
         52.5,
-        7.08
-      ],
-      "enabled": true
+        7.1
+      ]
     },
     {
       "id": "de-nrw-ruhr-rhein",
       "name": "Германия — Рур и Рейнланд (NRW)",
       "country": "DE",
+      "enabled": true,
       "bbox": [
-        51.05,
-        6.15,
-        51.7,
+        50.85,
+        6.2,
+        51.65,
         7.65
-      ],
-      "enabled": false
+      ]
     },
     {
       "id": "nl-brabant",
       "name": "Нидерланды — Северный Брабант",
       "country": "NL",
+      "enabled": true,
       "bbox": [
         51.25,
         4.2,
         51.85,
-        6.0
-      ],
-      "enabled": false
+        5.95
+      ]
     },
     {
       "id": "be-flanders-east",
-      "name": "Бельгия — Лимбург и Антверпен",
+      "name": "Бельгия — Фландрия",
       "country": "BE",
+      "enabled": true,
       "bbox": [
         50.7,
-        4.4,
+        3.55,
         51.5,
         5.9
-      ],
-      "enabled": false
+      ]
     },
     {
       "id": "de-bayern-sued",
       "name": "Германия — Южная Бавария",
       "country": "DE",
+      "enabled": true,
       "bbox": [
-        47.4,
+        47.25,
         10.1,
-        48.3,
-        12.9
-      ],
-      "enabled": false
+        48.35,
+        13.0
+      ]
     }
   ]
 }
