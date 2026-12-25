@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.3)
+RootFaro Bot-Enricher (v1.4)
 - Visits farm/producer websites from data/all_points.json with strict SSL validation
-- SSRF protection: blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes, non-standard ports, and caps redirects at 3 hops (validating every hop)
-- Smart status-based cache TTL: ok=30d, dead/ssl_error=7d, temporary error/timeout=12h
-- Separates website-extracted products into `products_from_site` (never falsely equates them to confirmed OSM tags)
-- Safely propagates `is_24_7` signal when it does not conflict with explicit restricted OSM opening hours
-- Hides dead and broken-SSL links so mobile users never hit browser warning screens
+- Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
+  non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
+- Smart status-based cache TTL: ok=30d, dead=7d (60d after 3+ consecutive failures), ssl_error=7d,
+  temporary error/timeout=12h; auto-prunes stale orphan URLs and writes compact cache JSON
+- Pre-compiled product regexes + negation-aware payment & organic detection ("keine Kartenzahlung", "kein Bio")
+- Context-aware opening hours extraction from Schema.org JSON-LD (openingHours & openingHoursSpecification)
+  and page text (DE/NL/EN/FR) with false-positive protection against ambiguous tokens ("do", "sam", "dim")
+- Separates website findings into `products_from_site`, `products_l1_from_site`, `payments_from_site`,
+  and `hours.from_site`; safe `is_24_7` propagation that never overrides restricted farm shop hours
+- CLI options: --limit, --workers, --timeout, --country, --region, --force, --dry-run
 """
 
 from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import functools
 import html as html_lib
 import ipaddress
 import json
@@ -35,23 +41,27 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.3 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.4 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
+DEFAULT_TIMEOUT_SEC = 15
 ALLOWED_PORTS = {None, 80, 443}
+ORPHAN_PRUNE_DAYS = 90
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
     "ok": 30 * 24,            # 30 days for healthy sites
-    "dead": 7 * 24,           # 7 days in case domain/page comes back
+    "dead": 7 * 24,           # 7 days (escalates to 60 days after 3+ consecutive dead checks)
     "ssl_error": 7 * 24,      # 7 days in case SSL certificate is renewed
     "error": 12,              # 12 hours for transient timeouts / 5xx errors
     "blocked_ssrf": 30 * 24,  # 30 days for unsafe/internal URLs
 }
+DEAD_BACKOFF_THRESHOLD = 3
+DEAD_BACKOFF_TTL_HOURS = 60 * 24
 
 SKIP_DOMAINS = (
     "facebook.com", "instagram.com", "twitter.com", "x.com", "tiktok.com",
-    "youtube.com", "linkedin.com", "google.com", "maps.google.", "goo.gl",
+    "youtube.com", "linkedin.com", "maps.google.", "google.com/maps", "goo.gl",
     "wikipedia.org", "tripadvisor.", "yelp.",
 )
 
@@ -78,10 +88,57 @@ ORGANIC_KEYWORDS = (
 
 SELF_SERVICE_KEYWORDS = (
     "regiomat", "verkaufsautomat", "hofautomat", "milchautomat", "eierautomat",
-    "selbstbedienung", "zelfbediening", "melktap", "24/7", "rund um die uhr",
+    "selbstbedienung", "zelfbediening", "melktap", "milchtankstelle",
+)
+
+# Negation cues immediately preceding a payment or organic keyword (clause-scoped window)
+NEGATION_BEFORE_RE = re.compile(
+    r"(?<![a-zäöüß])("
+    r"kein|keine|keinen|keiner|keines|nicht|ohne|"
+    r"no|not|without|"
+    r"geen|niet|zonder|"
+    r"pas\s+de|pas\s+d'|sans|aucun|aucune"
+    r")(?![a-zäöüß])",
+    re.I,
 )
 
 EXPLICIT_247_RE = re.compile(r"24\s*/\s*7|00:00\s*-\s*24:00", re.I)
+
+# Context-aware 24/7 detection (avoids false positives like "innerhalb 24 Stunden liefern")
+SITE_247_RE = re.compile(
+    r"(?:"
+    r"24\s*/\s*7|"
+    r"rund\s+um\s+die\s+uhr|"
+    r"(?<!innerhalb\s)(?<!binnen\s)(?<!within\s)"
+    r"24\s*(?:stunden|std\.?|uur)\s*(?:am\s+tag\s+|per\s+dag\s+)?"
+    r"(?:geöffnet|offen|open|geopend|erreichbar|zugänglich|verfügbar|täglich|dagelijks|automat|regiomat|selbstbedienung|zelfbediening)"
+    r")",
+    re.I,
+)
+
+
+def _compile_product_rules() -> list[tuple[re.Pattern[str], str, str]]:
+    """Pre-compile PRODUCT_RULES once at import time for fast matching across large HTML pages."""
+    compiled = []
+    for keywords, l1, l2 in PRODUCT_RULES:
+        parts = []
+        for kw in keywords:
+            esc = re.escape(kw.lower())
+            if len(kw) <= 3:
+                parts.append(rf"(?<![a-zäöüß]){esc}(?![a-zäöüß])")
+            else:
+                parts.append(esc)
+        compiled.append((re.compile("|".join(parts)), l1, l2))
+    return compiled
+
+
+COMPILED_PRODUCT_RULES = _compile_product_rules()
+COMPILED_PAYMENT_RULES = {
+    pay_key: re.compile("|".join(re.escape(kw) for kw in kws), re.I)
+    for pay_key, kws in PAYMENT_SITE_RULES.items()
+}
+COMPILED_ORGANIC_RE = re.compile("|".join(re.escape(kw) for kw in ORGANIC_KEYWORDS), re.I)
+COMPILED_SELF_SERVICE_RE = re.compile("|".join(re.escape(kw) for kw in SELF_SERVICE_KEYWORDS), re.I)
 
 
 class SSRFBlockedError(Exception):
@@ -102,10 +159,15 @@ def is_cache_fresh(entry: dict[str, Any], now: datetime | None = None) -> bool:
         return False
     status = str(entry.get("status") or "error")
     ttl_hours = CACHE_TTL_HOURS.get(status, 12)
+    if status == "dead" and int(entry.get("dead_count") or 0) >= DEAD_BACKOFF_THRESHOLD:
+        ttl_hours = DEAD_BACKOFF_TTL_HOURS
     try:
         dt = datetime.strptime(checked_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         ref_now = now or utc_now()
-        return (ref_now - dt) < timedelta(hours=ttl_hours)
+        delta = ref_now - dt
+        if delta < timedelta(0):
+            return False
+        return delta < timedelta(hours=ttl_hours)
     except Exception:
         return False
 
@@ -135,8 +197,18 @@ def is_public_ip(ip_str: str) -> bool:
     return True
 
 
+@functools.lru_cache(maxsize=512)
+def _resolve_host_ips(host: str, port: int) -> tuple[str, ...]:
+    infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    return tuple(dict.fromkeys(sockaddr[0] for _, _, _, _, sockaddr in infos))
+
+
 def validate_public_url(url: str, resolve_dns: bool = True) -> None:
-    """Validate scheme, host, port, and resolved IP addresses against SSRF."""
+    """
+    Best-effort SSRF protection: validates scheme, host, port, and resolved IPs.
+    (Note: urllib performs its own DNS lookup on connect, so DNS rebinding is not
+    eliminated at socket level, which is acceptable for GitHub Actions CI runs.)
+    """
     parsed = urllib.parse.urlparse(url)
     scheme = (parsed.scheme or "").lower()
     if scheme not in ("http", "https"):
@@ -171,17 +243,12 @@ def validate_public_url(url: str, resolve_dns: bool = True) -> None:
     if not resolve_dns:
         return
 
-    try:
-        infos = socket.getaddrinfo(host, port or (443 if scheme == "https" else 80), type=socket.SOCK_STREAM)
-    except socket.gaierror:
-        # Let caller treat DNS lookup failures as dead domain
-        raise
-
-    if not infos:
+    resolved_port = port if port is not None else (443 if scheme == "https" else 80)
+    ips = _resolve_host_ips(host, resolved_port)
+    if not ips:
         raise SSRFBlockedError(f"Не удалось разрешить IP для хоста: {host}")
 
-    for _, _, _, _, sockaddr in infos:
-        ip_str = sockaddr[0]
+    for ip_str in ips:
         if not is_public_ip(ip_str):
             raise SSRFBlockedError(f"Хост {host} указывает на внутренний IP {ip_str}")
 
@@ -192,42 +259,84 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
     max_redirections = MAX_REDIRECTS
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        hops = getattr(req, "_rf_redirect_count", 0) + 1
-        if hops > MAX_REDIRECTS:
-            raise SSRFBlockedError(f"Превышен лимит перенаправлений ({MAX_REDIRECTS})")
-
         abs_url = urllib.parse.urljoin(req.full_url, newurl)
         if should_skip_url(abs_url):
             raise SSRFBlockedError(f"Перенаправление на пропускаемый домен: {abs_url}")
         validate_public_url(abs_url, resolve_dns=True)
-
-        new_req = super().redirect_request(req, fp, code, msg, headers, abs_url)
-        if new_req is not None:
-            setattr(new_req, "_rf_redirect_count", hops)
-        return new_req
+        return super().redirect_request(req, fp, code, msg, headers, abs_url)
 
 
+# ================= OPENING HOURS EXTRACTION =================
 
-DAY_WORD_TO_OSM = {
-    "mo": "Mo", "montag": "Mo", "montags": "Mo", "ma": "Mo", "maandag": "Mo", "mon": "Mo", "monday": "Mo", "lun": "Mo", "lundi": "Mo",
-    "di": "Tu", "dienstag": "Tu", "dienstags": "Tu", "dinsdag": "Tu", "tu": "Tu", "tue": "Tu", "tuesday": "Tu", "mar": "Tu", "mardi": "Tu",
-    "mi": "We", "mittwoch": "We", "mittwochs": "We", "wo": "We", "woensdag": "We", "we": "We", "wed": "We", "wednesday": "We", "mer": "We", "mercredi": "We",
-    "do": "Th", "donnerstag": "Th", "donnerstags": "Th", "donderdag": "Th", "th": "Th", "thu": "Th", "thursday": "Th", "jeu": "Th", "jeudi": "Th",
-    "fr": "Fr", "freitag": "Fr", "freitags": "Fr", "vr": "Fr", "vrijdag": "Fr", "fri": "Fr", "friday": "Fr", "ven": "Fr", "vendredi": "Fr",
-    "sa": "Sa", "samstag": "Sa", "samstags": "Sa", "sonnabend": "Sa", "za": "Sa", "zaterdag": "Sa", "sat": "Sa", "saturday": "Sa", "sam": "Sa", "samedi": "Sa",
-    "so": "Su", "sonntag": "Su", "sonntags": "Su", "zo": "Su", "zondag": "Su", "su": "Su", "sun": "Su", "sunday": "Su", "dim": "Su", "dimanche": "Su",
-    "feiertag": "PH", "feiertage": "PH", "feiertags": "PH", "feestdag": "PH", "feestdagen": "PH", "ph": "PH", "holiday": "PH", "holidays": "PH",
+# Full day names (unambiguous in any case)
+FULL_DAY_TO_OSM = {
+    "montag": "Mo", "montags": "Mo", "maandag": "Mo", "monday": "Mo", "lundi": "Mo",
+    "dienstag": "Tu", "dienstags": "Tu", "dinsdag": "Tu", "tuesday": "Tu", "mardi": "Tu",
+    "mittwoch": "We", "mittwochs": "We", "woensdag": "We", "wednesday": "We", "mercredi": "We",
+    "donnerstag": "Th", "donnerstags": "Th", "donderdag": "Th", "thursday": "Th", "jeudi": "Th",
+    "freitag": "Fr", "freitags": "Fr", "vrijdag": "Fr", "friday": "Fr", "vendredi": "Fr",
+    "samstag": "Sa", "samstags": "Sa", "sonnabend": "Sa", "zaterdag": "Sa", "saturday": "Sa", "samedi": "Sa",
+    "sonntag": "Su", "sonntags": "Su", "zondag": "Su", "sunday": "Su", "dimanche": "Su",
+    "feiertag": "PH", "feiertage": "PH", "feiertags": "PH", "feestdag": "PH", "feestdagen": "PH",
+    "holiday": "PH", "holidays": "PH",
+    "täglich": "Mo-Su", "taeglich": "Mo-Su", "dagelijks": "Mo-Su", "daily": "Mo-Su",
 }
 
-_DAY_ALT = "|".join(sorted(DAY_WORD_TO_OSM.keys(), key=len, reverse=True))
+# Short abbreviations (require uppercase first letter when standalone to avoid "we do", "sam", "dim", "mar")
+SHORT_DAY_TO_OSM = {
+    "mo": "Mo", "ma": "Mo", "mon": "Mo", "lun": "Mo",
+    "di": "Tu", "tu": "Tu", "tue": "Tu", "mar": "Tu",
+    "mi": "We", "wo": "We", "we": "We", "wed": "We", "mer": "We",
+    "do": "Th", "th": "Th", "thu": "Th", "jeu": "Th",
+    "fr": "Fr", "vr": "Fr", "fri": "Fr", "ven": "Fr",
+    "sa": "Sa", "za": "Sa", "sat": "Sa", "sam": "Sa",
+    "so": "Su", "zo": "Su", "su": "Su", "sun": "Su", "dim": "Su",
+    "ph": "PH",
+}
+
+ALL_DAY_TO_OSM = {**FULL_DAY_TO_OSM, **SHORT_DAY_TO_OSM}
+AMBIGUOUS_LOWERCASE_SHORT = {
+    "do", "sam", "dim", "mar", "mer", "lun", "ma", "sa", "so", "mo", "we", "fr", "di", "mi", "tu", "th", "vr", "za", "zo",
+}
+
+_DAY_ALT = "|".join(sorted(ALL_DAY_TO_OSM.keys(), key=len, reverse=True))
+_TIME_POINT = r"\d{1,2}(?:[:.]\d{2})"
+_TIME_RANGE = rf"{_TIME_POINT}\s*(?:[-–—]|bis|tot|to)\s*{_TIME_POINT}(?:\s*(?:uhr|uur|h))?"
+_TIME_RANGE_SIMPLE = r"\d{1,2}\s*(?:[-–—]|bis|tot|to)\s*\d{1,2}\s*(?:uhr|uur)"
+_ANY_TIME_RANGE = rf"(?:{_TIME_RANGE}|{_TIME_RANGE_SIMPLE})"
+
 SITE_HOURS_RULE_RE = re.compile(
     rf"(?<![a-zäöüß])"
     rf"(?P<days>(?:{_DAY_ALT})(?:\s*(?:[-–—]|bis|tot|to|/|&|,|\+|und|en|and)\s*(?:{_DAY_ALT})){{0,4}})"
     rf"\s*[:.]?\s*"
-    rf"(?P<times>\d{{1,2}}[:.]\d{{2}}\s*(?:[-–—]|bis|tot|to)\s*\d{{1,2}}[:.]\d{{2}}"
-    rf"(?:\s*(?:,|&|und|en|and)\s*\d{{1,2}}[:.]\d{{2}}\s*(?:[-–—]|bis|tot|to)\s*\d{{1,2}}[:.]\d{{2}})?)",
+    rf"(?P<times>{_ANY_TIME_RANGE}(?:\s*(?:,|&|und|en|and)\s*{_ANY_TIME_RANGE})?)",
     re.I,
 )
+
+HOURS_HEADING_RE = re.compile(
+    r"(öffnungszeiten|oeffnungszeiten|openingstijden|opening\s+hours|horaires|ladenzeiten|verkaufszeiten|hofladenzeiten)",
+    re.I,
+)
+
+DELIVERY_CONTEXT_BEFORE_RE = re.compile(
+    r"(lieferung|lieferzeiten|versand|zustellung|delivery|bezorging|livraison)\s*[:\-–]?\s*$",
+    re.I,
+)
+
+SCHEMA_DAY_MAP = {
+    "monday": "Mo", "tuesday": "Tu", "wednesday": "We", "thursday": "Th",
+    "friday": "Fr", "saturday": "Sa", "sunday": "Su", "publicholidays": "PH",
+}
+DAY_ORDER = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su", "PH"]
+
+
+def _is_ambiguous_day_match(days_raw: str) -> bool:
+    """Reject lowercase ambiguous 2-3 letter tokens when standalone (e.g., English 'do', 'we', 'so')."""
+    stripped = days_raw.strip()
+    low = stripped.lower()
+    if low in AMBIGUOUS_LOWERCASE_SHORT and stripped == low:
+        return True
+    return False
 
 
 def _normalize_site_days(days_raw: str) -> str:
@@ -237,32 +346,112 @@ def _normalize_site_days(days_raw: str) -> str:
         t_clean = tok.strip().lower()
         if not t_clean:
             continue
-        if t_clean in DAY_WORD_TO_OSM:
-            out.append(DAY_WORD_TO_OSM[t_clean])
+        if t_clean in ALL_DAY_TO_OSM:
+            out.append(ALL_DAY_TO_OSM[t_clean])
         elif t_clean in ("-", "–", "—", "bis", "tot", "to"):
             out.append("-")
         else:
             out.append(",")
     joined = "".join(out)
-    # Clean duplicate separators
     joined = re.sub(r",+", ",", joined).strip(",-")
     return joined
 
 
 def _normalize_site_times(times_raw: str) -> str | None:
-    pairs = re.findall(r"(\d{1,2})[:.](\d{2})\s*(?:[-–—]|bis|tot|to)\s*(\d{1,2})[:.](\d{2})", times_raw, flags=re.I)
+    pairs = re.findall(
+        r"(\d{1,2})(?:[:.](\d{2}))?\s*(?:[-–—]|bis|tot|to)\s*(\d{1,2})(?:[:.](\d{2}))?",
+        times_raw,
+        flags=re.I,
+    )
     if not pairs:
         return None
     norm_ranges = []
     for h1, m1, h2, m2 in pairs:
-        ih1, im1, ih2, im2 = int(h1), int(m1), int(h2), int(m2)
+        ih1, im1 = int(h1), int(m1 or "0")
+        ih2, im2 = int(h2), int(m2 or "0")
         if not (0 <= ih1 <= 24 and 0 <= im1 <= 59 and 0 <= ih2 <= 24 and 0 <= im2 <= 59):
+            return None
+        if ih1 == 0 and im1 == 0 and ih2 == 0 and im2 == 0:
             return None
         # Convert 00:00 end time to 24:00 (standard OSM format)
         if ih2 == 0 and im2 == 0 and ih1 > 0:
             ih2 = 24
+        if ih1 == ih2 and im1 == im2:
+            return None
         norm_ranges.append(f"{ih1:02d}:{im1:02d}-{ih2:02d}:{im2:02d}")
     return ", ".join(norm_ranges)
+
+
+def _format_day_list_to_osm(days: list[str]) -> str:
+    uniq = sorted(set(days), key=lambda d: DAY_ORDER.index(d) if d in DAY_ORDER else 99)
+    if not uniq:
+        return ""
+    regular = [d for d in uniq if d != "PH"]
+    has_ph = "PH" in uniq
+    parts: list[str] = []
+    if regular:
+        idxs = [DAY_ORDER.index(d) for d in regular]
+        start = prev = idxs[0]
+        for idx in idxs[1:] + [None]:
+            if idx is not None and idx == prev + 1:
+                prev = idx
+                continue
+            if prev - start >= 2:
+                parts.append(f"{DAY_ORDER[start]}-{DAY_ORDER[prev]}")
+            elif prev == start + 1:
+                parts.append(f"{DAY_ORDER[start]},{DAY_ORDER[prev]}")
+            else:
+                parts.append(DAY_ORDER[start])
+            if idx is not None:
+                start = prev = idx
+    if has_ph:
+        parts.append("PH")
+    return ",".join(parts)
+
+
+def _parse_jsonld_spec(spec_val: Any) -> str | None:
+    specs = spec_val if isinstance(spec_val, list) else ([spec_val] if isinstance(spec_val, dict) else [])
+    by_time: dict[str, list[str]] = {}
+    for item in specs:
+        if not isinstance(item, dict):
+            continue
+        opens = str(item.get("opens") or "").strip()
+        closes = str(item.get("closes") or "").strip()
+        if not opens or not closes:
+            continue
+        norm_t = _normalize_site_times(f"{opens[:5]}-{closes[:5]}")
+        if not norm_t:
+            continue
+        raw_days = item.get("dayOfWeek")
+        day_items = raw_days if isinstance(raw_days, list) else ([raw_days] if raw_days else [])
+        for d in day_items:
+            d_name = str(d).rsplit("/", 1)[-1].strip().lower()
+            osm_d = SCHEMA_DAY_MAP.get(d_name)
+            if osm_d:
+                by_time.setdefault(norm_t, []).append(osm_d)
+    if not by_time:
+        return None
+    rules = []
+    for t_str, d_list in by_time.items():
+        d_osm = _format_day_list_to_osm(d_list)
+        if d_osm:
+            rules.append(f"{d_osm} {t_str}")
+    return _join_rules_safely(rules)
+
+
+def _join_rules_safely(rules: list[str], max_len: int = 240) -> str | None:
+    out: list[str] = []
+    total = 0
+    for r in rules:
+        r_clean = r.strip()
+        if not r_clean:
+            continue
+        add_len = len(r_clean) + (2 if out else 0)
+        if total + add_len > max_len:
+            break
+        out.append(r_clean)
+        total += add_len
+    return "; ".join(out) if out else None
 
 
 def extract_jsonld_hours(raw_html: str) -> str | None:
@@ -281,26 +470,36 @@ def extract_jsonld_hours(raw_html: str) -> str | None:
                 else:
                     expanded.append(n)
         for node in expanded:
+            spec = node.get("openingHoursSpecification")
+            if spec:
+                parsed_spec = _parse_jsonld_spec(spec)
+                if parsed_spec:
+                    return parsed_spec
             oh = node.get("openingHours")
             if isinstance(oh, str) and len(oh.strip()) >= 6:
-                return oh.strip()[:160]
+                rules = [r.strip() for r in oh.split(";") if r.strip()]
+                joined = _join_rules_safely(rules)
+                if joined:
+                    return joined
             if isinstance(oh, list):
                 strs = [str(x).strip() for x in oh if isinstance(x, str) and x.strip()]
-                if strs:
-                    return "; ".join(strs)[:220]
+                joined = _join_rules_safely(strs)
+                if joined:
+                    return joined
     return None
 
 
-def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
-    if raw_html:
-        jld = extract_jsonld_hours(raw_html)
-        if jld:
-            return jld
-
+def _scan_hours_in_text(segment: str) -> list[str]:
     found: list[str] = []
     seen: set[str] = set()
-    for m in SITE_HOURS_RULE_RE.finditer(text):
-        days_norm = _normalize_site_days(m.group("days"))
+    for m in SITE_HOURS_RULE_RE.finditer(segment):
+        days_raw = m.group("days")
+        if _is_ambiguous_day_match(days_raw):
+            continue
+        before = segment[max(0, m.start() - 35): m.start()]
+        if DELIVERY_CONTEXT_BEFORE_RE.search(before):
+            continue
+        days_norm = _normalize_site_days(days_raw)
         times_norm = _normalize_site_times(m.group("times"))
         if not days_norm or not times_norm:
             continue
@@ -310,7 +509,25 @@ def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
             found.append(entry)
         if len(found) >= 6:
             break
-    return "; ".join(found) if found else None
+    return found
+
+
+def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
+    if raw_html:
+        jld = extract_jsonld_hours(raw_html)
+        if jld:
+            return jld
+
+    # Prefer matches inside a dedicated Opening Hours section when present
+    for hm in HOURS_HEADING_RE.finditer(text):
+        window = text[hm.end(): hm.end() + 450]
+        scoped = _scan_hours_in_text(window)
+        if scoped:
+            return _join_rules_safely(scoped)
+
+    # Fallback: scan full page text
+    full_matches = _scan_hours_in_text(text)
+    return _join_rules_safely(full_matches) if full_matches else None
 
 
 def html_to_clean_text(raw_html: str) -> str:
@@ -321,36 +538,36 @@ def html_to_clean_text(raw_html: str) -> str:
     return cleaned
 
 
+def _has_affirmative_match(pattern: re.Pattern[str], blob: str) -> bool:
+    """Return True if pattern matches anywhere in blob without a negation cue in the same clause."""
+    for m in pattern.finditer(blob):
+        before = blob[max(0, m.start() - 32): m.start()]
+        before = re.split(r"[.!?\n;,]", before)[-1]
+        if not NEGATION_BEFORE_RE.search(before):
+            return True
+    return False
+
+
 def extract_from_text(text: str, raw_html: str = "") -> dict[str, Any]:
     blob = " " + text.lower() + " "
 
     l1_found: list[str] = []
     l2_found: list[str] = []
-    for keywords, l1, l2 in PRODUCT_RULES:
-        matched = False
-        for kw in keywords:
-            if len(kw) <= 3:
-                if re.search(rf"(?<![a-zäöüß]){re.escape(kw)}(?![a-zäöüß])", blob):
-                    matched = True
-                    break
-            elif kw in blob:
-                matched = True
-                break
-        if matched:
+    for regex, l1, l2 in COMPILED_PRODUCT_RULES:
+        if regex.search(blob):
             if l1 not in l1_found:
                 l1_found.append(l1)
             if l2 not in l2_found:
                 l2_found.append(l2)
 
     payments_found: list[str] = []
-    for pay_key, kws in PAYMENT_SITE_RULES.items():
-        if any(kw in blob for kw in kws):
+    for pay_key, regex in COMPILED_PAYMENT_RULES.items():
+        if _has_affirmative_match(regex, blob):
             payments_found.append(pay_key)
 
-    organic = any(kw in blob for kw in ORGANIC_KEYWORDS)
-    self_service = any(kw in blob for kw in SELF_SERVICE_KEYWORDS)
-    is_24_7 = bool(re.search(r"24\s*/\s*7|rund um die uhr|24\s*stunden|24\s*uur", blob))
-
+    organic = _has_affirmative_match(COMPILED_ORGANIC_RE, blob)
+    self_service = bool(COMPILED_SELF_SERVICE_RE.search(blob))
+    is_24_7 = bool(SITE_247_RE.search(blob))
     opening_hours = extract_hours_from_text(text, raw_html)
 
     return {
@@ -364,7 +581,12 @@ def extract_from_text(text: str, raw_html: str = "") -> dict[str, Any]:
     }
 
 
-def fetch_and_analyze(url: str) -> dict[str, Any]:
+def _looks_like_html_bytes(raw_bytes: bytes) -> bool:
+    head = raw_bytes[:512].lstrip().lower()
+    return any(marker in head for marker in (b"<!doctype", b"<html", b"<head", b"<body", b"<meta"))
+
+
+def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC) -> dict[str, Any]:
     try:
         validate_public_url(url, resolve_dns=True)
     except SSRFBlockedError as exc:
@@ -398,9 +620,9 @@ def fetch_and_analyze(url: str) -> dict[str, Any]:
         method="GET",
     )
     try:
-        with opener.open(req, timeout=10) as resp:
+        with opener.open(req, timeout=timeout_sec) as resp:
             ctype = (resp.headers.get("Content-Type") or "").lower()
-            if "text/html" not in ctype and "application/xhtml" not in ctype and ctype != "":
+            if ctype and "text/html" not in ctype and "application/xhtml" not in ctype:
                 return {
                     "status": "ok",
                     "http_code": resp.status,
@@ -408,6 +630,15 @@ def fetch_and_analyze(url: str) -> dict[str, Any]:
                     "extracted": {},
                 }
             raw_bytes = resp.read(MAX_HTML_BYTES)
+            if not ctype and not _looks_like_html_bytes(raw_bytes):
+                return {
+                    "status": "ok",
+                    "http_code": resp.status,
+                    "checked_at": utc_now_iso(),
+                    "extracted": {},
+                }
+
+            truncated = len(raw_bytes) == MAX_HTML_BYTES
             charset = resp.headers.get_content_charset() or "utf-8"
             try:
                 raw_html = raw_bytes.decode(charset, errors="replace")
@@ -416,12 +647,15 @@ def fetch_and_analyze(url: str) -> dict[str, Any]:
 
             text = html_to_clean_text(raw_html)
             extracted = extract_from_text(text, raw_html)
-            return {
+            result: dict[str, Any] = {
                 "status": "ok",
                 "http_code": resp.status,
                 "checked_at": utc_now_iso(),
                 "extracted": extracted,
             }
+            if truncated:
+                result["truncated"] = True
+            return result
     except SSRFBlockedError as exc:
         return {
             "status": "blocked_ssrf",
@@ -472,15 +706,17 @@ def fetch_and_analyze(url: str) -> dict[str, Any]:
 
 def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[bool, int]:
     """
-    Merge website-extracted data into a point without equating website keywords
-    to confirmed OSM product tags, and safely apply 24/7 signal.
+    Merge website-extracted data into a point while preserving provenance
+    (`products_from_site`, `products_l1_from_site`, `payments_from_site`, `hours.from_site`)
+    and preventing false 24/7 flags on daytime farm shops/producers.
     Returns (changed, newly_added_site_products_count).
     """
     changed = False
     newly_added = 0
 
-    # 1. Products: keep confirmed OSM tags untouched, track website findings in `products_from_site`
+    # 1. Products: keep confirmed OSM tags untouched, track website findings separately
     p_l1 = list(p.get("products_l1") or [])
+    p_l1_from_site = list(p.get("products_l1_from_site") or [])
     p_l2 = list(p.get("products_l2") or [])
     confirmed_set = set(p.get("products_confirmed") or [])
     from_site = list(p.get("products_from_site") or [])
@@ -488,6 +724,8 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
     for k in ext.get("products_l1") or []:
         if k not in p_l1:
             p_l1.append(k)
+            if k not in p_l1_from_site:
+                p_l1_from_site.append(k)
             changed = True
 
     for k in ext.get("products_l2") or []:
@@ -500,17 +738,24 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
             changed = True
 
     p["products_l1"] = p_l1
+    if p_l1_from_site:
+        p["products_l1_from_site"] = p_l1_from_site
     p["products_l2"] = p_l2
     if from_site:
         p["products_from_site"] = from_site
 
-    # 2. Payments
+    # 2. Payments (track site-derived payment methods separately as well)
     p_pays = list(p.get("payments") or [])
+    pays_from_site = list(p.get("payments_from_site") or [])
     for pk in ext.get("payments") or []:
         if pk not in p_pays:
             p_pays.append(pk)
+            if pk not in pays_from_site:
+                pays_from_site.append(pk)
             changed = True
     p["payments"] = p_pays
+    if pays_from_site:
+        p["payments_from_site"] = pays_from_site
 
     # 3. Organic & self-service flags
     if ext.get("organic") and not p.get("organic"):
@@ -532,15 +777,19 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
         self_h = str(hours.get("self_service") or "").strip()
         is_vending_only = ("farm_shop" not in cats and "producer" not in cats)
 
-        # Do not override explicit restricted OSM hours on a vending-only point
-        vending_has_restricted_hours = (
-            is_vending_only and bool(raw_h) and not EXPLICIT_247_RE.search(raw_h)
-        )
-        self_has_restricted_hours = (
-            bool(self_h) and not EXPLICIT_247_RE.search(self_h)
+        has_restricted_raw = bool(raw_h) and not EXPLICIT_247_RE.search(raw_h)
+        has_restricted_self = bool(self_h) and not EXPLICIT_247_RE.search(self_h)
+
+        # Promote to 24/7 ONLY if:
+        # - vending-only point without explicit restricted OSM hours, OR
+        # - farm shop/producer whose website explicitly mentions a vending/self-service machine
+        #   and does not have restricted self-service hours (avoids "24/7 online shop" false positives)
+        can_promote_247 = (
+            (is_vending_only and not has_restricted_raw and not has_restricted_self)
+            or (not is_vending_only and bool(ext.get("self_service")) and not has_restricted_self)
         )
 
-        if not vending_has_restricted_hours and not self_has_restricted_hours:
+        if can_promote_247:
             if not p.get("is_24_7"):
                 p["is_24_7"] = True
                 changed = True
@@ -571,8 +820,32 @@ def load_cache() -> dict[str, Any]:
         return {}
     try:
         return json.loads(CACHE_FILE.read_text(encoding="utf-8"))
-    except Exception:
+    except Exception as exc:
+        print(f"  [!] Кэш {CACHE_FILE} повреждён ({exc}), начинаем с пустого кэша.", flush=True)
         return {}
+
+
+def prune_cache(cache: dict[str, Any], active_urls: set[str], now: datetime | None = None) -> int:
+    """Remove cache entries that are no longer referenced by any point and older than ORPHAN_PRUNE_DAYS."""
+    ref_now = now or utc_now()
+    cutoff = timedelta(days=ORPHAN_PRUNE_DAYS)
+    to_remove = []
+    for url, entry in cache.items():
+        if url in active_urls:
+            continue
+        checked_at = entry.get("checked_at") if isinstance(entry, dict) else None
+        if not checked_at:
+            to_remove.append(url)
+            continue
+        try:
+            dt = datetime.strptime(checked_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            if (ref_now - dt) > cutoff:
+                to_remove.append(url)
+        except Exception:
+            to_remove.append(url)
+    for url in to_remove:
+        cache.pop(url, None)
+    return len(to_remove)
 
 
 def save_json(path: Path, data: Any, compact: bool = False) -> None:
@@ -585,9 +858,14 @@ def save_json(path: Path, data: Any, compact: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.3")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.4")
     parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=8, help="Количество потоков")
+    parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
+    parser.add_argument("--country", default="", help="Фильтр по ISO-коду страны (например, DE)")
+    parser.add_argument("--region", default="", help="Фильтр по region_id")
+    parser.add_argument("--force", action="store_true", help="Игнорировать TTL кэша для выбранных сайтов")
+    parser.add_argument("--dry-run", action="store_true", help="Проверить сайты без записи файлов на диск")
     args = parser.parse_args()
 
     if not ALL_POINTS_FILE.exists():
@@ -598,28 +876,54 @@ def main() -> None:
     points = payload.get("points", []) if isinstance(payload, dict) else payload
     cache = load_cache()
 
+    filter_country = args.country.strip().upper()
+    filter_region = args.region.strip()
+    active_urls: set[str] = set()
     url_priority: dict[str, int] = {}
+
     for p in points:
         url = (p.get("contacts") or {}).get("website")
+        if url:
+            active_urls.add(url)
         if not url or should_skip_url(url):
             continue
-        if url in cache and is_cache_fresh(cache[url]):
+        if filter_country and str(p.get("country") or "").upper() != filter_country:
             continue
+        if filter_region and str(p.get("region_id") or "") != filter_region:
+            continue
+        if not args.force and url in cache and is_cache_fresh(cache[url]):
+            continue
+
         prio = 0
+        if str(p.get("source") or "").startswith("manual"):
+            prio += 20
         if not p.get("products_l2"):
             prio += 10
-        if not p.get("payments"):
-            prio += 5
         if not (p.get("hours") or {}).get("raw"):
             prio += 6
+        if not p.get("payments"):
+            prio += 5
+        # Lower priority for repeatedly dead sites
+        prev_dead = int((cache.get(url) or {}).get("dead_count") or 0)
+        if prev_dead >= DEAD_BACKOFF_THRESHOLD:
+            prio -= 10
+
         if url not in url_priority or prio > url_priority[url]:
             url_priority[url] = prio
 
+    total_queue = len(url_priority)
     to_fetch = [
         u for u, _ in sorted(url_priority.items(), key=lambda kv: kv[1], reverse=True)[: args.limit]
     ]
+    remaining_queue = max(0, total_queue - len(to_fetch))
 
-    print(f"=== RootFaro Bot-Enricher v1.3: сайтов в очереди на проверку: {len(to_fetch)} (всего в кэше: {len(cache)}) ===", flush=True)
+    print(
+        f"=== RootFaro Bot-Enricher v1.4: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"останется {remaining_queue} (всего в кэше: {len(cache)}) ===",
+        flush=True,
+    )
+    if args.dry_run:
+        print("Режим --dry-run: файлы на диск записываться не будут.", flush=True)
 
     checked_now = 0
     ok_now = 0
@@ -630,28 +934,46 @@ def main() -> None:
 
     if to_fetch:
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            future_map = {pool.submit(fetch_and_analyze, url): url for url in to_fetch}
+            future_map = {pool.submit(fetch_and_analyze, url, args.timeout): url for url in to_fetch}
             for fut in concurrent.futures.as_completed(future_map):
                 url = future_map[fut]
-                res = fut.result()
+                try:
+                    res = fut.result()
+                except Exception as exc:
+                    res = {
+                        "status": "error",
+                        "error": str(exc),
+                        "checked_at": utc_now_iso(),
+                        "extracted": {},
+                    }
+
+                prev_entry = cache.get(url) or {}
+                st = res.get("status")
+                if st == "dead":
+                    res["dead_count"] = int(prev_entry.get("dead_count") or 0) + 1
+                    dead_now += 1
+                else:
+                    if st == "ok":
+                        res["dead_count"] = 0
+                        ok_now += 1
+                    elif st == "ssl_error":
+                        ssl_now += 1
+                    elif st == "blocked_ssrf":
+                        blocked_now += 1
+                    else:
+                        error_now += 1
+
                 cache[url] = res
                 checked_now += 1
-                st = res.get("status")
-                if st == "ok":
-                    ok_now += 1
-                elif st == "dead":
-                    dead_now += 1
-                elif st == "ssl_error":
-                    ssl_now += 1
-                elif st == "blocked_ssrf":
-                    blocked_now += 1
-                else:
-                    error_now += 1
 
-        save_json(CACHE_FILE, cache)
+        pruned = prune_cache(cache, active_urls)
+        if not args.dry_run:
+            save_json(CACHE_FILE, cache, compact=True)
         print(
             f"  Проверено сейчас: {checked_now} (живых: {ok_now}, не работают: {dead_now}, "
-            f"битый SSL: {ssl_now}, заблокировано SSRF: {blocked_now}, временные ошибки: {error_now})",
+            f"битый SSL: {ssl_now}, заблокировано SSRF: {blocked_now}, временные ошибки: {error_now}"
+            + (f", очищено старых из кэша: {pruned}" if pruned else "")
+            + ")",
             flush=True,
         )
 
@@ -687,6 +1009,14 @@ def main() -> None:
         if changed:
             enriched_points_count += 1
 
+    if args.dry_run:
+        print(
+            f"[dry-run] Обогащено карточек: {enriched_points_count} (+{newly_added_products} тегов продуктов). "
+            f"Битых ссылок: мёртвых={len(dead_site_points)}, SSL/SSRF={len(ssl_site_points)}.",
+            flush=True,
+        )
+        return
+
     if isinstance(payload, dict):
         payload["points"] = points
         save_json(ALL_POINTS_FILE, payload, compact=True)
@@ -695,6 +1025,8 @@ def main() -> None:
 
     report_data = {
         "updated_at": utc_now_iso(),
+        "queue_total": total_queue,
+        "queue_remaining": remaining_queue,
         "checked_this_run": checked_now,
         "ok_this_run": ok_now,
         "dead_this_run": dead_now,
@@ -711,20 +1043,19 @@ def main() -> None:
     }
     save_json(ENRICH_REPORT_FILE, report_data)
 
-    if REPORT_FILE.exists():
-        rep = REPORT_FILE.read_text(encoding="utf-8")
-        marker = "\n## Бот-обогатитель сайтов"
-        if marker in rep:
-            rep = rep.split(marker)[0]
-        extra = [
-            "",
-            "## Бот-обогатитель сайтов",
-            f"- **Проверено сайтов за запуск:** {checked_now} (живых: {ok_now}, мёртвых: {dead_now}, битый SSL: {ssl_now}, SSRF-блок: {blocked_now}, временные ошибки: {error_now})",
-            f"- **Всего в кэше бота:** {len(cache)} сайтов",
-            f"- **Дополнено карточек данными с сайтов:** **{enriched_points_count}** (+{newly_added_products} тегов продуктов)",
-            f"- **Скрыто проблемных ссылок (мёртвых / битый SSL):** {len(dead_site_points)} / {len(ssl_site_points)}",
-        ]
-        REPORT_FILE.write_text(rep.rstrip() + "\n" + "\n".join(extra) + "\n", encoding="utf-8")
+    rep = REPORT_FILE.read_text(encoding="utf-8") if REPORT_FILE.exists() else "# RootFaro Data Report\n"
+    marker = "\n## Бот-обогатитель сайтов"
+    if marker in rep:
+        rep = rep.split(marker)[0]
+    extra = [
+        "",
+        "## Бот-обогатитель сайтов",
+        f"- **Проверено сайтов за запуск:** {checked_now} из {total_queue} в очереди (живых: {ok_now}, мёртвых: {dead_now}, битый SSL: {ssl_now}, SSRF-блок: {blocked_now}, временные ошибки: {error_now})",
+        f"- **Всего в кэше бота:** {len(cache)} сайтов",
+        f"- **Дополнено карточек данными с сайтов:** **{enriched_points_count}** (+{newly_added_products} тегов продуктов)",
+        f"- **Скрыто проблемных ссылок (мёртвых / битый SSL):** {len(dead_site_points)} / {len(ssl_site_points)}",
+    ]
+    REPORT_FILE.write_text(rep.rstrip() + "\n" + "\n".join(extra) + "\n", encoding="utf-8")
 
     print(
         f"Готово! Обогащено карточек: {enriched_points_count} (+{newly_added_products} тегов продуктов). "
