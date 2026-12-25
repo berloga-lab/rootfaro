@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v2.5)
+RootFaro OSM Data Scraper & Quality Pipeline (v2.6)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -47,7 +47,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.5 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/2.6 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -204,7 +204,11 @@ L2_RU_SHORT = {
     "juice": "Сок",
 }
 
-EXPLICIT_247_RE = re.compile(r"24\s*/\s*7|00:00\s*-\s*24:00", re.I)
+EXPLICIT_247_RE = re.compile(
+    r"^\s*(?:(?:mo\s*-\s*su|daily|täglich|dagelijks)(?:\s*,\s*ph)?\s+)?"
+    r"(?:24\s*/\s*7|00:00\s*-\s*24:00)\s*$",
+    re.I,
+)
 TEXT_247_RE = re.compile(r"24\s*/\s*7|rund um die uhr|24\s*stunden|24\s*uur", re.I)
 
 
@@ -341,7 +345,7 @@ def build_overpass_query(region: dict[str, Any]) -> str:
     """
     Fast inline Overpass query:
     - Uses inline (area.c)(bbox) so Overpass applies the bbox spatial index FIRST
-    - Uses nw (nodes+ways) instead of nwr for shops/vending (avoids heavy relation traversals)
+    - Uses nw (nodes+ways) instead of nwr to avoid heavy relation traversals (OSM relations are intentionally skipped for speed)
     - Drops slow building=farm / landuse=farmyard polygon scans that timed out in dense regions like Flanders
     """
     s, w, n, e = region["bbox"]
@@ -408,7 +412,7 @@ def fetch_overpass(query: str, deadline_sec: int = REGION_DEADLINE_SEC) -> dict[
                 },
                 method="POST",
             )
-            req_timeout = min(HTTP_TIMEOUT, max(12, int(remaining)))
+            req_timeout = min(HTTP_TIMEOUT, max(5, int(remaining) - 1))
             with urllib.request.urlopen(req, timeout=req_timeout) as resp:
                 body = resp.read().decode("utf-8", errors="replace")
                 parsed = json.loads(body)
@@ -418,7 +422,7 @@ def fetch_overpass(query: str, deadline_sec: int = REGION_DEADLINE_SEC) -> dict[
 
                 remark = str(parsed.get("remark", "")).strip()
                 if remark and ("runtime error" in remark.lower() or "timed out" in remark.lower() or not parsed["elements"]):
-                    raise RuntimeError(f"Overpass: {remark}")
+                    raise RuntimeError(f"Overpass (elements={len(parsed['elements'])}): {remark}")
 
                 elapsed = time.monotonic() - t0
                 _PREFERRED_MIRROR = mirror
@@ -427,6 +431,8 @@ def fetch_overpass(query: str, deadline_sec: int = REGION_DEADLINE_SEC) -> dict[
                 return parsed
         except Exception as exc:
             last_err = exc
+            if _PREFERRED_MIRROR == mirror:
+                _PREFERRED_MIRROR = None
             err_str = str(exc).lower()
             if any(k in err_str for k in ("network is unreachable", "errno 101", "name or service not known", "connection refused", "502")):
                 _MIRROR_COOLDOWN_UNTIL[mirror] = time.monotonic() + DEAD_MIRROR_COOLDOWN_SEC
@@ -479,6 +485,31 @@ FORMER_OR_CLOSED_RE = re.compile(
 )
 
 
+def _is_past_end_date(raw_val: str, today: datetime | None = None) -> bool:
+    """Return True only when OSM end_date is a parseable date strictly in the past."""
+    s = (raw_val or "").strip()
+    if not s:
+        return False
+    ref = (today or datetime.now(timezone.utc)).date()
+    m = re.match(r"^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$", s)
+    if not m:
+        return False
+    year = int(m.group(1))
+    month = int(m.group(2)) if m.group(2) else 12
+    day = int(m.group(3)) if m.group(3) else 31
+    if not (1 <= month <= 12):
+        return False
+    # Clamp day to valid end of month (e.g. Feb -> 28/29, Apr -> 30)
+    import calendar
+    max_day = calendar.monthrange(year, month)[1]
+    day = min(day, max_day)
+    try:
+        from datetime import date as _date
+        return _date(year, month, day) < ref
+    except ValueError:
+        return False
+
+
 def has_disused_tag(tags: dict[str, str]) -> bool:
     for k in tags:
         if k.startswith(DISUSED_PREFIXES):
@@ -487,7 +518,7 @@ def has_disused_tag(tags: dict[str, str]) -> bool:
         return True
     if tags.get("abandoned", "").lower() == "yes" or tags.get("disused", "").lower() == "yes":
         return True
-    if tags.get("end_date", "").strip():
+    if _is_past_end_date(tags.get("end_date", "")):
         return True
 
     # Historical / former sites without active shop or vending tags
@@ -915,7 +946,12 @@ def normalize_osm_element(
         categories.append("vending")
 
     if not categories:
-        categories.append("farm_shop")
+        if craft:
+            categories.append("producer")
+        elif amenity == "vending_machine":
+            categories.append("vending")
+        else:
+            categories.append("farm_shop")
 
     website = clean_url(tags.get("website") or tags.get("contact:website") or tags.get("url"))
     phone = (tags.get("phone") or tags.get("contact:phone") or "").strip() or None
@@ -1220,6 +1256,11 @@ def merge_manual_for_region(
                         matched_idx = idx
 
         if matched_idx is not None:
+            if force_nearby:
+                print(
+                    f"  [manual] override_nearby: '{mp_name or mp_id}' заменил '{merged[matched_idx].get('name')}' ({merged[matched_idx].get('id')})",
+                    flush=True,
+                )
             combined = dict(merged[matched_idx])
             for k, v in mp.items():
                 if k == "override_nearby":
@@ -1342,7 +1383,7 @@ def rebuild_global_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.5")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.6")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")
@@ -1425,8 +1466,10 @@ def main() -> None:
             old_raw = json.loads(old_file.read_text(encoding="utf-8"))
             old_pts = old_raw if isinstance(old_raw, list) else old_raw.get("points", [])
             if old_pts and len(auto_points) < len(old_pts) * 0.5:
+                quarantine_reasons_by_region[rid] = reasons
+                excluded_counts_by_region[rid] = reasons.get("manual_blacklist", 0)
                 print(
-                    f"::warning::{rid}: получено {len(auto_points)} точек вместо {len(old_pts)}, оставлены прежние данные",
+                    f"::warning::{rid}: получено {len(auto_points)} точек вместо {len(old_pts)}, оставлены прежние данные (карантин: {dict(reasons)})",
                     flush=True,
                 )
                 continue
