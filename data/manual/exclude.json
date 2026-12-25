@@ -1,0 +1,10 @@
+{
+  "description": "Чёрный список ID точек из OpenStreetMap, которые не должны попадать на карту RootFaro. Можно указывать osm-node-..., node/..., просто цифры ID или ссылку openstreetmap.org.",
+  "exclude": [
+    {
+      "id": "osm-node-5188799506",
+      "name": "Lüdinghauser Brauwerkstatt",
+      "reason": "Устаревшая запись в OSM (9 лет назад), на месте обычный городской магазин"
+    }
+  ]
+}
