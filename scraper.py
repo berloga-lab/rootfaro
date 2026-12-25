@@ -988,11 +988,27 @@ def main() -> None:
     quarantine_reasons_by_region: dict[str, Counter] = {}
     excluded_counts_by_region: dict[str, int] = {}
 
-    for idx, region in enumerate(selected, 1):
+    # Очередь: регион, не ответивший с первого раза, повторяется в конце прогона
+    queue = [(r, 1) for r in selected]
+    failed: list[str] = []
+    done = 0
+
+    while queue:
+        region, round_no = queue.pop(0)
         rid = region["id"]
-        print(f"=== [{idx}/{len(selected)}] Сбор: {region['name']} ({rid}, страна: {region['country']}) ===", flush=True)
+        print(f"=== [{done + 1}/{len(selected)}] Сбор: {region['name']} ({rid}, страна: {region['country']}) ===", flush=True)
         query = build_overpass_query(region)
-        payload = fetch_overpass(query)
+        try:
+            payload = fetch_overpass(query)
+        except RuntimeError as exc:
+            print(f"  [!] {rid}: {exc}", flush=True)
+            if round_no == 1:
+                queue.append((region, 2))
+                time.sleep(60)
+            else:
+                failed.append(rid)
+            continue
+        done += 1
         elements = payload.get("elements") or []
         print(f"  Получено сырых объектов из OSM (внутри границ {region['country']}): {len(elements)}", flush=True)
 
@@ -1028,8 +1044,13 @@ def main() -> None:
             flush=True,
         )
 
-        if idx < len(selected):
-            time.sleep(2)
+        if queue:
+            time.sleep(10)
+
+    if failed:
+        print(f"::warning::Не собраны регионы (оставлены прежние данные, если были): {', '.join(failed)}", flush=True)
+    if selected and not done:
+        sys.exit("Ни один регион не собран: Overpass недоступен")
 
     total_unique = rebuild_global_outputs(all_regions, quarantine_reasons_by_region, excluded_counts_by_region)
     print(f"\nГотово! Всего уникальных точек: {total_unique}. Отчёт сохранён в REPORT.md", flush=True)
