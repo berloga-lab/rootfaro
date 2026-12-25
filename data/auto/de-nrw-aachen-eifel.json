@@ -165,6 +165,65 @@
     "osm_url": "https://www.openstreetmap.org/node/8718917341"
   },
   {
+    "id": "osm-node-7781280485",
+    "name": "Ölmühle Hof Becker",
+    "lat": 50.824538,
+    "lon": 7.071295,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "dairy_eggs",
+      "produce",
+      "bakery",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "potatoes",
+      "flour",
+      "honey",
+      "oil"
+    ],
+    "hours": {
+      "shop": "Mo-Su 06:00-22:00",
+      "self_service": null,
+      "raw": "Mo-Su 06:00-22:00"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.hofbecker.de/",
+      "phone": "+49 2208 909380"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7781280485"
+  },
+  {
     "id": "osm-way-841216290",
     "name": "Waldhausener Hofladen",
     "lat": 50.747746,
@@ -745,6 +804,151 @@
     "osm_url": "https://www.openstreetmap.org/way/91815094"
   },
   {
+    "id": "osm-node-1442010589",
+    "name": "WeinZeit Beuel",
+    "lat": 50.738711,
+    "lon": 7.117182,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "hours": {
+      "shop": "Mo,Th,Su 17:00-24:00; Fr,Sa 17:00-02:00; Tu,We off",
+      "self_service": null,
+      "raw": "Mo,Th,Su 17:00-24:00; Fr,Sa 17:00-02:00; Tu,We off"
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": "Gottfried-Claren-Straße 2",
+      "postcode": "53225",
+      "city": "Bonn",
+      "formatted": "Gottfried-Claren-Straße 2, 53225 Bonn"
+    },
+    "contacts": {
+      "website": "https://www.weinzeit-beuel.de/",
+      "phone": "+49 228 929979"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1442010589"
+  },
+  {
+    "id": "osm-node-1591487339",
+    "name": "Imbacher Bauernhof",
+    "lat": 51.079967,
+    "lon": 7.017977,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Th 09:00-13:00,15:00-18:00; Fr 09:00-18:00; Sa 08:00-13:00",
+      "self_service": null,
+      "raw": "Mo-Th 09:00-13:00,15:00-18:00; Fr 09:00-18:00; Sa 08:00-13:00"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": "Imbach 56",
+      "postcode": "51381",
+      "city": "Leverkusen",
+      "formatted": "Imbach 56, 51381 Leverkusen"
+    },
+    "contacts": {
+      "website": "https://www.baumhoegger-wieden.de/",
+      "phone": "+49 2171 30984"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1591487339"
+  },
+  {
+    "id": "osm-node-13990898885",
+    "name": "Hofladen Heidehof Pomster",
+    "lat": 50.347553,
+    "lon": 6.853917,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "mobile"
+    ],
+    "address": {
+      "street": "Heidehof 1",
+      "postcode": "53534",
+      "city": "Pomster",
+      "formatted": "Heidehof 1, 53534 Pomster"
+    },
+    "contacts": {
+      "website": "https://www.facebook.com/HeidehofPomster/",
+      "phone": "+49 1782310622"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13990898885"
+  },
+  {
     "id": "osm-way-464947268",
     "name": "Spargelhof Wolf",
     "lat": 50.839147,
@@ -795,6 +999,53 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/464947268"
+  },
+  {
+    "id": "osm-way-1263065387",
+    "name": "Naturhof Wolfsberg",
+    "lat": 50.699545,
+    "lon": 7.015129,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Fr 09:00-18:30; Sa 09:00-16:00; Su off",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-18:30; Sa 09:00-16:00; Su off"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": "Raiffeisenstraße 51",
+      "postcode": "53347",
+      "city": "Alfter",
+      "formatted": "Raiffeisenstraße 51, 53347 Alfter"
+    },
+    "contacts": {
+      "website": "https://www.naturhof-wolfsberg.de/",
+      "phone": "+49 228 96499450"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/1263065387"
   },
   {
     "id": "osm-node-1684608982",
@@ -1083,6 +1334,54 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3769247725"
+  },
+  {
+    "id": "osm-node-4193272520",
+    "name": "Weingut Erwin Riske",
+    "lat": 50.534413,
+    "lon": 7.040492,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "hours": {
+      "shop": "Mo-Fr 10:00-18:00; Sa 12:00-22:00; Su 12:00-20:00",
+      "self_service": null,
+      "raw": "Mo-Fr 10:00-18:00; Sa 12:00-22:00; Su 12:00-20:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Wingertstraße 26",
+      "postcode": "53507",
+      "city": "Dernau",
+      "formatted": "Wingertstraße 26, 53507 Dernau"
+    },
+    "contacts": {
+      "website": "https://www.weingut-riske.de/",
+      "phone": "+49 2643 8406"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4193272520"
   },
   {
     "id": "osm-node-4197080987",
@@ -1429,6 +1728,150 @@
     "osm_url": "https://www.openstreetmap.org/node/10931826015"
   },
   {
+    "id": "osm-node-10958285715",
+    "name": "Eichenhof - Hühnerhof",
+    "lat": 50.354427,
+    "lon": 6.558996,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "poultry"
+    ],
+    "hours": {
+      "shop": "Sa 10:00-12:00",
+      "self_service": null,
+      "raw": "Sa 10:00-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Auf den Eichen 15",
+      "postcode": "54584",
+      "city": "Jünkerath",
+      "formatted": "Auf den Eichen 15, 54584 Jünkerath"
+    },
+    "contacts": {
+      "website": "http://eichenhof-glaadt.de/",
+      "phone": "+49 6597 2380"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10958285715"
+  },
+  {
+    "id": "osm-node-11755802825",
+    "name": "Imkerei Krieger",
+    "lat": 50.906258,
+    "lon": 6.97141,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "hours": {
+      "shop": "Mo-Fr 08:00-17:00",
+      "self_service": null,
+      "raw": "Mo-Fr 08:00-17:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Goltsteinstraße 95",
+      "postcode": "50968",
+      "city": "Köln",
+      "formatted": "Goltsteinstraße 95, 50968 Köln"
+    },
+    "contacts": {
+      "website": "https://imkerei-krieger.com",
+      "phone": "+49 177 4750102"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11755802825"
+  },
+  {
+    "id": "osm-node-14206304894",
+    "name": "Weingut Paul Schumacher",
+    "lat": 50.536965,
+    "lon": 7.063616,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "hours": {
+      "shop": "Fr 15:00-22:00; Sa 12:00-22:00; Su 12:00-22:00",
+      "self_service": null,
+      "raw": "Fr 15:00-22:00; Sa 12:00-22:00; Su 12:00-22:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Im Teufenbach 77",
+      "postcode": "53474",
+      "city": "Bad Neuenahr-Ahrweiler",
+      "formatted": "Im Teufenbach 77, 53474 Bad Neuenahr-Ahrweiler"
+    },
+    "contacts": {
+      "website": "https://www.weingut-ps.de/",
+      "phone": "+49 177 7534225"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14206304894"
+  },
+  {
     "id": "osm-way-106650412",
     "name": "Hubertushof - Rothkopf Eifel-Gemüse",
     "lat": 50.680376,
@@ -1573,6 +2016,202 @@
     "osm_url": "https://www.openstreetmap.org/way/138582572"
   },
   {
+    "id": "osm-way-164012202",
+    "name": "Biolandhof Apfelbacher",
+    "lat": 50.749007,
+    "lon": 6.964245,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "apples"
+    ],
+    "hours": {
+      "shop": "Mo-Fr 09:00-19:00; Sa 09:00-14:00; Su,PH off",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-19:00; Sa 09:00-14:00; Su,PH off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Tombergstraße 1",
+      "postcode": "53332",
+      "city": "Bornheim",
+      "formatted": "Tombergstraße 1, 53332 Bornheim"
+    },
+    "contacts": {
+      "website": "https://www.bioland-apfelbacher.de/",
+      "phone": "+49 2222 9271616"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/164012202"
+  },
+  {
+    "id": "osm-way-1095405531",
+    "name": "Weingut Sonnenberg",
+    "lat": 50.548696,
+    "lon": 7.138496,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "hours": {
+      "shop": "Mo-Fr 10:00-12:00,14:00-18:00; Sa 10:00-14:00; Su,PH 10:00-12:00",
+      "self_service": null,
+      "raw": "Mo-Fr 10:00-12:00,14:00-18:00; Sa 10:00-14:00; Su,PH 10:00-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Heerstraße 98",
+      "postcode": "53474",
+      "city": "Bad Neuenahr-Ahrweiler",
+      "formatted": "Heerstraße 98, 53474 Bad Neuenahr-Ahrweiler"
+    },
+    "contacts": {
+      "website": "https://weingut-sonnenberg.de",
+      "phone": "+49 2641 6713"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/1095405531"
+  },
+  {
+    "id": "osm-way-1177199713",
+    "name": "Hoflädchen",
+    "lat": 51.122577,
+    "lon": 6.999763,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "dairy_eggs",
+      "produce"
+    ],
+    "products_l2": [
+      "milk",
+      "vegetables"
+    ],
+    "hours": {
+      "shop": "Mo-Fr 07:00-20:00; Sa-Su 08:00-20:00; PH 09:00-17:00",
+      "self_service": null,
+      "raw": "Mo-Fr 07:00-20:00; Sa-Su 08:00-20:00; PH 09:00-17:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Linde",
+      "postcode": "42699",
+      "city": "Solingen",
+      "formatted": "Linde, 42699 Solingen"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Verkaufshäuschen vom Bauernhof, hat auch einen Milch-Automaten. Hier gibt es u.a. Eis im Becher mit Holz-Löffel für Spaziergänger und Produkte von anderen Höfen.",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [
+      "https://osm.memg.eu/Hoflaedchen.jpg"
+    ],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/1177199713"
+  },
+  {
+    "id": "osm-node-1407115633",
+    "name": "Hofladen Biohof Bursch",
+    "lat": 50.7677,
+    "lon": 6.955914,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Fr 08:30-18:30; Sa 08:30-15:00",
+      "self_service": null,
+      "raw": "Mo-Fr 08:30-18:30; Sa 08:30-15:00"
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": "Weidenpeschweg 31",
+      "postcode": "53332",
+      "city": "Bornheim",
+      "formatted": "Weidenpeschweg 31, 53332 Bornheim"
+    },
+    "contacts": {
+      "website": "https://www.biohof-bursch.de/",
+      "phone": "+49 2227 919914"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1407115633"
+  },
+  {
     "id": "osm-node-7093690040",
     "name": "Kasselberger Hühnerhof",
     "lat": 51.039168,
@@ -1685,6 +2324,52 @@
     "osm_url": "https://www.openstreetmap.org/node/7214959899"
   },
   {
+    "id": "osm-node-7435707311",
+    "name": "Mönchhof",
+    "lat": 51.077537,
+    "lon": 7.065065,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Th,Fr 10:00-12:00,15:00-18:00; Sa 10:00-13:00",
+      "self_service": null,
+      "raw": "Th,Fr 10:00-12:00,15:00-18:00; Sa 10:00-13:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Großhamberg 13b",
+      "postcode": "51399",
+      "city": "Burscheid",
+      "formatted": "Großhamberg 13b, 51399 Burscheid"
+    },
+    "contacts": {
+      "website": "https://www.obstanlagen-moenchhof.com",
+      "phone": "+49 2174 61461"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7435707311"
+  },
+  {
     "id": "osm-node-7624931685",
     "name": "Obsthof Rainer Jobs",
     "lat": 50.98301,
@@ -1784,6 +2469,98 @@
     "osm_url": "https://www.openstreetmap.org/node/8000054263"
   },
   {
+    "id": "osm-node-9592360298",
+    "name": "Hielscher Hof",
+    "lat": 51.112825,
+    "lon": 7.100332,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Sa 09:00-18:30, Su 10:00-18:30",
+      "self_service": null,
+      "raw": "Mo-Sa 09:00-18:30, Su 10:00-18:30"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Krähwinkel 9",
+      "postcode": "42799",
+      "city": "Leichlingen",
+      "formatted": "Krähwinkel 9, 42799 Leichlingen"
+    },
+    "contacts": {
+      "website": "https://rusticus.net/hofladen/",
+      "phone": "+49 2174 748677"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9592360298"
+  },
+  {
+    "id": "osm-node-11459382358",
+    "name": "Schopphof",
+    "lat": 50.552589,
+    "lon": 7.034061,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Th 14:30-18:00; Fr 09:00-13:00",
+      "self_service": null,
+      "raw": "Th 14:30-18:00; Fr 09:00-13:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Weststraße 20",
+      "postcode": "53501",
+      "city": "Grafschaft",
+      "formatted": "Weststraße 20, 53501 Grafschaft"
+    },
+    "contacts": {
+      "website": "http://www.schopphof-esch.de/pages/hofladen.php",
+      "phone": "+49 2641 35759"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11459382358"
+  },
+  {
     "id": "osm-node-12118001717",
     "name": "Автомат • Gut Waldhausen",
     "lat": 50.74774,
@@ -1839,6 +2616,52 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12118001717"
+  },
+  {
+    "id": "osm-node-12686358518",
+    "name": "Hof-Laden Bakker",
+    "lat": 51.088737,
+    "lon": 7.051902,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Fr 10:00-13:00,15:00-18:00; Sa 10:00-13:00",
+      "self_service": null,
+      "raw": "Fr 10:00-13:00,15:00-18:00; Sa 10:00-13:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Oberölbach 2",
+      "postcode": "51381",
+      "city": "Leverkusen",
+      "formatted": "Oberölbach 2, 51381 Leverkusen"
+    },
+    "contacts": {
+      "website": "https://www.bauernhof-bakker.de/hofladen/",
+      "phone": "+49 2171 733391"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12686358518"
   },
   {
     "id": "osm-node-13136549930",
@@ -1984,6 +2807,270 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/890954871"
+  },
+  {
+    "id": "osm-node-1591479832",
+    "name": "Oderwald",
+    "lat": 51.08284,
+    "lon": 7.035346,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Th-Fr 08:00-18:30; Sa 08:00-13:00",
+      "self_service": null,
+      "raw": "Th-Fr 08:00-18:30; Sa 08:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Hüscheider Straße 55",
+      "postcode": "51381",
+      "city": "Leverkusen",
+      "formatted": "Hüscheider Straße 55, 51381 Leverkusen"
+    },
+    "contacts": {
+      "website": "https://www.obst-oderwald.de/",
+      "phone": "+49 2171 31077"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1591479832"
+  },
+  {
+    "id": "osm-node-2353385567",
+    "name": "Hofladen Mandt",
+    "lat": 50.742558,
+    "lon": 7.005898,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Fr 08:30-19:00; Sa 08:30-14:00; Su 10:00-12:00",
+      "self_service": null,
+      "raw": "Mo-Fr 08:30-19:00; Sa 08:30-14:00; Su 10:00-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Taubenweiherweg 4",
+      "postcode": "53347",
+      "city": "Alfter",
+      "formatted": "Taubenweiherweg 4, 53347 Alfter"
+    },
+    "contacts": {
+      "website": "https://www.hofladen-mandt.de/",
+      "phone": "+49 2222 9299774"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2353385567"
+  },
+  {
+    "id": "osm-node-2901500663",
+    "name": "Hagenhof",
+    "lat": 50.830841,
+    "lon": 6.950608,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Fr 09:00-18:00; Sa 09:00-13:00",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-18:00; Sa 09:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Hagenstraße 24",
+      "postcode": "50389",
+      "city": "Wesseling",
+      "formatted": "Hagenstraße 24, 50389 Wesseling"
+    },
+    "contacts": {
+      "website": "http://www.gut-hagenhof.de/hofladen.html",
+      "phone": "+49 2232 51886"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2901500663"
+  },
+  {
+    "id": "osm-node-2952093416",
+    "name": "Grunder Hof",
+    "lat": 51.082007,
+    "lon": 7.048779,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Tu-Sa 10:00-13:00",
+      "self_service": null,
+      "raw": "Tu-Sa 10:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Grunder Wiesen 18",
+      "postcode": "51381",
+      "city": "Leverkusen",
+      "formatted": "Grunder Wiesen 18, 51381 Leverkusen"
+    },
+    "contacts": {
+      "website": "https://www.grunderhof.de",
+      "phone": "+49 2171 31789"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2952093416"
+  },
+  {
+    "id": "osm-node-3401669363",
+    "name": "Hofladen Sonntag",
+    "lat": 50.5865,
+    "lon": 7.031607,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Fr 09:00-18:00; Sa 09:00-14:00",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-18:00; Sa 09:00-14:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Am Burggraben 3",
+      "postcode": "53501",
+      "city": "Grafschaft",
+      "formatted": "Am Burggraben 3, 53501 Grafschaft"
+    },
+    "contacts": {
+      "website": "https://obsthof-sonntag.de/",
+      "phone": "+49 2225 701799"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3401669363"
+  },
+  {
+    "id": "osm-node-3843839716",
+    "name": "Grafschafter Krautfabrik Werksverkauf",
+    "lat": 50.623201,
+    "lon": 7.016128,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Th 08:00-16:00; Fr-Su off",
+      "self_service": null,
+      "raw": "Mo-Th 08:00-16:00; Fr-Su off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Wormersdorfer Straße 22-26",
+      "postcode": "53340",
+      "city": "Meckenheim",
+      "formatted": "Wormersdorfer Straße 22-26, 53340 Meckenheim"
+    },
+    "contacts": {
+      "website": "https://www.grafschafter.de/",
+      "phone": "+49 2225 91900"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3843839716"
   },
   {
     "id": "osm-node-4071456096",
@@ -2304,6 +3391,94 @@
     "osm_url": "https://www.openstreetmap.org/node/5666751903"
   },
   {
+    "id": "osm-node-5742086597",
+    "name": "Walnusshof",
+    "lat": 51.034971,
+    "lon": 7.061134,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Apr-Dec We-Sa 10:00-12:00, 15:00-18:00",
+      "self_service": null,
+      "raw": "Apr-Dec We-Sa 10:00-12:00, 15:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Odenthaler Straße 65",
+      "postcode": "51375",
+      "city": "Leverkusen",
+      "formatted": "Odenthaler Straße 65, 51375 Leverkusen"
+    },
+    "contacts": {
+      "website": "http://www.behrheyder.de/",
+      "phone": "+49 214 51340"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5742086597"
+  },
+  {
+    "id": "osm-node-5742086598",
+    "name": "Bauer Vogel Hof Jüch",
+    "lat": 51.046896,
+    "lon": 7.067098,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "We-Th 14:30-18:00; Fr 08:30-12:30, 14:30-18:00; Sa 08:30-13:00",
+      "self_service": null,
+      "raw": "We-Th 14:30-18:00; Fr 08:30-12:30, 14:30-18:00; Sa 08:30-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Jüch 60",
+      "postcode": "51377",
+      "city": "Leverkusen",
+      "formatted": "Jüch 60, 51377 Leverkusen"
+    },
+    "contacts": {
+      "website": "http://www.hof-juech.de/",
+      "phone": "+49 214 92014"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5742086598"
+  },
+  {
     "id": "osm-node-7755920565",
     "name": "Georg Grooten",
     "lat": 50.789494,
@@ -2449,6 +3624,56 @@
     "osm_url": "https://www.openstreetmap.org/node/8315857846"
   },
   {
+    "id": "osm-node-8668864591",
+    "name": "Edelobstbrennerei Kießling",
+    "lat": 50.55687,
+    "lon": 7.019169,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce",
+      "drinks"
+    ],
+    "products_l2": [
+      "fruit",
+      "spirits"
+    ],
+    "hours": {
+      "shop": "Mo-Su 09:00-18:00",
+      "self_service": null,
+      "raw": "Mo-Su 09:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://www.edelobstbrennerei-kiessling.de",
+      "phone": "+49 2641 34446"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8668864591"
+  },
+  {
     "id": "osm-node-8746237289",
     "name": "Dein Landhof",
     "lat": 50.932217,
@@ -2541,6 +3766,50 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8755112215"
+  },
+  {
+    "id": "osm-node-8781507440",
+    "name": "Bauernhof Schimmel",
+    "lat": 50.607648,
+    "lon": 7.087643,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Su 08:00-19:00",
+      "self_service": null,
+      "raw": "Mo-Su 08:00-19:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Fritzdorfer Straße 29",
+      "postcode": "53343",
+      "city": "Wachtberg",
+      "formatted": "Fritzdorfer Straße 29, 53343 Wachtberg"
+    },
+    "contacts": {
+      "website": "https://www.bauernhofschimmel.com/",
+      "phone": "+49 1784606625"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8781507440"
   },
   {
     "id": "osm-node-8786266357",
@@ -2685,6 +3954,138 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8795480678"
+  },
+  {
+    "id": "osm-node-8829798309",
+    "name": "Thomashof",
+    "lat": 51.08075,
+    "lon": 7.14181,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Sa 09:00-18:30; Su 10:00-18:00",
+      "self_service": null,
+      "raw": "Mo-Sa 09:00-18:30; Su 10:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Hammerweg 69",
+      "postcode": null,
+      "city": null,
+      "formatted": "Hammerweg 69"
+    },
+    "contacts": {
+      "website": "https://thomashof-burscheid.de/75/hofladen",
+      "phone": "+49 2174 61268"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8829798309"
+  },
+  {
+    "id": "osm-node-10875864947",
+    "name": "Bioland Hof Schulz",
+    "lat": 50.749371,
+    "lon": 6.995218,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Fr 08:00-18:00; Sa-Th off",
+      "self_service": null,
+      "raw": "Fr 08:00-18:00; Sa-Th off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Blutpfad 3",
+      "postcode": "53332",
+      "city": "Bornheim",
+      "formatted": "Blutpfad 3, 53332 Bornheim"
+    },
+    "contacts": {
+      "website": "https://www.bioland-schulz.de/",
+      "phone": "+49 2222 4544"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10875864947"
+  },
+  {
+    "id": "osm-node-11958838347",
+    "name": "Bauernhof Nußbaum",
+    "lat": 50.551362,
+    "lon": 6.987515,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Fr 15:00-17:00, Sa 11:00-17:00",
+      "self_service": null,
+      "raw": "Fr 15:00-17:00, Sa 11:00-17:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Luisenhorst 2",
+      "postcode": "53505",
+      "city": "Kalenborn",
+      "formatted": "Luisenhorst 2, 53505 Kalenborn"
+    },
+    "contacts": {
+      "website": "http://www.hof-nussbaum.de",
+      "phone": "+49 1639060296"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11958838347"
   },
   {
     "id": "osm-way-25695436",
@@ -3001,6 +4402,50 @@
     "osm_url": "https://www.openstreetmap.org/way/232244717"
   },
   {
+    "id": "osm-way-237086405",
+    "name": "Der Kölner Biobauer",
+    "lat": 50.926552,
+    "lon": 7.017252,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Fr 09:00-18:30, Sa 09:00-13:00",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-18:30, Sa 09:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Poll-Vingster Straße 215",
+      "postcode": "51105",
+      "city": "Köln",
+      "formatted": "Poll-Vingster Straße 215, 51105 Köln"
+    },
+    "contacts": {
+      "website": "https://www.koelner-bio-bauer.de/",
+      "phone": "+49 221 838537"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/237086405"
+  },
+  {
     "id": "osm-way-262434208",
     "name": "BIO-Hofladen-Selfkant",
     "lat": 51.030655,
@@ -3265,6 +4710,56 @@
     "osm_url": "https://www.openstreetmap.org/way/467766911"
   },
   {
+    "id": "osm-node-9796531059",
+    "name": "Rheindorfer Kartoffelbud",
+    "lat": 50.754421,
+    "lon": 7.11428,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "potatoes"
+    ],
+    "hours": {
+      "shop": "Mo-Sa 08:30+; Su,PH 10:00+",
+      "self_service": null,
+      "raw": "Mo-Sa 08:30+; Su,PH 10:00+"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://www.marcus-vianden.de",
+      "phone": "+49 177 4646526"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9796531059"
+  },
+  {
     "id": "osm-node-11967775378",
     "name": "Esser Hof - Regiomat",
     "lat": 50.593394,
@@ -3510,6 +5005,55 @@
     "osm_url": "https://www.openstreetmap.org/node/14257093883"
   },
   {
+    "id": "osm-way-150077021",
+    "name": "Weingut Bier",
+    "lat": 50.531403,
+    "lon": 7.079333,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine",
+      "beer"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Walporzheimer Straße 135",
+      "postcode": "53474",
+      "city": "Bad Neuenahr-Ahrweiler",
+      "formatted": "Walporzheimer Straße 135, 53474 Bad Neuenahr-Ahrweiler"
+    },
+    "contacts": {
+      "website": "http://weingut-bier.de/",
+      "phone": "+49 2641 35477"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/150077021"
+  },
+  {
     "id": "osm-way-265048027",
     "name": "Erdbeerhof Alois Dahmen",
     "lat": 51.122429,
@@ -3608,6 +5152,54 @@
     "osm_url": "https://www.openstreetmap.org/way/365956527"
   },
   {
+    "id": "osm-node-5400641422",
+    "name": "Gemüsehof Decker",
+    "lat": 50.773108,
+    "lon": 7.045145,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": "Mo-Th 08:30-13:30, Sa 08:00-13:30, Mo-Th 15:00-18:00, Fr 08:00-18:00",
+      "self_service": null,
+      "raw": "Mo-Th 08:30-13:30, Sa 08:00-13:30, Mo-Th 15:00-18:00, Fr 08:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.spargelausbornheim.de/mertens.htm",
+      "phone": "+49 2222 8523"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5400641422"
+  },
+  {
     "id": "osm-node-5663713292",
     "name": "Otzenrather Apfelhof",
     "lat": 51.113644,
@@ -3654,6 +5246,57 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5663713292"
+  },
+  {
+    "id": "osm-node-6854373248",
+    "name": "Автомат • Gut Marienforst",
+    "lat": 50.672196,
+    "lon": 7.137062,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "Mo-Su 08:00-20:00",
+      "raw": "Mo-Su 08:00-20:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.landservice.de/bauernhoefe/Gut-Marienforst",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6854373248"
   },
   {
     "id": "osm-node-7191442321",
@@ -4000,6 +5643,59 @@
     "osm_url": "https://www.openstreetmap.org/node/9724722225"
   },
   {
+    "id": "osm-node-10710818976",
+    "name": "Lebensmittelautomat",
+    "lat": 50.587683,
+    "lon": 7.113702,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs",
+      "produce"
+    ],
+    "products_l2": [
+      "eggs",
+      "potatoes",
+      "apples"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Beller Straße 6",
+      "postcode": "53501",
+      "city": "Grafschaft",
+      "formatted": "Beller Straße 6, 53501 Grafschaft"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10710818976"
+  },
+  {
     "id": "osm-node-11166640918",
     "name": "Kreskenhof",
     "lat": 51.122136,
@@ -4092,6 +5788,102 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/195246361"
+  },
+  {
+    "id": "osm-node-1687532852",
+    "name": "Weingut Johannes Hostert",
+    "lat": 50.512403,
+    "lon": 7.037019,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Bärenbachstraße 12",
+      "postcode": "53506",
+      "city": "Rech",
+      "formatted": "Bärenbachstraße 12, 53506 Rech"
+    },
+    "contacts": {
+      "website": "https://www.jjhostert.de/",
+      "phone": "+49 2643 8489"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1687532852"
+  },
+  {
+    "id": "osm-node-2327235595",
+    "name": "Winzerhof Gilles",
+    "lat": 50.535511,
+    "lon": 7.056612,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Rotweinstraße 5",
+      "postcode": "53507",
+      "city": "Dernau",
+      "formatted": "Rotweinstraße 5, 53507 Dernau"
+    },
+    "contacts": {
+      "website": "http://www.klosterhof-gilles.de/",
+      "phone": "+49 2641 36280"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2327235595"
   },
   {
     "id": "osm-node-2511394963",
@@ -4280,6 +6072,54 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2740141072"
+  },
+  {
+    "id": "osm-node-4193272521",
+    "name": "Weingut Reinhold Riske",
+    "lat": 50.534813,
+    "lon": 7.040756,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Wingertstraße 32",
+      "postcode": "53507",
+      "city": "Dernau",
+      "formatted": "Wingertstraße 32, 53507 Dernau"
+    },
+    "contacts": {
+      "website": "https://www.weingut-reinhold-riske.de/",
+      "phone": "+49 2643 7020"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4193272521"
   },
   {
     "id": "osm-node-4715723498",
@@ -4714,6 +6554,55 @@
     "osm_url": "https://www.openstreetmap.org/node/9190418103"
   },
   {
+    "id": "osm-node-9483413202",
+    "name": "Imkerei Vedder",
+    "lat": 50.718822,
+    "lon": 7.025767,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Wegscheid 40",
+      "postcode": "53347",
+      "city": "Alfter",
+      "formatted": "Wegscheid 40, 53347 Alfter"
+    },
+    "contacts": {
+      "website": "http://honig-oedekoven.de",
+      "phone": "+49 228 646724"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9483413202"
+  },
+  {
     "id": "osm-node-10270274185",
     "name": "Imkerei Schmutzler",
     "lat": 50.77284,
@@ -5084,6 +6973,54 @@
     "osm_url": "https://www.openstreetmap.org/way/136216919"
   },
   {
+    "id": "osm-way-147956449",
+    "name": "Weinmanufaktur Walporzheim",
+    "lat": 50.530924,
+    "lon": 7.076003,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Walporzheimer Straße 173",
+      "postcode": "53474",
+      "city": "Bad Neuenahr-Ahrweiler",
+      "formatted": "Walporzheimer Straße 173, 53474 Bad Neuenahr-Ahrweiler"
+    },
+    "contacts": {
+      "website": "http://www.wgwalporzheim.de/",
+      "phone": "+49 2641 34763"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/147956449"
+  },
+  {
     "id": "osm-way-148257497",
     "name": "Imkerei Schultz",
     "lat": 51.136711,
@@ -5178,6 +7115,98 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/149508066"
+  },
+  {
+    "id": "osm-way-150077022",
+    "name": "Weingut Bäcker",
+    "lat": 50.533229,
+    "lon": 7.081699,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Walporzheimer Straße 90",
+      "postcode": "53474",
+      "city": "Bad Neuenahr-Ahrweiler",
+      "formatted": "Walporzheimer Straße 90, 53474 Bad Neuenahr-Ahrweiler"
+    },
+    "contacts": {
+      "website": "https://www.weingutbaecker.de/",
+      "phone": "+49 2641 359192"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/150077022"
+  },
+  {
+    "id": "osm-way-162248134",
+    "name": "Der Leyenhof",
+    "lat": 50.695481,
+    "lon": 7.121847,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Fr 09:00-19:00; Sa 09:00-15:00",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-19:00; Sa 09:00-15:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Im Bachele 1b",
+      "postcode": "53175",
+      "city": "Bonn",
+      "formatted": "Im Bachele 1b, 53175 Bonn"
+    },
+    "contacts": {
+      "website": "https://www.derleyenhof.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/162248134"
   },
   {
     "id": "osm-way-266935642",
@@ -5516,6 +7545,54 @@
     "osm_url": "https://www.openstreetmap.org/way/447001612"
   },
   {
+    "id": "osm-way-769386319",
+    "name": "Weingut Kurth",
+    "lat": 50.539414,
+    "lon": 7.10421,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Bachemer Straße 44",
+      "postcode": "53474",
+      "city": "Bad Neuenahr-Ahrweiler",
+      "formatted": "Bachemer Straße 44, 53474 Bad Neuenahr-Ahrweiler"
+    },
+    "contacts": {
+      "website": "https://www.weingut-kurth.de/",
+      "phone": "+49 2641 900654"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/769386319"
+  },
+  {
     "id": "osm-way-841368487",
     "name": "Waldhausener Milchstübchen",
     "lat": 50.747784,
@@ -5743,6 +7820,50 @@
     "osm_url": "https://www.openstreetmap.org/node/5651013275"
   },
   {
+    "id": "osm-node-7501914728",
+    "name": "Bauernladen Klein",
+    "lat": 51.051824,
+    "lon": 7.09594,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "We-Fr 09:00-18:30, Sa 08:00-13:00; PH off",
+      "self_service": null,
+      "raw": "We-Fr 09:00-18:30, Sa 08:00-13:00; PH off"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://www.bauernladen-klein.de/",
+      "phone": "+49 214 91171"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7501914728"
+  },
+  {
     "id": "osm-node-7945403456",
     "name": "Hofladen Schurf",
     "lat": 51.058528,
@@ -5785,6 +7906,56 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7945403456"
+  },
+  {
+    "id": "osm-node-9656606379",
+    "name": "Автомат • Borkeshof, Dominik Paßmann",
+    "lat": 50.66837,
+    "lon": 7.026247,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.borkeshof.de",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9656606379"
   },
   {
     "id": "osm-node-11783366378",
@@ -5841,6 +8012,50 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11783366378"
+  },
+  {
+    "id": "osm-way-79503955",
+    "name": "Hofladen Gut Eichholz",
+    "lat": 50.803886,
+    "lon": 6.990825,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Apr-Dec: Mo-Sa 08:30-18:30; Su 09:00-14:00",
+      "self_service": null,
+      "raw": "Apr-Dec: Mo-Sa 08:30-18:30; Su 09:00-14:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://beller-hof.de/",
+      "phone": "+49 2236 379771"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/79503955"
   },
   {
     "id": "osm-way-107211088",
@@ -5990,6 +8205,54 @@
     "osm_url": "https://www.openstreetmap.org/way/810293885"
   },
   {
+    "id": "osm-way-1372041930",
+    "name": "Bio Hof Schneifel",
+    "lat": 50.329425,
+    "lon": 6.423126,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": "Siedlung 4",
+      "postcode": "54597",
+      "city": "Ormont",
+      "formatted": "Siedlung 4, 54597 Ormont"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 1708114202"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/1372041930"
+  },
+  {
     "id": "osm-node-4416271822",
     "name": "Obstbaubetrieb Roosen",
     "lat": 50.921168,
@@ -6036,6 +8299,55 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4416271822"
+  },
+  {
+    "id": "osm-node-11091454130",
+    "name": "Hofladen Fuchs",
+    "lat": 50.591945,
+    "lon": 7.058125,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "asparagus",
+      "strawberries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Scheidtstraße 3",
+      "postcode": "53501",
+      "city": "Grafschaft",
+      "formatted": "Scheidtstraße 3, 53501 Grafschaft"
+    },
+    "contacts": {
+      "website": "https://www.aw-wiki.de/index.php/Spargel_und_Erdbeeren_Fuchs_(Eckendorf)",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11091454130"
   },
   {
     "id": "osm-node-13174745745",
@@ -6235,6 +8547,54 @@
     "osm_url": "https://www.openstreetmap.org/node/1685893984"
   },
   {
+    "id": "osm-node-3139489329",
+    "name": "Michele Amorosino & Katja Nolte",
+    "lat": 51.027363,
+    "lon": 6.952652,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "hours": {
+      "shop": "Mo-Fr 08:30-20:00, Tu-Su 08:00-20:00",
+      "self_service": null,
+      "raw": "Mo-Fr 08:30-20:00, Tu-Su 08:00-20:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://aremberger-honig.de",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3139489329"
+  },
+  {
     "id": "osm-node-4705308992",
     "name": "Nudel-Laden",
     "lat": 50.675424,
@@ -6323,6 +8683,50 @@
     "osm_url": "https://www.openstreetmap.org/node/5578970477"
   },
   {
+    "id": "osm-node-5641496311",
+    "name": "Kley",
+    "lat": 50.792038,
+    "lon": 7.027469,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Römerstraße 81",
+      "postcode": "53332",
+      "city": "Bornheim",
+      "formatted": "Römerstraße 81, 53332 Bornheim"
+    },
+    "contacts": {
+      "website": "http://www.hof-kley.de/",
+      "phone": "+49 2236 2629"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5641496311"
+  },
+  {
     "id": "osm-node-7563817241",
     "name": "Gartenoase Köln West",
     "lat": 50.933524,
@@ -6367,6 +8771,50 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7563817241"
+  },
+  {
+    "id": "osm-node-8275647768",
+    "name": "Gut Hohenscheid",
+    "lat": 51.139635,
+    "lon": 7.094264,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Hohenscheid 1",
+      "postcode": null,
+      "city": null,
+      "formatted": "Hohenscheid 1"
+    },
+    "contacts": {
+      "website": "https://www.et-hoeffken.de/",
+      "phone": "+49 212 47823"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8275647768"
   },
   {
     "id": "osm-node-8714183665",
@@ -6465,6 +8913,58 @@
     "osm_url": "https://www.openstreetmap.org/node/8796278581"
   },
   {
+    "id": "osm-node-8933826346",
+    "name": "Frisch vom Bauernhof",
+    "lat": 51.12653,
+    "lon": 6.97937,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "dairy_eggs",
+      "produce"
+    ],
+    "products_l2": [
+      "eggs",
+      "vegetables"
+    ],
+    "hours": {
+      "shop": "We 09:00-14:00; Th,Fr 09:00-18:30; Sa 09:00-14:00",
+      "self_service": null,
+      "raw": "We 09:00-14:00; Th,Fr 09:00-18:30; Sa 09:00-14:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 212 60174"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Es gibt auch einen Verkaufsautomaten, hauptsächlich für Eier.",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8933826346"
+  },
+  {
     "id": "osm-node-9223915305",
     "name": "Milchhof Gerighausen",
     "lat": 51.100188,
@@ -6559,6 +9059,50 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11165443002"
+  },
+  {
+    "id": "osm-node-12593826307",
+    "name": "Hofladen Gut Paulinenhof",
+    "lat": 51.11999,
+    "lon": 7.08091,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Paulinenhof 1",
+      "postcode": "42799",
+      "city": "Leichlingen (Rheinland)",
+      "formatted": "Paulinenhof 1, 42799 Leichlingen (Rheinland)"
+    },
+    "contacts": {
+      "website": "http://www.hofladen-paulinenhof.de",
+      "phone": "+49 2174 30168"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12593826307"
   },
   {
     "id": "osm-way-110452517",
@@ -6739,6 +9283,54 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/252881502"
+  },
+  {
+    "id": "osm-way-960180611",
+    "name": "Gemüsehof Steiger",
+    "lat": 50.773423,
+    "lon": 6.955303,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": "Tu-Fr 08:30-18:30; Sa 08:30-13:00",
+      "self_service": null,
+      "raw": "Tu-Fr 08:30-18:30; Sa 08:30-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://gemuesehofsteiger.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/960180611"
   },
   {
     "id": "osm-way-1349819839",
@@ -6928,6 +9520,94 @@
     "osm_url": "https://www.openstreetmap.org/node/311534051"
   },
   {
+    "id": "osm-node-1591493344",
+    "name": "Köttershof",
+    "lat": 51.065361,
+    "lon": 7.081339,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Fr 09:00-12:00,15:00-18:30; Sa 09:00-13:00",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-12:00,15:00-18:30; Sa 09:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Köttershof 15",
+      "postcode": "51377",
+      "city": "Leverkusen",
+      "formatted": "Köttershof 15, 51377 Leverkusen"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2171 52627"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1591493344"
+  },
+  {
+    "id": "osm-node-3967014339",
+    "name": "Hofladen Stricker",
+    "lat": 50.812831,
+    "lon": 6.972706,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo,We 08:00-13:00,15:00-18:30; Tu,Th 08:00-13:00; Fr 08:00-18:30",
+      "self_service": null,
+      "raw": "Mo,We 08:00-13:00,15:00-18:30; Tu,Th 08:00-13:00; Fr 08:00-18:30"
+    },
+    "payments": [],
+    "address": {
+      "street": "Hagenstraße 24",
+      "postcode": "50389",
+      "city": "Wesseling",
+      "formatted": "Hagenstraße 24, 50389 Wesseling"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2236 47326"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3967014339"
+  },
+  {
     "id": "osm-node-4561809327",
     "name": "Hofladen Gut Merzbrück",
     "lat": 50.823587,
@@ -6970,6 +9650,103 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4561809327"
+  },
+  {
+    "id": "osm-node-7201705742",
+    "name": "Bauernhofladen-Meuthen",
+    "lat": 51.121662,
+    "lon": 7.033581,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Tu-Fr 09:00-18:00; Sa 09:00-14:00",
+      "self_service": null,
+      "raw": "Tu-Fr 09:00-18:00; Sa 09:00-14:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Oberschmitte 19",
+      "postcode": "42799",
+      "city": "Leichlingen (Rheinland)",
+      "formatted": "Oberschmitte 19, 42799 Leichlingen (Rheinland)"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2175 3842"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7201705742"
+  },
+  {
+    "id": "osm-node-7366840113",
+    "name": "Biomilch vom Sieferhof",
+    "lat": 51.075836,
+    "lon": 7.079091,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "honey"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7366840113"
   },
   {
     "id": "osm-node-8190171200",
@@ -7155,6 +9932,142 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11563617476"
+  },
+  {
+    "id": "osm-node-12759054688",
+    "name": "Hofaden Marseille",
+    "lat": 51.092558,
+    "lon": 6.980107,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Fr 09:00-17:30",
+      "self_service": null,
+      "raw": "Fr 09:00-17:30"
+    },
+    "payments": [],
+    "address": {
+      "street": "Alte Schulstraße 19",
+      "postcode": "40764",
+      "city": "Langenfeld",
+      "formatted": "Alte Schulstraße 19, 40764 Langenfeld"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2173 687433"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12759054688"
+  },
+  {
+    "id": "osm-node-14143344789",
+    "name": "Hofladen Pude-Nolden",
+    "lat": 50.646523,
+    "lon": 6.985133,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Sa 09:00-19:00",
+      "self_service": null,
+      "raw": "Mo-Sa 09:00-19:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Zippengasse 26",
+      "postcode": "53359",
+      "city": "Rheinbach",
+      "formatted": "Zippengasse 26, 53359 Rheinbach"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2225 18922"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14143344789"
+  },
+  {
+    "id": "osm-way-47236168",
+    "name": "Obsthof Dreissen GbR",
+    "lat": 50.992607,
+    "lon": 5.929032,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "fruit"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Rodebachhof 1",
+      "postcode": "52538",
+      "city": "Selfkant",
+      "formatted": "Rodebachhof 1, 52538 Selfkant"
+    },
+    "contacts": {
+      "website": "https://www.obsthof-dreissen.de",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/47236168"
   },
   {
     "id": "osm-way-237735538",
@@ -7419,6 +10332,54 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10284993983"
+  },
+  {
+    "id": "osm-way-330228145",
+    "name": "Brauerei Sünner",
+    "lat": 50.938572,
+    "lon": 7.011258,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.suenner-brauerei.de/",
+      "phone": "+49 221 987990"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/330228145"
   },
   {
     "id": "osm-way-444837118",
@@ -8029,6 +10990,101 @@
     "osm_url": "https://www.openstreetmap.org/node/12192854875"
   },
   {
+    "id": "osm-node-13374745164",
+    "name": "Автомат • ADL Vending GmbH",
+    "lat": 50.542779,
+    "lon": 7.094645,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": "06:00-22:00",
+      "raw": "06:00-22:00"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+4922268241730"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13374745164"
+  },
+  {
+    "id": "osm-way-164081206",
+    "name": "Forschungsstelle für Bienenkunde",
+    "lat": 50.710333,
+    "lon": 7.089438,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "hours": {
+      "shop": "We 15:00-16:30; PH off || \"nach Absprache\"",
+      "self_service": null,
+      "raw": "We 15:00-16:30; PH off || \"nach Absprache\""
+    },
+    "payments": [],
+    "address": {
+      "street": "Melbweg 11",
+      "postcode": "53127",
+      "city": "Bonn",
+      "formatted": "Melbweg 11, 53127 Bonn"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/164081206"
+  },
+  {
     "id": "osm-way-1026180709",
     "name": "Milchhof Weßling",
     "lat": 51.084462,
@@ -8127,6 +11183,198 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/1486444103"
+  },
+  {
+    "id": "osm-node-4179060920",
+    "name": "Spargelhof Engels",
+    "lat": 50.80767,
+    "lon": 7.021669,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "asparagus"
+    ],
+    "hours": {
+      "shop": "Mo-Fr 09:00-12:00,14:00-19:30; Sa 09:00-18:00; Su 09:00-12:00",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-12:00,14:00-19:30; Sa 09:00-18:00; Su 09:00-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2236 5621"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4179060920"
+  },
+  {
+    "id": "osm-node-4292119904",
+    "name": "Flerzheimer Milchbüdchen",
+    "lat": 50.644529,
+    "lon": 6.990655,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2225 7055798"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "1 Liter/ 0,80 Euro",
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4292119904"
+  },
+  {
+    "id": "osm-node-5100598005",
+    "name": "Imkerei Günter Borchert",
+    "lat": 50.815401,
+    "lon": 6.974422,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "hours": {
+      "shop": "Tu 15:00-18:00; Th 09:00-13:00",
+      "self_service": null,
+      "raw": "Tu 15:00-18:00; Th 09:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2236 48632"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5100598005"
+  },
+  {
+    "id": "osm-node-6789995532",
+    "name": "Автомат • Bielenhof",
+    "lat": 50.333428,
+    "lon": 6.638675,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 6597 4592"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6789995532"
   },
   {
     "id": "osm-node-7573511933",
@@ -8379,6 +11627,53 @@
     "osm_url": "https://www.openstreetmap.org/node/10207746966"
   },
   {
+    "id": "osm-node-11459382359",
+    "name": "Landhof Heinzen",
+    "lat": 50.55208,
+    "lon": 7.036763,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Schönbergstraße 9",
+      "postcode": "53501",
+      "city": "Grafschaft",
+      "formatted": "Schönbergstraße 9, 53501 Grafschaft"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11459382359"
+  },
+  {
     "id": "osm-node-12278474620",
     "name": "Solawi",
     "lat": 50.763658,
@@ -8471,6 +11766,144 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13124694478"
+  },
+  {
+    "id": "osm-way-53188077",
+    "name": "Gut Ostler",
+    "lat": 50.728565,
+    "lon": 7.047552,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Burgweg 19",
+      "postcode": "53123",
+      "city": "Bonn",
+      "formatted": "Burgweg 19, 53123 Bonn"
+    },
+    "contacts": {
+      "website": "http://www.gutostler.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/53188077"
+  },
+  {
+    "id": "osm-way-141210707",
+    "name": "Leichlinger Champignonzucht",
+    "lat": 51.116127,
+    "lon": 7.026945,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Bergerhof 71c",
+      "postcode": "42799",
+      "city": "Leichlingen (Rheinland)",
+      "formatted": "Bergerhof 71c, 42799 Leichlingen (Rheinland)"
+    },
+    "contacts": {
+      "website": "https://www.leichlinger-champignonzucht.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/141210707"
+  },
+  {
+    "id": "osm-way-178435494",
+    "name": "Imkerei am Jakobsweg",
+    "lat": 50.729644,
+    "lon": 7.064654,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "apples",
+      "honey"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://bienenfreunde.jimdo.com/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/178435494"
   },
   {
     "id": "osm-node-180488643",
@@ -8611,6 +12044,50 @@
     "osm_url": "https://www.openstreetmap.org/node/3087367899"
   },
   {
+    "id": "osm-node-5512262763",
+    "name": "Lindenhof",
+    "lat": 50.595504,
+    "lon": 7.09646,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.lindenhof-obstplantagen.de/",
+      "phone": "+49 2225 16859"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5512262763"
+  },
+  {
     "id": "osm-node-7191522991",
     "name": "Haus Wildenrath",
     "lat": 51.11935,
@@ -8653,6 +12130,57 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7191522991"
+  },
+  {
+    "id": "osm-node-7423794264",
+    "name": "Автомат с яйцами 24/7",
+    "lat": 51.116109,
+    "lon": 7.027291,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "mobile"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7423794264"
   },
   {
     "id": "osm-node-7626885223",
@@ -8704,6 +12232,60 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7626885223"
+  },
+  {
+    "id": "osm-node-10899998620",
+    "name": "Gertrudenhof",
+    "lat": 50.40684,
+    "lon": 6.540559,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "beef",
+      "meat_general",
+      "potatoes"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Milch, Eier, Kartoffeln. Rindfleisch auf Bestellung.",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10899998620"
   },
   {
     "id": "osm-node-11883763638",
@@ -8852,6 +12434,50 @@
     "osm_url": "https://www.openstreetmap.org/node/13519048262"
   },
   {
+    "id": "osm-node-3859057718",
+    "name": "Annahof",
+    "lat": 50.761255,
+    "lon": 7.050038,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Tu-Fr 09:45-12:30, Th,Fr 14:30-18:00, Sa 09:00-13:00",
+      "self_service": null,
+      "raw": "Tu-Fr 09:45-12:30, Th,Fr 14:30-18:00, Sa 09:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Von-den-Driesch-Straße 4",
+      "postcode": "53117",
+      "city": "Bonn",
+      "formatted": "Von-den-Driesch-Straße 4, 53117 Bonn"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3859057718"
+  },
+  {
     "id": "osm-node-5354947078",
     "name": "Imkerei Livre",
     "lat": 51.096909,
@@ -8990,6 +12616,50 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6764777850"
+  },
+  {
+    "id": "osm-node-7141833095",
+    "name": "Poller Hofladen",
+    "lat": 50.914144,
+    "lon": 6.993464,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Fr 17:00-18:30, Sa 08:30-12:30; PH off",
+      "self_service": null,
+      "raw": "Fr 17:00-18:30, Sa 08:30-12:30; PH off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Auf dem Sandberg 66",
+      "postcode": "51105",
+      "city": "Köln",
+      "formatted": "Auf dem Sandberg 66, 51105 Köln"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7141833095"
   },
   {
     "id": "osm-node-8099566577",
@@ -9137,6 +12807,51 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8777578327"
+  },
+  {
+    "id": "osm-node-8788406171",
+    "name": "Familie Joest",
+    "lat": 51.096622,
+    "lon": 7.030169,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": "Sonne 2",
+      "postcode": "42799",
+      "city": "Leichlingen (Rheinland)",
+      "formatted": "Sonne 2, 42799 Leichlingen (Rheinland)"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8788406171"
   },
   {
     "id": "osm-node-9022435212",
@@ -9537,6 +13252,98 @@
     "osm_url": "https://www.openstreetmap.org/way/118559663"
   },
   {
+    "id": "osm-way-150077023",
+    "name": "Weingut Sonnenschein",
+    "lat": 50.533253,
+    "lon": 7.081416,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Walporzheimer Straße 92",
+      "postcode": "53474",
+      "city": "Bad Neuenahr-Ahrweiler",
+      "formatted": "Walporzheimer Straße 92, 53474 Bad Neuenahr-Ahrweiler"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2641 31295"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/150077023"
+  },
+  {
+    "id": "osm-way-267952388",
+    "name": "Hofladen Ockenfels",
+    "lat": 50.61037,
+    "lon": 7.139782,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Mo-Sa 09:00-17:30",
+      "self_service": null,
+      "raw": "Mo-Sa 09:00-17:30"
+    },
+    "payments": [],
+    "address": {
+      "street": "Weißer Weg 4",
+      "postcode": "53343",
+      "city": "Wachtberg",
+      "formatted": "Weißer Weg 4, 53343 Wachtberg"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/267952388"
+  },
+  {
     "id": "osm-way-286944373",
     "name": "Bioladen Haus Neuenhoven eG",
     "lat": 51.134406,
@@ -9579,6 +13386,54 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/286944373"
+  },
+  {
+    "id": "osm-node-775155526",
+    "name": "Gemüsehof Mertens",
+    "lat": 50.773322,
+    "lon": 7.044916,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.spargelausbornheim.de/mertens.htm",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/775155526"
   },
   {
     "id": "osm-node-1420148261",
@@ -9677,6 +13532,104 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3667157811"
+  },
+  {
+    "id": "osm-node-7556743066",
+    "name": "Obstbau Felten",
+    "lat": 50.630947,
+    "lon": 7.026962,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "fruit"
+    ],
+    "hours": {
+      "shop": "Mo-Fr 08:00-19:00; Sa 08:00-17:30; Su 09:00-17:30",
+      "self_service": null,
+      "raw": "Mo-Fr 08:00-19:00; Sa 08:00-17:30; Su 09:00-17:30"
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7556743066"
+  },
+  {
+    "id": "osm-node-8328261401",
+    "name": "Eierverkauf",
+    "lat": 50.615718,
+    "lon": 7.039685,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.obsthof-cremerius.de",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8328261401"
   },
   {
     "id": "osm-node-8588523636",
@@ -9824,6 +13777,54 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11476568827"
+  },
+  {
+    "id": "osm-node-11610205002",
+    "name": "Imkerei Eifel-Gold",
+    "lat": 50.437828,
+    "lon": 6.624908,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.eifel-gold.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11610205002"
   },
   {
     "id": "osm-node-13287327699",
@@ -10217,6 +14218,194 @@
     "osm_url": "https://www.openstreetmap.org/node/11121572220"
   },
   {
+    "id": "osm-node-11837275563",
+    "name": "Автомат • Deutsche Post",
+    "lat": 50.956333,
+    "lon": 7.13962,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11837275563"
+  },
+  {
+    "id": "osm-node-13759082680",
+    "name": "Фермерский автомат",
+    "lat": 50.993853,
+    "lon": 7.124632,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13759082680"
+  },
+  {
+    "id": "osm-node-14141334052",
+    "name": "Фермерский автомат",
+    "lat": 51.060464,
+    "lon": 7.122761,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14141334052"
+  },
+  {
+    "id": "osm-node-14141420504",
+    "name": "Фермерский автомат",
+    "lat": 50.979501,
+    "lon": 7.142037,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14141420504"
+  },
+  {
     "id": "osm-node-14216100545",
     "name": "Kolpings Jode Lade",
     "lat": 50.861637,
@@ -10312,6 +14501,98 @@
     "osm_url": "https://www.openstreetmap.org/way/992721392"
   },
   {
+    "id": "osm-node-505821116",
+    "name": "Hofladen Weißweiler",
+    "lat": 50.609386,
+    "lon": 7.087883,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Villiper Weg 1",
+      "postcode": "53343",
+      "city": "Wachtberg",
+      "formatted": "Villiper Weg 1, 53343 Wachtberg"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2225 13969"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/505821116"
+  },
+  {
+    "id": "osm-node-1317057323",
+    "name": "Spargelhof Saß",
+    "lat": 50.783214,
+    "lon": 7.031588,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "asparagus"
+    ],
+    "hours": {
+      "shop": "Mo-Sa 10:00-19:00 \"Spargelzeit\"; Su,PH 09:00-13:00",
+      "self_service": null,
+      "raw": "Mo-Sa 10:00-19:00 \"Spargelzeit\"; Su,PH 09:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1317057323"
+  },
+  {
     "id": "osm-node-2300256858",
     "name": "Berger Eier",
     "lat": 51.118302,
@@ -10358,6 +14639,55 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2300256858"
+  },
+  {
+    "id": "osm-node-4642764890",
+    "name": "Bienenstock",
+    "lat": 50.317863,
+    "lon": 7.013317,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4642764890"
   },
   {
     "id": "osm-node-4746488238",
@@ -10588,6 +14918,158 @@
     "osm_url": "https://www.openstreetmap.org/node/6420653536"
   },
   {
+    "id": "osm-node-8811305902",
+    "name": "Фермерский автомат • Мёд",
+    "lat": 50.80611,
+    "lon": 7.02095,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8811305902"
+  },
+  {
+    "id": "osm-node-9236632128",
+    "name": "Honigschrank",
+    "lat": 50.437831,
+    "lon": 6.624787,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Treuter Weg 33",
+      "postcode": "53945",
+      "city": "Blankenheim",
+      "formatted": "Treuter Weg 33, 53945 Blankenheim"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9236632128"
+  },
+  {
+    "id": "osm-node-9872291768",
+    "name": "Фермерский автомат • Яйца, Птица",
+    "lat": 51.126281,
+    "lon": 7.019429,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "eggs",
+      "poultry",
+      "pasta"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Holzhäuschen mit Verkaufsautomat für Eier, Nudeln und Hühnerfutter das man den Hühnern drum herum geben kann.",
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9872291768"
+  },
+  {
     "id": "osm-node-9885941842",
     "name": "Автомат • Niersteiner Hof",
     "lat": 50.809891,
@@ -10641,6 +15123,50 @@
     "osm_url": "https://www.openstreetmap.org/node/9885941842"
   },
   {
+    "id": "osm-node-10275627146",
+    "name": "Der Bauernladen",
+    "lat": 50.546073,
+    "lon": 7.11055,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Wilhelmstraße 58b",
+      "postcode": "53474",
+      "city": "Bad Neuenahr-Ahrweiler",
+      "formatted": "Wilhelmstraße 58b, 53474 Bad Neuenahr-Ahrweiler"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2641 901378"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10275627146"
+  },
+  {
     "id": "osm-node-10776082989",
     "name": "Eierhof Mützeler Eierstand",
     "lat": 50.603415,
@@ -10688,6 +15214,54 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10776082989"
+  },
+  {
+    "id": "osm-node-10863771458",
+    "name": "Автомат • Eiscafé Pol",
+    "lat": 51.016976,
+    "lon": 7.081541,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "ice_cream"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10863771458"
   },
   {
     "id": "osm-node-11039418755",
@@ -10738,6 +15312,50 @@
     "osm_url": "https://www.openstreetmap.org/node/11039418755"
   },
   {
+    "id": "osm-node-11470971877",
+    "name": "Himmel & Erde Hofladen",
+    "lat": 50.824604,
+    "lon": 7.089811,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Uckendorfer Straße 11",
+      "postcode": "53859",
+      "city": "Niederkassel",
+      "formatted": "Uckendorfer Straße 11, 53859 Niederkassel"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2208 919480"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11470971877"
+  },
+  {
     "id": "osm-node-12108486301",
     "name": "Фермерский автомат • Мёд",
     "lat": 50.739249,
@@ -10784,6 +15402,50 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12108486301"
+  },
+  {
+    "id": "osm-way-117330012",
+    "name": "Eschmarer Futterladen",
+    "lat": 50.791693,
+    "lon": 7.110717,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Rheinstraße 38",
+      "postcode": "53844",
+      "city": "Troisdorf",
+      "formatted": "Rheinstraße 38, 53844 Troisdorf"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2241 42169"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/117330012"
   },
   {
     "id": "osm-way-146602274",
@@ -10881,6 +15543,50 @@
     "osm_url": "https://www.openstreetmap.org/node/6434631073"
   },
   {
+    "id": "osm-node-7787089416",
+    "name": "Bielenhof Alm",
+    "lat": 50.333371,
+    "lon": 6.638896,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://bielenhof-alm.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7787089416"
+  },
+  {
     "id": "osm-node-12839320930",
     "name": "Die kleine Farm",
     "lat": 51.10258,
@@ -10923,6 +15629,103 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12839320930"
+  },
+  {
+    "id": "osm-node-13759087205",
+    "name": "Фермерский автомат",
+    "lat": 51.017088,
+    "lon": 7.123771,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13759087205"
+  },
+  {
+    "id": "osm-node-2906397750",
+    "name": "Erdbeeren zum Selberpflücken",
+    "lat": 51.129616,
+    "lon": 7.025976,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce",
+      "drinks"
+    ],
+    "products_l2": [
+      "strawberries",
+      "berries",
+      "beer"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2906397750"
   },
   {
     "id": "osm-node-5659225510",
@@ -11073,6 +15876,101 @@
     "osm_url": "https://www.openstreetmap.org/node/12407449967"
   },
   {
+    "id": "osm-node-12572248681",
+    "name": "Фермерский автомат • Яйца, Варенье",
+    "lat": 51.136284,
+    "lon": 7.040604,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "eggs",
+      "jam",
+      "pasta"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12572248681"
+  },
+  {
+    "id": "osm-node-1344121769",
+    "name": "Hofladen Leif",
+    "lat": 50.403934,
+    "lon": 6.830739,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Tu-Fr 08:00-13:00; Sa 07:00-13:00",
+      "self_service": null,
+      "raw": "Tu-Fr 08:00-13:00; Sa 07:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1344121769"
+  },
+  {
     "id": "osm-node-3775712695",
     "name": "Bahleswinkelhof",
     "lat": 51.131992,
@@ -11115,6 +16013,102 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3775712695"
+  },
+  {
+    "id": "osm-node-4787696231",
+    "name": "Imkerei Stephan Impekoven",
+    "lat": 50.806089,
+    "lon": 7.020938,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2236 595393"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4787696231"
+  },
+  {
+    "id": "osm-node-4788407468",
+    "name": "Imkerei Rainer Linden",
+    "lat": 50.784607,
+    "lon": 7.031655,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2227 810444"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4788407468"
   },
   {
     "id": "osm-node-4921039194",
@@ -11353,6 +16347,50 @@
     "osm_url": "https://www.openstreetmap.org/node/7266625188"
   },
   {
+    "id": "osm-node-7661102205",
+    "name": "Hofladen Sampels",
+    "lat": 50.56412,
+    "lon": 6.96694,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": "Tu-Fr 10:00-19:00; Sa,Su 10:00-18:00",
+      "self_service": null,
+      "raw": "Tu-Fr 10:00-19:00; Sa,Su 10:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7661102205"
+  },
+  {
     "id": "osm-node-8167953672",
     "name": "Honert'Hof",
     "lat": 50.594696,
@@ -11397,6 +16435,98 @@
     "osm_url": "https://www.openstreetmap.org/node/8167953672"
   },
   {
+    "id": "osm-node-10031778644",
+    "name": "Ahrtaler Genussbox",
+    "lat": 50.541935,
+    "lon": 7.095738,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10031778644"
+  },
+  {
+    "id": "osm-node-12163559275",
+    "name": "Imkerei Reiner Haas",
+    "lat": 50.614532,
+    "lon": 7.056997,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2225 2676"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12163559275"
+  },
+  {
     "id": "osm-node-12963870731",
     "name": "Lievré",
     "lat": 51.096898,
@@ -11439,6 +16569,50 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12963870731"
+  },
+  {
+    "id": "osm-node-13759071198",
+    "name": "Фермерский автомат",
+    "lat": 50.984471,
+    "lon": 7.134575,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13759071198"
   },
   {
     "id": "osm-node-13794894970",
@@ -11813,6 +16987,50 @@
     "osm_url": "https://www.openstreetmap.org/node/3545023510"
   },
   {
+    "id": "osm-node-3649011403",
+    "name": "Автомат • Nessler Hof",
+    "lat": 50.802659,
+    "lon": 6.970463,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Staffelsweg 70",
+      "postcode": "50389",
+      "city": "Wesseling",
+      "formatted": "Staffelsweg 70, 50389 Wesseling"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3649011403"
+  },
+  {
     "id": "osm-node-3813929358",
     "name": "Gut Paffenbroich",
     "lat": 50.770511,
@@ -11905,6 +17123,50 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4603519496"
+  },
+  {
+    "id": "osm-node-5641474387",
+    "name": "Hofladen Schürheck",
+    "lat": 50.807899,
+    "lon": 7.023493,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Rheinstraße 132",
+      "postcode": "50389",
+      "city": "Wesseling",
+      "formatted": "Rheinstraße 132, 50389 Wesseling"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5641474387"
   },
   {
     "id": "osm-node-6695038775",
@@ -12193,6 +17455,56 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9711276161"
+  },
+  {
+    "id": "osm-node-10616179437",
+    "name": "Фермерский автомат • Яйца, Картофель",
+    "lat": 50.738803,
+    "lon": 7.027003,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs",
+      "produce"
+    ],
+    "products_l2": [
+      "eggs",
+      "potatoes"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10616179437"
   },
   {
     "id": "osm-node-11409382666",
@@ -12591,6 +17903,50 @@
     "osm_url": "https://www.openstreetmap.org/node/14228022349"
   },
   {
+    "id": "osm-way-465177030",
+    "name": "Hofverkauf Kühlwetter",
+    "lat": 50.637527,
+    "lon": 7.093372,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Villiper Hauptstraße 15",
+      "postcode": null,
+      "city": null,
+      "formatted": "Villiper Hauptstraße 15"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/465177030"
+  },
+  {
     "id": "osm-way-1410662078",
     "name": "Фермерская лавка • Яйца, Мёд",
     "lat": 50.661071,
@@ -12829,6 +18185,56 @@
     "osm_url": "https://www.openstreetmap.org/node/5651866173"
   },
   {
+    "id": "osm-node-5742058022",
+    "name": "Автомат • Obstgut Morsbroich",
+    "lat": 51.035008,
+    "lon": 7.032225,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5742058022"
+  },
+  {
     "id": "osm-node-6969690841",
     "name": "Автомат • Eiscafé Dolomiti",
     "lat": 51.083444,
@@ -13023,6 +18429,106 @@
     "osm_url": "https://www.openstreetmap.org/node/9992268024"
   },
   {
+    "id": "osm-node-11459382360",
+    "name": "Obsthof Kießling",
+    "lat": 50.556793,
+    "lon": 7.019221,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "fruit"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11459382360"
+  },
+  {
+    "id": "osm-node-11988898058",
+    "name": "Ciao.Ciao",
+    "lat": 50.795046,
+    "lon": 6.957463,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "ice_cream"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11988898058"
+  },
+  {
     "id": "osm-node-12120014372",
     "name": "Автомат • Cucco Elsdorf",
     "lat": 50.944172,
@@ -13121,6 +18627,56 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12865441708"
+  },
+  {
+    "id": "osm-node-12880183071",
+    "name": "Автомат • Eis Panciera",
+    "lat": 50.945079,
+    "lon": 7.075543,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "ice_cream"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12880183071"
   },
   {
     "id": "osm-node-13027859867",
@@ -13373,6 +18929,106 @@
     "osm_url": "https://www.openstreetmap.org/node/13784882081"
   },
   {
+    "id": "osm-node-13960326358",
+    "name": "Автомат • Patrizio Pianon",
+    "lat": 50.961422,
+    "lon": 7.1134,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "ice_cream"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13960326358"
+  },
+  {
+    "id": "osm-node-14105322089",
+    "name": "Фермерский автомат • Мороженое",
+    "lat": 51.092539,
+    "lon": 6.980256,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "ice_cream"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14105322089"
+  },
+  {
     "id": "osm-way-32668689",
     "name": "Franz Leuffen",
     "lat": 51.11577,
@@ -13465,6 +19121,102 @@
     "osm_url": "https://www.openstreetmap.org/node/1153165149"
   },
   {
+    "id": "osm-node-1434135027",
+    "name": "Фермерская лавка • Яйца",
+    "lat": 50.846282,
+    "lon": 7.096433,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1434135027"
+  },
+  {
+    "id": "osm-node-2981190905",
+    "name": "Frischeautomat",
+    "lat": 51.038783,
+    "lon": 5.911726,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "fruit"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2981190905"
+  },
+  {
     "id": "osm-node-3040085546",
     "name": "Фермерская лавка • Клубника",
     "lat": 50.914326,
@@ -13511,6 +19263,102 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3040085546"
+  },
+  {
+    "id": "osm-node-3053095721",
+    "name": "Spargelhof Berg",
+    "lat": 50.807837,
+    "lon": 7.022219,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "asparagus"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3053095721"
+  },
+  {
+    "id": "osm-node-5396426926",
+    "name": "Obsthof Watzig",
+    "lat": 50.586751,
+    "lon": 7.135467,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "fruit"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5396426926"
   },
   {
     "id": "osm-node-5761792233",
@@ -13561,6 +19409,54 @@
     "osm_url": "https://www.openstreetmap.org/node/5761792233"
   },
   {
+    "id": "osm-node-6132964915",
+    "name": "Obstgut Weyerhof",
+    "lat": 51.057141,
+    "lon": 7.056368,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "fruit"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6132964915"
+  },
+  {
     "id": "osm-node-6755729778",
     "name": "Biomilch",
     "lat": 50.644821,
@@ -13607,6 +19503,54 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6755729778"
+  },
+  {
+    "id": "osm-node-7473578129",
+    "name": "Автомат с яйцами 24/7",
+    "lat": 51.087236,
+    "lon": 7.136686,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7473578129"
   },
   {
     "id": "osm-node-9135423598",
@@ -13850,6 +19794,54 @@
     "osm_url": "https://www.openstreetmap.org/node/9853487646"
   },
   {
+    "id": "osm-node-11081198305",
+    "name": "Фермерский автомат • Мороженое",
+    "lat": 50.698802,
+    "lon": 7.079972,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "ice_cream"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11081198305"
+  },
+  {
     "id": "osm-node-11352306505",
     "name": "Hühnerhotel Heiden",
     "lat": 50.636221,
@@ -14040,6 +20032,54 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11705029916"
+  },
+  {
+    "id": "osm-node-11977615606",
+    "name": "Фермерский автомат • Мороженое",
+    "lat": 50.790289,
+    "lon": 7.026439,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "ice_cream"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11977615606"
   },
   {
     "id": "osm-node-12035011067",
@@ -14472,6 +20512,246 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14061917343"
+  },
+  {
+    "id": "osm-node-14110607426",
+    "name": "Автомат • Tika vom Moserhof",
+    "lat": 50.981813,
+    "lon": 6.965479,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14110607426"
+  },
+  {
+    "id": "osm-node-14120378126",
+    "name": "Автомат • Eis Panciera",
+    "lat": 50.971045,
+    "lon": 7.073062,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "ice_cream"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14120378126"
+  },
+  {
+    "id": "osm-node-14344372743",
+    "name": "Фермерский автомат • Мясо",
+    "lat": 50.926403,
+    "lon": 6.957937,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "meat_general"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14344372743"
+  },
+  {
+    "id": "osm-node-14379090906",
+    "name": "EisWerkstatt Birkenfeld",
+    "lat": 50.492253,
+    "lon": 6.976794,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "ice_cream"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14379090906"
+  },
+  {
+    "id": "osm-way-27825358",
+    "name": "Geflügelhof Wirtz",
+    "lat": 50.792971,
+    "lon": 7.071897,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "poultry"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/27825358"
   },
   {
     "id": "osm-way-807198525",
@@ -14920,6 +21200,50 @@
     "osm_url": "https://www.openstreetmap.org/node/2813182718"
   },
   {
+    "id": "osm-node-3579332796",
+    "name": "Weeger Hof",
+    "lat": 51.142131,
+    "lon": 6.954019,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3579332796"
+  },
+  {
     "id": "osm-node-3771527011",
     "name": "Фермерская лавка",
     "lat": 50.719792,
@@ -15094,6 +21418,50 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6311574849"
+  },
+  {
+    "id": "osm-node-7598224373",
+    "name": "Hofladen Nesselrath",
+    "lat": 51.129811,
+    "lon": 7.030848,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7598224373"
   },
   {
     "id": "osm-node-8040780401",
@@ -15358,6 +21726,50 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10817105591"
+  },
+  {
+    "id": "osm-node-10873074149",
+    "name": "Фермерский автомат",
+    "lat": 50.717074,
+    "lon": 7.093637,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10873074149"
   },
   {
     "id": "osm-node-11160416249",
@@ -15668,6 +22080,50 @@
     "osm_url": "https://www.openstreetmap.org/node/12361807849"
   },
   {
+    "id": "osm-node-12862781701",
+    "name": "Фермерский автомат",
+    "lat": 50.514572,
+    "lon": 7.036969,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12862781701"
+  },
+  {
     "id": "osm-node-13300011915",
     "name": "Автомат • Milchhof Weßling",
     "lat": 51.084968,
@@ -15712,6 +22168,94 @@
     "osm_url": "https://www.openstreetmap.org/node/13300011915"
   },
   {
+    "id": "osm-node-13689498799",
+    "name": "Фермерский автомат",
+    "lat": 50.38613,
+    "lon": 6.547274,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13689498799"
+  },
+  {
+    "id": "osm-node-13994514849",
+    "name": "Herler Mühle",
+    "lat": 50.956518,
+    "lon": 7.023535,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13994514849"
+  },
+  {
     "id": "osm-node-14019369737",
     "name": "PM Xpress Shop",
     "lat": 51.116592,
@@ -15754,6 +22298,50 @@
     "photos": [],
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14019369737"
+  },
+  {
+    "id": "osm-node-14293926696",
+    "name": "Haberecht`s Hofladen",
+    "lat": 50.398975,
+    "lon": 6.830761,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "products_l1": [],
+    "products_l2": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "photos": [],
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14293926696"
   },
   {
     "id": "osm-way-323269176",
