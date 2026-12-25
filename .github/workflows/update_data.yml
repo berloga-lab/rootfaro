@@ -1,0 +1,48 @@
+name: Update RootFaro Data
+
+on:
+  schedule:
+    # Автообновление каждый понедельник в 03:00 UTC
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      region:
+        description: 'ID одного региона (оставьте пустым, чтобы собрать все включённые)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  collect-osm-data:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run RootFaro OSM Scraper
+        run: |
+          if [ -n "${{ github.event.inputs.region }}" ]; then
+            python scraper.py --region "${{ github.event.inputs.region }}"
+          else
+            python scraper.py
+          fi
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "RootFaro Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ REPORT.md
+          if git diff --staged --quiet; then
+            echo "Изменений в базе нет."
+          else
+            git commit -m "chore(data): update RootFaro OSM points"
+            git push
+          fi
