@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B5E20" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>RootFaro — Local. Fresh. Near You.</title>
+
+  <!-- Inline SVG Favicon (RootFaro pin + sprout + sunrise arc) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B5E20'/%3E%3Cpath d='M14 34 A18 18 0 0 1 50 34' fill='none' stroke='%23FBBF24' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M32 18 C24.3 18 18 24.3 18 32 C18 41.5 32 54 32 54 C32 54 46 41.5 46 32 C46 24.3 39.7 18 32 18 Z' fill='%23FFFFFF'/%3E%3Cpath d='M32 41 L32 30 M32 34 C27 33 25 28 27 25 C30 26 32 29 32 34 Z M32 33 C37 32 39 27 37 24 C34 25 32 28 32 33 Z' fill='%232E7D32' stroke='%232E7D32' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Leaflet & MarkerCluster -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="" />
+
+  <style>
+    :root {
+      --green-dark: #144918;
+      --green-main: #2E7D32;
+      --green-bright: #43A047;
+      --green-soft: #E8F5E9;
+      --amber-main: #E68A00;
+      --amber-bright: #FBBF24;
+      --amber-soft: #FEF3C7;
+      --craft-main: #9A3412;
+      --craft-soft: #FFEDD5;
+      --bg-cream: #F7F5EE;
+      --surface: #FFFFFF;
+      --text-main: #1C241E;
+      --text-muted: #5C6B60;
+      --border: #E2DFD5;
+      --shadow-sm: 0 2px 8px rgba(20, 40, 22, 0.10);
+      --shadow-md: 0 6px 20px rgba(20, 40, 22, 0.16);
+      --shadow-lg: 0 12px 32px rgba(20, 40, 22, 0.24);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-main);
+    }
+
+    /* Map Container */
+    #map {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: #E8EDE6;
+    }
+
+    .leaflet-control-attribution {
+      font-size: 10px !important;
+      background: rgba(255, 255, 255, 0.78) !important;
+      padding: 2px 6px !important;
+      border-radius: 6px 0 0 0;
+    }
+
+    /* Top Floating Header & Controls */
+    .top-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      padding: 10px 12px 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .search-bar-card {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(27, 94, 32, 0.14);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      padding: 6px 8px 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(20, 73, 24, 0.25);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.3px;
+      color: var(--green-dark);
+      display: none;
+    }
+
+    @media (min-width: 480px) {
+      .brand-title {
+        display: inline;
+      }
+    }
+
+    .brand-title span {
+      color: var(--green-bright);
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      position: relative;
+      min-width: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 15px;
+      color: var(--text-main);
+      padding: 6px 26px 6px 4px;
+      font-family: inherit;
+    }
+
+    .search-input::placeholder {
+      color: #849287;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0;
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: #ECEAE2;
+      color: var(--text-muted);
+      border-radius: 50%;
+      font-size: 13px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .region-select-wrap {
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .region-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 7px 22px 7px 9px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      max-width: 126px;
+      text-overflow: ellipsis;
+    }
+
+    .region-select-wrap::after {
+      content: "▾";
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: var(--green-dark);
+      pointer-events: none;
+    }
+
+    /* Filter Chips Row */
+    .chips-scroll {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      border: 1px solid rgba(28, 36, 30, 0.12);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .chip:active {
+      transform: scale(0.96);
+    }
+
+    .chip.active {
+      background: var(--green-main);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+
+    .chip.active-amber {
+      background: var(--amber-main);
+      color: #FFFFFF;
+      border-color: #B45309;
+    }
+
+    .chip.active-craft {
+      background: var(--craft-main);
+      color: #FFFFFF;
+      border-color: #7C2D12;
+    }
+
+    .chip.active-fav {
+      background: #D92D4B;
+      color: #FFFFFF;
+      border-color: #9F1239;
+    }
+
+    .chip-divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(28, 36, 30, 0.18);
+      flex-shrink: 0;
+      margin: 0 2px;
+    }
+
+    /* Counter Pill */
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      margin-top: -4px;
+    }
+
+    .count-pill {
+      pointer-events: auto;
+      background: rgba(20, 73, 24, 0.88);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reset-btn {
+      pointer-events: auto;
+      border: none;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--craft-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: none;
+      font-family: inherit;
+    }
+
+    .reset-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Bottom Floating Controls */
+    .bottom-controls {
+      position: fixed;
+      bottom: calc(18px + var(--safe-bottom));
+      left: 0;
+      right: 0;
+      z-index: 520;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      pointer-events: none;
+      padding: 0 14px;
+    }
+
+    .view-toggle {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(27, 94, 32, 0.15);
+      border-radius: 999px;
+      padding: 4px;
+      display: inline-flex;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .view-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .view-toggle button.active {
+      background: var(--green-main);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(46, 125, 50, 0.35);
+    }
+
+    .fab-btn {
+      pointer-events: auto;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(27, 94, 32, 0.15);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--green-dark);
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .fab-btn:active {
+      transform: scale(0.93);
+    }
+
+    .fab-btn.gps-active {
+      background: #E3F2FD;
+      color: #1565C0;
+      border-color: #90CAF9;
+    }
+
+    /* List View Overlay */
+    .list-view {
+      position: fixed;
+      inset: 0;
+      z-index: 450;
+      background: var(--bg-cream);
+      display: none;
+      flex-direction: column;
+      padding-top: 138px;
+      padding-bottom: calc(86px + var(--safe-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .list-view.open {
+      display: flex;
+    }
+
+    .list-inner {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 6px 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-sort-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 2px 4px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .place-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .place-card:active {
+      transform: scale(0.985);
+      border-color: var(--green-bright);
+    }
+
+    .place-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .place-card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .dist-badge {
+      background: var(--green-dark);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .mini-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .badge-farm { background: var(--green-soft); color: var(--green-dark); }
+    .badge-247 { background: var(--amber-soft); color: #92400E; }
+    .badge-craft { background: var(--craft-soft); color: var(--craft-main); }
+    .badge-seasonal { background: #E0F2FE; color: #075985; }
+    .badge-verified { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+
+    .fav-icon-btn {
+      border: none;
+      background: var(--bg-cream);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+      color: #9CA3AF;
+    }
+
+    .fav-icon-btn.is-fav {
+      color: #E11D48;
+      background: #FFE4E6;
+    }
+
+    .place-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 3px;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .place-card-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .prod-tag {
+      font-size: 12px;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .load-more-btn {
+      border: 1px solid var(--green-main);
+      background: var(--surface);
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      margin-top: 4px;
+      font-family: inherit;
+    }
+
+    /* Custom Leaflet Markers */
+    .rf-pin-wrapper {
+      background: transparent;
+      border: none;
+    }
+
+    .rf-pin {
+      width: 34px;
+      height: 34px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.30);
+      position: relative;
+    }
+
+    .rf-pin-inner {
+      transform: rotate(45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .rf-pin-farm { background: var(--green-main); }
+    .rf-pin-247 { background: var(--amber-main); }
+    .rf-pin-craft { background: var(--craft-main); }
+
+    .rf-pin-dot24 {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      transform: rotate(45deg);
+      background: var(--amber-bright);
+      color: #451A03;
+      border: 1.5px solid #FFFFFF;
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 1px 3px;
+      border-radius: 6px;
+      line-height: 1.1;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+
+    /* Custom Cluster Styling */
+    .rf-cluster {
+      background: rgba(46, 125, 50, 0.22);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rf-cluster-inner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2E7D32, #1B5E20);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(20, 73, 24, 0.35);
+    }
+
+    .rf-cluster-md .rf-cluster-inner {
+      width: 40px;
+      height: 40px;
+      font-size: 14px;
+      background: linear-gradient(135deg, #2E7D32, #D97706);
+    }
+
+    .rf-cluster-lg .rf-cluster-inner {
+      width: 46px;
+      height: 46px;
+      font-size: 14px;
+      background: linear-gradient(135deg, #E68A00, #B45309);
+    }
+
+    /* User Location Pulse */
+    .user-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #1D4ED8;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 6px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Detail Bottom Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background: rgba(15, 25, 17, 0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .detail-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 850;
+      background: var(--surface);
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.22);
+      max-height: 84dvh;
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(105%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .detail-sheet.open {
+      transform: translateY(0);
+    }
+
+    .sheet-handle-bar {
+      padding: 10px 0 4px;
+      display: flex;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 5px;
+      border-radius: 999px;
+      background: #D6D3C9;
+    }
+
+    .sheet-header {
+      padding: 4px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .sheet-title-block {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sheet-title {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .sheet-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sheet-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-size: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-block {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+
+    .info-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .info-value {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .info-muted {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 3px 0;
+      font-size: 13.5px;
+    }
+
+    .hours-row strong {
+      color: var(--green-dark);
+      flex-shrink: 0;
+    }
+
+    .pay-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pay-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .link-chip {
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sheet-footer {
+      padding: 10px 16px calc(12px + var(--safe-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      border: none;
+      background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.28);
+      font-family: inherit;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Navigator Picker Modal */
+    .nav-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(15, 25, 17, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      padding-bottom: calc(14px + var(--safe-bottom));
+    }
+
+    .nav-modal-backdrop.open {
+      display: flex;
+    }
+
+    .nav-modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      animation: popUp 0.18s ease-out;
+    }
+
+    @keyframes popUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .nav-modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 2px;
+      text-align: center;
+    }
+
+    .nav-modal-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 0 0 6px;
+    }
+
+    .nav-option {
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 14px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-option.waze {
+      background: #E0F7FA;
+      border-color: #80DEEA;
+      color: #004D5B;
+    }
+
+    .nav-option.cancel {
+      background: var(--surface);
+      justify-content: center;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Loading & Toast */
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.25s ease;
+    }
+
+    .loader-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #D9E5DA;
+      border-top-color: var(--green-main);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .toast {
+      position: fixed;
+      top: 130px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 980;
+      background: rgba(28, 36, 30, 0.92);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader" class="loader-overlay">
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="16" fill="#1B5E20"/>
+      <path d="M14 34 A18 18 0 0 1 50 34" fill="none" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M32 18 C24.3 18 18 24.3 18 32 C18 41.5 32 54 32 54 C32 54 46 41.5 46 32 C46 24.3 39.7 18 32 18 Z" fill="#FFFFFF"/>
+      <path d="M32 41 L32 30 M32 34 C27 33 25 28 27 25 C30 26 32 29 32 34 Z M32 33 C37 32 39 27 37 24 C34 25 32 28 32 33 Z" fill="#2E7D32" stroke="#2E7D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div style="font-size:20px;font-weight:800;color:#144918;">RootFaro</div>
+    <div class="spinner"></div>
+    <div id="loaderText" style="font-size:14px;color:#5C6B60;">Загружаем базу ферм и автоматов 24/7…</div>
+  </div>
+
+  <!-- Map -->
+  <div id="map"></div>
+
+  <!-- Top Controls -->
+  <div class="top-overlay">
+    <div class="search-bar-card">
+      <div class="brand-mark" id="brandReset" title="Показать всю базу">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#1B5E20"/>
+          <path d="M14 34 A18 18 0 0 1 50 34" fill="none" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M32 18 C24.3 18 18 24.3 18 32 C18 41.5 32 54 32 54 C32 54 46 41.5 46 32 C46 24.3 39.7 18 32 18 Z" fill="#FFFFFF"/>
+          <path d="M32 41 L32 30 M32 34 C27 33 25 28 27 25 C30 26 32 29 32 34 Z M32 33 C37 32 39 27 37 24 C34 25 32 28 32 33 Z" fill="#2E7D32" stroke="#2E7D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-title">Root<span>Faro</span></span>
+      </div>
+
+      <div class="search-input-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="Поиск: город, молоко, мясо, ферма…" autocomplete="off" />
+        <button id="searchClear" class="search-clear" type="button" aria-label="Очистить поиск">✕</button>
+      </div>
+
+      <div class="region-select-wrap">
+        <select id="regionSelect" class="region-select" aria-label="Выбор региона">
+          <option value="all">Все регионы</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chips-scroll" id="chipsRow">
+      <button class="chip active" data-cat="all" type="button">Все</button>
+      <button class="chip" data-cat="vending_247" type="button">🕒 24/7 и автоматы</button>
+      <button class="chip" data-cat="farm_shop" type="button">🌿 Фермы</button>
+      <button class="chip" data-cat="producer" type="button">🍷 Производства</button>
+      <button class="chip" data-cat="favorites" type="button">❤️ Избранное</button>
+      <div class="chip-divider"></div>
+      <button class="chip" data-prod="dairy_eggs" type="button">🥛 Молочка и яйца</button>
+      <button class="chip" data-prod="meat" type="button">🥩 Мясо</button>
+      <button class="chip" data-prod="produce" type="button">🥕 Овощи и фрукты</button>
+      <button class="chip" data-prod="bakery" type="button">🍞 Хлеб</button>
+      <button class="chip" data-prod="honey_pantry" type="button">🍯 Мёд и бакалея</button>
+      <button class="chip" data-prod="drinks" type="button">🍺 Напитки</button>
+    </div>
+
+    <div class="status-row">
+      <div id="countPill" class="count-pill">Загрузка…</div>
+      <button id="resetFiltersBtn" class="reset-btn" type="button">✕ Сбросить</button>
+    </div>
+  </div>
+
+  <!-- List View -->
+  <div id="listView" class="list-view">
+    <div class="list-inner">
+      <div class="list-sort-note">
+        <span id="listSortLabel">Сортировка по расстоянию от центра карты</span>
+        <span id="listUpdatedLabel"></span>
+      </div>
+      <div id="listContainer"></div>
+      <button id="loadMoreBtn" class="load-more-btn" type="button" style="display:none;">Показать ещё</button>
+    </div>
+  </div>
+
+  <!-- Bottom Floating Controls -->
+  <div class="bottom-controls">
+    <button id="gpsBtn" class="fab-btn" type="button" title="Моё местоположение" aria-label="Моё местоположение">📍</button>
+    <div class="view-toggle" role="tablist">
+      <button id="btnMapView" class="active" type="button">🗺️ Карта</button>
+      <button id="btnListView" type="button">📋 Список</button>
+    </div>
+    <button id="fitAllBtn" class="fab-btn" type="button" title="Показать все точки" aria-label="Показать все точки">🧭</button>
+  </div>
+
+  <!-- Detail Bottom Sheet -->
+  <div id="sheetBackdrop" class="sheet-backdrop"></div>
+  <div id="detailSheet" class="detail-sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle-bar" id="sheetHandleBar"><div class="sheet-handle"></div></div>
+    <div class="sheet-header">
+      <div class="sheet-title-block">
+        <h2 id="sheetTitle" class="sheet-title"></h2>
+        <div id="sheetSub" class="sheet-sub"></div>
+      </div>
+      <div class="sheet-header-actions">
+        <button id="sheetFavBtn" class="fav-icon-btn" type="button" aria-label="В избранное">♡</button>
+        <button id="sheetCloseBtn" class="close-btn" type="button" aria-label="Закрыть">✕</button>
+      </div>
+    </div>
+    <div id="sheetBody" class="sheet-body"></div>
+    <div class="sheet-footer">
+      <button id="sheetRouteBtn" class="btn-primary" type="button">🧭 Построить маршрут</button>
+    </div>
+  </div>
+
+  <!-- Navigator Picker Modal -->
+  <div id="navModalBackdrop" class="nav-modal-backdrop">
+    <div class="nav-modal" role="dialog" aria-modal="true">
+      <h3 class="nav-modal-title">Куда передать маршрут?</h3>
+      <p id="navModalSub" class="nav-modal-sub"></p>
+      <a id="navWaze" class="nav-option waze" href="#" target="_blank" rel="noopener">
+        <span>🚗 Waze</span><span>Открыть →</span>
+      </a>
+      <a id="navGoogle" class="nav-option" href="#" target="_blank" rel="noopener">
+        <span>🗺️ Google Maps</span><span>Открыть →</span>
+      </a>
+      <a id="navApple" class="nav-option" href="#" target="_blank" rel="noopener">
+        <span>🍎 Apple Maps</span><span>Открыть →</span>
+      </a>
+      <button id="navCopyCoords" class="nav-option" type="button">
+        <span>📋 Скопировать координаты</span><span id="navCoordsPreview" style="font-size:12px;color:#5C6B60;"></span>
+      </button>
+      <button id="navCancel" class="nav-option cancel" type="button">Отмена</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const DATA_URL = "./data/all_points.json";
+      const FAV_STORAGE_KEY = "rootfaro_favorites_v1";
+
+      const REGION_NAMES = {
+        "de-nrw-muensterland": "Мюнстерланд (DE)",
+        "de-nrw-aachen-eifel": "Ахен и Айфель (DE)",
+        "nl-limburg": "Лимбург (NL)",
+        "nl-twente-achterhoek": "Твенте (NL)",
+        "de-nrw-ruhr-rhein": "Рур и Рейнланд (DE)",
+        "nl-brabant": "Брабант (NL)",
+        "be-flanders-east": "Фландрия (BE)",
+        "de-bayern-sued": "Южная Бавария (DE)"
+      };
+
+      const PRODUCT_L1_LABELS = {
+        meat: "🥩 Мясо и птица",
+        dairy_eggs: "🥛 Молочка и яйца",
+        produce: "🥕 Овощи и фрукты",
+        bakery: "🍞 Хлеб и выпечка",
+        honey_pantry: "🍯 Мёд и бакалея",
+        drinks: "🍺 Напитки"
+      };
+
+      const PRODUCT_L2_LABELS = {
+        beef: "Говядина",
+        pork: "Свинина",
+        poultry: "Птица",
+        game: "Дичь",
+        sausages: "Колбасы и ветчина",
+        bbq_meat: "Мясо для гриля",
+        meat_general: "Мясо",
+        raw_milk: "Сырое молоко",
+        milk: "Молоко",
+        cheese: "Сыр",
+        butter: "Масло",
+        yogurt: "Йогурт / творог",
+        eggs: "Яйца",
+        ice_cream: "Фермерское мороженое",
+        dairy_general: "Молочные продукты",
+        potatoes: "Картофель",
+        asparagus: "Спаржа",
+        strawberries: "Клубника",
+        berries: "Ягоды",
+        apples: "Яблоки и груши",
+        vegetables: "Овощи",
+        fruit: "Фрукты",
+        bread: "Хлеб",
+        pastry: "Выпечка",
+        flour: "Мука",
+        honey: "Мёд",
+        jam: "Варенье / джем",
+        oil: "Масло (раст.)",
+        pasta: "Домашняя паста",
+        preserves: "Домашние заготовки",
+        wine: "Вино",
+        beer: "Крафтовое пиво",
+        spirits: "Дистилляты / ликёры",
+        cider: "Сидр",
+        juice: "Сок"
+      };
+
+      const PAYMENT_LABELS = {
+        cash: "💵 Наличные",
+        card: "💳 Карта",
+        honesty_box: "🪙 Касса доверия",
+        mobile: "📱 Телефон / QR"
+      };
+
+      // App State
+      let allPoints = [];
+      let filteredPoints = [];
+      let updatedAtStr = "";
+      let activeCategory = "all";
+      let activeProducts = new Set();
+      let activeRegion = "all";
+      let searchQuery = "";
+      let currentView = "map";
+      let userLocation = null;
+      let userMarker = null;
+      let selectedPoint = null;
+      let listRenderLimit = 40;
+      let favorites = loadFavorites();
+
+      // DOM elements
+      const loader = document.getElementById("loader");
+      const loaderText = document.getElementById("loaderText");
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      const regionSelect = document.getElementById("regionSelect");
+      const chipsRow = document.getElementById("chipsRow");
+      const countPill = document.getElementById("countPill");
+      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+      const listView = document.getElementById("listView");
+      const listContainer = document.getElementById("listContainer");
+      const listSortLabel = document.getElementById("listSortLabel");
+      const listUpdatedLabel = document.getElementById("listUpdatedLabel");
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+      const btnMapView = document.getElementById("btnMapView");
+      const btnListView = document.getElementById("btnListView");
+      const gpsBtn = document.getElementById("gpsBtn");
+      const fitAllBtn = document.getElementById("fitAllBtn");
+      const brandReset = document.getElementById("brandReset");
+
+      const sheetBackdrop = document.getElementById("sheetBackdrop");
+      const detailSheet = document.getElementById("detailSheet");
+      const sheetHandleBar = document.getElementById("sheetHandleBar");
+      const sheetCloseBtn = document.getElementById("sheetCloseBtn");
+      const sheetFavBtn = document.getElementById("sheetFavBtn");
+      const sheetTitle = document.getElementById("sheetTitle");
+      const sheetSub = document.getElementById("sheetSub");
+      const sheetBody = document.getElementById("sheetBody");
+      const sheetRouteBtn = document.getElementById("sheetRouteBtn");
+
+      const navModalBackdrop = document.getElementById("navModalBackdrop");
+      const navModalSub = document.getElementById("navModalSub");
+      const navWaze = document.getElementById("navWaze");
+      const navGoogle = document.getElementById("navGoogle");
+      const navApple = document.getElementById("navApple");
+      const navCopyCoords = document.getElementById("navCopyCoords");
+      const navCoordsPreview = document.getElementById("navCoordsPreview");
+      const navCancel = document.getElementById("navCancel");
+      const toastEl = document.getElementById("toast");
+
+      // Map setup
+      const map = L.map("map", {
+        zoomControl: false,
+        preferCanvas: true,
+        tapTolerance: 20
+      }).setView([51.45, 6.75], 8);
+
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        maxZoom: 19,
+        subdomains: "abcd",
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> &copy; CARTO'
+      }).addTo(map);
+
+      const clusterGroup = L.markerClusterGroup({
+        maxClusterRadius: 52,
+        spiderfyOnMaxZoom: true,
+        showCoverageOnHover: false,
+        chunkedLoading: true,
+        iconCreateFunction: function (cluster) {
+          const count = cluster.getChildCount();
+          let cls = "rf-cluster";
+          let size = 44;
+          if (count >= 100) {
+            cls += " rf-cluster-lg";
+            size = 56;
+          } else if (count >= 20) {
+            cls += " rf-cluster-md";
+            size = 50;
+          }
+          return L.divIcon({
+            html: '<div class="rf-cluster-inner">' + count + "</div>",
+            className: cls,
+            iconSize: L.point(size, size)
+          });
+        }
+      });
+      map.addLayer(clusterGroup);
+
+      // Helpers
+      function loadFavorites() {
+        try {
+          const raw = localStorage.getItem(FAV_STORAGE_KEY);
+          return new Set(raw ? JSON.parse(raw) : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function saveFavorites() {
+        try {
+          localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(favorites)));
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2600);
+      }
+
+      function haversineKm(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const toRad = Math.PI / 180;
+        const dLat = (lat2 - lat1) * toRad;
+        const dLon = (lon2 - lon1) * toRad;
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function formatDistance(km) {
+        if (km < 1) return Math.round(km * 1000) + " м";
+        if (km < 20) return km.toFixed(1).replace(".", ",") + " км";
+        return Math.round(km) + " км";
+      }
+
+      function getReferencePoint() {
+        if (userLocation) return { lat: userLocation.lat, lon: userLocation.lon, isGps: true };
+        const c = map.getCenter();
+        return { lat: c.lat, lon: c.lng, isGps: false };
+      }
+
+      function getPrimaryPinType(p) {
+        const cats = p.categories || [];
+        const hasFarm = cats.indexOf("farm_shop") !== -1;
+        const hasProducer = cats.indexOf("producer") !== -1;
+        const hasVending = cats.indexOf("vending_247") !== -1 || p.is_24_7;
+
+        if (hasFarm) return { type: "farm", badge24: hasVending };
+        if (hasProducer) return { type: "craft", badge24: hasVending };
+        return { type: "247", badge24: false };
+      }
+
+      function createPinIcon(p) {
+        const info = getPrimaryPinType(p);
+        let pinClass = "rf-pin-farm";
+        let glyph = "🌿";
+
+        if (info.type === "247") {
+          pinClass = "rf-pin-247";
+          glyph = "24";
+        } else if (info.type === "craft") {
+          pinClass = "rf-pin-craft";
+          glyph = "🍷";
+        }
+
+        const badgeHtml = info.badge24 ? '<span class="rf-pin-dot24">24</span>' : "";
+        return L.divIcon({
+          className: "rf-pin-wrapper",
+          html: '<div class="rf-pin ' + pinClass + '"><div class="rf-pin-inner">' + glyph + "</div>" + badgeHtml + "</div>",
+          iconSize: [34, 38],
+          iconAnchor: [17, 36]
+        });
+      }
+
+      function buildSearchBlob(p) {
+        const parts = [
+          p.name || "",
+          (p.address && p.address.city) || "",
+          (p.address && p.address.formatted) || "",
+          (p.address && p.address.postcode) || "",
+          p.country || "",
+          p.notes || "",
+          REGION_NAMES[p.region_id] || p.region_id || ""
+        ];
+        (p.products_l1 || []).forEach(function (k) {
+          parts.push(k);
+          if (PRODUCT_L1_LABELS[k]) parts.push(PRODUCT_L1_LABELS[k]);
+        });
+        (p.products_l2 || []).forEach(function (k) {
+          parts.push(k);
+          if (PRODUCT_L2_LABELS[k]) parts.push(PRODUCT_L2_LABELS[k]);
+        });
+        return parts.join(" ").toLowerCase();
+      }
+
+      function populateRegions(points) {
+        const counts = {};
+        points.forEach(function (p) {
+          const rid = p.region_id || "other";
+          counts[rid] = (counts[rid] || 0) + 1;
+        });
+
+        regionSelect.innerHTML = '<option value="all">Все (' + points.length + ")</option>";
+        Object.keys(counts).sort().forEach(function (rid) {
+          const opt = document.createElement("option");
+          opt.value = rid;
+          const label = REGION_NAMES[rid] || rid;
+          opt.textContent = label + " (" + counts[rid] + ")";
+          regionSelect.appendChild(opt);
+        });
+      }
+
+      function updateChipStyles() {
+        const buttons = chipsRow.querySelectorAll(".chip");
+        buttons.forEach(function (btn) {
+          btn.classList.remove("active", "active-amber", "active-craft", "active-fav");
+          const cat = btn.getAttribute("data-cat");
+          const prod = btn.getAttribute("data-prod");
+
+          if (cat) {
+            if (cat === activeCategory) {
+              if (cat === "vending_247") btn.classList.add("active-amber");
+              else if (cat === "producer") btn.classList.add("active-craft");
+              else if (cat === "favorites") btn.classList.add("active-fav");
+              else btn.classList.add("active");
+            }
+          } else if (prod && activeProducts.has(prod)) {
+            btn.classList.add("active");
+          }
+        });
+
+        const hasFilters = activeCategory !== "all" || activeProducts.size > 0 || activeRegion !== "all" || searchQuery.length > 0;
+        resetFiltersBtn.classList.toggle("visible", hasFilters);
+      }
+
+      function applyFilters(shouldFit) {
+        const q = searchQuery.trim().toLowerCase();
+
+        filteredPoints = allPoints.filter(function (p) {
+          if (activeRegion !== "all" && p.region_id !== activeRegion) return false;
+
+          if (activeCategory === "favorites") {
+            if (!favorites.has(p.id)) return false;
+          } else if (activeCategory === "vending_247") {
+            if (!p.is_24_7 && (!p.categories || p.categories.indexOf("vending_247") === -1)) return false;
+          } else if (activeCategory !== "all") {
+            if (!p.categories || p.categories.indexOf(activeCategory) === -1) return false;
+          }
+
+          if (activeProducts.size > 0) {
+            const pL1 = p.products_l1 || [];
+            let matched = false;
+            activeProducts.forEach(function (ap) {
+              if (pL1.indexOf(ap) !== -1) matched = true;
+            });
+            if (!matched) return false;
+          }
+
+          if (q && p._searchBlob.indexOf(q) === -1) return false;
+          return true;
+        });
+
+        updateChipStyles();
+        countPill.textContent = "Найдено: " + filteredPoints.length + " из " + allPoints.length;
+
+        renderMapMarkers(shouldFit);
+        if (currentView === "list") {
+          listRenderLimit = 40;
+          renderList();
+        }
+      }
+
+      function renderMapMarkers(shouldFit) {
+        clusterGroup.clearLayers();
+        const markers = [];
+
+        for (let i = 0; i < filteredPoints.length; i++) {
+          const p = filteredPoints[i];
+          const m = L.marker([p.lat, p.lon], { icon: createPinIcon(p) });
+          m.on("click", function () {
+            openDetailSheet(p);
+          });
+          markers.push(m);
+        }
+
+        clusterGroup.addLayers(markers);
+
+        if (shouldFit && markers.length > 0) {
+          const bounds = clusterGroup.getBounds();
+          if (bounds.isValid()) {
+            map.fitBounds(bounds.pad(0.08), { maxZoom: 13 });
+          }
+        }
+      }
+
+      function renderList() {
+        const ref = getReferencePoint();
+        listSortLabel.textContent = ref.isGps
+          ? "Ближайшие к вам (по GPS)"
+          : "Ближайшие к текущему центру карты";
+
+        const withDist = filteredPoints.map(function (p) {
+          return {
+            point: p,
+            dist: haversineKm(ref.lat, ref.lon, p.lat, p.lon)
+          };
+        });
+        withDist.sort(function (a, b) { return a.dist - b.dist; });
+
+        if (withDist.length === 0) {
+          listContainer.innerHTML = '<div class="empty-state">По выбранным фильтрам точек нет.<br/>Попробуйте сбросить фильтр или изменить поиск.</div>';
+          loadMoreBtn.style.display = "none";
+          return;
+        }
+
+        const slice = withDist.slice(0, listRenderLimit);
+        const htmlParts = slice.map(function (item) {
+          const p = item.point;
+          const cats = p.categories || [];
+          const isFav = favorites.has(p.id);
+          const badges = ['<span class="dist-badge">' + formatDistance(item.dist) + "</span>"];
+
+          if (p.is_24_7 || cats.indexOf("vending_247") !== -1) {
+            badges.push('<span class="mini-badge badge-247">🕒 24/7</span>');
+          }
+          if (cats.indexOf("farm_shop") !== -1) {
+            badges.push('<span class="mini-badge badge-farm">🌿 Ферма</span>');
+          }
+          if (cats.indexOf("producer") !== -1) {
+            badges.push('<span class="mini-badge badge-craft">🍷 Крафт</span>');
+          }
+          if (p.payments && p.payments.indexOf("honesty_box") !== -1) {
+            badges.push('<span class="mini-badge badge-seasonal">🪙 Касса доверия</span>');
+          }
+
+          const cityPart = (p.address && p.address.city) ? p.address.city : (REGION_NAMES[p.region_id] || p.country || "");
+          const hoursPreview = (p.hours && (p.hours.shop || p.hours.self_service || p.hours.raw)) || (p.is_24_7 ? "Обычно 24/7" : "");
+          const subLine = [cityPart, hoursPreview].filter(Boolean).join(" • ");
+
+          const prodTags = (p.products_l1 || []).map(function (k) {
+            return '<span class="prod-tag">' + escapeHtml(PRODUCT_L1_LABELS[k] || k) + "</span>";
+          }).join("");
+
+          return (
+            '<div class="place-card" data-id="' + escapeHtml(p.id) + '">' +
+              '<div class="place-card-top">' +
+                '<div class="place-card-badges">' + badges.join("") + "</div>" +
+                '<button class="fav-icon-btn ' + (isFav ? "is-fav" : "") + '" data-fav-id="' + escapeHtml(p.id) + '" type="button" aria-label="Избранное">' + (isFav ? "♥" : "♡") + "</button>" +
+              "</div>" +
+              '<h3 class="place-card-title">' + escapeHtml(p.name) + "</h3>" +
+              (subLine ? '<div class="place-card-sub">' + escapeHtml(subLine) + "</div>" : "") +
+              (prodTags ? '<div class="tag-row">' + prodTags + "</div>" : "") +
+            "</div>"
+          );
+        });
+
+        listContainer.innerHTML = htmlParts.join("");
+
+        if (withDist.length > listRenderLimit) {
+          loadMoreBtn.style.display = "block";
+          loadMoreBtn.textContent = "Показать ещё (" + (withDist.length - listRenderLimit) + ")";
+        } else {
+          loadMoreBtn.style.display = "none";
+        }
+      }
+
+      function openDetailSheet(p) {
+        selectedPoint = p;
+        const ref = getReferencePoint();
+        const distStr = formatDistance(haversineKm(ref.lat, ref.lon, p.lat, p.lon));
+        const isFav = favorites.has(p.id);
+
+        sheetTitle.textContent = p.name;
+        sheetFavBtn.classList.toggle("is-fav", isFav);
+        sheetFavBtn.textContent = isFav ? "♥" : "♡";
+
+        const locLabel = (p.address && p.address.city) ? p.address.city : (REGION_NAMES[p.region_id] || p.country || "");
+        sheetSub.innerHTML =
+          '<span class="dist-badge">' + distStr + "</span>" +
+          (locLabel ? "<span>" + escapeHtml(locLabel) + "</span>" : "") +
+          (p.country ? "<span>• " + escapeHtml(p.country) + "</span>" : "");
+
+        const cats = p.categories || [];
+        const badges = [];
+        if (cats.indexOf("farm_shop") !== -1) badges.push('<span class="mini-badge badge-farm">🌿 Фермерская лавка</span>');
+        if (p.is_24_7 || cats.indexOf("vending_247") !== -1) badges.push('<span class="mini-badge badge-247">🕒 24/7 и автоматы</span>');
+        if (cats.indexOf("producer") !== -1) badges.push('<span class="mini-badge badge-craft">🍷 Производство / крафт</span>');
+        if (p.seasonal) badges.push('<span class="mini-badge badge-seasonal">☀️ Сезонная точка</span>');
+        if (p.source && p.source.indexOf("manual") === 0) badges.push('<span class="mini-badge badge-verified">✓ Проверено вручную</span>');
+
+        // Products section
+        const l1Tags = (p.products_l1 || []).map(function (k) {
+          return '<span class="prod-tag" style="font-weight:700;">' + escapeHtml(PRODUCT_L1_LABELS[k] || k) + "</span>";
+        });
+        const l2Tags = (p.products_l2 || []).map(function (k) {
+          return '<span class="prod-tag">' + escapeHtml(PRODUCT_L2_LABELS[k] || k) + "</span>";
+        });
+        const productsHtml = (l1Tags.length || l2Tags.length)
+          ? '<div class="tag-row">' + l1Tags.join("") + l2Tags.join("") + "</div>"
+          : '<div class="info-muted">Точный список продуктов в OpenStreetMap пока не заполнен.</div>';
+
+        // Hours section
+        let hoursHtml = "";
+        const hShop = p.hours && p.hours.shop;
+        const hSelf = p.hours && p.hours.self_service;
+        const hRaw = p.hours && p.hours.raw;
+
+        if (hShop && hSelf && hShop !== hSelf) {
+          hoursHtml =
+            '<div class="hours-row"><strong>Магазин:</strong><span>' + escapeHtml(hShop) + "</span></div>" +
+            '<div class="hours-row"><strong>Автомат / 24/7:</strong><span>' + escapeHtml(hSelf) + "</span></div>";
+        } else if (hRaw || hShop || hSelf) {
+          hoursHtml = '<div class="info-value">' + escapeHtml(hRaw || hShop || hSelf) + "</div>";
+        } else if (p.is_24_7 || cats.indexOf("vending_247") !== -1) {
+          hoursHtml = '<div class="info-muted">График в OSM не указан — торговые автоматы обычно работают круглосуточно.</div>';
+        } else {
+          hoursHtml = '<div class="info-muted">Часы работы в OSM не указаны — лучше проверить сайт хозяйства перед выездом.</div>';
+        }
+
+        // Payments section
+        const pays = p.payments || [];
+        const payHtml = pays.length
+          ? '<div class="pay-chips">' + pays.map(function (k) {
+              return '<span class="pay-pill">' + escapeHtml(PAYMENT_LABELS[k] || k) + "</span>";
+            }).join("") + "</div>"
+          : '<div class="info-muted">Способы оплаты не указаны — на всякий случай захватите наличные (монеты/мелкие купюры).</div>';
+
+        // Notes & amenities
+        let notesBlock = "";
+        const am = p.amenities || {};
+        const amChips = [];
+        if (am.tasting) amChips.push('<span class="pay-pill">🍷 Дегустация</span>');
+        if (am.tours) amChips.push('<span class="pay-pill">🚜 Экскурсии</span>');
+        if (am.parking) amChips.push('<span class="pay-pill">🅿️ Парковка</span>');
+
+        if (p.notes || amChips.length) {
+          notesBlock =
+            '<div class="info-block">' +
+              '<div class="info-label">📝 Важно знать</div>' +
+              (p.notes ? '<div class="info-value" style="margin-bottom:' + (amChips.length ? "8px" : "0") + ';">' + escapeHtml(p.notes) + "</div>" : "") +
+              (amChips.length ? '<div class="pay-chips">' + amChips.join("") + "</div>" : "") +
+            "</div>";
+        }
+
+        // Address & contacts
+        const addrText = p.address && p.address.formatted;
+        const website = p.contacts && p.contacts.website;
+        const phone = p.contacts && p.contacts.phone;
+        const links = [];
+        if (website) {
+          links.push('<a class="link-chip" href="' + escapeHtml(website) + '" target="_blank" rel="noopener">🌐 Сайт</a>');
+        }
+        if (phone) {
+          links.push('<a class="link-chip" href="tel:' + escapeHtml(phone.replace(/\s+/g, "")) + '">📞 ' + escapeHtml(phone) + "</a>");
+        }
+        if (p.osm_url) {
+          links.push('<a class="link-chip" href="' + escapeHtml(p.osm_url) + '" target="_blank" rel="noopener">✏️ Проверить / поправить в OSM</a>');
+        }
+
+        sheetBody.innerHTML =
+          '<div class="tag-row">' + badges.join("") + "</div>" +
+          '<div class="info-block"><div class="info-label">🧺 Ассортимент</div>' + productsHtml + "</div>" +
+          '<div class="info-block"><div class="info-label">🕒 График работы</div>' + hoursHtml + "</div>" +
+          '<div class="info-block"><div class="info-label">💳 Оплата</div>' + payHtml + "</div>" +
+          notesBlock +
+          '<div class="info-block">' +
+            '<div class="info-label">📍 Адрес и контакты</div>' +
+            (addrText ? '<div class="info-value" style="margin-bottom:8px;">' + escapeHtml(addrText) + "</div>" : '<div class="info-muted" style="margin-bottom:8px;">Точный адрес не указан — ориентируйтесь по координатам маршрута.</div>') +
+            '<div class="links-row">' + links.join("") + "</div>" +
+          "</div>";
+
+        sheetBody.scrollTop = 0;
+        sheetBackdrop.classList.add("open");
+        detailSheet.classList.add("open");
+      }
+
+      function closeDetailSheet() {
+        sheetBackdrop.classList.remove("open");
+        detailSheet.classList.remove("open");
+      }
+
+      function toggleFavorite(pointId) {
+        if (favorites.has(pointId)) {
+          favorites.delete(pointId);
+          showToast("Убрано из избранного");
+        } else {
+          favorites.add(pointId);
+          showToast("Сохранено в избранное ❤️");
+        }
+        saveFavorites();
+
+        if (selectedPoint && selectedPoint.id === pointId) {
+          const isFav = favorites.has(pointId);
+          sheetFavBtn.classList.toggle("is-fav", isFav);
+          sheetFavBtn.textContent = isFav ? "♥" : "♡";
+        }
+        if (activeCategory === "favorites") {
+          applyFilters(false);
+        } else if (currentView === "list") {
+          renderList();
+        }
+      }
+
+      function openNavigatorModal(p) {
+        const lat = Number(p.lat).toFixed(6);
+        const lon = Number(p.lon).toFixed(6);
+        navModalSub.textContent = p.name;
+        navWaze.href = "https://waze.com/ul?ll=" + lat + "," + lon + "&navigate=yes";
+        navGoogle.href = "https://www.google.com/maps/dir/?api=1&destination=" + lat + "," + lon;
+        navApple.href = "https://maps.apple.com/?daddr=" + lat + "," + lon + "&dirflg=d";
+        navCoordsPreview.textContent = lat + ", " + lon;
+        navModalBackdrop.classList.add("open");
+      }
+
+      function closeNavigatorModal() {
+        navModalBackdrop.classList.remove("open");
+      }
+
+      function setView(mode) {
+        currentView = mode;
+        btnMapView.classList.toggle("active", mode === "map");
+        btnListView.classList.toggle("active", mode === "list");
+        listView.classList.toggle("open", mode === "list");
+        if (mode === "list") {
+          listRenderLimit = 40;
+          renderList();
+        } else {
+          setTimeout(function () { map.invalidateSize(); }, 50);
+        }
+      }
+
+      function locateUser() {
+        if (!navigator.geolocation) {
+          showToast("Браузер не поддерживает геолокацию");
+          return;
+        }
+        showToast("Определяем местоположение…");
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            userLocation = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+            gpsBtn.classList.add("gps-active");
+
+            if (userMarker) {
+              userMarker.setLatLng([userLocation.lat, userLocation.lon]);
+            } else {
+              userMarker = L.marker([userLocation.lat, userLocation.lon], {
+                icon: L.divIcon({ className: "", html: '<div class="user-dot"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }),
+                interactive: false,
+                zIndexOffset: 1000
+              }).addTo(map);
+            }
+
+            map.flyTo([userLocation.lat, userLocation.lon], 12, { duration: 0.9 });
+            showToast("Показаны точки рядом с вами");
+            if (currentView === "list") renderList();
+          },
+          function () {
+            showToast("Нет доступа к GPS — разрешите геолокацию в браузере");
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        );
+      }
+
+      // Event Listeners
+      let searchDebounce = null;
+      searchInput.addEventListener("input", function () {
+        searchQuery = searchInput.value;
+        searchClear.classList.toggle("visible", searchQuery.length > 0);
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(function () {
+          applyFilters(false);
+        }, 160);
+      });
+
+      searchClear.addEventListener("click", function () {
+        searchInput.value = "";
+        searchQuery = "";
+        searchClear.classList.remove("visible");
+        applyFilters(false);
+        searchInput.focus();
+      });
+
+      regionSelect.addEventListener("change", function () {
+        activeRegion = regionSelect.value;
+        applyFilters(true);
+      });
+
+      chipsRow.addEventListener("click", function (e) {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        const cat = btn.getAttribute("data-cat");
+        const prod = btn.getAttribute("data-prod");
+
+        if (cat) {
+          if (cat === "all") {
+            activeCategory = "all";
+            activeProducts.clear();
+          } else {
+            activeCategory = (activeCategory === cat) ? "all" : cat;
+          }
+        } else if (prod) {
+          if (activeProducts.has(prod)) activeProducts.delete(prod);
+          else activeProducts.add(prod);
+        }
+        applyFilters(false);
+      });
+
+      resetFiltersBtn.addEventListener("click", function () {
+        activeCategory = "all";
+        activeProducts.clear();
+        activeRegion = "all";
+        regionSelect.value = "all";
+        searchInput.value = "";
+        searchQuery = "";
+        searchClear.classList.remove("visible");
+        applyFilters(true);
+      });
+
+      brandReset.addEventListener("click", function () {
+        if (clusterGroup.getBounds().isValid()) {
+          map.fitBounds(clusterGroup.getBounds().pad(0.08), { maxZoom: 12 });
+        }
+      });
+
+      btnMapView.addEventListener("click", function () { setView("map"); });
+      btnListView.addEventListener("click", function () { setView("list"); });
+      gpsBtn.addEventListener("click", locateUser);
+      fitAllBtn.addEventListener("click", function () {
+        if (currentView === "list") setView("map");
+        if (clusterGroup.getBounds().isValid()) {
+          map.fitBounds(clusterGroup.getBounds().pad(0.08), { maxZoom: 12 });
+        }
+      });
+
+      listContainer.addEventListener("click", function (e) {
+        const favBtn = e.target.closest("[data-fav-id]");
+        if (favBtn) {
+          e.stopPropagation();
+          toggleFavorite(favBtn.getAttribute("data-fav-id"));
+          return;
+        }
+        const card = e.target.closest(".place-card");
+        if (!card) return;
+        const id = card.getAttribute("data-id");
+        const found = filteredPoints.find(function (x) { return x.id === id; });
+        if (found) openDetailSheet(found);
+      });
+
+      loadMoreBtn.addEventListener("click", function () {
+        listRenderLimit += 40;
+        renderList();
+      });
+
+      sheetBackdrop.addEventListener("click", closeDetailSheet);
+      sheetCloseBtn.addEventListener("click", closeDetailSheet);
+      sheetHandleBar.addEventListener("click", closeDetailSheet);
+      sheetFavBtn.addEventListener("click", function () {
+        if (selectedPoint) toggleFavorite(selectedPoint.id);
+      });
+      sheetRouteBtn.addEventListener("click", function () {
+        if (selectedPoint) openNavigatorModal(selectedPoint);
+      });
+
+      navCancel.addEventListener("click", closeNavigatorModal);
+      navModalBackdrop.addEventListener("click", function (e) {
+        if (e.target === navModalBackdrop) closeNavigatorModal();
+      });
+      navCopyCoords.addEventListener("click", function () {
+        if (!selectedPoint) return;
+        const txt = Number(selectedPoint.lat).toFixed(6) + ", " + Number(selectedPoint.lon).toFixed(6);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast("Координаты скопированы: " + txt);
+            closeNavigatorModal();
+          }).catch(function () {
+            showToast("Координаты: " + txt);
+          });
+        } else {
+          showToast("Координаты: " + txt);
+        }
+      });
+
+      // Load Data
+      fetch(DATA_URL + "?v=" + Math.floor(Date.now() / 60000))
+        .then(function (resp) {
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          return resp.json();
+        })
+        .then(function (payload) {
+          const pts = Array.isArray(payload) ? payload : (payload.points || []);
+          updatedAtStr = payload.updated_at || "";
+
+          allPoints = pts
+            .filter(function (p) { return p && typeof p.lat === "number" && typeof p.lon === "number"; })
+            .map(function (p) {
+              p._searchBlob = buildSearchBlob(p);
+              return p;
+            });
+
+          if (updatedAtStr) {
+            const d = new Date(updatedAtStr);
+            if (!isNaN(d.getTime())) {
+              listUpdatedLabel.textContent = "База: " + d.toLocaleDateString("ru-RU");
+            }
+          }
+
+          populateRegions(allPoints);
+          applyFilters(true);
+          loader.classList.add("hidden");
+        })
+        .catch(function (err) {
+          loaderText.innerHTML =
+            "<strong>Не удалось загрузить базу точек.</strong><br/><br/>" +
+            "Убедитесь, что файл <code>data/all_points.json</code> есть в репозитории и сайт открыт через GitHub Pages.<br/>" +
+            "<span style='font-size:12px;color:#888;'>(" + escapeHtml(err.message) + ")</span>";
+          const sp = loader.querySelector(".spinner");
+          if (sp) sp.style.display = "none";
+        });
+    })();
+  </script>
+</body>
+</html>
