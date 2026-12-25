@@ -1,6 +1,6 @@
-/* RootFaro Service Worker (v1.0) — Offline-capable PWA */
-const CACHE_NAME = "rootfaro-shell-v1";
-const DATA_CACHE = "rootfaro-data-v1";
+/* RootFaro Service Worker (v1.1) — Offline-capable PWA */
+const CACHE_NAME = "rootfaro-shell-v2";
+const DATA_CACHE = "rootfaro-data-v2";
 
 const PRECACHE_URLS = [
   "./",

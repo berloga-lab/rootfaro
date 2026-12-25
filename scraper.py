@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v2.2)
+RootFaro OSM Data Scraper & Quality Pipeline (v2.3)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -46,7 +46,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.2 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/2.3 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -466,6 +466,18 @@ def clean_photo_url(val: str | None) -> str | None:
     return None
 
 
+FORMER_OR_CLOSED_RE = re.compile(
+    r"(?<![a-zäöüß])("
+    r"ehem\.?|ehemalig\w*|vormals|stillgelegt|abgerissen|"
+    r"dauerhaft\s+geschlossen|geschlossen\s+seit|"
+    r"former|permanently\s+closed|closed\s+permanently|"
+    r"voormalig\w*|gewezen|definitief\s+gesloten|gesloten\s+sinds|"
+    r"ancien(?:ne)?\s+(?:ferme|brasserie|moulin)|ferm[eé]\s+d[eé]finitivement"
+    r")(?![a-zäöüß])",
+    re.I,
+)
+
+
 def has_disused_tag(tags: dict[str, str]) -> bool:
     for k in tags:
         if k.startswith(DISUSED_PREFIXES):
@@ -473,6 +485,26 @@ def has_disused_tag(tags: dict[str, str]) -> bool:
     if tags.get("shop", "").lower() == "vacant":
         return True
     if tags.get("abandoned", "").lower() == "yes" or tags.get("disused", "").lower() == "yes":
+        return True
+    if tags.get("end_date", "").strip():
+        return True
+
+    # Historical / former sites without active shop or vending tags
+    is_active_retail = (
+        tags.get("shop", "").lower() in ("farm", "honey")
+        or tags.get("farm_shop", "").lower() == "yes"
+        or tags.get("amenity", "").lower() == "vending_machine"
+    )
+    if tags.get("historic", "").strip() and not is_active_retail:
+        return True
+
+    # Detect closed/former places described in name or description (e.g. "ehem. Hansa-Brauerei")
+    text_blob = " ".join([
+        tags.get("name", ""),
+        tags.get("description", ""),
+        tags.get("note", ""),
+    ])
+    if text_blob.strip() and FORMER_OR_CLOSED_RE.search(text_blob):
         return True
     return False
 
@@ -646,6 +678,14 @@ def extract_payments(tags: dict[str, str]) -> list[str]:
         pays.append("honesty_box")
 
     return pays
+
+
+def has_real_osm_name(tags: dict[str, str]) -> bool:
+    for k in ("name", "official_name", "short_name"):
+        v = tags.get(k, "").strip()
+        if v and v.lower() not in ("farm shop", "hofladen", "vending machine", "automat"):
+            return True
+    return False
 
 
 def build_fallback_name(
@@ -887,6 +927,7 @@ def normalize_osm_element(
     }
     notes = (tags.get("description:ru") or tags.get("description") or "").strip() or None
 
+    name_is_fallback = not has_real_osm_name(tags)
     name = build_fallback_name(tags, categories, products_l2, is_24_7, is_vending)
 
     has_address = bool(formatted_addr)
@@ -903,6 +944,7 @@ def normalize_osm_element(
     point: dict[str, Any] = {
         "id": point_id,
         "name": name,
+        "name_is_fallback": name_is_fallback,
         "lat": round(float(lat), 6),
         "lon": round(float(lon), 6),
         "region_id": region["id"],
@@ -1214,7 +1256,7 @@ def rebuild_global_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.2")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.3")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")

@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="google" content="notranslate" />
   <meta name="theme-color" content="#1B5E20" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="RootFaro" />
@@ -2121,6 +2122,9 @@
         <div id="sheetSub" class="sheet-sub"></div>
       </div>
       <div class="sheet-header-actions">
+        <button id="sheetShareBtn" class="fav-icon-btn" type="button" data-i18n-aria="btn_share_aria" aria-label="Share place" style="color:var(--green-dark);">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
         <button id="sheetFavBtn" class="fav-icon-btn" type="button" data-i18n-aria="tab_favorites" aria-label="Favorites"></button>
         <button class="close-btn" data-close-sheet type="button" data-i18n-aria="btn_close_aria" aria-label="Close">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -2158,7 +2162,10 @@
         <div class="info-label" data-i18n="settings_data_label">🗺️ Database & Offline</div>
         <div id="settingsDbSummary" class="info-value" style="margin-bottom:6px;"></div>
         <div class="info-muted" style="margin-bottom:10px;" data-i18n="settings_offline_hint"></div>
-        <button id="settingsRefreshBtn" class="refresh-inline-btn" type="button" data-i18n="btn_refresh_db">↻ Data</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="settingsRefreshBtn" class="refresh-inline-btn" type="button" data-i18n="btn_refresh_db">↻ Data</button>
+          <button id="settingsShareAppBtn" class="refresh-inline-btn" type="button" data-i18n="btn_share_app">🔗 Share RootFaro</button>
+        </div>
       </div>
 
       <div class="info-block">
@@ -2210,11 +2217,11 @@
         { code: "nl", label: "Nederlands", short: "NL" },
         { code: "fr", label: "Français", short: "FR" },
         { code: "ru", label: "Русский", short: "RU" },
-        { code: "uk", label: "Українська", short: "UK" }
+        { code: "uk", label: "Українська", short: "UA" }
       ];
 
       // Embedded English fallback so the app never breaks even offline or before i18n/ files are uploaded
-      const EN_FALLBACK = {"lang_name":"English","lang_short":"EN","locale":"en-GB","ui":{"app_tagline":"Discover local. Buy directly.","loading_data":"Loading farms, shops & 24/7 vending machines…","search_placeholder":"Eggs, milk, city or postcode…","search_clear_aria":"Clear search","search_suggest_header":"Cities & postcodes — show places nearby","brand_reset_title":"Show full map","btn_region":"Region","btn_products":"Products","btn_products_count":"Products ({n})","btn_247":"24/7","btn_filters_aria":"More filters","btn_settings_aria":"Language & App Info","btn_reset":"Reset","btn_only_favs":"Only ❤️","btn_all_nearby":"All nearby","btn_gps_title":"My location","btn_fit_title":"Show matching places","btn_list_count":"List ({n})","btn_map_count":"Map ({n})","btn_refresh":"Refresh","btn_refresh_db":"↻ Data","btn_load_more":"Show more ({n})","btn_close_aria":"Close","btn_clear":"Clear","btn_show_points":"Show ({n})","btn_route":"Directions","btn_save":"Save","btn_cancel":"Cancel","btn_open":"Open →","btn_on_map":"On map","btn_retry_load":"Retry loading","tab_map":"Map","tab_products":"Products","tab_favorites":"Favorites","sort_nearest_center":"Nearest to map center","sort_nearest_gps":"Nearest to you (GPS)","sort_nearest_place":"Nearest to: {place}","db_updated":"Data: {date}","banner_only_favs":"❤️ Favorites only ({n})","banner_near_place":"📍 Near: {place}","banner_favs_and_nearby":"❤️ Your places & nearby","banner_found":"Found: {n}","banner_radius":"within {km} km","banner_open_now":"open now","list_empty":"No places match your filters.<br/>Try loosening the filters or expanding the radius.","products_title":"Find products","products_subtitle":"Discover local. Buy directly. Pick a product to find nearby farms & vending machines.","products_popular_heading":"Popular products","products_seasonal_heading":"Seasonal & formats","favs_title":"My places","favs_subtitle":"Favorite farms, vending machines & personal notes.","favs_empty_title":"No saved places yet","favs_empty_body":"Tap the heart on any farm or vending machine to save your favorite spots and add personal notes.","fav_add_note":"+ Add personal note","fav_note_label":"📝 Personal note","fav_note_placeholder":"E.g.: great fresh eggs on Saturdays","region_sheet_title":"Select region","region_sheet_sub":"Choose a region or browse all locations","region_search_placeholder":"Search country or region…","region_all":"🌍 All regions","region_not_found":"Region not found.","products_sheet_title":"Filter by products","products_sheet_sub":"Select one or more categories or specific products","products_group_categories":"Categories","products_group_specific":"Specific products","filters_sheet_title":"Filters","filters_sheet_sub":"Seller type, opening hours, payment & distance","filter_seller_type":"Seller type","filter_all":"All","filter_farm_shop":"🌿 Farm shops","filter_vending":"🏪 Vending machines","filter_producer":"🍷 Producers","filter_hours":"Opening hours","filter_any":"Any","filter_open_now":"● Open now","filter_only_247":"🕒 24/7 only","filter_open_stats":"open now matching filters: {n}","filter_payment":"Payment","filter_distance":"Distance","filter_dist_from_gps":"from your GPS","filter_dist_from_center":"from map center","filter_dist_from_place":"from {place}","filter_dist_km":"up to {km} km","badge_open":"● Open","badge_open_now":"● Open now","badge_closed_now":"● Closed now","badge_247_short":"24/7","badge_247_full":"🕒 Open 24/7","badge_vending_short":"Vending","badge_vending_full":"🏪 Vending machine","badge_farm_short":"Farm","badge_farm_full":"🌿 Farm shop","badge_craft_short":"Craft","badge_craft_full":"🍷 Producer / craft","badge_bio_short":"Organic","badge_bio_full":"🌱 Organic produce","badge_own_prod":"🏡 Own production","badge_self_service":"🧺 Self-service","badge_preorder":"📦 Pre-order","badge_seasonal":"☀️ Seasonal","badge_verified":"✓ Manually verified","badge_honesty":"Honesty box","detail_products_label":"🧺 Products","detail_products_site":"🌐 Found on farm website:","detail_products_inferred":"Detected from name / description:","detail_products_empty":"Exact product list is not yet filled in OpenStreetMap.","detail_hours_label":"🕒 Opening hours","detail_hours_shop":"Shop:","detail_hours_vending":"Vending:","detail_hours_247":"Open 24/7","detail_hours_vending_unknown":"Vending machine hours are not listed in OSM — check on-site or on the website.","detail_hours_website_hint":"Opening hours are not listed in OSM — check the farm's website before visiting.","detail_hours_unknown":"Opening hours are not listed in OSM.","detail_payment_label":"💳 Payment","detail_payment_unknown":"Payment methods are not specified — bring some cash/coins just in case.","detail_about_label":"ℹ️ About this place","detail_tasting":"🍷 Tasting","detail_tours":"🚜 Farm tours","detail_parking":"🅿️ Parking","detail_address_label":"📍 Address & contacts","detail_address_unknown":"Exact street address is not listed — use navigation coordinates.","detail_website":"🌐 Website","detail_edit_osm":"✏️ Edit in OSM","detail_quality_label":"🛡️ Data completeness","detail_quality_high":"High ({s}%)","detail_quality_mid":"Medium ({s}%)","detail_quality_low":"Basic ({s}%)","detail_q_address":"Address","detail_q_hours":"Hours","detail_q_contact":"Contacts","detail_q_products":"Products","nav_title":"Open directions in","nav_copy_coords":"📋 Copy coordinates","settings_title":"Language & App Info","settings_sub":"RootFaro — European Farm & Vending Map","settings_lang_label":"🌐 App language","settings_data_label":"🗺️ Database & Offline","settings_points_count":"Active points in database: {n}","settings_offline_hint":"Favorites and the latest database are cached on your device for offline use in rural areas.","settings_privacy_label":"🔒 Privacy & Data Sources","settings_privacy_text":"RootFaro does not require registration and does not collect personal data. Favorites, notes, and language settings are stored locally on your device. Map data © OpenStreetMap contributors; city search via Photon (Komoot).","unit_m":"m","unit_km":"km","toast_fav_added":"Saved to My places ❤️","toast_fav_removed":"Removed from favorites","toast_note_saved":"Note saved","toast_storage_err":"Could not save — browser storage full","toast_gps_unsupported":"Geolocation is not supported by your browser","toast_gps_locating":"Finding your location…","toast_gps_ok":"Showing places near you","toast_gps_denied":"No GPS access — please allow location in browser settings","toast_place_nearby":"📍 {place} — found {n} places within 20 km","toast_place_far":"📍 {place} — zoom out to see nearest places","toast_showing_card":"Showing: {title}","toast_favs_map":"Your places highlighted ❤️ — nearby spots also visible","toast_favs_only_on":"Showing favorites only","toast_favs_only_off":"Showing all nearby places","toast_coords_copied":"Coordinates copied: {txt}","toast_coords_fallback":"Coordinates: {txt}","toast_refreshing":"Refreshing database…","toast_refreshed":"Database updated ({n} places)","toast_refresh_err":"Refresh failed: {err}","toast_lang_changed":"Language: {lang}","err_timeout":"Request timed out (20s)","err_network":"Network error","err_load_title":"Could not load places database.","err_load_body":"Check your internet connection and verify that <code>data/all_points.json</code> is available."},"countries":{"AD":"Andorra","AL":"Albania","AT":"Austria","BA":"Bosnia & Herzegovina","BE":"Belgium","BG":"Bulgaria","BY":"Belarus","CH":"Switzerland","CY":"Cyprus","CZ":"Czechia","DE":"Germany","DK":"Denmark","EE":"Estonia","ES":"Spain","FI":"Finland","FR":"France","GB":"United Kingdom","GR":"Greece","HR":"Croatia","HU":"Hungary","IE":"Ireland","IS":"Iceland","IT":"Italy","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","LV":"Latvia","MC":"Monaco","MD":"Moldova","ME":"Montenegro","MK":"North Macedonia","MT":"Malta","NL":"Netherlands","NO":"Norway","PL":"Poland","PT":"Portugal","RO":"Romania","RS":"Serbia","SE":"Sweden","SI":"Slovenia","SK":"Slovakia","SM":"San Marino","UA":"Ukraine","VA":"Vatican City","XK":"Kosovo"},"regions":{"de-nrw-muensterland":{"name":"Münsterland","short":"Münsterland"},"de-nrw-aachen-eifel":{"name":"Aachen & Eifel","short":"Aachen / Eifel"},"nl-limburg":{"name":"Limburg","short":"Limburg"},"nl-twente-achterhoek":{"name":"Twente & Achterhoek","short":"Twente"},"de-nrw-ruhr-rhein":{"name":"Ruhr & Rhineland","short":"Ruhr / Rhine"},"nl-brabant":{"name":"North Brabant","short":"Brabant"},"be-flanders-east":{"name":"Flanders","short":"Flanders"},"de-bayern-sued":{"name":"Southern Bavaria","short":"Bavaria"}},"l1":{"dairy_eggs":{"label":"Dairy & Eggs","short":"Dairy"},"meat":{"label":"Meat & Poultry","short":"Meat"},"produce":{"label":"Fruit & Veg","short":"Produce"},"bakery":{"label":"Bread & Bakery","short":"Bakery"},"honey_pantry":{"label":"Honey & Pantry","short":"Honey"},"drinks":{"label":"Drinks & Craft","short":"Drinks"}},"l2":{"beef":"Beef","pork":"Pork","poultry":"Poultry","game":"Game","sausages":"Sausages & ham","bbq_meat":"BBQ meat","meat_general":"Meat","raw_milk":"Raw milk","milk":"Milk","cheese":"Cheese","butter":"Butter","yogurt":"Yogurt / quark","eggs":"Eggs","ice_cream":"Farm ice cream","dairy_general":"Dairy products","potatoes":"Potatoes","asparagus":"Asparagus","strawberries":"Strawberries","berries":"Berries","apples":"Apples & pears","vegetables":"Vegetables","fruit":"Fruit","bread":"Bread","pastry":"Pastry","flour":"Flour","honey":"Honey","jam":"Jam / preserves","oil":"Cooking oil","pasta":"Homemade pasta","preserves":"Pantry jars","wine":"Wine","beer":"Craft beer","spirits":"Spirits & liqueurs","cider":"Cider","juice":"Juice"},"catalog":{"eggs":{"title":"Eggs","sub":"Free-range farms & egg vending"},"milk":{"title":"Milk","sub":"Fresh & raw milk stations"},"cheese":{"title":"Cheese & Dairy","sub":"Cheese dairies, butter, yogurt"},"meat":{"title":"Meat & Sausages","sub":"Beef, pork, poultry, BBQ"},"potatoes":{"title":"Potatoes","sub":"Fresh harvest bags & boxes"},"vegetables":{"title":"Vegetables","sub":"Seasonal field & greenhouse veg"},"fruit":{"title":"Fruit & Berries","sub":"Apples, strawberries, pears"},"honey":{"title":"Honey","sub":"Beekeepers & direct sales"},"bakery":{"title":"Bread & Bakery","sub":"Artisan bakeries & mills"},"drinks":{"title":"Drinks","sub":"Juices, craft beer, wine, cider"}},"seasonal":{"247":"🕒 24/7 Vending","honesty_box":"🪙 Honesty box","strawberries":"🍓 Strawberries","asparagus":"🌿 Asparagus","raw_milk":"🐄 Raw milk","ice_cream":"🍨 Farm ice cream","wine":"🍷 Wine & spirits"},"payments":{"cash":"💵 Cash","card":"💳 Card","honesty_box":"🪙 Honesty box","mobile":"📱 Mobile / QR"},"hours":{"always_247":"Open 24/7","tokens":{"mo":"Mon","tu":"Tue","we":"Wed","th":"Thu","fr":"Fri","sa":"Sat","su":"Sun","ph":"Holidays","sh":"School holidays","jan":"Jan","feb":"Feb","mar":"Mar","apr":"Apr","may":"May","jun":"Jun","jul":"Jul","aug":"Aug","sep":"Sep","oct":"Oct","nov":"Nov","dec":"Dec"},"words":{"by_appointment":"by appointment","around_the_clock":"24/7","on_holidays":"on holidays","in_season":"in season","in_summer":"in summer","in_winter":"in winter","in_spring":"in spring","in_autumn":"in autumn","honesty_box":"honesty box","self_service":"self-service","bakery":"Bakery","farm_shop":"Farm shop","cafe":"Café","butcher":"Butcher","cheese_dairy":"Cheese dairy","milk_vending":"Milk vending","vending":"Vending machine","beer_garden":"Beer garden","restaurant":"Restaurant","mondays":"Mondays","tuesdays":"Tuesdays","wednesdays":"Wednesdays","thursdays":"Thursdays","fridays":"Fridays","saturdays":"Saturdays","sundays":"Sundays","holidays_adv":"on holidays","weekdays":"weekdays","daily":"daily","closed":"closed","open":"open","sunrise":"sunrise","sunset":"sunset","summer":"summer","winter":"winter","season":"season","from":"from","to":"to","and":"and","or":"or","only":"only"}},"fallback":{"milk_vending_247":"Milk Vending 24/7","milk_vending":"Milk Vending","egg_vending_247":"Egg Vending 24/7","egg_vending":"Egg Vending","vending":"Farm Vending Machine","apiary":"Apiary • Honey","brewery":"Craft Brewery","winery":"Winery","distillery":"Distillery","cheese_dairy":"Cheese Dairy","producer":"Local Producer","farm_shop":"Farm Shop","vending_operator":"Vending • {op}"}};
+      const EN_FALLBACK = {"lang_name":"English","lang_short":"EN","locale":"en-GB","ui":{"app_tagline":"Discover local. Buy directly.","loading_data":"Loading farms, shops & 24/7 vending machines…","search_placeholder":"Eggs, milk, city, postcode…","search_clear_aria":"Clear search","search_suggest_header":"Cities & postcodes — show places nearby","brand_reset_title":"Show full map","btn_region":"Region","btn_products":"Products","btn_products_count":"Products ({n})","btn_247":"24/7","btn_filters_aria":"More filters","btn_settings_aria":"Language & App Info","btn_reset":"Reset","btn_only_favs":"Only ❤️","btn_all_nearby":"All nearby","btn_gps_title":"My location","btn_fit_title":"Show matching places","btn_list_count":"List ({n})","btn_map_count":"Map ({n})","btn_refresh":"Refresh","btn_refresh_db":"↻ Data","btn_load_more":"Show more ({n})","btn_close_aria":"Close","btn_clear":"Clear","btn_show_points":"Show ({n})","btn_route":"Directions","btn_save":"Save","btn_cancel":"Cancel","btn_open":"Open →","btn_on_map":"On map","btn_retry_load":"Retry loading","tab_map":"Map","tab_products":"Products","tab_favorites":"Favorites","sort_nearest_center":"Nearest to map center","sort_nearest_gps":"Nearest to you (GPS)","sort_nearest_place":"Nearest to: {place}","db_updated":"Data: {date}","banner_only_favs":"❤️ Favorites only ({n})","banner_near_place":"📍 Near: {place}","banner_favs_and_nearby":"❤️ Your places & nearby","banner_found":"Found: {n}","banner_radius":"within {km} km","banner_open_now":"open now","list_empty":"No places match your filters.<br/>Try loosening the filters or expanding the radius.","products_title":"Find products","products_subtitle":"Discover local. Buy directly. Pick a product to find nearby farms & vending machines.","products_popular_heading":"Popular products","products_seasonal_heading":"Seasonal & formats","favs_title":"My places","favs_subtitle":"Favorite farms, vending machines & personal notes.","favs_empty_title":"No saved places yet","favs_empty_body":"Tap the heart on any farm or vending machine to save your favorite spots and add personal notes.","fav_add_note":"+ Add personal note","fav_note_label":"📝 Personal note","fav_note_placeholder":"E.g.: great fresh eggs on Saturdays","region_sheet_title":"Select region","region_sheet_sub":"Choose a region or browse all locations","region_search_placeholder":"Search country or region…","region_all":"🌍 All regions","region_not_found":"Region not found.","products_sheet_title":"Filter by products","products_sheet_sub":"Select one or more categories or specific products","products_group_categories":"Categories","products_group_specific":"Specific products","filters_sheet_title":"Filters","filters_sheet_sub":"Seller type, opening hours, payment & distance","filter_seller_type":"Seller type","filter_all":"All","filter_farm_shop":"🌿 Farm shops","filter_vending":"🏪 Vending machines","filter_producer":"🍷 Producers","filter_hours":"Opening hours","filter_any":"Any","filter_open_now":"● Open now","filter_only_247":"🕒 24/7 only","filter_open_stats":"open now matching filters: {n}","filter_payment":"Payment","filter_distance":"Distance","filter_dist_from_gps":"from your GPS","filter_dist_from_center":"from map center","filter_dist_from_place":"from {place}","filter_dist_km":"up to {km} km","badge_open":"● Open","badge_open_now":"● Open now","badge_closed_now":"● Closed now","badge_247_short":"24/7","badge_247_full":"🕒 Open 24/7","badge_vending_short":"Vending","badge_vending_full":"🏪 Vending machine","badge_farm_short":"Farm","badge_farm_full":"🌿 Farm shop","badge_craft_short":"Craft","badge_craft_full":"🍷 Producer / craft","badge_bio_short":"Organic","badge_bio_full":"🌱 Organic produce","badge_own_prod":"🏡 Own production","badge_self_service":"🧺 Self-service","badge_preorder":"📦 Pre-order","badge_seasonal":"☀️ Seasonal","badge_verified":"✓ Manually verified","badge_honesty":"Honesty box","detail_products_label":"🧺 Products","detail_products_site":"🌐 Found on farm website:","detail_products_inferred":"Detected from name / description:","detail_products_empty":"Exact product list is not yet filled in OpenStreetMap.","detail_hours_label":"🕒 Opening hours","detail_hours_shop":"Shop:","detail_hours_vending":"Vending:","detail_hours_247":"Open 24/7","detail_hours_vending_unknown":"Vending machine hours are not listed in OSM — check on-site or on the website.","detail_hours_website_hint":"Opening hours are not listed in OSM — check the farm's website before visiting.","detail_hours_unknown":"Opening hours are not listed in OSM.","detail_payment_label":"💳 Payment","detail_payment_unknown":"Payment methods are not specified — bring some cash/coins just in case.","detail_about_label":"ℹ️ About this place","detail_tasting":"🍷 Tasting","detail_tours":"🚜 Farm tours","detail_parking":"🅿️ Parking","detail_address_label":"📍 Address & contacts","detail_address_unknown":"Exact street address is not listed — use navigation coordinates.","detail_website":"🌐 Website","detail_edit_osm":"✏️ Edit in OSM","detail_quality_label":"🛡️ Data completeness","detail_quality_high":"High ({s}%)","detail_quality_mid":"Medium ({s}%)","detail_quality_low":"Basic ({s}%)","detail_q_address":"Address","detail_q_hours":"Hours","detail_q_contact":"Contacts","detail_q_products":"Products","nav_title":"Open directions in","nav_copy_coords":"📋 Copy coordinates","settings_title":"Language & App Info","settings_sub":"RootFaro — European Farm & Vending Map","settings_lang_label":"🌐 App language","settings_data_label":"🗺️ Database & Offline","settings_points_count":"Active points in database: {n}","settings_offline_hint":"Favorites and the latest database are cached on your device for offline use in rural areas.","settings_privacy_label":"🔒 Privacy & Data Sources","settings_privacy_text":"RootFaro does not require registration and does not collect personal data. Favorites, notes, and language settings are stored locally on your device. Map data © OpenStreetMap contributors; city search via Photon (Komoot).","unit_m":"m","unit_km":"km","toast_fav_added":"Saved to My places ❤️","toast_fav_removed":"Removed from favorites","toast_note_saved":"Note saved","toast_storage_err":"Could not save — browser storage full","toast_gps_unsupported":"Geolocation is not supported by your browser","toast_gps_locating":"Finding your location…","toast_gps_ok":"Showing places near you","toast_gps_denied":"No GPS access — please allow location in browser settings","toast_place_nearby":"📍 {place} — found {n} places within 20 km","toast_place_far":"📍 {place} — zoom out to see nearest places","toast_showing_card":"Showing: {title}","toast_favs_map":"Your places highlighted ❤️ — nearby spots also visible","toast_favs_only_on":"Showing favorites only","toast_favs_only_off":"Showing all nearby places","toast_coords_copied":"Coordinates copied: {txt}","toast_coords_fallback":"Coordinates: {txt}","toast_refreshing":"Refreshing database…","toast_refreshed":"Database updated ({n} places)","toast_refresh_err":"Refresh failed: {err}","toast_lang_changed":"Language: {lang}","err_timeout":"Request timed out (20s)","err_network":"Network error","err_load_title":"Could not load places database.","err_load_body":"Check your internet connection and verify that <code>data/all_points.json</code> is available.","btn_share_aria":"Share place","btn_share_app":"🔗 Share RootFaro","share_point_text":"{name} ({loc}) — found on RootFaro:","share_app_text":"RootFaro — map of European farm shops & 24/7 vending machines:","toast_link_copied":"Link copied to clipboard","toast_point_not_found":"Shared place was not found in the current database"},"countries":{"AD":"Andorra","AL":"Albania","AT":"Austria","BA":"Bosnia & Herzegovina","BE":"Belgium","BG":"Bulgaria","BY":"Belarus","CH":"Switzerland","CY":"Cyprus","CZ":"Czechia","DE":"Germany","DK":"Denmark","EE":"Estonia","ES":"Spain","FI":"Finland","FR":"France","GB":"United Kingdom","GR":"Greece","HR":"Croatia","HU":"Hungary","IE":"Ireland","IS":"Iceland","IT":"Italy","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","LV":"Latvia","MC":"Monaco","MD":"Moldova","ME":"Montenegro","MK":"North Macedonia","MT":"Malta","NL":"Netherlands","NO":"Norway","PL":"Poland","PT":"Portugal","RO":"Romania","RS":"Serbia","SE":"Sweden","SI":"Slovenia","SK":"Slovakia","SM":"San Marino","UA":"Ukraine","VA":"Vatican City","XK":"Kosovo"},"regions":{"de-nrw-muensterland":{"name":"Münsterland","short":"Münsterland"},"de-nrw-aachen-eifel":{"name":"Aachen & Eifel","short":"Aachen / Eifel"},"nl-limburg":{"name":"Limburg","short":"Limburg"},"nl-twente-achterhoek":{"name":"Twente & Achterhoek","short":"Twente"},"de-nrw-ruhr-rhein":{"name":"Ruhr & Rhineland","short":"Ruhr / Rhine"},"nl-brabant":{"name":"North Brabant","short":"Brabant"},"be-flanders-east":{"name":"Flanders","short":"Flanders"},"de-bayern-sued":{"name":"Southern Bavaria","short":"Bavaria"}},"l1":{"dairy_eggs":{"label":"Dairy & Eggs","short":"Dairy"},"meat":{"label":"Meat & Poultry","short":"Meat"},"produce":{"label":"Fruit & Veg","short":"Produce"},"bakery":{"label":"Bread & Bakery","short":"Bakery"},"honey_pantry":{"label":"Honey & Pantry","short":"Honey"},"drinks":{"label":"Drinks & Craft","short":"Drinks"}},"l2":{"beef":"Beef","pork":"Pork","poultry":"Poultry","game":"Game","sausages":"Sausages & ham","bbq_meat":"BBQ meat","meat_general":"Meat","raw_milk":"Raw milk","milk":"Milk","cheese":"Cheese","butter":"Butter","yogurt":"Yogurt / quark","eggs":"Eggs","ice_cream":"Farm ice cream","dairy_general":"Dairy products","potatoes":"Potatoes","asparagus":"Asparagus","strawberries":"Strawberries","berries":"Berries","apples":"Apples & pears","vegetables":"Vegetables","fruit":"Fruit","bread":"Bread","pastry":"Pastry","flour":"Flour","honey":"Honey","jam":"Jam / preserves","oil":"Cooking oil","pasta":"Homemade pasta","preserves":"Pantry jars","wine":"Wine","beer":"Craft beer","spirits":"Spirits & liqueurs","cider":"Cider","juice":"Juice"},"catalog":{"eggs":{"title":"Eggs","sub":"Free-range farms & egg vending"},"milk":{"title":"Milk","sub":"Fresh & raw milk stations"},"cheese":{"title":"Cheese & Dairy","sub":"Cheese dairies, butter, yogurt"},"meat":{"title":"Meat & Sausages","sub":"Beef, pork, poultry, BBQ"},"potatoes":{"title":"Potatoes","sub":"Fresh harvest bags & boxes"},"vegetables":{"title":"Vegetables","sub":"Seasonal field & greenhouse veg"},"fruit":{"title":"Fruit & Berries","sub":"Apples, strawberries, pears"},"honey":{"title":"Honey","sub":"Beekeepers & direct sales"},"bakery":{"title":"Bread & Bakery","sub":"Artisan bakeries & mills"},"drinks":{"title":"Drinks","sub":"Juices, craft beer, wine, cider"}},"seasonal":{"247":"🕒 24/7 Vending","honesty_box":"🪙 Honesty box","strawberries":"🍓 Strawberries","asparagus":"🌿 Asparagus","raw_milk":"🐄 Raw milk","ice_cream":"🍨 Farm ice cream","wine":"🍷 Wine & spirits"},"payments":{"cash":"💵 Cash","card":"💳 Card","honesty_box":"🪙 Honesty box","mobile":"📱 Mobile / QR"},"hours":{"always_247":"Open 24/7","tokens":{"mo":"Mon","tu":"Tue","we":"Wed","th":"Thu","fr":"Fri","sa":"Sat","su":"Sun","ph":"Holidays","sh":"School holidays","jan":"Jan","feb":"Feb","mar":"Mar","apr":"Apr","may":"May","jun":"Jun","jul":"Jul","aug":"Aug","sep":"Sep","oct":"Oct","nov":"Nov","dec":"Dec"},"words":{"by_appointment":"by appointment","around_the_clock":"24/7","on_holidays":"on holidays","in_season":"in season","in_summer":"in summer","in_winter":"in winter","in_spring":"in spring","in_autumn":"in autumn","honesty_box":"honesty box","self_service":"self-service","bakery":"Bakery","farm_shop":"Farm shop","cafe":"Café","butcher":"Butcher","cheese_dairy":"Cheese dairy","milk_vending":"Milk vending","vending":"Vending machine","beer_garden":"Beer garden","restaurant":"Restaurant","mondays":"Mondays","tuesdays":"Tuesdays","wednesdays":"Wednesdays","thursdays":"Thursdays","fridays":"Fridays","saturdays":"Saturdays","sundays":"Sundays","holidays_adv":"on holidays","weekdays":"weekdays","daily":"daily","closed":"closed","open":"open","sunrise":"sunrise","sunset":"sunset","summer":"summer","winter":"winter","season":"season","from":"from","to":"to","and":"and","or":"or","only":"only"}},"fallback":{"milk_vending_247":"Milk Vending 24/7","milk_vending":"Milk Vending","egg_vending_247":"Egg Vending 24/7","egg_vending":"Egg Vending","vending":"Farm Vending Machine","apiary":"Apiary • Honey","brewery":"Craft Brewery","winery":"Winery","distillery":"Distillery","cheese_dairy":"Cheese Dairy","producer":"Local Producer","farm_shop":"Farm Shop","vending_operator":"Vending • {op}"}};
       const loadedDicts = { en: EN_FALLBACK };
       let currentLang = "en";
       let currentDict = EN_FALLBACK;
@@ -2599,6 +2606,7 @@
       const detailSheet = document.getElementById("detailSheet");
       const sheetTitle = document.getElementById("sheetTitle");
       const sheetSub = document.getElementById("sheetSub");
+      const sheetShareBtn = document.getElementById("sheetShareBtn");
       const sheetFavBtn = document.getElementById("sheetFavBtn");
       const sheetBody = document.getElementById("sheetBody");
       const sheetRouteBtn = document.getElementById("sheetRouteBtn");
@@ -2607,6 +2615,7 @@
       const langOptionsGrid = document.getElementById("langOptionsGrid");
       const settingsDbSummary = document.getElementById("settingsDbSummary");
       const settingsRefreshBtn = document.getElementById("settingsRefreshBtn");
+      const settingsShareAppBtn = document.getElementById("settingsShareAppBtn");
 
       const navModalBackdrop = document.getElementById("navModalBackdrop");
       const navModalSub = document.getElementById("navModalSub");
@@ -3054,6 +3063,61 @@
         return single !== undefined ? [single] : [];
       }
 
+      // Anonymous Gregorian algorithm for Easter Sunday (year -> Date at local midnight)
+      function getEasterSunday(year) {
+        const a = year % 19;
+        const b = Math.floor(year / 100);
+        const c = year % 100;
+        const d = Math.floor(b / 4);
+        const e = b % 4;
+        const f = Math.floor((b + 8) / 25);
+        const g = Math.floor((b - f + 1) / 3);
+        const h = (19 * a + b - d - g + 15) % 30;
+        const i = Math.floor(c / 4);
+        const k = c % 4;
+        const l = (32 + 2 * e + 2 * i - h - k) % 7;
+        const m = Math.floor((a + 11 * h + 22 * l) / 451);
+        const month = Math.floor((h + l - 7 * m + 114) / 31);
+        const day = ((h + l - 7 * m + 114) % 31) + 1;
+        return new Date(year, month - 1, day);
+      }
+
+      function isEuropeanPublicHoliday(date, countryCode) {
+        const y = date.getFullYear();
+        const mo = date.getMonth() + 1;
+        const da = date.getDate();
+        const md = (mo < 10 ? "0" : "") + mo + "-" + (da < 10 ? "0" : "") + da;
+        const cc = String(countryCode || "").toUpperCase();
+
+        // Universal fixed holidays across Europe
+        if (md === "01-01" || md === "12-25") return true;
+        // Dec 26 (2. Weihnachtstag / Boxing Day / Tweede Kerstdag)
+        if (md === "12-26" && cc !== "FR" && cc !== "ES" && cc !== "PT") return true;
+        // May 1 (Labour Day — not a public holiday in NL/GB)
+        if (md === "05-01" && cc !== "NL" && cc !== "GB") return true;
+
+        // Country-specific major national fixed holidays
+        if (cc === "DE" && md === "10-03") return true;
+        if (cc === "NL" && (md === "04-27" || md === "05-05")) return true;
+        if (cc === "BE" && (md === "07-21" || md === "08-15" || md === "11-01" || md === "11-11")) return true;
+        if (cc === "FR" && (md === "05-08" || md === "07-14" || md === "08-15" || md === "11-01" || md === "11-11")) return true;
+        if (cc === "AT" && (md === "01-06" || md === "08-15" || md === "10-26" || md === "11-01" || md === "12-08")) return true;
+        if (cc === "CH" && md === "08-01") return true;
+        if (cc === "PL" && (md === "01-06" || md === "05-03" || md === "08-15" || md === "11-01" || md === "11-11")) return true;
+        if (cc === "IT" && (md === "01-06" || md === "04-25" || md === "06-02" || md === "08-15" || md === "11-01" || md === "12-08")) return true;
+
+        // Movable holidays relative to Easter Sunday
+        const easter = getEasterSunday(y);
+        const dayStart = new Date(y, mo - 1, da);
+        const diffDays = Math.round((dayStart.getTime() - easter.getTime()) / 86400000);
+        // Easter Sunday (0), Easter Monday (+1), Ascension (+39), Whit Monday (+50)
+        if (diffDays === 0 || diffDays === 1 || diffDays === 39 || diffDays === 50) return true;
+        // Good Friday (-2) in DE, CH, GB, DK, SE, NO, FI, ES, PT
+        if (diffDays === -2 && ["DE", "CH", "GB", "DK", "SE", "NO", "FI", "ES", "PT"].indexOf(cc) !== -1) return true;
+
+        return false;
+      }
+
       function isOpenNow(p, nowDate) {
         if (isPoint247(p)) return true;
         const nowMs = nowDate ? nowDate.getTime() : Date.now();
@@ -3074,6 +3138,7 @@
         const now = nowDate || new Date(nowMs);
         const today = now.getDay();
         const nowMin = now.getHours() * 60 + now.getMinutes();
+        const isHolidayToday = isEuropeanPublicHoliday(now, p.country || getRegionMeta(p.region_id).country);
 
         const rules = splitOpeningHoursRules(str);
         let matchedAnyRule = false;
@@ -3081,19 +3146,25 @@
 
         for (let i = 0; i < rules.length; i++) {
           const rule = rules[i];
-          if (/^(ph|sh)\b/i.test(rule)) continue;
+          if (/^sh\b/i.test(rule)) continue;
 
           const m = rule.match(/^([A-Za-z,\-\s]+?)\s+(off|closed|[\d:,\-\s+]+)$/i);
           let days = [0, 1, 2, 3, 4, 5, 6];
+          let includesPH = false;
           let timesPart = "";
 
           if (m) {
             const dayChunks = m[1].split(",");
             days = [];
             dayChunks.forEach(function (ch) {
-              expandDayToken(ch).forEach(function (d) { days.push(d); });
+              const clean = ch.trim().toLowerCase();
+              if (clean === "ph") {
+                includesPH = true;
+              } else {
+                expandDayToken(ch).forEach(function (d) { days.push(d); });
+              }
             });
-            if (days.length === 0) continue;
+            if (days.length === 0 && !includesPH) continue;
             timesPart = m[2].trim().toLowerCase();
           } else if (/^\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}/.test(rule)) {
             timesPart = rule.toLowerCase();
@@ -3102,7 +3173,8 @@
           }
 
           matchedAnyRule = true;
-          if (days.indexOf(today) === -1) continue;
+          const appliesToday = (days.indexOf(today) !== -1) || (includesPH && isHolidayToday);
+          if (!appliesToday) continue;
 
           if (timesPart === "off" || timesPart === "closed") {
             result = false;
@@ -3947,7 +4019,7 @@
           hoursHtml = '<div class="info-value">' + escapeHtml(t("detail_hours_247")) + "</div>";
         } else if (isPointVending(p)) {
           hoursHtml = '<div class="info-muted">' + escapeHtml(t("detail_hours_vending_unknown")) + "</div>";
-        } else if (p.contacts && p.contacts.website) {
+        } else if (p.contacts && isSafeHttpUrl(p.contacts.website)) {
           hoursHtml = '<div class="info-muted">' + escapeHtml(t("detail_hours_website_hint")) + "</div>";
         } else {
           hoursHtml = '<div class="info-muted">' + escapeHtml(t("detail_hours_unknown")) + "</div>";
@@ -4769,6 +4841,68 @@
         el.addEventListener("click", function () { closeAllSheets(); });
       });
 
+      function buildPointShareUrl(p) {
+        const base = window.location.origin + window.location.pathname;
+        return base + "?point=" + encodeURIComponent(p.id);
+      }
+
+      function sharePayload(title, text, url) {
+        if (navigator.share) {
+          navigator.share({ title: title, text: text, url: url }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyTextWithFallback(text + " " + url).then(function () {
+              showToast(t("toast_link_copied"));
+            }).catch(function () {});
+          });
+          return;
+        }
+        copyTextWithFallback(text + " " + url).then(function () {
+          showToast(t("toast_link_copied"));
+        }).catch(function () {});
+      }
+
+      function sharePoint(p) {
+        if (!p) return;
+        const name = getLocalizedPointName(p);
+        const loc = formatLocationLine(p) || p.country || "";
+        const url = buildPointShareUrl(p);
+        const text = t("share_point_text", { name: name, loc: loc });
+        sharePayload(name + " — RootFaro", text, url);
+      }
+
+      function shareApp() {
+        const url = window.location.origin + window.location.pathname;
+        sharePayload("RootFaro", t("share_app_text"), url);
+      }
+
+      let deepLinkHandled = false;
+      function handleDeepLinkPoint() {
+        if (deepLinkHandled) return;
+        deepLinkHandled = true;
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const pid = params.get("point");
+          if (!pid) return;
+          const found = allPoints.find(function (x) { return x.id === pid; });
+          if (!found) {
+            showToast(t("toast_point_not_found"));
+            return;
+          }
+          mapSubView = "map";
+          setMainTab("map");
+          map.setView([found.lat, found.lon], 14, { animate: false });
+          openDetailSheet(found);
+        } catch (e) {}
+      }
+
+      sheetShareBtn.addEventListener("click", function () {
+        if (selectedPoint) sharePoint(selectedPoint);
+      });
+
+      settingsShareAppBtn.addEventListener("click", function () {
+        shareApp();
+      });
+
       sheetFavBtn.addEventListener("click", function () {
         if (selectedPoint) toggleFavorite(selectedPoint.id);
       });
@@ -4859,10 +4993,12 @@
 
             dataLoaded = true;
             updateFavBadge();
-            applyFilters(!isManualRefresh);
+            const hasDeepLink = !deepLinkHandled && window.location.search.indexOf("point=") !== -1;
+            applyFilters(!isManualRefresh && !hasDeepLink);
             if (activeTab === "products") renderProductsTab();
             if (activeTab === "favorites") renderFavoritesTab();
             loader.classList.add("hidden");
+            if (!isManualRefresh) handleDeepLinkPoint();
             if (isManualRefresh) {
               showToast(t("toast_refreshed", { n: allPoints.length }));
             }
