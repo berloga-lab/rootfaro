@@ -1138,6 +1138,16 @@
       font-weight: 500;
     }
 
+    .prod-tag-site {
+      font-size: 12px;
+      background: #F0FDF4;
+      color: #166534;
+      border: 1px solid #BBF7D0;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
     .inferred-note {
       font-size: 11.5px;
       color: var(--text-muted);
@@ -3414,20 +3424,26 @@
           return '<span class="prod-tag" style="font-weight:700;">' + escapeHtml(lbl) + "</span>";
         });
 
-        const hasSplitProducts = Array.isArray(p.products_confirmed) || Array.isArray(p.products_inferred);
+        const hasSplitProducts = Array.isArray(p.products_confirmed) || Array.isArray(p.products_inferred) || Array.isArray(p.products_from_site);
         let productsHtml = "";
         if (hasSplitProducts) {
           const confSet = new Set(p.products_confirmed || []);
-          const infList = (p.products_inferred || []).filter(function (k) { return !confSet.has(k); });
-          const extraList = (p.products_l2 || []).filter(function (k) {
-            return !confSet.has(k) && infList.indexOf(k) === -1;
-          });
-          const confirmedTags = (p.products_confirmed || []).concat(extraList).map(function (k) {
+          const siteList = (p.products_from_site || []).filter(function (k) { return !confSet.has(k); });
+          const siteSet = new Set(siteList);
+          const infList = (p.products_inferred || []).filter(function (k) { return !confSet.has(k) && !siteSet.has(k); });
+          const confirmedTags = (p.products_confirmed || []).map(function (k) {
             return '<span class="prod-tag">' + escapeHtml(PRODUCT_L2_LABELS[k] || k) + "</span>";
           });
           const mainTags = l1Tags.concat(confirmedTags);
           if (mainTags.length > 0) {
             productsHtml += '<div class="tag-row">' + mainTags.join("") + "</div>";
+          }
+          if (siteList.length > 0) {
+            productsHtml +=
+              '<div class="inferred-note">🌐 Найдено на сайте хозяйства:</div>' +
+              '<div class="tag-row">' + siteList.map(function (k) {
+                return '<span class="prod-tag-site">' + escapeHtml(PRODUCT_L2_LABELS[k] || k) + "</span>";
+              }).join("") + "</div>";
           }
           if (infList.length > 0) {
             productsHtml +=
