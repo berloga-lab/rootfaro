@@ -1,30 +1,8 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-25T06:55:40Z",
+  "updated_at": "2026-12-25T07:21:33Z",
   "total_unique_points": 930,
   "regions": [
-    {
-      "id": "de-nrw-muensterland",
-      "name": "Германия — Мюнстерланд (NRW)",
-      "country": "DE",
-      "active": 353,
-      "farm_shop": 203,
-      "producer": 19,
-      "vending_247": 154,
-      "avg_completeness": 58,
-      "quarantine": 16
-    },
-    {
-      "id": "de-nrw-aachen-eifel",
-      "name": "Германия — Ахен, Дюрен, Айфель (NRW)",
-      "country": "DE",
-      "active": 349,
-      "farm_shop": 236,
-      "producer": 22,
-      "vending_247": 118,
-      "avg_completeness": 61,
-      "quarantine": 18
-    },
     {
       "id": "nl-limburg",
       "name": "Нидерланды — Лимбург",
@@ -37,6 +15,28 @@
       "quarantine": 4
     },
     {
+      "id": "de-nrw-aachen-eifel",
+      "name": "Германия — Ахен, Дюрен, Айфель (NRW)",
+      "country": "DE",
+      "active": 349,
+      "farm_shop": 236,
+      "producer": 22,
+      "vending_247": 118,
+      "avg_completeness": 61,
+      "quarantine": 0
+    },
+    {
+      "id": "de-nrw-muensterland",
+      "name": "Германия — Мюнстерланд (NRW)",
+      "country": "DE",
+      "active": 353,
+      "farm_shop": 203,
+      "producer": 19,
+      "vending_247": 154,
+      "avg_completeness": 58,
+      "quarantine": 0
+    },
+    {
       "id": "nl-twente-achterhoek",
       "name": "Нидерланды — Твенте и Ахтерхук",
       "country": "NL",
@@ -45,7 +45,7 @@
       "producer": 23,
       "vending_247": 37,
       "avg_completeness": 59,
-      "quarantine": 8
+      "quarantine": 0
     }
   ]
 }
