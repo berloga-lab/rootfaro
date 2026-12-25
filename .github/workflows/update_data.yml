@@ -17,6 +17,7 @@ permissions:
 jobs:
   collect-osm-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -97,7 +98,8 @@ jobs:
               for r in idx.get("regions", []):
                   lines.append(
                       f"• {r['name']}: {r['active']} "
-                      f"(фермы: {r.get('farm_shop', 0)}, 24/7: {r.get('vending_247', 0)}, карантин: {r.get('quarantine', 0)})"
+                      f"(фермы: {r.get('farm_shop', 0)}, автоматы: {r.get('vending_total', r.get('vending_247', 0))}, "
+                      f"24/7: {r.get('vending_247', 0)}, карантин: {r.get('quarantine', 0)})"
                   )
 
           enr_file = Path("data/enrichment_report.json")
@@ -107,7 +109,7 @@ jobs:
               lines.append(
                   f"🤖 Бот-обогатитель: проверено {enr.get('checked_this_run', 0)} сайтов "
                   f"(дополнено карточек: {enr.get('enriched_points', 0)}, "
-                  f"мёртвых сайтов: {enr.get('dead_sites_total', 0)})"
+                  f"скрыто мёртвых/SSL: {enr.get('dead_sites_total', 0)}/{enr.get('ssl_sites_total', 0)})"
               )
 
           lines.append("")
