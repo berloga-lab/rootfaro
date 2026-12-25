@@ -5,7 +5,7 @@
   "ui": {
     "app_tagline": "Discover local. Buy directly.",
     "loading_data": "Загружаем фермы, лавки и автоматы 24/7…",
-    "search_placeholder": "Яйца, молоко, город или индекс…",
+    "search_placeholder": "Яйца, молоко, город, индекс…",
     "search_clear_aria": "Очистить поиск",
     "search_suggest_header": "Города и индексы — показать точки рядом",
     "brand_reset_title": "Показать всю карту",
@@ -169,7 +169,13 @@
     "err_timeout": "Превышено время ожидания (20с)",
     "err_network": "Ошибка сети",
     "err_load_title": "Не удалось загрузить базу точек.",
-    "err_load_body": "Проверьте подключение к интернету и наличие <code>data/all_points.json</code>."
+    "err_load_body": "Проверьте подключение к интернету и наличие <code>data/all_points.json</code>.",
+    "btn_share_aria": "Поделиться точкой",
+    "btn_share_app": "🔗 Поделиться приложением",
+    "share_point_text": "{name} ({loc}) — точка в RootFaro:",
+    "share_app_text": "RootFaro — карта фермерских лавок и автоматов 24/7 в Европе:",
+    "toast_link_copied": "Ссылка скопирована",
+    "toast_point_not_found": "Точка по ссылке не найдена в текущей базе"
   },
   "countries": {
     "AD": "Андорра",

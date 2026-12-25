@@ -5,7 +5,7 @@
   "ui": {
     "app_tagline": "Discover local. Buy directly.",
     "loading_data": "Chargement des fermes et distributeurs 24/7…",
-    "search_placeholder": "Œufs, lait, ville ou code postal…",
+    "search_placeholder": "Œufs, lait, ville, code postal…",
     "search_clear_aria": "Effacer la recherche",
     "search_suggest_header": "Villes & codes postaux — voir à proximité",
     "brand_reset_title": "Afficher toute la carte",
@@ -169,7 +169,13 @@
     "err_timeout": "Délai dépassé (20s)",
     "err_network": "Erreur réseau",
     "err_load_title": "Impossible de charger la base de données.",
-    "err_load_body": "Vérifiez votre connexion internet et la présence de <code>data/all_points.json</code>."
+    "err_load_body": "Vérifiez votre connexion internet et la présence de <code>data/all_points.json</code>.",
+    "btn_share_aria": "Partager ce lieu",
+    "btn_share_app": "🔗 Partager RootFaro",
+    "share_point_text": "{name} ({loc}) — trouvé sur RootFaro :",
+    "share_app_text": "RootFaro — carte des fermes et distributeurs 24/7 en Europe :",
+    "toast_link_copied": "Lien copié",
+    "toast_point_not_found": "Ce lieu n'a pas été trouvé dans la base"
   },
   "countries": {
     "AD": "Andorre",

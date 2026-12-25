@@ -5,7 +5,7 @@
   "ui": {
     "app_tagline": "Discover local. Buy directly.",
     "loading_data": "Hofläden, Erzeuger & 24/7-Automaten werden geladen…",
-    "search_placeholder": "Eier, Milch, Ort oder PLZ…",
+    "search_placeholder": "Eier, Milch, Ort, PLZ…",
     "search_clear_aria": "Suche löschen",
     "search_suggest_header": "Orte & PLZ — Punkte in der Nähe zeigen",
     "brand_reset_title": "Gesamte Karte zeigen",
@@ -169,7 +169,13 @@
     "err_timeout": "Zeitüberschreitung (20s)",
     "err_network": "Netzwerkfehler",
     "err_load_title": "Datenbank konnte nicht geladen werden.",
-    "err_load_body": "Bitte Internetverbindung prüfen und sicherstellen, dass <code>data/all_points.json</code> erreichbar ist."
+    "err_load_body": "Bitte Internetverbindung prüfen und sicherstellen, dass <code>data/all_points.json</code> erreichbar ist.",
+    "btn_share_aria": "Ort teilen",
+    "btn_share_app": "🔗 RootFaro teilen",
+    "share_point_text": "{name} ({loc}) — gefunden auf RootFaro:",
+    "share_app_text": "RootFaro — Karte für Hofläden & 24/7-Automaten in Europa:",
+    "toast_link_copied": "Link kopiert",
+    "toast_point_not_found": "Geteilter Ort wurde in der Datenbank nicht gefunden"
   },
   "countries": {
     "AD": "Andorra",

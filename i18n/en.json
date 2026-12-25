@@ -5,7 +5,7 @@
   "ui": {
     "app_tagline": "Discover local. Buy directly.",
     "loading_data": "Loading farms, shops & 24/7 vending machines…",
-    "search_placeholder": "Eggs, milk, city or postcode…",
+    "search_placeholder": "Eggs, milk, city, postcode…",
     "search_clear_aria": "Clear search",
     "search_suggest_header": "Cities & postcodes — show places nearby",
     "brand_reset_title": "Show full map",
@@ -169,7 +169,13 @@
     "err_timeout": "Request timed out (20s)",
     "err_network": "Network error",
     "err_load_title": "Could not load places database.",
-    "err_load_body": "Check your internet connection and verify that <code>data/all_points.json</code> is available."
+    "err_load_body": "Check your internet connection and verify that <code>data/all_points.json</code> is available.",
+    "btn_share_aria": "Share place",
+    "btn_share_app": "🔗 Share RootFaro",
+    "share_point_text": "{name} ({loc}) — found on RootFaro:",
+    "share_app_text": "RootFaro — map of European farm shops & 24/7 vending machines:",
+    "toast_link_copied": "Link copied to clipboard",
+    "toast_point_not_found": "Shared place was not found in the current database"
   },
   "countries": {
     "AD": "Andorra",
