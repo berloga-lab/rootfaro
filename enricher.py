@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.11)
+RootFaro Bot-Enricher (v1.12 — Sharded Europe)
 - Visits farm/producer websites from data/all_points.json with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -43,7 +43,7 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.11 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.12 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 DEFAULT_TIMEOUT_SEC = 15
@@ -107,10 +107,10 @@ PAYMENT_SITE_RULES = {
     "card": [
         "ec-karte", "ec karte", "kartenzahlung", "girocard", "kreditkarte",
         "kontaktlos", "pinnen", "pinbetaling", "pinautomaat", "bancontact",
-        "maestro", "mastercard", "visa",
+        "maestro", "mastercard", "visa", "bancomat", "carta di credito", "carte bancaire", "karta płatnicza", "płatność kartą", "platba kartou", "kartou",
     ],
     "cash": [
-        "barzahlung", "bargeld", "nur bar", "contant", "cash only", "munten", "muntgeld", "kleingeld", "münzen", "muenzen",
+        "barzahlung", "bargeld", "nur bar", "contant", "cash only", "munten", "muntgeld", "kleingeld", "münzen", "muenzen", "contanti", "espèces", "gotówka", "hotovost", "hotovosť",
     ],
     "mobile": [
         "apple pay", "google pay", "g pay", "twint", "payconiq", "tikkie",
@@ -160,12 +160,12 @@ DIRECTIONS_HINT_RE = re.compile(
 ORGANIC_KEYWORDS = (
     "bioland", "demeter", "naturland", "bio-hof", "biohof",
     "bio-zertifiziert", "ökologischer landbau", "biologisch", "skal",
-    "eu-bio", "bio-siegel", "ekokeurmerk", "biodynamisch", "biologisch-dynamisch", "bio-dynamisch",
+    "eu-bio", "bio-siegel", "ekokeurmerk", "biodynamisch", "biologisch-dynamisch", "bio-dynamisch", "biologico", "biologica", "agriculture biologique", "ekologiczny", "ekologiczne", "biofarma", "ekologické",
 )
 
 SELF_SERVICE_KEYWORDS = (
     "regiomat", "verkaufsautomat", "hofautomat", "milchautomat", "eierautomat",
-    "selbstbedienung", "zelfbediening", "melktap", "milchtankstelle",
+    "selbstbedienung", "zelfbediening", "melktap", "milchtankstelle", "distributeur automatique", "distributore automatico", "mlekomat", "jajkomat", "mlékomat", "mliekomat", "samoobsluha", "samoobsługa",
 )
 
 PREORDER_KEYWORDS = (
@@ -431,13 +431,13 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
 
 # Full day names (unambiguous in any case)
 FULL_DAY_TO_OSM = {
-    "montag": "Mo", "montags": "Mo", "maandag": "Mo", "maandags": "Mo", "monday": "Mo", "lundi": "Mo",
-    "dienstag": "Tu", "dienstags": "Tu", "dinsdag": "Tu", "dinsdags": "Tu", "tuesday": "Tu", "mardi": "Tu",
-    "mittwoch": "We", "mittwochs": "We", "woensdag": "We", "woensdags": "We", "wednesday": "We", "mercredi": "We",
-    "donnerstag": "Th", "donnerstags": "Th", "donderdag": "Th", "donderdags": "Th", "thursday": "Th", "jeudi": "Th",
-    "freitag": "Fr", "freitags": "Fr", "vrijdag": "Fr", "vrijdags": "Fr", "friday": "Fr", "vendredi": "Fr",
-    "samstag": "Sa", "samstags": "Sa", "sonnabend": "Sa", "zaterdag": "Sa", "zaterdags": "Sa", "saturday": "Sa", "samedi": "Sa",
-    "sonntag": "Su", "sonntags": "Su", "zondag": "Su", "zondags": "Su", "sunday": "Su", "dimanche": "Su",
+    "montag": "Mo", "montags": "Mo", "maandag": "Mo", "maandags": "Mo", "monday": "Mo", "lundi": "Mo", "lunedì": "Mo", "lunedi": "Mo", "poniedziałek": "Mo", "pondělí": "Mo", "pondelok": "Mo",
+    "dienstag": "Tu", "dienstags": "Tu", "dinsdag": "Tu", "dinsdags": "Tu", "tuesday": "Tu", "mardi": "Tu", "martedì": "Tu", "martedi": "Tu", "wtorek": "Tu", "úterý": "Tu", "utorok": "Tu",
+    "mittwoch": "We", "mittwochs": "We", "woensdag": "We", "woensdags": "We", "wednesday": "We", "mercredi": "We", "mercoledì": "We", "mercoledi": "We", "środa": "We", "středa": "We", "streda": "We",
+    "donnerstag": "Th", "donnerstags": "Th", "donderdag": "Th", "donderdags": "Th", "thursday": "Th", "jeudi": "Th", "giovedì": "Th", "giovedi": "Th", "czwartek": "Th", "čtvrtek": "Th", "štvrtok": "Th",
+    "freitag": "Fr", "freitags": "Fr", "vrijdag": "Fr", "vrijdags": "Fr", "friday": "Fr", "vendredi": "Fr", "venerdì": "Fr", "venerdi": "Fr", "piątek": "Fr", "pátek": "Fr", "piatok": "Fr",
+    "samstag": "Sa", "samstags": "Sa", "sonnabend": "Sa", "zaterdag": "Sa", "zaterdags": "Sa", "saturday": "Sa", "samedi": "Sa", "sabato": "Sa", "sobota": "Sa",
+    "sonntag": "Su", "sonntags": "Su", "zondag": "Su", "zondags": "Su", "sunday": "Su", "dimanche": "Su", "domenica": "Su", "niedziela": "Su", "neděle": "Su", "nedeľa": "Su",
     "feiertag": "PH", "feiertage": "PH", "feiertags": "PH", "feestdag": "PH", "feestdagen": "PH",
     "holiday": "PH", "holidays": "PH",
     "täglich": "Mo-Su", "taeglich": "Mo-Su", "dagelijks": "Mo-Su", "daily": "Mo-Su",
@@ -492,7 +492,7 @@ SEASONAL_WINDOW_RE = re.compile(
 )
 
 HOURS_HEADING_RE = re.compile(
-    r"(öffnungszeiten|oeffnungszeiten|openingstijden|opening\s+hours|horaires|ladenzeiten|verkaufszeiten|hofladenzeiten)",
+    r"(öffnungszeiten|oeffnungszeiten|openingstijden|opening\s+hours|horaires|ladenzeiten|verkaufszeiten|hofladenzeiten|orari|godziny\s+otwarcia|otevírací\s+doba|otváracie\s+hodiny)",
     re.I,
 )
 
@@ -518,7 +518,7 @@ def _is_ambiguous_day_match(days_raw: str) -> bool:
 
 
 def _normalize_site_days(days_raw: str) -> str:
-    tokens = re.split(r"(\s*(?:[-–—]|bis|tot|to|/|&|,|\+|und|en|and)\s*)", days_raw.strip(), flags=re.I)
+    tokens = re.split(r"(\s*(?:[-–—/,&+])\s*|\s+(?:bis|tot|to|und|en|and|a|do|i|e)\s+)", days_raw.strip(), flags=re.I)
     out: list[str] = []
     for tok in tokens:
         t_clean = tok.strip().lower()
@@ -526,7 +526,7 @@ def _normalize_site_days(days_raw: str) -> str:
             continue
         if t_clean in ALL_DAY_TO_OSM:
             out.append(ALL_DAY_TO_OSM[t_clean])
-        elif t_clean in ("-", "–", "—", "bis", "tot", "to"):
+        elif t_clean in ("-", "–", "—", "bis", "tot", "to", "do", "a"):
             out.append("-")
         else:
             out.append(",")
@@ -972,15 +972,17 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
 def _postcode_matches_country(pc: str, country: str) -> bool:
     c = (country or "").upper()
     pc_clean = pc.strip().upper()
-    if c == "DE":
+    if c in ("DE", "FR", "IT", "ES", "FI"):
         return bool(re.fullmatch(r"\d{5}", pc_clean))
     if c == "NL":
         return bool(re.fullmatch(r"\d{4}\s?[A-Z]{2}", pc_clean))
-    if c in ("BE", "LU", "AT", "CH"):
+    if c == "PL":
+        return bool(re.fullmatch(r"\d{2}-\d{3}", pc_clean))
+    if c in ("CZ", "SK", "SE"):
+        return bool(re.fullmatch(r"\d{3}\s?\d{2}", pc_clean))
+    if c in ("BE", "LU", "AT", "CH", "DK", "NO", "HU", "SI"):
         return bool(re.fullmatch(r"\d{4}", pc_clean))
-    if c == "FR":
-        return bool(re.fullmatch(r"\d{5}", pc_clean))
-    return bool(re.fullmatch(r"(?:\d{4}\s?[A-Z]{2}|\d{4,5})", pc_clean))
+    return bool(re.fullmatch(r"(?:\d{4}\s?[A-Z]{2}|\d{2}-\d{3}|\d{3}\s?\d{2}|\d{4,5})", pc_clean))
 
 
 def _trim_city_tail(city_raw: str) -> str:
@@ -1857,7 +1859,7 @@ def save_json(path: Path, data: Any, compact: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.11")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.12")
     parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=12, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -1867,15 +1869,35 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="Проверить сайты без записи файлов на диск")
     args = parser.parse_args()
 
-    if not ALL_POINTS_FILE.exists():
-        print("Файл data/all_points.json не найден — пропускаем обогащение.")
+    points: list[dict[str, Any]] = []
+    updated_at_val = utc_now_iso()
+    shard_files = sorted(COUNTRIES_DIR.glob("*.json")) if COUNTRIES_DIR.exists() else []
+    if shard_files:
+        for sf in shard_files:
+            try:
+                sp = json.loads(sf.read_text(encoding="utf-8"))
+                pts = sp.get("points", []) if isinstance(sp, dict) else sp
+                points.extend(pts)
+                if isinstance(sp, dict) and sp.get("updated_at"):
+                    updated_at_val = sp["updated_at"]
+            except Exception as exc:
+                print(f"  [!] Не удалось прочитать шард {sf.name}: {exc}", flush=True)
+    elif ALL_POINTS_FILE.exists():
+        payload = json.loads(ALL_POINTS_FILE.read_text(encoding="utf-8"))
+        points = payload.get("points", []) if isinstance(payload, dict) else payload
+        if isinstance(payload, dict) and payload.get("updated_at"):
+            updated_at_val = payload["updated_at"]
+    else:
+        print("Файлы data/countries/*.json не найдены — пропускаем обогащение.")
         return
 
-    payload = json.loads(ALL_POINTS_FILE.read_text(encoding="utf-8"))
-    points = payload.get("points", []) if isinstance(payload, dict) else payload
     cache = load_cache()
 
-    filter_country = args.country.strip().upper()
+    filter_countries = {
+        c.strip().upper()
+        for c in re.split(r"[,\s;]+", (args.country or "").strip())
+        if c.strip()
+    }
     filter_region = args.region.strip()
     active_urls: set[str] = set()
     url_priority: dict[str, int] = {}
@@ -1888,7 +1910,7 @@ def main() -> None:
             active_urls.add(url)
         if not url or should_skip_url(url):
             continue
-        if filter_country and str(p.get("country") or "").upper() != filter_country:
+        if filter_countries and str(p.get("country") or "").upper() not in filter_countries:
             continue
         if filter_region and str(p.get("region_id") or "") != filter_region:
             continue
@@ -1921,7 +1943,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.11: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.12: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (всего в кэше: {len(cache)}) ===",
         flush=True,
     )
@@ -2101,14 +2123,7 @@ def main() -> None:
         )
         return
 
-    updated_at_val = payload.get("updated_at") if isinstance(payload, dict) else utc_now_iso()
-    if isinstance(payload, dict):
-        payload["points"] = points
-        save_json(ALL_POINTS_FILE, payload, compact=True)
-    else:
-        save_json(ALL_POINTS_FILE, points, compact=True)
-
-    # Sync enriched data into per-country shards (data/countries/<cc>.json)
+    # Save enriched points directly to per-country shards (data/countries/<cc>.json) — no monolithic all_points.json
     by_country: dict[str, list[dict[str, Any]]] = {}
     for p in points:
         cc = str(p.get("country") or "").upper()
