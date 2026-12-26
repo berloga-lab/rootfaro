@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v2.10)
+RootFaro OSM Data Scraper & Quality Pipeline (v2.11)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -48,7 +48,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.10 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/2.11 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -149,6 +149,7 @@ PRODUCT_RULES: list[tuple[list[str], str, str]] = [
     (["apfel", "äpfel", "aepfel", "birne", "birnen", "apple", "apples", "appel", "appels", "peren", "pomme", "pommes", "poire", "poires", "verger", "streuobst"], "produce", "apples"),
     (["gemüse", "gemuese", "vegetable", "vegetables", "groente", "groenten", "légume", "légumes", "legume", "legumes", "maraîcher", "maraîchage", "kürbis", "kuerbis", "pompoen", "potiron", "courge", "kohl", "tomaten", "salat", "salade", "zwiebel"], "produce", "vegetables"),
     (["kräuter", "kraeuter", "küchenkräuter", "gewürzkräuter", "kruiden", "keukenkruiden", "herbs", "fresh herbs", "herbes aromatiques", "fines herbes"], "produce", "herbs"),
+    (["pilze", "speisepilze", "champignon", "champignons", "trüffel", "trueffel", "truffe", "truffes", "paddenstoelen", "paddestoelen", "shiitake", "austernpilze", "pfifferlinge", "steinpilze", "mushroom", "mushrooms"], "produce", "mushrooms"),
     (["obst", "fruit", "fruits", "kirschen", "pflaumen", "zwetschgen", "kersen", "cerises", "prunes"], "produce", "fruit"),
     # Bakery
     (["brot", "brötchen", "bread", "brood", "pain", "pains", "pain au levain", "hofbäckerei", "holzofenbrot", "bäckerei", "bakkerij", "bakery", "boulangerie"], "bakery", "bread"),
@@ -191,6 +192,7 @@ L2_RU_SHORT = {
     "apples": "Яблоки",
     "vegetables": "Овощи",
     "herbs": "Зелень и травы",
+    "mushrooms": "Грибы",
     "fruit": "Фрукты",
     "bread": "Хлеб",
     "pastry": "Выпечка",
@@ -1631,7 +1633,7 @@ def rebuild_global_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.10")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.11")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")

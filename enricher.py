@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.8)
+RootFaro Bot-Enricher (v1.9)
 - Visits farm/producer websites from data/all_points.json with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -42,13 +42,13 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.8 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.9 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 DEFAULT_TIMEOUT_SEC = 15
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
-EXTRACT_VERSION = 3  # Re-enriches older ok entries with French/herbs/pick_your_own/partial-address/parked fixes
+EXTRACT_VERSION = 4  # Re-enriches older ok entries with mushrooms/coins/biodynamisch/preorder/rural-addr/coming-soon/vacation
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -85,7 +85,9 @@ PARKED_CONTENT_RE = re.compile(
     r"buy\s+this\s+domain|domain\s+for\s+sale|"
     r"diese\s+domain\s+(?:steht\s+zum\s+verkauf|ist\s+geparkt|wurde\s+reserviert)|"
     r"domain\s+(?:kaufen|zu\s+verkaufen)|"
-    r"hier\s+entsteht\s+(?:eine\s+neue|in\s+kürze\s+eine\s+neue)\s+(?:internet|web)präsenz|"
+    r"hier\s+entsteht\s+(?:eine\s+neue|in\s+kürze\s+eine\s+neue)\s+(?:internet|web)(?:präsenz|seite|site)|"
+    r"in\s+kürze\s+erwartet\s+sie\s+hier\s+eine\s+neue\s+(?:internet|web)(?:präsenz|seite|site)|"
+    r"(?:a\s+new\s+)?website\s+(?:will\s+be\s+|is\s+)?coming\s+soon|"
     r"profile\s+type\s*[-–]\s*businesses|\d+\s+\.eco\s+profiles?"
     r")",
     re.I,
@@ -98,7 +100,7 @@ PAYMENT_SITE_RULES = {
         "maestro", "mastercard", "visa",
     ],
     "cash": [
-        "barzahlung", "bargeld", "nur bar", "contant", "cash only",
+        "barzahlung", "bargeld", "nur bar", "contant", "cash only", "munten", "muntgeld", "kleingeld", "münzen", "muenzen",
     ],
     "honesty_box": [
         "vertrauenskasse", "kasse des vertrauens", "honesty box",
@@ -109,12 +111,18 @@ PAYMENT_SITE_RULES = {
 ORGANIC_KEYWORDS = (
     "bioland", "demeter", "naturland", "bio-hof", "biohof",
     "bio-zertifiziert", "ökologischer landbau", "biologisch", "skal",
-    "eu-bio", "bio-siegel", "ekokeurmerk",
+    "eu-bio", "bio-siegel", "ekokeurmerk", "biodynamisch", "biologisch-dynamisch", "bio-dynamisch",
 )
 
 SELF_SERVICE_KEYWORDS = (
     "regiomat", "verkaufsautomat", "hofautomat", "milchautomat", "eierautomat",
     "selbstbedienung", "zelfbediening", "melktap", "milchtankstelle",
+)
+
+PREORDER_KEYWORDS = (
+    "online bestellen", "bestel online", "vorbestellen", "vorbestellung",
+    "afhaalcode", "abholcode", "abholfach", "abholstation",
+    "click & collect", "click and collect",
 )
 
 # Negation cues immediately preceding a payment or organic keyword (clause-scoped window)
@@ -184,6 +192,7 @@ COMPILED_PAYMENT_RULES = {
 }
 COMPILED_ORGANIC_RE = _compile_bounded_keywords(ORGANIC_KEYWORDS)
 COMPILED_SELF_SERVICE_RE = re.compile("|".join(re.escape(kw) for kw in SELF_SERVICE_KEYWORDS), re.I)
+COMPILED_PREORDER_RE = re.compile("|".join(re.escape(kw) for kw in PREORDER_KEYWORDS), re.I)
 
 
 class SSRFBlockedError(Exception):
@@ -701,6 +710,38 @@ LEADING_STREET_LABEL_RE = re.compile(
     re.I,
 )
 
+# Rural Bauerschaft / hamlet address without street suffix (e.g. "Westrup 32, 59348 Lüdinghausen")
+# Only applied inside explicit address/contact windows or with strict stopword guards.
+RURAL_ADDR_RE = re.compile(
+    r"(?<![A-Za-zÄÖÜäöüß0-9])"
+    r"(?P<street>[A-ZÄÖÜ][a-zäöüß\-]{2,28}(?:[\s\-]+[A-ZÄÖÜ][a-zäöüß\-]{2,22})?\s+\d{1,4}(?:\s?[a-zA-Z])?)"
+    r"\s*[,\n;|·•]?\s*"
+    r"(?P<pc>(?:\d{4}\s?[A-Z]{2}|\d{4,5}))"
+    r"\s+"
+    r"(?P<city>[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{1,28}(?:[\s\-]+(?:am|an\s+der|im|in|bei|ob|op|aan|sur|de|den|der|van|le|la)?[\s\-]*[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{1,24}){0,2})",
+    re.U,
+)
+
+RURAL_STREET_STOP_RE = re.compile(
+    r"^(?:tel|telefon|fax|mobil|e-?mail|website|uhr|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|"
+    r"januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|"
+    r"ab|bis|vom|zum|zur|der|die|das|und|oder|nur|mit|für|bei|nach|seit|über|unter|"
+    r"gmbh|gbr|kg|ag|ohg|ug|ev|bv|nv|hof|hofladen|ferme|boerderij|kontakt|contact|adresse|adres|impressum|copyright)\b",
+    re.I,
+)
+
+# Temporary vacation / holiday closure notice with explicit date range (DD.MM.YYYY - DD.MM.YYYY)
+VACATION_NOTICE_RE = re.compile(
+    r"(?:urlaub|betriebsferien|betriebsurlaub|winterpause|sommerpause|vakantie|verlof|congés?|"
+    r"(?:hofladen|laden|winkel|geschäft)\s+(?:ist|bleibt|is)\s+(?:geschlossen|gesloten))"
+    r"[^.!?\n]{0,80}?"
+    r"(?:vom|von|ab|van|vanaf|du|from)?\s*"
+    r"(?P<d1>\d{1,2}\.\d{1,2}\.(?:\d{2,4})?)"
+    r"\s*(?:bis|tot|au|to|[-–—])\s*(?:einschließlich\s+|inkl\.?\s+)?"
+    r"(?P<d2>\d{1,2}\.\d{1,2}\.(?:\d{2,4})?)",
+    re.I,
+)
+
 CITY_STOPWORDS = {
     "tel", "telefon", "mobil", "fax", "mail", "email", "web", "http", "https", "www",
     "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag",
@@ -820,6 +861,45 @@ def _trim_city_tail(city_raw: str) -> str:
     return " ".join(kept).strip()
 
 
+def _scan_rural_address_in_segment(segment: str, country: str = "") -> dict[str, str] | None:
+    for m in RURAL_ADDR_RE.finditer(segment):
+        before = segment[max(0, m.start() - 90): m.start()]
+        if AGENCY_OR_LEGAL_BEFORE_RE.search(before):
+            continue
+        street = re.sub(r"\s+", " ", m.group("street")).strip(" ,;|")
+        while True:
+            trimmed = LEADING_STREET_LABEL_RE.sub("", street).strip()
+            if trimmed == street:
+                break
+            street = trimmed
+        if not street or len(street) < 5 or len(street) > 55:
+            continue
+        if RURAL_STREET_STOP_RE.search(street):
+            continue
+        pc = re.sub(r"\s+", " ", m.group("pc")).strip().upper()
+        city = _trim_city_tail(m.group("city"))
+        if not city or len(city) < 2 or len(city) > 45:
+            continue
+        if country and not _postcode_matches_country(pc, country):
+            continue
+        return {
+            "street": street,
+            "postcode": pc,
+            "city": city,
+            "formatted": f"{street}, {pc} {city}",
+        }
+    return None
+
+
+def extract_vacation_notice(text: str) -> str | None:
+    m = VACATION_NOTICE_RE.search(text)
+    if not m:
+        return None
+    d1 = m.group("d1").strip()
+    d2 = m.group("d2").strip()
+    return f"{d1} – {d2}"
+
+
 def _scan_address_in_segment(segment: str, country: str = "") -> dict[str, str] | None:
     for m in STREET_ADDR_RE.finditer(segment):
         before = segment[max(0, m.start() - 90): m.start()]
@@ -870,11 +950,11 @@ def extract_address_from_text(text: str, raw_html: str = "", country: str = "") 
 
     for hm in ADDRESS_HEADING_RE.finditer(text):
         window = text[hm.end(): hm.end() + 350]
-        found = _scan_address_in_segment(window, country=country)
+        found = _scan_address_in_segment(window, country=country) or _scan_rural_address_in_segment(window, country=country)
         if found:
             return found
 
-    return _scan_address_in_segment(text, country=country)
+    return _scan_address_in_segment(text, country=country) or _scan_rural_address_in_segment(text, country=country)
 
 
 HREF_LINK_RE = re.compile(r'<a\b[^>]*\bhref\s*=\s*["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', re.I | re.S)
@@ -991,10 +1071,12 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
     organic = _has_affirmative_match(COMPILED_ORGANIC_RE, blob, exclude_after_re=ORGANIC_EXCLUDE_AFTER_RE)
     self_service = bool(COMPILED_SELF_SERVICE_RE.search(blob))
     pick_your_own = bool(PICK_YOUR_OWN_RE.search(blob))
+    preorder = bool(COMPILED_PREORDER_RE.search(blob))
     is_24_7 = bool(SITE_247_RE.search(blob))
     opening_hours = extract_hours_from_text(text, raw_html)
     phone = extract_phone_from_text(text, raw_html)
     address = extract_address_from_text(text, raw_html, country=country)
+    vacation_notice = extract_vacation_notice(text)
 
     return {
         "products_l1": l1_found,
@@ -1003,10 +1085,12 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         "organic": organic,
         "self_service": self_service,
         "pick_your_own": pick_your_own,
+        "preorder": preorder,
         "is_24_7": is_24_7,
         "opening_hours": opening_hours,
         "phone": phone,
         "address": address,
+        "vacation_notice": vacation_notice,
     }
 
 
@@ -1033,6 +1117,7 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
     out["organic"] = bool(out.get("organic") or secondary.get("organic"))
     out["self_service"] = bool(out.get("self_service") or secondary.get("self_service"))
     out["pick_your_own"] = bool(out.get("pick_your_own") or secondary.get("pick_your_own"))
+    out["preorder"] = bool(out.get("preorder") or secondary.get("preorder"))
     out["is_24_7"] = bool(out.get("is_24_7") or secondary.get("is_24_7"))
 
     if not out.get("opening_hours") and secondary.get("opening_hours"):
@@ -1041,6 +1126,8 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
         out["phone"] = secondary["phone"]
     if not out.get("address") and secondary.get("address"):
         out["address"] = secondary["address"]
+    if not out.get("vacation_notice") and secondary.get("vacation_notice"):
+        out["vacation_notice"] = secondary["vacation_notice"]
     return out
 
 
@@ -1307,6 +1394,12 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
     if ext.get("pick_your_own") and not p.get("pick_your_own"):
         p["pick_your_own"] = True
         changed = True
+    if ext.get("preorder") and not p.get("preorder"):
+        p["preorder"] = True
+        changed = True
+    if ext.get("vacation_notice") and p.get("vacation_notice") != ext.get("vacation_notice"):
+        p["vacation_notice"] = ext["vacation_notice"]
+        changed = True
 
     # 4. Safe 24/7 propagation
     if ext.get("is_24_7"):
@@ -1462,7 +1555,7 @@ def save_json(path: Path, data: Any, compact: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.8")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.9")
     parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=12, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -1525,7 +1618,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.8: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.9: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (всего в кэше: {len(cache)}) ===",
         flush=True,
     )
