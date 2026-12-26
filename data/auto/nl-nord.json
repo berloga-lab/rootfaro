@@ -22,11 +22,8 @@
     "products_l2": [
       "eggs",
       "cheese",
-      "dairy_general",
-      "poultry",
       "meat_general",
       "potatoes",
-      "apples",
       "vegetables",
       "fruit",
       "bread",
@@ -37,11 +34,8 @@
     "products_inferred": [
       "eggs",
       "cheese",
-      "dairy_general",
-      "poultry",
       "meat_general",
       "potatoes",
-      "apples",
       "vegetables",
       "fruit",
       "bread",
@@ -102,16 +96,12 @@
     "is_vending": false,
     "products_l1": [
       "dairy_eggs",
-      "meat",
       "produce"
     ],
     "products_l2": [
       "eggs",
       "cheese",
-      "dairy_general",
-      "poultry",
       "potatoes",
-      "apples",
       "vegetables",
       "fruit"
     ],
@@ -119,10 +109,7 @@
     "products_inferred": [
       "eggs",
       "cheese",
-      "dairy_general",
-      "poultry",
       "potatoes",
-      "apples",
       "vegetables",
       "fruit"
     ],
@@ -182,17 +169,14 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "meat",
       "produce"
     ],
     "products_l2": [
-      "poultry",
       "vegetables",
       "fruit"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "poultry",
       "vegetables",
       "fruit"
     ],
@@ -252,17 +236,14 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "meat",
       "produce"
     ],
     "products_l2": [
-      "poultry",
       "vegetables",
       "fruit"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "poultry",
       "vegetables",
       "fruit"
     ],
@@ -615,71 +596,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2778091604"
-  },
-  {
-    "id": "osm-node-2813700561",
-    "name": "Groentekwekerij Noordlaren",
-    "name_is_fallback": false,
-    "lat": 53.131484,
-    "lon": 6.658559,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "poultry",
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry",
-      "vegetables"
-    ],
-    "hours": {
-      "shop": "Apr-Sep Th,Fr 10:00-12:00,13:30-17:00; Apr-Sep Sa 09:00-16:00; Oct-Mar Th off",
-      "self_service": null,
-      "raw": "Apr-Sep Th,Fr 10:00-12:00,13:30-17:00; Apr-Sep Sa 09:00-16:00; Oct-Mar Th off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Lageweg 7",
-      "postcode": "9479TA",
-      "city": "Noordlaren",
-      "formatted": "Lageweg 7, 9479TA Noordlaren"
-    },
-    "contacts": {
-      "website": "https://www.groentekwekerijnoordlaren.nl",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2813700561"
   },
   {
     "id": "osm-node-2831790034",
@@ -1437,11 +1353,11 @@
     "osm_url": "https://www.openstreetmap.org/node/2803905815"
   },
   {
-    "id": "osm-node-2904567053",
-    "name": "Groenteboerinnetje",
+    "id": "osm-node-2813700561",
+    "name": "Groentekwekerij Noordlaren",
     "name_is_fallback": false,
-    "lat": 52.893016,
-    "lon": 7.04935,
+    "lat": 53.131484,
+    "lon": 6.658559,
     "region_id": "nl-nord",
     "country": "NL",
     "categories": [
@@ -1450,33 +1366,30 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "meat",
       "produce"
     ],
     "products_l2": [
-      "poultry",
       "vegetables"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "poultry",
       "vegetables"
     ],
     "hours": {
-      "shop": null,
+      "shop": "Apr-Sep Th,Fr 10:00-12:00,13:30-17:00; Apr-Sep Sa 09:00-16:00; Oct-Mar Th off",
       "self_service": null,
-      "raw": null
+      "raw": "Apr-Sep Th,Fr 10:00-12:00,13:30-17:00; Apr-Sep Sa 09:00-16:00; Oct-Mar Th off"
     },
     "payments": [],
     "address": {
-      "street": "Viaductstraat 154",
-      "postcode": "9561AJ",
-      "city": "Ter Apel",
-      "formatted": "Viaductstraat 154, 9561AJ Ter Apel"
+      "street": "Lageweg 7",
+      "postcode": "9479TA",
+      "city": "Noordlaren",
+      "formatted": "Lageweg 7, 9479TA Noordlaren"
     },
     "contacts": {
-      "website": "https://groenteboerinnetje.nl",
-      "phone": "+31 599 584 125"
+      "website": "https://www.groentekwekerijnoordlaren.nl",
+      "phone": null
     },
     "amenities": {
       "tasting": false,
@@ -1484,22 +1397,22 @@
       "parking": false
     },
     "notes": null,
-    "organic": false,
-    "seasonal": false,
+    "organic": true,
+    "seasonal": true,
     "self_service": false,
     "own_production": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 60,
+      "score": 85,
       "has_address": true,
-      "has_hours": false,
+      "has_hours": true,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2904567053"
+    "osm_url": "https://www.openstreetmap.org/node/2813700561"
   },
   {
     "id": "osm-node-12146872515",
@@ -1684,70 +1597,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3086960669"
-  },
-  {
-    "id": "osm-node-2830294327",
-    "name": "Hoeve Zuidwending",
-    "name_is_fallback": false,
-    "lat": 53.230535,
-    "lon": 6.473657,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk",
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "cheese"
-    ],
-    "hours": {
-      "shop": "Sa 10:00-15:00",
-      "self_service": null,
-      "raw": "Sa 10:00-15:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Weersterweg 2",
-      "postcode": "9832TE",
-      "city": "Den Horn",
-      "formatted": "Weersterweg 2, 9832TE Den Horn"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+31 6 52549435"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Melkveebedrijf, verkoopt eigen kaas.",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2830294327"
   },
   {
     "id": "osm-node-12146918925",
@@ -2036,6 +1885,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2831156000"
+  },
+  {
+    "id": "osm-node-2904567053",
+    "name": "Groenteboerinnetje",
+    "name_is_fallback": false,
+    "lat": 52.893016,
+    "lon": 7.04935,
+    "region_id": "nl-nord",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Viaductstraat 154",
+      "postcode": "9561AJ",
+      "city": "Ter Apel",
+      "formatted": "Viaductstraat 154, 9561AJ Ter Apel"
+    },
+    "contacts": {
+      "website": "https://groenteboerinnetje.nl",
+      "phone": "+31 599 584 125"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2904567053"
   },
   {
     "id": "osm-node-3063376492",
@@ -2575,6 +2486,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12102696851"
+  },
+  {
+    "id": "osm-node-2830294327",
+    "name": "Hoeve Zuidwending",
+    "name_is_fallback": false,
+    "lat": 53.230535,
+    "lon": 6.473657,
+    "region_id": "nl-nord",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "cheese"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "cheese"
+    ],
+    "hours": {
+      "shop": "Sa 10:00-15:00",
+      "self_service": null,
+      "raw": "Sa 10:00-15:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Weersterweg 2",
+      "postcode": "9832TE",
+      "city": "Den Horn",
+      "formatted": "Weersterweg 2, 9832TE Den Horn"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+31 6 52549435"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Melkveebedrijf, verkoopt eigen kaas.",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2830294327"
   },
   {
     "id": "osm-node-920618522",
@@ -3119,68 +3092,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2803228743"
   },
   {
-    "id": "osm-node-2826713215",
-    "name": "Mobiele fruitpers Golden Raand",
-    "name_is_fallback": false,
-    "lat": 53.419957,
-    "lon": 6.68356,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Oude-Dijk 11",
-      "postcode": "9981TH",
-      "city": "Uithuizen",
-      "formatted": "Oude-Dijk 11, 9981TH Uithuizen"
-    },
-    "contacts": {
-      "website": "https://www.mobielefruitpersgoldenraand.nl",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2826713215"
-  },
-  {
     "id": "osm-node-2835712502",
     "name": "Boerderijwinkel 't Zwien",
     "name_is_fallback": false,
@@ -3377,15 +3288,12 @@
       "drinks"
     ],
     "products_l2": [
-      "wine",
-      "cider"
+      "wine"
     ],
     "products_confirmed": [
       "wine"
     ],
-    "products_inferred": [
-      "cider"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3728,68 +3636,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10242480668"
-  },
-  {
-    "id": "osm-node-10760187822",
-    "name": "Groenhof",
-    "name_is_fallback": false,
-    "lat": 53.400478,
-    "lon": 5.356231,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorpsstraat 111",
-      "postcode": null,
-      "city": "Oosterend",
-      "formatted": "Dorpsstraat 111, Oosterend"
-    },
-    "contacts": {
-      "website": "https://www.zelfpluktuingroenhof.nl",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "In ons tuinwinkeltje op de pluktuin kunt u terecht voor alle ambachtelijk gemaakte biologische en duurzame kleinfruitproducten!",
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10760187822"
   },
   {
     "id": "osm-way-309175251",
@@ -4437,6 +4283,62 @@
     "osm_url": "https://www.openstreetmap.org/node/2797198053"
   },
   {
+    "id": "osm-node-2826713215",
+    "name": "Mobiele fruitpers Golden Raand",
+    "name_is_fallback": false,
+    "lat": 53.419957,
+    "lon": 6.68356,
+    "region_id": "nl-nord",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Oude-Dijk 11",
+      "postcode": "9981TH",
+      "city": "Uithuizen",
+      "formatted": "Oude-Dijk 11, 9981TH Uithuizen"
+    },
+    "contacts": {
+      "website": "https://www.mobielefruitpersgoldenraand.nl",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2826713215"
+  },
+  {
     "id": "osm-node-2829471099",
     "name": "Dorpsboerderij Riep",
     "name_is_fallback": false,
@@ -4661,6 +4563,62 @@
     "osm_url": "https://www.openstreetmap.org/node/2880046093"
   },
   {
+    "id": "osm-node-10760187822",
+    "name": "Groenhof",
+    "name_is_fallback": false,
+    "lat": 53.400478,
+    "lon": 5.356231,
+    "region_id": "nl-nord",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Dorpsstraat 111",
+      "postcode": null,
+      "city": "Oosterend",
+      "formatted": "Dorpsstraat 111, Oosterend"
+    },
+    "contacts": {
+      "website": "https://www.zelfpluktuingroenhof.nl",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "In ons tuinwinkeltje op de pluktuin kunt u terecht voor alle ambachtelijk gemaakte biologische en duurzame kleinfruitproducten!",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10760187822"
+  },
+  {
     "id": "osm-node-10964816026",
     "name": "De Ei Halte",
     "name_is_fallback": false,
@@ -4883,73 +4841,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/43396672"
-  },
-  {
-    "id": "osm-node-2813063502",
-    "name": "Age's Groenten en Fruit Stalletje",
-    "name_is_fallback": false,
-    "lat": 52.716452,
-    "lon": 5.112046,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "poultry",
-      "vegetables",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry",
-      "vegetables",
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Notweg 5",
-      "postcode": "1692EM",
-      "city": "Hauwert",
-      "formatted": "Notweg 5, 1692EM Hauwert"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2813063502"
   },
   {
     "id": "osm-node-9502466428",
@@ -5301,200 +5192,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2835318700"
-  },
-  {
-    "id": "osm-node-8267226272",
-    "name": "Melktap Grolloo",
-    "name_is_fallback": false,
-    "lat": 52.954212,
-    "lon": 6.664264,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "raw_milk",
-      "milk"
-    ],
-    "hours": {
-      "shop": "Mo-Su 08:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Su 08:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8267226272"
-  },
-  {
-    "id": "osm-node-10783865020",
-    "name": "Rozema Aardappelen",
-    "name_is_fallback": false,
-    "lat": 53.263876,
-    "lon": 6.345372,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes",
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes",
-      "apples"
-    ],
-    "hours": {
-      "shop": "Mo-Fr 09:00-18:00; Sa 09:00-12:15",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-18:00; Sa 09:00-12:15"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10783865020"
-  },
-  {
-    "id": "osm-node-13105610941",
-    "name": "Melktap Paterswolde",
-    "name_is_fallback": false,
-    "lat": 53.150888,
-    "lon": 6.555905,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "raw_milk",
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Hooiweg 202",
-      "postcode": null,
-      "city": null,
-      "formatted": "Hooiweg 202"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13105610941"
   },
   {
     "id": "osm-node-13907079804",
@@ -5994,6 +5691,70 @@
     "osm_url": "https://www.openstreetmap.org/node/2769491927"
   },
   {
+    "id": "osm-node-2813063502",
+    "name": "Age's Groenten en Fruit Stalletje",
+    "name_is_fallback": false,
+    "lat": 52.716452,
+    "lon": 5.112046,
+    "region_id": "nl-nord",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables",
+      "fruit"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables",
+      "fruit"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Notweg 5",
+      "postcode": "1692EM",
+      "city": "Hauwert",
+      "formatted": "Notweg 5, 1692EM Hauwert"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2813063502"
+  },
+  {
     "id": "osm-node-4338020842",
     "name": "Boer'n Zelfbediening",
     "name_is_fallback": false,
@@ -6168,6 +5929,130 @@
     "osm_url": "https://www.openstreetmap.org/way/532579582"
   },
   {
+    "id": "osm-node-8267226272",
+    "name": "Melktap Grolloo",
+    "name_is_fallback": false,
+    "lat": 52.954212,
+    "lon": 6.664264,
+    "region_id": "nl-nord",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": "Mo-Su 08:00-20:00",
+      "self_service": null,
+      "raw": "Mo-Su 08:00-20:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8267226272"
+  },
+  {
+    "id": "osm-node-10783865020",
+    "name": "Rozema Aardappelen",
+    "name_is_fallback": false,
+    "lat": 53.263876,
+    "lon": 6.345372,
+    "region_id": "nl-nord",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "potatoes"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "potatoes"
+    ],
+    "hours": {
+      "shop": "Mo-Fr 09:00-18:00; Sa 09:00-12:15",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-18:00; Sa 09:00-12:15"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10783865020"
+  },
+  {
     "id": "osm-node-13076635470",
     "name": "Boerderijwinkel Fluitenberg",
     "name_is_fallback": false,
@@ -6222,6 +6107,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13076635470"
+  },
+  {
+    "id": "osm-node-13105610941",
+    "name": "Melktap Paterswolde",
+    "name_is_fallback": false,
+    "lat": 53.150888,
+    "lon": 6.555905,
+    "region_id": "nl-nord",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Hooiweg 202",
+      "postcode": null,
+      "city": null,
+      "formatted": "Hooiweg 202"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13105610941"
   },
   {
     "id": "osm-way-1037201343",
@@ -6808,68 +6757,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2758120126"
   },
   {
-    "id": "osm-node-13289395298",
-    "name": "FietsFruit",
-    "name_is_fallback": false,
-    "lat": 52.568919,
-    "lon": 4.73656,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hoogegeest 8",
-      "postcode": "1921CH",
-      "city": "Akersloot",
-      "formatted": "Hoogegeest 8, 1921CH Akersloot"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13289395298"
-  },
-  {
     "id": "osm-node-13074202605",
     "name": "Van Berge Seizoenenwinkel",
     "name_is_fallback": false,
@@ -7168,16 +7055,13 @@
     ],
     "products_l2": [
       "cheese",
-      "meat_general",
-      "dairy_general"
+      "meat_general"
     ],
     "products_confirmed": [
       "cheese",
       "meat_general"
     ],
-    "products_inferred": [
-      "dairy_general"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -7280,6 +7164,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13106090883"
+  },
+  {
+    "id": "osm-node-13289395298",
+    "name": "FietsFruit",
+    "name_is_fallback": false,
+    "lat": 52.568919,
+    "lon": 4.73656,
+    "region_id": "nl-nord",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Hoogegeest 8",
+      "postcode": "1921CH",
+      "city": "Akersloot",
+      "formatted": "Hoogegeest 8, 1921CH Akersloot"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13289395298"
   },
   {
     "id": "osm-node-3270399468",

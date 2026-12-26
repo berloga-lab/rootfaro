@@ -31,7 +31,6 @@
       "apples",
       "vegetables",
       "jam",
-      "beer",
       "juice"
     ],
     "products_confirmed": [],
@@ -47,7 +46,6 @@
       "apples",
       "vegetables",
       "jam",
-      "beer",
       "juice"
     ],
     "hours": {
@@ -88,89 +86,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/354600380"
-  },
-  {
-    "id": "osm-node-9272301368",
-    "name": "Hof Vahnenbruck",
-    "name_is_fallback": false,
-    "lat": 51.557867,
-    "lon": 6.726229,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "dairy_general",
-      "potatoes",
-      "asparagus",
-      "strawberries",
-      "berries",
-      "fruit",
-      "honey",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "eggs",
-      "dairy_general",
-      "potatoes",
-      "asparagus",
-      "strawberries",
-      "berries",
-      "fruit",
-      "honey",
-      "beer"
-    ],
-    "hours": {
-      "shop": "Tu-We 08:30-12:30,14:00-18:30; Th 08:30-12:30; Fr 08:00-18:30; Sa 08:00-14:00",
-      "self_service": null,
-      "raw": "Tu-We 08:30-12:30,14:00-18:30; Th 08:30-12:30; Fr 08:00-18:30; Sa 08:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Konrad-Adenauer-Straße 54",
-      "postcode": "46535",
-      "city": "Dinslaken",
-      "formatted": "Konrad-Adenauer-Straße 54, 46535 Dinslaken"
-    },
-    "contacts": {
-      "website": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=19",
-      "phone": "+49 2064 52037"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Eier, Erdbeeren, Frischmilch, Gänse, Honig, Kartoffeln, Maronen, Milch, Milchprodukte, Obst, Spargel, Walnüsse",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9272301368"
   },
   {
     "id": "osm-node-6606062866",
@@ -255,6 +170,87 @@
     "osm_url": "https://www.openstreetmap.org/node/6606062866"
   },
   {
+    "id": "osm-node-9272301368",
+    "name": "Hof Vahnenbruck",
+    "name_is_fallback": false,
+    "lat": 51.557867,
+    "lon": 6.726229,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "poultry",
+      "potatoes",
+      "asparagus",
+      "strawberries",
+      "berries",
+      "fruit",
+      "honey"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "milk",
+      "eggs",
+      "poultry",
+      "potatoes",
+      "asparagus",
+      "strawberries",
+      "berries",
+      "fruit",
+      "honey"
+    ],
+    "hours": {
+      "shop": "Tu-We 08:30-12:30,14:00-18:30; Th 08:30-12:30; Fr 08:00-18:30; Sa 08:00-14:00",
+      "self_service": null,
+      "raw": "Tu-We 08:30-12:30,14:00-18:30; Th 08:30-12:30; Fr 08:00-18:30; Sa 08:00-14:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Konrad-Adenauer-Straße 54",
+      "postcode": "46535",
+      "city": "Dinslaken",
+      "formatted": "Konrad-Adenauer-Straße 54, 46535 Dinslaken"
+    },
+    "contacts": {
+      "website": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=19",
+      "phone": "+49 2064 52037"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Eier, Erdbeeren, Frischmilch, Gänse, Honig, Kartoffeln, Maronen, Milch, Milchprodukte, Obst, Spargel, Walnüsse",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9272301368"
+  },
+  {
     "id": "osm-node-9233176571",
     "name": "Martin Wache",
     "name_is_fallback": false,
@@ -276,25 +272,23 @@
     "products_l2": [
       "milk",
       "eggs",
-      "dairy_general",
       "sausages",
       "potatoes",
       "asparagus",
       "strawberries",
       "berries",
-      "beer"
+      "juice"
     ],
     "products_confirmed": [],
     "products_inferred": [
       "milk",
       "eggs",
-      "dairy_general",
       "sausages",
       "potatoes",
       "asparagus",
       "strawberries",
       "berries",
-      "beer"
+      "juice"
     ],
     "hours": {
       "shop": "Mo-Fr 08:30-18:30; Sa 08:30-15:30",
@@ -350,8 +344,7 @@
     "is_vending": false,
     "products_l1": [
       "dairy_eggs",
-      "produce",
-      "drinks"
+      "produce"
     ],
     "products_l2": [
       "eggs",
@@ -360,8 +353,7 @@
       "berries",
       "apples",
       "vegetables",
-      "fruit",
-      "beer"
+      "fruit"
     ],
     "products_confirmed": [],
     "products_inferred": [
@@ -371,8 +363,7 @@
       "berries",
       "apples",
       "vegetables",
-      "fruit",
-      "beer"
+      "fruit"
     ],
     "hours": {
       "shop": "Mo-Sa 08:00-19:00; Su 08:00-14:00",
@@ -412,91 +403,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5615854329"
-  },
-  {
-    "id": "osm-node-6041843809",
-    "name": "Heseper Landbude",
-    "name_is_fallback": false,
-    "lat": 52.419837,
-    "lon": 7.112968,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "bakery",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "ice_cream",
-      "sausages",
-      "meat_general",
-      "potatoes",
-      "bread",
-      "honey",
-      "pasta"
-    ],
-    "products_confirmed": [
-      "milk",
-      "eggs",
-      "ice_cream",
-      "sausages",
-      "meat_general",
-      "potatoes",
-      "bread",
-      "honey",
-      "pasta"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Dorfkrugstraße 20",
-      "postcode": "48531",
-      "city": "Nordhorn",
-      "formatted": "Dorfkrugstraße 20, 48531 Nordhorn"
-    },
-    "contacts": {
-      "website": "http://heseper-landbude.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6041843809"
   },
   {
     "id": "osm-node-9233224130",
@@ -595,7 +501,6 @@
     "products_l2": [
       "milk",
       "sausages",
-      "meat_general",
       "potatoes",
       "vegetables",
       "flour"
@@ -604,7 +509,6 @@
     "products_inferred": [
       "milk",
       "sausages",
-      "meat_general",
       "potatoes",
       "vegetables",
       "flour"
@@ -647,524 +551,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9233272990"
-  },
-  {
-    "id": "osm-node-9374615818",
-    "name": "Gamerschlagshof",
-    "name_is_fallback": false,
-    "lat": 51.633085,
-    "lon": 6.43106,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "beef",
-      "pork",
-      "game",
-      "bbq_meat",
-      "honey",
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "beef",
-      "pork",
-      "game",
-      "bbq_meat",
-      "honey",
-      "wine"
-    ],
-    "hours": {
-      "shop": "\"nach Vereinbarung\"",
-      "self_service": null,
-      "raw": "\"nach Vereinbarung\""
-    },
-    "payments": [],
-    "address": {
-      "street": "Grenzdyck 3",
-      "postcode": "46509",
-      "city": "Xanten",
-      "formatted": "Grenzdyck 3, 46509 Xanten"
-    },
-    "contacts": {
-      "website": "https://www.gamerschlagshof.de",
-      "phone": "+49 173 8859815"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Honig, Holundersirup aus ungespritzten Pflanzen, Schweinekoteletts von Bunten Bentheimern, Steaks vom Scottish Highland Rind u.v.m.",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9374615818"
-  },
-  {
-    "id": "osm-node-691214613",
-    "name": "Hofladen Bellingröhr",
-    "name_is_fallback": false,
-    "lat": 51.562178,
-    "lon": 6.711639,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes",
-      "asparagus",
-      "strawberries",
-      "berries",
-      "vegetables",
-      "fruit",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "potatoes",
-      "asparagus",
-      "strawberries",
-      "berries",
-      "vegetables",
-      "fruit",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Rotbachstraße 40",
-      "postcode": "46535",
-      "city": "Dinslaken",
-      "formatted": "Rotbachstraße 40, 46535 Dinslaken"
-    },
-    "contacts": {
-      "website": "https://www.bellingröhr.de",
-      "phone": "+49 2064 472234"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Obst und Gemüse, frische Eier und Kartoffeln. Saisonal Erdbeeren und Spargel",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/691214613"
-  },
-  {
-    "id": "osm-node-4609615638",
-    "name": "Hofladen Bauer Graaf",
-    "name_is_fallback": false,
-    "lat": 51.685641,
-    "lon": 6.854592,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "bakery",
-      "drinks"
-    ],
-    "products_l2": [
-      "eggs",
-      "vegetables",
-      "pastry",
-      "wine",
-      "spirits"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "vegetables",
-      "pastry",
-      "wine",
-      "spirits"
-    ],
-    "hours": {
-      "shop": "Th,Fr 09:00-13:00,14:30-18:00; Sa 09:00-13:00",
-      "self_service": null,
-      "raw": "Th,Fr 09:00-13:00,14:30-18:00; Sa 09:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Weseler Straße 37",
-      "postcode": "46514",
-      "city": "Schermbeck",
-      "formatted": "Weseler Straße 37, 46514 Schermbeck"
-    },
-    "contacts": {
-      "website": "https://www.bauer-graaf.de",
-      "phone": "+49 2853 4226"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Eingeweckte Hausmachergurken, Rote Bete, Gemüsemix und Silberzwiebeln auf süß-sauer Art nach einem alten Rezept der Familie, eingeweckte Kuchen im Glas. Eierlikör, Marmor- und im Winter der Rotweinkuchen",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4609615638"
-  },
-  {
-    "id": "osm-node-9272075981",
-    "name": "Kaldewey",
-    "name_is_fallback": false,
-    "lat": 51.626501,
-    "lon": 6.774358,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "beef",
-      "pork",
-      "meat_general",
-      "potatoes",
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "beef",
-      "pork",
-      "meat_general",
-      "potatoes",
-      "wine"
-    ],
-    "hours": {
-      "shop": "Mo-Fr 08:30-12:00,14:00-18:00; Sa 08:30-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 08:30-12:00,14:00-18:00; Sa 08:30-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Wilhelmstraße 62",
-      "postcode": "46569",
-      "city": "Hünxe",
-      "formatted": "Wilhelmstraße 62, 46569 Hünxe"
-    },
-    "contacts": {
-      "website": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=46",
-      "phone": "+49 2858 2334"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Kartoffeln (Annabel, Belana), Rindfleisch ab 1/8 truhenfertig, Schweinehälften",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9272075981"
-  },
-  {
-    "id": "osm-node-9272090554",
-    "name": "Horstmannshof",
-    "name_is_fallback": false,
-    "lat": 51.642137,
-    "lon": 6.786878,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "drinks"
-    ],
-    "products_l2": [
-      "eggs",
-      "beef",
-      "pork",
-      "meat_general",
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "beef",
-      "pork",
-      "meat_general",
-      "wine"
-    ],
-    "hours": {
-      "shop": "\"nach Vereinbarung\"",
-      "self_service": null,
-      "raw": "\"nach Vereinbarung\""
-    },
-    "payments": [],
-    "address": {
-      "street": "Hardtbergweg 9a",
-      "postcode": "46569",
-      "city": "Hünxe",
-      "formatted": "Hardtbergweg 9a, 46569 Hünxe"
-    },
-    "contacts": {
-      "website": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=45",
-      "phone": "+49 2858 2379"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Eier, Rind- und Schweinefleisch",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9272090554"
-  },
-  {
-    "id": "osm-way-297483276",
-    "name": "Tinthof",
-    "name_is_fallback": false,
-    "lat": 51.611354,
-    "lon": 6.614216,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "eggs",
-      "cheese",
-      "beef",
-      "poultry",
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "cheese",
-      "beef",
-      "poultry",
-      "meat_general"
-    ],
-    "hours": {
-      "shop": "We 17:00-19:00; Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "We 17:00-19:00; Sa 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Weseler Straße 7",
-      "postcode": "46562",
-      "city": "Voerde (Niederrhein)",
-      "formatted": "Weseler Straße 7, 46562 Voerde (Niederrhein)"
-    },
-    "contacts": {
-      "website": "https://tinthof.de",
-      "phone": "+49 2855 3084893"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "eigene Käseherstellung, Eier, Hühner und Hähne, hochwertiges Rindfleisch",
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/297483276"
-  },
-  {
-    "id": "osm-way-1224973292",
-    "name": "Warenautomat",
-    "name_is_fallback": false,
-    "lat": 52.209384,
-    "lon": 7.375537,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "eggs",
-      "pork",
-      "meat_general",
-      "pasta",
-      "wine",
-      "spirits"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "pork",
-      "meat_general",
-      "pasta",
-      "wine",
-      "spirits"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Dorfbauerschaft 4",
-      "postcode": "48485",
-      "city": "Neuenkirchen",
-      "formatted": "Dorfbauerschaft 4, 48485 Neuenkirchen"
-    },
-    "contacts": {
-      "website": "https://hof-fiefhaus.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Tiefgekühltes Fleisch von unseren Bentheimer Landschweinen, frische Freilandeier, Eierlikör, Eiernudeln, Saisonware (siehe Website)",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1224973292"
   },
   {
     "id": "osm-node-14451749726",
@@ -1234,6 +620,81 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14451749726"
+  },
+  {
+    "id": "osm-node-691214613",
+    "name": "Hofladen Bellingröhr",
+    "name_is_fallback": false,
+    "lat": 51.562178,
+    "lon": 6.711639,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "produce"
+    ],
+    "products_l2": [
+      "eggs",
+      "potatoes",
+      "asparagus",
+      "strawberries",
+      "berries",
+      "vegetables",
+      "fruit"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "potatoes",
+      "asparagus",
+      "strawberries",
+      "berries",
+      "vegetables",
+      "fruit"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Rotbachstraße 40",
+      "postcode": "46535",
+      "city": "Dinslaken",
+      "formatted": "Rotbachstraße 40, 46535 Dinslaken"
+    },
+    "contacts": {
+      "website": "https://www.bellingröhr.de",
+      "phone": "+49 2064 472234"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Obst und Gemüse, frische Eier und Kartoffeln. Saisonal Erdbeeren und Spargel",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/691214613"
   },
   {
     "id": "osm-node-9373862606",
@@ -1309,6 +770,86 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9373862606"
+  },
+  {
+    "id": "osm-node-6041843809",
+    "name": "Heseper Landbude",
+    "name_is_fallback": false,
+    "lat": 52.419837,
+    "lon": 7.112968,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "ice_cream",
+      "sausages",
+      "potatoes",
+      "honey",
+      "pasta"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "ice_cream",
+      "sausages",
+      "potatoes",
+      "honey",
+      "pasta"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": "Dorfkrugstraße 20",
+      "postcode": "48531",
+      "city": "Nordhorn",
+      "formatted": "Dorfkrugstraße 20, 48531 Nordhorn"
+    },
+    "contacts": {
+      "website": "http://heseper-landbude.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6041843809"
   },
   {
     "id": "osm-way-243498815",
@@ -1601,11 +1142,11 @@
     "osm_url": "https://www.openstreetmap.org/way/1347329905"
   },
   {
-    "id": "osm-node-9356558265",
-    "name": "Biolandhof Bonhoff",
+    "id": "osm-node-4609615638",
+    "name": "Hofladen Bauer Graaf",
     "name_is_fallback": false,
-    "lat": 51.720132,
-    "lon": 6.746075,
+    "lat": 51.685641,
+    "lon": 6.854592,
     "region_id": "de-nrw-muensterland",
     "country": "DE",
     "categories": [
@@ -1614,43 +1155,44 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "dairy_eggs",
-      "meat"
+      "produce",
+      "bakery",
+      "drinks"
     ],
     "products_l2": [
-      "eggs",
-      "beef",
-      "meat_general"
+      "vegetables",
+      "pastry",
+      "spirits"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "eggs",
-      "beef",
-      "meat_general"
+      "vegetables",
+      "pastry",
+      "spirits"
     ],
     "hours": {
-      "shop": "\"nach Vereinbarung\"",
+      "shop": "Th,Fr 09:00-13:00,14:30-18:00; Sa 09:00-13:00",
       "self_service": null,
-      "raw": "\"nach Vereinbarung\""
+      "raw": "Th,Fr 09:00-13:00,14:30-18:00; Sa 09:00-13:00"
     },
     "payments": [],
     "address": {
-      "street": "Marienthaler Straße 31",
+      "street": "Weseler Straße 37",
       "postcode": "46514",
       "city": "Schermbeck",
-      "formatted": "Marienthaler Straße 31, 46514 Schermbeck"
+      "formatted": "Weseler Straße 37, 46514 Schermbeck"
     },
     "contacts": {
-      "website": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=73",
-      "phone": "+49 2856 901086"
+      "website": "https://www.bauer-graaf.de",
+      "phone": "+49 2853 4226"
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": "Bioland-Eier, Rinder, Bioland-Rindfleisch, Mutterkuhhaltung gemäß Bioland",
-    "organic": true,
+    "notes": "Eingeweckte Hausmachergurken, Rote Bete, Gemüsemix und Silberzwiebeln auf süß-sauer Art nach einem alten Rezept der Familie, eingeweckte Kuchen im Glas. Eierlikör, Marmor- und im Winter der Rotweinkuchen",
+    "organic": false,
     "seasonal": false,
     "self_service": false,
     "own_production": false,
@@ -1665,7 +1207,141 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9356558265"
+    "osm_url": "https://www.openstreetmap.org/node/4609615638"
+  },
+  {
+    "id": "osm-node-9272090554",
+    "name": "Horstmannshof",
+    "name_is_fallback": false,
+    "lat": 51.642137,
+    "lon": 6.786878,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "eggs",
+      "beef",
+      "pork"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "beef",
+      "pork"
+    ],
+    "hours": {
+      "shop": "\"nach Vereinbarung\"",
+      "self_service": null,
+      "raw": "\"nach Vereinbarung\""
+    },
+    "payments": [],
+    "address": {
+      "street": "Hardtbergweg 9a",
+      "postcode": "46569",
+      "city": "Hünxe",
+      "formatted": "Hardtbergweg 9a, 46569 Hünxe"
+    },
+    "contacts": {
+      "website": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=45",
+      "phone": "+49 2858 2379"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Eier, Rind- und Schweinefleisch",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9272090554"
+  },
+  {
+    "id": "osm-node-9374615818",
+    "name": "Gamerschlagshof",
+    "name_is_fallback": false,
+    "lat": 51.633085,
+    "lon": 6.43106,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "meat",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "beef",
+      "bbq_meat",
+      "honey"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "beef",
+      "bbq_meat",
+      "honey"
+    ],
+    "hours": {
+      "shop": "\"nach Vereinbarung\"",
+      "self_service": null,
+      "raw": "\"nach Vereinbarung\""
+    },
+    "payments": [],
+    "address": {
+      "street": "Grenzdyck 3",
+      "postcode": "46509",
+      "city": "Xanten",
+      "formatted": "Grenzdyck 3, 46509 Xanten"
+    },
+    "contacts": {
+      "website": "https://www.gamerschlagshof.de",
+      "phone": "+49 173 8859815"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Honig, Holundersirup aus ungespritzten Pflanzen, Schweinekoteletts von Bunten Bentheimern, Steaks vom Scottish Highland Rind u.v.m.",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9374615818"
   },
   {
     "id": "osm-node-9497338217",
@@ -1735,6 +1411,73 @@
     "osm_url": "https://www.openstreetmap.org/node/9497338217"
   },
   {
+    "id": "osm-way-297483276",
+    "name": "Tinthof",
+    "name_is_fallback": false,
+    "lat": 51.611354,
+    "lon": 6.614216,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "eggs",
+      "beef",
+      "poultry"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "beef",
+      "poultry"
+    ],
+    "hours": {
+      "shop": "We 17:00-19:00; Sa 09:00-12:00",
+      "self_service": null,
+      "raw": "We 17:00-19:00; Sa 09:00-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Weseler Straße 7",
+      "postcode": "46562",
+      "city": "Voerde (Niederrhein)",
+      "formatted": "Weseler Straße 7, 46562 Voerde (Niederrhein)"
+    },
+    "contacts": {
+      "website": "https://tinthof.de",
+      "phone": "+49 2855 3084893"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "eigene Käseherstellung, Eier, Hühner und Hähne, hochwertiges Rindfleisch",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/297483276"
+  },
+  {
     "id": "osm-way-1108473211",
     "name": "Milchhof Billmann",
     "name_is_fallback": false,
@@ -1799,6 +1542,80 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/1108473211"
+  },
+  {
+    "id": "osm-way-1224973292",
+    "name": "Warenautomat",
+    "name_is_fallback": false,
+    "lat": 52.209384,
+    "lon": 7.375537,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "honey_pantry",
+      "drinks"
+    ],
+    "products_l2": [
+      "eggs",
+      "pork",
+      "pasta",
+      "spirits"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "pork",
+      "pasta",
+      "spirits"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Dorfbauerschaft 4",
+      "postcode": "48485",
+      "city": "Neuenkirchen",
+      "formatted": "Dorfbauerschaft 4, 48485 Neuenkirchen"
+    },
+    "contacts": {
+      "website": "https://hof-fiefhaus.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Tiefgekühltes Fleisch von unseren Bentheimer Landschweinen, frische Freilandeier, Eierlikör, Eiernudeln, Saisonware (siehe Website)",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/1224973292"
   },
   {
     "id": "osm-node-8835637478",
@@ -1874,71 +1691,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8835637478"
-  },
-  {
-    "id": "osm-node-12090005310",
-    "name": "Gahmener Hof",
-    "name_is_fallback": false,
-    "lat": 51.599532,
-    "lon": 7.515405,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": "We 14:00-17:00; Th 09:00-19:00; Fr 09:00-17:00; Sa 09:00-14:00",
-      "self_service": null,
-      "raw": "We 14:00-17:00; Th 09:00-19:00; Fr 09:00-17:00; Sa 09:00-14:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Gahmener Kamp 105",
-      "postcode": "44532",
-      "city": "Lünen",
-      "formatted": "Gahmener Kamp 105, 44532 Lünen"
-    },
-    "contacts": {
-      "website": "https://gahmener-hof.de/",
-      "phone": "+49 2306 2 43 57"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "In dem gemütlichen Ambiente des Hofladens können Sie sich in Ruhe umschauen, um über Ihre Einkäufe zu entscheiden.",
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12090005310"
   },
   {
     "id": "osm-node-14270748583",
@@ -2071,85 +1823,6 @@
     "osm_url": "https://www.openstreetmap.org/node/734730597"
   },
   {
-    "id": "osm-node-7083033849",
-    "name": "Regiobox Linderskamp's Hof",
-    "name_is_fallback": false,
-    "lat": 52.178121,
-    "lon": 7.611294,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "ice_cream",
-      "sausages",
-      "meat_general",
-      "potatoes",
-      "fruit"
-    ],
-    "products_confirmed": [
-      "milk",
-      "eggs",
-      "ice_cream",
-      "sausages",
-      "meat_general",
-      "potatoes",
-      "fruit"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "mobile"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.linderskamp.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7083033849"
-  },
-  {
     "id": "osm-node-9074796103",
     "name": "Hof Stenkamp",
     "name_is_fallback": false,
@@ -2219,11 +1892,11 @@
     "osm_url": "https://www.openstreetmap.org/node/9074796103"
   },
   {
-    "id": "osm-node-9272080806",
-    "name": "Heesenhof",
+    "id": "osm-node-9272075981",
+    "name": "Kaldewey",
     "name_is_fallback": false,
-    "lat": 51.643434,
-    "lon": 6.734344,
+    "lat": 51.626501,
+    "lon": 6.774358,
     "region_id": "de-nrw-muensterland",
     "country": "DE",
     "categories": [
@@ -2233,39 +1906,39 @@
     "is_vending": false,
     "products_l1": [
       "meat",
-      "bakery"
+      "produce"
     ],
     "products_l2": [
       "beef",
-      "pastry"
+      "potatoes"
     ],
     "products_confirmed": [],
     "products_inferred": [
       "beef",
-      "pastry"
+      "potatoes"
     ],
     "hours": {
-      "shop": "\"vorher anrufen\"",
+      "shop": "Mo-Fr 08:30-12:00,14:00-18:00; Sa 08:30-12:00",
       "self_service": null,
-      "raw": "\"vorher anrufen\""
+      "raw": "Mo-Fr 08:30-12:00,14:00-18:00; Sa 08:30-12:00"
     },
     "payments": [],
     "address": {
-      "street": "Weseler Straße 102",
+      "street": "Wilhelmstraße 62",
       "postcode": "46569",
       "city": "Hünxe",
-      "formatted": "Weseler Straße 102, 46569 Hünxe"
+      "formatted": "Wilhelmstraße 62, 46569 Hünxe"
     },
     "contacts": {
-      "website": "http://www.einfach-anne.de/",
-      "phone": "+49 2858 577"
+      "website": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=46",
+      "phone": "+49 2858 2334"
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": "Rindflleich und ganze Torten",
+    "notes": "Kartoffeln (Annabel, Belana), Rindfleisch ab 1/8 truhenfertig, Schweinehälften",
     "organic": false,
     "seasonal": false,
     "self_service": false,
@@ -2281,7 +1954,72 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9272080806"
+    "osm_url": "https://www.openstreetmap.org/node/9272075981"
+  },
+  {
+    "id": "osm-node-9356558265",
+    "name": "Biolandhof Bonhoff",
+    "name_is_fallback": false,
+    "lat": 51.720132,
+    "lon": 6.746075,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "eggs",
+      "beef"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "beef"
+    ],
+    "hours": {
+      "shop": "\"nach Vereinbarung\"",
+      "self_service": null,
+      "raw": "\"nach Vereinbarung\""
+    },
+    "payments": [],
+    "address": {
+      "street": "Marienthaler Straße 31",
+      "postcode": "46514",
+      "city": "Schermbeck",
+      "formatted": "Marienthaler Straße 31, 46514 Schermbeck"
+    },
+    "contacts": {
+      "website": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=73",
+      "phone": "+49 2856 901086"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Bioland-Eier, Rinder, Bioland-Rindfleisch, Mutterkuhhaltung gemäß Bioland",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9356558265"
   },
   {
     "id": "osm-node-9374548781",
@@ -2668,6 +2406,65 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9568889770"
+  },
+  {
+    "id": "osm-node-12090005310",
+    "name": "Gahmener Hof",
+    "name_is_fallback": false,
+    "lat": 51.599532,
+    "lon": 7.515405,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "We 14:00-17:00; Th 09:00-19:00; Fr 09:00-17:00; Sa 09:00-14:00",
+      "self_service": null,
+      "raw": "We 14:00-17:00; Th 09:00-19:00; Fr 09:00-17:00; Sa 09:00-14:00"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": "Gahmener Kamp 105",
+      "postcode": "44532",
+      "city": "Lünen",
+      "formatted": "Gahmener Kamp 105, 44532 Lünen"
+    },
+    "contacts": {
+      "website": "https://gahmener-hof.de/",
+      "phone": "+49 2306 2 43 57"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "In dem gemütlichen Ambiente des Hofladens können Sie sich in Ruhe umschauen, um über Ihre Einkäufe zu entscheiden.",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12090005310"
   },
   {
     "id": "osm-node-369550033",
@@ -3477,6 +3274,68 @@
     "osm_url": "https://www.openstreetmap.org/node/9271461779"
   },
   {
+    "id": "osm-node-9272080806",
+    "name": "Heesenhof",
+    "name_is_fallback": false,
+    "lat": 51.643434,
+    "lon": 6.734344,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "bakery"
+    ],
+    "products_l2": [
+      "pastry"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "pastry"
+    ],
+    "hours": {
+      "shop": "\"vorher anrufen\"",
+      "self_service": null,
+      "raw": "\"vorher anrufen\""
+    },
+    "payments": [],
+    "address": {
+      "street": "Weseler Straße 102",
+      "postcode": "46569",
+      "city": "Hünxe",
+      "formatted": "Weseler Straße 102, 46569 Hünxe"
+    },
+    "contacts": {
+      "website": "http://www.einfach-anne.de/",
+      "phone": "+49 2858 577"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Rindflleich und ganze Torten",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9272080806"
+  },
+  {
     "id": "osm-node-9356603708",
     "name": "Imkerei Unterberg",
     "name_is_fallback": false,
@@ -4033,68 +3892,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/205892127"
-  },
-  {
-    "id": "osm-way-285571663",
-    "name": "Obstkelterei van Nahmen",
-    "name_is_fallback": false,
-    "lat": 51.728727,
-    "lon": 6.586728,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Mo-Fr 09:00-18:00; Sa 09:00-13:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-18:00; Sa 09:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Diersfordter Straße 27",
-      "postcode": "46499",
-      "city": "Hamminkeln",
-      "formatted": "Diersfordter Straße 27, 46499 Hamminkeln"
-    },
-    "contacts": {
-      "website": "https://www.vannahmen.de/",
-      "phone": "+49 2852 96099 0"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/285571663"
   },
   {
     "id": "osm-way-409313155",
@@ -5653,6 +5450,81 @@
     "osm_url": "https://www.openstreetmap.org/node/6875146180"
   },
   {
+    "id": "osm-node-7083033849",
+    "name": "Regiobox Linderskamp's Hof",
+    "name_is_fallback": false,
+    "lat": 52.178121,
+    "lon": 7.611294,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "ice_cream",
+      "sausages",
+      "potatoes"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "ice_cream",
+      "sausages",
+      "potatoes"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "mobile"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.linderskamp.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7083033849"
+  },
+  {
     "id": "osm-node-7145707957",
     "name": "Wulhorst",
     "name_is_fallback": false,
@@ -6267,81 +6139,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9397565921"
-  },
-  {
-    "id": "osm-node-9675329332",
-    "name": "Автомат • Land Allerlei",
-    "name_is_fallback": true,
-    "lat": 52.22053,
-    "lon": 7.750039,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "drinks"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "bbq_meat",
-      "meat_general",
-      "beer"
-    ],
-    "products_confirmed": [
-      "milk",
-      "eggs",
-      "bbq_meat",
-      "meat_general",
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.landallerlei.de/landomat.html",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9675329332"
   },
   {
     "id": "osm-node-10121392311",
@@ -7084,6 +6881,62 @@
     "osm_url": "https://www.openstreetmap.org/way/285494748"
   },
   {
+    "id": "osm-way-285571663",
+    "name": "Obstkelterei van Nahmen",
+    "name_is_fallback": false,
+    "lat": 51.728727,
+    "lon": 6.586728,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Fr 09:00-18:00; Sa 09:00-13:00",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-18:00; Sa 09:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Diersfordter Straße 27",
+      "postcode": "46499",
+      "city": "Hamminkeln",
+      "formatted": "Diersfordter Straße 27, 46499 Hamminkeln"
+    },
+    "contacts": {
+      "website": "https://www.vannahmen.de/",
+      "phone": "+49 2852 96099 0"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/285571663"
+  },
+  {
     "id": "osm-way-452754163",
     "name": "Hof Schäfer",
     "name_is_fallback": false,
@@ -7639,81 +7492,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9233235316"
   },
   {
-    "id": "osm-node-9874014636",
-    "name": "Bio SB Hütte",
-    "name_is_fallback": false,
-    "lat": 51.936234,
-    "lon": 8.250826,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "meat_general",
-      "potatoes",
-      "fruit",
-      "honey"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "meat_general",
-      "potatoes",
-      "fruit",
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.bio-vom-bauern.de/sb-h%C3%BCtte/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Selbstbedienungshütte als Hofladen (Kartoffeln, Eier, Honig, Obst, Fleisch auf Bestellung)",
-    "organic": true,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9874014636"
-  },
-  {
     "id": "osm-node-11076412780",
     "name": "Hof Brambrink",
     "name_is_fallback": false,
@@ -7957,6 +7735,79 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7758316057"
+  },
+  {
+    "id": "osm-node-9675329332",
+    "name": "Автомат • Land Allerlei",
+    "name_is_fallback": true,
+    "lat": 52.22053,
+    "lon": 7.750039,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "drinks"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "bbq_meat",
+      "beer"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "bbq_meat",
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.landallerlei.de/landomat.html",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9675329332"
   },
   {
     "id": "osm-node-9739304026",
@@ -8462,163 +8313,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13289336036"
-  },
-  {
-    "id": "osm-node-13614555857",
-    "name": "Автомат • Hof Lönink",
-    "name_is_fallback": true,
-    "lat": 52.464067,
-    "lon": 7.05544,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "bakery",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "ice_cream",
-      "sausages",
-      "meat_general",
-      "potatoes",
-      "bread",
-      "pasta"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "ice_cream",
-      "sausages",
-      "meat_general",
-      "potatoes",
-      "bread",
-      "pasta"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13614555857"
-  },
-  {
-    "id": "osm-node-14196768464",
-    "name": "Автомат • Hof Rahmann",
-    "name_is_fallback": true,
-    "lat": 51.933067,
-    "lon": 7.195432,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "eggs",
-      "sausages",
-      "berries",
-      "jam",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "sausages",
-      "berries",
-      "jam",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Produkte wie Würstchen, Marmeladen, Eier, Himbeeren und sonstige Lebensmittel",
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14196768464"
   },
   {
     "id": "osm-way-1168784676",
@@ -10907,72 +10601,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10939547651"
   },
   {
-    "id": "osm-node-11980663598",
-    "name": "Автомат • Hof Homann-Niehoff",
-    "name_is_fallback": true,
-    "lat": 51.922688,
-    "lon": 7.688319,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "dairy_general"
-    ],
-    "products_confirmed": [
-      "milk",
-      "eggs",
-      "dairy_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": "Homannstraße 37",
-      "postcode": "48167",
-      "city": "Münster",
-      "formatted": "Homannstraße 37, 48167 Münster"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11980663598"
-  },
-  {
     "id": "osm-node-6609115472",
     "name": "Lippstädter Brauerei Thombansen",
     "name_is_fallback": false,
@@ -11225,66 +10853,77 @@
     "osm_url": "https://www.openstreetmap.org/node/9468425217"
   },
   {
-    "id": "osm-node-12681520621",
-    "name": "Bio-Bauernmarkt Hoffmeier",
-    "name_is_fallback": false,
-    "lat": 52.025954,
-    "lon": 8.238174,
+    "id": "osm-node-14196768464",
+    "name": "Автомат • Hof Rahmann",
+    "name_is_fallback": true,
+    "lat": 51.933067,
+    "lon": 7.195432,
     "region_id": "de-nrw-muensterland",
     "country": "DE",
     "categories": [
-      "farm_shop"
+      "vending_247"
     ],
-    "is_24_7": false,
-    "is_vending": false,
+    "is_24_7": true,
+    "is_vending": true,
     "products_l1": [
-      "dairy_eggs"
+      "dairy_eggs",
+      "meat",
+      "produce",
+      "honey_pantry"
     ],
     "products_l2": [
-      "eggs"
+      "eggs",
+      "sausages",
+      "berries",
+      "jam"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "eggs"
+      "eggs",
+      "sausages",
+      "berries",
+      "jam"
     ],
     "hours": {
-      "shop": "Mo-Fr 09:00-18:00; Sa 07:30-14:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-18:00; Sa 07:30-14:00"
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
     },
-    "payments": [],
+    "payments": [
+      "cash"
+    ],
     "address": {
-      "street": "Oesterweger Straße 52",
-      "postcode": "33775",
-      "city": "Versmold",
-      "formatted": "Oesterweger Straße 52, 33775 Versmold"
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
     },
     "contacts": {
       "website": null,
-      "phone": "+49 5423 2158"
+      "phone": null
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": null,
-    "organic": true,
+    "notes": "Produkte wie Würstchen, Marmeladen, Eier, Himbeeren und sonstige Lebensmittel",
+    "organic": false,
     "seasonal": false,
-    "self_service": false,
+    "self_service": true,
     "own_production": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 85,
-      "has_address": true,
+      "score": 35,
+      "has_address": false,
       "has_hours": true,
-      "has_contact": true,
+      "has_contact": false,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12681520621"
+    "osm_url": "https://www.openstreetmap.org/node/14196768464"
   },
   {
     "id": "osm-node-14397141505",
@@ -11822,6 +11461,82 @@
     "osm_url": "https://www.openstreetmap.org/node/9731978863"
   },
   {
+    "id": "osm-node-9874014636",
+    "name": "Bio SB Hütte",
+    "name_is_fallback": false,
+    "lat": 51.936234,
+    "lon": 8.250826,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "produce",
+      "honey_pantry",
+      "meat"
+    ],
+    "products_l2": [
+      "eggs",
+      "potatoes",
+      "honey",
+      "meat_general",
+      "fruit"
+    ],
+    "products_confirmed": [
+      "eggs",
+      "potatoes",
+      "honey"
+    ],
+    "products_inferred": [
+      "meat_general",
+      "fruit"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.bio-vom-bauern.de/sb-h%C3%BCtte/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Selbstbedienungshütte als Hofladen (Kartoffeln, Eier, Honig, Obst, Fleisch auf Bestellung)",
+    "organic": true,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9874014636"
+  },
+  {
     "id": "osm-node-10042826210",
     "name": "Lehrimkerstand",
     "name_is_fallback": false,
@@ -12004,71 +11719,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10655473173"
   },
   {
-    "id": "osm-node-11895154146",
-    "name": "Obsthof Korn",
-    "name_is_fallback": false,
-    "lat": 51.594728,
-    "lon": 7.997712,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "fruit",
-      "spirits"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit",
-      "spirits"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.obsthof-korn.de/",
-      "phone": "+49 2384 3826"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11895154146"
-  },
-  {
     "id": "osm-way-67175819",
     "name": "Bauernstube Hof Niermann",
     "name_is_fallback": false,
@@ -12235,6 +11885,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/283214759"
+  },
+  {
+    "id": "osm-node-11980663598",
+    "name": "Автомат • Hof Homann-Niehoff",
+    "name_is_fallback": true,
+    "lat": 51.922688,
+    "lon": 7.688319,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": "Homannstraße 37",
+      "postcode": "48167",
+      "city": "Münster",
+      "formatted": "Homannstraße 37, 48167 Münster"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11980663598"
   },
   {
     "id": "osm-way-877965803",
@@ -13012,6 +12726,62 @@
     "osm_url": "https://www.openstreetmap.org/node/11309769190"
   },
   {
+    "id": "osm-node-12681520621",
+    "name": "Bio-Bauernmarkt Hoffmeier",
+    "name_is_fallback": false,
+    "lat": 52.025954,
+    "lon": 8.238174,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Fr 09:00-18:00; Sa 07:30-14:00",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-18:00; Sa 07:30-14:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Oesterweger Straße 52",
+      "postcode": "33775",
+      "city": "Versmold",
+      "formatted": "Oesterweger Straße 52, 33775 Versmold"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 5423 2158"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12681520621"
+  },
+  {
     "id": "osm-node-13159644359",
     "name": "Hofladen Hoppe",
     "name_is_fallback": false,
@@ -13068,11 +12838,11 @@
     "osm_url": "https://www.openstreetmap.org/node/13159644359"
   },
   {
-    "id": "osm-node-13614549686",
-    "name": "Автомат • Kaamps",
+    "id": "osm-node-13614555857",
+    "name": "Автомат • Hof Lönink",
     "name_is_fallback": true,
-    "lat": 52.486846,
-    "lon": 7.117317,
+    "lat": 52.464067,
+    "lon": 7.05544,
     "region_id": "de-nrw-muensterland",
     "country": "DE",
     "categories": [
@@ -13083,21 +12853,22 @@
     "products_l1": [
       "dairy_eggs",
       "meat",
-      "bakery"
+      "produce",
+      "honey_pantry"
     ],
     "products_l2": [
       "eggs",
       "ice_cream",
       "sausages",
-      "bread",
-      "pastry"
+      "potatoes",
+      "pasta"
     ],
     "products_confirmed": [
       "eggs",
       "ice_cream",
       "sausages",
-      "bread",
-      "pastry"
+      "potatoes",
+      "pasta"
     ],
     "products_inferred": [],
     "hours": {
@@ -13140,7 +12911,7 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13614549686"
+    "osm_url": "https://www.openstreetmap.org/node/13614555857"
   },
   {
     "id": "osm-way-50661676",
@@ -13576,15 +13347,12 @@
       "honey_pantry"
     ],
     "products_l2": [
-      "honey",
-      "preserves"
+      "honey"
     ],
     "products_confirmed": [
       "honey"
     ],
-    "products_inferred": [
-      "preserves"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -15009,21 +14777,17 @@
     ],
     "products_l2": [
       "eggs",
-      "cheese",
       "poultry",
       "sausages",
-      "bbq_meat",
-      "meat_general"
+      "bbq_meat"
     ],
     "products_confirmed": [
       "eggs"
     ],
     "products_inferred": [
-      "cheese",
       "poultry",
       "sausages",
-      "bbq_meat",
-      "meat_general"
+      "bbq_meat"
     ],
     "hours": {
       "shop": null,
@@ -15773,78 +15537,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9074740696"
   },
   {
-    "id": "osm-node-9841502220",
-    "name": "Hof Box",
-    "name_is_fallback": false,
-    "lat": 51.794122,
-    "lon": 7.616724,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "bbq_meat",
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "eggs",
-      "bbq_meat",
-      "meat_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Verkaufsautomat für regionale hergestellte Lebensmittel (Grillfleisch, Getränke, Eier, Milch, Snacks)",
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9841502220"
-  },
-  {
     "id": "osm-node-9938720967",
     "name": "Eier aus Pente",
     "name_is_fallback": false,
@@ -15859,19 +15551,15 @@
     "is_24_7": true,
     "is_vending": true,
     "products_l1": [
-      "dairy_eggs",
-      "meat"
+      "dairy_eggs"
     ],
     "products_l2": [
-      "eggs",
-      "poultry"
+      "eggs"
     ],
     "products_confirmed": [
       "eggs"
     ],
-    "products_inferred": [
-      "poultry"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": "24/7",
       "self_service": "24/7",
@@ -16098,6 +15786,79 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10748302397"
+  },
+  {
+    "id": "osm-node-13614549686",
+    "name": "Автомат • Kaamps",
+    "name_is_fallback": true,
+    "lat": 52.486846,
+    "lon": 7.117317,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "bakery"
+    ],
+    "products_l2": [
+      "eggs",
+      "ice_cream",
+      "sausages",
+      "pastry"
+    ],
+    "products_confirmed": [
+      "eggs",
+      "ice_cream",
+      "sausages",
+      "pastry"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13614549686"
   },
   {
     "id": "osm-way-170729569",
@@ -16330,73 +16091,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5839634368"
-  },
-  {
-    "id": "osm-node-6875146181",
-    "name": "Bäcker's Erdbeer -und Spargelhof",
-    "name_is_fallback": false,
-    "lat": 52.039905,
-    "lon": 7.658836,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "asparagus",
-      "strawberries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "asparagus",
-      "strawberries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "5",
-      "postcode": "48157",
-      "city": "Münster",
-      "formatted": "5, 48157 Münster"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6875146181"
   },
   {
     "id": "osm-node-8117106640",
@@ -16646,79 +16340,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9442807406"
-  },
-  {
-    "id": "osm-node-10879520636",
-    "name": "Hof Hüppe",
-    "name_is_fallback": false,
-    "lat": 51.816801,
-    "lon": 6.951185,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "sausages",
-      "meat_general",
-      "potatoes",
-      "honey"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "sausages",
-      "meat_general",
-      "potatoes",
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10879520636"
   },
   {
     "id": "osm-node-11409741148",
@@ -16975,6 +16596,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11409859386"
+  },
+  {
+    "id": "osm-node-11895154146",
+    "name": "Obsthof Korn",
+    "name_is_fallback": false,
+    "lat": 51.594728,
+    "lon": 7.997712,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.obsthof-korn.de/",
+      "phone": "+49 2384 3826"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11895154146"
   },
   {
     "id": "osm-node-14456301879",
@@ -19701,6 +19378,76 @@
     "osm_url": "https://www.openstreetmap.org/node/9807181937"
   },
   {
+    "id": "osm-node-9841502220",
+    "name": "Hof Box",
+    "name_is_fallback": false,
+    "lat": 51.794122,
+    "lon": 7.616724,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "bbq_meat"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "milk",
+      "eggs",
+      "bbq_meat"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Verkaufsautomat für regionale hergestellte Lebensmittel (Grillfleisch, Getränke, Eier, Milch, Snacks)",
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9841502220"
+  },
+  {
     "id": "osm-node-9960009367",
     "name": "Автомат • Ra.Baba",
     "name_is_fallback": true,
@@ -20457,6 +20204,70 @@
     "osm_url": "https://www.openstreetmap.org/node/4173420820"
   },
   {
+    "id": "osm-node-6875146181",
+    "name": "Bäcker's Erdbeer -und Spargelhof",
+    "name_is_fallback": false,
+    "lat": 52.039905,
+    "lon": 7.658836,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "asparagus",
+      "strawberries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "asparagus",
+      "strawberries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "5",
+      "postcode": "48157",
+      "city": "Münster",
+      "formatted": "5, 48157 Münster"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6875146181"
+  },
+  {
     "id": "osm-node-10875080487",
     "name": "Limbergs Bauernstübchen",
     "name_is_fallback": false,
@@ -20525,6 +20336,77 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10875080487"
+  },
+  {
+    "id": "osm-node-10879520636",
+    "name": "Hof Hüppe",
+    "name_is_fallback": false,
+    "lat": 51.816801,
+    "lon": 6.951185,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "eggs",
+      "sausages",
+      "potatoes",
+      "honey"
+    ],
+    "products_confirmed": [
+      "eggs",
+      "sausages",
+      "potatoes",
+      "honey"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10879520636"
   },
   {
     "id": "osm-node-14135174957",
@@ -21015,74 +20897,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7680967949"
   },
   {
-    "id": "osm-node-9577562468",
-    "name": "Автомат • Fleischerei Eylering",
-    "name_is_fallback": true,
-    "lat": 52.415961,
-    "lon": 7.071702,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "sausages",
-      "bbq_meat",
-      "meat_general"
-    ],
-    "products_confirmed": [
-      "sausages",
-      "bbq_meat",
-      "meat_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9577562468"
-  },
-  {
     "id": "osm-node-10736493454",
     "name": "Walter Hüsken",
     "name_is_fallback": true,
@@ -21506,69 +21320,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14170750601"
-  },
-  {
-    "id": "osm-way-454965099",
-    "name": "Gäwerts Melkkamer",
-    "name_is_fallback": false,
-    "lat": 52.049333,
-    "lon": 6.806178,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/454965099"
   },
   {
     "id": "osm-way-1465186019",
@@ -22820,74 +22571,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1195526353"
   },
   {
-    "id": "osm-node-5028174350",
-    "name": "Erdbeer Henter",
-    "name_is_fallback": false,
-    "lat": 51.625637,
-    "lon": 7.758026,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "poultry",
-      "strawberries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry",
-      "strawberries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5028174350"
-  },
-  {
     "id": "osm-node-6540573273",
     "name": "Der kleine Bauernladen",
     "name_is_fallback": false,
@@ -23762,72 +23445,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3900276153"
   },
   {
-    "id": "osm-node-5728570189",
-    "name": "Автомат • Kioske GmbH",
-    "name_is_fallback": true,
-    "lat": 51.861238,
-    "lon": 6.55189,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "bbq_meat",
-      "meat_general"
-    ],
-    "products_confirmed": [
-      "bbq_meat",
-      "meat_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5728570189"
-  },
-  {
     "id": "osm-node-6423174965",
     "name": "Hönnemann Spargel",
     "name_is_fallback": false,
@@ -24299,6 +23916,72 @@
     "osm_url": "https://www.openstreetmap.org/node/8915855685"
   },
   {
+    "id": "osm-node-9577562468",
+    "name": "Автомат • Fleischerei Eylering",
+    "name_is_fallback": true,
+    "lat": 52.415961,
+    "lon": 7.071702,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "sausages",
+      "bbq_meat"
+    ],
+    "products_confirmed": [
+      "sausages",
+      "bbq_meat"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9577562468"
+  },
+  {
     "id": "osm-node-11295807253",
     "name": "Feldgenuss Kleine-Dütting",
     "name_is_fallback": false,
@@ -24705,6 +24388,63 @@
     "osm_url": "https://www.openstreetmap.org/way/264623514"
   },
   {
+    "id": "osm-way-454965099",
+    "name": "Gäwerts Melkkamer",
+    "name_is_fallback": false,
+    "lat": 52.049333,
+    "lon": 6.806178,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/454965099"
+  },
+  {
     "id": "osm-way-510714400",
     "name": "Himmel und Erde",
     "name_is_fallback": false,
@@ -25081,7 +24821,6 @@
     "products_l2": [
       "eggs",
       "bbq_meat",
-      "meat_general",
       "preserves"
     ],
     "products_confirmed": [
@@ -25089,7 +24828,6 @@
     ],
     "products_inferred": [
       "bbq_meat",
-      "meat_general",
       "preserves"
     ],
     "hours": {
@@ -27223,6 +26961,70 @@
     "osm_url": "https://www.openstreetmap.org/node/4364467375"
   },
   {
+    "id": "osm-node-5728570189",
+    "name": "Автомат • Kioske GmbH",
+    "name_is_fallback": true,
+    "lat": 51.861238,
+    "lon": 6.55189,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "bbq_meat"
+    ],
+    "products_confirmed": [
+      "bbq_meat"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5728570189"
+  },
+  {
     "id": "osm-node-9365872563",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -28748,20 +28550,17 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "drinks"
+      "produce"
     ],
     "products_l2": [
       "strawberries",
-      "berries",
-      "beer"
+      "berries"
     ],
     "products_confirmed": [
       "strawberries"
     ],
     "products_inferred": [
-      "berries",
-      "beer"
+      "berries"
     ],
     "hours": {
       "shop": null,
@@ -29360,6 +29159,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4826228944"
+  },
+  {
+    "id": "osm-node-5028174350",
+    "name": "Erdbeer Henter",
+    "name_is_fallback": false,
+    "lat": 51.625637,
+    "lon": 7.758026,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "strawberries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "strawberries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5028174350"
   },
   {
     "id": "osm-node-5236672417",
@@ -33277,68 +33138,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14342092401"
   },
   {
-    "id": "osm-way-58483113",
-    "name": "Biohof Deventer",
-    "name_is_fallback": false,
-    "lat": 51.849352,
-    "lon": 7.669063,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/58483113"
-  },
-  {
     "id": "osm-way-580079199",
     "name": "Фермерская лавка • Яйца",
     "name_is_fallback": true,
@@ -36103,6 +35902,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/34468455"
+  },
+  {
+    "id": "osm-way-58483113",
+    "name": "Biohof Deventer",
+    "name_is_fallback": false,
+    "lat": 51.849352,
+    "lon": 7.669063,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/58483113"
   },
   {
     "id": "osm-way-620156013",

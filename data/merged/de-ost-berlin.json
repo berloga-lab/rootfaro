@@ -22,8 +22,6 @@
     ],
     "products_l2": [
       "milk",
-      "cheese",
-      "dairy_general",
       "vegetables",
       "fruit",
       "bread",
@@ -36,8 +34,6 @@
     "products_confirmed": [],
     "products_inferred": [
       "milk",
-      "cheese",
-      "dairy_general",
       "vegetables",
       "fruit",
       "bread",
@@ -103,8 +99,7 @@
       "dairy_eggs",
       "meat",
       "produce",
-      "bakery",
-      "drinks"
+      "bakery"
     ],
     "products_l2": [
       "milk",
@@ -112,8 +107,7 @@
       "sausages",
       "potatoes",
       "vegetables",
-      "flour",
-      "spirits"
+      "flour"
     ],
     "products_confirmed": [],
     "products_inferred": [
@@ -122,8 +116,7 @@
       "sausages",
       "potatoes",
       "vegetables",
-      "flour",
-      "spirits"
+      "flour"
     ],
     "hours": {
       "shop": "Mo-Tu,Th-Fr 09:00-13:00,15:00-18:00; Sa 09:00-13:00; We,Su,PH off",
@@ -163,82 +156,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1779810304"
-  },
-  {
-    "id": "osm-node-8044988622",
-    "name": "Der Hofladen",
-    "name_is_fallback": false,
-    "lat": 52.734112,
-    "lon": 13.666174,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "eggs",
-      "sausages",
-      "fruit",
-      "jam",
-      "preserves",
-      "spirits"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "sausages",
-      "fruit",
-      "jam",
-      "preserves",
-      "spirits"
-    ],
-    "hours": {
-      "shop": "May-Dec Tu-Fr 09:00-18:00, May-Dec Sa 08:00-18:00, May-Dec Su,PH 10:00-13:00; Jan-Apr Tu-Fr 09:00-18:00, Jan-Apr Sa 08:00-18:00",
-      "self_service": null,
-      "raw": "May-Dec Tu-Fr 09:00-18:00, May-Dec Sa 08:00-18:00, May-Dec Su,PH 10:00-13:00; Jan-Apr Tu-Fr 09:00-18:00, Jan-Apr Sa 08:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße 22",
-      "postcode": "16359",
-      "city": "Biesenthal",
-      "formatted": "Dorfstraße 22, 16359 Biesenthal"
-    },
-    "contacts": {
-      "website": "https://derhofladen.hpage.com",
-      "phone": "+49 3337 451945"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Hausgemachte Fruchtaufstriche, Gelees, Obstsäfte, Liköre, Eier, Kräuteressige, Kräuteröle, hausgemachte Wurst",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8044988622"
   },
   {
     "id": "osm-node-11463603722",
@@ -314,11 +231,11 @@
     "osm_url": "https://www.openstreetmap.org/node/11463603722"
   },
   {
-    "id": "osm-node-9901996399",
-    "name": "Obstbau Peter Meinke",
+    "id": "osm-node-8044988622",
+    "name": "Der Hofladen",
     "name_is_fallback": false,
-    "lat": 52.318126,
-    "lon": 12.735034,
+    "lat": 52.734112,
+    "lon": 13.666174,
     "region_id": "de-ost-berlin",
     "country": "DE",
     "categories": [
@@ -327,46 +244,48 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
+      "dairy_eggs",
+      "meat",
+      "honey_pantry",
       "drinks"
     ],
     "products_l2": [
-      "strawberries",
-      "berries",
-      "apples",
-      "fruit",
-      "beer"
+      "eggs",
+      "sausages",
+      "jam",
+      "preserves",
+      "spirits"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "strawberries",
-      "berries",
-      "apples",
-      "fruit",
-      "beer"
+      "eggs",
+      "sausages",
+      "jam",
+      "preserves",
+      "spirits"
     ],
     "hours": {
-      "shop": "Fr 13:00-17:00; Sa 09:00-16:00",
+      "shop": "May-Dec Tu-Fr 09:00-18:00, May-Dec Sa 08:00-18:00, May-Dec Su,PH 10:00-13:00; Jan-Apr Tu-Fr 09:00-18:00, Jan-Apr Sa 08:00-18:00",
       "self_service": null,
-      "raw": "Fr 13:00-17:00; Sa 09:00-16:00"
+      "raw": "May-Dec Tu-Fr 09:00-18:00, May-Dec Sa 08:00-18:00, May-Dec Su,PH 10:00-13:00; Jan-Apr Tu-Fr 09:00-18:00, Jan-Apr Sa 08:00-18:00"
     },
     "payments": [],
     "address": {
-      "street": "Alte Michelsdorfer Straße 7",
-      "postcode": "14797",
-      "city": "Kloster Lehnin",
-      "formatted": "Alte Michelsdorfer Straße 7, 14797 Kloster Lehnin"
+      "street": "Dorfstraße 22",
+      "postcode": "16359",
+      "city": "Biesenthal",
+      "formatted": "Dorfstraße 22, 16359 Biesenthal"
     },
     "contacts": {
-      "website": "http://www.obstanbau-meinke.de",
-      "phone": "+49 3382 700456"
+      "website": "https://derhofladen.hpage.com",
+      "phone": "+49 3337 451945"
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": "Neben den Hauptobstarten Süßkirschen, Pflaumen/Zwetschgen, Äpfel und Birnen werden auch noch Erdbeeren, Johannisbeeren (rot,weiß, schwarz), Himbeeren, Stachelbeeren und Brombeeren angebaut. Hinzu kommen noch Sauerkirschen und Pfirsiche.",
+    "notes": "Hausgemachte Fruchtaufstriche, Gelees, Obstsäfte, Liköre, Eier, Kräuteressige, Kräuteröle, hausgemachte Wurst",
     "organic": false,
     "seasonal": false,
     "self_service": false,
@@ -382,7 +301,7 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9901996399"
+    "osm_url": "https://www.openstreetmap.org/node/8044988622"
   },
   {
     "id": "osm-node-13112980670",
@@ -608,11 +527,11 @@
     "osm_url": "https://www.openstreetmap.org/way/669499015"
   },
   {
-    "id": "osm-node-2812801681",
-    "name": "Erdbeer- & Landwirtschaftsbetrieb Tautz",
+    "id": "osm-node-9901996399",
+    "name": "Obstbau Peter Meinke",
     "name_is_fallback": false,
-    "lat": 51.337761,
-    "lon": 12.234911,
+    "lat": 52.318126,
+    "lon": 12.735034,
     "region_id": "de-ost-berlin",
     "country": "DE",
     "categories": [
@@ -621,119 +540,43 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "drinks"
+      "produce"
     ],
     "products_l2": [
-      "asparagus",
       "strawberries",
       "berries",
       "apples",
-      "vegetables",
-      "fruit",
-      "beer"
+      "fruit"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "asparagus",
       "strawberries",
       "berries",
       "apples",
-      "vegetables",
-      "fruit",
-      "beer"
+      "fruit"
     ],
     "hours": {
-      "shop": null,
+      "shop": "Fr 13:00-17:00; Sa 09:00-16:00",
       "self_service": null,
-      "raw": null
+      "raw": "Fr 13:00-17:00; Sa 09:00-16:00"
     },
     "payments": [],
     "address": {
-      "street": "Dölziger Straße 31",
-      "postcode": "04420",
-      "city": "Markranstädt",
-      "formatted": "Dölziger Straße 31, 04420 Markranstädt"
+      "street": "Alte Michelsdorfer Straße 7",
+      "postcode": "14797",
+      "city": "Kloster Lehnin",
+      "formatted": "Alte Michelsdorfer Straße 7, 14797 Kloster Lehnin"
     },
     "contacts": {
-      "website": "http://erdbeeren-tautz.de",
-      "phone": "+49 341 9411210"
+      "website": "http://www.obstanbau-meinke.de",
+      "phone": "+49 3382 700456"
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2812801681"
-  },
-  {
-    "id": "osm-node-4772462738",
-    "name": "Mühle-Lemke-Hofladen",
-    "name_is_fallback": false,
-    "lat": 52.514317,
-    "lon": 13.851968,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "bakery"
-    ],
-    "products_l2": [
-      "poultry",
-      "bread",
-      "flour"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry",
-      "bread",
-      "flour"
-    ],
-    "hours": {
-      "shop": "Mo-Fr 09:00-17:00; Sa 09:00-15:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-17:00; Sa 09:00-15:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": "Mühlenstraße 7",
-      "postcode": "15378",
-      "city": "Rüdersdorf bei Berlin",
-      "formatted": "Mühlenstraße 7, 15378 Rüdersdorf bei Berlin"
-    },
-    "contacts": {
-      "website": "https://www.muehle-lemke-hofladen.de/startseite/hofladen/",
-      "phone": "+49 33434 7430"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Selbstdarstellung von Webseite: Unser Hofladen Mühle-Lemke-Hofladen Besuchen Sie unseren herrlich alten Mühlenhof mit alter Bäckerei seit 1870. Es erwartet Sie auf unseren Mühlenhof eine wunderschöne Ambiente mit vielen Sitzgelegenheiten.",
+    "notes": "Neben den Hauptobstarten Süßkirschen, Pflaumen/Zwetschgen, Äpfel und Birnen werden auch noch Erdbeeren, Johannisbeeren (rot,weiß, schwarz), Himbeeren, Stachelbeeren und Brombeeren angebaut. Hinzu kommen noch Sauerkirschen und Pfirsiche.",
     "organic": false,
     "seasonal": false,
     "self_service": false,
@@ -749,7 +592,7 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4772462738"
+    "osm_url": "https://www.openstreetmap.org/node/9901996399"
   },
   {
     "id": "osm-node-6808410443",
@@ -821,80 +664,11 @@
     "osm_url": "https://www.openstreetmap.org/node/6808410443"
   },
   {
-    "id": "osm-node-9936632612",
-    "name": "Автомат • Engelhardt Direktvermarktung Weidelandfarm am Riebener See",
-    "name_is_fallback": true,
-    "lat": 52.23257,
-    "lon": 12.977604,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "eggs",
-      "sausages",
-      "meat_general"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "sausages",
-      "meat_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": "Berliner Straße",
-      "postcode": "14547",
-      "city": "Beelitz",
-      "formatted": "Berliner Straße, 14547 Beelitz"
-    },
-    "contacts": {
-      "website": "https://weidelandfarm.de/pages/verkaufsautomaten",
-      "phone": "+4915771849964"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9936632612"
-  },
-  {
-    "id": "osm-node-10670791122",
-    "name": "Klosterfelder Senfmühle",
+    "id": "osm-node-2812801681",
+    "name": "Erdbeer- & Landwirtschaftsbetrieb Tautz",
     "name_is_fallback": false,
-    "lat": 52.800717,
-    "lon": 13.482525,
+    "lat": 51.337761,
+    "lon": 12.234911,
     "region_id": "de-ost-berlin",
     "country": "DE",
     "categories": [
@@ -903,36 +677,40 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "bakery",
-      "honey_pantry"
+      "produce"
     ],
     "products_l2": [
-      "flour",
-      "preserves"
+      "asparagus",
+      "strawberries",
+      "berries",
+      "apples",
+      "vegetables",
+      "fruit"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "flour",
-      "preserves"
+      "asparagus",
+      "strawberries",
+      "berries",
+      "apples",
+      "vegetables",
+      "fruit"
     ],
     "hours": {
-      "shop": "Mo-Th 09:00-15:00; Fr 09:00-14:00",
+      "shop": null,
       "self_service": null,
-      "raw": "Mo-Th 09:00-15:00; Fr 09:00-14:00"
+      "raw": null
     },
-    "payments": [
-      "cash",
-      "card"
-    ],
+    "payments": [],
     "address": {
-      "street": "Zerpenschleuser Straße 34",
-      "postcode": "16348",
-      "city": "Wandlitz",
-      "formatted": "Zerpenschleuser Straße 34, 16348 Wandlitz"
+      "street": "Dölziger Straße 31",
+      "postcode": "04420",
+      "city": "Markranstädt",
+      "formatted": "Dölziger Straße 31, 04420 Markranstädt"
     },
     "contacts": {
-      "website": "https://klosterfelder-senfmuehle.de/",
-      "phone": "+49 3396 574"
+      "website": "http://erdbeeren-tautz.de",
+      "phone": "+49 341 9411210"
     },
     "amenities": {
       "tasting": false,
@@ -948,14 +726,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 85,
+      "score": 60,
       "has_address": true,
-      "has_hours": true,
+      "has_hours": false,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10670791122"
+    "osm_url": "https://www.openstreetmap.org/node/2812801681"
   },
   {
     "id": "osm-node-12881802090",
@@ -1228,11 +1006,11 @@
     "osm_url": "https://www.openstreetmap.org/way/106772966"
   },
   {
-    "id": "osm-node-4803509013",
-    "name": "Spargel- & Erdbeerhof Kaufmann",
+    "id": "osm-node-4772462738",
+    "name": "Mühle-Lemke-Hofladen",
     "name_is_fallback": false,
-    "lat": 52.424557,
-    "lon": 10.483252,
+    "lat": 52.514317,
+    "lon": 13.851968,
     "region_id": "de-ost-berlin",
     "country": "DE",
     "categories": [
@@ -1241,42 +1019,41 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "drinks"
+      "bakery"
     ],
     "products_l2": [
-      "asparagus",
-      "strawberries",
-      "beer"
+      "bread",
+      "flour"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "asparagus",
-      "strawberries",
-      "beer"
+      "bread",
+      "flour"
     ],
     "hours": {
-      "shop": "Mo-Fr 08:00-18:00; Sa 08:30-12:30",
+      "shop": "Mo-Fr 09:00-17:00; Sa 09:00-15:00",
       "self_service": null,
-      "raw": "Mo-Fr 08:00-18:00; Sa 08:30-12:30"
+      "raw": "Mo-Fr 09:00-17:00; Sa 09:00-15:00"
     },
-    "payments": [],
+    "payments": [
+      "card"
+    ],
     "address": {
-      "street": "Hauptstraße 42",
-      "postcode": "38551",
-      "city": "Ribbesbüttel",
-      "formatted": "Hauptstraße 42, 38551 Ribbesbüttel"
+      "street": "Mühlenstraße 7",
+      "postcode": "15378",
+      "city": "Rüdersdorf bei Berlin",
+      "formatted": "Mühlenstraße 7, 15378 Rüdersdorf bei Berlin"
     },
     "contacts": {
-      "website": "https://www.spargelhof-kaufmann.de/",
-      "phone": "+49 5373 6591"
+      "website": "https://www.muehle-lemke-hofladen.de/startseite/hofladen/",
+      "phone": "+49 33434 7430"
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": null,
+    "notes": "Selbstdarstellung von Webseite: Unser Hofladen Mühle-Lemke-Hofladen Besuchen Sie unseren herrlich alten Mühlenhof mit alter Bäckerei seit 1870. Es erwartet Sie auf unseren Mühlenhof eine wunderschöne Ambiente mit vielen Sitzgelegenheiten.",
     "organic": false,
     "seasonal": false,
     "self_service": false,
@@ -1292,7 +1069,74 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4803509013"
+    "osm_url": "https://www.openstreetmap.org/node/4772462738"
+  },
+  {
+    "id": "osm-node-9936632612",
+    "name": "Автомат • Engelhardt Direktvermarktung Weidelandfarm am Riebener See",
+    "name_is_fallback": true,
+    "lat": 52.23257,
+    "lon": 12.977604,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "eggs",
+      "sausages"
+    ],
+    "products_confirmed": [
+      "eggs",
+      "sausages"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": "Berliner Straße",
+      "postcode": "14547",
+      "city": "Beelitz",
+      "formatted": "Berliner Straße, 14547 Beelitz"
+    },
+    "contacts": {
+      "website": "https://weidelandfarm.de/pages/verkaufsautomaten",
+      "phone": "+4915771849964"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9936632612"
   },
   {
     "id": "osm-node-12752387894",
@@ -1449,7 +1293,7 @@
       "honey",
       "jam",
       "wine",
-      "beer"
+      "juice"
     ],
     "products_confirmed": [],
     "products_inferred": [
@@ -1457,7 +1301,7 @@
       "honey",
       "jam",
       "wine",
-      "beer"
+      "juice"
     ],
     "hours": {
       "shop": null,
@@ -1564,11 +1408,11 @@
     "osm_url": "https://www.openstreetmap.org/node/4287692611"
   },
   {
-    "id": "osm-node-11405354495",
-    "name": "Obstscheune Tätendorf",
+    "id": "osm-node-10670791122",
+    "name": "Klosterfelder Senfmühle",
     "name_is_fallback": false,
-    "lat": 53.04684,
-    "lon": 10.537434,
+    "lat": 52.800717,
+    "lon": 13.482525,
     "region_id": "de-ost-berlin",
     "country": "DE",
     "categories": [
@@ -1577,33 +1421,33 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce"
+      "bakery"
     ],
     "products_l2": [
-      "fruit"
+      "flour"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "fruit"
+      "flour"
     ],
     "hours": {
-      "shop": "Mo-Su 09:00-18:00",
+      "shop": "Mo-Th 09:00-15:00; Fr 09:00-14:00",
       "self_service": null,
-      "raw": "Mo-Su 09:00-18:00"
+      "raw": "Mo-Th 09:00-15:00; Fr 09:00-14:00"
     },
     "payments": [
       "cash",
       "card"
     ],
     "address": {
-      "street": "Uelzener Chaussee 4",
-      "postcode": "29576",
-      "city": "Barum",
-      "formatted": "Uelzener Chaussee 4, 29576 Barum"
+      "street": "Zerpenschleuser Straße 34",
+      "postcode": "16348",
+      "city": "Wandlitz",
+      "formatted": "Zerpenschleuser Straße 34, 16348 Wandlitz"
     },
     "contacts": {
-      "website": "http://www.obstscheune-an-der-b4.de",
-      "phone": "+49 5806 1247"
+      "website": "https://klosterfelder-senfmuehle.de/",
+      "phone": "+49 3396 574"
     },
     "amenities": {
       "tasting": false,
@@ -1611,7 +1455,7 @@
       "parking": false
     },
     "notes": null,
-    "organic": true,
+    "organic": false,
     "seasonal": false,
     "self_service": false,
     "own_production": false,
@@ -1626,7 +1470,7 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11405354495"
+    "osm_url": "https://www.openstreetmap.org/node/10670791122"
   },
   {
     "id": "osm-way-122403169",
@@ -1759,11 +1603,11 @@
     "osm_url": "https://www.openstreetmap.org/way/353040868"
   },
   {
-    "id": "osm-node-6616445501",
-    "name": "Wendland Ziege",
+    "id": "osm-node-4803509013",
+    "name": "Spargel- & Erdbeerhof Kaufmann",
     "name_is_fallback": false,
-    "lat": 52.968924,
-    "lon": 10.988646,
+    "lat": 52.424557,
+    "lon": 10.483252,
     "region_id": "de-ost-berlin",
     "country": "DE",
     "categories": [
@@ -1772,32 +1616,32 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "dairy_eggs"
+      "produce"
     ],
     "products_l2": [
-      "cheese",
-      "dairy_general"
+      "asparagus",
+      "strawberries"
     ],
-    "products_confirmed": [
-      "cheese",
-      "dairy_general"
+    "products_confirmed": [],
+    "products_inferred": [
+      "asparagus",
+      "strawberries"
     ],
-    "products_inferred": [],
     "hours": {
-      "shop": "Mo-Fr 09:00-12:00, 14:00-18:00; Sa 15:00-18:00",
+      "shop": "Mo-Fr 08:00-18:00; Sa 08:30-12:30",
       "self_service": null,
-      "raw": "Mo-Fr 09:00-12:00, 14:00-18:00; Sa 15:00-18:00"
+      "raw": "Mo-Fr 08:00-18:00; Sa 08:30-12:30"
     },
     "payments": [],
     "address": {
-      "street": "Bausen 3",
-      "postcode": "29459",
-      "city": "Clenze",
-      "formatted": "Bausen 3, 29459 Clenze"
+      "street": "Hauptstraße 42",
+      "postcode": "38551",
+      "city": "Ribbesbüttel",
+      "formatted": "Hauptstraße 42, 38551 Ribbesbüttel"
     },
     "contacts": {
-      "website": "https://www.wendland-ziege.de/",
-      "phone": "+49 5844 1446"
+      "website": "https://www.spargelhof-kaufmann.de/",
+      "phone": "+49 5373 6591"
     },
     "amenities": {
       "tasting": false,
@@ -1805,22 +1649,22 @@
       "parking": false
     },
     "notes": null,
-    "organic": true,
-    "seasonal": false,
+    "organic": false,
+    "seasonal": true,
     "self_service": false,
-    "own_production": true,
+    "own_production": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 100,
+      "score": 85,
       "has_address": true,
       "has_hours": true,
       "has_contact": true,
-      "has_confirmed_products": true
+      "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6616445501"
+    "osm_url": "https://www.openstreetmap.org/node/4803509013"
   },
   {
     "id": "osm-node-9837004272",
@@ -1952,70 +1796,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4726336266"
   },
   {
-    "id": "osm-node-6516075856",
-    "name": "Straußenfarm am Bolzenteich",
-    "name_is_fallback": false,
-    "lat": 51.783979,
-    "lon": 13.275073,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": "Sa,Su,PH 10:00-18:00",
-      "self_service": null,
-      "raw": "Sa,Su,PH 10:00-18:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Alte Dorfstraße 20",
-      "postcode": "04916",
-      "city": "Schönewalde",
-      "formatted": "Alte Dorfstraße 20, 04916 Schönewalde"
-    },
-    "contacts": {
-      "website": "https://www.straussenfarm-bolzenteich.de/",
-      "phone": "+49 35362 745251"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6516075856"
-  },
-  {
     "id": "osm-node-12207050001",
     "name": "KulchaBox",
     "name_is_fallback": false,
@@ -2078,70 +1858,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12207050001"
-  },
-  {
-    "id": "osm-way-106995689",
-    "name": "Obstscheune",
-    "name_is_fallback": false,
-    "lat": 52.46271,
-    "lon": 12.975048,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "09:00-18:00",
-      "self_service": null,
-      "raw": "09:00-18:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": "Satzkorner Bergstraße 20",
-      "postcode": "14476",
-      "city": "Potsdam",
-      "formatted": "Satzkorner Bergstraße 20, 14476 Potsdam"
-    },
-    "contacts": {
-      "website": "https://www.obstgut.de/",
-      "phone": "+49 33208 57718"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/106995689"
   },
   {
     "id": "osm-node-767616422",
@@ -2330,73 +2046,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8586672936"
   },
   {
-    "id": "osm-node-9173956081",
-    "name": "Mehlwurm Vollkornbäckerei",
-    "name_is_fallback": false,
-    "lat": 52.432235,
-    "lon": 13.433691,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "bakery",
-      "drinks"
-    ],
-    "products_l2": [
-      "bread",
-      "flour",
-      "spirits"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "bread",
-      "flour",
-      "spirits"
-    ],
-    "hours": {
-      "shop": "Fr,Sa 11:00-16:00",
-      "self_service": null,
-      "raw": "Fr,Sa 11:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Buckower Damm 130",
-      "postcode": "12349",
-      "city": "Berlin",
-      "formatted": "Buckower Damm 130, 12349 Berlin"
-    },
-    "contacts": {
-      "website": "https://britzer-muellerei.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9173956081"
-  },
-  {
     "id": "osm-node-11327761090",
     "name": "Bardenitzer Hofladen",
     "name_is_fallback": false,
@@ -2454,6 +2103,65 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11327761090"
+  },
+  {
+    "id": "osm-node-11405354495",
+    "name": "Obstscheune Tätendorf",
+    "name_is_fallback": false,
+    "lat": 53.04684,
+    "lon": 10.537434,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Su 09:00-18:00",
+      "self_service": null,
+      "raw": "Mo-Su 09:00-18:00"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": "Uelzener Chaussee 4",
+      "postcode": "29576",
+      "city": "Barum",
+      "formatted": "Uelzener Chaussee 4, 29576 Barum"
+    },
+    "contacts": {
+      "website": "http://www.obstscheune-an-der-b4.de",
+      "phone": "+49 5806 1247"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11405354495"
   },
   {
     "id": "osm-node-13955827631",
@@ -3021,68 +2729,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2142243585"
   },
   {
-    "id": "osm-node-4726336265",
-    "name": "Laaser Einkaufscenter",
-    "name_is_fallback": false,
-    "lat": 51.367662,
-    "lon": 13.146648,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": "Tu-Fr 09:00-17:00; Sa 08:00-11:00; Mo,Su,PH off",
-      "self_service": null,
-      "raw": "Tu-Fr 09:00-17:00; Sa 08:00-11:00; Mo,Su,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Klingenhainer Straße 1",
-      "postcode": "04758",
-      "city": "Liebschützberg",
-      "formatted": "Klingenhainer Straße 1, 04758 Liebschützberg"
-    },
-    "contacts": {
-      "website": "http://agrar-laas.de/?s=einkaufscenter",
-      "phone": "+49 34363 51280"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4726336265"
-  },
-  {
     "id": "osm-node-4818212241",
     "name": "Mühlenladen",
     "name_is_fallback": false,
@@ -3331,85 +2977,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5594572396"
   },
   {
-    "id": "osm-node-5973484493",
-    "name": "Автомат • Van der Ham Bollewick",
-    "name_is_fallback": true,
-    "lat": 53.358899,
-    "lon": 12.580304,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "cheese",
-      "sausages",
-      "meat_general",
-      "raw_milk",
-      "milk",
-      "vegetables"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "cheese",
-      "sausages",
-      "meat_general"
-    ],
-    "products_inferred": [
-      "raw_milk",
-      "milk",
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://vanderham.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Direkt neben dem hofeigenen Rohmilchautomaten.",
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5973484493"
-  },
-  {
     "id": "osm-node-6352170584",
     "name": "Hofladen Helmsdorf",
     "name_is_fallback": false,
@@ -3481,6 +3048,68 @@
     "osm_url": "https://www.openstreetmap.org/node/6352170584"
   },
   {
+    "id": "osm-node-6616445501",
+    "name": "Wendland Ziege",
+    "name_is_fallback": false,
+    "lat": 52.968924,
+    "lon": 10.988646,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "cheese"
+    ],
+    "products_confirmed": [
+      "cheese"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Fr 09:00-12:00, 14:00-18:00; Sa 15:00-18:00",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-12:00, 14:00-18:00; Sa 15:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Bausen 3",
+      "postcode": "29459",
+      "city": "Clenze",
+      "formatted": "Bausen 3, 29459 Clenze"
+    },
+    "contacts": {
+      "website": "https://www.wendland-ziege.de/",
+      "phone": "+49 5844 1446"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6616445501"
+  },
+  {
     "id": "osm-node-7344143798",
     "name": "Brauerei Flessa",
     "name_is_fallback": false,
@@ -3541,68 +3170,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7344143798"
-  },
-  {
-    "id": "osm-node-7370351838",
-    "name": "Hofladen Probst",
-    "name_is_fallback": false,
-    "lat": 51.56788,
-    "lon": 11.483015,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Mo-Fr 08:00-17:30; Sa 09:00-12:00; Su,PH off",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-17:30; Sa 09:00-12:00; Su,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Siebigeröder Straße 2",
-      "postcode": "06308",
-      "city": "Benndorf",
-      "formatted": "Siebigeröder Straße 2, 06308 Benndorf"
-    },
-    "contacts": {
-      "website": "https://hofladen-probst.de/",
-      "phone": "+49 34772 26276"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7370351838"
   },
   {
     "id": "osm-node-7388760510",
@@ -3729,68 +3296,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7600508505"
   },
   {
-    "id": "osm-node-7603432012",
-    "name": "Trüffelhandel Kohlo",
-    "name_is_fallback": false,
-    "lat": 51.457498,
-    "lon": 12.636072,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables"
-    ],
-    "hours": {
-      "shop": "Tu,Th 18:00+; Mo,We,Fr,Sa,Su,PH off",
-      "self_service": null,
-      "raw": "Tu,Th 18:00+; Mo,We,Fr,Sa,Su,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Schulstraße 20",
-      "postcode": "04838",
-      "city": "Eilenburg",
-      "formatted": "Schulstraße 20, 04838 Eilenburg"
-    },
-    "contacts": {
-      "website": "http://www.trueffel-jaeger.de/laden.html",
-      "phone": "+49 3423 603053"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7603432012"
-  },
-  {
     "id": "osm-node-8027579485",
     "name": "Milchquelle",
     "name_is_fallback": false,
@@ -3871,19 +3376,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "produce"
+      "drinks"
     ],
     "products_l2": [
-      "spirits",
-      "fruit"
+      "spirits"
     ],
     "products_confirmed": [
       "spirits"
     ],
-    "products_inferred": [
-      "fruit"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": "Mo-Sa 10:00-18:00",
       "self_service": null,
@@ -4048,68 +3549,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9105104126"
   },
   {
-    "id": "osm-node-9108292427",
-    "name": "Hofladen Obsthof Hornemann",
-    "name_is_fallback": false,
-    "lat": 52.009458,
-    "lon": 11.512926,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Tu-Fr 09:00-18:00; Sa 09:00-13:00; Su,PH off",
-      "self_service": null,
-      "raw": "Tu-Fr 09:00-18:00; Sa 09:00-13:00; Su,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Am Schachtteich 1",
-      "postcode": "39171",
-      "city": "Sülzetal",
-      "formatted": "Am Schachtteich 1, 39171 Sülzetal"
-    },
-    "contacts": {
-      "website": "https://www.obsthof-hornemann.de/hofladen.html",
-      "phone": "+49 39205 20114"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9108292427"
-  },
-  {
     "id": "osm-node-9115101729",
     "name": "Wildhof am Weinberg",
     "name_is_fallback": false,
@@ -4123,19 +3562,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "meat",
-      "drinks"
+      "meat"
     ],
     "products_l2": [
-      "meat_general",
-      "wine"
+      "meat_general"
     ],
     "products_confirmed": [
       "meat_general"
     ],
-    "products_inferred": [
-      "wine"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": "Tu-Fr 08:00-12:00, 15:00-18:00; Sa 08:00-11:00",
       "self_service": null,
@@ -4298,151 +3733,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9631156724"
-  },
-  {
-    "id": "osm-node-10564437947",
-    "name": "Regio-Box",
-    "name_is_fallback": false,
-    "lat": 52.268274,
-    "lon": 10.548571,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "sausages",
-      "bbq_meat",
-      "meat_general",
-      "potatoes",
-      "pasta"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "sausages",
-      "bbq_meat",
-      "meat_general",
-      "potatoes",
-      "pasta"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.weidegenuss.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Verkauf von Agrarerzeugnissen: Kartoffeln, Nudeln, Eier, Bratwurst, Grillfleisch",
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10564437947"
-  },
-  {
-    "id": "osm-node-10742259937",
-    "name": "frischsalat.de",
-    "name_is_fallback": false,
-    "lat": 52.143685,
-    "lon": 11.727265,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "vegetables"
-    ],
-    "hours": {
-      "shop": "Fr 11:00-17:00",
-      "self_service": null,
-      "raw": "Fr 11:00-17:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Biederitzer Straße 2",
-      "postcode": "39175",
-      "city": "Biederitz",
-      "formatted": "Biederitzer Straße 2, 39175 Biederitz"
-    },
-    "contacts": {
-      "website": "https://www.frischsalat.de",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Heyrothsberger Hydroponischer Salat\nFrischer Salat aus einer hydroponischen Indooranlage",
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10742259937"
   },
   {
     "id": "osm-node-11758588886",
@@ -4768,19 +4058,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "dairy_eggs"
+      "drinks"
     ],
     "products_l2": [
-      "beer",
-      "eggs"
+      "beer"
     ],
     "products_confirmed": [
       "beer"
     ],
-    "products_inferred": [
-      "eggs"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": "Apr 01-Oct 31: Tu-Fr,PH 12:00-22:00; Sa,Su,PH 11:00-22:00; Nov 01-Mar 31 Tu-Sa 12:00-22:00; Su 12:00-20:00; Dec 24 off; Dec 25,Dec 26,Dec 31 12:00-17:00; Jan 01: 12:00-17:00; Jan 02-25 off",
       "self_service": null,
@@ -4881,68 +4167,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/41311573"
-  },
-  {
-    "id": "osm-way-129794943",
-    "name": "Hofladen Obsthof Lindicke",
-    "name_is_fallback": false,
-    "lat": 52.3801,
-    "lon": 12.86824,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "We-Sa 09:00-18:00; Su 10:00-17:00",
-      "self_service": null,
-      "raw": "We-Sa 09:00-18:00; Su 10:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Am Plessower Eck 1",
-      "postcode": "14542",
-      "city": "Werder (Havel)",
-      "formatted": "Am Plessower Eck 1, 14542 Werder (Havel)"
-    },
-    "contacts": {
-      "website": "https://www.obsthof-lindicke.de/",
-      "phone": "+49 3327 45624"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/129794943"
   },
   {
     "id": "osm-way-140691168",
@@ -5251,6 +4475,64 @@
     "osm_url": "https://www.openstreetmap.org/node/588513981"
   },
   {
+    "id": "osm-node-6516075856",
+    "name": "Straußenfarm am Bolzenteich",
+    "name_is_fallback": false,
+    "lat": 51.783979,
+    "lon": 13.275073,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Sa,Su,PH 10:00-18:00",
+      "self_service": null,
+      "raw": "Sa,Su,PH 10:00-18:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Alte Dorfstraße 20",
+      "postcode": "04916",
+      "city": "Schönewalde",
+      "formatted": "Alte Dorfstraße 20, 04916 Schönewalde"
+    },
+    "contacts": {
+      "website": "https://www.straussenfarm-bolzenteich.de/",
+      "phone": "+49 35362 745251"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6516075856"
+  },
+  {
     "id": "osm-node-8731838649",
     "name": "Bioland-Hof Zielke",
     "name_is_fallback": false,
@@ -5502,6 +4784,64 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13387690409"
+  },
+  {
+    "id": "osm-way-106995689",
+    "name": "Obstscheune",
+    "name_is_fallback": false,
+    "lat": 52.46271,
+    "lon": 12.975048,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "09:00-18:00",
+      "self_service": null,
+      "raw": "09:00-18:00"
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": "Satzkorner Bergstraße 20",
+      "postcode": "14476",
+      "city": "Potsdam",
+      "formatted": "Satzkorner Bergstraße 20, 14476 Potsdam"
+    },
+    "contacts": {
+      "website": "https://www.obstgut.de/",
+      "phone": "+49 33208 57718"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/106995689"
   },
   {
     "id": "osm-way-198402837",
@@ -6803,6 +6143,62 @@
     "osm_url": "https://www.openstreetmap.org/node/4372102622"
   },
   {
+    "id": "osm-node-4726336265",
+    "name": "Laaser Einkaufscenter",
+    "name_is_fallback": false,
+    "lat": 51.367662,
+    "lon": 13.146648,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Tu-Fr 09:00-17:00; Sa 08:00-11:00; Mo,Su,PH off",
+      "self_service": null,
+      "raw": "Tu-Fr 09:00-17:00; Sa 08:00-11:00; Mo,Su,PH off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Klingenhainer Straße 1",
+      "postcode": "04758",
+      "city": "Liebschützberg",
+      "formatted": "Klingenhainer Straße 1, 04758 Liebschützberg"
+    },
+    "contacts": {
+      "website": "http://agrar-laas.de/?s=einkaufscenter",
+      "phone": "+49 34363 51280"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4726336265"
+  },
+  {
     "id": "osm-node-5126132253",
     "name": "Ziegenhof Heidesee",
     "name_is_fallback": false,
@@ -7203,6 +6599,83 @@
     "osm_url": "https://www.openstreetmap.org/node/5755400875"
   },
   {
+    "id": "osm-node-5973484493",
+    "name": "Автомат • Van der Ham Bollewick",
+    "name_is_fallback": true,
+    "lat": 53.358899,
+    "lon": 12.580304,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce"
+    ],
+    "products_l2": [
+      "eggs",
+      "cheese",
+      "sausages",
+      "raw_milk",
+      "milk",
+      "vegetables"
+    ],
+    "products_confirmed": [
+      "eggs",
+      "cheese",
+      "sausages"
+    ],
+    "products_inferred": [
+      "raw_milk",
+      "milk",
+      "vegetables"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://vanderham.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Direkt neben dem hofeigenen Rohmilchautomaten.",
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5973484493"
+  },
+  {
     "id": "osm-node-6149907988",
     "name": "Hofladen Sülldorf",
     "name_is_fallback": false,
@@ -7483,6 +6956,118 @@
     "osm_url": "https://www.openstreetmap.org/node/6572671654"
   },
   {
+    "id": "osm-node-7370351838",
+    "name": "Hofladen Probst",
+    "name_is_fallback": false,
+    "lat": 51.56788,
+    "lon": 11.483015,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Fr 08:00-17:30; Sa 09:00-12:00; Su,PH off",
+      "self_service": null,
+      "raw": "Mo-Fr 08:00-17:30; Sa 09:00-12:00; Su,PH off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Siebigeröder Straße 2",
+      "postcode": "06308",
+      "city": "Benndorf",
+      "formatted": "Siebigeröder Straße 2, 06308 Benndorf"
+    },
+    "contacts": {
+      "website": "https://hofladen-probst.de/",
+      "phone": "+49 34772 26276"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7370351838"
+  },
+  {
+    "id": "osm-node-7603432012",
+    "name": "Trüffelhandel Kohlo",
+    "name_is_fallback": false,
+    "lat": 51.457498,
+    "lon": 12.636072,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Tu,Th 18:00+; Mo,We,Fr,Sa,Su,PH off",
+      "self_service": null,
+      "raw": "Tu,Th 18:00+; Mo,We,Fr,Sa,Su,PH off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Schulstraße 20",
+      "postcode": "04838",
+      "city": "Eilenburg",
+      "formatted": "Schulstraße 20, 04838 Eilenburg"
+    },
+    "contacts": {
+      "website": "http://www.trueffel-jaeger.de/laden.html",
+      "phone": "+49 3423 603053"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7603432012"
+  },
+  {
     "id": "osm-node-8006475565",
     "name": "Birkenhof Goslar",
     "name_is_fallback": false,
@@ -7707,6 +7292,62 @@
     "osm_url": "https://www.openstreetmap.org/node/8384348564"
   },
   {
+    "id": "osm-node-9108292427",
+    "name": "Hofladen Obsthof Hornemann",
+    "name_is_fallback": false,
+    "lat": 52.009458,
+    "lon": 11.512926,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Tu-Fr 09:00-18:00; Sa 09:00-13:00; Su,PH off",
+      "self_service": null,
+      "raw": "Tu-Fr 09:00-18:00; Sa 09:00-13:00; Su,PH off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Am Schachtteich 1",
+      "postcode": "39171",
+      "city": "Sülzetal",
+      "formatted": "Am Schachtteich 1, 39171 Sülzetal"
+    },
+    "contacts": {
+      "website": "https://www.obsthof-hornemann.de/hofladen.html",
+      "phone": "+49 39205 20114"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9108292427"
+  },
+  {
     "id": "osm-node-9332924080",
     "name": "Hofladen Biohof Paulsen",
     "name_is_fallback": false,
@@ -7763,6 +7404,82 @@
     "osm_url": "https://www.openstreetmap.org/node/9332924080"
   },
   {
+    "id": "osm-node-10564437947",
+    "name": "Regio-Box",
+    "name_is_fallback": false,
+    "lat": 52.268274,
+    "lon": 10.548571,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "eggs",
+      "sausages",
+      "bbq_meat",
+      "potatoes",
+      "pasta"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "sausages",
+      "bbq_meat",
+      "potatoes",
+      "pasta"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.weidegenuss.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Verkauf von Agrarerzeugnissen: Kartoffeln, Nudeln, Eier, Bratwurst, Grillfleisch",
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10564437947"
+  },
+  {
     "id": "osm-node-10697394489",
     "name": "Spreewald Müller",
     "name_is_fallback": false,
@@ -7817,6 +7534,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10697394489"
+  },
+  {
+    "id": "osm-node-10742259937",
+    "name": "frischsalat.de",
+    "name_is_fallback": false,
+    "lat": 52.143685,
+    "lon": 11.727265,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": "Fr 11:00-17:00",
+      "self_service": null,
+      "raw": "Fr 11:00-17:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Biederitzer Straße 2",
+      "postcode": "39175",
+      "city": "Biederitz",
+      "formatted": "Biederitzer Straße 2, 39175 Biederitz"
+    },
+    "contacts": {
+      "website": "https://www.frischsalat.de",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Heyrothsberger Hydroponischer Salat\nFrischer Salat aus einer hydroponischen Indooranlage",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10742259937"
   },
   {
     "id": "osm-node-10828983756",
@@ -8296,6 +8077,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14397727380"
+  },
+  {
+    "id": "osm-way-129794943",
+    "name": "Hofladen Obsthof Lindicke",
+    "name_is_fallback": false,
+    "lat": 52.3801,
+    "lon": 12.86824,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "We-Sa 09:00-18:00; Su 10:00-17:00",
+      "self_service": null,
+      "raw": "We-Sa 09:00-18:00; Su 10:00-17:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Am Plessower Eck 1",
+      "postcode": "14542",
+      "city": "Werder (Havel)",
+      "formatted": "Am Plessower Eck 1, 14542 Werder (Havel)"
+    },
+    "contacts": {
+      "website": "https://www.obsthof-lindicke.de/",
+      "phone": "+49 3327 45624"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/129794943"
   },
   {
     "id": "osm-way-129831455",
@@ -9133,71 +8970,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5825120006"
   },
   {
-    "id": "osm-node-5843631970",
-    "name": "Heidelbeerhof Pehmöller",
-    "name_is_fallback": false,
-    "lat": 53.385604,
-    "lon": 10.504688,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [
-      "berries",
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Krüzener Weg 1",
-      "postcode": "21481",
-      "city": "Schnakenbek",
-      "formatted": "Krüzener Weg 1, 21481 Schnakenbek"
-    },
-    "contacts": {
-      "website": "http://www.heidelbeerhof.de/",
-      "phone": "+49 4153 81885"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5843631970"
-  },
-  {
     "id": "osm-node-6009683985",
     "name": "Craftzentrum Berlin",
     "name_is_fallback": false,
@@ -9258,69 +9030,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6009683985"
-  },
-  {
-    "id": "osm-node-6457821159",
-    "name": "KornKonnection 'KoKo' (ökol. Einkaufsgemeinschaft)",
-    "name_is_fallback": false,
-    "lat": 53.240164,
-    "lon": 10.412128,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "spirits"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "spirits"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": "Wilschenbrucher Weg 84",
-      "postcode": "21335",
-      "city": "Lüneburg",
-      "formatted": "Wilschenbrucher Weg 84, 21335 Lüneburg"
-    },
-    "contacts": {
-      "website": "https://koko-lueneburg.jimdofree.com/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6457821159"
   },
   {
     "id": "osm-node-8786839092",
@@ -9445,6 +9154,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9087468453"
+  },
+  {
+    "id": "osm-node-9173956081",
+    "name": "Mehlwurm Vollkornbäckerei",
+    "name_is_fallback": false,
+    "lat": 52.432235,
+    "lon": 13.433691,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "bakery"
+    ],
+    "products_l2": [
+      "bread"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "bread"
+    ],
+    "hours": {
+      "shop": "Fr,Sa 11:00-16:00",
+      "self_service": null,
+      "raw": "Fr,Sa 11:00-16:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Buckower Damm 130",
+      "postcode": "12349",
+      "city": "Berlin",
+      "formatted": "Buckower Damm 130, 12349 Berlin"
+    },
+    "contacts": {
+      "website": "https://britzer-muellerei.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9173956081"
   },
   {
     "id": "osm-node-9417837713",
@@ -9631,73 +9402,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9653348476"
-  },
-  {
-    "id": "osm-node-10873855452",
-    "name": "Hof Kuhnle - Spargel und Heidelbeeren",
-    "name_is_fallback": false,
-    "lat": 52.981427,
-    "lon": 11.102564,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "asparagus",
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "asparagus",
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": "May-Jun 09:00-13:00",
-      "self_service": null,
-      "raw": "May-Jun 09:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.service-vom-hof.de/?m=b&b=106&o=47",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10873855452"
   },
   {
     "id": "osm-node-10896912452",
@@ -9887,137 +9591,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12161368869"
-  },
-  {
-    "id": "osm-node-12161794524",
-    "name": "Streuobsthelden",
-    "name_is_fallback": false,
-    "lat": 52.198411,
-    "lon": 10.578069,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "apples",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "apples",
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Am Hogrevenkamp 3a",
-      "postcode": "38302",
-      "city": "Wolfenbüttel",
-      "formatted": "Am Hogrevenkamp 3a, 38302 Wolfenbüttel"
-    },
-    "contacts": {
-      "website": "https://www.streuobsthelden.de/",
-      "phone": "+4915734723196"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12161794524"
-  },
-  {
-    "id": "osm-node-12222144458",
-    "name": "Annenstraße Karls Erdbeeren Saisonstand",
-    "name_is_fallback": false,
-    "lat": 52.507189,
-    "lon": 13.416135,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "strawberries",
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries",
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": "May-Oct: Mo-Fr 08:00-20:00; Sa,Su 08:00-18:00",
-      "self_service": null,
-      "raw": "May-Oct: Mo-Fr 08:00-20:00; Sa,Su 08:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://karls.de/erdbeeren/erdbeerfinder/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12222144458"
   },
   {
     "id": "osm-way-76736100",
@@ -10266,68 +9839,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/376348883"
-  },
-  {
-    "id": "osm-way-389359404",
-    "name": "Lütte Meierie",
-    "name_is_fallback": false,
-    "lat": 53.429664,
-    "lon": 12.946396,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": "May-Aug Mo, We-Su 14:00-18:00; 24/7 off",
-      "self_service": null,
-      "raw": "May-Aug Mo, We-Su 14:00-18:00; 24/7 off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße Kratzeburg 5",
-      "postcode": "17237",
-      "city": "Kratzeburg",
-      "formatted": "Dorfstraße Kratzeburg 5, 17237 Kratzeburg"
-    },
-    "contacts": {
-      "website": "https://www.luette-meierie.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Café und Hofladen in einem - ist innen ungetrennt.",
-    "organic": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/389359404"
   },
   {
     "id": "osm-way-1234729813",
@@ -10641,81 +10152,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7066621008"
-  },
-  {
-    "id": "osm-node-7704970562",
-    "name": "Фермерская лавка • Колбасы, Мясо",
-    "name_is_fallback": true,
-    "lat": 53.0641,
-    "lon": 10.863571,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce",
-      "bakery",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "sausages",
-      "meat_general",
-      "potatoes",
-      "asparagus",
-      "bread",
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "sausages",
-      "meat_general",
-      "potatoes",
-      "asparagus",
-      "bread",
-      "honey"
-    ],
-    "hours": {
-      "shop": "08:00-18:00",
-      "self_service": null,
-      "raw": "08:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Regionale Fleisch- und Wurstwaren, Wild, Honig, Brot und Saisonales wie Spargel und Kartoffeln.",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7704970562"
   },
   {
     "id": "osm-node-9402582892",
@@ -11228,75 +10664,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6031647648"
-  },
-  {
-    "id": "osm-node-7682892168",
-    "name": "Rind und Schwein vom Schaaf",
-    "name_is_fallback": false,
-    "lat": 51.362449,
-    "lon": 12.085676,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "drinks"
-    ],
-    "products_l2": [
-      "beef",
-      "pork",
-      "meat_general",
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "beef",
-      "pork",
-      "meat_general",
-      "wine"
-    ],
-    "hours": {
-      "shop": "Tu 10:00-18:00; Th 10:00-18:00",
-      "self_service": null,
-      "raw": "Tu 10:00-18:00; Th 10:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+4934639809090"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Dienstag verkauf Räucherware, Donnerstag Frischfleisch",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7682892168"
   },
   {
     "id": "osm-way-403610438",
@@ -12015,6 +11382,68 @@
     "osm_url": "https://www.openstreetmap.org/node/5567497571"
   },
   {
+    "id": "osm-node-5843631970",
+    "name": "Heidelbeerhof Pehmöller",
+    "name_is_fallback": false,
+    "lat": 53.385604,
+    "lon": 10.504688,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "berries"
+    ],
+    "products_confirmed": [
+      "berries"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Krüzener Weg 1",
+      "postcode": "21481",
+      "city": "Schnakenbek",
+      "formatted": "Krüzener Weg 1, 21481 Schnakenbek"
+    },
+    "contacts": {
+      "website": "http://www.heidelbeerhof.de/",
+      "phone": "+49 4153 81885"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5843631970"
+  },
+  {
     "id": "osm-node-5846421001",
     "name": "Die braut – Dorfbrauerei Stegelitz",
     "name_is_fallback": false,
@@ -12137,6 +11566,63 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6183561167"
+  },
+  {
+    "id": "osm-node-6457821159",
+    "name": "KornKonnection 'KoKo' (ökol. Einkaufsgemeinschaft)",
+    "name_is_fallback": false,
+    "lat": 53.240164,
+    "lon": 10.412128,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": "Wilschenbrucher Weg 84",
+      "postcode": "21335",
+      "city": "Lüneburg",
+      "formatted": "Wilschenbrucher Weg 84, 21335 Lüneburg"
+    },
+    "contacts": {
+      "website": "https://koko-lueneburg.jimdofree.com/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6457821159"
   },
   {
     "id": "osm-node-6514572444",
@@ -12935,12 +12421,9 @@
       "meat"
     ],
     "products_l2": [
-      "meat_general",
       "beef"
     ],
-    "products_confirmed": [
-      "meat_general"
-    ],
+    "products_confirmed": [],
     "products_inferred": [
       "beef"
     ],
@@ -12974,11 +12457,11 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 75,
+      "score": 60,
       "has_address": true,
       "has_hours": false,
       "has_contact": true,
-      "has_confirmed_products": true
+      "has_confirmed_products": false
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9283887768"
@@ -13246,15 +12729,12 @@
       "drinks"
     ],
     "products_l2": [
-      "wine",
-      "juice"
+      "wine"
     ],
     "products_confirmed": [
       "wine"
     ],
-    "products_inferred": [
-      "juice"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -13293,6 +12773,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10279807102"
+  },
+  {
+    "id": "osm-node-10873855452",
+    "name": "Hof Kuhnle - Spargel und Heidelbeeren",
+    "name_is_fallback": false,
+    "lat": 52.981427,
+    "lon": 11.102564,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "asparagus",
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "asparagus",
+      "berries"
+    ],
+    "hours": {
+      "shop": "May-Jun 09:00-13:00",
+      "self_service": null,
+      "raw": "May-Jun 09:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.service-vom-hof.de/?m=b&b=106&o=47",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10873855452"
   },
   {
     "id": "osm-node-11044370587",
@@ -13593,78 +13137,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11290537683"
   },
   {
-    "id": "osm-node-11302927257",
-    "name": "Фермерский автомат • Колбасы, Мясо",
-    "name_is_fallback": true,
-    "lat": 52.211215,
-    "lon": 13.45464,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "meat",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "sausages",
-      "meat_general",
-      "honey",
-      "jam"
-    ],
-    "products_confirmed": [
-      "sausages",
-      "meat_general",
-      "honey",
-      "jam"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11302927257"
-  },
-  {
     "id": "osm-node-11763391627",
     "name": "Hofladen Seenfischerei",
     "name_is_fallback": false,
@@ -13843,6 +13315,132 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12158480550"
+  },
+  {
+    "id": "osm-node-12161794524",
+    "name": "Streuobsthelden",
+    "name_is_fallback": false,
+    "lat": 52.198411,
+    "lon": 10.578069,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "apples"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "apples"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Am Hogrevenkamp 3a",
+      "postcode": "38302",
+      "city": "Wolfenbüttel",
+      "formatted": "Am Hogrevenkamp 3a, 38302 Wolfenbüttel"
+    },
+    "contacts": {
+      "website": "https://www.streuobsthelden.de/",
+      "phone": "+4915734723196"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12161794524"
+  },
+  {
+    "id": "osm-node-12222144458",
+    "name": "Annenstraße Karls Erdbeeren Saisonstand",
+    "name_is_fallback": false,
+    "lat": 52.507189,
+    "lon": 13.416135,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "strawberries",
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "strawberries",
+      "berries"
+    ],
+    "hours": {
+      "shop": "May-Oct: Mo-Fr 08:00-20:00; Sa,Su 08:00-18:00",
+      "self_service": null,
+      "raw": "May-Oct: Mo-Fr 08:00-20:00; Sa,Su 08:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://karls.de/erdbeeren/erdbeerfinder/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12222144458"
   },
   {
     "id": "osm-node-12875048714",
@@ -15287,6 +14885,62 @@
     "osm_url": "https://www.openstreetmap.org/way/369537366"
   },
   {
+    "id": "osm-way-389359404",
+    "name": "Lütte Meierie",
+    "name_is_fallback": false,
+    "lat": 53.429664,
+    "lon": 12.946396,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "May-Aug Mo, We-Su 14:00-18:00; 24/7 off",
+      "self_service": null,
+      "raw": "May-Aug Mo, We-Su 14:00-18:00; 24/7 off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Dorfstraße Kratzeburg 5",
+      "postcode": "17237",
+      "city": "Kratzeburg",
+      "formatted": "Dorfstraße Kratzeburg 5, 17237 Kratzeburg"
+    },
+    "contacts": {
+      "website": "https://www.luette-meierie.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Café und Hofladen in einem - ist innen ungetrennt.",
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/389359404"
+  },
+  {
     "id": "osm-way-396502245",
     "name": "Hofladen Spargelhof Hoffheinz",
     "name_is_fallback": false,
@@ -15409,68 +15063,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/463270922"
-  },
-  {
-    "id": "osm-way-544508002",
-    "name": "Obsthof Hentschel",
-    "name_is_fallback": false,
-    "lat": 51.724243,
-    "lon": 13.628402,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Großkrausniker Straße 2B",
-      "postcode": "03249",
-      "city": "Sonnewalde",
-      "formatted": "Großkrausniker Straße 2B, 03249 Sonnewalde"
-    },
-    "contacts": {
-      "website": "http://www.obsthof-hentschel.de/",
-      "phone": "+49 35323 60828"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/544508002"
   },
   {
     "id": "osm-way-649143548",
@@ -16290,6 +15882,79 @@
     "osm_url": "https://www.openstreetmap.org/node/6572730233"
   },
   {
+    "id": "osm-node-7704970562",
+    "name": "Фермерская лавка • Колбасы, Картофель",
+    "name_is_fallback": true,
+    "lat": 53.0641,
+    "lon": 10.863571,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "meat",
+      "produce",
+      "bakery",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "sausages",
+      "potatoes",
+      "asparagus",
+      "bread",
+      "honey"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "sausages",
+      "potatoes",
+      "asparagus",
+      "bread",
+      "honey"
+    ],
+    "hours": {
+      "shop": "08:00-18:00",
+      "self_service": null,
+      "raw": "08:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Regionale Fleisch- und Wurstwaren, Wild, Honig, Brot und Saisonales wie Spargel und Kartoffeln.",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7704970562"
+  },
+  {
     "id": "osm-node-7858362437",
     "name": "Altmärkischer Bauernmarkt",
     "name_is_fallback": false,
@@ -16934,72 +16599,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3923323434"
   },
   {
-    "id": "osm-node-4340748362",
-    "name": "Frischmilchautomat",
-    "name_is_fallback": false,
-    "lat": 51.840213,
-    "lon": 12.374261,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk",
-      "dairy_general"
-    ],
-    "products_confirmed": [
-      "milk",
-      "dairy_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Su 06:00-19:00",
-      "raw": "Mo-Su 06:00-19:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Griesener Straße 33",
-      "postcode": "06785",
-      "city": "Oranienbaum-Wörlitz",
-      "formatted": "Griesener Straße 33, 06785 Oranienbaum-Wörlitz"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4340748362"
-  },
-  {
     "id": "osm-node-4710111707",
     "name": "Looses Regiomat",
     "name_is_fallback": false,
@@ -17626,68 +17225,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/285091983"
-  },
-  {
-    "id": "osm-way-502391944",
-    "name": "Biohof Linde",
-    "name_is_fallback": false,
-    "lat": 53.082494,
-    "lon": 11.19487,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "beef"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "beef"
-    ],
-    "hours": {
-      "shop": "\"nach Vereinbarung\"",
-      "self_service": null,
-      "raw": "\"nach Vereinbarung\""
-    },
-    "payments": [],
-    "address": {
-      "street": "Alte Dorfstraße 27",
-      "postcode": "29476",
-      "city": "Gusborn",
-      "formatted": "Alte Dorfstraße 27, 29476 Gusborn"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 5865 1087"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Bioland zertifizierter Rindermast- und Legehennenbetrieb mit eigenem Biofutteranbau",
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/502391944"
   },
   {
     "id": "osm-way-1012875643",
@@ -18625,68 +18162,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8612572383"
   },
   {
-    "id": "osm-node-9192731188",
-    "name": "Meissner Obstgarten Geisler GbR",
-    "name_is_fallback": false,
-    "lat": 51.343783,
-    "lon": 13.541678,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Oct-May: Fr 11:00-17:00",
-      "self_service": null,
-      "raw": "Oct-May: Fr 11:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.meissner-obstgarten.de/stroga.html",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9192731188"
-  },
-  {
     "id": "osm-node-9693239956",
     "name": "Ab-Hof-Verkauf",
     "name_is_fallback": false,
@@ -18855,6 +18330,76 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10873558052"
+  },
+  {
+    "id": "osm-node-11302927257",
+    "name": "Фермерский автомат • Колбасы, Мёд",
+    "name_is_fallback": true,
+    "lat": 52.211215,
+    "lon": 13.45464,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "meat",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "sausages",
+      "honey",
+      "jam"
+    ],
+    "products_confirmed": [
+      "sausages",
+      "honey",
+      "jam"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11302927257"
   },
   {
     "id": "osm-node-12750038973",
@@ -19145,6 +18690,62 @@
     "osm_url": "https://www.openstreetmap.org/way/439479201"
   },
   {
+    "id": "osm-way-544508002",
+    "name": "Obsthof Hentschel",
+    "name_is_fallback": false,
+    "lat": 51.724243,
+    "lon": 13.628402,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Großkrausniker Straße 2B",
+      "postcode": "03249",
+      "city": "Sonnewalde",
+      "formatted": "Großkrausniker Straße 2B, 03249 Sonnewalde"
+    },
+    "contacts": {
+      "website": "http://www.obsthof-hentschel.de/",
+      "phone": "+49 35323 60828"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/544508002"
+  },
+  {
     "id": "osm-way-667920664",
     "name": "Biohof Rottstock",
     "name_is_fallback": false,
@@ -19423,223 +19024,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/1043757857"
-  },
-  {
-    "id": "osm-way-1095896147",
-    "name": "Rindfleisch & Kartoffeln Schramm",
-    "name_is_fallback": false,
-    "lat": 52.433908,
-    "lon": 12.920812,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "beef",
-      "meat_general",
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "beef",
-      "meat_general",
-      "potatoes"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Kartoffeln und Rindfleisch lokaler Produktion. Verkaufsautomat",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1095896147"
-  },
-  {
-    "id": "osm-node-5708171639",
-    "name": "Фермерская лавка • Спаржа, Клубника",
-    "name_is_fallback": true,
-    "lat": 52.342,
-    "lon": 10.851888,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "asparagus",
-      "strawberries",
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "asparagus",
-      "strawberries",
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": "unknown",
-      "self_service": null,
-      "raw": "unknown"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5708171639"
-  },
-  {
-    "id": "osm-node-7694157105",
-    "name": "Автомат • Fleischerei Bodo Taßler",
-    "name_is_fallback": true,
-    "lat": 52.77936,
-    "lon": 13.835602,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "yogurt",
-      "sausages",
-      "bbq_meat",
-      "meat_general",
-      "potatoes",
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "yogurt",
-      "sausages",
-      "bbq_meat",
-      "meat_general",
-      "potatoes",
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7694157105"
   },
   {
     "id": "osm-node-12971715160",
@@ -20138,6 +19522,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4258220393"
+  },
+  {
+    "id": "osm-node-4340748362",
+    "name": "Frischmilchautomat",
+    "name_is_fallback": false,
+    "lat": 51.840213,
+    "lon": 12.374261,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "Mo-Su 06:00-19:00",
+      "raw": "Mo-Su 06:00-19:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Griesener Straße 33",
+      "postcode": "06785",
+      "city": "Oranienbaum-Wörlitz",
+      "formatted": "Griesener Straße 33, 06785 Oranienbaum-Wörlitz"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4340748362"
   },
   {
     "id": "osm-node-4417453456",
@@ -20757,6 +20205,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7672976822"
+  },
+  {
+    "id": "osm-node-7682892168",
+    "name": "Rind und Schwein vom Schaaf",
+    "name_is_fallback": false,
+    "lat": 51.362449,
+    "lon": 12.085676,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "beef",
+      "pork"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "beef",
+      "pork"
+    ],
+    "hours": {
+      "shop": "Tu 10:00-18:00; Th 10:00-18:00",
+      "self_service": null,
+      "raw": "Tu 10:00-18:00; Th 10:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+4934639809090"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Dienstag verkauf Räucherware, Donnerstag Frischfleisch",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7682892168"
   },
   {
     "id": "osm-node-8532662336",
@@ -22526,68 +22038,6 @@
     "osm_url": "https://www.openstreetmap.org/way/290595629"
   },
   {
-    "id": "osm-way-293197992",
-    "name": "Gut Hirschaue",
-    "name_is_fallback": false,
-    "lat": 52.20014,
-    "lon": 14.192647,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "game"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "game"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "An der Hirschaue 2",
-      "postcode": "15848",
-      "city": "Rietz-Neuendorf",
-      "formatted": "An der Hirschaue 2, 15848 Rietz-Neuendorf"
-    },
-    "contacts": {
-      "website": "https://www.gut-hirschaue.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/293197992"
-  },
-  {
     "id": "osm-way-407426707",
     "name": "Familienimkerei Preuß",
     "name_is_fallback": false,
@@ -22710,6 +22160,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/474784726"
+  },
+  {
+    "id": "osm-way-502391944",
+    "name": "Biohof Linde",
+    "name_is_fallback": false,
+    "lat": 53.082494,
+    "lon": 11.19487,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "\"nach Vereinbarung\"",
+      "self_service": null,
+      "raw": "\"nach Vereinbarung\""
+    },
+    "payments": [],
+    "address": {
+      "street": "Alte Dorfstraße 27",
+      "postcode": "29476",
+      "city": "Gusborn",
+      "formatted": "Alte Dorfstraße 27, 29476 Gusborn"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 5865 1087"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Bioland zertifizierter Rindermast- und Legehennenbetrieb mit eigenem Biofutteranbau",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/502391944"
   },
   {
     "id": "osm-way-949500300",
@@ -23482,6 +22988,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9079705574"
+  },
+  {
+    "id": "osm-node-9192731188",
+    "name": "Meissner Obstgarten Geisler GbR",
+    "name_is_fallback": false,
+    "lat": 51.343783,
+    "lon": 13.541678,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Oct-May: Fr 11:00-17:00",
+      "self_service": null,
+      "raw": "Oct-May: Fr 11:00-17:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.meissner-obstgarten.de/stroga.html",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9192731188"
   },
   {
     "id": "osm-node-9592639956",
@@ -24523,6 +24085,75 @@
     "osm_url": "https://www.openstreetmap.org/way/984725874"
   },
   {
+    "id": "osm-way-1095896147",
+    "name": "Rindfleisch & Kartoffeln Schramm",
+    "name_is_fallback": false,
+    "lat": 52.433908,
+    "lon": 12.920812,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [
+      "meat",
+      "produce"
+    ],
+    "products_l2": [
+      "beef",
+      "potatoes"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "beef",
+      "potatoes"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Kartoffeln und Rindfleisch lokaler Produktion. Verkaufsautomat",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/1095896147"
+  },
+  {
     "id": "osm-node-418001702",
     "name": "Lindenhof Obst und Gemüse",
     "name_is_fallback": false,
@@ -24711,6 +24342,72 @@
     "osm_url": "https://www.openstreetmap.org/node/5594052437"
   },
   {
+    "id": "osm-node-5708171639",
+    "name": "Фермерская лавка • Спаржа, Клубника",
+    "name_is_fallback": true,
+    "lat": 52.342,
+    "lon": 10.851888,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "asparagus",
+      "strawberries",
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "asparagus",
+      "strawberries",
+      "berries"
+    ],
+    "hours": {
+      "shop": "unknown",
+      "self_service": null,
+      "raw": "unknown"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5708171639"
+  },
+  {
     "id": "osm-node-6874952686",
     "name": "Автомат • GAST",
     "name_is_fallback": true,
@@ -24783,6 +24480,81 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6874952686"
+  },
+  {
+    "id": "osm-node-7694157105",
+    "name": "Автомат • Fleischerei Bodo Taßler",
+    "name_is_fallback": true,
+    "lat": 52.77936,
+    "lon": 13.835602,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "yogurt",
+      "sausages",
+      "bbq_meat",
+      "potatoes",
+      "honey"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "yogurt",
+      "sausages",
+      "bbq_meat",
+      "potatoes",
+      "honey"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7694157105"
   },
   {
     "id": "osm-node-8286693920",
@@ -24979,72 +24751,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11058044529"
-  },
-  {
-    "id": "osm-node-13301967999",
-    "name": "Фермерский автомат • Дичь, Колбасы",
-    "name_is_fallback": true,
-    "lat": 52.444198,
-    "lon": 12.428763,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "game",
-      "sausages",
-      "meat_general"
-    ],
-    "products_confirmed": [
-      "game",
-      "sausages",
-      "meat_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13301967999"
   },
   {
     "id": "osm-node-13801133863",
@@ -26807,71 +26513,6 @@
     "osm_url": "https://www.openstreetmap.org/way/179450816"
   },
   {
-    "id": "osm-way-225021543",
-    "name": "Berliner Beerengarten",
-    "name_is_fallback": false,
-    "lat": 52.658044,
-    "lon": 13.331594,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.berlinerbeerengarten.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/225021543"
-  },
-  {
     "id": "osm-way-252979971",
     "name": "Hof Dörry",
     "name_is_fallback": false,
@@ -26926,6 +26567,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/252979971"
+  },
+  {
+    "id": "osm-way-293197992",
+    "name": "Gut Hirschaue",
+    "name_is_fallback": false,
+    "lat": 52.20014,
+    "lon": 14.192647,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "An der Hirschaue 2",
+      "postcode": "15848",
+      "city": "Rietz-Neuendorf",
+      "formatted": "An der Hirschaue 2, 15848 Rietz-Neuendorf"
+    },
+    "contacts": {
+      "website": "https://www.gut-hirschaue.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/293197992"
   },
   {
     "id": "osm-way-322897826",
@@ -28735,73 +28432,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1500643146"
-  },
-  {
-    "id": "osm-node-1838266065",
-    "name": "Aldags Erdbeeren",
-    "name_is_fallback": false,
-    "lat": 51.867301,
-    "lon": 14.629502,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "strawberries",
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries",
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 35692 6924"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1838266065"
   },
   {
     "id": "osm-node-2445445581",
@@ -30765,71 +30395,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11073528043"
   },
   {
-    "id": "osm-node-11089271183",
-    "name": "Heidelbeeren zum Selbstpflücken",
-    "name_is_fallback": false,
-    "lat": 52.31549,
-    "lon": 12.021168,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": "Mo-Sa 08:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11089271183"
-  },
-  {
     "id": "osm-node-12170692127",
     "name": "Steinberg Imkerei",
     "name_is_fallback": false,
@@ -31120,6 +30685,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12860638301"
+  },
+  {
+    "id": "osm-node-13301967999",
+    "name": "Фермерский автомат • Дичь, Колбасы",
+    "name_is_fallback": true,
+    "lat": 52.444198,
+    "lon": 12.428763,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "game",
+      "sausages"
+    ],
+    "products_confirmed": [
+      "game",
+      "sausages"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13301967999"
   },
   {
     "id": "osm-way-118557860",
@@ -33661,6 +33290,68 @@
     "osm_url": "https://www.openstreetmap.org/way/188935076"
   },
   {
+    "id": "osm-way-225021543",
+    "name": "Berliner Beerengarten",
+    "name_is_fallback": false,
+    "lat": 52.658044,
+    "lon": 13.331594,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "berries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.berlinerbeerengarten.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/225021543"
+  },
+  {
     "id": "osm-way-572791023",
     "name": "Imkerei Tony Hörning",
     "name_is_fallback": false,
@@ -33968,6 +33659,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11096772013"
+  },
+  {
+    "id": "osm-node-1838266065",
+    "name": "Aldags Erdbeeren",
+    "name_is_fallback": false,
+    "lat": 51.867301,
+    "lon": 14.629502,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "strawberries",
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "strawberries",
+      "berries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 35692 6924"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1838266065"
   },
   {
     "id": "osm-node-2641020440",
@@ -34833,6 +34588,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10933588998"
+  },
+  {
+    "id": "osm-node-11089271183",
+    "name": "Heidelbeeren zum Selbstpflücken",
+    "name_is_fallback": false,
+    "lat": 52.31549,
+    "lon": 12.021168,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "berries"
+    ],
+    "hours": {
+      "shop": "Mo-Sa 08:00-18:00",
+      "self_service": null,
+      "raw": "Mo-Sa 08:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11089271183"
   },
   {
     "id": "osm-node-11161749768",
@@ -35878,68 +35695,6 @@
     "osm_url": "https://www.openstreetmap.org/way/156668576"
   },
   {
-    "id": "osm-way-495730968",
-    "name": "Obsthof Molks",
-    "name_is_fallback": false,
-    "lat": 52.197344,
-    "lon": 10.721062,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "09:00-18:00",
-      "self_service": null,
-      "raw": "09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/495730968"
-  },
-  {
     "id": "osm-way-515285104",
     "name": "Dr. phil W. Greiner",
     "name_is_fallback": false,
@@ -36733,73 +36488,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12139458696"
   },
   {
-    "id": "osm-node-12359908468",
-    "name": "Автомат • Fleischerei Hanke",
-    "name_is_fallback": true,
-    "lat": 51.552092,
-    "lon": 12.974479,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "sausages",
-      "meat_general"
-    ],
-    "products_confirmed": [
-      "sausages",
-      "meat_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12359908468"
-  },
-  {
     "id": "osm-node-12381022958",
     "name": "Glücks-Ei",
     "name_is_fallback": false,
@@ -37189,19 +36877,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "honey_pantry",
-      "dairy_eggs"
+      "honey_pantry"
     ],
     "products_l2": [
-      "honey",
-      "eggs"
+      "honey"
     ],
     "products_confirmed": [
       "honey"
     ],
-    "products_inferred": [
-      "eggs"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -37426,140 +37110,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9042296344"
-  },
-  {
-    "id": "osm-node-9964722407",
-    "name": "Автомат • Lütte Meierie",
-    "name_is_fallback": true,
-    "lat": 53.429504,
-    "lon": 12.946067,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "milk",
-      "dairy_general",
-      "sausages"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "dairy_general",
-      "sausages"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Automat mit Milchprodukten, Wurst, Limonade, Bonbons u.a.",
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9964722407"
-  },
-  {
-    "id": "osm-node-10028169597",
-    "name": "Автомат • Landwirt Schramm",
-    "name_is_fallback": true,
-    "lat": 52.433895,
-    "lon": 12.920814,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "beef",
-      "meat_general",
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "beef",
-      "meat_general",
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Rindfleisch, Kartoffeln",
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10028169597"
   },
   {
     "id": "osm-node-11328697628",
@@ -37816,68 +37366,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12951440818"
-  },
-  {
-    "id": "osm-node-14032079234",
-    "name": "Obsthof Bosse - Verkaufsstand",
-    "name_is_fallback": false,
-    "lat": 51.495165,
-    "lon": 10.776674,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Freiherr-vom-Stein-Straße",
-      "postcode": "99734",
-      "city": "Nordhausen",
-      "formatted": "Freiherr-vom-Stein-Straße, 99734 Nordhausen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14032079234"
   },
   {
     "id": "osm-node-14097723112",
@@ -39117,19 +38605,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "honey_pantry",
-      "drinks"
+      "honey_pantry"
     ],
     "products_l2": [
-      "honey",
-      "wine"
+      "honey"
     ],
     "products_confirmed": [
       "honey"
     ],
-    "products_inferred": [
-      "wine"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -40153,6 +39637,62 @@
     "osm_url": "https://www.openstreetmap.org/way/162139127"
   },
   {
+    "id": "osm-way-495730968",
+    "name": "Obsthof Molks",
+    "name_is_fallback": false,
+    "lat": 52.197344,
+    "lon": 10.721062,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "09:00-18:00",
+      "self_service": null,
+      "raw": "09:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/495730968"
+  },
+  {
     "id": "osm-way-853685002",
     "name": "Hofladen im Jägerhaus",
     "name_is_fallback": false,
@@ -40340,7 +39880,7 @@
   },
   {
     "id": "osm-node-9831504783",
-    "name": "Фермерский автомат • Мясо, Мясо для гриля",
+    "name": "Фермерский автомат • Мясо для гриля",
     "name_is_fallback": true,
     "lat": 52.393538,
     "lon": 13.209499,
@@ -40355,12 +39895,9 @@
       "meat"
     ],
     "products_l2": [
-      "meat_general",
       "bbq_meat"
     ],
-    "products_confirmed": [
-      "meat_general"
-    ],
+    "products_confirmed": [],
     "products_inferred": [
       "bbq_meat"
     ],
@@ -40397,11 +39934,11 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 25,
+      "score": 10,
       "has_address": false,
       "has_hours": false,
       "has_contact": false,
-      "has_confirmed_products": true
+      "has_confirmed_products": false
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9831504783"
@@ -40769,6 +40306,71 @@
     "osm_url": "https://www.openstreetmap.org/node/12343908498"
   },
   {
+    "id": "osm-node-12359908468",
+    "name": "Автомат • Fleischerei Hanke",
+    "name_is_fallback": true,
+    "lat": 51.552092,
+    "lon": 12.974479,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "sausages"
+    ],
+    "products_confirmed": [
+      "sausages"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12359908468"
+  },
+  {
     "id": "osm-node-12941493551",
     "name": "Автомат • Delta-Alpha",
     "name_is_fallback": true,
@@ -41078,71 +40680,6 @@
     "osm_url": "https://www.openstreetmap.org/node/1789685530"
   },
   {
-    "id": "osm-node-2791960108",
-    "name": "Heidelbeeren",
-    "name_is_fallback": false,
-    "lat": 52.540562,
-    "lon": 10.716019,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2791960108"
-  },
-  {
     "id": "osm-node-3093934125",
     "name": "Kartoffeln, Eier",
     "name_is_fallback": false,
@@ -41206,71 +40743,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3093934125"
-  },
-  {
-    "id": "osm-node-3242882546",
-    "name": "Heidelbeeren",
-    "name_is_fallback": false,
-    "lat": 52.442695,
-    "lon": 10.538835,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3242882546"
   },
   {
     "id": "osm-node-3914810154",
@@ -41749,6 +41221,136 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9690197343"
+  },
+  {
+    "id": "osm-node-9964722407",
+    "name": "Автомат • Lütte Meierie",
+    "name_is_fallback": true,
+    "lat": 53.429504,
+    "lon": 12.946067,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "milk",
+      "sausages"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "milk",
+      "sausages"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Automat mit Milchprodukten, Wurst, Limonade, Bonbons u.a.",
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9964722407"
+  },
+  {
+    "id": "osm-node-10028169597",
+    "name": "Автомат • Landwirt Schramm",
+    "name_is_fallback": true,
+    "lat": 52.433895,
+    "lon": 12.920814,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "meat",
+      "produce"
+    ],
+    "products_l2": [
+      "beef",
+      "potatoes"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "beef",
+      "potatoes"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Rindfleisch, Kartoffeln",
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10028169597"
   },
   {
     "id": "osm-node-12052923485",
@@ -42593,6 +42195,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13839922145"
+  },
+  {
+    "id": "osm-node-14032079234",
+    "name": "Obsthof Bosse - Verkaufsstand",
+    "name_is_fallback": false,
+    "lat": 51.495165,
+    "lon": 10.776674,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Freiherr-vom-Stein-Straße",
+      "postcode": "99734",
+      "city": "Nordhausen",
+      "formatted": "Freiherr-vom-Stein-Straße, 99734 Nordhausen"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14032079234"
   },
   {
     "id": "osm-way-108785762",
@@ -46049,6 +45707,68 @@
     "osm_url": "https://www.openstreetmap.org/node/2692473084"
   },
   {
+    "id": "osm-node-2791960108",
+    "name": "Heidelbeeren",
+    "name_is_fallback": false,
+    "lat": 52.540562,
+    "lon": 10.716019,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "berries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2791960108"
+  },
+  {
     "id": "osm-node-3093580071",
     "name": "Zier- und Speisekürbisse, Blumen, Holzsterne, Holzpilze und Brennholz",
     "name_is_fallback": false,
@@ -46109,6 +45829,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3093580071"
+  },
+  {
+    "id": "osm-node-3242882546",
+    "name": "Heidelbeeren",
+    "name_is_fallback": false,
+    "lat": 52.442695,
+    "lon": 10.538835,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "berries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3242882546"
   },
   {
     "id": "osm-node-3627131657",
@@ -47792,68 +47574,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9212470904"
-  },
-  {
-    "id": "osm-node-9297302823",
-    "name": "Saftkiste.de",
-    "name_is_fallback": false,
-    "lat": 52.592469,
-    "lon": 13.415651,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "juice"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "juice"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9297302823"
   },
   {
     "id": "osm-node-9355746513",
@@ -51345,68 +51065,6 @@
     "osm_url": "https://www.openstreetmap.org/way/303845533"
   },
   {
-    "id": "osm-way-429581554",
-    "name": "Obsthof Am Süßen See",
-    "name_is_fallback": false,
-    "lat": 51.493769,
-    "lon": 11.647106,
-    "region_id": "de-ost-berlin",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/429581554"
-  },
-  {
     "id": "osm-way-1089374194",
     "name": "Imker Andreas",
     "name_is_fallback": false,
@@ -53789,6 +53447,62 @@
     "osm_url": "https://www.openstreetmap.org/node/9219502618"
   },
   {
+    "id": "osm-node-9297302823",
+    "name": "Saftkiste.de",
+    "name_is_fallback": false,
+    "lat": 52.592469,
+    "lon": 13.415651,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9297302823"
+  },
+  {
     "id": "osm-node-9466149398",
     "name": "Фермерский автомат",
     "name_is_fallback": true,
@@ -56083,6 +55797,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/185405755"
+  },
+  {
+    "id": "osm-way-429581554",
+    "name": "Obsthof Am Süßen See",
+    "name_is_fallback": false,
+    "lat": 51.493769,
+    "lon": 11.647106,
+    "region_id": "de-ost-berlin",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/429581554"
   },
   {
     "id": "osm-way-491906128",

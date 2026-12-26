@@ -13,18 +13,15 @@
     "is_24_7": false,
     "is_vending": true,
     "products_l1": [
-      "dairy_eggs",
-      "meat"
+      "dairy_eggs"
     ],
     "products_l2": [
       "eggs",
-      "cheese",
-      "meat_general"
+      "cheese"
     ],
     "products_confirmed": [
       "eggs",
-      "cheese",
-      "meat_general"
+      "cheese"
     ],
     "products_inferred": [],
     "hours": {
@@ -82,16 +79,10 @@
     ],
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
+    "products_l1": [],
+    "products_l2": [],
     "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": "Mo-Fr 09:00-17:30; Sa 09:00-16:00",
       "self_service": null,
@@ -125,7 +116,7 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 85,
+      "score": 75,
       "has_address": true,
       "has_hours": true,
       "has_contact": true,
@@ -195,152 +186,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5173224320"
-  },
-  {
-    "id": "osm-node-13813701042",
-    "name": "Автомат • Tuinbedrijf Bonten",
-    "name_is_fallback": true,
-    "lat": 51.23636,
-    "lon": 5.887382,
-    "region_id": "nl-limburg",
-    "country": "NL",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "dairy_general",
-      "potatoes",
-      "asparagus",
-      "strawberries",
-      "apples"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "dairy_general",
-      "potatoes",
-      "asparagus",
-      "strawberries",
-      "apples"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Su 08:00-20:00",
-      "raw": "Mo-Su 08:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Koelenstraat 2",
-      "postcode": "6095PB",
-      "city": "Baexem",
-      "formatted": "Koelenstraat 2, 6095PB Baexem"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13813701042"
-  },
-  {
-    "id": "osm-node-2828037036",
-    "name": "Streekproduct Limburg",
-    "name_is_fallback": false,
-    "lat": 51.259263,
-    "lon": 5.825997,
-    "region_id": "nl-limburg",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "dairy_general",
-      "poultry",
-      "vegetables",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "dairy_general",
-      "poultry",
-      "vegetables",
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Th 09:30-17:00; Fr,Sa 09:00-17:00",
-      "self_service": null,
-      "raw": "Th 09:30-17:00; Fr,Sa 09:00-17:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Leveroysedijk 10",
-      "postcode": "6091NV",
-      "city": "Leveroy",
-      "formatted": "Leveroysedijk 10, 6091NV Leveroy"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Groente en fruit, streekproducten, zuivel, kant-en-klaar",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2828037036"
   },
   {
     "id": "osm-node-3006306277",
@@ -623,6 +468,76 @@
     "osm_url": "https://www.openstreetmap.org/way/56973446"
   },
   {
+    "id": "osm-node-2828037036",
+    "name": "Streekproduct Limburg",
+    "name_is_fallback": false,
+    "lat": 51.259263,
+    "lon": 5.825997,
+    "region_id": "nl-limburg",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "produce"
+    ],
+    "products_l2": [
+      "dairy_general",
+      "vegetables",
+      "fruit"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "dairy_general",
+      "vegetables",
+      "fruit"
+    ],
+    "hours": {
+      "shop": "Th 09:30-17:00; Fr,Sa 09:00-17:00",
+      "self_service": null,
+      "raw": "Th 09:30-17:00; Fr,Sa 09:00-17:00"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": "Leveroysedijk 10",
+      "postcode": "6091NV",
+      "city": "Leveroy",
+      "formatted": "Leveroysedijk 10, 6091NV Leveroy"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Groente en fruit, streekproducten, zuivel, kant-en-klaar",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2828037036"
+  },
+  {
     "id": "osm-node-2929706299",
     "name": "Kraom Beer",
     "name_is_fallback": false,
@@ -747,68 +662,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9804274038"
   },
   {
-    "id": "osm-node-11834572486",
-    "name": "Appelboer Jurrius",
-    "name_is_fallback": false,
-    "lat": 51.464115,
-    "lon": 5.658387,
-    "region_id": "nl-limburg",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "apples"
-    ],
-    "hours": {
-      "shop": "Tu 13:00-17:30; Sa 08:30-16:30",
-      "self_service": null,
-      "raw": "Tu 13:00-17:30; Sa 08:30-16:30"
-    },
-    "payments": [],
-    "address": {
-      "street": "Goorsebaan 16",
-      "postcode": "5706LG",
-      "city": "Helmond",
-      "formatted": "Goorsebaan 16, 5706LG Helmond"
-    },
-    "contacts": {
-      "website": "https://appelboer.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11834572486"
-  },
-  {
     "id": "osm-node-2147466281",
     "name": "Wijngoed Thorn",
     "name_is_fallback": false,
@@ -871,6 +724,75 @@
     "osm_url": "https://www.openstreetmap.org/node/2147466281"
   },
   {
+    "id": "osm-node-13813701042",
+    "name": "Автомат • Tuinbedrijf Bonten",
+    "name_is_fallback": true,
+    "lat": 51.23636,
+    "lon": 5.887382,
+    "region_id": "nl-limburg",
+    "country": "NL",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "produce"
+    ],
+    "products_l2": [
+      "eggs",
+      "potatoes",
+      "asparagus",
+      "strawberries"
+    ],
+    "products_confirmed": [
+      "eggs",
+      "potatoes",
+      "asparagus",
+      "strawberries"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "Mo-Su 08:00-20:00",
+      "raw": "Mo-Su 08:00-20:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Koelenstraat 2",
+      "postcode": "6095PB",
+      "city": "Baexem",
+      "formatted": "Koelenstraat 2, 6095PB Baexem"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13813701042"
+  },
+  {
     "id": "osm-node-13942286331",
     "name": "Landwinkel Klein Amerika",
     "name_is_fallback": false,
@@ -931,70 +853,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13942286331"
-  },
-  {
-    "id": "osm-way-1552588863",
-    "name": "Melktap de Hugtenhoeve",
-    "name_is_fallback": false,
-    "lat": 51.321242,
-    "lon": 5.666537,
-    "region_id": "nl-limburg",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "raw_milk",
-      "milk"
-    ],
-    "hours": {
-      "shop": "Mo-Su 07:00-22:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-22:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Hugten 24",
-      "postcode": "6026RG",
-      "city": "Maarheeze",
-      "formatted": "Hugten 24, 6026RG Maarheeze"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+31 6 12133332"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1552588863"
   },
   {
     "id": "osm-node-2901804647",
@@ -1227,6 +1085,62 @@
     "osm_url": "https://www.openstreetmap.org/node/9666757002"
   },
   {
+    "id": "osm-node-11834572486",
+    "name": "Appelboer Jurrius",
+    "name_is_fallback": false,
+    "lat": 51.464115,
+    "lon": 5.658387,
+    "region_id": "nl-limburg",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Tu 13:00-17:30; Sa 08:30-16:30",
+      "self_service": null,
+      "raw": "Tu 13:00-17:30; Sa 08:30-16:30"
+    },
+    "payments": [],
+    "address": {
+      "street": "Goorsebaan 16",
+      "postcode": "5706LG",
+      "city": "Helmond",
+      "formatted": "Goorsebaan 16, 5706LG Helmond"
+    },
+    "contacts": {
+      "website": "https://appelboer.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11834572486"
+  },
+  {
     "id": "osm-way-289441233",
     "name": "Tuinbedrijf Bonten",
     "name_is_fallback": false,
@@ -1401,11 +1315,11 @@
     "osm_url": "https://www.openstreetmap.org/node/2753033777"
   },
   {
-    "id": "osm-node-2870584578",
-    "name": "Juul's Groenten",
+    "id": "osm-way-1552588863",
+    "name": "Melktap de Hugtenhoeve",
     "name_is_fallback": false,
-    "lat": 51.641256,
-    "lon": 5.854936,
+    "lat": 51.321242,
+    "lon": 5.666537,
     "region_id": "nl-limburg",
     "country": "NL",
     "categories": [
@@ -1414,33 +1328,30 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "meat",
-      "produce"
+      "dairy_eggs"
     ],
     "products_l2": [
-      "poultry",
-      "vegetables"
+      "raw_milk"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "poultry",
-      "vegetables"
+      "raw_milk"
     ],
     "hours": {
-      "shop": null,
+      "shop": "Mo-Su 07:00-22:00",
       "self_service": null,
-      "raw": null
+      "raw": "Mo-Su 07:00-22:00"
     },
     "payments": [],
     "address": {
-      "street": "De Quayweg 2",
-      "postcode": "5846AR",
-      "city": "Ledeacker",
-      "formatted": "De Quayweg 2, 5846AR Ledeacker"
+      "street": "Hugten 24",
+      "postcode": "6026RG",
+      "city": "Maarheeze",
+      "formatted": "Hugten 24, 6026RG Maarheeze"
     },
     "contacts": {
-      "website": "https://www.juulsgroenten.nl/",
-      "phone": null
+      "website": null,
+      "phone": "+31 6 12133332"
     },
     "amenities": {
       "tasting": false,
@@ -1456,14 +1367,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 60,
+      "score": 85,
       "has_address": true,
-      "has_hours": false,
+      "has_hours": true,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2870584578"
+    "osm_url": "https://www.openstreetmap.org/way/1552588863"
   },
   {
     "id": "osm-node-2827876106",
@@ -1817,6 +1728,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2792273977"
+  },
+  {
+    "id": "osm-node-2870584578",
+    "name": "Juul's Groenten",
+    "name_is_fallback": false,
+    "lat": 51.641256,
+    "lon": 5.854936,
+    "region_id": "nl-limburg",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "De Quayweg 2",
+      "postcode": "5846AR",
+      "city": "Ledeacker",
+      "formatted": "De Quayweg 2, 5846AR Ledeacker"
+    },
+    "contacts": {
+      "website": "https://www.juulsgroenten.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2870584578"
   },
   {
     "id": "osm-node-11040226505",
@@ -2480,130 +2453,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14127976134"
   },
   {
-    "id": "osm-node-2814039979",
-    "name": "Fruitbedrijf Heusschen",
-    "name_is_fallback": false,
-    "lat": 50.867541,
-    "lon": 5.899698,
-    "region_id": "nl-limburg",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Termoors 40",
-      "postcode": "6311BC",
-      "city": "Ransdaal",
-      "formatted": "Termoors 40, 6311BC Ransdaal"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+31 43 459 3025"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2814039979"
-  },
-  {
-    "id": "osm-node-3009043629",
-    "name": "Fruitbedrijf Kessels",
-    "name_is_fallback": false,
-    "lat": 51.332858,
-    "lon": 5.994075,
-    "region_id": "nl-limburg",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Beekstraat 70",
-      "postcode": "5981NV",
-      "city": "Panningen",
-      "formatted": "Beekstraat 70, 5981NV Panningen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+31 77 307 5756"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3009043629"
-  },
-  {
     "id": "osm-node-14141848317",
     "name": "Landwinkel Bisschof",
     "name_is_fallback": false,
@@ -2911,6 +2760,118 @@
     "osm_url": "https://www.openstreetmap.org/way/289454909"
   },
   {
+    "id": "osm-node-2814039979",
+    "name": "Fruitbedrijf Heusschen",
+    "name_is_fallback": false,
+    "lat": 50.867541,
+    "lon": 5.899698,
+    "region_id": "nl-limburg",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Termoors 40",
+      "postcode": "6311BC",
+      "city": "Ransdaal",
+      "formatted": "Termoors 40, 6311BC Ransdaal"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+31 43 459 3025"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2814039979"
+  },
+  {
+    "id": "osm-node-3009043629",
+    "name": "Fruitbedrijf Kessels",
+    "name_is_fallback": false,
+    "lat": 51.332858,
+    "lon": 5.994075,
+    "region_id": "nl-limburg",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Beekstraat 70",
+      "postcode": "5981NV",
+      "city": "Panningen",
+      "formatted": "Beekstraat 70, 5981NV Panningen"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+31 77 307 5756"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3009043629"
+  },
+  {
     "id": "osm-node-10250160486",
     "name": "Melktap Franssen",
     "name_is_fallback": false,
@@ -3150,68 +3111,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13975339402"
-  },
-  {
-    "id": "osm-node-3006821812",
-    "name": "Fruitbedrijf Kers en Zo",
-    "name_is_fallback": false,
-    "lat": 51.683568,
-    "lon": 5.830841,
-    "region_id": "nl-limburg",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hapseweg 19",
-      "postcode": "5454NS",
-      "city": "Sint Hubert",
-      "formatted": "Hapseweg 19, 5454NS Sint Hubert"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3006821812"
   },
   {
     "id": "osm-node-4709747560",
@@ -3508,6 +3407,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2928214087"
+  },
+  {
+    "id": "osm-node-3006821812",
+    "name": "Fruitbedrijf Kers en Zo",
+    "name_is_fallback": false,
+    "lat": 51.683568,
+    "lon": 5.830841,
+    "region_id": "nl-limburg",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Hapseweg 19",
+      "postcode": "5454NS",
+      "city": "Sint Hubert",
+      "formatted": "Hapseweg 19, 5454NS Sint Hubert"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3006821812"
   },
   {
     "id": "osm-node-8828245346",
@@ -4072,130 +4027,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10222601361"
   },
   {
-    "id": "osm-node-13622595431",
-    "name": "Фермерский автомат • Фрукты",
-    "name_is_fallback": true,
-    "lat": 50.857816,
-    "lon": 5.804457,
-    "region_id": "nl-limburg",
-    "country": "NL",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [
-      "fruit"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13622595431"
-  },
-  {
-    "id": "osm-way-280905465",
-    "name": "De Fruithal",
-    "name_is_fallback": false,
-    "lat": 51.248121,
-    "lon": 5.743023,
-    "region_id": "nl-limburg",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/280905465"
-  },
-  {
     "id": "osm-node-5978454144",
     "name": "Schulteis",
     "name_is_fallback": false,
@@ -4362,6 +4193,118 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13136100483"
+  },
+  {
+    "id": "osm-node-13622595431",
+    "name": "Фермерский автомат",
+    "name_is_fallback": true,
+    "lat": 50.857816,
+    "lon": 5.804457,
+    "region_id": "nl-limburg",
+    "country": "NL",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13622595431"
+  },
+  {
+    "id": "osm-way-280905465",
+    "name": "De Fruithal",
+    "name_is_fallback": false,
+    "lat": 51.248121,
+    "lon": 5.743023,
+    "region_id": "nl-limburg",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/280905465"
   },
   {
     "id": "osm-way-1561325902",

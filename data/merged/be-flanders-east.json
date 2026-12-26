@@ -353,21 +353,17 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "meat"
+      "produce"
     ],
     "products_l2": [
       "vegetables",
-      "fruit",
-      "poultry"
+      "fruit"
     ],
     "products_confirmed": [
       "vegetables",
       "fruit"
     ],
-    "products_inferred": [
-      "poultry"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": "Mo-Fr 08:00-19:00; Sa 08:00-18:30",
       "self_service": null,
@@ -406,79 +402,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6121312288"
-  },
-  {
-    "id": "osm-node-11898633586",
-    "name": "Korenbloemhoeve",
-    "name_is_fallback": false,
-    "lat": 51.080764,
-    "lon": 3.133693,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "bakery"
-    ],
-    "products_l2": [
-      "potatoes",
-      "strawberries",
-      "apples",
-      "bread"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes",
-      "strawberries",
-      "apples",
-      "bread"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Korenbloemstraat 53",
-      "postcode": "8820",
-      "city": "Torhout",
-      "formatted": "Korenbloemstraat 53, 8820 Torhout"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+32 494 87 32 23"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "automaat met aardappelen, brood en andere (hoeve-) producten (in seizoen bv. aardbeien)",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11898633586"
   },
   {
     "id": "osm-node-12157874092",
@@ -715,12 +638,9 @@
       "dairy_eggs"
     ],
     "products_l2": [
-      "dairy_general",
       "milk"
     ],
-    "products_confirmed": [
-      "dairy_general"
-    ],
+    "products_confirmed": [],
     "products_inferred": [
       "milk"
     ],
@@ -756,11 +676,11 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 100,
+      "score": 85,
       "has_address": true,
       "has_hours": true,
       "has_contact": true,
-      "has_confirmed_products": true
+      "has_confirmed_products": false
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8142772383"
@@ -830,76 +750,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8956029903"
   },
   {
-    "id": "osm-node-5801780381",
-    "name": "Pluk je Fruit",
-    "name_is_fallback": false,
-    "lat": 51.158816,
-    "lon": 4.440244,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "berries",
-      "fruit",
-      "honey",
-      "juice"
-    ],
-    "products_confirmed": [
-      "berries",
-      "fruit",
-      "honey",
-      "juice"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Drie Eikenstraat 13",
-      "postcode": "2650",
-      "city": "Edegem",
-      "formatted": "Drie Eikenstraat 13, 2650 Edegem"
-    },
-    "contacts": {
-      "website": "https://plukjefruit.be/",
-      "phone": "+32 471 83 28 74"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5801780381"
-  },
-  {
     "id": "osm-node-6367817222",
     "name": "Ferme du Gasi",
     "name_is_fallback": false,
@@ -913,23 +763,19 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "meat"
+      "produce"
     ],
     "products_l2": [
       "berries",
       "vegetables",
-      "fruit",
-      "poultry"
+      "fruit"
     ],
     "products_confirmed": [
       "berries",
       "vegetables",
       "fruit"
     ],
-    "products_inferred": [
-      "poultry"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": "Sa 10:00-17:00",
       "self_service": null,
@@ -1099,73 +945,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13776306636"
-  },
-  {
-    "id": "osm-node-13825142133",
-    "name": "De Zaaier",
-    "name_is_fallback": false,
-    "lat": 51.107084,
-    "lon": 3.233435,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "poultry",
-      "vegetables",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry",
-      "vegetables",
-      "fruit"
-    ],
-    "hours": {
-      "shop": "We 13:00-19:00; Fr 15:00-19:00; Sa 09:00-17:00",
-      "self_service": null,
-      "raw": "We 13:00-19:00; Fr 15:00-19:00; Sa 09:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Korte Akkerstraat 2",
-      "postcode": null,
-      "city": null,
-      "formatted": "Korte Akkerstraat 2"
-    },
-    "contacts": {
-      "website": "https://zaaier.be/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "winkeltje met groenten en fruit van eigen kweek en van andere bioboeren, en andere producten",
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13825142133"
   },
   {
     "id": "osm-node-2600486387",
@@ -1478,6 +1257,77 @@
     "osm_url": "https://www.openstreetmap.org/node/11895525085"
   },
   {
+    "id": "osm-node-11898633586",
+    "name": "Korenbloemhoeve",
+    "name_is_fallback": false,
+    "lat": 51.080764,
+    "lon": 3.133693,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [
+      "produce",
+      "bakery"
+    ],
+    "products_l2": [
+      "potatoes",
+      "strawberries",
+      "bread"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "potatoes",
+      "strawberries",
+      "bread"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": "Korenbloemstraat 53",
+      "postcode": "8820",
+      "city": "Torhout",
+      "formatted": "Korenbloemstraat 53, 8820 Torhout"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+32 494 87 32 23"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "automaat met aardappelen, brood en andere (hoeve-) producten (in seizoen bv. aardbeien)",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11898633586"
+  },
+  {
     "id": "osm-node-13510227901",
     "name": "Brouwerij The Musketeers",
     "name_is_fallback": false,
@@ -1600,139 +1450,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/311006992"
-  },
-  {
-    "id": "osm-way-1119256264",
-    "name": "De Boterhoeve",
-    "name_is_fallback": false,
-    "lat": 50.980796,
-    "lon": 2.887296,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "butter"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "butter"
-    ],
-    "hours": {
-      "shop": "Mo 14:00-17:30; Tu-Th 10:00-17:30; Fr-Su off",
-      "self_service": null,
-      "raw": "Mo 14:00-17:30; Tu-Th 10:00-17:30; Fr-Su off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Woumenstraat 5",
-      "postcode": "8650",
-      "city": "Houthulst",
-      "formatted": "Woumenstraat 5, 8650 Houthulst"
-    },
-    "contacts": {
-      "website": "https://deboterhoeve.jouwweb.be/",
-      "phone": "+32 474 81 26 74"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1119256264"
-  },
-  {
-    "id": "osm-node-7415524444",
-    "name": "Moeninckhof",
-    "name_is_fallback": false,
-    "lat": 51.017445,
-    "lon": 3.392794,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "milk",
-      "yogurt",
-      "dairy_general",
-      "potatoes",
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "yogurt",
-      "dairy_general",
-      "potatoes",
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Nagelstraat 26",
-      "postcode": null,
-      "city": null,
-      "formatted": "Nagelstraat 26"
-    },
-    "contacts": {
-      "website": "https://www.moeninckhof.be/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Zuivel: karnemelk yoghurts ijs vla ... en aardappelen",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7415524444"
   },
   {
     "id": "osm-node-12078156960",
@@ -1916,6 +1633,73 @@
     "osm_url": "https://www.openstreetmap.org/way/1361448305"
   },
   {
+    "id": "osm-node-5801780381",
+    "name": "Pluk je Fruit",
+    "name_is_fallback": false,
+    "lat": 51.158816,
+    "lon": 4.440244,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "berries",
+      "fruit",
+      "honey"
+    ],
+    "products_confirmed": [
+      "berries",
+      "fruit",
+      "honey"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Drie Eikenstraat 13",
+      "postcode": "2650",
+      "city": "Edegem",
+      "formatted": "Drie Eikenstraat 13, 2650 Edegem"
+    },
+    "contacts": {
+      "website": "https://plukjefruit.be/",
+      "phone": "+32 471 83 28 74"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5801780381"
+  },
+  {
     "id": "osm-node-10099222061",
     "name": "Автомат • Bakkerijk Lorenzo",
     "name_is_fallback": true,
@@ -1979,71 +1763,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10099222061"
-  },
-  {
-    "id": "osm-node-11103177673",
-    "name": "De Groentehoeve",
-    "name_is_fallback": false,
-    "lat": 51.037656,
-    "lon": 3.108592,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "poultry",
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry",
-      "vegetables"
-    ],
-    "hours": {
-      "shop": "Mo,Tu,Th 13:15-18:00; Fr 09:30-12:00,13:15-18:00; Sa 09:30-12:00,13:15-17:00",
-      "self_service": null,
-      "raw": "Mo,Tu,Th 13:15-18:00; Fr 09:30-12:00,13:15-18:00; Sa 09:30-12:00,13:15-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Roeselaarseweg 36",
-      "postcode": "8820",
-      "city": "Torhout",
-      "formatted": "Roeselaarseweg 36, 8820 Torhout"
-    },
-    "contacts": {
-      "website": "https://groentehoeve.be/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11103177673"
   },
   {
     "id": "osm-node-11353505505",
@@ -2304,6 +2023,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12284807501"
+  },
+  {
+    "id": "osm-node-13825142133",
+    "name": "De Zaaier",
+    "name_is_fallback": false,
+    "lat": 51.107084,
+    "lon": 3.233435,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables",
+      "fruit"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables",
+      "fruit"
+    ],
+    "hours": {
+      "shop": "We 13:00-19:00; Fr 15:00-19:00; Sa 09:00-17:00",
+      "self_service": null,
+      "raw": "We 13:00-19:00; Fr 15:00-19:00; Sa 09:00-17:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Korte Akkerstraat 2",
+      "postcode": null,
+      "city": null,
+      "formatted": "Korte Akkerstraat 2"
+    },
+    "contacts": {
+      "website": "https://zaaier.be/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "winkeltje met groenten en fruit van eigen kweek en van andere bioboeren, en andere producten",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13825142133"
   },
   {
     "id": "osm-node-5022039028",
@@ -3123,6 +2906,62 @@
     "osm_url": "https://www.openstreetmap.org/way/305237454"
   },
   {
+    "id": "osm-way-1119256264",
+    "name": "De Boterhoeve",
+    "name_is_fallback": false,
+    "lat": 50.980796,
+    "lon": 2.887296,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo 14:00-17:30; Tu-Th 10:00-17:30; Fr-Su off",
+      "self_service": null,
+      "raw": "Mo 14:00-17:30; Tu-Th 10:00-17:30; Fr-Su off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Woumenstraat 5",
+      "postcode": "8650",
+      "city": "Houthulst",
+      "formatted": "Woumenstraat 5, 8650 Houthulst"
+    },
+    "contacts": {
+      "website": "https://deboterhoeve.jouwweb.be/",
+      "phone": "+32 474 81 26 74"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/1119256264"
+  },
+  {
     "id": "osm-node-3164260089",
     "name": "De Struise Brouwers",
     "name_is_fallback": false,
@@ -3183,130 +3022,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3164260089"
-  },
-  {
-    "id": "osm-node-5695241242",
-    "name": "Fruitmarkt Cools",
-    "name_is_fallback": false,
-    "lat": 51.069176,
-    "lon": 4.987989,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Mo-Sa 09:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Sa 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Diestsebaan 15",
-      "postcode": "2431",
-      "city": "Veerle-Laakdal",
-      "formatted": "Diestsebaan 15, 2431 Veerle-Laakdal"
-    },
-    "contacts": {
-      "website": "https://www.fruitmarktcools.be/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5695241242"
-  },
-  {
-    "id": "osm-node-8209551880",
-    "name": "Kaasboerderij De Moerenaar",
-    "name_is_fallback": false,
-    "lat": 51.028335,
-    "lon": 2.58605,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": "Apr 01-Sep 30 09:00-18:00; Oct 01-Mar 31 10:00-17:00; Su 10:00-12:00",
-      "self_service": null,
-      "raw": "Apr 01-Sep 30 09:00-18:00; Oct 01-Mar 31 10:00-17:00; Su 10:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Middenweg 7",
-      "postcode": null,
-      "city": null,
-      "formatted": "Middenweg 7"
-    },
-    "contacts": {
-      "website": "https://www.demoerenaar.be/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8209551880"
   },
   {
     "id": "osm-node-8540202065",
@@ -3375,11 +3090,11 @@
     "osm_url": "https://www.openstreetmap.org/node/8540202065"
   },
   {
-    "id": "osm-node-9848528140",
-    "name": "Kaasboerderij ' t Leenhof",
+    "id": "osm-node-11103177673",
+    "name": "De Groentehoeve",
     "name_is_fallback": false,
-    "lat": 51.072246,
-    "lon": 4.015214,
+    "lat": 51.037656,
+    "lon": 3.108592,
     "region_id": "be-flanders-east",
     "country": "BE",
     "categories": [
@@ -3388,29 +3103,29 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "dairy_eggs"
+      "produce"
     ],
     "products_l2": [
-      "cheese"
+      "vegetables"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "cheese"
+      "vegetables"
     ],
     "hours": {
-      "shop": "Mo, We-Sa 10:00-18:00",
+      "shop": "Mo,Tu,Th 13:15-18:00; Fr 09:30-12:00,13:15-18:00; Sa 09:30-12:00,13:15-17:00",
       "self_service": null,
-      "raw": "Mo, We-Sa 10:00-18:00"
+      "raw": "Mo,Tu,Th 13:15-18:00; Fr 09:30-12:00,13:15-18:00; Sa 09:30-12:00,13:15-17:00"
     },
     "payments": [],
     "address": {
-      "street": "Wezepoelstraat 162",
-      "postcode": null,
-      "city": null,
-      "formatted": "Wezepoelstraat 162"
+      "street": "Roeselaarseweg 36",
+      "postcode": "8820",
+      "city": "Torhout",
+      "formatted": "Roeselaarseweg 36, 8820 Torhout"
     },
     "contacts": {
-      "website": "https://leenhof.be/",
+      "website": "https://groentehoeve.be/",
       "phone": null
     },
     "amenities": {
@@ -3419,7 +3134,7 @@
       "parking": false
     },
     "notes": null,
-    "organic": false,
+    "organic": true,
     "seasonal": false,
     "self_service": false,
     "own_production": false,
@@ -3434,7 +3149,7 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9848528140"
+    "osm_url": "https://www.openstreetmap.org/node/11103177673"
   },
   {
     "id": "osm-way-779999263",
@@ -3747,77 +3462,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3941423811"
-  },
-  {
-    "id": "osm-node-7425791314",
-    "name": "Seizoenswinkel aardbeien",
-    "name_is_fallback": false,
-    "lat": 51.039859,
-    "lon": 3.142154,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "poultry",
-      "strawberries",
-      "berries",
-      "vegetables",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry",
-      "strawberries",
-      "berries",
-      "vegetables",
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kattestraat 9",
-      "postcode": "8810",
-      "city": "Lichtervelde",
-      "formatted": "Kattestraat 9, 8810 Lichtervelde"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+32 499 75 71 48"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Aardbeien en frambozen eigen kweek, verse groenten en fruit.",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7425791314"
   },
   {
     "id": "osm-node-9498731167",
@@ -4845,6 +4489,62 @@
     "osm_url": "https://www.openstreetmap.org/node/5656176582"
   },
   {
+    "id": "osm-node-5695241242",
+    "name": "Fruitmarkt Cools",
+    "name_is_fallback": false,
+    "lat": 51.069176,
+    "lon": 4.987989,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Sa 09:00-18:00",
+      "self_service": null,
+      "raw": "Mo-Sa 09:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Diestsebaan 15",
+      "postcode": "2431",
+      "city": "Veerle-Laakdal",
+      "formatted": "Diestsebaan 15, 2431 Veerle-Laakdal"
+    },
+    "contacts": {
+      "website": "https://www.fruitmarktcools.be/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5695241242"
+  },
+  {
     "id": "osm-node-5718530312",
     "name": "The Brew Society",
     "name_is_fallback": false,
@@ -5273,11 +4973,11 @@
     "osm_url": "https://www.openstreetmap.org/node/7514588929"
   },
   {
-    "id": "osm-node-7572669373",
-    "name": "Fruitmarkt Cools (Meerhout)",
+    "id": "osm-node-8209551880",
+    "name": "Kaasboerderij De Moerenaar",
     "name_is_fallback": false,
-    "lat": 51.135644,
-    "lon": 5.081931,
+    "lat": 51.028335,
+    "lon": 2.58605,
     "region_id": "be-flanders-east",
     "country": "BE",
     "categories": [
@@ -5285,31 +4985,25 @@
     ],
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
+    "products_l1": [],
+    "products_l2": [],
     "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
+    "products_inferred": [],
     "hours": {
-      "shop": null,
+      "shop": "Apr 01-Sep 30 09:00-18:00; Oct 01-Mar 31 10:00-17:00; Su 10:00-12:00",
       "self_service": null,
-      "raw": null
+      "raw": "Apr 01-Sep 30 09:00-18:00; Oct 01-Mar 31 10:00-17:00; Su 10:00-12:00"
     },
     "payments": [],
     "address": {
-      "street": "Molenstraat 76",
-      "postcode": "2450",
-      "city": "Meerhout",
-      "formatted": "Molenstraat 76, 2450 Meerhout"
+      "street": "Middenweg 7",
+      "postcode": null,
+      "city": null,
+      "formatted": "Middenweg 7"
     },
     "contacts": {
-      "website": "https://www.fruitmarktcools.be/onze-winkels/meerhout/",
-      "phone": "+32 14 21 60 68"
+      "website": "https://www.demoerenaar.be/",
+      "phone": null
     },
     "amenities": {
       "tasting": false,
@@ -5325,76 +5019,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 60,
+      "score": 75,
       "has_address": true,
-      "has_hours": false,
+      "has_hours": true,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7572669373"
-  },
-  {
-    "id": "osm-node-7655714127",
-    "name": "PomPomPom",
-    "name_is_fallback": false,
-    "lat": 50.722373,
-    "lon": 3.653754,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Aulnoit 13",
-      "postcode": "7890",
-      "city": "Ellezelles",
-      "formatted": "Aulnoit 13, 7890 Ellezelles"
-    },
-    "contacts": {
-      "website": "https://www.greenloft.org",
-      "phone": "+32 475 94 41 50"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Anciennes variétés de pommes et de poires\nProduction de raisins de table et petits fruits rouges",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7655714127"
+    "osm_url": "https://www.openstreetmap.org/node/8209551880"
   },
   {
     "id": "osm-node-8463587172",
@@ -5459,11 +5091,11 @@
     "osm_url": "https://www.openstreetmap.org/node/8463587172"
   },
   {
-    "id": "osm-node-9626616900",
-    "name": "De Fruitschuur",
+    "id": "osm-node-9848528140",
+    "name": "Kaasboerderij ' t Leenhof",
     "name_is_fallback": false,
-    "lat": 50.962795,
-    "lon": 4.899185,
+    "lat": 51.072246,
+    "lon": 4.015214,
     "region_id": "be-flanders-east",
     "country": "BE",
     "categories": [
@@ -5471,31 +5103,25 @@
     ],
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
+    "products_l1": [],
+    "products_l2": [],
     "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
+    "products_inferred": [],
     "hours": {
-      "shop": null,
+      "shop": "Mo, We-Sa 10:00-18:00",
       "self_service": null,
-      "raw": null
+      "raw": "Mo, We-Sa 10:00-18:00"
     },
     "payments": [],
     "address": {
-      "street": "Tieltseweg 198",
-      "postcode": "3202",
-      "city": "Rillaar",
-      "formatted": "Tieltseweg 198, 3202 Rillaar"
+      "street": "Wezepoelstraat 162",
+      "postcode": null,
+      "city": null,
+      "formatted": "Wezepoelstraat 162"
     },
     "contacts": {
-      "website": "https://fruitschuurrillaar.be/",
-      "phone": "+32 472 83 75 21"
+      "website": "https://leenhof.be/",
+      "phone": null
     },
     "amenities": {
       "tasting": false,
@@ -5511,14 +5137,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 60,
+      "score": 75,
       "has_address": true,
-      "has_hours": false,
+      "has_hours": true,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9626616900"
+    "osm_url": "https://www.openstreetmap.org/node/9848528140"
   },
   {
     "id": "osm-node-9925471546",
@@ -5581,68 +5207,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9925471546"
-  },
-  {
-    "id": "osm-node-10727257103",
-    "name": "Hoevevlees Saeftingherhof",
-    "name_is_fallback": false,
-    "lat": 51.327411,
-    "lon": 4.210668,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "meat_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hertog Prosperstraat 20",
-      "postcode": null,
-      "city": null,
-      "formatted": "Hertog Prosperstraat 20"
-    },
-    "contacts": {
-      "website": "http://2017.saeftingher.com/",
-      "phone": "+32 498 18 14 14"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10727257103"
   },
   {
     "id": "osm-node-11035972440",
@@ -6005,68 +5569,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13105428978"
-  },
-  {
-    "id": "osm-node-13897275429",
-    "name": "Schapenmelkerij Bosschelle",
-    "name_is_fallback": false,
-    "lat": 50.872164,
-    "lon": 4.022534,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Teerlingstraat 39",
-      "postcode": "9450",
-      "city": "Denderhoutem",
-      "formatted": "Teerlingstraat 39, 9450 Denderhoutem"
-    },
-    "contacts": {
-      "website": "https://www.onlinehoevewinkel.be/",
-      "phone": "+32 476 362 075"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13897275429"
   },
   {
     "id": "osm-node-14506648314",
@@ -6931,68 +6433,6 @@
     "osm_url": "https://www.openstreetmap.org/way/439689724"
   },
   {
-    "id": "osm-way-595039125",
-    "name": "De Fruithoek",
-    "name_is_fallback": false,
-    "lat": 50.843081,
-    "lon": 3.235258,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Heuleplaats 24",
-      "postcode": "8501",
-      "city": "Kortrijk",
-      "formatted": "Heuleplaats 24, 8501 Kortrijk"
-    },
-    "contacts": {
-      "website": "https://www.defruithoek.com/",
-      "phone": "+32 56 35 03 72"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/595039125"
-  },
-  {
     "id": "osm-way-674585276",
     "name": "De Ranke",
     "name_is_fallback": false,
@@ -7421,11 +6861,11 @@
     "osm_url": "https://www.openstreetmap.org/node/7283207022"
   },
   {
-    "id": "osm-node-7415531368",
-    "name": "Appel peer",
+    "id": "osm-node-7425791314",
+    "name": "Seizoenswinkel aardbeien",
     "name_is_fallback": false,
-    "lat": 51.015911,
-    "lon": 3.401713,
+    "lat": 51.039859,
+    "lon": 3.142154,
     "region_id": "be-flanders-east",
     "country": "BE",
     "categories": [
@@ -7434,19 +6874,18 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "meat",
       "produce"
     ],
     "products_l2": [
-      "poultry",
-      "apples",
+      "strawberries",
+      "berries",
       "vegetables",
       "fruit"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "poultry",
-      "apples",
+      "strawberries",
+      "berries",
       "vegetables",
       "fruit"
     ],
@@ -7457,21 +6896,21 @@
     },
     "payments": [],
     "address": {
-      "street": "Keizerstraat 24",
-      "postcode": null,
-      "city": null,
-      "formatted": "Keizerstraat 24"
+      "street": "Kattestraat 9",
+      "postcode": "8810",
+      "city": "Lichtervelde",
+      "formatted": "Kattestraat 9, 8810 Lichtervelde"
     },
     "contacts": {
       "website": null,
-      "phone": "+32 477 31 17 01"
+      "phone": "+32 499 75 71 48"
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": "Groenten-fruit en algemene voeding",
+    "notes": "Aardbeien en frambozen eigen kweek, verse groenten en fruit.",
     "organic": false,
     "seasonal": false,
     "self_service": false,
@@ -7487,7 +6926,7 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7415531368"
+    "osm_url": "https://www.openstreetmap.org/node/7425791314"
   },
   {
     "id": "osm-node-8121012850",
@@ -7544,73 +6983,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8121012850"
-  },
-  {
-    "id": "osm-node-10197805564",
-    "name": "Groenten en Fruit Edward en Delfien",
-    "name_is_fallback": false,
-    "lat": 50.997719,
-    "lon": 2.907791,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "poultry",
-      "vegetables",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry",
-      "vegetables",
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Mo-Fr 07:30-19:00; Th off; Sa 08:00-18:00; Su 09:00-12:30",
-      "self_service": null,
-      "raw": "Mo-Fr 07:30-19:00; Th off; Sa 08:00-18:00; Su 09:00-12:30"
-    },
-    "payments": [],
-    "address": {
-      "street": "Predikboomstraat 3",
-      "postcode": "8650",
-      "city": "Houthulst",
-      "formatted": "Predikboomstraat 3, 8650 Houthulst"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10197805564"
   },
   {
     "id": "osm-node-11304817044",
@@ -7913,11 +7285,11 @@
     "osm_url": "https://www.openstreetmap.org/node/4784822145"
   },
   {
-    "id": "osm-node-6148370792",
-    "name": "Ferme avicole de Longueville",
+    "id": "osm-node-7415524444",
+    "name": "Moeninckhof",
     "name_is_fallback": false,
-    "lat": 50.702515,
-    "lon": 4.740623,
+    "lat": 51.017445,
+    "lon": 3.392794,
     "region_id": "be-flanders-east",
     "country": "BE",
     "categories": [
@@ -7926,37 +7298,40 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "meat"
+      "dairy_eggs",
+      "produce"
     ],
     "products_l2": [
-      "poultry"
+      "yogurt",
+      "potatoes"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "poultry"
+      "yogurt",
+      "potatoes"
     ],
     "hours": {
-      "shop": "Mo-Fr 09:00-18:00",
+      "shop": null,
       "self_service": null,
-      "raw": "Mo-Fr 09:00-18:00"
+      "raw": null
     },
     "payments": [],
     "address": {
-      "street": "Rue de Sart-Risbart 1",
+      "street": "Nagelstraat 26",
       "postcode": null,
       "city": null,
-      "formatted": "Rue de Sart-Risbart 1"
+      "formatted": "Nagelstraat 26"
     },
     "contacts": {
-      "website": null,
-      "phone": "+32 10 88 87 66"
+      "website": "https://www.moeninckhof.be/",
+      "phone": null
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": "Vente d'oeufs",
+    "notes": "Zuivel: karnemelk yoghurts ijs vla ... en aardappelen",
     "organic": false,
     "seasonal": false,
     "self_service": false,
@@ -7965,14 +7340,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 85,
+      "score": 60,
       "has_address": true,
-      "has_hours": true,
+      "has_hours": false,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6148370792"
+    "osm_url": "https://www.openstreetmap.org/node/7415524444"
   },
   {
     "id": "osm-node-10866358462",
@@ -8045,68 +7420,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10866358462"
-  },
-  {
-    "id": "osm-node-11601958639",
-    "name": "L' Étal de Pécrot",
-    "name_is_fallback": false,
-    "lat": 50.765359,
-    "lon": 4.649579,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Mo-Su 08:30-20:00",
-      "self_service": null,
-      "raw": "Mo-Su 08:30-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Leopold Vanmeerbeek 61",
-      "postcode": null,
-      "city": null,
-      "formatted": "Leopold Vanmeerbeek 61"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+32 489 46 53 05"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "fruits et légumes",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11601958639"
   },
   {
     "id": "osm-node-14102885091",
@@ -8661,6 +7974,62 @@
     "osm_url": "https://www.openstreetmap.org/node/7555227234"
   },
   {
+    "id": "osm-node-7572669373",
+    "name": "Fruitmarkt Cools (Meerhout)",
+    "name_is_fallback": false,
+    "lat": 51.135644,
+    "lon": 5.081931,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Molenstraat 76",
+      "postcode": "2450",
+      "city": "Meerhout",
+      "formatted": "Molenstraat 76, 2450 Meerhout"
+    },
+    "contacts": {
+      "website": "https://www.fruitmarktcools.be/onze-winkels/meerhout/",
+      "phone": "+32 14 21 60 68"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7572669373"
+  },
+  {
     "id": "osm-node-7655243304",
     "name": "Ferme Dorlou",
     "name_is_fallback": false,
@@ -8827,6 +8196,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7655714125"
+  },
+  {
+    "id": "osm-node-7655714127",
+    "name": "PomPomPom",
+    "name_is_fallback": false,
+    "lat": 50.722373,
+    "lon": 3.653754,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Aulnoit 13",
+      "postcode": "7890",
+      "city": "Ellezelles",
+      "formatted": "Aulnoit 13, 7890 Ellezelles"
+    },
+    "contacts": {
+      "website": "https://www.greenloft.org",
+      "phone": "+32 475 94 41 50"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Anciennes variétés de pommes et de poires\nProduction de raisins de table et petits fruits rouges",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7655714127"
   },
   {
     "id": "osm-node-7655714129",
@@ -9351,6 +8776,62 @@
     "osm_url": "https://www.openstreetmap.org/node/9460710864"
   },
   {
+    "id": "osm-node-9626616900",
+    "name": "De Fruitschuur",
+    "name_is_fallback": false,
+    "lat": 50.962795,
+    "lon": 4.899185,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Tieltseweg 198",
+      "postcode": "3202",
+      "city": "Rillaar",
+      "formatted": "Tieltseweg 198, 3202 Rillaar"
+    },
+    "contacts": {
+      "website": "https://fruitschuurrillaar.be/",
+      "phone": "+32 472 83 75 21"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9626616900"
+  },
+  {
     "id": "osm-node-9685416762",
     "name": "Hoevewinkel Machiels",
     "name_is_fallback": false,
@@ -9467,6 +8948,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9739769190"
+  },
+  {
+    "id": "osm-node-10727257103",
+    "name": "Hoevevlees Saeftingherhof",
+    "name_is_fallback": false,
+    "lat": 51.327411,
+    "lon": 4.210668,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Hertog Prosperstraat 20",
+      "postcode": null,
+      "city": null,
+      "formatted": "Hertog Prosperstraat 20"
+    },
+    "contacts": {
+      "website": "http://2017.saeftingher.com/",
+      "phone": "+32 498 18 14 14"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10727257103"
   },
   {
     "id": "osm-node-10777426527",
@@ -9709,11 +9246,11 @@
     "osm_url": "https://www.openstreetmap.org/node/13287706478"
   },
   {
-    "id": "osm-node-13460505246",
-    "name": "Hoeve Heierveld",
+    "id": "osm-node-13897275429",
+    "name": "Schapenmelkerij Bosschelle",
     "name_is_fallback": false,
-    "lat": 50.908866,
-    "lon": 4.233169,
+    "lat": 50.872164,
+    "lon": 4.022534,
     "region_id": "be-flanders-east",
     "country": "BE",
     "categories": [
@@ -9721,31 +9258,25 @@
     ],
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
+    "products_l1": [],
+    "products_l2": [],
     "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
+    "products_inferred": [],
     "hours": {
-      "shop": "Fr 14:00-18:00",
+      "shop": null,
       "self_service": null,
-      "raw": "Fr 14:00-18:00"
+      "raw": null
     },
     "payments": [],
     "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
+      "street": "Teerlingstraat 39",
+      "postcode": "9450",
+      "city": "Denderhoutem",
+      "formatted": "Teerlingstraat 39, 9450 Denderhoutem"
     },
     "contacts": {
-      "website": "https://www.hoeve-heierveld.be/",
-      "phone": null
+      "website": "https://www.onlinehoevewinkel.be/",
+      "phone": "+32 476 362 075"
     },
     "amenities": {
       "tasting": false,
@@ -9753,7 +9284,7 @@
       "parking": false
     },
     "notes": null,
-    "organic": false,
+    "organic": true,
     "seasonal": false,
     "self_service": false,
     "own_production": false,
@@ -9761,14 +9292,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13460505246"
+    "osm_url": "https://www.openstreetmap.org/node/13897275429"
   },
   {
     "id": "osm-node-13957677859",
@@ -9895,6 +9426,62 @@
     "osm_url": "https://www.openstreetmap.org/node/14088253655"
   },
   {
+    "id": "osm-way-595039125",
+    "name": "De Fruithoek",
+    "name_is_fallback": false,
+    "lat": 50.843081,
+    "lon": 3.235258,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Heuleplaats 24",
+      "postcode": "8501",
+      "city": "Kortrijk",
+      "formatted": "Heuleplaats 24, 8501 Kortrijk"
+    },
+    "contacts": {
+      "website": "https://www.defruithoek.com/",
+      "phone": "+32 56 35 03 72"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/595039125"
+  },
+  {
     "id": "osm-way-1202068270",
     "name": "Ferme Bio Du Petit Sart",
     "name_is_fallback": false,
@@ -10016,6 +9603,72 @@
     "osm_url": "https://www.openstreetmap.org/node/6186459158"
   },
   {
+    "id": "osm-node-7415531368",
+    "name": "Appel peer",
+    "name_is_fallback": false,
+    "lat": 51.015911,
+    "lon": 3.401713,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "apples",
+      "vegetables",
+      "fruit"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "apples",
+      "vegetables",
+      "fruit"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Keizerstraat 24",
+      "postcode": null,
+      "city": null,
+      "formatted": "Keizerstraat 24"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+32 477 31 17 01"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Groenten-fruit en algemene voeding",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7415531368"
+  },
+  {
     "id": "osm-node-7779155647",
     "name": "Автомат • O-tomat",
     "name_is_fallback": true,
@@ -10083,6 +9736,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7779155647"
+  },
+  {
+    "id": "osm-node-10197805564",
+    "name": "Groenten en Fruit Edward en Delfien",
+    "name_is_fallback": false,
+    "lat": 50.997719,
+    "lon": 2.907791,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables",
+      "fruit"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables",
+      "fruit"
+    ],
+    "hours": {
+      "shop": "Mo-Fr 07:30-19:00; Th off; Sa 08:00-18:00; Su 09:00-12:30",
+      "self_service": null,
+      "raw": "Mo-Fr 07:30-19:00; Th off; Sa 08:00-18:00; Su 09:00-12:30"
+    },
+    "payments": [],
+    "address": {
+      "street": "Predikboomstraat 3",
+      "postcode": "8650",
+      "city": "Houthulst",
+      "formatted": "Predikboomstraat 3, 8650 Houthulst"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10197805564"
   },
   {
     "id": "osm-node-11035987000",
@@ -10854,6 +10571,62 @@
     "osm_url": "https://www.openstreetmap.org/node/5908931100"
   },
   {
+    "id": "osm-node-6148370792",
+    "name": "Ferme avicole de Longueville",
+    "name_is_fallback": false,
+    "lat": 50.702515,
+    "lon": 4.740623,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Fr 09:00-18:00",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Rue de Sart-Risbart 1",
+      "postcode": null,
+      "city": null,
+      "formatted": "Rue de Sart-Risbart 1"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+32 10 88 87 66"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Vente d'oeufs",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6148370792"
+  },
+  {
     "id": "osm-node-6305227150",
     "name": "Brasserie du Renard",
     "name_is_fallback": false,
@@ -11236,15 +11009,12 @@
       "drinks"
     ],
     "products_l2": [
-      "beer",
-      "wine"
+      "beer"
     ],
     "products_confirmed": [
       "beer"
     ],
-    "products_inferred": [
-      "wine"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -11463,6 +11233,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11554682433"
+  },
+  {
+    "id": "osm-node-11601958639",
+    "name": "L' Étal de Pécrot",
+    "name_is_fallback": false,
+    "lat": 50.765359,
+    "lon": 4.649579,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Su 08:30-20:00",
+      "self_service": null,
+      "raw": "Mo-Su 08:30-20:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Leopold Vanmeerbeek 61",
+      "postcode": null,
+      "city": null,
+      "formatted": "Leopold Vanmeerbeek 61"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+32 489 46 53 05"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "fruits et légumes",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11601958639"
   },
   {
     "id": "osm-node-11895525084",
@@ -12532,19 +12358,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "bakery"
+      "drinks"
     ],
     "products_l2": [
-      "spirits",
-      "flour"
+      "spirits"
     ],
     "products_confirmed": [
       "spirits"
     ],
-    "products_inferred": [
-      "flour"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -13942,68 +13764,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6355946446"
-  },
-  {
-    "id": "osm-node-6531622996",
-    "name": "Fruitbedrijf Kestergat",
-    "name_is_fallback": false,
-    "lat": 50.763166,
-    "lon": 4.141221,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.wolfcariusfruit.be/zelfbedieningswinkels/",
-      "phone": "+32 495 30 84 22"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6531622996"
   },
   {
     "id": "osm-node-6806471002",
@@ -15438,6 +15198,62 @@
     "osm_url": "https://www.openstreetmap.org/node/13018945839"
   },
   {
+    "id": "osm-node-13460505246",
+    "name": "Hoeve Heierveld",
+    "name_is_fallback": false,
+    "lat": 50.908866,
+    "lon": 4.233169,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Fr 14:00-18:00",
+      "self_service": null,
+      "raw": "Fr 14:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.hoeve-heierveld.be/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13460505246"
+  },
+  {
     "id": "osm-node-13464840055",
     "name": "Фермерский автомат • Яйца, Хлеб",
     "name_is_fallback": true,
@@ -15764,68 +15580,6 @@
     "osm_url": "https://www.openstreetmap.org/way/176724751"
   },
   {
-    "id": "osm-way-439190448",
-    "name": "Pom d'Happy",
-    "name_is_fallback": false,
-    "lat": 50.736604,
-    "lon": 3.790529,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [
-      "fruit"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "http://www.pomdhappy.biz",
-      "phone": "+32 495 92 31 34"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/439190448"
-  },
-  {
     "id": "osm-way-1416737361",
     "name": "Ambreus",
     "name_is_fallback": false,
@@ -15905,16 +15659,13 @@
     ],
     "products_l2": [
       "potatoes",
-      "apples",
-      "fruit"
+      "apples"
     ],
     "products_confirmed": [
       "potatoes",
       "apples"
     ],
-    "products_inferred": [
-      "fruit"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -15953,68 +15704,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5334881125"
-  },
-  {
-    "id": "osm-node-6134726059",
-    "name": "Ferme Teerlinck",
-    "name_is_fallback": false,
-    "lat": 50.73512,
-    "lon": 4.835716,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": "Sa 13:00-18:00 || \"By appointment\"",
-      "self_service": null,
-      "raw": "Sa 13:00-18:00 || \"By appointment\""
-    },
-    "payments": [],
-    "address": {
-      "street": "Hameau de Hussompont 128",
-      "postcode": "1370",
-      "city": "Jodoigne",
-      "formatted": "Hameau de Hussompont 128, 1370 Jodoigne"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Maraîchage et vente à la ferme.",
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6134726059"
   },
   {
     "id": "osm-node-7454133385",
@@ -16456,68 +16145,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/750525368"
-  },
-  {
-    "id": "osm-way-944451570",
-    "name": "De Fruitkorf",
-    "name_is_fallback": false,
-    "lat": 50.881794,
-    "lon": 5.302511,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Tu-Fr 10:00-12:30,13:30-18:00; Sa 09:00-16:30; Su,Mo off",
-      "self_service": null,
-      "raw": "Tu-Fr 10:00-12:30,13:30-18:00; Sa 09:00-16:30; Su,Mo off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Stationsstraat 38",
-      "postcode": "3570",
-      "city": "Alken",
-      "formatted": "Stationsstraat 38, 3570 Alken"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/944451570"
   },
   {
     "id": "osm-node-4157029569",
@@ -17184,70 +16811,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11139613289"
   },
   {
-    "id": "osm-node-11584976210",
-    "name": "Grondwitloof Dewinter",
-    "name_is_fallback": false,
-    "lat": 50.917814,
-    "lon": 4.476926,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes",
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes",
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.grondwitloof.be/dewinter-thierry-en-danny-vvzrl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Thuisverkoop van eigen teelt GRONDWITLOOF & aardappelen, van half oktober tot mei.",
-    "organic": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11584976210"
-  },
-  {
     "id": "osm-node-12234932567",
     "name": "De Bossneppe",
     "name_is_fallback": false,
@@ -17657,6 +17220,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4004254289"
+  },
+  {
+    "id": "osm-node-6531622996",
+    "name": "Fruitbedrijf Kestergat",
+    "name_is_fallback": false,
+    "lat": 50.763166,
+    "lon": 4.141221,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.wolfcariusfruit.be/zelfbedieningswinkels/",
+      "phone": "+32 495 30 84 22"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6531622996"
   },
   {
     "id": "osm-node-7391406778",
@@ -18305,6 +17924,62 @@
     "osm_url": "https://www.openstreetmap.org/way/168513191"
   },
   {
+    "id": "osm-way-439190448",
+    "name": "Pom d'Happy",
+    "name_is_fallback": false,
+    "lat": 50.736604,
+    "lon": 3.790529,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://www.pomdhappy.biz",
+      "phone": "+32 495 92 31 34"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/439190448"
+  },
+  {
     "id": "osm-node-3594177290",
     "name": "Bioboerderij De Kijfelaar",
     "name_is_fallback": false,
@@ -18535,6 +18210,62 @@
     "osm_url": "https://www.openstreetmap.org/node/5902188365"
   },
   {
+    "id": "osm-node-6134726059",
+    "name": "Ferme Teerlinck",
+    "name_is_fallback": false,
+    "lat": 50.73512,
+    "lon": 4.835716,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Sa 13:00-18:00 || \"By appointment\"",
+      "self_service": null,
+      "raw": "Sa 13:00-18:00 || \"By appointment\""
+    },
+    "payments": [],
+    "address": {
+      "street": "Hameau de Hussompont 128",
+      "postcode": "1370",
+      "city": "Jodoigne",
+      "formatted": "Hameau de Hussompont 128, 1370 Jodoigne"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Maraîchage et vente à la ferme.",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6134726059"
+  },
+  {
     "id": "osm-node-7507518658",
     "name": "Dumortier / Francis",
     "name_is_fallback": false,
@@ -18589,71 +18320,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7507518658"
-  },
-  {
-    "id": "osm-node-7591600741",
-    "name": "De Groentelaar",
-    "name_is_fallback": false,
-    "lat": 50.749975,
-    "lon": 4.142372,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "poultry",
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry",
-      "vegetables"
-    ],
-    "hours": {
-      "shop": "Sa 09:00-14:00; We 12:00-17:00",
-      "self_service": null,
-      "raw": "Sa 09:00-14:00; We 12:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7591600741"
   },
   {
     "id": "osm-node-9709926339",
@@ -18853,19 +18519,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "drinks"
+      "produce"
     ],
     "products_l2": [
-      "vegetables",
-      "spirits"
+      "vegetables"
     ],
     "products_confirmed": [
       "vegetables"
     ],
-    "products_inferred": [
-      "spirits"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -18966,6 +18628,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/803821151"
+  },
+  {
+    "id": "osm-way-944451570",
+    "name": "De Fruitkorf",
+    "name_is_fallback": false,
+    "lat": 50.881794,
+    "lon": 5.302511,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Tu-Fr 10:00-12:30,13:30-18:00; Sa 09:00-16:30; Su,Mo off",
+      "self_service": null,
+      "raw": "Tu-Fr 10:00-12:30,13:30-18:00; Sa 09:00-16:30; Su,Mo off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Stationsstraat 38",
+      "postcode": "3570",
+      "city": "Alken",
+      "formatted": "Stationsstraat 38, 3570 Alken"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/944451570"
   },
   {
     "id": "osm-node-1559867958",
@@ -19231,19 +18949,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "meat"
+      "drinks"
     ],
     "products_l2": [
-      "beer",
-      "poultry"
+      "beer"
     ],
     "products_confirmed": [
       "beer"
     ],
-    "products_inferred": [
-      "poultry"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -19912,7 +19626,7 @@
   },
   {
     "id": "osm-node-8263752008",
-    "name": "Фермерский автомат • Картофель, Яблоки",
+    "name": "Фермерский автомат • Картофель",
     "name_is_fallback": true,
     "lat": 51.056301,
     "lon": 3.377489,
@@ -19927,15 +19641,12 @@
       "produce"
     ],
     "products_l2": [
-      "potatoes",
-      "apples"
+      "potatoes"
     ],
     "products_confirmed": [
       "potatoes"
     ],
-    "products_inferred": [
-      "apples"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": "24/7",
@@ -20416,71 +20127,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9670593729"
-  },
-  {
-    "id": "osm-node-9781259385",
-    "name": "Fruitautomaat",
-    "name_is_fallback": false,
-    "lat": 51.161412,
-    "lon": 4.592137,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9781259385"
   },
   {
     "id": "osm-node-9792622253",
@@ -21241,6 +20887,68 @@
     "osm_url": "https://www.openstreetmap.org/node/11233361216"
   },
   {
+    "id": "osm-node-11584976210",
+    "name": "Grondwitloof Dewinter",
+    "name_is_fallback": false,
+    "lat": 50.917814,
+    "lon": 4.476926,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "potatoes"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "potatoes"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.grondwitloof.be/dewinter-thierry-en-danny-vvzrl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Thuisverkoop van eigen teelt GRONDWITLOOF & aardappelen, van half oktober tot mei.",
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11584976210"
+  },
+  {
     "id": "osm-node-11813402959",
     "name": "Фермерский автомат • Картофель",
     "name_is_fallback": true,
@@ -21817,68 +21525,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13917317624"
   },
   {
-    "id": "osm-node-13925897004",
-    "name": "De Fruithoeve",
-    "name_is_fallback": false,
-    "lat": 51.242886,
-    "lon": 2.986155,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.defruithoeve.be",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13925897004"
-  },
-  {
     "id": "osm-way-138264731",
     "name": "Trappistbrouwerij Westvleteren",
     "name_is_fallback": false,
@@ -22394,8 +22040,7 @@
       "eggs",
       "potatoes",
       "strawberries",
-      "berries",
-      "apples"
+      "berries"
     ],
     "products_confirmed": [
       "eggs",
@@ -22403,9 +22048,7 @@
       "strawberries",
       "berries"
     ],
-    "products_inferred": [
-      "apples"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -22715,75 +22358,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10608895809"
-  },
-  {
-    "id": "osm-node-11277408728",
-    "name": "Автомат • Boerderij Jos Massa",
-    "name_is_fallback": true,
-    "lat": 50.781522,
-    "lon": 4.899742,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce",
-      "bakery"
-    ],
-    "products_l2": [
-      "potatoes",
-      "strawberries",
-      "apples",
-      "bread"
-    ],
-    "products_confirmed": [
-      "potatoes",
-      "strawberries",
-      "apples",
-      "bread"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11277408728"
   },
   {
     "id": "osm-node-11611087561",
@@ -23152,6 +22726,68 @@
     "osm_url": "https://www.openstreetmap.org/node/6836670134"
   },
   {
+    "id": "osm-node-7591600741",
+    "name": "De Groentelaar",
+    "name_is_fallback": false,
+    "lat": 50.749975,
+    "lon": 4.142372,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": "Sa 09:00-14:00; We 12:00-17:00",
+      "self_service": null,
+      "raw": "Sa 09:00-14:00; We 12:00-17:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7591600741"
+  },
+  {
     "id": "osm-node-7655438262",
     "name": "Berthtramm Artisanat",
     "name_is_fallback": false,
@@ -23262,68 +22898,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7655714130"
-  },
-  {
-    "id": "osm-node-8850223077",
-    "name": "De fruitmand",
-    "name_is_fallback": false,
-    "lat": 51.117284,
-    "lon": 2.636732,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Su,PH 05:00-23:00",
-      "raw": "Mo-Su,PH 05:00-23:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8850223077"
   },
   {
     "id": "osm-node-9633833112",
@@ -25647,6 +25221,65 @@
     "osm_url": "https://www.openstreetmap.org/node/9376152129"
   },
   {
+    "id": "osm-node-9781259385",
+    "name": "Fruitautomaat",
+    "name_is_fallback": false,
+    "lat": 51.161412,
+    "lon": 4.592137,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9781259385"
+  },
+  {
     "id": "osm-node-10876456466",
     "name": "Автомат • Hof ter Rassel",
     "name_is_fallback": true,
@@ -25832,74 +25465,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12287495456"
-  },
-  {
-    "id": "osm-node-12424819002",
-    "name": "Автомат • Ambrosius",
-    "name_is_fallback": true,
-    "lat": 51.329273,
-    "lon": 3.180492,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "bakery",
-      "drinks"
-    ],
-    "products_l2": [
-      "bread",
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "bread",
-      "wine"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "bereide schotels; snacks; dranken; wijn; massaproductiebrood",
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12424819002"
   },
   {
     "id": "osm-node-12620825293",
@@ -26262,6 +25827,62 @@
     "osm_url": "https://www.openstreetmap.org/node/13596612613"
   },
   {
+    "id": "osm-node-13925897004",
+    "name": "De Fruithoeve",
+    "name_is_fallback": false,
+    "lat": 51.242886,
+    "lon": 2.986155,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.defruithoeve.be",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13925897004"
+  },
+  {
     "id": "osm-node-14448753115",
     "name": "CSA De Hoezekouter",
     "name_is_fallback": false,
@@ -26374,192 +25995,6 @@
     "osm_url": "https://www.openstreetmap.org/way/481231568"
   },
   {
-    "id": "osm-node-1344334486",
-    "name": "De Fruitpoort",
-    "name_is_fallback": false,
-    "lat": 51.185008,
-    "lon": 2.808762,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Leopoldlaan 190",
-      "postcode": "8430",
-      "city": "Middelkerke",
-      "formatted": "Leopoldlaan 190, 8430 Middelkerke"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1344334486"
-  },
-  {
-    "id": "osm-node-2831317521",
-    "name": "La Ferme Loly",
-    "name_is_fallback": false,
-    "lat": 50.714186,
-    "lon": 5.753537,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [
-      "fruit"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Rue Davipont 10",
-      "postcode": "4607",
-      "city": "Mortroux",
-      "formatted": "Rue Davipont 10, 4607 Mortroux"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2831317521"
-  },
-  {
-    "id": "osm-node-3116685255",
-    "name": "Appelfabriek",
-    "name_is_fallback": false,
-    "lat": 50.79953,
-    "lon": 4.630502,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Wolfshaegen 130",
-      "postcode": null,
-      "city": null,
-      "formatted": "Wolfshaegen 130"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3116685255"
-  },
-  {
     "id": "osm-node-3546339437",
     "name": "Автомат • Mosterhoeve",
     "name_is_fallback": true,
@@ -26645,7 +26080,6 @@
       "potatoes",
       "strawberries",
       "berries",
-      "apples",
       "vegetables"
     ],
     "products_confirmed": [
@@ -26654,7 +26088,6 @@
       "berries"
     ],
     "products_inferred": [
-      "apples",
       "vegetables"
     ],
     "hours": {
@@ -26821,11 +26254,11 @@
     "osm_url": "https://www.openstreetmap.org/node/4392190627"
   },
   {
-    "id": "osm-node-5767695884",
-    "name": "Фермерский автомат • Картофель, Яблоки",
+    "id": "osm-node-11277408728",
+    "name": "Автомат • Boerderij Jos Massa",
     "name_is_fallback": true,
-    "lat": 50.87225,
-    "lon": 4.565362,
+    "lat": 50.781522,
+    "lon": 4.899742,
     "region_id": "be-flanders-east",
     "country": "BE",
     "categories": [
@@ -26834,17 +26267,18 @@
     "is_24_7": false,
     "is_vending": true,
     "products_l1": [
-      "produce"
+      "produce",
+      "bakery"
     ],
     "products_l2": [
       "potatoes",
-      "apples",
-      "fruit"
+      "strawberries",
+      "bread"
     ],
     "products_confirmed": [
       "potatoes",
-      "apples",
-      "fruit"
+      "strawberries",
+      "bread"
     ],
     "products_inferred": [],
     "hours": {
@@ -26884,73 +26318,7 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5767695884"
-  },
-  {
-    "id": "osm-node-8931404671",
-    "name": "Фермерский автомат • Картофель, Клубника",
-    "name_is_fallback": true,
-    "lat": 51.239361,
-    "lon": 3.19032,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes",
-      "strawberries",
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes",
-      "strawberries",
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "aardappelen, ijs, aardbeien",
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8931404671"
+    "osm_url": "https://www.openstreetmap.org/node/11277408728"
   },
   {
     "id": "osm-node-11918030116",
@@ -27017,73 +26385,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11918030116"
-  },
-  {
-    "id": "osm-node-12106492657",
-    "name": "Фермерская лавка • Птица, Овощи",
-    "name_is_fallback": true,
-    "lat": 50.857118,
-    "lon": 5.207546,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "poultry",
-      "vegetables",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry",
-      "vegetables",
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Fruit/groenten",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12106492657"
   },
   {
     "id": "osm-node-12787849267",
@@ -27457,130 +26758,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/349844660"
-  },
-  {
-    "id": "osm-way-761019759",
-    "name": "'t Fruithalleke",
-    "name_is_fallback": false,
-    "lat": 51.018864,
-    "lon": 4.959136,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Voort 42",
-      "postcode": "3272",
-      "city": "Testelt",
-      "formatted": "Voort 42, 3272 Testelt"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/761019759"
-  },
-  {
-    "id": "osm-way-856811544",
-    "name": "De Fruithoeve",
-    "name_is_fallback": false,
-    "lat": 51.096784,
-    "lon": 2.633519,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Ten Bogaerdelaan 13",
-      "postcode": "8670",
-      "city": "Koksijde",
-      "formatted": "Ten Bogaerdelaan 13, 8670 Koksijde"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/856811544"
   },
   {
     "id": "osm-way-994927985",
@@ -28464,6 +27641,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8830051904"
+  },
+  {
+    "id": "osm-node-8850223077",
+    "name": "De fruitmand",
+    "name_is_fallback": false,
+    "lat": 51.117284,
+    "lon": 2.636732,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "Mo-Su,PH 05:00-23:00",
+      "raw": "Mo-Su,PH 05:00-23:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8850223077"
   },
   {
     "id": "osm-node-10020916116",
@@ -30071,6 +29304,71 @@
     "osm_url": "https://www.openstreetmap.org/node/12312148972"
   },
   {
+    "id": "osm-node-12424819002",
+    "name": "Автомат • Ambrosius",
+    "name_is_fallback": true,
+    "lat": 51.329273,
+    "lon": 3.180492,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "wine"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "bereide schotels; snacks; dranken; wijn; massaproductiebrood",
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12424819002"
+  },
+  {
     "id": "osm-node-13020919482",
     "name": "Фермерский автомат • Хлеб",
     "name_is_fallback": true,
@@ -30266,6 +29564,62 @@
     "osm_url": "https://www.openstreetmap.org/node/13823565078"
   },
   {
+    "id": "osm-node-1344334486",
+    "name": "De Fruitpoort",
+    "name_is_fallback": false,
+    "lat": 51.185008,
+    "lon": 2.808762,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Leopoldlaan 190",
+      "postcode": "8430",
+      "city": "Middelkerke",
+      "formatted": "Leopoldlaan 190, 8430 Middelkerke"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1344334486"
+  },
+  {
     "id": "osm-node-1844009872",
     "name": "Фермерский автомат • Клубника, Ягоды",
     "name_is_fallback": true,
@@ -30395,6 +29749,118 @@
     "osm_url": "https://www.openstreetmap.org/node/2058510420"
   },
   {
+    "id": "osm-node-2831317521",
+    "name": "La Ferme Loly",
+    "name_is_fallback": false,
+    "lat": 50.714186,
+    "lon": 5.753537,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Rue Davipont 10",
+      "postcode": "4607",
+      "city": "Mortroux",
+      "formatted": "Rue Davipont 10, 4607 Mortroux"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2831317521"
+  },
+  {
+    "id": "osm-node-3116685255",
+    "name": "Appelfabriek",
+    "name_is_fallback": false,
+    "lat": 50.79953,
+    "lon": 4.630502,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Wolfshaegen 130",
+      "postcode": null,
+      "city": null,
+      "formatted": "Wolfshaegen 130"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3116685255"
+  },
+  {
     "id": "osm-node-3116685939",
     "name": "'t Legumenhofke",
     "name_is_fallback": false,
@@ -30449,71 +29915,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3116685939"
-  },
-  {
-    "id": "osm-node-3241032043",
-    "name": "'t Groentenboerke",
-    "name_is_fallback": false,
-    "lat": 50.90162,
-    "lon": 3.11128,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "poultry",
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry",
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3241032043"
   },
   {
     "id": "osm-node-4236287895",
@@ -30580,70 +29981,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4236287895"
   },
   {
-    "id": "osm-node-5438944431",
-    "name": "Фермерская лавка • Картофель, Яблоки",
-    "name_is_fallback": true,
-    "lat": 51.037608,
-    "lon": 3.447528,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes",
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes",
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5438944431"
-  },
-  {
     "id": "osm-node-5613541437",
     "name": "Фермерский автомат • Клубника, Ягоды",
     "name_is_fallback": true,
@@ -30708,31 +30045,30 @@
     "osm_url": "https://www.openstreetmap.org/node/5613541437"
   },
   {
-    "id": "osm-node-6817031939",
-    "name": "t'groentehuisje",
-    "name_is_fallback": false,
-    "lat": 51.066284,
-    "lon": 4.160423,
+    "id": "osm-node-5767695884",
+    "name": "Фермерский автомат • Картофель, Фрукты",
+    "name_is_fallback": true,
+    "lat": 50.87225,
+    "lon": 4.565362,
     "region_id": "be-flanders-east",
     "country": "BE",
     "categories": [
-      "farm_shop"
+      "vending"
     ],
     "is_24_7": false,
-    "is_vending": false,
+    "is_vending": true,
     "products_l1": [
-      "meat",
       "produce"
     ],
     "products_l2": [
-      "poultry",
-      "vegetables"
+      "potatoes",
+      "fruit"
     ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry",
-      "vegetables"
+    "products_confirmed": [
+      "potatoes",
+      "fruit"
     ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -30757,20 +30093,20 @@
     "notes": null,
     "organic": false,
     "seasonal": false,
-    "self_service": false,
+    "self_service": true,
     "own_production": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 10,
+      "score": 25,
       "has_address": false,
       "has_hours": false,
       "has_contact": false,
-      "has_confirmed_products": false
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6817031939"
+    "osm_url": "https://www.openstreetmap.org/node/5767695884"
   },
   {
     "id": "osm-node-6979368815",
@@ -31918,6 +31254,70 @@
     "osm_url": "https://www.openstreetmap.org/node/8915776694"
   },
   {
+    "id": "osm-node-8931404671",
+    "name": "Фермерский автомат • Картофель, Клубника",
+    "name_is_fallback": true,
+    "lat": 51.239361,
+    "lon": 3.19032,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "potatoes",
+      "strawberries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "potatoes",
+      "strawberries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "aardappelen, ijs, aardbeien",
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8931404671"
+  },
+  {
     "id": "osm-node-9982193215",
     "name": "Автомат • Shop & Go Automaten",
     "name_is_fallback": true,
@@ -32044,70 +31444,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10066507116"
-  },
-  {
-    "id": "osm-node-10830812560",
-    "name": "Hoevewinkel De Limburgse Aardappel",
-    "name_is_fallback": false,
-    "lat": 50.902748,
-    "lon": 5.230612,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes",
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes",
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10830812560"
   },
   {
     "id": "osm-node-11076226334",
@@ -32413,6 +31749,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12062857767"
+  },
+  {
+    "id": "osm-node-12106492657",
+    "name": "Фермерская лавка • Овощи, Фрукты",
+    "name_is_fallback": true,
+    "lat": 50.857118,
+    "lon": 5.207546,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables",
+      "fruit"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables",
+      "fruit"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Fruit/groenten",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12106492657"
   },
   {
     "id": "osm-node-12182896300",
@@ -33055,70 +32455,6 @@
     "osm_url": "https://www.openstreetmap.org/way/191280049"
   },
   {
-    "id": "osm-way-267888282",
-    "name": "Monnikkenhof aardappelen & uien",
-    "name_is_fallback": false,
-    "lat": 50.771526,
-    "lon": 5.376747,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes",
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes",
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/267888282"
-  },
-  {
     "id": "osm-way-319914987",
     "name": "De Alverberg",
     "name_is_fallback": false,
@@ -33231,11 +32567,11 @@
     "osm_url": "https://www.openstreetmap.org/way/340353465"
   },
   {
-    "id": "osm-way-758735660",
-    "name": "Jappelhof",
+    "id": "osm-way-761019759",
+    "name": "'t Fruithalleke",
     "name_is_fallback": false,
-    "lat": 50.903779,
-    "lon": 5.280387,
+    "lat": 51.018864,
+    "lon": 4.959136,
     "region_id": "be-flanders-east",
     "country": "BE",
     "categories": [
@@ -33243,18 +32579,10 @@
     ],
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes",
-      "apples"
-    ],
+    "products_l1": [],
+    "products_l2": [],
     "products_confirmed": [],
-    "products_inferred": [
-      "potatoes",
-      "apples"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -33262,10 +32590,10 @@
     },
     "payments": [],
     "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
+      "street": "Voort 42",
+      "postcode": "3272",
+      "city": "Testelt",
+      "formatted": "Voort 42, 3272 Testelt"
     },
     "contacts": {
       "website": null,
@@ -33276,7 +32604,7 @@
       "tours": false,
       "parking": false
     },
-    "notes": "aardappelen",
+    "notes": null,
     "organic": false,
     "seasonal": false,
     "self_service": false,
@@ -33285,14 +32613,70 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 10,
-      "has_address": false,
+      "score": 25,
+      "has_address": true,
       "has_hours": false,
       "has_contact": false,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/758735660"
+    "osm_url": "https://www.openstreetmap.org/way/761019759"
+  },
+  {
+    "id": "osm-way-856811544",
+    "name": "De Fruithoeve",
+    "name_is_fallback": false,
+    "lat": 51.096784,
+    "lon": 2.633519,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Ten Bogaerdelaan 13",
+      "postcode": "8670",
+      "city": "Koksijde",
+      "formatted": "Ten Bogaerdelaan 13, 8670 Koksijde"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/856811544"
   },
   {
     "id": "osm-node-305365485",
@@ -35871,15 +35255,12 @@
       "bakery"
     ],
     "products_l2": [
-      "bread",
-      "flour"
+      "bread"
     ],
     "products_confirmed": [
       "bread"
     ],
-    "products_inferred": [
-      "flour"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -48134,70 +47515,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14161365231"
   },
   {
-    "id": "osm-way-1014022683",
-    "name": "De koperen ketel",
-    "name_is_fallback": false,
-    "lat": 50.767042,
-    "lon": 4.906838,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1014022683"
-  },
-  {
     "id": "osm-node-457504178",
     "name": "Фермерский автомат • Хлеб",
     "name_is_fallback": true,
@@ -53220,6 +52537,68 @@
     "osm_url": "https://www.openstreetmap.org/node/3142286739"
   },
   {
+    "id": "osm-node-3241032043",
+    "name": "'t Groentenboerke",
+    "name_is_fallback": false,
+    "lat": 50.90162,
+    "lon": 3.11128,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3241032043"
+  },
+  {
     "id": "osm-node-3300219899",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -55456,68 +54835,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4568427919"
   },
   {
-    "id": "osm-node-4568496572",
-    "name": "'t-Appeltje",
-    "name_is_fallback": false,
-    "lat": 51.33112,
-    "lon": 4.948426,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4568496572"
-  },
-  {
     "id": "osm-node-4585114852",
     "name": "Фермерский автомат • Хлеб",
     "name_is_fallback": true,
@@ -56756,6 +56073,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5418764373"
+  },
+  {
+    "id": "osm-node-5438944431",
+    "name": "Фермерская лавка • Картофель",
+    "name_is_fallback": true,
+    "lat": 51.037608,
+    "lon": 3.447528,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "potatoes"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "potatoes"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5438944431"
   },
   {
     "id": "osm-node-5462847225",
@@ -58616,6 +57995,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6644720120"
+  },
+  {
+    "id": "osm-node-6817031939",
+    "name": "t'groentehuisje",
+    "name_is_fallback": false,
+    "lat": 51.066284,
+    "lon": 4.160423,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6817031939"
   },
   {
     "id": "osm-node-6835385580",
@@ -66867,68 +66308,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9633407802"
   },
   {
-    "id": "osm-node-9649434636",
-    "name": "Vente des pommes de terre",
-    "name_is_fallback": false,
-    "lat": 50.683298,
-    "lon": 5.495122,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9649434636"
-  },
-  {
     "id": "osm-node-9675680140",
     "name": "Фермерский автомат • Молочка",
     "name_is_fallback": true,
@@ -69967,6 +69346,68 @@
     "osm_url": "https://www.openstreetmap.org/node/10829680939"
   },
   {
+    "id": "osm-node-10830812560",
+    "name": "Hoevewinkel De Limburgse Aardappel",
+    "name_is_fallback": false,
+    "lat": 50.902748,
+    "lon": 5.230612,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "potatoes"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "potatoes"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10830812560"
+  },
+  {
     "id": "osm-node-10831762862",
     "name": "Фермерский автомат • Хлеб",
     "name_is_fallback": true,
@@ -71949,68 +71390,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11906941847"
-  },
-  {
-    "id": "osm-node-11989894720",
-    "name": "Morango Fruits Shop",
-    "name_is_fallback": false,
-    "lat": 51.078481,
-    "lon": 5.046645,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11989894720"
   },
   {
     "id": "osm-node-12028894672",
@@ -78155,68 +77534,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13761434120"
   },
   {
-    "id": "osm-node-13919646690",
-    "name": "Milki",
-    "name_is_fallback": false,
-    "lat": 51.144509,
-    "lon": 2.902036,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13919646690"
-  },
-  {
     "id": "osm-node-13955404948",
     "name": "Фермерский автомат • Хлеб",
     "name_is_fallback": true,
@@ -78773,68 +78090,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14042220436"
-  },
-  {
-    "id": "osm-node-14058299218",
-    "name": "Fruitbedrijf De Coninck",
-    "name_is_fallback": false,
-    "lat": 50.943345,
-    "lon": 4.184401,
-    "region_id": "be-flanders-east",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14058299218"
   },
   {
     "id": "osm-node-14080987369",
@@ -79643,6 +78898,130 @@
     "osm_url": "https://www.openstreetmap.org/way/222370589"
   },
   {
+    "id": "osm-way-267888282",
+    "name": "Monnikkenhof aardappelen & uien",
+    "name_is_fallback": false,
+    "lat": 50.771526,
+    "lon": 5.376747,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "potatoes"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "potatoes"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/267888282"
+  },
+  {
+    "id": "osm-way-758735660",
+    "name": "Jappelhof",
+    "name_is_fallback": false,
+    "lat": 50.903779,
+    "lon": 5.280387,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "potatoes"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "potatoes"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "aardappelen",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/758735660"
+  },
+  {
     "id": "osm-way-912163532",
     "name": "Het Aardbeienkraampje",
     "name_is_fallback": false,
@@ -79761,6 +79140,64 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8108173004"
+  },
+  {
+    "id": "osm-way-1014022683",
+    "name": "De koperen ketel",
+    "name_is_fallback": false,
+    "lat": 50.767042,
+    "lon": 4.906838,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/1014022683"
   },
   {
     "id": "osm-node-1260440508",
@@ -80545,6 +79982,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4478988639"
+  },
+  {
+    "id": "osm-node-4568496572",
+    "name": "'t-Appeltje",
+    "name_is_fallback": false,
+    "lat": 51.33112,
+    "lon": 4.948426,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4568496572"
   },
   {
     "id": "osm-node-5369844363",
@@ -81723,6 +81216,62 @@
     "osm_url": "https://www.openstreetmap.org/node/9513834090"
   },
   {
+    "id": "osm-node-9649434636",
+    "name": "Vente des pommes de terre",
+    "name_is_fallback": false,
+    "lat": 50.683298,
+    "lon": 5.495122,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9649434636"
+  },
+  {
     "id": "osm-node-9723037775",
     "name": "Фермерская лавка",
     "name_is_fallback": true,
@@ -81833,6 +81382,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11417562096"
+  },
+  {
+    "id": "osm-node-11989894720",
+    "name": "Morango Fruits Shop",
+    "name_is_fallback": false,
+    "lat": 51.078481,
+    "lon": 5.046645,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11989894720"
   },
   {
     "id": "osm-node-12058001613",
@@ -82395,6 +82000,62 @@
     "osm_url": "https://www.openstreetmap.org/node/13695888546"
   },
   {
+    "id": "osm-node-13919646690",
+    "name": "Milki",
+    "name_is_fallback": false,
+    "lat": 51.144509,
+    "lon": 2.902036,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13919646690"
+  },
+  {
     "id": "osm-node-13990535836",
     "name": "Фермерская лавка",
     "name_is_fallback": true,
@@ -82449,6 +82110,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13990535836"
+  },
+  {
+    "id": "osm-node-14058299218",
+    "name": "Fruitbedrijf De Coninck",
+    "name_is_fallback": false,
+    "lat": 50.943345,
+    "lon": 4.184401,
+    "region_id": "be-flanders-east",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14058299218"
   },
   {
     "id": "osm-way-128276058",

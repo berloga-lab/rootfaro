@@ -88,16 +88,10 @@
     ],
     "is_24_7": true,
     "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
+    "products_l1": [],
+    "products_l2": [],
     "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": "24/7",
       "self_service": null,
@@ -130,7 +124,7 @@
       "https://lafermedesmonts.be/wp-content/uploads/fromage-vente.jpg"
     ],
     "data_quality": {
-      "score": 85,
+      "score": 75,
       "has_address": true,
       "has_hours": true,
       "has_contact": true,
@@ -286,21 +280,17 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "meat"
+      "produce"
     ],
     "products_l2": [
       "vegetables",
-      "fruit",
-      "poultry"
+      "fruit"
     ],
     "products_confirmed": [
       "vegetables",
       "fruit"
     ],
-    "products_inferred": [
-      "poultry"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": "Mo-Fr 08:00-19:00; Sa 08:00-18:30",
       "self_service": null,
@@ -546,23 +536,19 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "meat"
+      "produce"
     ],
     "products_l2": [
       "berries",
       "vegetables",
-      "fruit",
-      "poultry"
+      "fruit"
     ],
     "products_confirmed": [
       "berries",
       "vegetables",
       "fruit"
     ],
-    "products_inferred": [
-      "poultry"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": "Sa 10:00-17:00",
       "self_service": null,
@@ -1293,68 +1279,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/462788479"
-  },
-  {
-    "id": "osm-way-545526251",
-    "name": "L'Archenterre légumes et épicerie bio à la ferme",
-    "name_is_fallback": false,
-    "lat": 50.629998,
-    "lon": 4.707955,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": "Fr 10:00-19:00; Sa 10:00-14:00",
-      "self_service": null,
-      "raw": "Fr 10:00-19:00; Sa 10:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Chemin de la Scierie 126",
-      "postcode": "1457",
-      "city": null,
-      "formatted": "Chemin de la Scierie 126, 1457"
-    },
-    "contacts": {
-      "website": "https://www.larchenterre.be/",
-      "phone": "+32 10 65 21 41"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "maraîcher- épicerie bio",
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/545526251"
   },
   {
     "id": "osm-way-625796429",
@@ -2420,6 +2344,62 @@
     "osm_url": "https://www.openstreetmap.org/way/508007579"
   },
   {
+    "id": "osm-way-545526251",
+    "name": "L'Archenterre légumes et épicerie bio à la ferme",
+    "name_is_fallback": false,
+    "lat": 50.629998,
+    "lon": 4.707955,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Fr 10:00-19:00; Sa 10:00-14:00",
+      "self_service": null,
+      "raw": "Fr 10:00-19:00; Sa 10:00-14:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Chemin de la Scierie 126",
+      "postcode": "1457",
+      "city": null,
+      "formatted": "Chemin de la Scierie 126, 1457"
+    },
+    "contacts": {
+      "website": "https://www.larchenterre.be/",
+      "phone": "+32 10 65 21 41"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "maraîcher- épicerie bio",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/545526251"
+  },
+  {
     "id": "osm-way-754233735",
     "name": "Au Fond des Pans",
     "name_is_fallback": false,
@@ -3349,76 +3329,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11371079984"
   },
   {
-    "id": "osm-node-12951644492",
-    "name": "Les Délices de la Ferme de Belva",
-    "name_is_fallback": false,
-    "lat": 50.486985,
-    "lon": 5.769833,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk",
-      "butter",
-      "ice_cream",
-      "dairy_general"
-    ],
-    "products_confirmed": [
-      "milk",
-      "butter",
-      "ice_cream",
-      "dairy_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Route de Hautregard",
-      "postcode": "4910",
-      "city": "Theux",
-      "formatted": "Route de Hautregard, 4910 Theux"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+32 87 37 67 77;+32 499 13 51 41"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12951644492"
-  },
-  {
     "id": "osm-node-2302694598",
     "name": "Brasserie de l'Abbaye des Rocs",
     "name_is_fallback": false,
@@ -3976,68 +3886,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7112415842"
-  },
-  {
-    "id": "osm-node-7655714127",
-    "name": "PomPomPom",
-    "name_is_fallback": false,
-    "lat": 50.722373,
-    "lon": 3.653754,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Aulnoit 13",
-      "postcode": "7890",
-      "city": "Ellezelles",
-      "formatted": "Aulnoit 13, 7890 Ellezelles"
-    },
-    "contacts": {
-      "website": "https://www.greenloft.org",
-      "phone": "+32 475 94 41 50"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Anciennes variétés de pommes et de poires\nProduction de raisins de table et petits fruits rouges",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7655714127"
   },
   {
     "id": "osm-node-9083924517",
@@ -4871,68 +4719,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/387326931"
-  },
-  {
-    "id": "osm-way-595039125",
-    "name": "De Fruithoek",
-    "name_is_fallback": false,
-    "lat": 50.843081,
-    "lon": 3.235258,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Heuleplaats 24",
-      "postcode": "8501",
-      "city": "Kortrijk",
-      "formatted": "Heuleplaats 24, 8501 Kortrijk"
-    },
-    "contacts": {
-      "website": "https://www.defruithoek.com/",
-      "phone": "+32 56 35 03 72"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/595039125"
   },
   {
     "id": "osm-way-669499762",
@@ -5841,68 +5627,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5325508066"
   },
   {
-    "id": "osm-node-6148370792",
-    "name": "Ferme avicole de Longueville",
-    "name_is_fallback": false,
-    "lat": 50.702515,
-    "lon": 4.740623,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": "Mo-Fr 09:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Rue de Sart-Risbart 1",
-      "postcode": null,
-      "city": null,
-      "formatted": "Rue de Sart-Risbart 1"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+32 10 88 87 66"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Vente d'oeufs",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6148370792"
-  },
-  {
     "id": "osm-node-8026120933",
     "name": "La ferme de Rosière",
     "name_is_fallback": false,
@@ -5965,11 +5689,11 @@
     "osm_url": "https://www.openstreetmap.org/node/8026120933"
   },
   {
-    "id": "osm-node-11601958639",
-    "name": "L' Étal de Pécrot",
+    "id": "osm-node-12951644492",
+    "name": "Les Délices de la Ferme de Belva",
     "name_is_fallback": false,
-    "lat": 50.765359,
-    "lon": 4.649579,
+    "lat": 50.486985,
+    "lon": 5.769833,
     "region_id": "be-wallonia",
     "country": "BE",
     "categories": [
@@ -5978,53 +5702,59 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce"
+      "dairy_eggs"
     ],
     "products_l2": [
-      "fruit"
+      "milk",
+      "butter",
+      "ice_cream"
     ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
+    "products_confirmed": [
+      "milk",
+      "butter",
+      "ice_cream"
     ],
+    "products_inferred": [],
     "hours": {
-      "shop": "Mo-Su 08:30-20:00",
+      "shop": null,
       "self_service": null,
-      "raw": "Mo-Su 08:30-20:00"
+      "raw": null
     },
-    "payments": [],
+    "payments": [
+      "cash"
+    ],
     "address": {
-      "street": "Leopold Vanmeerbeek 61",
-      "postcode": null,
-      "city": null,
-      "formatted": "Leopold Vanmeerbeek 61"
+      "street": "Route de Hautregard",
+      "postcode": "4910",
+      "city": "Theux",
+      "formatted": "Route de Hautregard, 4910 Theux"
     },
     "contacts": {
       "website": null,
-      "phone": "+32 489 46 53 05"
+      "phone": "+32 87 37 67 77;+32 499 13 51 41"
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": "fruits et légumes",
+    "notes": null,
     "organic": false,
     "seasonal": false,
     "self_service": false,
-    "own_production": false,
+    "own_production": true,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 85,
+      "score": 75,
       "has_address": true,
-      "has_hours": true,
+      "has_hours": false,
       "has_contact": true,
-      "has_confirmed_products": false
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11601958639"
+    "osm_url": "https://www.openstreetmap.org/node/12951644492"
   },
   {
     "id": "osm-way-376899066",
@@ -6438,6 +6168,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7655714125"
+  },
+  {
+    "id": "osm-node-7655714127",
+    "name": "PomPomPom",
+    "name_is_fallback": false,
+    "lat": 50.722373,
+    "lon": 3.653754,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Aulnoit 13",
+      "postcode": "7890",
+      "city": "Ellezelles",
+      "formatted": "Aulnoit 13, 7890 Ellezelles"
+    },
+    "contacts": {
+      "website": "https://www.greenloft.org",
+      "phone": "+32 475 94 41 50"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Anciennes variétés de pommes et de poires\nProduction de raisins de table et petits fruits rouges",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7655714127"
   },
   {
     "id": "osm-node-7655714129",
@@ -7136,6 +6922,62 @@
     "osm_url": "https://www.openstreetmap.org/node/14088253655"
   },
   {
+    "id": "osm-way-595039125",
+    "name": "De Fruithoek",
+    "name_is_fallback": false,
+    "lat": 50.843081,
+    "lon": 3.235258,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Heuleplaats 24",
+      "postcode": "8501",
+      "city": "Kortrijk",
+      "formatted": "Heuleplaats 24, 8501 Kortrijk"
+    },
+    "contacts": {
+      "website": "https://www.defruithoek.com/",
+      "phone": "+32 56 35 03 72"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/595039125"
+  },
+  {
     "id": "osm-way-744746391",
     "name": "Ignace Produits Bio",
     "name_is_fallback": false,
@@ -7778,6 +7620,62 @@
     "osm_url": "https://www.openstreetmap.org/node/6140549749"
   },
   {
+    "id": "osm-node-6148370792",
+    "name": "Ferme avicole de Longueville",
+    "name_is_fallback": false,
+    "lat": 50.702515,
+    "lon": 4.740623,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Fr 09:00-18:00",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Rue de Sart-Risbart 1",
+      "postcode": null,
+      "city": null,
+      "formatted": "Rue de Sart-Risbart 1"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+32 10 88 87 66"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Vente d'oeufs",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6148370792"
+  },
+  {
     "id": "osm-node-6305227150",
     "name": "Brasserie du Renard",
     "name_is_fallback": false,
@@ -8301,6 +8199,62 @@
     "osm_url": "https://www.openstreetmap.org/node/10911385048"
   },
   {
+    "id": "osm-node-11601958639",
+    "name": "L' Étal de Pécrot",
+    "name_is_fallback": false,
+    "lat": 50.765359,
+    "lon": 4.649579,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Su 08:30-20:00",
+      "self_service": null,
+      "raw": "Mo-Su 08:30-20:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Leopold Vanmeerbeek 61",
+      "postcode": null,
+      "city": null,
+      "formatted": "Leopold Vanmeerbeek 61"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+32 489 46 53 05"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "fruits et légumes",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11601958639"
+  },
+  {
     "id": "osm-node-12377389089",
     "name": "Фермерский автомат • Картофель, Клубника",
     "name_is_fallback": true,
@@ -8617,68 +8571,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14408690101"
-  },
-  {
-    "id": "osm-node-14490517604",
-    "name": "Cidrerie du Condroz",
-    "name_is_fallback": false,
-    "lat": 50.384967,
-    "lon": 5.14379,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "cider"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cider"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Froidefontaine 1",
-      "postcode": "5370",
-      "city": null,
-      "formatted": "Froidefontaine 1, 5370"
-    },
-    "contacts": {
-      "website": "http://cidrerieducondroz.be",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14490517604"
   },
   {
     "id": "osm-way-90167976",
@@ -10027,68 +9919,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4720464511"
   },
   {
-    "id": "osm-node-6531622996",
-    "name": "Fruitbedrijf Kestergat",
-    "name_is_fallback": false,
-    "lat": 50.763166,
-    "lon": 4.141221,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.wolfcariusfruit.be/zelfbedieningswinkels/",
-      "phone": "+32 495 30 84 22"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6531622996"
-  },
-  {
     "id": "osm-node-6806471002",
     "name": "Yggdrasil",
     "name_is_fallback": false,
@@ -11300,68 +11130,6 @@
     "osm_url": "https://www.openstreetmap.org/way/198258714"
   },
   {
-    "id": "osm-way-439190448",
-    "name": "Pom d'Happy",
-    "name_is_fallback": false,
-    "lat": 50.736604,
-    "lon": 3.790529,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [
-      "fruit"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "http://www.pomdhappy.biz",
-      "phone": "+32 495 92 31 34"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/439190448"
-  },
-  {
     "id": "osm-way-695558423",
     "name": "Château Bon Baron",
     "name_is_fallback": false,
@@ -11670,68 +11438,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/1416737361"
-  },
-  {
-    "id": "osm-node-6134726059",
-    "name": "Ferme Teerlinck",
-    "name_is_fallback": false,
-    "lat": 50.73512,
-    "lon": 4.835716,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": "Sa 13:00-18:00 || \"By appointment\"",
-      "self_service": null,
-      "raw": "Sa 13:00-18:00 || \"By appointment\""
-    },
-    "payments": [],
-    "address": {
-      "street": "Hameau de Hussompont 128",
-      "postcode": "1370",
-      "city": "Jodoigne",
-      "formatted": "Hameau de Hussompont 128, 1370 Jodoigne"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Maraîchage et vente à la ferme.",
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6134726059"
   },
   {
     "id": "osm-node-6338320906",
@@ -12763,6 +12469,62 @@
     "osm_url": "https://www.openstreetmap.org/node/14261507899"
   },
   {
+    "id": "osm-node-14490517604",
+    "name": "Cidrerie du Condroz",
+    "name_is_fallback": false,
+    "lat": 50.384967,
+    "lon": 5.14379,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Froidefontaine 1",
+      "postcode": "5370",
+      "city": null,
+      "formatted": "Froidefontaine 1, 5370"
+    },
+    "contacts": {
+      "website": "http://cidrerieducondroz.be",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14490517604"
+  },
+  {
     "id": "osm-node-14499402208",
     "name": "Автомат • Rechter Backstube",
     "name_is_fallback": true,
@@ -12940,6 +12702,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/719027391"
+  },
+  {
+    "id": "osm-node-6531622996",
+    "name": "Fruitbedrijf Kestergat",
+    "name_is_fallback": false,
+    "lat": 50.763166,
+    "lon": 4.141221,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.wolfcariusfruit.be/zelfbedieningswinkels/",
+      "phone": "+32 495 30 84 22"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6531622996"
   },
   {
     "id": "osm-node-7925089361",
@@ -13412,6 +13230,62 @@
     "osm_url": "https://www.openstreetmap.org/way/168513191"
   },
   {
+    "id": "osm-way-439190448",
+    "name": "Pom d'Happy",
+    "name_is_fallback": false,
+    "lat": 50.736604,
+    "lon": 3.790529,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://www.pomdhappy.biz",
+      "phone": "+32 495 92 31 34"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/439190448"
+  },
+  {
     "id": "osm-node-4595522344",
     "name": "La Chèvrerie de Vissoul",
     "name_is_fallback": false,
@@ -13584,6 +13458,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5902188365"
+  },
+  {
+    "id": "osm-node-6134726059",
+    "name": "Ferme Teerlinck",
+    "name_is_fallback": false,
+    "lat": 50.73512,
+    "lon": 4.835716,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Sa 13:00-18:00 || \"By appointment\"",
+      "self_service": null,
+      "raw": "Sa 13:00-18:00 || \"By appointment\""
+    },
+    "payments": [],
+    "address": {
+      "street": "Hameau de Hussompont 128",
+      "postcode": "1370",
+      "city": "Jodoigne",
+      "formatted": "Hameau de Hussompont 128, 1370 Jodoigne"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Maraîchage et vente à la ferme.",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6134726059"
   },
   {
     "id": "osm-node-6284972283",
@@ -13978,71 +13908,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7507543096"
   },
   {
-    "id": "osm-node-7591600741",
-    "name": "De Groentelaar",
-    "name_is_fallback": false,
-    "lat": 50.749975,
-    "lon": 4.142372,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "poultry",
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry",
-      "vegetables"
-    ],
-    "hours": {
-      "shop": "Sa 09:00-14:00; We 12:00-17:00",
-      "self_service": null,
-      "raw": "Sa 09:00-14:00; We 12:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7591600741"
-  },
-  {
     "id": "osm-node-11096721682",
     "name": "Le Miel de Clément",
     "name_is_fallback": false,
@@ -14421,70 +14286,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13206505984"
   },
   {
-    "id": "osm-node-13626554882",
-    "name": "Автомат • La Ferme des Quartiers",
-    "name_is_fallback": true,
-    "lat": 50.313443,
-    "lon": 4.134012,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs",
-      "dairy_general"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "dairy_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13626554882"
-  },
-  {
     "id": "osm-way-168357685",
     "name": "Peter Frischkorn",
     "name_is_fallback": false,
@@ -14498,19 +14299,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "drinks"
+      "produce"
     ],
     "products_l2": [
-      "vegetables",
-      "spirits"
+      "vegetables"
     ],
     "products_confirmed": [
       "vegetables"
     ],
-    "products_inferred": [
-      "spirits"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -17015,75 +16812,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8796489209"
   },
   {
-    "id": "osm-node-11277408728",
-    "name": "Автомат • Boerderij Jos Massa",
-    "name_is_fallback": true,
-    "lat": 50.781522,
-    "lon": 4.899742,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce",
-      "bakery"
-    ],
-    "products_l2": [
-      "potatoes",
-      "strawberries",
-      "apples",
-      "bread"
-    ],
-    "products_confirmed": [
-      "potatoes",
-      "strawberries",
-      "apples",
-      "bread"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11277408728"
-  },
-  {
     "id": "osm-node-14261507897",
     "name": "Ferme Fond du Buisson",
     "name_is_fallback": false,
@@ -17196,6 +16924,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5181650494"
+  },
+  {
+    "id": "osm-node-7591600741",
+    "name": "De Groentelaar",
+    "name_is_fallback": false,
+    "lat": 50.749975,
+    "lon": 4.142372,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": "Sa 09:00-14:00; We 12:00-17:00",
+      "self_service": null,
+      "raw": "Sa 09:00-14:00; We 12:00-17:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7591600741"
   },
   {
     "id": "osm-node-7626071119",
@@ -17855,6 +17645,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13626554880"
+  },
+  {
+    "id": "osm-node-13626554881",
+    "name": "Автомат • La Ferme des Quartiers",
+    "name_is_fallback": true,
+    "lat": 50.313438,
+    "lon": 4.134021,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "ice_cream"
+    ],
+    "products_confirmed": [
+      "ice_cream"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13626554881"
   },
   {
     "id": "osm-node-14091282133",
@@ -19475,130 +19327,6 @@
     "osm_url": "https://www.openstreetmap.org/way/854050096"
   },
   {
-    "id": "osm-node-2831317521",
-    "name": "La Ferme Loly",
-    "name_is_fallback": false,
-    "lat": 50.714186,
-    "lon": 5.753537,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [
-      "fruit"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Rue Davipont 10",
-      "postcode": "4607",
-      "city": "Mortroux",
-      "formatted": "Rue Davipont 10, 4607 Mortroux"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2831317521"
-  },
-  {
-    "id": "osm-node-3116685255",
-    "name": "Appelfabriek",
-    "name_is_fallback": false,
-    "lat": 50.79953,
-    "lon": 4.630502,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Wolfshaegen 130",
-      "postcode": null,
-      "city": null,
-      "formatted": "Wolfshaegen 130"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3116685255"
-  },
-  {
     "id": "osm-node-3546339437",
     "name": "Автомат • Mosterhoeve",
     "name_is_fallback": true,
@@ -19921,6 +19649,73 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8384567338"
+  },
+  {
+    "id": "osm-node-11277408728",
+    "name": "Автомат • Boerderij Jos Massa",
+    "name_is_fallback": true,
+    "lat": 50.781522,
+    "lon": 4.899742,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "produce",
+      "bakery"
+    ],
+    "products_l2": [
+      "potatoes",
+      "strawberries",
+      "bread"
+    ],
+    "products_confirmed": [
+      "potatoes",
+      "strawberries",
+      "bread"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11277408728"
   },
   {
     "id": "osm-node-13081325338",
@@ -22495,6 +22290,118 @@
     "osm_url": "https://www.openstreetmap.org/node/2698379969"
   },
   {
+    "id": "osm-node-2831317521",
+    "name": "La Ferme Loly",
+    "name_is_fallback": false,
+    "lat": 50.714186,
+    "lon": 5.753537,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Rue Davipont 10",
+      "postcode": "4607",
+      "city": "Mortroux",
+      "formatted": "Rue Davipont 10, 4607 Mortroux"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2831317521"
+  },
+  {
+    "id": "osm-node-3116685255",
+    "name": "Appelfabriek",
+    "name_is_fallback": false,
+    "lat": 50.79953,
+    "lon": 4.630502,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Wolfshaegen 130",
+      "postcode": null,
+      "city": null,
+      "formatted": "Wolfshaegen 130"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3116685255"
+  },
+  {
     "id": "osm-node-3116685939",
     "name": "'t Legumenhofke",
     "name_is_fallback": false,
@@ -24200,70 +24107,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/250412766"
-  },
-  {
-    "id": "osm-way-267888282",
-    "name": "Monnikkenhof aardappelen & uien",
-    "name_is_fallback": false,
-    "lat": 50.771526,
-    "lon": 5.376747,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes",
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes",
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/267888282"
   },
   {
     "id": "osm-way-319914987",
@@ -28190,70 +28033,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14135861226"
   },
   {
-    "id": "osm-way-1014022683",
-    "name": "De koperen ketel",
-    "name_is_fallback": false,
-    "lat": 50.767042,
-    "lon": 4.906838,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1014022683"
-  },
-  {
     "id": "osm-node-1541297431",
     "name": "Ferme Fourdin",
     "name_is_fallback": false,
@@ -30178,68 +29957,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5718359557"
-  },
-  {
-    "id": "osm-node-5967519219",
-    "name": "Marie-France Portois",
-    "name_is_fallback": false,
-    "lat": 50.575266,
-    "lon": 3.708878,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [
-      "fruit"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5967519219"
   },
   {
     "id": "osm-node-6461317582",
@@ -32412,68 +32129,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9179874834"
   },
   {
-    "id": "osm-node-9246548610",
-    "name": "Top Fruits",
-    "name_is_fallback": false,
-    "lat": 50.622891,
-    "lon": 4.142693,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9246548610"
-  },
-  {
     "id": "osm-node-9297729278",
     "name": "Фермерский автомат • Хлеб",
     "name_is_fallback": true,
@@ -32844,68 +32499,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9631093386"
-  },
-  {
-    "id": "osm-node-9649434636",
-    "name": "Vente des pommes de terre",
-    "name_is_fallback": false,
-    "lat": 50.683298,
-    "lon": 5.495122,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9649434636"
   },
   {
     "id": "osm-node-9725281159",
@@ -35760,68 +35353,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13191382610"
   },
   {
-    "id": "osm-node-13764337580",
-    "name": "Cocottes en Ribotte",
-    "name_is_fallback": false,
-    "lat": 50.614868,
-    "lon": 4.497692,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "ventes céréales, farines, pâtes, oeufs.",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13764337580"
-  },
-  {
     "id": "osm-node-14004925629",
     "name": "Capoue",
     "name_is_fallback": false,
@@ -36380,6 +35911,68 @@
     "osm_url": "https://www.openstreetmap.org/node/14297563403"
   },
   {
+    "id": "osm-way-267888282",
+    "name": "Monnikkenhof aardappelen & uien",
+    "name_is_fallback": false,
+    "lat": 50.771526,
+    "lon": 5.376747,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "potatoes"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "potatoes"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/267888282"
+  },
+  {
     "id": "osm-way-280324135",
     "name": "Brasserie Saint-Lazare",
     "name_is_fallback": false,
@@ -36614,6 +36207,64 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12800260200"
+  },
+  {
+    "id": "osm-way-1014022683",
+    "name": "De koperen ketel",
+    "name_is_fallback": false,
+    "lat": 50.767042,
+    "lon": 4.906838,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/1014022683"
   },
   {
     "id": "osm-node-1319991346",
@@ -37342,6 +36993,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5964838634"
+  },
+  {
+    "id": "osm-node-5967519219",
+    "name": "Marie-France Portois",
+    "name_is_fallback": false,
+    "lat": 50.575266,
+    "lon": 3.708878,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5967519219"
   },
   {
     "id": "osm-node-6132805131",
@@ -38408,6 +38115,62 @@
     "osm_url": "https://www.openstreetmap.org/node/9242936638"
   },
   {
+    "id": "osm-node-9246548610",
+    "name": "Top Fruits",
+    "name_is_fallback": false,
+    "lat": 50.622891,
+    "lon": 4.142693,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9246548610"
+  },
+  {
     "id": "osm-node-9250357027",
     "name": "Фермерская лавка",
     "name_is_fallback": true,
@@ -38630,6 +38393,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9513834090"
+  },
+  {
+    "id": "osm-node-9649434636",
+    "name": "Vente des pommes de terre",
+    "name_is_fallback": false,
+    "lat": 50.683298,
+    "lon": 5.495122,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9649434636"
   },
   {
     "id": "osm-node-11118605782",
@@ -39246,6 +39065,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13715923314"
+  },
+  {
+    "id": "osm-node-13764337580",
+    "name": "Cocottes en Ribotte",
+    "name_is_fallback": false,
+    "lat": 50.614868,
+    "lon": 4.497692,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "ventes céréales, farines, pâtes, oeufs.",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13764337580"
   },
   {
     "id": "osm-node-14261801320",

@@ -22,20 +22,16 @@
     "products_l2": [
       "milk",
       "yogurt",
-      "dairy_general",
       "apples",
       "flour",
-      "spirits",
       "juice"
     ],
     "products_confirmed": [],
     "products_inferred": [
       "milk",
       "yogurt",
-      "dairy_general",
       "apples",
       "flour",
-      "spirits",
       "juice"
     ],
     "hours": {
@@ -105,7 +101,6 @@
       "eggs",
       "potatoes",
       "vegetables",
-      "fruit",
       "juice"
     ],
     "products_confirmed": [
@@ -113,7 +108,6 @@
       "eggs",
       "potatoes",
       "vegetables",
-      "fruit",
       "juice"
     ],
     "products_inferred": [],
@@ -181,7 +175,6 @@
     "products_l2": [
       "milk",
       "cheese",
-      "dairy_general",
       "meat_general",
       "vegetables",
       "fruit",
@@ -191,7 +184,6 @@
     "products_inferred": [
       "milk",
       "cheese",
-      "dairy_general",
       "meat_general",
       "vegetables",
       "fruit",
@@ -258,7 +250,6 @@
     ],
     "products_l2": [
       "milk",
-      "dairy_general",
       "meat_general",
       "asparagus",
       "pasta",
@@ -267,7 +258,6 @@
     "products_confirmed": [],
     "products_inferred": [
       "milk",
-      "dairy_general",
       "meat_general",
       "asparagus",
       "pasta",
@@ -334,7 +324,6 @@
     ],
     "products_l2": [
       "beef",
-      "meat_general",
       "apples",
       "flour",
       "preserves",
@@ -343,7 +332,6 @@
     "products_confirmed": [],
     "products_inferred": [
       "beef",
-      "meat_general",
       "apples",
       "flour",
       "preserves",
@@ -387,96 +375,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11488987770"
-  },
-  {
-    "id": "osm-way-1108034559",
-    "name": "Dorfladen",
-    "name_is_fallback": false,
-    "lat": 48.521163,
-    "lon": 15.085018,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "bakery",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "cheese",
-      "yogurt",
-      "sausages",
-      "meat_general",
-      "potatoes",
-      "bread",
-      "pastry",
-      "flour",
-      "jam",
-      "pasta"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "eggs",
-      "cheese",
-      "yogurt",
-      "sausages",
-      "meat_general",
-      "potatoes",
-      "bread",
-      "pastry",
-      "flour",
-      "jam",
-      "pasta"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Su 08:00-20:00",
-      "raw": "Mo-Su 08:00-20:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Mehl, Eier, Brot, Yoghurt; Samen; Trockenfleisch, Nudeln, Kartoffeln, Kuchen, Wurstwaren, Milch, Käse, Marmelade usw.",
-    "organic": true,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1108034559"
   },
   {
     "id": "osm-node-8702036052",
@@ -540,76 +438,92 @@
     "osm_url": "https://www.openstreetmap.org/node/8702036052"
   },
   {
-    "id": "osm-node-13512647649",
-    "name": "BIOLANG - Biohof Lang",
+    "id": "osm-way-1108034559",
+    "name": "Dorfladen",
     "name_is_fallback": false,
-    "lat": 47.980187,
-    "lon": 14.037187,
+    "lat": 48.521163,
+    "lon": 15.085018,
     "region_id": "at-ost-wien",
     "country": "AT",
     "categories": [
-      "farm_shop"
+      "vending"
     ],
     "is_24_7": false,
-    "is_vending": false,
+    "is_vending": true,
     "products_l1": [
+      "dairy_eggs",
       "meat",
       "produce",
-      "drinks"
+      "bakery",
+      "honey_pantry"
     ],
     "products_l2": [
-      "pork",
-      "meat_general",
-      "vegetables",
-      "wine"
+      "milk",
+      "eggs",
+      "cheese",
+      "yogurt",
+      "sausages",
+      "potatoes",
+      "bread",
+      "pastry",
+      "flour",
+      "jam",
+      "pasta"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "pork",
-      "meat_general",
-      "vegetables",
-      "wine"
+      "milk",
+      "eggs",
+      "cheese",
+      "yogurt",
+      "sausages",
+      "potatoes",
+      "bread",
+      "pastry",
+      "flour",
+      "jam",
+      "pasta"
     ],
     "hours": {
-      "shop": "Fr 08:30-18:00",
-      "self_service": null,
-      "raw": "Fr 08:30-18:00"
+      "shop": null,
+      "self_service": "Mo-Su 08:00-20:00",
+      "raw": "Mo-Su 08:00-20:00"
     },
     "payments": [
       "cash"
     ],
     "address": {
-      "street": "Wilflingstraße 83",
-      "postcode": "4643",
-      "city": "Pettenbach",
-      "formatted": "Wilflingstraße 83, 4643 Pettenbach"
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
     },
     "contacts": {
-      "website": "https://www.biolang.at/",
-      "phone": "+437586 8777"
+      "website": null,
+      "phone": null
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": "Bio-Gemüse, Bio-Wildhendl, Bio-Schweinefleisch",
+    "notes": "Mehl, Eier, Brot, Yoghurt; Samen; Trockenfleisch, Nudeln, Kartoffeln, Kuchen, Wurstwaren, Milch, Käse, Marmelade usw.",
     "organic": true,
     "seasonal": false,
-    "self_service": false,
+    "self_service": true,
     "own_production": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 85,
-      "has_address": true,
+      "score": 35,
+      "has_address": false,
       "has_hours": true,
-      "has_contact": true,
+      "has_contact": false,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13512647649"
+    "osm_url": "https://www.openstreetmap.org/way/1108034559"
   },
   {
     "id": "osm-node-7325067442",
@@ -868,11 +782,11 @@
     "osm_url": "https://www.openstreetmap.org/node/8357205014"
   },
   {
-    "id": "osm-way-273242596",
-    "name": "Sonnberger",
+    "id": "osm-node-13512647649",
+    "name": "BIOLANG - Biohof Lang",
     "name_is_fallback": false,
-    "lat": 48.548693,
-    "lon": 14.359742,
+    "lat": 47.980187,
+    "lon": 14.037187,
     "region_id": "at-ost-wien",
     "country": "AT",
     "categories": [
@@ -881,251 +795,42 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "dairy_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "eggs",
-      "dairy_general"
-    ],
-    "hours": {
-      "shop": "Th 15:00-20:00",
-      "self_service": null,
-      "raw": "Th 15:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "6",
-      "postcode": "4193",
-      "city": "Reichenthal",
-      "formatted": "6, 4193 Reichenthal"
-    },
-    "contacts": {
-      "website": "https://www.genussland.at/produzenten/details/produzent/7597/sonnberger.html",
-      "phone": "+43 7214 4254"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/273242596"
-  },
-  {
-    "id": "osm-node-7233747680",
-    "name": "Kirchmeiers Spargel",
-    "name_is_fallback": false,
-    "lat": 48.394674,
-    "lon": 16.37404,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
+      "meat",
       "produce"
     ],
     "products_l2": [
-      "eggs",
-      "asparagus"
+      "pork",
+      "vegetables"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "eggs",
-      "asparagus"
+      "pork",
+      "vegetables"
     ],
     "hours": {
-      "shop": "Mo-Su 07:00-20:00",
+      "shop": "Fr 08:30-18:00",
       "self_service": null,
-      "raw": "Mo-Su 07:00-20:00"
+      "raw": "Fr 08:30-18:00"
     },
     "payments": [
       "cash"
     ],
     "address": {
-      "street": "Mühlgasse 34",
-      "postcode": "2111",
-      "city": "Rückersdorf",
-      "formatted": "Mühlgasse 34, 2111 Rückersdorf"
+      "street": "Wilflingstraße 83",
+      "postcode": "4643",
+      "city": "Pettenbach",
+      "formatted": "Wilflingstraße 83, 4643 Pettenbach"
     },
     "contacts": {
-      "website": "http://www.kirchmeier.net",
-      "phone": "+43 2264 4702"
+      "website": "https://www.biolang.at/",
+      "phone": "+437586 8777"
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7233747680"
-  },
-  {
-    "id": "osm-node-10704929388",
-    "name": "Biohof Maurer",
-    "name_is_fallback": true,
-    "lat": 48.264632,
-    "lon": 16.439977,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "eggs",
-      "sausages",
-      "meat_general",
-      "honey",
-      "juice"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "sausages",
-      "meat_general",
-      "honey",
-      "juice"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.biohof-maurer.at/ab-hof-verkauf/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Fleisch/Wurstwaren, Eier, Honig, Traubensaft gespritzt",
-    "organic": true,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10704929388"
-  },
-  {
-    "id": "osm-way-396211743",
-    "name": "Biohof Brenner Fleisch- u. Wurstprodukte",
-    "name_is_fallback": false,
-    "lat": 48.163748,
-    "lon": 13.386347,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "sausages",
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "sausages",
-      "meat_general"
-    ],
-    "hours": {
-      "shop": "Fr 10:00-16:00; Mo-Th,Sa,Su,PH off",
-      "self_service": null,
-      "raw": "Fr 10:00-16:00; Mo-Th,Sa,Su,PH off"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "1",
-      "postcode": "4923",
-      "city": "Lohnsburg am Kobernaußerwald",
-      "formatted": "1, 4923 Lohnsburg am Kobernaußerwald"
-    },
-    "contacts": {
-      "website": "https://biohof-brenner.sta.io/",
-      "phone": "+43 7754 3338"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
+    "notes": "Bio-Gemüse, Bio-Wildhendl, Bio-Schweinefleisch",
     "organic": true,
     "seasonal": false,
     "self_service": false,
@@ -1141,7 +846,7 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/396211743"
+    "osm_url": "https://www.openstreetmap.org/node/13512647649"
   },
   {
     "id": "osm-node-13085129991",
@@ -1344,6 +1049,70 @@
     "osm_url": "https://www.openstreetmap.org/node/7756999811"
   },
   {
+    "id": "osm-way-273242596",
+    "name": "Sonnberger",
+    "name_is_fallback": false,
+    "lat": 48.548693,
+    "lon": 14.359742,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "milk",
+      "eggs"
+    ],
+    "hours": {
+      "shop": "Th 15:00-20:00",
+      "self_service": null,
+      "raw": "Th 15:00-20:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "6",
+      "postcode": "4193",
+      "city": "Reichenthal",
+      "formatted": "6, 4193 Reichenthal"
+    },
+    "contacts": {
+      "website": "https://www.genussland.at/produzenten/details/produzent/7597/sonnberger.html",
+      "phone": "+43 7214 4254"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/273242596"
+  },
+  {
     "id": "osm-node-4773663851",
     "name": "Apfelhof Gatterbauer",
     "name_is_fallback": false,
@@ -1472,6 +1241,145 @@
     "osm_url": "https://www.openstreetmap.org/node/7128267540"
   },
   {
+    "id": "osm-node-7233747680",
+    "name": "Kirchmeiers Spargel",
+    "name_is_fallback": false,
+    "lat": 48.394674,
+    "lon": 16.37404,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "asparagus"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "asparagus"
+    ],
+    "hours": {
+      "shop": "Mo-Su 07:00-20:00",
+      "self_service": null,
+      "raw": "Mo-Su 07:00-20:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Mühlgasse 34",
+      "postcode": "2111",
+      "city": "Rückersdorf",
+      "formatted": "Mühlgasse 34, 2111 Rückersdorf"
+    },
+    "contacts": {
+      "website": "http://www.kirchmeier.net",
+      "phone": "+43 2264 4702"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7233747680"
+  },
+  {
+    "id": "osm-node-10704929388",
+    "name": "Biohof Maurer",
+    "name_is_fallback": true,
+    "lat": 48.264632,
+    "lon": 16.439977,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "honey_pantry",
+      "drinks"
+    ],
+    "products_l2": [
+      "eggs",
+      "sausages",
+      "honey",
+      "juice"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "sausages",
+      "honey",
+      "juice"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.biohof-maurer.at/ab-hof-verkauf/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Fleisch/Wurstwaren, Eier, Honig, Traubensaft gespritzt",
+    "organic": true,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10704929388"
+  },
+  {
     "id": "osm-node-11137053590",
     "name": "Cottage Honig",
     "name_is_fallback": false,
@@ -1535,6 +1443,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11137053590"
+  },
+  {
+    "id": "osm-way-396211743",
+    "name": "Biohof Brenner Fleisch- u. Wurstprodukte",
+    "name_is_fallback": false,
+    "lat": 48.163748,
+    "lon": 13.386347,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "sausages"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "sausages"
+    ],
+    "hours": {
+      "shop": "Fr 10:00-16:00; Mo-Th,Sa,Su,PH off",
+      "self_service": null,
+      "raw": "Fr 10:00-16:00; Mo-Th,Sa,Su,PH off"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "1",
+      "postcode": "4923",
+      "city": "Lohnsburg am Kobernaußerwald",
+      "formatted": "1, 4923 Lohnsburg am Kobernaußerwald"
+    },
+    "contacts": {
+      "website": "https://biohof-brenner.sta.io/",
+      "phone": "+43 7754 3338"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/396211743"
   },
   {
     "id": "osm-node-9465453780",
@@ -2017,68 +1989,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3955349893"
-  },
-  {
-    "id": "osm-node-4352698334",
-    "name": "Bioweinhof Toni Schmid",
-    "name_is_fallback": false,
-    "lat": 48.610008,
-    "lon": 15.866237,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "wine"
-    ],
-    "hours": {
-      "shop": "Fr[1] 16:00-20:00; Sa[1] 08:00-16:00",
-      "self_service": null,
-      "raw": "Fr[1] 16:00-20:00; Sa[1] 08:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "74",
-      "postcode": "3722",
-      "city": null,
-      "formatted": "74, 3722"
-    },
-    "contacts": {
-      "website": "https://www.tonischmid.at/",
-      "phone": "+43 2984 37 0 34"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4352698334"
   },
   {
     "id": "osm-node-4443390495",
@@ -3072,68 +2982,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8397545026"
-  },
-  {
-    "id": "osm-node-8431733535",
-    "name": "Stephansharter Ziegenkäse",
-    "name_is_fallback": false,
-    "lat": 48.160903,
-    "lon": 14.807607,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": "Mo, We, Th 08:00-14:00; Sa 08:00-12:00",
-      "self_service": null,
-      "raw": "Mo, We, Th 08:00-14:00; Sa 08:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "61",
-      "postcode": "3321",
-      "city": "Ardagger",
-      "formatted": "61, 3321 Ardagger"
-    },
-    "contacts": {
-      "website": "https://ab-hof-kalender.at/project/stephansharter-ziegenkaese/",
-      "phone": "+43 7479 7440"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8431733535"
   },
   {
     "id": "osm-node-8482985472",
@@ -5355,73 +5203,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1552793699"
   },
   {
-    "id": "osm-node-4058098324",
-    "name": "Obstbau Huber",
-    "name_is_fallback": false,
-    "lat": 48.394275,
-    "lon": 16.740557,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "apples",
-      "fruit",
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "apples",
-      "fruit",
-      "wine"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Josef Seitz-Straße 52",
-      "postcode": "2242",
-      "city": "Prottes",
-      "formatted": "Josef Seitz-Straße 52, 2242 Prottes"
-    },
-    "contacts": {
-      "website": "https://www.obstbau-huber.at/",
-      "phone": "+43 664 103 00 24"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Ab Hof Verkauf von Marillen, Birnen, Pfirsichen, Äpfeln, Weintrauben sowie Edelbrände und Säfte.",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4058098324"
-  },
-  {
     "id": "osm-node-13132925412",
     "name": "Kartoffelladen Hellmer",
     "name_is_fallback": false,
@@ -6215,6 +5996,62 @@
     "osm_url": "https://www.openstreetmap.org/node/4251553450"
   },
   {
+    "id": "osm-node-4352698334",
+    "name": "Bioweinhof Toni Schmid",
+    "name_is_fallback": false,
+    "lat": 48.610008,
+    "lon": 15.866237,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Fr[1] 16:00-20:00; Sa[1] 08:00-16:00",
+      "self_service": null,
+      "raw": "Fr[1] 16:00-20:00; Sa[1] 08:00-16:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "74",
+      "postcode": "3722",
+      "city": null,
+      "formatted": "74, 3722"
+    },
+    "contacts": {
+      "website": "https://www.tonischmid.at/",
+      "phone": "+43 2984 37 0 34"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4352698334"
+  },
+  {
     "id": "osm-node-4941998801",
     "name": "Raritäten-Eck",
     "name_is_fallback": false,
@@ -6901,6 +6738,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8424415171"
+  },
+  {
+    "id": "osm-node-8431733535",
+    "name": "Stephansharter Ziegenkäse",
+    "name_is_fallback": false,
+    "lat": 48.160903,
+    "lon": 14.807607,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo, We, Th 08:00-14:00; Sa 08:00-12:00",
+      "self_service": null,
+      "raw": "Mo, We, Th 08:00-14:00; Sa 08:00-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "61",
+      "postcode": "3321",
+      "city": "Ardagger",
+      "formatted": "61, 3321 Ardagger"
+    },
+    "contacts": {
+      "website": "https://ab-hof-kalender.at/project/stephansharter-ziegenkaese/",
+      "phone": "+43 7479 7440"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8431733535"
   },
   {
     "id": "osm-node-8679103680",
@@ -9913,11 +9806,11 @@
     "osm_url": "https://www.openstreetmap.org/node/2693865389"
   },
   {
-    "id": "osm-node-4907821389",
-    "name": "Weinhof Rögner",
+    "id": "osm-node-4058098324",
+    "name": "Obstbau Huber",
     "name_is_fallback": false,
-    "lat": 48.217621,
-    "lon": 16.336023,
+    "lat": 48.394275,
+    "lon": 16.740557,
     "region_id": "at-ost-wien",
     "country": "AT",
     "categories": [
@@ -9926,37 +9819,40 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
+      "produce",
       "drinks"
     ],
     "products_l2": [
-      "wine"
+      "apples",
+      "juice"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "wine"
+      "apples",
+      "juice"
     ],
     "hours": {
-      "shop": "Fr 13:30-18:00; Sa 09:00-13:00",
+      "shop": null,
       "self_service": null,
-      "raw": "Fr 13:30-18:00; Sa 09:00-13:00"
+      "raw": null
     },
     "payments": [],
     "address": {
-      "street": "Jörgerstraße 35",
-      "postcode": "1170",
-      "city": "Wien",
-      "formatted": "Jörgerstraße 35, 1170 Wien"
+      "street": "Josef Seitz-Straße 52",
+      "postcode": "2242",
+      "city": "Prottes",
+      "formatted": "Josef Seitz-Straße 52, 2242 Prottes"
     },
     "contacts": {
-      "website": "https://www.weinhof-roegner.at/",
-      "phone": null
+      "website": "https://www.obstbau-huber.at/",
+      "phone": "+43 664 103 00 24"
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": null,
+    "notes": "Ab Hof Verkauf von Marillen, Birnen, Pfirsichen, Äpfeln, Weintrauben sowie Edelbrände und Säfte.",
     "organic": false,
     "seasonal": false,
     "self_service": false,
@@ -9965,14 +9861,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 85,
+      "score": 60,
       "has_address": true,
-      "has_hours": true,
+      "has_hours": false,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4907821389"
+    "osm_url": "https://www.openstreetmap.org/node/4058098324"
   },
   {
     "id": "osm-node-5191138938",
@@ -10037,68 +9933,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5191138938"
   },
   {
-    "id": "osm-node-5226812732",
-    "name": "KernObstHof Haberg",
-    "name_is_fallback": false,
-    "lat": 48.065753,
-    "lon": 15.022079,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Sa 08:00-12:00",
-      "self_service": null,
-      "raw": "Sa 08:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "7",
-      "postcode": "3261",
-      "city": "Steinakirchen am Forst",
-      "formatted": "7, 3261 Steinakirchen am Forst"
-    },
-    "contacts": {
-      "website": "https://www.bio-austria.at/biobauer/biohof-dornabauer/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5226812732"
-  },
-  {
     "id": "osm-node-5827044207",
     "name": "Eberherr Weingut",
     "name_is_fallback": false,
@@ -10159,71 +9993,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5827044207"
-  },
-  {
-    "id": "osm-node-5974196553",
-    "name": "Wein & Obstkultur Preiß",
-    "name_is_fallback": false,
-    "lat": 48.340102,
-    "lon": 15.675625,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "fruit",
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit",
-      "wine"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Ringgasse 4",
-      "postcode": "3134",
-      "city": "Theyern",
-      "formatted": "Ringgasse 4, 3134 Theyern"
-    },
-    "contacts": {
-      "website": "http://www.kulturpreiss.at",
-      "phone": "+43 2783 6731"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5974196553"
   },
   {
     "id": "osm-node-6087714638",
@@ -10354,75 +10123,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7485424705"
-  },
-  {
-    "id": "osm-node-9219814604",
-    "name": "Iser Spargel und Erdbeeren",
-    "name_is_fallback": false,
-    "lat": 48.285075,
-    "lon": 16.539357,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "asparagus",
-      "strawberries",
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "asparagus",
-      "strawberries",
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://spargel.at/impressum",
-      "phone": "+43 2247 259 50"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9219814604"
   },
   {
     "id": "osm-node-10253616115",
@@ -10792,69 +10492,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/217324633"
-  },
-  {
-    "id": "osm-way-327281075",
-    "name": "AbHof Verkauf Weinbau Weindl",
-    "name_is_fallback": false,
-    "lat": 48.579999,
-    "lon": 16.643386,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "wine"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": "Wienerstraße 37",
-      "postcode": "2193",
-      "city": "Hobersdorf",
-      "formatted": "Wienerstraße 37, 2193 Hobersdorf"
-    },
-    "contacts": {
-      "website": "https://www.weinbau-weindl.at/abhof-verkauf",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/327281075"
   },
   {
     "id": "osm-way-1597436149",
@@ -11473,73 +11110,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8819789407"
-  },
-  {
-    "id": "osm-node-8838047639",
-    "name": "Ab Hof Verkauf Hofmolkerei Nadlinger",
-    "name_is_fallback": false,
-    "lat": 48.161553,
-    "lon": 14.912198,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk",
-      "dairy_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "dairy_general"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.hofmolkerei-nadlinger.at",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Milch und Milchprodukte",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8838047639"
   },
   {
     "id": "osm-node-9310455337",
@@ -12542,76 +12112,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14175794740"
-  },
-  {
-    "id": "osm-way-978471466",
-    "name": "Hofladen Punz",
-    "name_is_fallback": false,
-    "lat": 48.563016,
-    "lon": 14.555365,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "dairy_general",
-      "sausages",
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "dairy_general",
-      "sausages",
-      "meat_general"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "22",
-      "postcode": "4263",
-      "city": "Windhaag bei Freistadt",
-      "formatted": "22, 4263 Windhaag bei Freistadt"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Fleisch-/Wurstwaren, Molkereiprodukte",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/978471466"
   },
   {
     "id": "osm-node-90197582",
@@ -16195,6 +15695,62 @@
     "osm_url": "https://www.openstreetmap.org/node/4905352230"
   },
   {
+    "id": "osm-node-4907821389",
+    "name": "Weinhof Rögner",
+    "name_is_fallback": false,
+    "lat": 48.217621,
+    "lon": 16.336023,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Fr 13:30-18:00; Sa 09:00-13:00",
+      "self_service": null,
+      "raw": "Fr 13:30-18:00; Sa 09:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Jörgerstraße 35",
+      "postcode": "1170",
+      "city": "Wien",
+      "formatted": "Jörgerstraße 35, 1170 Wien"
+    },
+    "contacts": {
+      "website": "https://www.weinhof-roegner.at/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4907821389"
+  },
+  {
     "id": "osm-node-4949355528",
     "name": "Heuriger Donnemiller",
     "name_is_fallback": false,
@@ -16317,6 +15873,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4994019221"
+  },
+  {
+    "id": "osm-node-5226812732",
+    "name": "KernObstHof Haberg",
+    "name_is_fallback": false,
+    "lat": 48.065753,
+    "lon": 15.022079,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Sa 08:00-12:00",
+      "self_service": null,
+      "raw": "Sa 08:00-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "7",
+      "postcode": "3261",
+      "city": "Steinakirchen am Forst",
+      "formatted": "7, 3261 Steinakirchen am Forst"
+    },
+    "contacts": {
+      "website": "https://www.bio-austria.at/biobauer/biohof-dornabauer/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5226812732"
   },
   {
     "id": "osm-node-5450508790",
@@ -17065,6 +16677,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5974196552"
+  },
+  {
+    "id": "osm-node-5974196553",
+    "name": "Wein & Obstkultur Preiß",
+    "name_is_fallback": false,
+    "lat": 48.340102,
+    "lon": 15.675625,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "wine"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Ringgasse 4",
+      "postcode": "3134",
+      "city": "Theyern",
+      "formatted": "Ringgasse 4, 3134 Theyern"
+    },
+    "contacts": {
+      "website": "http://www.kulturpreiss.at",
+      "phone": "+43 2783 6731"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5974196553"
   },
   {
     "id": "osm-node-6186056048",
@@ -19127,19 +18801,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "produce"
+      "drinks"
     ],
     "products_l2": [
-      "wine",
-      "fruit"
+      "wine"
     ],
     "products_confirmed": [
       "wine"
     ],
-    "products_inferred": [
-      "fruit"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -19364,71 +19034,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6795318422"
-  },
-  {
-    "id": "osm-node-6832844641",
-    "name": "Obstverkauf Wein- & Obstbauschule Krems",
-    "name_is_fallback": false,
-    "lat": 48.418354,
-    "lon": 15.620311,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "fruit",
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit",
-      "wine"
-    ],
-    "hours": {
-      "shop": "Mo,We,Fr 09:00-12:00,14:00-15:00; PH off",
-      "self_service": null,
-      "raw": "Mo,We,Fr 09:00-12:00,14:00-15:00; PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.wbs-krems.at/de/angebote/obstverkauf/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6832844641"
   },
   {
     "id": "osm-node-7086695468",
@@ -21484,68 +21089,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8916797081"
   },
   {
-    "id": "osm-node-8957998173",
-    "name": "Seewinkler Eierteigwaren",
-    "name_is_fallback": false,
-    "lat": 47.697007,
-    "lon": 16.905687,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hauptstraße 53",
-      "postcode": "7152",
-      "city": "Pamhagen",
-      "formatted": "Hauptstraße 53, 7152 Pamhagen"
-    },
-    "contacts": {
-      "website": "https://www.seewinkler-eierteigwaren.at/",
-      "phone": "+43 2174 2146"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8957998173"
-  },
-  {
     "id": "osm-node-9022400145",
     "name": "Винодельня",
     "name_is_fallback": true,
@@ -21668,6 +21211,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9175369848"
+  },
+  {
+    "id": "osm-node-9219814604",
+    "name": "Iser Spargel und Erdbeeren",
+    "name_is_fallback": false,
+    "lat": 48.285075,
+    "lon": 16.539357,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "asparagus",
+      "strawberries",
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "asparagus",
+      "strawberries",
+      "berries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://spargel.at/impressum",
+      "phone": "+43 2247 259 50"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9219814604"
   },
   {
     "id": "osm-node-9348667180",
@@ -21910,68 +21519,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9828144489"
-  },
-  {
-    "id": "osm-node-9834393336",
-    "name": "Bio-Entenhof Forstner",
-    "name_is_fallback": false,
-    "lat": 48.123985,
-    "lon": 14.306803,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Weichstetten-West 90",
-      "postcode": "4502",
-      "city": "St. Marien",
-      "formatted": "Weichstetten-West 90, 4502 St. Marien"
-    },
-    "contacts": {
-      "website": "https://www.bioenten.at",
-      "phone": "+43 680 2054115"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9834393336"
   },
   {
     "id": "osm-node-10030914300",
@@ -23351,19 +22898,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "meat"
+      "drinks"
     ],
     "products_l2": [
-      "wine",
-      "game"
+      "wine"
     ],
     "products_confirmed": [
       "wine"
     ],
-    "products_inferred": [
-      "game"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -25960,70 +25503,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14085838669"
   },
   {
-    "id": "osm-node-14486168050",
-    "name": "Meat-to-Go Genussautomat",
-    "name_is_fallback": false,
-    "lat": 47.99863,
-    "lon": 13.921677,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "sausages",
-      "meat_general"
-    ],
-    "products_confirmed": [
-      "sausages",
-      "meat_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.poell-vorchdorf.at/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14486168050"
-  },
-  {
     "id": "osm-way-53675453",
     "name": "Whisky Destillerie Affenzeller",
     "name_is_fallback": false,
@@ -26762,68 +26241,6 @@
     "osm_url": "https://www.openstreetmap.org/way/235740888"
   },
   {
-    "id": "osm-way-239013877",
-    "name": "Stroblobst",
-    "name_is_fallback": false,
-    "lat": 48.295363,
-    "lon": 13.33024,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "48",
-      "postcode": "4983",
-      "city": "St. Georgen bei Obernberg am Inn",
-      "formatted": "48, 4983 St. Georgen bei Obernberg am Inn"
-    },
-    "contacts": {
-      "website": "http://www.stroblobst.at/",
-      "phone": "+43 7758 30276"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/239013877"
-  },
-  {
     "id": "osm-way-243671813",
     "name": "Scheiner Wein",
     "name_is_fallback": false,
@@ -27504,6 +26921,63 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/323837037"
+  },
+  {
+    "id": "osm-way-327281075",
+    "name": "AbHof Verkauf Weinbau Weindl",
+    "name_is_fallback": false,
+    "lat": 48.579999,
+    "lon": 16.643386,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": "Wienerstraße 37",
+      "postcode": "2193",
+      "city": "Hobersdorf",
+      "formatted": "Wienerstraße 37, 2193 Hobersdorf"
+    },
+    "contacts": {
+      "website": "https://www.weinbau-weindl.at/abhof-verkauf",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/327281075"
   },
   {
     "id": "osm-way-352479215",
@@ -31146,6 +30620,71 @@
     "osm_url": "https://www.openstreetmap.org/node/8687876744"
   },
   {
+    "id": "osm-node-8838047639",
+    "name": "Ab Hof Verkauf Hofmolkerei Nadlinger",
+    "name_is_fallback": false,
+    "lat": 48.161553,
+    "lon": 14.912198,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "milk"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.hofmolkerei-nadlinger.at",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Milch und Milchprodukte",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8838047639"
+  },
+  {
     "id": "osm-node-9755793524",
     "name": "Hofladen Geinberg",
     "name_is_fallback": false,
@@ -31330,79 +30869,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10561865243"
-  },
-  {
-    "id": "osm-node-11034011490",
-    "name": "SB-Hofladen",
-    "name_is_fallback": false,
-    "lat": 47.944229,
-    "lon": 13.054655,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "eggs",
-      "yogurt",
-      "honey",
-      "pasta",
-      "juice"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "yogurt",
-      "honey",
-      "pasta",
-      "juice"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Eier, Dinkelnudeln, Joghurt, Honig, Propolis, Zitronenmelissendicksaft",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11034011490"
   },
   {
     "id": "osm-node-12277221754",
@@ -31748,70 +31214,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/1221711152"
-  },
-  {
-    "id": "osm-node-3697130368",
-    "name": "Rindfleisch Ab Hof Verkauf",
-    "name_is_fallback": false,
-    "lat": 48.52449,
-    "lon": 16.198842,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "beef",
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "beef",
-      "meat_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "22",
-      "postcode": "2002",
-      "city": "Großmugl",
-      "formatted": "22, 2002 Großmugl"
-    },
-    "contacts": {
-      "website": "http://www.der-bauernhof.at/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3697130368"
   },
   {
     "id": "osm-node-5746249463",
@@ -32238,71 +31640,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12401907167"
   },
   {
-    "id": "osm-node-12453558512",
-    "name": "BIO-Obstbau & Brennerei Unfried",
-    "name_is_fallback": false,
-    "lat": 48.360193,
-    "lon": 15.661471,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "fruit",
-      "spirits"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit",
-      "spirits"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kremsersteig 9",
-      "postcode": "3508",
-      "city": "Krustetten",
-      "formatted": "Kremsersteig 9, 3508 Krustetten"
-    },
-    "contacts": {
-      "website": "https://unfried.bio/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12453558512"
-  },
-  {
     "id": "osm-node-12468812176",
     "name": "Фермерская лавка • Яйца, Овощи",
     "name_is_fallback": true,
@@ -32507,71 +31844,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13728190771"
   },
   {
-    "id": "osm-node-14083637231",
-    "name": "Erdbeerland Huber",
-    "name_is_fallback": false,
-    "lat": 48.170692,
-    "lon": 14.465266,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "strawberries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "8",
-      "postcode": null,
-      "city": "Kronstorf",
-      "formatted": "8, Kronstorf"
-    },
-    "contacts": {
-      "website": "https://huber-erdbeeren.at/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14083637231"
-  },
-  {
     "id": "osm-node-14238535102",
     "name": "Obsthof Sperl",
     "name_is_fallback": false,
@@ -32696,71 +31968,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/98697307"
-  },
-  {
-    "id": "osm-way-228097880",
-    "name": "Beerenstadl Salzburg",
-    "name_is_fallback": false,
-    "lat": 47.773484,
-    "lon": 13.084277,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Aigner Straße 134",
-      "postcode": "5061",
-      "city": "Salzburg",
-      "formatted": "Aigner Straße 134, 5061 Salzburg"
-    },
-    "contacts": {
-      "website": "https://lehners-beeren.at/beerenstadl-salzburg/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/228097880"
   },
   {
     "id": "osm-way-262433714",
@@ -32944,6 +32151,74 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/442039695"
+  },
+  {
+    "id": "osm-way-978471466",
+    "name": "Hofladen Punz",
+    "name_is_fallback": false,
+    "lat": 48.563016,
+    "lon": 14.555365,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "dairy_general",
+      "sausages"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "dairy_general",
+      "sausages"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "22",
+      "postcode": "4263",
+      "city": "Windhaag bei Freistadt",
+      "formatted": "22, 4263 Windhaag bei Freistadt"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Fleisch-/Wurstwaren, Molkereiprodukte",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/978471466"
   },
   {
     "id": "osm-way-978474278",
@@ -33292,68 +32567,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2562938229"
-  },
-  {
-    "id": "osm-node-2712299274",
-    "name": "bioobstbau peterseil",
-    "name_is_fallback": false,
-    "lat": 48.275084,
-    "lon": 14.428888,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Th-Fr 12:00-18:00; Sa 09:00-14:00",
-      "self_service": null,
-      "raw": "Th-Fr 12:00-18:00; Sa 09:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.bioapfel.com/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2712299274"
   },
   {
     "id": "osm-node-3700345500",
@@ -33828,6 +33041,68 @@
     "osm_url": "https://www.openstreetmap.org/node/6711484554"
   },
   {
+    "id": "osm-node-6832844641",
+    "name": "Obstverkauf Wein- & Obstbauschule Krems",
+    "name_is_fallback": false,
+    "lat": 48.418354,
+    "lon": 15.620311,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "wine"
+    ],
+    "hours": {
+      "shop": "Mo,We,Fr 09:00-12:00,14:00-15:00; PH off",
+      "self_service": null,
+      "raw": "Mo,We,Fr 09:00-12:00,14:00-15:00; PH off"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.wbs-krems.at/de/angebote/obstverkauf/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6832844641"
+  },
+  {
     "id": "osm-node-6895316827",
     "name": "Sterkl",
     "name_is_fallback": false,
@@ -34224,6 +33499,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8948742528"
+  },
+  {
+    "id": "osm-node-8957998173",
+    "name": "Seewinkler Eierteigwaren",
+    "name_is_fallback": false,
+    "lat": 47.697007,
+    "lon": 16.905687,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Hauptstraße 53",
+      "postcode": "7152",
+      "city": "Pamhagen",
+      "formatted": "Hauptstraße 53, 7152 Pamhagen"
+    },
+    "contacts": {
+      "website": "https://www.seewinkler-eierteigwaren.at/",
+      "phone": "+43 2174 2146"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8957998173"
   },
   {
     "id": "osm-node-9009303132",
@@ -34632,6 +33963,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9792526210"
+  },
+  {
+    "id": "osm-node-9834393336",
+    "name": "Bio-Entenhof Forstner",
+    "name_is_fallback": false,
+    "lat": 48.123985,
+    "lon": 14.306803,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Weichstetten-West 90",
+      "postcode": "4502",
+      "city": "St. Marien",
+      "formatted": "Weichstetten-West 90, 4502 St. Marien"
+    },
+    "contacts": {
+      "website": "https://www.bioenten.at",
+      "phone": "+43 680 2054115"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9834393336"
   },
   {
     "id": "osm-node-10269643155",
@@ -35430,6 +34817,68 @@
     "osm_url": "https://www.openstreetmap.org/node/14206181601"
   },
   {
+    "id": "osm-node-14486168050",
+    "name": "Meat-to-Go Genussautomat",
+    "name_is_fallback": false,
+    "lat": 47.99863,
+    "lon": 13.921677,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "sausages"
+    ],
+    "products_confirmed": [
+      "sausages"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.poell-vorchdorf.at/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14486168050"
+  },
+  {
     "id": "osm-way-93470177",
     "name": "Ediths Hofladen Fam. Wolfsegger",
     "name_is_fallback": false,
@@ -35540,6 +34989,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/152683741"
+  },
+  {
+    "id": "osm-way-239013877",
+    "name": "Stroblobst",
+    "name_is_fallback": false,
+    "lat": 48.295363,
+    "lon": 13.33024,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "48",
+      "postcode": "4983",
+      "city": "St. Georgen bei Obernberg am Inn",
+      "formatted": "48, 4983 St. Georgen bei Obernberg am Inn"
+    },
+    "contacts": {
+      "website": "http://www.stroblobst.at/",
+      "phone": "+43 7758 30276"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/239013877"
   },
   {
     "id": "osm-way-262435679",
@@ -36915,6 +36420,76 @@
     "osm_url": "https://www.openstreetmap.org/node/8995770272"
   },
   {
+    "id": "osm-node-11034011490",
+    "name": "SB-Hofladen",
+    "name_is_fallback": false,
+    "lat": 47.944229,
+    "lon": 13.054655,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "eggs",
+      "yogurt",
+      "honey",
+      "pasta"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "yogurt",
+      "honey",
+      "pasta"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Eier, Dinkelnudeln, Joghurt, Honig, Propolis, Zitronenmelissendicksaft",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11034011490"
+  },
+  {
     "id": "osm-node-12576858801",
     "name": "Marillenhof Gruber",
     "name_is_fallback": false,
@@ -37304,15 +36879,12 @@
       "produce"
     ],
     "products_l2": [
-      "apples",
-      "fruit"
+      "apples"
     ],
     "products_confirmed": [
       "apples"
     ],
-    "products_inferred": [
-      "fruit"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -37531,6 +37103,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3678301025"
+  },
+  {
+    "id": "osm-node-3697130368",
+    "name": "Rindfleisch Ab Hof Verkauf",
+    "name_is_fallback": false,
+    "lat": 48.52449,
+    "lon": 16.198842,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "beef"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "beef"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "22",
+      "postcode": "2002",
+      "city": "Großmugl",
+      "formatted": "22, 2002 Großmugl"
+    },
+    "contacts": {
+      "website": "http://www.der-bauernhof.at/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3697130368"
   },
   {
     "id": "osm-node-4220794481",
@@ -39526,19 +39160,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "produce"
+      "drinks"
     ],
     "products_l2": [
-      "spirits",
-      "fruit"
+      "spirits"
     ],
     "products_confirmed": [
       "spirits"
     ],
-    "products_inferred": [
-      "fruit"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -40070,70 +39700,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11592322925"
   },
   {
-    "id": "osm-node-12121301219",
-    "name": "Bio Obstbau Filipp - Hofladen",
-    "name_is_fallback": false,
-    "lat": 48.470005,
-    "lon": 16.524535,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Mo-Su 05:00-23:00",
-      "self_service": null,
-      "raw": "Mo-Su 05:00-23:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": "In Anleiten 2",
-      "postcode": "2125",
-      "city": "Bogenneusiedl",
-      "formatted": "In Anleiten 2, 2125 Bogenneusiedl"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Local farm store, selling products from the area.\nself-service only.",
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12121301219"
-  },
-  {
     "id": "osm-node-12407495165",
     "name": "Winzerhof Allacher",
     "name_is_fallback": false,
@@ -40194,6 +39760,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12407495165"
+  },
+  {
+    "id": "osm-node-12453558512",
+    "name": "BIO-Obstbau & Brennerei Unfried",
+    "name_is_fallback": false,
+    "lat": 48.360193,
+    "lon": 15.661471,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "spirits"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "spirits"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Kremsersteig 9",
+      "postcode": "3508",
+      "city": "Krustetten",
+      "formatted": "Kremsersteig 9, 3508 Krustetten"
+    },
+    "contacts": {
+      "website": "https://unfried.bio/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12453558512"
   },
   {
     "id": "osm-node-12549081537",
@@ -40812,6 +40440,68 @@
     "osm_url": "https://www.openstreetmap.org/node/13971618131"
   },
   {
+    "id": "osm-node-14083637231",
+    "name": "Erdbeerland Huber",
+    "name_is_fallback": false,
+    "lat": 48.170692,
+    "lon": 14.465266,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "strawberries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "strawberries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "8",
+      "postcode": null,
+      "city": "Kronstorf",
+      "formatted": "8, Kronstorf"
+    },
+    "contacts": {
+      "website": "https://huber-erdbeeren.at/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14083637231"
+  },
+  {
     "id": "osm-node-14098957188",
     "name": "abHOFBauer",
     "name_is_fallback": false,
@@ -41309,6 +40999,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/223614752"
+  },
+  {
+    "id": "osm-way-228097880",
+    "name": "Beerenstadl Salzburg",
+    "name_is_fallback": false,
+    "lat": 47.773484,
+    "lon": 13.084277,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "berries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Aigner Straße 134",
+      "postcode": "5061",
+      "city": "Salzburg",
+      "formatted": "Aigner Straße 134, 5061 Salzburg"
+    },
+    "contacts": {
+      "website": "https://lehners-beeren.at/beerenstadl-salzburg/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/228097880"
   },
   {
     "id": "osm-way-230647908",
@@ -42055,68 +41807,6 @@
     "osm_url": "https://www.openstreetmap.org/way/424577491"
   },
   {
-    "id": "osm-way-435800012",
-    "name": "Obstbau Harbich",
-    "name_is_fallback": false,
-    "lat": 48.246425,
-    "lon": 16.566759,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Altes Dorf 20",
-      "postcode": "2281",
-      "city": "Raasdorf",
-      "formatted": "Altes Dorf 20, 2281 Raasdorf"
-    },
-    "contacts": {
-      "website": "http://www.obstbau-harbich.at/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/435800012"
-  },
-  {
     "id": "osm-way-610634794",
     "name": "Hubertus Bräu",
     "name_is_fallback": false,
@@ -42321,16 +42011,13 @@
     ],
     "products_l2": [
       "jam",
-      "juice",
-      "wine"
+      "juice"
     ],
     "products_confirmed": [
       "jam",
       "juice"
     ],
-    "products_inferred": [
-      "wine"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -42557,6 +42244,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1809861976"
+  },
+  {
+    "id": "osm-node-2712299274",
+    "name": "bioobstbau peterseil",
+    "name_is_fallback": false,
+    "lat": 48.275084,
+    "lon": 14.428888,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Th-Fr 12:00-18:00; Sa 09:00-14:00",
+      "self_service": null,
+      "raw": "Th-Fr 12:00-18:00; Sa 09:00-14:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.bioapfel.com/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2712299274"
   },
   {
     "id": "osm-node-3233357523",
@@ -43004,19 +42747,15 @@
     "is_24_7": false,
     "is_vending": true,
     "products_l1": [
-      "dairy_eggs",
-      "drinks"
+      "dairy_eggs"
     ],
     "products_l2": [
-      "eggs",
-      "wine"
+      "eggs"
     ],
     "products_confirmed": [
       "eggs"
     ],
-    "products_inferred": [
-      "wine"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -43776,70 +43515,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9280344254"
-  },
-  {
-    "id": "osm-node-9803736968",
-    "name": "Fam. Mittmasser",
-    "name_is_fallback": false,
-    "lat": 48.150367,
-    "lon": 15.039353,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Mo-Sa 08:00-12:00,13:30-18:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:00-12:00,13:30-18:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 664 73061952"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "vegtables, fruits, flowers",
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9803736968"
   },
   {
     "id": "osm-node-9901442200",
@@ -45892,71 +45567,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1551799870"
   },
   {
-    "id": "osm-node-3760770303",
-    "name": "Doppelbauer's Hofladen",
-    "name_is_fallback": false,
-    "lat": 48.214425,
-    "lon": 13.972806,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "cheese",
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese",
-      "meat_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Göldinger Straße 1",
-      "postcode": "4631",
-      "city": "Krenglbach",
-      "formatted": "Göldinger Straße 1, 4631 Krenglbach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 7249 46411"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Beiried, Beuschl, Blunzn, Faschiertes, Fleischkäse, Gulasch, Karree, Leberkäse, Leberknödel, Leberpunkl, Lungenbraten, Ochsenschlepp, Ripperl,",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3760770303"
-  },
-  {
     "id": "osm-node-3760770304",
     "name": "Ab-Hof Verkauf Lichtenwagner vulgo Rothensöldner",
     "name_is_fallback": false,
@@ -46399,69 +46009,6 @@
     "osm_url": "https://www.openstreetmap.org/way/460495483"
   },
   {
-    "id": "osm-way-1487756181",
-    "name": "BIO-OststeierMARKT",
-    "name_is_fallback": false,
-    "lat": 47.282936,
-    "lon": 15.98396,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": "Ferdinand-Leihs-Straße 23a",
-      "postcode": "8230",
-      "city": "Hartberg",
-      "formatted": "Ferdinand-Leihs-Straße 23a, 8230 Hartberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1487756181"
-  },
-  {
     "id": "osm-node-2402353951",
     "name": "Erentrudishof",
     "name_is_fallback": false,
@@ -46647,14 +46194,12 @@
     ],
     "products_l2": [
       "milk",
-      "cheese",
       "yogurt"
     ],
     "products_confirmed": [
       "milk"
     ],
     "products_inferred": [
-      "cheese",
       "yogurt"
     ],
     "hours": {
@@ -47676,6 +47221,64 @@
     "osm_url": "https://www.openstreetmap.org/node/12093057863"
   },
   {
+    "id": "osm-node-12121301219",
+    "name": "Bio Obstbau Filipp - Hofladen",
+    "name_is_fallback": false,
+    "lat": 48.470005,
+    "lon": 16.524535,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Su 05:00-23:00",
+      "self_service": null,
+      "raw": "Mo-Su 05:00-23:00"
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": "In Anleiten 2",
+      "postcode": "2125",
+      "city": "Bogenneusiedl",
+      "formatted": "In Anleiten 2, 2125 Bogenneusiedl"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Local farm store, selling products from the area.\nself-service only.",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12121301219"
+  },
+  {
     "id": "osm-node-12384393019",
     "name": "Biohof Weber",
     "name_is_fallback": false,
@@ -48088,68 +47691,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14371997201"
   },
   {
-    "id": "osm-way-82932839",
-    "name": "Obstgut St. Isidor",
-    "name_is_fallback": false,
-    "lat": 48.263652,
-    "lon": 14.264157,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Mo-Fr 08:00-18:00; Sa 08:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-18:00; Sa 08:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 732 6782 15"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/82932839"
-  },
-  {
     "id": "osm-way-115449611",
     "name": "Biohof Strobl",
     "name_is_fallback": false,
@@ -48486,6 +48027,62 @@
     "osm_url": "https://www.openstreetmap.org/way/422661295"
   },
   {
+    "id": "osm-way-435800012",
+    "name": "Obstbau Harbich",
+    "name_is_fallback": false,
+    "lat": 48.246425,
+    "lon": 16.566759,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Altes Dorf 20",
+      "postcode": "2281",
+      "city": "Raasdorf",
+      "formatted": "Altes Dorf 20, 2281 Raasdorf"
+    },
+    "contacts": {
+      "website": "http://www.obstbau-harbich.at/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/435800012"
+  },
+  {
     "id": "osm-way-1063272074",
     "name": "Biohof am Stickelberg",
     "name_is_fallback": false,
@@ -48778,71 +48375,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4021963018"
-  },
-  {
-    "id": "osm-node-5759119107",
-    "name": "Hofladen Schottenobst",
-    "name_is_fallback": false,
-    "lat": 48.251947,
-    "lon": 16.496502,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Fr 09:00-18:00; Sa 09:00-13:00",
-      "self_service": null,
-      "raw": "Fr 09:00-18:00; Sa 09:00-13:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5759119107"
   },
   {
     "id": "osm-node-6892099006",
@@ -49237,6 +48769,64 @@
     "osm_url": "https://www.openstreetmap.org/node/9768093561"
   },
   {
+    "id": "osm-node-9803736968",
+    "name": "Fam. Mittmasser",
+    "name_is_fallback": false,
+    "lat": 48.150367,
+    "lon": 15.039353,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Sa 08:00-12:00,13:30-18:00",
+      "self_service": null,
+      "raw": "Mo-Sa 08:00-12:00,13:30-18:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+43 664 73061952"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "vegtables, fruits, flowers",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9803736968"
+  },
+  {
     "id": "osm-node-10124252761",
     "name": "Little-Texas Ranch",
     "name_is_fallback": false,
@@ -49291,70 +48881,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10124252761"
-  },
-  {
-    "id": "osm-node-10797235416",
-    "name": "Auer's Bio-Weinautomat",
-    "name_is_fallback": false,
-    "lat": 48.026711,
-    "lon": 16.258225,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "wine"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.weingutauer.at",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10797235416"
   },
   {
     "id": "osm-node-10958143881",
@@ -49637,73 +49163,6 @@
     "osm_url": "https://www.openstreetmap.org/way/806290199"
   },
   {
-    "id": "osm-way-988702857",
-    "name": "Kaiblinger Erdbeeren",
-    "name_is_fallback": false,
-    "lat": 48.227949,
-    "lon": 15.635307,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "strawberries",
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries",
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "3107",
-      "city": "St. Pölten",
-      "formatted": "3107 St. Pölten"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/988702857"
-  },
-  {
     "id": "osm-node-3678289222",
     "name": "Wendelin Ronald u Brigitte",
     "name_is_fallback": false,
@@ -49764,6 +49223,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3678289222"
+  },
+  {
+    "id": "osm-node-3760770303",
+    "name": "Doppelbauer's Hofladen",
+    "name_is_fallback": false,
+    "lat": 48.214425,
+    "lon": 13.972806,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "meat_general"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "meat_general"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Göldinger Straße 1",
+      "postcode": "4631",
+      "city": "Krenglbach",
+      "formatted": "Göldinger Straße 1, 4631 Krenglbach"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+43 7249 46411"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Beiried, Beuschl, Blunzn, Faschiertes, Fleischkäse, Gulasch, Karree, Leberkäse, Leberknödel, Leberpunkl, Lungenbraten, Ochsenschlepp, Ripperl,",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3760770303"
   },
   {
     "id": "osm-node-3978069724",
@@ -53462,19 +52983,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "dairy_eggs"
+      "drinks"
     ],
     "products_l2": [
-      "wine",
-      "eggs"
+      "wine"
     ],
     "products_confirmed": [
       "wine"
     ],
-    "products_inferred": [
-      "eggs"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -53693,6 +53210,63 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/509292178"
+  },
+  {
+    "id": "osm-way-1487756181",
+    "name": "BIO-OststeierMARKT",
+    "name_is_fallback": false,
+    "lat": 47.282936,
+    "lon": 15.98396,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": "Ferdinand-Leihs-Straße 23a",
+      "postcode": "8230",
+      "city": "Hartberg",
+      "formatted": "Ferdinand-Leihs-Straße 23a, 8230 Hartberg"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/1487756181"
   },
   {
     "id": "osm-node-402734365",
@@ -54809,68 +54383,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8121207879"
   },
   {
-    "id": "osm-node-8267840702",
-    "name": "Obsthof Retter",
-    "name_is_fallback": false,
-    "lat": 47.278453,
-    "lon": 15.865431,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.obsthof-retter.com",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8267840702"
-  },
-  {
     "id": "osm-node-8360786017",
     "name": "Imkerei Trabauer",
     "name_is_fallback": false,
@@ -55500,19 +55012,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "produce"
+      "drinks"
     ],
     "products_l2": [
-      "spirits",
-      "fruit"
+      "spirits"
     ],
     "products_confirmed": [
       "spirits"
     ],
-    "products_inferred": [
-      "fruit"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -56048,68 +55556,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13132922690"
   },
   {
-    "id": "osm-node-13132952251",
-    "name": "Thomas Eierteigwaren",
-    "name_is_fallback": false,
-    "lat": 48.381053,
-    "lon": 16.620615,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://eierteigwaren.at/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13132952251"
-  },
-  {
     "id": "osm-node-13617770449",
     "name": "Likörmanufaktur Cajetan Arzberger",
     "name_is_fallback": false,
@@ -56298,68 +55744,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14068891631"
   },
   {
-    "id": "osm-node-14163314229",
-    "name": "Käsehof Sterkl",
-    "name_is_fallback": false,
-    "lat": 48.197859,
-    "lon": 15.539909,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.kaesehofsterkl.at/kontakt/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14163314229"
-  },
-  {
     "id": "osm-node-14357402940",
     "name": "Молокомат 24/7",
     "name_is_fallback": true,
@@ -56422,6 +55806,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14357402940"
+  },
+  {
+    "id": "osm-way-82932839",
+    "name": "Obstgut St. Isidor",
+    "name_is_fallback": false,
+    "lat": 48.263652,
+    "lon": 14.264157,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Fr 08:00-18:00; Sa 08:00-12:00",
+      "self_service": null,
+      "raw": "Mo-Fr 08:00-18:00; Sa 08:00-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+43 732 6782 15"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/82932839"
   },
   {
     "id": "osm-way-204716862",
@@ -56861,6 +56301,65 @@
     "osm_url": "https://www.openstreetmap.org/node/4758016382"
   },
   {
+    "id": "osm-node-5759119107",
+    "name": "Hofladen Schottenobst",
+    "name_is_fallback": false,
+    "lat": 48.251947,
+    "lon": 16.496502,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Fr 09:00-18:00; Sa 09:00-13:00",
+      "self_service": null,
+      "raw": "Fr 09:00-18:00; Sa 09:00-13:00"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5759119107"
+  },
+  {
     "id": "osm-node-8104638798",
     "name": "Biohof Forster",
     "name_is_fallback": false,
@@ -56926,41 +56425,30 @@
     "osm_url": "https://www.openstreetmap.org/node/8104638798"
   },
   {
-    "id": "osm-node-13810833501",
-    "name": "Erdbeeren, Spargel",
+    "id": "osm-node-10797235416",
+    "name": "Auer's Bio-Weinautomat",
     "name_is_fallback": false,
-    "lat": 48.210788,
-    "lon": 16.25447,
+    "lat": 48.026711,
+    "lon": 16.258225,
     "region_id": "at-ost-wien",
     "country": "AT",
     "categories": [
-      "farm_shop"
+      "vending"
     ],
     "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "asparagus",
-      "strawberries",
-      "berries",
-      "beer"
-    ],
+    "is_vending": true,
+    "products_l1": [],
+    "products_l2": [],
     "products_confirmed": [],
-    "products_inferred": [
-      "asparagus",
-      "strawberries",
-      "berries",
-      "beer"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
       "raw": null
     },
-    "payments": [],
+    "payments": [
+      "card"
+    ],
     "address": {
       "street": null,
       "postcode": null,
@@ -56968,7 +56456,7 @@
       "formatted": null
     },
     "contacts": {
-      "website": null,
+      "website": "https://www.weingutauer.at",
       "phone": null
     },
     "amenities": {
@@ -56979,89 +56467,20 @@
     "notes": null,
     "organic": false,
     "seasonal": false,
-    "self_service": false,
+    "self_service": true,
     "own_production": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 10,
+      "score": 25,
       "has_address": false,
       "has_hours": false,
-      "has_contact": false,
+      "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13810833501"
-  },
-  {
-    "id": "osm-node-14177562420",
-    "name": "Familie Benischek",
-    "name_is_fallback": false,
-    "lat": 48.742473,
-    "lon": 15.0609,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "drinks"
-    ],
-    "products_l2": [
-      "beef",
-      "pork",
-      "meat_general",
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "beef",
-      "pork",
-      "meat_general",
-      "wine"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Rindfleisch, Schweinefleisch, Wurtstwaren, Würste",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14177562420"
+    "osm_url": "https://www.openstreetmap.org/node/10797235416"
   },
   {
     "id": "osm-node-14196698332",
@@ -57188,11 +56607,11 @@
     "osm_url": "https://www.openstreetmap.org/node/14331864421"
   },
   {
-    "id": "osm-way-712450479",
-    "name": "Wick Himbeerparadies",
+    "id": "osm-way-988702857",
+    "name": "Kaiblinger Erdbeeren",
     "name_is_fallback": false,
-    "lat": 48.228967,
-    "lon": 15.635279,
+    "lat": 48.227949,
+    "lon": 15.635307,
     "region_id": "at-ost-wien",
     "country": "AT",
     "categories": [
@@ -57201,17 +56620,16 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "drinks"
+      "produce"
     ],
     "products_l2": [
-      "berries",
-      "beer"
+      "strawberries",
+      "berries"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "berries",
-      "beer"
+      "strawberries",
+      "berries"
     ],
     "hours": {
       "shop": null,
@@ -57250,7 +56668,7 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/712450479"
+    "osm_url": "https://www.openstreetmap.org/way/988702857"
   },
   {
     "id": "osm-node-3770331132",
@@ -57737,70 +57155,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7512584378"
-  },
-  {
-    "id": "osm-node-8651852040",
-    "name": "Brotatelier",
-    "name_is_fallback": false,
-    "lat": 48.395954,
-    "lon": 14.499185,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "bakery"
-    ],
-    "products_l2": [
-      "bread"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "bread"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "7",
-      "postcode": "4212",
-      "city": "Neumarkt im Mühlkreis",
-      "formatted": "7, 4212 Neumarkt im Mühlkreis"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8651852040"
   },
   {
     "id": "osm-node-9902588475",
@@ -58656,68 +58010,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13831030769"
   },
   {
-    "id": "osm-node-13875466702",
-    "name": "Saftverkauf der Gartenbauschule",
-    "name_is_fallback": false,
-    "lat": 48.472818,
-    "lon": 15.697616,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "juice"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "juice"
-    ],
-    "hours": {
-      "shop": "Mo, We, Fr 11:45-12:00",
-      "self_service": null,
-      "raw": "Mo, We, Fr 11:45-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13875466702"
-  },
-  {
     "id": "osm-node-13992952339",
     "name": "Молокомат 24/7",
     "name_is_fallback": true,
@@ -59360,6 +58652,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8264809020"
+  },
+  {
+    "id": "osm-node-8267840702",
+    "name": "Obsthof Retter",
+    "name_is_fallback": false,
+    "lat": 47.278453,
+    "lon": 15.865431,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.obsthof-retter.com",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8267840702"
   },
   {
     "id": "osm-node-8306973600",
@@ -60341,6 +59689,62 @@
     "osm_url": "https://www.openstreetmap.org/node/12670222367"
   },
   {
+    "id": "osm-node-13132952251",
+    "name": "Thomas Eierteigwaren",
+    "name_is_fallback": false,
+    "lat": 48.381053,
+    "lon": 16.620615,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://eierteigwaren.at/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13132952251"
+  },
+  {
     "id": "osm-node-13229872764",
     "name": "Antonius Glückladen",
     "name_is_fallback": false,
@@ -60745,6 +60149,62 @@
     "osm_url": "https://www.openstreetmap.org/node/14139620332"
   },
   {
+    "id": "osm-node-14163314229",
+    "name": "Käsehof Sterkl",
+    "name_is_fallback": false,
+    "lat": 48.197859,
+    "lon": 15.539909,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.kaesehofsterkl.at/kontakt/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14163314229"
+  },
+  {
     "id": "osm-way-126215259",
     "name": "Teichwirtschaft",
     "name_is_fallback": false,
@@ -61119,74 +60579,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8401967096"
   },
   {
-    "id": "osm-node-9603243019",
-    "name": "Фермерская лавка • Свинина, Мёд",
-    "name_is_fallback": true,
-    "lat": 47.841947,
-    "lon": 13.948118,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "pork",
-      "honey",
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "pork",
-      "honey",
-      "wine"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Almtaler Weideschweine; Honig",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9603243019"
-  },
-  {
     "id": "osm-node-9672830319",
     "name": "s'Milchkammerl",
     "name_is_fallback": false,
@@ -61441,68 +60833,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12291757746"
   },
   {
-    "id": "osm-node-12346464601",
-    "name": "Obstbau Rabeder",
-    "name_is_fallback": false,
-    "lat": 48.361161,
-    "lon": 14.060288,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "4101",
-      "city": null,
-      "formatted": "4101"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12346464601"
-  },
-  {
     "id": "osm-node-12401907166",
     "name": "Imkerei Fuchs",
     "name_is_fallback": false,
@@ -61626,6 +60956,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13705270086"
+  },
+  {
+    "id": "osm-node-13810833501",
+    "name": "Erdbeeren, Spargel",
+    "name_is_fallback": false,
+    "lat": 48.210788,
+    "lon": 16.25447,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "asparagus",
+      "strawberries",
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "asparagus",
+      "strawberries",
+      "berries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13810833501"
   },
   {
     "id": "osm-node-14177562417",
@@ -62064,6 +61460,68 @@
     "osm_url": "https://www.openstreetmap.org/way/473770687"
   },
   {
+    "id": "osm-way-712450479",
+    "name": "Wick Himbeerparadies",
+    "name_is_fallback": false,
+    "lat": 48.228967,
+    "lon": 15.635279,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "berries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "3107",
+      "city": "St. Pölten",
+      "formatted": "3107 St. Pölten"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/712450479"
+  },
+  {
     "id": "osm-node-402742028",
     "name": "Falb",
     "name_is_fallback": false,
@@ -62472,68 +61930,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3970591407"
-  },
-  {
-    "id": "osm-node-4206208978",
-    "name": "Steyrleithner's Schafkäse",
-    "name_is_fallback": false,
-    "lat": 48.007338,
-    "lon": 14.28531,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 7258 3833"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4206208978"
   },
   {
     "id": "osm-node-4701857291",
@@ -63097,6 +62493,64 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8399306387"
+  },
+  {
+    "id": "osm-node-8651852040",
+    "name": "Brotatelier",
+    "name_is_fallback": false,
+    "lat": 48.395954,
+    "lon": 14.499185,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "7",
+      "postcode": "4212",
+      "city": "Neumarkt im Mühlkreis",
+      "formatted": "7, 4212 Neumarkt im Mühlkreis"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8651852040"
   },
   {
     "id": "osm-node-9289891579",
@@ -64802,6 +64256,62 @@
     "osm_url": "https://www.openstreetmap.org/node/13758655092"
   },
   {
+    "id": "osm-node-13875466702",
+    "name": "Saftverkauf der Gartenbauschule",
+    "name_is_fallback": false,
+    "lat": 48.472818,
+    "lon": 15.697616,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo, We, Fr 11:45-12:00",
+      "self_service": null,
+      "raw": "Mo, We, Fr 11:45-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13875466702"
+  },
+  {
     "id": "osm-node-13887147703",
     "name": "Hofladen Weißenberger",
     "name_is_fallback": false,
@@ -66274,16 +65784,13 @@
     ],
     "products_l2": [
       "milk",
-      "cheese",
-      "dairy_general"
+      "cheese"
     ],
     "products_confirmed": [
       "milk",
       "cheese"
     ],
-    "products_inferred": [
-      "dairy_general"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -66492,135 +65999,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4688437937"
   },
   {
-    "id": "osm-node-4826363502",
-    "name": "Obsthof Wiesmeier vlg. Eri z'Prisching",
-    "name_is_fallback": false,
-    "lat": 48.214172,
-    "lon": 14.089343,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4826363502"
-  },
-  {
-    "id": "osm-node-6427892918",
-    "name": "Автомат • Fleischerei-Ebner",
-    "name_is_fallback": true,
-    "lat": 48.665239,
-    "lon": 15.637047,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "sausages",
-      "meat_general"
-    ],
-    "products_confirmed": [
-      "sausages",
-      "meat_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6427892918"
-  },
-  {
     "id": "osm-node-6537348412",
     "name": "Wachauer Safran Manufaktur",
     "name_is_fallback": false,
@@ -66675,71 +66053,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6537348412"
-  },
-  {
-    "id": "osm-node-6884893924",
-    "name": "Фермерский автомат • Яйца, Фрукты",
-    "name_is_fallback": true,
-    "lat": 48.144074,
-    "lon": 12.853078,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "fruit"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "fruit"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6884893924"
   },
   {
     "id": "osm-node-6895316829",
@@ -66982,71 +66295,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9387576999"
-  },
-  {
-    "id": "osm-node-10034696741",
-    "name": "Beerenberg",
-    "name_is_fallback": false,
-    "lat": 48.339903,
-    "lon": 14.27076,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10034696741"
   },
   {
     "id": "osm-node-10257865784",
@@ -67459,71 +66707,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11463813614"
   },
   {
-    "id": "osm-node-11722323973",
-    "name": "Erdbeerhof Wunderlich",
-    "name_is_fallback": false,
-    "lat": 48.878729,
-    "lon": 15.445678,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "strawberries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11722323973"
-  },
-  {
     "id": "osm-node-11722814047",
     "name": "Manfred Bauer, Landwirtschaft",
     "name_is_fallback": false,
@@ -67746,6 +66929,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12291483801"
+  },
+  {
+    "id": "osm-node-12346464601",
+    "name": "Obstbau Rabeder",
+    "name_is_fallback": false,
+    "lat": 48.361161,
+    "lon": 14.060288,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "4101",
+      "city": null,
+      "formatted": "4101"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12346464601"
   },
   {
     "id": "osm-node-12384346683",
@@ -68381,11 +67620,11 @@
     "osm_url": "https://www.openstreetmap.org/node/14177562418"
   },
   {
-    "id": "osm-node-14372008701",
-    "name": "Meißl's Erdbeerverkauf",
+    "id": "osm-node-14177562420",
+    "name": "Familie Benischek",
     "name_is_fallback": false,
-    "lat": 48.43641,
-    "lon": 16.391407,
+    "lat": 48.742473,
+    "lon": 15.0609,
     "region_id": "at-ost-wien",
     "country": "AT",
     "categories": [
@@ -68394,17 +67633,16 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "drinks"
+      "meat"
     ],
     "products_l2": [
-      "strawberries",
-      "beer"
+      "beef",
+      "pork"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "strawberries",
-      "beer"
+      "beef",
+      "pork"
     ],
     "hours": {
       "shop": null,
@@ -68427,7 +67665,7 @@
       "tours": false,
       "parking": false
     },
-    "notes": null,
+    "notes": "Rindfleisch, Schweinefleisch, Wurtstwaren, Würste",
     "organic": false,
     "seasonal": false,
     "self_service": false,
@@ -68443,7 +67681,7 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14372008701"
+    "osm_url": "https://www.openstreetmap.org/node/14177562420"
   },
   {
     "id": "osm-way-104023927",
@@ -69012,6 +68250,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3372942429"
+  },
+  {
+    "id": "osm-node-4206208978",
+    "name": "Steyrleithner's Schafkäse",
+    "name_is_fallback": false,
+    "lat": 48.007338,
+    "lon": 14.28531,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+43 7258 3833"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4206208978"
   },
   {
     "id": "osm-node-4585022901",
@@ -71375,68 +70669,6 @@
     "osm_url": "https://www.openstreetmap.org/node/1661029498"
   },
   {
-    "id": "osm-node-1666815336",
-    "name": "Parzer & Reibenwein",
-    "name_is_fallback": false,
-    "lat": 48.20732,
-    "lon": 15.624514,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "wine"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1666815336"
-  },
-  {
     "id": "osm-node-1834551960",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -72306,6 +71538,68 @@
     "osm_url": "https://www.openstreetmap.org/node/6334444347"
   },
   {
+    "id": "osm-node-6427892918",
+    "name": "Автомат • Fleischerei-Ebner",
+    "name_is_fallback": true,
+    "lat": 48.665239,
+    "lon": 15.637047,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "sausages"
+    ],
+    "products_confirmed": [
+      "sausages"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6427892918"
+  },
+  {
     "id": "osm-node-6427892919",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -72366,6 +71660,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6427892919"
+  },
+  {
+    "id": "osm-node-6884893924",
+    "name": "Автомат с яйцами",
+    "name_is_fallback": true,
+    "lat": 48.144074,
+    "lon": 12.853078,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6884893924"
   },
   {
     "id": "osm-node-6922484214",
@@ -72738,68 +72094,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8225155353"
-  },
-  {
-    "id": "osm-node-8264732620",
-    "name": "Eiermann Bauernspezialitäten",
-    "name_is_fallback": false,
-    "lat": 47.286897,
-    "lon": 15.879005,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8264732620"
   },
   {
     "id": "osm-node-8418414082",
@@ -73732,6 +73026,68 @@
     "osm_url": "https://www.openstreetmap.org/node/9424856487"
   },
   {
+    "id": "osm-node-9603243019",
+    "name": "Пасека • Мёд",
+    "name_is_fallback": true,
+    "lat": 47.841947,
+    "lon": 13.948118,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "honey"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Almtaler Weideschweine; Honig",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9603243019"
+  },
+  {
     "id": "osm-node-9669546919",
     "name": "Фермерская лавка • Яйца",
     "name_is_fallback": true,
@@ -73810,76 +73166,11 @@
       "meat"
     ],
     "products_l2": [
-      "meat_general",
       "bbq_meat"
-    ],
-    "products_confirmed": [
-      "meat_general"
-    ],
-    "products_inferred": [
-      "bbq_meat"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9741101924"
-  },
-  {
-    "id": "osm-node-10218716433",
-    "name": "WEINautomat",
-    "name_is_fallback": false,
-    "lat": 48.040731,
-    "lon": 16.288378,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "wine"
+      "bbq_meat"
     ],
     "hours": {
       "shop": null,
@@ -73918,7 +73209,69 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10218716433"
+    "osm_url": "https://www.openstreetmap.org/node/9741101924"
+  },
+  {
+    "id": "osm-node-10034696741",
+    "name": "Beerenberg",
+    "name_is_fallback": false,
+    "lat": 48.339903,
+    "lon": 14.27076,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "berries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10034696741"
   },
   {
     "id": "osm-node-10315155370",
@@ -74293,68 +73646,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11306782509"
   },
   {
-    "id": "osm-node-11446412647",
-    "name": "Hetzendorfer Putenmast GmbH",
-    "name_is_fallback": false,
-    "lat": 48.843298,
-    "lon": 15.191206,
-    "region_id": "at-ost-wien",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11446412647"
-  },
-  {
     "id": "osm-node-11501041257",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -74477,6 +73768,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11540720850"
+  },
+  {
+    "id": "osm-node-11722323973",
+    "name": "Erdbeerhof Wunderlich",
+    "name_is_fallback": false,
+    "lat": 48.878729,
+    "lon": 15.445678,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "strawberries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "strawberries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11722323973"
   },
   {
     "id": "osm-node-11722380791",
@@ -75723,11 +75076,11 @@
     "osm_url": "https://www.openstreetmap.org/node/14298940165"
   },
   {
-    "id": "osm-way-130544028",
-    "name": "Käseverkauf",
+    "id": "osm-node-14372008701",
+    "name": "Meißl's Erdbeerverkauf",
     "name_is_fallback": false,
-    "lat": 47.41815,
-    "lon": 12.911052,
+    "lat": 48.43641,
+    "lon": 16.391407,
     "region_id": "at-ost-wien",
     "country": "AT",
     "categories": [
@@ -75736,14 +75089,14 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "dairy_eggs"
+      "produce"
     ],
     "products_l2": [
-      "cheese"
+      "strawberries"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "cheese"
+      "strawberries"
     ],
     "hours": {
       "shop": null,
@@ -75766,9 +75119,9 @@
       "tours": false,
       "parking": false
     },
-    "notes": "Käseverkauf in Selbstbedienung",
+    "notes": null,
     "organic": false,
-    "seasonal": false,
+    "seasonal": true,
     "self_service": false,
     "own_production": false,
     "preorder": false,
@@ -75782,7 +75135,7 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/130544028"
+    "osm_url": "https://www.openstreetmap.org/node/14372008701"
   },
   {
     "id": "osm-way-1164714658",
@@ -76713,6 +76066,62 @@
     "osm_url": "https://www.openstreetmap.org/node/926130959"
   },
   {
+    "id": "osm-node-1666815336",
+    "name": "Parzer & Reibenwein",
+    "name_is_fallback": false,
+    "lat": 48.20732,
+    "lon": 15.624514,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1666815336"
+  },
+  {
     "id": "osm-node-1990169344",
     "name": "Petra's Rosengarten",
     "name_is_fallback": false,
@@ -77215,6 +76624,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4538966396"
+  },
+  {
+    "id": "osm-node-4826363502",
+    "name": "Obsthof Wiesmeier vlg. Eri z'Prisching",
+    "name_is_fallback": false,
+    "lat": 48.214172,
+    "lon": 14.089343,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4826363502"
   },
   {
     "id": "osm-node-5569350990",
@@ -78055,6 +77520,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8264199980"
+  },
+  {
+    "id": "osm-node-8264732620",
+    "name": "Eiermann Bauernspezialitäten",
+    "name_is_fallback": false,
+    "lat": 47.286897,
+    "lon": 15.879005,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8264732620"
   },
   {
     "id": "osm-node-8268127736",
@@ -79569,6 +79090,62 @@
     "osm_url": "https://www.openstreetmap.org/node/10143094761"
   },
   {
+    "id": "osm-node-10218716433",
+    "name": "WEINautomat",
+    "name_is_fallback": false,
+    "lat": 48.040731,
+    "lon": 16.288378,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10218716433"
+  },
+  {
     "id": "osm-node-10280142879",
     "name": "Familie Grand",
     "name_is_fallback": true,
@@ -80519,6 +80096,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11419989570"
+  },
+  {
+    "id": "osm-node-11446412647",
+    "name": "Hetzendorfer Putenmast GmbH",
+    "name_is_fallback": false,
+    "lat": 48.843298,
+    "lon": 15.191206,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11446412647"
   },
   {
     "id": "osm-node-11463894737",
@@ -84159,6 +83792,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14466080401"
+  },
+  {
+    "id": "osm-way-130544028",
+    "name": "Käseverkauf",
+    "name_is_fallback": false,
+    "lat": 47.41815,
+    "lon": 12.911052,
+    "region_id": "at-ost-wien",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Käseverkauf in Selbstbedienung",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/130544028"
   },
   {
     "id": "osm-way-357030701",

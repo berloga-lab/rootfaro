@@ -95,7 +95,6 @@
     "products_l2": [
       "milk",
       "cheese",
-      "dairy_general",
       "meat_general",
       "vegetables",
       "fruit",
@@ -105,7 +104,6 @@
     "products_inferred": [
       "milk",
       "cheese",
-      "dairy_general",
       "meat_general",
       "vegetables",
       "fruit",
@@ -175,7 +173,6 @@
       "eggs",
       "cheese",
       "sausages",
-      "meat_general",
       "flour",
       "honey",
       "jam",
@@ -186,7 +183,6 @@
       "eggs",
       "cheese",
       "sausages",
-      "meat_general",
       "flour",
       "honey",
       "jam",
@@ -232,79 +228,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12369703379"
-  },
-  {
-    "id": "osm-node-3722305283",
-    "name": "Niggl",
-    "name_is_fallback": false,
-    "lat": 47.14601,
-    "lon": 13.767022,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "bakery",
-      "drinks"
-    ],
-    "products_l2": [
-      "cheese",
-      "potatoes",
-      "vegetables",
-      "bread",
-      "juice"
-    ],
-    "products_confirmed": [
-      "cheese",
-      "potatoes",
-      "vegetables",
-      "bread",
-      "juice"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu,Th,Fr 14:00-16:00; Sa 09:00+",
-      "self_service": null,
-      "raw": "Tu,Th,Fr 14:00-16:00; Sa 09:00+"
-    },
-    "payments": [],
-    "address": {
-      "street": "41",
-      "postcode": null,
-      "city": null,
-      "formatted": "41"
-    },
-    "contacts": {
-      "website": "https://www.outdooractive.com/de/poi/lungau/st.andrae-niggl/8660655/",
-      "phone": "+43 6473 8236"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3722305283"
   },
   {
     "id": "osm-way-314567976",
@@ -371,11 +294,11 @@
     "osm_url": "https://www.openstreetmap.org/way/314567976"
   },
   {
-    "id": "osm-node-9651624804",
-    "name": "Kirchmas Hof",
+    "id": "osm-node-3722305283",
+    "name": "Niggl",
     "name_is_fallback": false,
-    "lat": 47.304556,
-    "lon": 9.625065,
+    "lat": 47.14601,
+    "lon": 13.767022,
     "region_id": "at-west",
     "country": "AT",
     "categories": [
@@ -385,135 +308,60 @@
     "is_vending": false,
     "products_l1": [
       "dairy_eggs",
-      "meat",
+      "produce",
       "bakery"
     ],
     "products_l2": [
-      "milk",
-      "beef",
-      "meat_general",
-      "flour"
+      "cheese",
+      "potatoes",
+      "vegetables",
+      "bread"
     ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "beef",
-      "meat_general",
-      "flour"
+    "products_confirmed": [
+      "cheese",
+      "potatoes",
+      "vegetables",
+      "bread"
     ],
+    "products_inferred": [],
     "hours": {
-      "shop": "Mo-Sa 09:00-11:00,13:00-18:30; Su,PH off",
+      "shop": "Tu,Th,Fr 14:00-16:00; Sa 09:00+",
       "self_service": null,
-      "raw": "Mo-Sa 09:00-11:00,13:00-18:30; Su,PH off"
+      "raw": "Tu,Th,Fr 14:00-16:00; Sa 09:00+"
     },
     "payments": [],
     "address": {
-      "street": "Kolbengraben 2",
-      "postcode": "6833",
-      "city": "Klaus",
-      "formatted": "Kolbengraben 2, 6833 Klaus"
+      "street": "41",
+      "postcode": null,
+      "city": null,
+      "formatted": "41"
     },
     "contacts": {
-      "website": "https://kirchmashof.at",
-      "phone": "+43 5523 624 32"
+      "website": "https://www.outdooractive.com/de/poi/lungau/st.andrae-niggl/8660655/",
+      "phone": "+43 6473 8236"
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": "Bio Getreide, Kalbfleisch, Mehl, Milch, Nüsse, Rindfleisch und Geschenkartikel",
+    "notes": null,
     "organic": true,
     "seasonal": false,
     "self_service": false,
-    "own_production": false,
+    "own_production": true,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 85,
+      "score": 100,
       "has_address": true,
       "has_hours": true,
       "has_contact": true,
-      "has_confirmed_products": false
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9651624804"
-  },
-  {
-    "id": "osm-node-14196792073",
-    "name": "SB Hofladen Familie Fuchs",
-    "name_is_fallback": false,
-    "lat": 47.449515,
-    "lon": 9.924506,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "cheese",
-      "yogurt",
-      "sausages",
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "eggs",
-      "cheese",
-      "yogurt",
-      "sausages",
-      "meat_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Steiggründ 160",
-      "postcode": "6951",
-      "city": "Lingenau",
-      "formatted": "Steiggründ 160, 6951 Lingenau"
-    },
-    "contacts": {
-      "website": "https://familie-fuchs.friedhold.at",
-      "phone": "+43 664 6415111"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Käse, Wurst, Speck, Eier, Fleisch, Milch, Joghurt. Produkte der Alpe Loch Hittisau.",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14196792073"
+    "osm_url": "https://www.openstreetmap.org/node/3722305283"
   },
   {
     "id": "osm-node-5516222608",
@@ -580,6 +428,147 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5516222608"
+  },
+  {
+    "id": "osm-node-9651624804",
+    "name": "Kirchmas Hof",
+    "name_is_fallback": false,
+    "lat": 47.304556,
+    "lon": 9.625065,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "bakery"
+    ],
+    "products_l2": [
+      "milk",
+      "beef",
+      "flour"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "milk",
+      "beef",
+      "flour"
+    ],
+    "hours": {
+      "shop": "Mo-Sa 09:00-11:00,13:00-18:30; Su,PH off",
+      "self_service": null,
+      "raw": "Mo-Sa 09:00-11:00,13:00-18:30; Su,PH off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Kolbengraben 2",
+      "postcode": "6833",
+      "city": "Klaus",
+      "formatted": "Kolbengraben 2, 6833 Klaus"
+    },
+    "contacts": {
+      "website": "https://kirchmashof.at",
+      "phone": "+43 5523 624 32"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Bio Getreide, Kalbfleisch, Mehl, Milch, Nüsse, Rindfleisch und Geschenkartikel",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9651624804"
+  },
+  {
+    "id": "osm-node-14196792073",
+    "name": "SB Hofladen Familie Fuchs",
+    "name_is_fallback": false,
+    "lat": 47.449515,
+    "lon": 9.924506,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "cheese",
+      "yogurt",
+      "sausages"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "milk",
+      "eggs",
+      "cheese",
+      "yogurt",
+      "sausages"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Steiggründ 160",
+      "postcode": "6951",
+      "city": "Lingenau",
+      "formatted": "Steiggründ 160, 6951 Lingenau"
+    },
+    "contacts": {
+      "website": "https://familie-fuchs.friedhold.at",
+      "phone": "+43 664 6415111"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Käse, Wurst, Speck, Eier, Fleisch, Milch, Joghurt. Produkte der Alpe Loch Hittisau.",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14196792073"
   },
   {
     "id": "osm-node-8540253546",
@@ -652,6 +641,65 @@
     "osm_url": "https://www.openstreetmap.org/node/8540253546"
   },
   {
+    "id": "osm-node-2979656264",
+    "name": "Hofladen Vetterhof",
+    "name_is_fallback": false,
+    "lat": 47.410949,
+    "lon": 9.687154,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Fr 09:00-18:00",
+      "self_service": null,
+      "raw": "Fr 09:00-18:00"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": "Alberriedstraße 14",
+      "postcode": "6890",
+      "city": "Lustenau",
+      "formatted": "Alberriedstraße 14, 6890 Lustenau"
+    },
+    "contacts": {
+      "website": "https://vetterhof.at",
+      "phone": "+43 5577 63395"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2979656264"
+  },
+  {
     "id": "osm-node-9233687693",
     "name": "Marte Hof - BURA-Lada",
     "name_is_fallback": false,
@@ -674,7 +722,6 @@
       "yogurt",
       "beef",
       "sausages",
-      "meat_general",
       "potatoes",
       "vegetables"
     ],
@@ -684,7 +731,6 @@
       "yogurt",
       "beef",
       "sausages",
-      "meat_general",
       "potatoes",
       "vegetables"
     ],
@@ -745,23 +791,20 @@
     "products_l1": [
       "dairy_eggs",
       "meat",
-      "produce",
-      "honey_pantry"
+      "produce"
     ],
     "products_l2": [
       "eggs",
       "cheese",
       "sausages",
-      "vegetables",
-      "preserves"
+      "vegetables"
     ],
     "products_confirmed": [],
     "products_inferred": [
       "eggs",
       "cheese",
       "sausages",
-      "vegetables",
-      "preserves"
+      "vegetables"
     ],
     "hours": {
       "shop": null,
@@ -803,141 +846,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12475790323"
-  },
-  {
-    "id": "osm-node-12492543875",
-    "name": "Автомат • Schafmilchbetrieb Gmeiner",
-    "name_is_fallback": true,
-    "lat": 47.366171,
-    "lon": 9.929224,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "milk",
-      "cheese",
-      "yogurt",
-      "sausages",
-      "jam",
-      "preserves"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "cheese",
-      "yogurt",
-      "sausages",
-      "jam",
-      "preserves"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "http://schafmilchbetrieb.com",
-      "phone": "+436803307874"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Joghurt, Schafskäse, Konserven, Wurst, Marmelade, Schafmilch-Duschgel, Schafmilch-Körperlotion",
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12492543875"
-  },
-  {
-    "id": "osm-node-2979656264",
-    "name": "Hofladen Vetterhof",
-    "name_is_fallback": false,
-    "lat": 47.410949,
-    "lon": 9.687154,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 09:00-18:00",
-      "self_service": null,
-      "raw": "Fr 09:00-18:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Alberriedstraße 14",
-      "postcode": "6890",
-      "city": "Lustenau",
-      "formatted": "Alberriedstraße 14, 6890 Lustenau"
-    },
-    "contacts": {
-      "website": "https://vetterhof.at",
-      "phone": "+43 5577 63395"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2979656264"
   },
   {
     "id": "osm-way-1175865191",
@@ -1577,66 +1485,78 @@
     "osm_url": "https://www.openstreetmap.org/node/12086820205"
   },
   {
-    "id": "osm-node-12232680263",
-    "name": "Käsehof",
-    "name_is_fallback": false,
-    "lat": 47.280323,
-    "lon": 9.66322,
+    "id": "osm-node-12492543875",
+    "name": "Автомат • Schafmilchbetrieb Gmeiner",
+    "name_is_fallback": true,
+    "lat": 47.366171,
+    "lon": 9.929224,
     "region_id": "at-west",
     "country": "AT",
     "categories": [
-      "farm_shop"
+      "vending"
     ],
     "is_24_7": false,
-    "is_vending": false,
+    "is_vending": true,
     "products_l1": [
-      "dairy_eggs"
+      "dairy_eggs",
+      "meat",
+      "honey_pantry"
     ],
     "products_l2": [
-      "cheese"
+      "milk",
+      "yogurt",
+      "sausages",
+      "jam",
+      "preserves"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "cheese"
+      "milk",
+      "yogurt",
+      "sausages",
+      "jam",
+      "preserves"
     ],
     "hours": {
-      "shop": "Fr 16:00-19:00; Sa 09:00-12:00",
+      "shop": null,
       "self_service": null,
-      "raw": "Fr 16:00-19:00; Sa 09:00-12:00"
+      "raw": null
     },
-    "payments": [],
+    "payments": [
+      "cash"
+    ],
     "address": {
-      "street": "Daliebis 11",
-      "postcode": "6835",
-      "city": "Zwischenwasser",
-      "formatted": "Daliebis 11, 6835 Zwischenwasser"
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
     },
     "contacts": {
-      "website": "https://laendle.at/betrieb/kaesehof/",
-      "phone": "+43 5522 48144"
+      "website": "http://schafmilchbetrieb.com",
+      "phone": "+436803307874"
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": null,
+    "notes": "Joghurt, Schafskäse, Konserven, Wurst, Marmelade, Schafmilch-Duschgel, Schafmilch-Körperlotion",
     "organic": false,
     "seasonal": false,
-    "self_service": false,
+    "self_service": true,
     "own_production": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
+      "score": 35,
+      "has_address": false,
+      "has_hours": false,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12232680263"
+    "osm_url": "https://www.openstreetmap.org/node/12492543875"
   },
   {
     "id": "osm-node-14130635238",
@@ -2085,80 +2005,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6798390750"
   },
   {
-    "id": "osm-node-8993817779",
-    "name": "Guat's vo do",
-    "name_is_fallback": false,
-    "lat": 47.303801,
-    "lon": 9.651475,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "sausages",
-      "bbq_meat",
-      "meat_general",
-      "vegetables",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "sausages",
-      "bbq_meat",
-      "meat_general",
-      "vegetables",
-      "beer"
-    ],
-    "hours": {
-      "shop": "Mo-Su 06:00-23:00",
-      "self_service": null,
-      "raw": "Mo-Su 06:00-23:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": "Treiet 7",
-      "postcode": "6837",
-      "city": "Weiler",
-      "formatted": "Treiet 7, 6837 Weiler"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Mehrere Automaten in einem Raum mit Produkten wie Grillfleisch, Wurst, Bier, Kaffee etc.",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8993817779"
-  },
-  {
     "id": "osm-node-10694509652",
     "name": "SB-Hofladen Öetz",
     "name_is_fallback": false,
@@ -2344,77 +2190,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/796281878"
-  },
-  {
-    "id": "osm-node-11049708328",
-    "name": "Gräsalpar Hof",
-    "name_is_fallback": false,
-    "lat": 47.309323,
-    "lon": 10.005525,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "cheese",
-      "ice_cream",
-      "sausages",
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese",
-      "ice_cream",
-      "sausages",
-      "meat_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Gräsalp 88",
-      "postcode": "6886",
-      "city": "Schoppernau",
-      "formatted": "Gräsalp 88, 6886 Schoppernau"
-    },
-    "contacts": {
-      "website": "https://kohlers.at/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Bauernhofeis, Fleisch Wurst und Käse aus eigener Produktion",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11049708328"
   },
   {
     "id": "osm-node-12475789229",
@@ -2629,79 +2404,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13110097771"
-  },
-  {
-    "id": "osm-node-1361212906",
-    "name": "Bauernladen Hochpustertal",
-    "name_is_fallback": false,
-    "lat": 46.747811,
-    "lon": 12.417212,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "bakery",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "milk",
-      "dairy_general",
-      "bread",
-      "jam",
-      "spirits"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "dairy_general",
-      "bread",
-      "jam",
-      "spirits"
-    ],
-    "hours": {
-      "shop": "Mo-Th,Su off; Fr 13:00-18:00; Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Th,Su off; Fr 13:00-18:00; Sa 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "8",
-      "postcode": "9920",
-      "city": "Sillian",
-      "formatted": "8, 9920 Sillian"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Milchprodukte, Brot, Nigelan, Schnaps, Likör, Marmeladen, Sirup, Speck, Hauswürstl",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1361212906"
   },
   {
     "id": "osm-node-1435650515",
@@ -3398,6 +3100,62 @@
     "osm_url": "https://www.openstreetmap.org/node/10133339888"
   },
   {
+    "id": "osm-node-12232680263",
+    "name": "Käsehof",
+    "name_is_fallback": false,
+    "lat": 47.280323,
+    "lon": 9.66322,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Fr 16:00-19:00; Sa 09:00-12:00",
+      "self_service": null,
+      "raw": "Fr 16:00-19:00; Sa 09:00-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Daliebis 11",
+      "postcode": "6835",
+      "city": "Zwischenwasser",
+      "formatted": "Daliebis 11, 6835 Zwischenwasser"
+    },
+    "contacts": {
+      "website": "https://laendle.at/betrieb/kaesehof/",
+      "phone": "+43 5522 48144"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12232680263"
+  },
+  {
     "id": "osm-node-12294534720",
     "name": "Bsundrigs Guat - Hof Oberhauser",
     "name_is_fallback": false,
@@ -4082,6 +3840,78 @@
     "osm_url": "https://www.openstreetmap.org/node/4869948376"
   },
   {
+    "id": "osm-node-8993817779",
+    "name": "Guat's vo do",
+    "name_is_fallback": false,
+    "lat": 47.303801,
+    "lon": 9.651475,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "meat",
+      "produce",
+      "drinks"
+    ],
+    "products_l2": [
+      "sausages",
+      "bbq_meat",
+      "vegetables",
+      "beer"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "sausages",
+      "bbq_meat",
+      "vegetables",
+      "beer"
+    ],
+    "hours": {
+      "shop": "Mo-Su 06:00-23:00",
+      "self_service": null,
+      "raw": "Mo-Su 06:00-23:00"
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": "Treiet 7",
+      "postcode": "6837",
+      "city": "Weiler",
+      "formatted": "Treiet 7, 6837 Weiler"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Mehrere Automaten in einem Raum mit Produkten wie Grillfleisch, Wurst, Bier, Kaffee etc.",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8993817779"
+  },
+  {
     "id": "osm-node-8852510392",
     "name": "Gustl",
     "name_is_fallback": false,
@@ -4221,14 +4051,12 @@
     ],
     "products_l2": [
       "honey",
-      "wine",
       "spirits"
     ],
     "products_confirmed": [
       "honey"
     ],
     "products_inferred": [
-      "wine",
       "spirits"
     ],
     "hours": {
@@ -4269,71 +4097,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9379021084"
-  },
-  {
-    "id": "osm-node-9923921158",
-    "name": "Beerig Guat - Alois und Petra Berger",
-    "name_is_fallback": false,
-    "lat": 47.000274,
-    "lon": 12.442071,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "45",
-      "postcode": "9972",
-      "city": "Virgen",
-      "formatted": "45, 9972 Virgen"
-    },
-    "contacts": {
-      "website": "https://beerig-guat.at/",
-      "phone": "+43 664 6459284"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Beeren und Beerenprodukte",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9923921158"
   },
   {
     "id": "osm-node-10677210431",
@@ -4516,6 +4279,75 @@
     "osm_url": "https://www.openstreetmap.org/node/10679088740"
   },
   {
+    "id": "osm-node-11049708328",
+    "name": "Gräsalpar Hof",
+    "name_is_fallback": false,
+    "lat": 47.309323,
+    "lon": 10.005525,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "cheese",
+      "ice_cream",
+      "sausages"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "cheese",
+      "ice_cream",
+      "sausages"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Gräsalp 88",
+      "postcode": "6886",
+      "city": "Schoppernau",
+      "formatted": "Gräsalp 88, 6886 Schoppernau"
+    },
+    "contacts": {
+      "website": "https://kohlers.at/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Bauernhofeis, Fleisch Wurst und Käse aus eigener Produktion",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11049708328"
+  },
+  {
     "id": "osm-node-13395486825",
     "name": "Kleintierhof Gunz, 6934 Sulzberg",
     "name_is_fallback": true,
@@ -4538,7 +4370,6 @@
       "eggs",
       "honey",
       "sausages",
-      "meat_general",
       "jam"
     ],
     "products_confirmed": [
@@ -4547,7 +4378,6 @@
     ],
     "products_inferred": [
       "sausages",
-      "meat_general",
       "jam"
     ],
     "hours": {
@@ -4652,6 +4482,77 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/1597436149"
+  },
+  {
+    "id": "osm-node-1361212906",
+    "name": "Bauernladen Hochpustertal",
+    "name_is_fallback": false,
+    "lat": 46.747811,
+    "lon": 12.417212,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "bakery",
+      "honey_pantry",
+      "drinks"
+    ],
+    "products_l2": [
+      "milk",
+      "bread",
+      "jam",
+      "spirits"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "milk",
+      "bread",
+      "jam",
+      "spirits"
+    ],
+    "hours": {
+      "shop": "Mo-Th,Su off; Fr 13:00-18:00; Sa 09:00-12:00",
+      "self_service": null,
+      "raw": "Mo-Th,Su off; Fr 13:00-18:00; Sa 09:00-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "8",
+      "postcode": "9920",
+      "city": "Sillian",
+      "formatted": "8, 9920 Sillian"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Milchprodukte, Brot, Nigelan, Schnaps, Likör, Marmeladen, Sirup, Speck, Hauswürstl",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1361212906"
   },
   {
     "id": "osm-node-1773897236",
@@ -5277,84 +5178,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12475796261"
-  },
-  {
-    "id": "osm-node-12593145749",
-    "name": "Ullis amachigs Lädele",
-    "name_is_fallback": false,
-    "lat": 47.386747,
-    "lon": 9.906451,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "cheese",
-      "butter",
-      "meat_general",
-      "sausages",
-      "jam",
-      "preserves"
-    ],
-    "products_confirmed": [
-      "cheese",
-      "butter",
-      "meat_general"
-    ],
-    "products_inferred": [
-      "sausages",
-      "jam",
-      "preserves"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Kriechere 83",
-      "postcode": "6870",
-      "city": "Bezau",
-      "formatted": "Kriechere 83, 6870 Bezau"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Käse, Butter, Wurst, Fleisch, Wild-Sauce, Marmelade, Essig, Öl",
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12593145749"
   },
   {
     "id": "osm-node-2520866966",
@@ -6090,6 +5913,68 @@
     "osm_url": "https://www.openstreetmap.org/node/9884609067"
   },
   {
+    "id": "osm-node-9923921158",
+    "name": "Beerig Guat - Alois und Petra Berger",
+    "name_is_fallback": false,
+    "lat": 47.000274,
+    "lon": 12.442071,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "berries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "45",
+      "postcode": "9972",
+      "city": "Virgen",
+      "formatted": "45, 9972 Virgen"
+    },
+    "contacts": {
+      "website": "https://beerig-guat.at/",
+      "phone": "+43 664 6459284"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Beeren und Beerenprodukte",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9923921158"
+  },
+  {
     "id": "osm-node-9945718521",
     "name": "Biohof Breuß",
     "name_is_fallback": false,
@@ -6498,72 +6383,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13897258796"
-  },
-  {
-    "id": "osm-node-14341894621",
-    "name": "Deniflhof",
-    "name_is_fallback": false,
-    "lat": 47.108888,
-    "lon": 11.313444,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese",
-      "yogurt"
-    ],
-    "products_confirmed": [
-      "cheese",
-      "yogurt"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Obergasse 49",
-      "postcode": "6167",
-      "city": "Neustift im Stubaital",
-      "formatted": "Obergasse 49, 6167 Neustift im Stubaital"
-    },
-    "contacts": {
-      "website": "https://www.deniflhof.at",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14341894621"
   },
   {
     "id": "osm-node-14505804701",
@@ -7152,76 +6971,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7515361677"
   },
   {
-    "id": "osm-node-9902148655",
-    "name": "Автомат • Käse Caspar",
-    "name_is_fallback": true,
-    "lat": 47.409978,
-    "lon": 9.752357,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "cheese",
-      "sausages",
-      "meat_general"
-    ],
-    "products_confirmed": [
-      "cheese",
-      "sausages",
-      "meat_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.kaesecaspar.at/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9902148655"
-  },
-  {
     "id": "osm-node-9967749744",
     "name": "Hofladen Spittaler Schlossbauern",
     "name_is_fallback": false,
@@ -7332,79 +7081,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10694408543"
-  },
-  {
-    "id": "osm-node-11034011490",
-    "name": "SB-Hofladen",
-    "name_is_fallback": false,
-    "lat": 47.944229,
-    "lon": 13.054655,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop",
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "eggs",
-      "yogurt",
-      "honey",
-      "pasta",
-      "juice"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "yogurt",
-      "honey",
-      "pasta",
-      "juice"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Eier, Dinkelnudeln, Joghurt, Honig, Propolis, Zitronenmelissendicksaft",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11034011490"
   },
   {
     "id": "osm-node-12229233831",
@@ -7635,6 +7311,76 @@
     "osm_url": "https://www.openstreetmap.org/way/1103787309"
   },
   {
+    "id": "osm-node-9674842161",
+    "name": "Фермерский автомат • Молоко, Яйца",
+    "name_is_fallback": true,
+    "lat": 47.672567,
+    "lon": 12.253784,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "cheese",
+      "yogurt"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "milk",
+      "eggs",
+      "cheese",
+      "yogurt"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Milch, Käse, Joghurt, Eier",
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9674842161"
+  },
+  {
     "id": "osm-node-9677743503",
     "name": "Gasthof Dreiländerblick",
     "name_is_fallback": false,
@@ -7768,54 +7514,64 @@
     "osm_url": "https://www.openstreetmap.org/node/9754178037"
   },
   {
-    "id": "osm-node-10308351864",
-    "name": "Käseverkauf Alpe Spora und Alpe Latschätz",
+    "id": "osm-node-12593145749",
+    "name": "Ullis amachigs Lädele",
     "name_is_fallback": false,
-    "lat": 47.081229,
-    "lon": 9.902158,
+    "lat": 47.386747,
+    "lon": 9.906451,
     "region_id": "at-west",
     "country": "AT",
     "categories": [
+      "farm_shop",
       "vending_247"
     ],
     "is_24_7": true,
-    "is_vending": true,
+    "is_vending": false,
     "products_l1": [
-      "dairy_eggs"
+      "dairy_eggs",
+      "meat",
+      "honey_pantry"
     ],
     "products_l2": [
-      "eggs",
+      "cheese",
+      "butter",
+      "sausages",
+      "jam",
+      "preserves"
+    ],
+    "products_confirmed": [
       "cheese",
       "butter"
     ],
-    "products_confirmed": [],
     "products_inferred": [
-      "eggs",
-      "cheese",
-      "butter"
+      "sausages",
+      "jam",
+      "preserves"
     ],
     "hours": {
-      "shop": null,
-      "self_service": "24/7",
+      "shop": "24/7",
+      "self_service": null,
       "raw": "24/7"
     },
-    "payments": [],
+    "payments": [
+      "cash"
+    ],
     "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
+      "street": "Kriechere 83",
+      "postcode": "6870",
+      "city": "Bezau",
+      "formatted": "Kriechere 83, 6870 Bezau"
     },
     "contacts": {
       "website": null,
-      "phone": "+436645453929"
+      "phone": null
     },
     "amenities": {
       "tasting": false,
       "tours": false,
       "parking": false
     },
-    "notes": "Verkauft werden Alpkäse, Montafoner Surakees, Butter, Eier. Lebensmittel sind im Kühlschrank, Kasse für Bargeld steht dabei",
+    "notes": "Käse, Butter, Wurst, Fleisch, Wild-Sauce, Marmelade, Essig, Öl",
     "organic": false,
     "seasonal": false,
     "self_service": true,
@@ -7824,14 +7580,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 60,
-      "has_address": false,
+      "score": 75,
+      "has_address": true,
       "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
+      "has_contact": false,
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10308351864"
+    "osm_url": "https://www.openstreetmap.org/node/12593145749"
   },
   {
     "id": "osm-node-12647738562",
@@ -7900,71 +7656,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12647738562"
-  },
-  {
-    "id": "osm-way-228097880",
-    "name": "Beerenstadl Salzburg",
-    "name_is_fallback": false,
-    "lat": 47.773484,
-    "lon": 13.084277,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Aigner Straße 134",
-      "postcode": "5061",
-      "city": "Salzburg",
-      "formatted": "Aigner Straße 134, 5061 Salzburg"
-    },
-    "contacts": {
-      "website": "https://lehners-beeren.at/beerenstadl-salzburg/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/228097880"
   },
   {
     "id": "osm-way-262433714",
@@ -8907,6 +8598,70 @@
     "osm_url": "https://www.openstreetmap.org/node/14300657166"
   },
   {
+    "id": "osm-node-14341894621",
+    "name": "Deniflhof",
+    "name_is_fallback": false,
+    "lat": 47.108888,
+    "lon": 11.313444,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "yogurt"
+    ],
+    "products_confirmed": [
+      "yogurt"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Obergasse 49",
+      "postcode": "6167",
+      "city": "Neustift im Stubaital",
+      "formatted": "Obergasse 49, 6167 Neustift im Stubaital"
+    },
+    "contacts": {
+      "website": "https://www.deniflhof.at",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14341894621"
+  },
+  {
     "id": "osm-way-149752686",
     "name": "Direktvermarkter Vergeiner Peter",
     "name_is_fallback": false,
@@ -9379,6 +9134,74 @@
     "osm_url": "https://www.openstreetmap.org/node/8963279600"
   },
   {
+    "id": "osm-node-9902148655",
+    "name": "Автомат • Käse Caspar",
+    "name_is_fallback": true,
+    "lat": 47.409978,
+    "lon": 9.752357,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "cheese",
+      "sausages"
+    ],
+    "products_confirmed": [
+      "cheese",
+      "sausages"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.kaesecaspar.at/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9902148655"
+  },
+  {
     "id": "osm-node-10313157966",
     "name": "Автомат • Fesslerhof",
     "name_is_fallback": true,
@@ -9435,6 +9258,76 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10313157966"
+  },
+  {
+    "id": "osm-node-11034011490",
+    "name": "SB-Hofladen",
+    "name_is_fallback": false,
+    "lat": 47.944229,
+    "lon": 13.054655,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop",
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "eggs",
+      "yogurt",
+      "honey",
+      "pasta"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "yogurt",
+      "honey",
+      "pasta"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Eier, Dinkelnudeln, Joghurt, Honig, Propolis, Zitronenmelissendicksaft",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11034011490"
   },
   {
     "id": "osm-node-12010080109",
@@ -10167,6 +10060,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9923018409"
+  },
+  {
+    "id": "osm-node-10308351864",
+    "name": "Käseverkauf Alpe Spora und Alpe Latschätz",
+    "name_is_fallback": false,
+    "lat": 47.081229,
+    "lon": 9.902158,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs",
+      "butter"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "butter"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+436645453929"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Verkauft werden Alpkäse, Montafoner Surakees, Butter, Eier. Lebensmittel sind im Kühlschrank, Kasse für Bargeld steht dabei",
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10308351864"
   },
   {
     "id": "osm-node-10685856505",
@@ -11243,6 +11200,68 @@
     "osm_url": "https://www.openstreetmap.org/way/219157394"
   },
   {
+    "id": "osm-way-228097880",
+    "name": "Beerenstadl Salzburg",
+    "name_is_fallback": false,
+    "lat": 47.773484,
+    "lon": 13.084277,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "berries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Aigner Straße 134",
+      "postcode": "5061",
+      "city": "Salzburg",
+      "formatted": "Aigner Straße 134, 5061 Salzburg"
+    },
+    "contacts": {
+      "website": "https://lehners-beeren.at/beerenstadl-salzburg/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/228097880"
+  },
+  {
     "id": "osm-way-230647908",
     "name": "Imkerei Höttl",
     "name_is_fallback": false,
@@ -11857,75 +11876,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8577055604"
   },
   {
-    "id": "osm-node-9756646362",
-    "name": "Metzgerei Salzgeber - 24/7 Steak-Away",
-    "name_is_fallback": false,
-    "lat": 47.077855,
-    "lon": 9.903325,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "sausages",
-      "meat_general",
-      "bbq_meat"
-    ],
-    "products_confirmed": [
-      "sausages",
-      "meat_general"
-    ],
-    "products_inferred": [
-      "bbq_meat"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://metzgerei-salzgeber.at/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Fleisch- und Wurstwaren; Erfrischungsgetränke; Bezahlen mit Scheinen (5, 10 und 20 €) und auch mit Karte",
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9756646362"
-  },
-  {
     "id": "osm-node-10208193447",
     "name": "Kuntilerhof",
     "name_is_fallback": false,
@@ -11980,80 +11930,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10208193447"
-  },
-  {
-    "id": "osm-node-10996753108",
-    "name": "Bäckerei Lang",
-    "name_is_fallback": false,
-    "lat": 47.113706,
-    "lon": 9.864467,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "bakery"
-    ],
-    "products_l2": [
-      "eggs",
-      "cheese",
-      "butter",
-      "sausages",
-      "meat_general",
-      "bread"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "cheese",
-      "butter",
-      "sausages",
-      "meat_general",
-      "bread"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10996753108"
   },
   {
     "id": "osm-node-11704455065",
@@ -13849,6 +13725,73 @@
     "osm_url": "https://www.openstreetmap.org/node/7608201078"
   },
   {
+    "id": "osm-node-9756646362",
+    "name": "Metzgerei Salzgeber - 24/7 Steak-Away",
+    "name_is_fallback": false,
+    "lat": 47.077855,
+    "lon": 9.903325,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "sausages",
+      "bbq_meat"
+    ],
+    "products_confirmed": [
+      "sausages"
+    ],
+    "products_inferred": [
+      "bbq_meat"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://metzgerei-salzgeber.at/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Fleisch- und Wurstwaren; Erfrischungsgetränke; Bezahlen mit Scheinen (5, 10 und 20 €) und auch mit Karte",
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9756646362"
+  },
+  {
     "id": "osm-node-9768093561",
     "name": "Bauernschätze Oberascher",
     "name_is_fallback": false,
@@ -13903,6 +13846,78 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9768093561"
+  },
+  {
+    "id": "osm-node-10996753108",
+    "name": "Bäckerei Lang",
+    "name_is_fallback": false,
+    "lat": 47.113706,
+    "lon": 9.864467,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "bakery"
+    ],
+    "products_l2": [
+      "eggs",
+      "cheese",
+      "butter",
+      "sausages",
+      "bread"
+    ],
+    "products_confirmed": [
+      "eggs",
+      "cheese",
+      "butter",
+      "sausages",
+      "bread"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10996753108"
   },
   {
     "id": "osm-node-12195114171",
@@ -15358,19 +15373,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "produce"
+      "drinks"
     ],
     "products_l2": [
-      "wine",
-      "fruit"
+      "wine"
     ],
     "products_confirmed": [
       "wine"
     ],
-    "products_inferred": [
-      "fruit"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -16604,79 +16615,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9663849612"
   },
   {
-    "id": "osm-node-9674842161",
-    "name": "Фермерский автомат • Молочка, Молоко",
-    "name_is_fallback": true,
-    "lat": 47.672567,
-    "lon": 12.253784,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "dairy_general",
-      "milk",
-      "eggs",
-      "cheese",
-      "yogurt"
-    ],
-    "products_confirmed": [
-      "dairy_general"
-    ],
-    "products_inferred": [
-      "milk",
-      "eggs",
-      "cheese",
-      "yogurt"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Milch, Käse, Joghurt, Eier",
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9674842161"
-  },
-  {
     "id": "osm-node-9760730448",
     "name": "Arno Pauli",
     "name_is_fallback": false,
@@ -16817,15 +16755,12 @@
       "drinks"
     ],
     "products_l2": [
-      "spirits",
-      "wine"
+      "spirits"
     ],
     "products_confirmed": [
       "spirits"
     ],
-    "products_inferred": [
-      "wine"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -17872,71 +17807,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13764352066"
   },
   {
-    "id": "osm-way-193939064",
-    "name": "Mair’s Beerengarten",
-    "name_is_fallback": false,
-    "lat": 47.286477,
-    "lon": 11.042323,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "berries",
-      "beer"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries",
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Bichl 2",
-      "postcode": "6421",
-      "city": "Rietz",
-      "formatted": "Bichl 2, 6421 Rietz"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/193939064"
-  },
-  {
     "id": "osm-node-1517993752",
     "name": "Milchautomat",
     "name_is_fallback": false,
@@ -18123,68 +17993,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4090286729"
-  },
-  {
-    "id": "osm-node-4145057503",
-    "name": "Käseautomat Sennerei Schnepfau",
-    "name_is_fallback": false,
-    "lat": 47.352289,
-    "lon": 9.946085,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "vending_247"
-    ],
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4145057503"
   },
   {
     "id": "osm-node-4156824074",
@@ -20779,73 +20587,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8196054807"
   },
   {
-    "id": "osm-node-8416447215",
-    "name": "Pezi",
-    "name_is_fallback": false,
-    "lat": 47.272698,
-    "lon": 11.414688,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "eggs",
-      "dairy_general",
-      "meat_general"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "dairy_general",
-      "meat_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8416447215"
-  },
-  {
     "id": "osm-node-9294258718",
     "name": "Imkerei Dr. Egon Gmeiner",
     "name_is_fallback": false,
@@ -21042,68 +20783,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9960838015"
   },
   {
-    "id": "osm-node-10656035059",
-    "name": "Faschiner Alpkäse Hofladen",
-    "name_is_fallback": false,
-    "lat": 47.272552,
-    "lon": 9.907569,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "52a",
-      "postcode": "6733",
-      "city": "Fontanella",
-      "formatted": "52a, 6733 Fontanella"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10656035059"
-  },
-  {
     "id": "osm-node-14308912701",
     "name": "Bio Wollmilch Montafon",
     "name_is_fallback": false,
@@ -21229,6 +20908,68 @@
     "osm_url": "https://www.openstreetmap.org/node/14508143647"
   },
   {
+    "id": "osm-way-193939064",
+    "name": "Mair’s Beerengarten",
+    "name_is_fallback": false,
+    "lat": 47.286477,
+    "lon": 11.042323,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "berries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Bichl 2",
+      "postcode": "6421",
+      "city": "Rietz",
+      "formatted": "Bichl 2, 6421 Rietz"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/193939064"
+  },
+  {
     "id": "osm-way-323593876",
     "name": "Naze's Hofkäserei",
     "name_is_fallback": false,
@@ -21289,68 +21030,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/323593876"
-  },
-  {
-    "id": "osm-way-326102731",
-    "name": "Alpe Oberhirschberg",
-    "name_is_fallback": false,
-    "lat": 47.355102,
-    "lon": 9.998687,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "game"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "game"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "109",
-      "postcode": "6882",
-      "city": "Schnepfau",
-      "formatted": "109, 6882 Schnepfau"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/326102731"
   },
   {
     "id": "osm-way-453110741",
@@ -21773,6 +21452,62 @@
     "osm_url": "https://www.openstreetmap.org/node/3970591407"
   },
   {
+    "id": "osm-node-4145057503",
+    "name": "Käseautomat Sennerei Schnepfau",
+    "name_is_fallback": false,
+    "lat": 47.352289,
+    "lon": 9.946085,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4145057503"
+  },
+  {
     "id": "osm-node-4710200298",
     "name": "Фермерский автомат • Молоко, Яйца",
     "name_is_fallback": true,
@@ -21949,6 +21684,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5528816685"
+  },
+  {
+    "id": "osm-node-5630658582",
+    "name": "Käseautomat Dorfsennerei Langenegg",
+    "name_is_fallback": false,
+    "lat": 47.467301,
+    "lon": 9.897257,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "vending_247"
+    ],
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5630658582"
   },
   {
     "id": "osm-node-5905808036",
@@ -24077,16 +23868,13 @@
     ],
     "products_l2": [
       "milk",
-      "cheese",
-      "dairy_general"
+      "cheese"
     ],
     "products_confirmed": [
       "milk",
       "cheese"
     ],
-    "products_inferred": [
-      "dairy_general"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -24834,6 +24622,71 @@
     "osm_url": "https://www.openstreetmap.org/node/8171523450"
   },
   {
+    "id": "osm-node-8416447215",
+    "name": "Pezi",
+    "name_is_fallback": false,
+    "lat": 47.272698,
+    "lon": 11.414688,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "eggs",
+      "meat_general"
+    ],
+    "products_confirmed": [
+      "eggs",
+      "meat_general"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8416447215"
+  },
+  {
     "id": "osm-node-8963175707",
     "name": "Mini Hofladen Neureiter",
     "name_is_fallback": false,
@@ -24962,6 +24815,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9396860997"
+  },
+  {
+    "id": "osm-node-10656035059",
+    "name": "Faschiner Alpkäse Hofladen",
+    "name_is_fallback": false,
+    "lat": 47.272552,
+    "lon": 9.907569,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "52a",
+      "postcode": "6733",
+      "city": "Fontanella",
+      "formatted": "52a, 6733 Fontanella"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10656035059"
   },
   {
     "id": "osm-node-10692597176",
@@ -25489,70 +25398,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12806790926"
   },
   {
-    "id": "osm-node-12997355511",
-    "name": "Mangalitza Hofladen",
-    "name_is_fallback": false,
-    "lat": 47.315669,
-    "lon": 9.675622,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "sausages",
-      "meat_general"
-    ],
-    "products_confirmed": [
-      "sausages",
-      "meat_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12997355511"
-  },
-  {
     "id": "osm-node-13069871901",
     "name": "Andy's Gaisahof",
     "name_is_fallback": false,
@@ -25887,6 +25732,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/185795916"
+  },
+  {
+    "id": "osm-way-326102731",
+    "name": "Alpe Oberhirschberg",
+    "name_is_fallback": false,
+    "lat": 47.355102,
+    "lon": 9.998687,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "109",
+      "postcode": "6882",
+      "city": "Schnepfau",
+      "formatted": "109, 6882 Schnepfau"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/326102731"
   },
   {
     "id": "osm-way-370826077",
@@ -26921,12 +26822,9 @@
       "meat"
     ],
     "products_l2": [
-      "meat_general",
       "sausages"
     ],
-    "products_confirmed": [
-      "meat_general"
-    ],
+    "products_confirmed": [],
     "products_inferred": [
       "sausages"
     ],
@@ -26962,11 +26860,11 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 25,
+      "score": 10,
       "has_address": false,
       "has_hours": false,
       "has_contact": false,
-      "has_confirmed_products": true
+      "has_confirmed_products": false
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9925265272"
@@ -27444,14 +27342,12 @@
     ],
     "products_l2": [
       "milk",
-      "cheese",
       "yogurt"
     ],
     "products_confirmed": [
       "milk"
     ],
     "products_inferred": [
-      "cheese",
       "yogurt"
     ],
     "hours": {
@@ -29735,12 +29631,9 @@
       "meat"
     ],
     "products_l2": [
-      "meat_general",
       "bbq_meat"
     ],
-    "products_confirmed": [
-      "meat_general"
-    ],
+    "products_confirmed": [],
     "products_inferred": [
       "bbq_meat"
     ],
@@ -29774,11 +29667,11 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 25,
+      "score": 10,
       "has_address": false,
       "has_hours": false,
       "has_contact": false,
-      "has_confirmed_products": true
+      "has_confirmed_products": false
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9741101924"
@@ -30092,68 +29985,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11088644262"
-  },
-  {
-    "id": "osm-node-11141882020",
-    "name": "Фермерская лавка • Сыр",
-    "name_is_fallback": true,
-    "lat": 47.042894,
-    "lon": 10.749616,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [
-      "cheese"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11141882020"
   },
   {
     "id": "osm-node-11245987878",
@@ -31276,6 +31107,68 @@
     "osm_url": "https://www.openstreetmap.org/node/12925755680"
   },
   {
+    "id": "osm-node-12997355511",
+    "name": "Mangalitza Hofladen",
+    "name_is_fallback": false,
+    "lat": 47.315669,
+    "lon": 9.675622,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "sausages"
+    ],
+    "products_confirmed": [
+      "sausages"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12997355511"
+  },
+  {
     "id": "osm-node-13115243673",
     "name": "Glück Eier",
     "name_is_fallback": false,
@@ -32266,68 +32159,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14298940165"
-  },
-  {
-    "id": "osm-way-130544028",
-    "name": "Käseverkauf",
-    "name_is_fallback": false,
-    "lat": 47.41815,
-    "lon": 12.911052,
-    "region_id": "at-west",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Käseverkauf in Selbstbedienung",
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/130544028"
   },
   {
     "id": "osm-way-877609417",
@@ -35664,6 +35495,62 @@
     "osm_url": "https://www.openstreetmap.org/node/11136419631"
   },
   {
+    "id": "osm-node-11141882020",
+    "name": "Фермерская лавка",
+    "name_is_fallback": true,
+    "lat": 47.042894,
+    "lon": 10.749616,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11141882020"
+  },
+  {
     "id": "osm-node-11215444456",
     "name": "Фермерский автомат",
     "name_is_fallback": true,
@@ -37175,6 +37062,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/129582807"
+  },
+  {
+    "id": "osm-way-130544028",
+    "name": "Käseverkauf",
+    "name_is_fallback": false,
+    "lat": 47.41815,
+    "lon": 12.911052,
+    "region_id": "at-west",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Käseverkauf in Selbstbedienung",
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 0,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/130544028"
   },
   {
     "id": "osm-way-521044348",

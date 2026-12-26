@@ -16,13 +16,11 @@
       "dairy_eggs"
     ],
     "products_l2": [
-      "raw_milk",
-      "milk"
+      "raw_milk"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "raw_milk",
-      "milk"
+      "raw_milk"
     ],
     "hours": {
       "shop": null,
@@ -418,68 +416,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2636800830"
   },
   {
-    "id": "osm-node-2748542957",
-    "name": "De Fruitschuur",
-    "name_is_fallback": false,
-    "lat": 51.950242,
-    "lon": 6.375648,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Tu-Fr 09:00-12:00,13:30-17:30; Sa 09:00-15:30",
-      "self_service": null,
-      "raw": "Tu-Fr 09:00-12:00,13:30-17:30; Sa 09:00-15:30"
-    },
-    "payments": [],
-    "address": {
-      "street": "Peppelmansdijk 24",
-      "postcode": "7011JC",
-      "city": "Gaanderen",
-      "formatted": "Peppelmansdijk 24, 7011JC Gaanderen"
-    },
-    "contacts": {
-      "website": "https://www.fruitschuur.com",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2748542957"
-  },
-  {
     "id": "osm-node-2759102022",
     "name": "Sandershof",
     "name_is_fallback": false,
@@ -784,6 +720,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1750315878"
+  },
+  {
+    "id": "osm-node-2748542957",
+    "name": "De Fruitschuur",
+    "name_is_fallback": false,
+    "lat": 51.950242,
+    "lon": 6.375648,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Tu-Fr 09:00-12:00,13:30-17:30; Sa 09:00-15:30",
+      "self_service": null,
+      "raw": "Tu-Fr 09:00-12:00,13:30-17:30; Sa 09:00-15:30"
+    },
+    "payments": [],
+    "address": {
+      "street": "Peppelmansdijk 24",
+      "postcode": "7011JC",
+      "city": "Gaanderen",
+      "formatted": "Peppelmansdijk 24, 7011JC Gaanderen"
+    },
+    "contacts": {
+      "website": "https://www.fruitschuur.com",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2748542957"
   },
   {
     "id": "osm-node-2779182797",
@@ -1188,68 +1180,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2848716898"
-  },
-  {
-    "id": "osm-node-4995654549",
-    "name": "Vleesch van Plante",
-    "name_is_fallback": false,
-    "lat": 52.189305,
-    "lon": 6.087003,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "meat_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Zutphenseweg 38",
-      "postcode": "7382AM",
-      "city": "Klarenbeek",
-      "formatted": "Zutphenseweg 38, 7382AM Klarenbeek"
-    },
-    "contacts": {
-      "website": "https://vleeschvanplante.nl/",
-      "phone": "+31 6 50206002"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4995654549"
   },
   {
     "id": "osm-node-7752696209",
@@ -1721,70 +1651,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11063499295"
   },
   {
-    "id": "osm-node-2812002731",
-    "name": "Lensink aardappelen",
-    "name_is_fallback": false,
-    "lat": 51.918411,
-    "lon": 6.536353,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes",
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes",
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Rosierweg 2",
-      "postcode": "7122LJ",
-      "city": "Aalten",
-      "formatted": "Rosierweg 2, 7122LJ Aalten"
-    },
-    "contacts": {
-      "website": "https://www.lensinkaardappelenaalten.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2812002731"
-  },
-  {
     "id": "osm-node-12687627501",
     "name": "Boer'n Buffel",
     "name_is_fallback": false,
@@ -1898,6 +1764,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2737379187"
+  },
+  {
+    "id": "osm-node-4995654549",
+    "name": "Vleesch van Plante",
+    "name_is_fallback": false,
+    "lat": 52.189305,
+    "lon": 6.087003,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Zutphenseweg 38",
+      "postcode": "7382AM",
+      "city": "Klarenbeek",
+      "formatted": "Zutphenseweg 38, 7382AM Klarenbeek"
+    },
+    "contacts": {
+      "website": "https://vleeschvanplante.nl/",
+      "phone": "+31 6 50206002"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4995654549"
   },
   {
     "id": "osm-node-7613378086",
@@ -2532,19 +2454,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "meat"
+      "drinks"
     ],
     "products_l2": [
-      "wine",
-      "poultry"
+      "wine"
     ],
     "products_confirmed": [
       "wine"
     ],
-    "products_inferred": [
-      "poultry"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -2598,19 +2516,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "honey_pantry",
-      "meat"
+      "honey_pantry"
     ],
     "products_l2": [
-      "honey",
-      "poultry"
+      "honey"
     ],
     "products_confirmed": [
       "honey"
     ],
-    "products_inferred": [
-      "poultry"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -2775,6 +2689,68 @@
     "osm_url": "https://www.openstreetmap.org/node/2811937215"
   },
   {
+    "id": "osm-node-2812002731",
+    "name": "Lensink aardappelen",
+    "name_is_fallback": false,
+    "lat": 51.918411,
+    "lon": 6.536353,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "potatoes"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "potatoes"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Rosierweg 2",
+      "postcode": "7122LJ",
+      "city": "Aalten",
+      "formatted": "Rosierweg 2, 7122LJ Aalten"
+    },
+    "contacts": {
+      "website": "https://www.lensinkaardappelenaalten.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2812002731"
+  },
+  {
     "id": "osm-node-2812003041",
     "name": "Kersentuin De Wendelenhutte",
     "name_is_fallback": false,
@@ -2835,68 +2811,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2812003041"
-  },
-  {
-    "id": "osm-node-2831408682",
-    "name": "Streekwinkel Buffalo Farm Twente",
-    "name_is_fallback": false,
-    "lat": 52.40129,
-    "lon": 6.977038,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Ahuisweg 1",
-      "postcode": "7591PL",
-      "city": "Denekamp",
-      "formatted": "Ahuisweg 1, 7591PL Denekamp"
-    },
-    "contacts": {
-      "website": "https://buffalofarmtwente.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2831408682"
   },
   {
     "id": "osm-node-2856244008",
@@ -3160,19 +3074,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "meat"
+      "drinks"
     ],
     "products_l2": [
-      "spirits",
-      "poultry"
+      "spirits"
     ],
     "products_confirmed": [
       "spirits"
     ],
-    "products_inferred": [
-      "poultry"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3412,19 +3322,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "meat"
+      "drinks"
     ],
     "products_l2": [
-      "beer",
-      "poultry"
+      "beer"
     ],
     "products_confirmed": [
       "beer"
     ],
-    "products_inferred": [
-      "poultry"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3929,6 +3835,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2748403922"
+  },
+  {
+    "id": "osm-node-2831408682",
+    "name": "Streekwinkel Buffalo Farm Twente",
+    "name_is_fallback": false,
+    "lat": 52.40129,
+    "lon": 6.977038,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Ahuisweg 1",
+      "postcode": "7591PL",
+      "city": "Denekamp",
+      "formatted": "Ahuisweg 1, 7591PL Denekamp"
+    },
+    "contacts": {
+      "website": "https://buffalofarmtwente.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2831408682"
   },
   {
     "id": "osm-node-2853845605",
@@ -4509,68 +4471,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2829294182"
   },
   {
-    "id": "osm-node-6271676271",
-    "name": "Fruitbedrijf Horstink",
-    "name_is_fallback": false,
-    "lat": 52.05363,
-    "lon": 6.162911,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.fruitbedrijfhorstink.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6271676271"
-  },
-  {
     "id": "osm-node-10982004857",
     "name": "Eitomatiek",
     "name_is_fallback": false,
@@ -4635,68 +4535,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10982004857"
   },
   {
-    "id": "osm-node-11009823967",
-    "name": "Fruitbosch",
-    "name_is_fallback": false,
-    "lat": 52.417873,
-    "lon": 6.352359,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://fruitbosch.nl",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11009823967"
-  },
-  {
     "id": "osm-node-14066150864",
     "name": "Wijngaard Schepershof",
     "name_is_fallback": false,
@@ -4759,70 +4597,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14066150864"
   },
   {
-    "id": "osm-way-1161098637",
-    "name": "Bijzonder Rundvlees",
-    "name_is_fallback": false,
-    "lat": 52.254463,
-    "lon": 6.892079,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "beef",
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "beef",
-      "meat_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Vergertweg 103",
-      "postcode": "7524PN",
-      "city": "Enschede",
-      "formatted": "Vergertweg 103, 7524PN Enschede"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1161098637"
-  },
-  {
     "id": "osm-node-5971955375",
     "name": "Aardappelautomaat",
     "name_is_fallback": false,
@@ -4839,15 +4613,12 @@
       "produce"
     ],
     "products_l2": [
-      "potatoes",
-      "apples"
+      "potatoes"
     ],
     "products_confirmed": [
       "potatoes"
     ],
-    "products_inferred": [
-      "apples"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": "Mo-Su 08:00-20:00",
@@ -5069,6 +4840,62 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2805304160"
+  },
+  {
+    "id": "osm-node-6271676271",
+    "name": "Fruitbedrijf Horstink",
+    "name_is_fallback": false,
+    "lat": 52.05363,
+    "lon": 6.162911,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.fruitbedrijfhorstink.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6271676271"
   },
   {
     "id": "osm-node-8425474921",
@@ -5295,6 +5122,62 @@
     "osm_url": "https://www.openstreetmap.org/node/11005449524"
   },
   {
+    "id": "osm-node-11009823967",
+    "name": "Fruitbosch",
+    "name_is_fallback": false,
+    "lat": 52.417873,
+    "lon": 6.352359,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://fruitbosch.nl",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11009823967"
+  },
+  {
     "id": "osm-node-12486083049",
     "name": "De Kleverbergh",
     "name_is_fallback": false,
@@ -5479,12 +5362,9 @@
       "meat"
     ],
     "products_l2": [
-      "meat_general",
       "poultry"
     ],
-    "products_confirmed": [
-      "meat_general"
-    ],
+    "products_confirmed": [],
     "products_inferred": [
       "poultry"
     ],
@@ -5518,11 +5398,11 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 50,
+      "score": 35,
       "has_address": true,
       "has_hours": false,
       "has_contact": false,
-      "has_confirmed_products": true
+      "has_confirmed_products": false
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2669801247"
@@ -5714,11 +5594,11 @@
     "osm_url": "https://www.openstreetmap.org/node/2769868199"
   },
   {
-    "id": "osm-node-10097988354",
-    "name": "Rustpunt Schanebroek",
+    "id": "osm-way-1161098637",
+    "name": "Bijzonder Rundvlees",
     "name_is_fallback": false,
-    "lat": 52.436331,
-    "lon": 6.361756,
+    "lat": 52.254463,
+    "lon": 6.892079,
     "region_id": "nl-twente-achterhoek",
     "country": "NL",
     "categories": [
@@ -5727,18 +5607,14 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "dairy_eggs"
+      "meat"
     ],
     "products_l2": [
-      "eggs",
-      "cheese",
-      "dairy_general"
+      "beef"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "eggs",
-      "cheese",
-      "dairy_general"
+      "beef"
     ],
     "hours": {
       "shop": null,
@@ -5747,10 +5623,10 @@
     },
     "payments": [],
     "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
+      "street": "Vergertweg 103",
+      "postcode": "7524PN",
+      "city": "Enschede",
+      "formatted": "Vergertweg 103, 7524PN Enschede"
     },
     "contacts": {
       "website": null,
@@ -5764,20 +5640,20 @@
     "notes": null,
     "organic": false,
     "seasonal": false,
-    "self_service": true,
+    "self_service": false,
     "own_production": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 10,
-      "has_address": false,
+      "score": 35,
+      "has_address": true,
       "has_hours": false,
       "has_contact": false,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10097988354"
+    "osm_url": "https://www.openstreetmap.org/way/1161098637"
   },
   {
     "id": "osm-node-3008909882",
@@ -6412,6 +6288,70 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8739406480"
+  },
+  {
+    "id": "osm-node-10097988354",
+    "name": "Rustpunt Schanebroek",
+    "name_is_fallback": false,
+    "lat": 52.436331,
+    "lon": 6.361756,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs",
+      "cheese"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "cheese"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10097988354"
   },
   {
     "id": "osm-node-13378522806",

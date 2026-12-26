@@ -744,82 +744,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8976124215"
   },
   {
-    "id": "osm-node-9141609942",
-    "name": "Stand Sonnebierg",
-    "name_is_fallback": false,
-    "lat": 49.698317,
-    "lon": 6.13042,
-    "region_id": "lu-all",
-    "country": "LU",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "meat_general",
-      "vegetables",
-      "fruit",
-      "jam",
-      "beer"
-    ],
-    "products_confirmed": [
-      "meat_general",
-      "vegetables",
-      "fruit",
-      "jam"
-    ],
-    "products_inferred": [
-      "beer"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.sonnebierg.lu/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9141609942"
-  },
-  {
     "id": "osm-node-10126125636",
     "name": "Diedenacker",
     "name_is_fallback": false,
@@ -1540,6 +1464,76 @@
     "osm_url": "https://www.openstreetmap.org/node/8978101601"
   },
   {
+    "id": "osm-node-9141609942",
+    "name": "Stand Sonnebierg",
+    "name_is_fallback": false,
+    "lat": 49.698317,
+    "lon": 6.13042,
+    "region_id": "lu-all",
+    "country": "LU",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "meat",
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "meat_general",
+      "vegetables",
+      "jam"
+    ],
+    "products_confirmed": [
+      "meat_general",
+      "vegetables",
+      "jam"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.sonnebierg.lu/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9141609942"
+  },
+  {
     "id": "osm-node-944883349",
     "name": "Brasserie Simon",
     "name_is_fallback": false,
@@ -1860,15 +1854,12 @@
       "drinks"
     ],
     "products_l2": [
-      "wine",
-      "beer"
+      "wine"
     ],
     "products_confirmed": [
       "wine"
     ],
-    "products_inferred": [
-      "beer"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
