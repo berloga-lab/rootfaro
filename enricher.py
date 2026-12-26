@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.7)
+RootFaro Bot-Enricher (v1.8)
 - Visits farm/producer websites from data/all_points.json with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -32,7 +32,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from scraper import PRODUCT_RULES, compile_product_rules, strip_redundant_generic_products
+from scraper import PICK_YOUR_OWN_RE, PRODUCT_RULES, compile_product_rules, strip_redundant_generic_products
 
 ROOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
@@ -42,18 +42,19 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.7 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.8 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 DEFAULT_TIMEOUT_SEC = 15
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
-EXTRACT_VERSION = 2  # Smoothly re-enriches old v1 ok entries with clean products + subpage hours/phone/address
+EXTRACT_VERSION = 3  # Re-enriches older ok entries with French/herbs/pick_your_own/partial-address/parked fixes
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
     "ok": 30 * 24,               # 30 days for healthy sites
     "social_redirect": 30 * 24,  # 30 days for live sites redirecting to social media (link stays visible)
+    "parked": 14 * 24,           # 14 days for parked/for-sale domains or generic directories (e.g. profiles.eco)
     "dead": 7 * 24,              # 7 days once confirmed dead (24h after 1st fail; 60d after 3+ fails)
     "ssl_error": 7 * 24,         # 7 days once confirmed broken SSL (24h after 1st fail)
     "error": 12,                 # 12 hours for transient timeouts / 5xx errors
@@ -68,6 +69,26 @@ SKIP_DOMAINS = (
     "facebook.com", "instagram.com", "twitter.com", "x.com", "tiktok.com",
     "youtube.com", "linkedin.com", "maps.google.", "google.com/maps", "goo.gl",
     "wikipedia.org", "tripadvisor.", "yelp.",
+)
+
+# Domain brokers, parking services, and generic TLD profile directories (not real farm websites)
+PARKED_DOMAINS = (
+    "profiles.eco", "go.eco", "sedo.com", "sedoparking.com", "dan.com",
+    "afternic.com", "hugedomains.com", "bodis.com", "parkingcrew.net",
+    "domainmarket.com", "sav.com", "undeveloped.com", "above.com",
+    "namebright.com", "epik.com", "domainagents.com",
+)
+
+PARKED_CONTENT_RE = re.compile(
+    r"(?:"
+    r"this\s+domain\s+(?:is\s+for\s+sale|is\s+parked|has\s+expired)|"
+    r"buy\s+this\s+domain|domain\s+for\s+sale|"
+    r"diese\s+domain\s+(?:steht\s+zum\s+verkauf|ist\s+geparkt|wurde\s+reserviert)|"
+    r"domain\s+(?:kaufen|zu\s+verkaufen)|"
+    r"hier\s+entsteht\s+(?:eine\s+neue|in\s+kürze\s+eine\s+neue)\s+(?:internet|web)präsenz|"
+    r"profile\s+type\s*[-–]\s*businesses|\d+\s+\.eco\s+profiles?"
+    r")",
+    re.I,
 )
 
 PAYMENT_SITE_RULES = {
@@ -173,6 +194,10 @@ class SkipDomainRedirectError(Exception):
     """Raised when a live website redirects to a skipped social/aggregator domain (link stays visible)."""
 
 
+class ParkedDomainError(Exception):
+    """Raised when a URL or redirect lands on a parked domain or domain-broker directory."""
+
+
 def utc_now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -230,6 +255,13 @@ def is_cache_fresh(entry: dict[str, Any], now: datetime | None = None) -> bool:
 def should_skip_url(url: str) -> bool:
     u = url.lower()
     return any(dom in u for dom in SKIP_DOMAINS)
+
+
+def is_parked_domain(url: str) -> bool:
+    host = (urllib.parse.urlparse(url).hostname or "").lower().rstrip(".")
+    if not host:
+        return False
+    return any(host == dom or host.endswith("." + dom) for dom in PARKED_DOMAINS)
 
 
 def is_public_ip(ip_str: str) -> bool:
@@ -315,6 +347,8 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         abs_url = urllib.parse.urljoin(req.full_url, newurl)
+        if is_parked_domain(abs_url):
+            raise ParkedDomainError(abs_url)
         if should_skip_url(abs_url):
             raise SkipDomainRedirectError(abs_url)
         validate_public_url(abs_url, resolve_dns=True)
@@ -737,6 +771,28 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
         cleaned = _clean_phone_candidate(m.group(1))
         if cleaned:
             return cleaned
+
+    # 4. Fallback: clean unlabeled European phone right after an address or contact heading
+    unlabeled_re = re.compile(
+        r"(?<!\d)("
+        r"\+\d{2}\s?(?:\(0\)\s?)?\d{1,4}[\s./\-]\d{2,4}[\s./\-]?\d{2,6}"
+        r"|0\d{2,4}\s?/\s?\d{4,8}"
+        r"|04\d{2}\s\d{2,3}\s\d{2,3}"
+        r")(?!\d)"
+    )
+    windows: list[str] = []
+    for hm in ADDRESS_HEADING_RE.finditer(text):
+        windows.append(text[hm.end(): hm.end() + 260])
+    for am in STREET_ADDR_RE.finditer(text):
+        windows.append(text[am.end(): am.end() + 120])
+    for win in windows:
+        for um in unlabeled_re.finditer(win):
+            before = win[max(0, um.start() - 20): um.start()]
+            if FAX_BEFORE_RE.search(before):
+                continue
+            cleaned = _clean_phone_candidate(um.group(1))
+            if cleaned:
+                return cleaned
     return None
 
 
@@ -934,6 +990,7 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
 
     organic = _has_affirmative_match(COMPILED_ORGANIC_RE, blob, exclude_after_re=ORGANIC_EXCLUDE_AFTER_RE)
     self_service = bool(COMPILED_SELF_SERVICE_RE.search(blob))
+    pick_your_own = bool(PICK_YOUR_OWN_RE.search(blob))
     is_24_7 = bool(SITE_247_RE.search(blob))
     opening_hours = extract_hours_from_text(text, raw_html)
     phone = extract_phone_from_text(text, raw_html)
@@ -945,6 +1002,7 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         "payments": payments_found,
         "organic": organic,
         "self_service": self_service,
+        "pick_your_own": pick_your_own,
         "is_24_7": is_24_7,
         "opening_hours": opening_hours,
         "phone": phone,
@@ -974,6 +1032,7 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
 
     out["organic"] = bool(out.get("organic") or secondary.get("organic"))
     out["self_service"] = bool(out.get("self_service") or secondary.get("self_service"))
+    out["pick_your_own"] = bool(out.get("pick_your_own") or secondary.get("pick_your_own"))
     out["is_24_7"] = bool(out.get("is_24_7") or secondary.get("is_24_7"))
 
     if not out.get("opening_hours") and secondary.get("opening_hours"):
@@ -991,6 +1050,13 @@ def _looks_like_html_bytes(raw_bytes: bytes) -> bool:
 
 
 def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country: str = "") -> dict[str, Any]:
+    if is_parked_domain(url):
+        return {
+            "status": "parked",
+            "error": f"Парковочный домен или каталог: {url}",
+            "checked_at": utc_now_iso(),
+            "extracted": {},
+        }
     try:
         validate_public_url(url, resolve_dns=True)
     except SSRFBlockedError as exc:
@@ -1050,7 +1116,21 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                 raw_html = raw_bytes.decode("utf-8", errors="replace")
 
             final_url = resp.geturl() or url
+            if is_parked_domain(final_url):
+                return {
+                    "status": "parked",
+                    "redirect_to": final_url,
+                    "checked_at": utc_now_iso(),
+                    "extracted": {},
+                }
             text = html_to_clean_text(raw_html)
+            if len(text) < 4000 and PARKED_CONTENT_RE.search(text):
+                return {
+                    "status": "parked",
+                    "error": "Обнаружена парковочная страница или каталог доменов",
+                    "checked_at": utc_now_iso(),
+                    "extracted": {},
+                }
             extracted = extract_from_text(text, raw_html, country=country)
 
             # Follow at most 1 same-domain contact/hours/hofladen subpage if hours, phone, or address are missing
@@ -1098,6 +1178,13 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
             if truncated:
                 result["truncated"] = True
             return result
+    except ParkedDomainError as exc:
+        return {
+            "status": "parked",
+            "redirect_to": str(exc),
+            "checked_at": utc_now_iso(),
+            "extracted": {},
+        }
     except SkipDomainRedirectError as exc:
         return {
             "status": "social_redirect",
@@ -1217,6 +1304,9 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
     if ext.get("self_service") and not p.get("self_service"):
         p["self_service"] = True
         changed = True
+    if ext.get("pick_your_own") and not p.get("pick_your_own"):
+        p["pick_your_own"] = True
+        changed = True
 
     # 4. Safe 24/7 propagation
     if ext.get("is_24_7"):
@@ -1283,6 +1373,20 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
             addr["from_site"] = True
             p["address"] = addr
             changed = True
+        elif not addr.get("postcode") or not addr.get("city"):
+            # Complete partial OSM address (e.g. street-only "Zuidstraat 43") with postcode/city from site
+            new_pc = addr.get("postcode") or site_addr.get("postcode")
+            new_city = addr.get("city") or site_addr.get("city")
+            if new_pc != addr.get("postcode") or new_city != addr.get("city"):
+                street_val = addr.get("street") or site_addr.get("street")
+                city_part = " ".join(x for x in (new_pc, new_city) if x)
+                addr["street"] = street_val
+                addr["postcode"] = new_pc
+                addr["city"] = new_city
+                addr["formatted"] = ", ".join(x for x in (street_val, city_part) if x) or site_addr["formatted"]
+                addr["from_site"] = True
+                p["address"] = addr
+                changed = True
 
     # 7. Keep data_quality score consistent with enriched fields
     if changed or p.get("data_quality") is not None:
@@ -1358,9 +1462,9 @@ def save_json(path: Path, data: Any, compact: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.7")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.8")
     parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
-    parser.add_argument("--workers", type=int, default=8, help="Количество потоков")
+    parser.add_argument("--workers", type=int, default=12, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
     parser.add_argument("--country", default="", help="Фильтр по ISO-коду страны (например, DE)")
     parser.add_argument("--region", default="", help="Фильтр по region_id")
@@ -1421,7 +1525,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.7: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.8: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (всего в кэше: {len(cache)}) ===",
         flush=True,
     )
@@ -1431,6 +1535,7 @@ def main() -> None:
     checked_now = 0
     ok_now = 0
     social_now = 0
+    parked_now = 0
     dead_now = 0
     ssl_now = 0
     blocked_now = 0
@@ -1480,6 +1585,9 @@ def main() -> None:
                     if new_fails < HIDE_LINK_FAIL_THRESHOLD and prev_ext:
                         res["extracted"] = prev_ext
                     ssl_now += 1
+                elif st == "parked":
+                    res["fail_count"] = prev_fails + 1
+                    parked_now += 1
                 elif st == "blocked_ssrf":
                     res["fail_count"] = prev_fails + 1
                     blocked_now += 1
@@ -1498,7 +1606,7 @@ def main() -> None:
         if not args.dry_run:
             save_json(CACHE_FILE, cache, compact=True)
         print(
-            f"  Проверено сейчас: {checked_now} (живых: {ok_now}, соцсети: {social_now}, не работают: {dead_now}, "
+            f"  Проверено сейчас: {checked_now} (живых: {ok_now}, соцсети: {social_now}, парковка: {parked_now}, не работают: {dead_now}, "
             f"битый SSL: {ssl_now}, заблокировано SSRF: {blocked_now}, временные ошибки: {error_now}"
             + (f", очищено старых из кэша: {pruned}" if pruned else "")
             + ")",
@@ -1527,6 +1635,13 @@ def main() -> None:
                 newly_added_products += added_cnt
                 if changed:
                     enriched_points_count += 1
+            continue
+
+        # Parked / domain-broker / directory page (e.g. profiles.eco): hide link
+        if st == "parked":
+            dead_site_points.append({"id": p["id"], "name": p["name"], "url": url})
+            contacts["website"] = None
+            p["contacts"] = contacts
             continue
 
         # True SSRF (internal IP / forbidden port / scheme): hide immediately
@@ -1617,6 +1732,7 @@ def main() -> None:
         "checked_this_run": checked_now,
         "ok_this_run": ok_now,
         "social_redirect_this_run": social_now,
+        "parked_this_run": parked_now,
         "dead_this_run": dead_now,
         "ssl_error_this_run": ssl_now,
         "blocked_ssrf_this_run": blocked_now,
@@ -1639,7 +1755,7 @@ def main() -> None:
     extra = [
         "",
         "## Бот-обогатитель сайтов",
-        f"- **Проверено сайтов за запуск:** {checked_now} из {total_queue} в очереди (живых: {ok_now}, соцсети: {social_now}, мёртвых: {dead_now}, битый SSL: {ssl_now}, SSRF-блок: {blocked_now}, временные ошибки: {error_now})",
+        f"- **Проверено сайтов за запуск:** {checked_now} из {total_queue} в очереди (живых: {ok_now}, соцсети: {social_now}, парковка: {parked_now}, мёртвых: {dead_now}, битый SSL: {ssl_now}, SSRF-блок: {blocked_now}, временные ошибки: {error_now})",
         f"- **Всего в кэше бота:** {len(cache)} сайтов",
         f"- **Дополнено карточек данными с сайтов:** **{enriched_points_count}** (+{newly_added_products} тегов продуктов)",
         f"- **Скрыто проблемных ссылок (мёртвых / битый SSL):** {len(dead_site_points)} / {len(ssl_site_points)}",

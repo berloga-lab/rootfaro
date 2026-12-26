@@ -412,6 +412,10 @@
       border-color: #B45309;
     }
 
+    .f-btn.is-refreshing svg {
+      animation: spin 0.8s linear infinite;
+    }
+
     .f-badge {
       background: rgba(255, 255, 255, 0.26);
       color: inherit;
@@ -1886,9 +1890,8 @@
         <svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
       </button>
 
-      <button id="btn247Toggle" class="f-btn" type="button">
-        <svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span data-i18n="btn_247">24/7</span>
+      <button id="btnRefreshTop" class="f-btn" type="button" data-i18n-title="btn_refresh" data-i18n-aria="btn_refresh" title="Refresh" aria-label="Refresh">
+        <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
       </button>
 
       <button id="btnMoreFilters" class="f-btn" type="button" data-i18n-aria="btn_filters_aria" aria-label="More filters">
@@ -2268,6 +2271,17 @@
         { key: "drinks", emoji: "🍺" }
       ];
 
+      const L2_TO_L1 = {
+        raw_milk: "dairy_eggs", milk: "dairy_eggs", eggs: "dairy_eggs", cheese: "dairy_eggs",
+        butter: "dairy_eggs", yogurt: "dairy_eggs", ice_cream: "dairy_eggs", dairy_general: "dairy_eggs",
+        beef: "meat", pork: "meat", poultry: "meat", game: "meat", sausages: "meat", bbq_meat: "meat", meat_general: "meat",
+        potatoes: "produce", asparagus: "produce", strawberries: "produce", berries: "produce",
+        apples: "produce", vegetables: "produce", herbs: "produce", fruit: "produce",
+        bread: "bakery", pastry: "bakery", flour: "bakery",
+        honey: "honey_pantry", jam: "honey_pantry", oil: "honey_pantry", pasta: "honey_pantry", preserves: "honey_pantry",
+        wine: "drinks", beer: "drinks", spirits: "drinks", cider: "drinks", juice: "drinks"
+      };
+
       const PRODUCT_L1_EMOJI = {};
       PRODUCT_L1_META.forEach(function (item) { PRODUCT_L1_EMOJI[item.key] = item.emoji; });
 
@@ -2294,7 +2308,7 @@
         { id: "cheese", emoji: "🧀", l2: ["cheese", "butter", "yogurt", "ice_cream"], fallbackL1: ["dairy_eggs"] },
         { id: "meat", emoji: "🥩", l1: ["meat"] },
         { id: "potatoes", emoji: "🥔", l2: ["potatoes"] },
-        { id: "vegetables", emoji: "🥕", l2: ["vegetables", "asparagus"], fallbackL1: ["produce"] },
+        { id: "vegetables", emoji: "🥕", l2: ["vegetables", "asparagus", "herbs"], fallbackL1: ["produce"] },
         { id: "fruit", emoji: "🍎", l2: ["fruit", "apples", "strawberries", "berries"] },
         { id: "honey", emoji: "🍯", l2: ["honey"] },
         { id: "bakery", emoji: "🍞", l1: ["bakery"] },
@@ -2326,6 +2340,7 @@
         berries: "berries beeren bessen baies ягоды ягоди",
         apples: "apples äpfel birnen appels pommes poires яблоки груши яблука груші",
         vegetables: "vegetables gemüse groenten légumes овощи овочі",
+        herbs: "herbs kräuter kraeuter kruiden herbes зелень травы трави",
         fruit: "fruit obst fruits фрукты фрукти",
         meat: "meat fleisch vlees viande мясо м'ясо",
         beef: "beef rindfleisch rundvlees boeuf bœuf говядина яловичина",
@@ -2358,7 +2373,8 @@
         return "en";
       }
 
-      const BUILTIN_EXTRA_UI = {"en":{"badge_takeaway_check":"⚠️ Check takeaway","detail_takeaway_warn_title":"⚠️ On-site venue — check takeaway","detail_takeaway_warn_body":"This looks like a brewpub or hospitality venue attached to a producer. Please check their website or call ahead to confirm takeaway sales and bottle/container availability.","detail_hours_vending_no_site":"Vending machine hours are not listed in OSM — please check on-site.","detail_hours_site_note":"🌐 Found on website:","detail_hours_website_hint_neutral":"Opening hours are not listed in OSM — check the website before visiting.","badge_vending_clean":"Vending machine","toast_country_loaded":"🗺️ {country}: +{n} places","settings_points_loaded":"Loaded on map: {loaded} of {total}","toast_loading_region":"Loading {region}…"},"de":{"badge_takeaway_check":"⚠️ Mitnahme prüfen","detail_takeaway_warn_title":"⚠️ Gastronomie / Brauhaus — Mitnahme prüfen","detail_takeaway_warn_body":"Dies ist vermutlich ein Ausschank oder Brauhaus. Bitte prüfe vorab auf der Website oder telefonisch, ob Verkauf außer Haus und Flaschen/Gebinde verfügbar sind.","detail_hours_vending_no_site":"Automatenzeiten sind in OSM nicht angegeben — bitte vor Ort prüfen.","detail_hours_site_note":"🌐 Auf der Website gefunden:","detail_hours_website_hint_neutral":"Öffnungszeiten sind in OSM nicht angegeben — vor der Abfahrt auf der Website prüfen.","badge_vending_clean":"Verkaufsautomat","toast_country_loaded":"🗺️ {country}: +{n} Punkte","settings_points_loaded":"Auf der Karte geladen: {loaded} von {total}","toast_loading_region":"Lade {region}…"},"nl":{"badge_takeaway_check":"⚠️ Meenemen checken","detail_takeaway_warn_title":"⚠️ Proeflokaal / horeca — check meenemen","detail_takeaway_warn_body":"Dit lijkt een proeflokaal of brouwcafé te zijn. Controleer vooraf op de website of telefonisch of je flessen kunt meenemen.","detail_hours_vending_no_site":"Openingstijden van de automaat ontbreken in OSM — controleer ter plaatse.","detail_hours_site_note":"🌐 Gevonden op de website:","detail_hours_website_hint_neutral":"Openingstijden ontbreken in OSM — check de website voor vertrek.","badge_vending_clean":"Verkoopautomaat","toast_country_loaded":"🗺️ {country}: +{n} punten","settings_points_loaded":"Geladen op kaart: {loaded} van {total}","toast_loading_region":"Laden van {region}…"},"fr":{"badge_takeaway_check":"⚠️ Vérifier à emporter","detail_takeaway_warn_title":"⚠️ Bar / brasserie — vérifier la vente à emporter","detail_takeaway_warn_body":"Ce lieu semble être un bar ou restaurant sur place. Vérifiez sur le site ou par téléphone la vente à emporter et la disponibilité des bouteilles.","detail_hours_vending_no_site":"Horaires du distributeur non précisés dans OSM — vérifiez sur place.","detail_hours_site_note":"🌐 Trouvé sur le site :","detail_hours_website_hint_neutral":"Horaires non précisés dans OSM — consultez le site avant de partir.","badge_vending_clean":"Distributeur automatique","toast_country_loaded":"🗺️ {country} : +{n} lieux","settings_points_loaded":"Chargés sur la carte : {loaded} sur {total}","toast_loading_region":"Chargement de {region}…"},"ru":{"badge_takeaway_check":"⚠️ Уточнить навынос","detail_takeaway_warn_title":"⚠️ Пивная / зал — уточняйте продажу навынос","detail_takeaway_warn_body":"Похоже, это заведение при производстве (паб/зал). Перед поездкой лучше проверить на сайте или по телефону, продают ли продукцию с собой и есть ли у них тара.","detail_hours_vending_no_site":"График работы автомата в OSM не указан — уточните на месте.","detail_hours_site_note":"🌐 Найдено на сайте:","detail_hours_website_hint_neutral":"Часы работы в OSM не указаны — лучше проверить на сайте перед выездом.","badge_vending_clean":"Торговый автомат","toast_country_loaded":"🗺️ {country}: +{n} точек","settings_points_loaded":"Загружено на карте: {loaded} из {total}","toast_loading_region":"Загружаем {region}…"},"uk":{"badge_takeaway_check":"⚠️ Уточнити навинос","detail_takeaway_warn_title":"⚠️ Пивна / зал — уточнюйте продаж навинос","detail_takeaway_warn_body":"Схоже, це заклад при виробництві (паб/зал). Перед поїздкою краще перевірити на сайті або телефоном, чи продають із собою та чи є тара.","detail_hours_vending_no_site":"Графік автомата в OSM не вказано — уточніть на місці.","detail_hours_site_note":"🌐 Знайдено на сайті:","detail_hours_website_hint_neutral":"Години роботи в OSM не вказано — перевірте на сайті перед поїздкою.","badge_vending_clean":"Торговий автомат","toast_country_loaded":"🗺️ {country}: +{n} точок","settings_points_loaded":"Завантажено на карті: {loaded} із {total}","toast_loading_region":"Завантажуємо {region}…"}};
+      const BUILTIN_EXTRA_UI = {"en":{"badge_takeaway_check":"⚠️ Check takeaway","detail_takeaway_warn_title":"⚠️ On-site venue — check takeaway","detail_takeaway_warn_body":"This looks like a brewpub or hospitality venue attached to a producer. Please check their website or call ahead to confirm takeaway sales and bottle/container availability.","detail_hours_vending_no_site":"Vending machine hours are not listed in OSM — please check on-site.","detail_hours_site_note":"🌐 Found on website:","detail_hours_website_hint_neutral":"Opening hours are not listed in OSM — check the website before visiting.","badge_vending_clean":"Vending machine","toast_country_loaded":"🗺️ {country}: +{n} places","settings_points_loaded":"Loaded on map: {loaded} of {total}","toast_loading_region":"Loading {region}…","badge_pick_your_own":"🧺 Pick your own"},"de":{"badge_takeaway_check":"⚠️ Mitnahme prüfen","detail_takeaway_warn_title":"⚠️ Gastronomie / Brauhaus — Mitnahme prüfen","detail_takeaway_warn_body":"Dies ist vermutlich ein Ausschank oder Brauhaus. Bitte prüfe vorab auf der Website oder telefonisch, ob Verkauf außer Haus und Flaschen/Gebinde verfügbar sind.","detail_hours_vending_no_site":"Automatenzeiten sind in OSM nicht angegeben — bitte vor Ort prüfen.","detail_hours_site_note":"🌐 Auf der Website gefunden:","detail_hours_website_hint_neutral":"Öffnungszeiten sind in OSM nicht angegeben — vor der Abfahrt auf der Website prüfen.","badge_vending_clean":"Verkaufsautomat","toast_country_loaded":"🗺️ {country}: +{n} Punkte","settings_points_loaded":"Auf der Karte geladen: {loaded} von {total}","toast_loading_region":"Lade {region}…","badge_pick_your_own":"🧺 Selbstpflücke"},"nl":{"badge_takeaway_check":"⚠️ Meenemen checken","detail_takeaway_warn_title":"⚠️ Proeflokaal / horeca — check meenemen","detail_takeaway_warn_body":"Dit lijkt een proeflokaal of brouwcafé te zijn. Controleer vooraf op de website of telefonisch of je flessen kunt meenemen.","detail_hours_vending_no_site":"Openingstijden van de automaat ontbreken in OSM — controleer ter plaatse.","detail_hours_site_note":"🌐 Gevonden op de website:","detail_hours_website_hint_neutral":"Openingstijden ontbreken in OSM — check de website voor vertrek.","badge_vending_clean":"Verkoopautomaat","toast_country_loaded":"🗺️ {country}: +{n} punten","settings_points_loaded":"Geladen op kaart: {loaded} van {total}","toast_loading_region":"Laden van {region}…","badge_pick_your_own":"🧺 Pluktuin"},"fr":{"badge_takeaway_check":"⚠️ Vérifier à emporter","detail_takeaway_warn_title":"⚠️ Bar / brasserie — vérifier la vente à emporter","detail_takeaway_warn_body":"Ce lieu semble être un bar ou restaurant sur place. Vérifiez sur le site ou par téléphone la vente à emporter et la disponibilité des bouteilles.","detail_hours_vending_no_site":"Horaires du distributeur non précisés dans OSM — vérifiez sur place.","detail_hours_site_note":"🌐 Trouvé sur le site :","detail_hours_website_hint_neutral":"Horaires non précisés dans OSM — consultez le site avant de partir.","badge_vending_clean":"Distributeur automatique","toast_country_loaded":"🗺️ {country} : +{n} lieux","settings_points_loaded":"Chargés sur la carte : {loaded} sur {total}","toast_loading_region":"Chargement de {region}…","badge_pick_your_own":"🧺 Cueillette"},"ru":{"badge_takeaway_check":"⚠️ Уточнить навынос","detail_takeaway_warn_title":"⚠️ Пивная / зал — уточняйте продажу навынос","detail_takeaway_warn_body":"Похоже, это заведение при производстве (паб/зал). Перед поездкой лучше проверить на сайте или по телефону, продают ли продукцию с собой и есть ли у них тара.","detail_hours_vending_no_site":"График работы автомата в OSM не указан — уточните на месте.","detail_hours_site_note":"🌐 Найдено на сайте:","detail_hours_website_hint_neutral":"Часы работы в OSM не указаны — лучше проверить на сайте перед выездом.","badge_vending_clean":"Торговый автомат","toast_country_loaded":"🗺️ {country}: +{n} точек","settings_points_loaded":"Загружено на карте: {loaded} из {total}","toast_loading_region":"Загружаем {region}…","badge_pick_your_own":"🧺 Самосбор"},"uk":{"badge_takeaway_check":"⚠️ Уточнити навинос","detail_takeaway_warn_title":"⚠️ Пивна / зал — уточнюйте продаж навинос","detail_takeaway_warn_body":"Схоже, це заклад при виробництві (паб/зал). Перед поїздкою краще перевірити на сайті або телефоном, чи продають із собою та чи є тара.","detail_hours_vending_no_site":"Графік автомата в OSM не вказано — уточніть на місці.","detail_hours_site_note":"🌐 Знайдено на сайті:","detail_hours_website_hint_neutral":"Години роботи в OSM не вказано — перевірте на сайті перед поїздкою.","badge_vending_clean":"Торговий автомат","toast_country_loaded":"🗺️ {country}: +{n} точок","settings_points_loaded":"Завантажено на карті: {loaded} із {total}","toast_loading_region":"Завантажуємо {region}…","badge_pick_your_own":"🧺 Самозбір"}};
+      const BUILTIN_EXTRA_L2 = {"en":{"ice_cream":"Ice cream","herbs":"Herbs"},"de":{"ice_cream":"Eis","herbs":"Kräuter"},"nl":{"ice_cream":"IJs","herbs":"Kruiden"},"fr":{"ice_cream":"Glace","herbs":"Herbes"},"ru":{"ice_cream":"Мороженое","herbs":"Зелень и травы"},"uk":{"ice_cream":"Морозиво","herbs":"Зелень і трави"}};
       const BUILTIN_REGIONS_I18N = {"en":{"de-nordwest":{"name":"Lower Saxony & Bremen","short":"Lower Saxony"},"de-nord":{"name":"Hamburg, Schleswig & Mecklenburg","short":"North DE"},"de-ost-berlin":{"name":"Berlin, Brandenburg & Saxony-Anhalt","short":"Berlin / East"},"de-sachsen-thueringen":{"name":"Saxony & Thuringia","short":"Saxony"},"de-hessen-mitte":{"name":"Hesse & Central Germany","short":"Hesse"},"de-rlp-saar":{"name":"Rhineland-Palatinate & Saarland","short":"RLP / Saar"},"de-bw-nord":{"name":"Baden-Württemberg (North)","short":"BW North"},"de-bw-sued":{"name":"Black Forest & Lake Constance","short":"Black Forest"},"de-bayern-nord":{"name":"Northern Bavaria (Franconia)","short":"Franconia"},"nl-west-randstad":{"name":"Holland, Utrecht & Zeeland","short":"Randstad"},"nl-nord":{"name":"Friesland, Groningen & Drenthe","short":"North NL"},"be-wallonia":{"name":"Wallonia","short":"Wallonia"},"lu-all":{"name":"Luxembourg","short":"Luxembourg"},"at-west":{"name":"Tyrol, Salzburg & Vorarlberg","short":"Tyrol / West AT"},"at-ost-wien":{"name":"Vienna, Lower & Upper Austria","short":"Vienna / East AT"},"at-sued":{"name":"Styria & Carinthia","short":"Styria"},"ch-west":{"name":"Bern, Basel & Western Switzerland","short":"West CH"},"ch-ost":{"name":"Zurich, Lucerne, East CH & Ticino","short":"East CH"}},"de":{"de-nordwest":{"name":"Niedersachsen & Bremen","short":"Niedersachsen"},"de-nord":{"name":"Hamburg, Schleswig-Holstein & MV","short":"Norddeutschland"},"de-ost-berlin":{"name":"Berlin, Brandenburg & Sachsen-Anhalt","short":"Berlin / Ost"},"de-sachsen-thueringen":{"name":"Sachsen & Thüringen","short":"Sachsen"},"de-hessen-mitte":{"name":"Hessen & Mitteldeutschland","short":"Hessen"},"de-rlp-saar":{"name":"Rheinland-Pfalz & Saarland","short":"RLP / Saar"},"de-bw-nord":{"name":"Baden-Württemberg (Nord)","short":"BW Nord"},"de-bw-sued":{"name":"Schwarzwald & Bodensee (BW Süd)","short":"Schwarzwald"},"de-bayern-nord":{"name":"Nordbayern (Franken)","short":"Franken"},"nl-west-randstad":{"name":"Holland, Utrecht & Zeeland","short":"Randstad"},"nl-nord":{"name":"Friesland, Groningen & Drenthe","short":"Nord-NL"},"be-wallonia":{"name":"Wallonien","short":"Wallonien"},"lu-all":{"name":"Luxemburg","short":"Luxemburg"},"at-west":{"name":"Tirol, Salzburg & Vorarlberg","short":"Tirol / West-AT"},"at-ost-wien":{"name":"Wien, Nieder- & Oberösterreich","short":"Wien / Ost-AT"},"at-sued":{"name":"Steiermark & Kärnten","short":"Steiermark"},"ch-west":{"name":"Bern, Basel & Westschweiz","short":"Westschweiz"},"ch-ost":{"name":"Zürich, Luzern, Ostschweiz & Tessin","short":"Ostschweiz"}},"nl":{"de-nordwest":{"name":"Nedersaksen & Bremen","short":"Nedersaksen"},"de-nord":{"name":"Hamburg, Sleeswijk & Mecklenburg","short":"Noord-DE"},"de-ost-berlin":{"name":"Berlijn, Brandenburg & Saksen-Anhalt","short":"Berlijn / Oost"},"de-sachsen-thueringen":{"name":"Saksen & Thüringen","short":"Saksen"},"de-hessen-mitte":{"name":"Hessen & Midden-Duitsland","short":"Hessen"},"de-rlp-saar":{"name":"Rijnland-Palts & Saarland","short":"RLP / Saar"},"de-bw-nord":{"name":"Baden-Württemberg (Noord)","short":"BW Noord"},"de-bw-sued":{"name":"Zwarte Woud & Bodenmeer","short":"Zwarte Woud"},"de-bayern-nord":{"name":"Noord-Beieren (Franken)","short":"Franken"},"nl-west-randstad":{"name":"Holland, Utrecht & Zeeland","short":"Randstad"},"nl-nord":{"name":"Friesland, Groningen & Drenthe","short":"Noord-NL"},"be-wallonia":{"name":"Wallonië","short":"Wallonië"},"lu-all":{"name":"Luxemburg","short":"Luxemburg"},"at-west":{"name":"Tirol, Salzburg & Vorarlberg","short":"Tirol"},"at-ost-wien":{"name":"Wenen, Neder- & Opper-Oostenrijk","short":"Wenen / Oost-AT"},"at-sued":{"name":"Stiermarken & Karinthië","short":"Stiermarken"},"ch-west":{"name":"Bern, Bazel & West-Zwitserland","short":"West-CH"},"ch-ost":{"name":"Zürich, Luzern, Oost-CH & Ticino","short":"Oost-CH"}},"fr":{"de-nordwest":{"name":"Basse-Saxe & Brême","short":"Basse-Saxe"},"de-nord":{"name":"Hambourg, Schleswig & Mecklembourg","short":"Nord DE"},"de-ost-berlin":{"name":"Berlin, Brandebourg & Saxe-Anhalt","short":"Berlin / Est"},"de-sachsen-thueringen":{"name":"Saxe & Thuringe","short":"Saxe"},"de-hessen-mitte":{"name":"Hesse & Allemagne centrale","short":"Hesse"},"de-rlp-saar":{"name":"Rhénanie-Palatinat & Sarre","short":"RLP / Sarre"},"de-bw-nord":{"name":"Bade-Wurtemberg (Nord)","short":"BW Nord"},"de-bw-sued":{"name":"Forêt-Noire & Lac de Constance","short":"Forêt-Noire"},"de-bayern-nord":{"name":"Bavière du Nord (Franconie)","short":"Franconie"},"nl-west-randstad":{"name":"Hollande, Utrecht & Zélande","short":"Randstad"},"nl-nord":{"name":"Frise, Groningue & Drenthe","short":"Nord NL"},"be-wallonia":{"name":"Wallonie","short":"Wallonie"},"lu-all":{"name":"Luxembourg","short":"Luxembourg"},"at-west":{"name":"Tyrol, Salzbourg & Vorarlberg","short":"Tyrol"},"at-ost-wien":{"name":"Vienne, Basse & Haute-Autriche","short":"Vienne"},"at-sued":{"name":"Styrie & Carinthie","short":"Styrie"},"ch-west":{"name":"Berne, Bâle & Suisse romande","short":"Suisse Ouest"},"ch-ost":{"name":"Zurich, Lucerne, Est & Tessin","short":"Suisse Est"}},"ru":{"de-nordwest":{"name":"Нижняя Саксония и Бремен","short":"Ниж. Саксония"},"de-nord":{"name":"Гамбург, Шлезвиг и Мекленбург","short":"Север DE"},"de-ost-berlin":{"name":"Берлин, Бранденбург и Саксония-Анхальт","short":"Берлин / Восток"},"de-sachsen-thueringen":{"name":"Саксония и Тюрингия","short":"Саксония"},"de-hessen-mitte":{"name":"Гессен и Центр Германии","short":"Гессен"},"de-rlp-saar":{"name":"Рейнланд-Пфальц и Саар","short":"RLP / Саар"},"de-bw-nord":{"name":"Баден-Вюртемберг (Север)","short":"BW Север"},"de-bw-sued":{"name":"Шварцвальд и Боденское озеро","short":"Шварцвальд"},"de-bayern-nord":{"name":"Северная Бавария (Франкония)","short":"Франкония"},"nl-west-randstad":{"name":"Голландия, Утрехт и Зеландия","short":"Рандстад"},"nl-nord":{"name":"Фрисландия, Гронинген и Дренте","short":"Север NL"},"be-wallonia":{"name":"Валлония","short":"Валлония"},"lu-all":{"name":"Люксембург","short":"Люксембург"},"at-west":{"name":"Тироль, Зальцбург и Форарльберг","short":"Тироль"},"at-ost-wien":{"name":"Вена, Нижняя и Верхняя Австрия","short":"Вена / Восток"},"at-sued":{"name":"Штирия и Каринтия","short":"Штирия"},"ch-west":{"name":"Берн, Базель и Запад Швейцарии","short":"Запад CH"},"ch-ost":{"name":"Цюрих, Люцерн, Восток и Тичино","short":"Восток CH"}},"uk":{"de-nordwest":{"name":"Нижня Саксонія та Бремен","short":"Ниж. Саксонія"},"de-nord":{"name":"Гамбург, Шлезвіг і Мекленбург","short":"Північ DE"},"de-ost-berlin":{"name":"Берлін, Бранденбург і Саксонія-Ангальт","short":"Берлін / Схід"},"de-sachsen-thueringen":{"name":"Саксонія та Тюрингія","short":"Саксонія"},"de-hessen-mitte":{"name":"Гессен і Центр Німеччини","short":"Гессен"},"de-rlp-saar":{"name":"Рейнланд-Пфальц і Саар","short":"RLP / Саар"},"de-bw-nord":{"name":"Баден-Вюртемберг (Північ)","short":"BW Північ"},"de-bw-sued":{"name":"Шварцвальд і Боденське озеро","short":"Шварцвальд"},"de-bayern-nord":{"name":"Північна Баварія (Франконія)","short":"Франконія"},"nl-west-randstad":{"name":"Голландія, Утрехт і Зеландія","short":"Рандстад"},"nl-nord":{"name":"Фрисландія, Гронінген і Дренте","short":"Північ NL"},"be-wallonia":{"name":"Валлонія","short":"Валлонія"},"lu-all":{"name":"Люксембург","short":"Люксембург"},"at-west":{"name":"Тіроль, Зальцбург і Форарльберг","short":"Тіроль"},"at-ost-wien":{"name":"Відень, Нижня та Верхня Австрія","short":"Відень / Схід"},"at-sued":{"name":"Штирія та Каринтія","short":"Штирія"},"ch-west":{"name":"Берн, Базель і Захід Швейцарії","short":"Захід CH"},"ch-ost":{"name":"Цюрих, Люцерн, Схід і Тічино","short":"Схід CH"}}};
 
       function t(key, vars) {
@@ -2392,7 +2408,11 @@
       }
 
       function getL2Label(key) {
+        if (BUILTIN_EXTRA_L2[currentLang] && BUILTIN_EXTRA_L2[currentLang][key]) {
+          return BUILTIN_EXTRA_L2[currentLang][key];
+        }
         return (currentDict.l2 && currentDict.l2[key]) ||
+          (BUILTIN_EXTRA_L2.en && BUILTIN_EXTRA_L2.en[key]) ||
           (EN_FALLBACK.l2 && EN_FALLBACK.l2[key]) || key;
       }
 
@@ -2591,7 +2611,7 @@
       const regionBtnLabel = document.getElementById("regionBtnLabel");
       const btnProductsFilter = document.getElementById("btnProductsFilter");
       const productsBtnLabel = document.getElementById("productsBtnLabel");
-      const btn247Toggle = document.getElementById("btn247Toggle");
+      const btnRefreshTop = document.getElementById("btnRefreshTop");
       const btnMoreFilters = document.getElementById("btnMoreFilters");
       const moreFiltersBadge = document.getElementById("moreFiltersBadge");
 
@@ -3443,12 +3463,9 @@
           btnProductsFilter.classList.add("active");
         }
 
-        const is247On = activeHoursMode === "247";
-        btn247Toggle.classList.toggle("active-amber", is247On);
-
         let extraCount = 0;
         if (activeSellerType !== "all") extraCount++;
-        if (activeHoursMode === "open_now") extraCount++;
+        if (activeHoursMode !== "all") extraCount++;
         if (activePayments.size > 0) extraCount += activePayments.size;
         if (activeRadiusKm > 0) extraCount++;
 
@@ -3494,6 +3511,7 @@
           }
           if (activeRadiusKm > 0) summaryParts.push(t("banner_radius", { km: activeRadiusKm }));
           if (activeHoursMode === "open_now") summaryParts.push(t("banner_open_now"));
+          else if (activeHoursMode === "247") summaryParts.push(t("badge_247_short"));
           activeFilterSummary.textContent = summaryParts.join(" • ");
         }
 
@@ -4051,6 +4069,7 @@
         if (cats.indexOf("producer") !== -1) badges.push('<span class="mini-badge badge-craft">' + escapeHtml(t("badge_craft_full")) + "</span>");
         if (p.organic) badges.push('<span class="mini-badge badge-bio">' + escapeHtml(t("badge_bio_full")) + "</span>");
         if (p.own_production) badges.push('<span class="mini-badge badge-farm">' + escapeHtml(t("badge_own_prod")) + "</span>");
+        if (p.pick_your_own) badges.push('<span class="mini-badge badge-farm">' + escapeHtml(t("badge_pick_your_own")) + "</span>");
         if (p.self_service) badges.push('<span class="mini-badge badge-247">' + escapeHtml(t("badge_self_service")) + "</span>");
         if (p.preorder) badges.push('<span class="mini-badge badge-seasonal">' + escapeHtml(t("badge_preorder")) + "</span>");
         if (p.seasonal) badges.push('<span class="mini-badge badge-seasonal">' + escapeHtml(t("badge_seasonal")) + "</span>");
@@ -4067,10 +4086,17 @@
           }
         }
 
-        const l1Tags = (p.products_l1 || []).map(function (k) {
-          const lbl = (PRODUCT_L1_EMOJI[k] ? PRODUCT_L1_EMOJI[k] + " " : "") + getL1Label(k);
-          return '<span class="prod-tag" style="font-weight:700;">' + escapeHtml(lbl) + "</span>";
+        const allL2ForClean = p.products_l2 || [];
+        const coveredL1 = new Set();
+        filterDisplayL2(allL2ForClean, allL2ForClean).forEach(function (k2) {
+          if (L2_TO_L1[k2]) coveredL1.add(L2_TO_L1[k2]);
         });
+        const l1Tags = (p.products_l1 || [])
+          .filter(function (k1) { return !coveredL1.has(k1); })
+          .map(function (k) {
+            const lbl = (PRODUCT_L1_EMOJI[k] ? PRODUCT_L1_EMOJI[k] + " " : "") + getL1Label(k);
+            return '<span class="prod-tag" style="font-weight:700;">' + escapeHtml(lbl) + "</span>";
+          });
 
         const hasSplitProducts = Array.isArray(p.products_confirmed) || Array.isArray(p.products_inferred) || Array.isArray(p.products_from_site);
         let productsHtml = "";
@@ -4084,7 +4110,6 @@
           (p.products_l2 || []).forEach(function (k) {
             if (!confSet.has(k) && !rawInfSet.has(k) && siteList.indexOf(k) === -1) siteList.push(k);
           });
-          const allL2ForClean = p.products_l2 || [];
           const cleanSiteList = filterDisplayL2(siteList, allL2ForClean);
           const siteSet = new Set(siteList);
           const infList = filterDisplayL2(
@@ -4612,7 +4637,7 @@
       }
 
       const CITY_SUFFIX_RE = /(heim|stadt|dorf|berg|burg|bach|feld|hausen|kirchen|ingen|see|tal|brück|brueck|rode|werth|dam|wijk|veen|kerk|voort|bos|stadt|platz|markt)$/i;
-      const PRODUCT_STEM_RE = /^(яйц|молок|сыр|сир|масл|йогур|творо|морож|мяс|м'яс|свин|говяд|ялови|баран|птиц|птич|кури|курк|индей|інди|утк|качк|гус|дич|колба|ковба|ветчин|шинк|салям|сосис|гриль|шашл|мёд|мед|пасек|пасік|хлеб|хліб|выпеч|випіч|мук|борош|овощ|овоч|фрукт|карто|клубн|полун|спарж|ягод|яблок|яблук|груш|малин|голуб|лохин|череш|вишн|слив|тыкв|гарбуз|капуст|помид|томат|огур|огір|варен|джем|паст|макарон|пиво|вино|сидр|сок|сік|шнапс|ликер|лікёр|eggs?|milk|raw\s+milk|cheese|butter|yogurt|ice\s+cream|meat|pork|beef|poultry|chicken|venison|sausage|bbq|honey|bread|pastry|flour|jam|pasta|potato|asparagus|strawberr|berr|apple|vegetable|fruit|beer|wine|cider|juice|spirits|eier|milch|rohmilch|käse|kaese|butter|joghurt|quark|eis|fleisch|schwein|rind|geflügel|gefluegel|hähnchen|wildfleisch|wurst|bratwurst|schinken|salami|grill|honig|imker|brot|brötchen|kuchen|mehl|marmelade|nudeln|kartoffel|spargel|erdbeer|beeren|apfel|äpfel|birne|gemüse|obst|kürbis|bier|wein|schnaps|likör|saft|eieren|melk|kaas|boerenkaas|boter|kwark|boerenijs|vlees|varken|rund|kip|pluimvee|worst|honing|imkerij|brood|aardappel|asperge|aardbei|groente|appel|peren|sap|wijn|oeuf|œuf|lait|fromage|beurre|yaourt|glace|viande|porc|bœuf|boeuf|volaille|charcuterie|saucisse|miel|pain|pomme|fraise|asperge|légume|legume|bière|biere|cidre|jus)/i;
+      const PRODUCT_STEM_RE = /^(яйц|молок|сыр|сир|масл|йогур|творо|морож|мяс|м'яс|свин|говяд|ялови|баран|птиц|птич|кури|курк|индей|інди|утк|качк|гус|дич|колба|ковба|ветчин|шинк|салям|сосис|гриль|шашл|мёд|мед|пасек|пасік|хлеб|хліб|выпеч|випіч|мук|борош|овощ|овоч|зелен|трав|фрукт|карто|клубн|полун|спарж|ягод|яблок|яблук|груш|малин|голуб|лохин|череш|вишн|слив|тыкв|гарбуз|капуст|помид|томат|огур|огір|варен|джем|паст|макарон|пиво|вино|сидр|сок|сік|шнапс|ликер|лікёр|eggs?|milk|raw\s+milk|cheese|butter|yogurt|ice\s+cream|meat|pork|beef|poultry|chicken|venison|sausage|bbq|honey|bread|pastry|flour|jam|pasta|potato|asparagus|strawberr|berr|apple|vegetable|fruit|beer|wine|cider|juice|spirits|eier|milch|rohmilch|käse|kaese|butter|joghurt|quark|eis|fleisch|schwein|rind|geflügel|gefluegel|hähnchen|wildfleisch|wurst|bratwurst|schinken|salami|grill|honig|imker|brot|brötchen|kuchen|mehl|marmelade|nudeln|kartoffel|spargel|erdbeer|beeren|apfel|äpfel|birne|gemüse|kräuter|kraeuter|obst|kürbis|bier|wein|schnaps|likör|saft|eieren|melk|kaas|boerenkaas|boter|kwark|boerenijs|vlees|varken|rund|kip|pluimvee|worst|honing|imkerij|brood|aardappel|asperge|aardbei|groente|kruiden|appel|peren|sap|wijn|oeuf|œuf|lait|fromage|beurre|yaourt|glace|viande|porc|bœuf|boeuf|volaille|charcuterie|saucisse|miel|pain|pomme|fraise|asperge|légume|legume|herbes|bière|biere|cidre|jus)/i;
 
       function isProductSearchQuery(queryText) {
         const clean = String(queryText || "").trim().toLowerCase();
@@ -4818,9 +4843,8 @@
       btnProductsFilter.addEventListener("click", openProductsSheet);
       btnMoreFilters.addEventListener("click", openFiltersSheet);
 
-      btn247Toggle.addEventListener("click", function () {
-        activeHoursMode = (activeHoursMode === "247") ? "all" : "247";
-        applyFilters(false);
+      btnRefreshTop.addEventListener("click", function () {
+        loadAllPoints(true);
       });
 
       resetAllBtn.addEventListener("click", function () { resetAllFilters(true); });
@@ -5412,6 +5436,7 @@
           if (sp) sp.style.display = "block";
           loaderText.textContent = t("loading_data");
         } else {
+          if (btnRefreshTop) btnRefreshTop.classList.add("is-refreshing");
           showToast(t("toast_refreshing"));
         }
 
@@ -5479,6 +5504,9 @@
           })
           .catch(function (err) {
             showLoadError(err, isManualRefresh);
+          })
+          .finally(function () {
+            if (btnRefreshTop) btnRefreshTop.classList.remove("is-refreshing");
           });
       }
 

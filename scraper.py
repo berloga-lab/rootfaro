@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v2.9)
+RootFaro OSM Data Scraper & Quality Pipeline (v2.10)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -48,7 +48,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.9 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/2.10 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -125,46 +125,47 @@ DISUSED_PREFIXES = (
 # Product keyword mapping -> (L1, L2) (also imported by enricher.py)
 PRODUCT_RULES: list[tuple[list[str], str, str]] = [
     # Dairy & Eggs
-    (["rohmilch", "raw_milk", "raw milk", "rauwe melk", "milchtankstelle", "melktap"], "dairy_eggs", "raw_milk"),
-    (["milch", "milk", "melk", "milchautomat"], "dairy_eggs", "milk"),
-    (["eier", "egg", "eggs", "eieren", "eierautomat", "eierhütte", "eierhof"], "dairy_eggs", "eggs"),
-    (["käse", "kaese", "cheese", "kaas", "käserei", "kaasmakerij", "boerenkaas"], "dairy_eggs", "cheese"),
-    (["butter", "boter"], "dairy_eggs", "butter"),
-    (["joghurt", "yogurt", "yoghurt", "quark", "kwark", "kefir"], "dairy_eggs", "yogurt"),
-    (["bauernhofeis", "hofeis", "boerenijs", "ice_cream", "ice cream", "eisautomat", "ijsboerderij", "milcheis"], "dairy_eggs", "ice_cream"),
-    (["molkerei", "dairy", "zuivel", "milchprodukte"], "dairy_eggs", "dairy_general"),
+    (["rohmilch", "raw_milk", "raw milk", "rauwe melk", "lait cru", "milchtankstelle", "melktap"], "dairy_eggs", "raw_milk"),
+    (["milch", "milk", "melk", "lait", "laiterie", "milchautomat"], "dairy_eggs", "milk"),
+    (["eier", "egg", "eggs", "eieren", "oeuf", "oeufs", "œuf", "œufs", "eierautomat", "eierhütte", "eierhof"], "dairy_eggs", "eggs"),
+    (["käse", "kaese", "cheese", "kaas", "fromage", "fromages", "fromagerie", "käserei", "kaasmakerij", "boerenkaas"], "dairy_eggs", "cheese"),
+    (["butter", "boter", "beurre"], "dairy_eggs", "butter"),
+    (["joghurt", "yogurt", "yoghurt", "yaourt", "yaourts", "quark", "kwark", "kefir"], "dairy_eggs", "yogurt"),
+    (["bauernhofeis", "hofeis", "boerenijs", "ice_cream", "ice cream", "eisautomat", "ijsboerderij", "milcheis", "glace fermière", "glace artisanale", "crème glacée"], "dairy_eggs", "ice_cream"),
+    (["molkerei", "dairy", "zuivel", "milchprodukte", "produits laitiers"], "dairy_eggs", "dairy_general"),
     # Meat & Poultry
-    (["rindfleisch", "rind", "beef", "rundvlees", "angus", "galloway", "limousin", "highland"], "meat", "beef"),
-    (["schweinefleisch", "schwein", "pork", "varkensvlees"], "meat", "pork"),
-    (["geflügel", "gefluegel", "hähnchen", "hühner", "pute", "ente", "gans", "poultry", "kip", "pluimvee"], "meat", "poultry"),
-    (["wildfleisch", "wildbret", "hirsch", "reh", "wildschwein", "game", "venison"], "meat", "game"),
-    (["wurst", "würstchen", "schinken", "salami", "mettwurst", "bratwurst", "sausage", "sausages", "worst"], "meat", "sausages"),
+    (["rindfleisch", "rind", "beef", "rundvlees", "boeuf", "bœuf", "viande bovine", "angus", "galloway", "limousin", "highland"], "meat", "beef"),
+    (["schweinefleisch", "schwein", "pork", "varkensvlees", "porc", "viande de porc", "porc fermier"], "meat", "pork"),
+    (["geflügel", "gefluegel", "hähnchen", "hühner", "pute", "ente", "gans", "poultry", "kip", "pluimvee", "volaille", "volailles", "poulet", "poulets", "canard", "dinde", "oie"], "meat", "poultry"),
+    (["wildfleisch", "wildbret", "hirsch", "reh", "wildschwein", "game", "venison", "gibier", "chevreuil", "sanglier"], "meat", "game"),
+    (["wurst", "würstchen", "schinken", "salami", "mettwurst", "bratwurst", "sausage", "sausages", "worst", "charcuterie", "saucisse", "saucisses", "saucisson", "jambon"], "meat", "sausages"),
     (["grillfleisch", "grillgut", "grillautomat", "bbq", "steak"], "meat", "bbq_meat"),
-    (["fleisch", "meat", "vlees", "metzgerei", "fleischerei", "hofmetzgerei", "slagerij"], "meat", "meat_general"),
+    (["fleisch", "meat", "vlees", "viande", "viandes", "metzgerei", "fleischerei", "hofmetzgerei", "slagerij", "boucherie"], "meat", "meat_general"),
     # Produce
-    (["kartoffel", "kartoffeln", "potato", "potatoes", "aardappel", "aardappelen"], "produce", "potatoes"),
+    (["kartoffel", "kartoffeln", "potato", "potatoes", "aardappel", "aardappelen", "pommes de terre", "pomme de terre"], "produce", "potatoes"),
     (["spargel", "asparagus", "asperge", "asperges"], "produce", "asparagus"),
-    (["erdbeer", "erdbeeren", "strawberry", "strawberries", "aardbei", "aardbeien"], "produce", "strawberries"),
-    (["beeren", "blaubeer", "heidelbeer", "himbeer", "brombeer", "johannisbeer", "berries", "bessen", "frambozen"], "produce", "berries"),
-    (["apfel", "äpfel", "aepfel", "birne", "birnen", "apple", "apples", "appel", "appels", "peren", "streuobst"], "produce", "apples"),
-    (["gemüse", "gemuese", "vegetable", "vegetables", "groente", "groenten", "kürbis", "kuerbis", "pompoen", "kohl", "tomaten", "salat", "zwiebel"], "produce", "vegetables"),
-    (["obst", "fruit", "kirschen", "pflaumen", "zwetschgen", "kersen"], "produce", "fruit"),
+    (["erdbeer", "erdbeeren", "strawberry", "strawberries", "aardbei", "aardbeien", "fraise", "fraises"], "produce", "strawberries"),
+    (["beeren", "blaubeer", "heidelbeer", "himbeer", "brombeer", "johannisbeer", "berries", "bessen", "frambozen", "framboise", "framboises", "myrtille", "myrtilles", "groseille", "mûres", "petits fruits"], "produce", "berries"),
+    (["apfel", "äpfel", "aepfel", "birne", "birnen", "apple", "apples", "appel", "appels", "peren", "pomme", "pommes", "poire", "poires", "verger", "streuobst"], "produce", "apples"),
+    (["gemüse", "gemuese", "vegetable", "vegetables", "groente", "groenten", "légume", "légumes", "legume", "legumes", "maraîcher", "maraîchage", "kürbis", "kuerbis", "pompoen", "potiron", "courge", "kohl", "tomaten", "salat", "salade", "zwiebel"], "produce", "vegetables"),
+    (["kräuter", "kraeuter", "küchenkräuter", "gewürzkräuter", "kruiden", "keukenkruiden", "herbs", "fresh herbs", "herbes aromatiques", "fines herbes"], "produce", "herbs"),
+    (["obst", "fruit", "fruits", "kirschen", "pflaumen", "zwetschgen", "kersen", "cerises", "prunes"], "produce", "fruit"),
     # Bakery
-    (["brot", "brötchen", "bread", "brood", "hofbäckerei", "holzofenbrot", "bäckerei", "bakkerij", "bakery"], "bakery", "bread"),
-    (["kuchen", "torte", "gebäck", "pastry", "taart", "waffel"], "bakery", "pastry"),
-    (["mehl", "mühle", "muehle", "flour", "meel", "molen", "getreide"], "bakery", "flour"),
+    (["brot", "brötchen", "bread", "brood", "pain", "pains", "pain au levain", "hofbäckerei", "holzofenbrot", "bäckerei", "bakkerij", "bakery", "boulangerie"], "bakery", "bread"),
+    (["kuchen", "torte", "gebäck", "pastry", "taart", "waffel", "pâtisserie", "patisserie", "gâteau", "gâteaux", "tarte", "tartes", "gaufre", "gaufres"], "bakery", "pastry"),
+    (["mehl", "mühle", "muehle", "flour", "meel", "molen", "farine", "farines", "moulin", "getreide"], "bakery", "flour"),
     # Honey & Pantry
-    (["honig", "imker", "imkerei", "bienen", "honey", "honing", "beekeeper", "imkerij"], "honey_pantry", "honey"),
-    (["marmelade", "konfitüre", "fruchtaufstrich", "jam", "gelee"], "honey_pantry", "jam"),
-    (["rapsöl", "leinöl", "walnussöl", "ölmühle", "oelmuehle", "oil_mill", "speiseöl"], "honey_pantry", "oil"),
-    (["nudeln", "eiernudeln", "pasta"], "honey_pantry", "pasta"),
-    (["eingemachtes", "konserven", "senf", "essig", "chutney", "preserves", "eintopf"], "honey_pantry", "preserves"),
+    (["honig", "imker", "imkerei", "bienen", "honey", "honing", "miel", "beekeeper", "imkerij", "apiculteur", "apiculture", "rucher"], "honey_pantry", "honey"),
+    (["marmelade", "konfitüre", "fruchtaufstrich", "jam", "gelee", "gelée", "confiture", "confitures"], "honey_pantry", "jam"),
+    (["rapsöl", "leinöl", "walnussöl", "ölmühle", "oelmuehle", "oil_mill", "speiseöl", "huile de colza", "huile de noix", "huile d'olive", "huilerie"], "honey_pantry", "oil"),
+    (["nudeln", "eiernudeln", "pasta", "pâtes", "pates"], "honey_pantry", "pasta"),
+    (["eingemachtes", "konserven", "senf", "essig", "chutney", "preserves", "eintopf", "conserves", "bocaux", "moutarde", "vinaigre"], "honey_pantry", "preserves"),
     # Drinks
-    (["wein", "weingut", "winery", "wijngaard", "wijn", "vin", "sekt"], "drinks", "wine"),
-    (["bier", "brauerei", "brauhaus", "brauwerk", "brewery", "microbrewery", "brouwerij", "beer", "craftbeer"], "drinks", "beer"),
-    (["brennerei", "destillerie", "distillery", "schnaps", "likör", "likoer", "doppelkorn", "kornbrand", "kornbranntwein", "obstbrand", "gin", "whisky", "whiskey", "spirits", "stokerij"], "drinks", "spirits"),
-    (["cider", "apfelwein", "viez", "mosterei", "cidre"], "drinks", "cider"),
-    (["apfelsaft", "saft", "juice", "sap", "fruchtsaft"], "drinks", "juice"),
+    (["wein", "weingut", "winery", "wijngaard", "wijn", "vin", "vins", "vin rouge", "vin blanc", "vin rosé", "vignoble", "domaine viticole", "viticulteur", "sekt"], "drinks", "wine"),
+    (["bier", "brauerei", "brauhaus", "brauwerk", "brewery", "microbrewery", "brouwerij", "beer", "craftbeer", "bière", "bières", "biere", "bieres", "brasserie artisanale", "microbrasserie"], "drinks", "beer"),
+    (["brennerei", "destillerie", "distillery", "distillerie", "schnaps", "likör", "likoer", "liqueur", "liqueurs", "doppelkorn", "kornbrand", "kornbranntwein", "obstbrand", "eau-de-vie", "eau de vie", "genièvre", "peket", "gin", "whisky", "whiskey", "spirits", "stokerij"], "drinks", "spirits"),
+    (["cider", "apfelwein", "viez", "mosterei", "cidre", "cidrerie"], "drinks", "cider"),
+    (["apfelsaft", "saft", "juice", "sap", "fruchtsaft", "jus de pomme", "jus de fruits", "jus fermier"], "drinks", "juice"),
 ]
 
 L2_RU_SHORT = {
@@ -189,6 +190,7 @@ L2_RU_SHORT = {
     "berries": "Ягоды",
     "apples": "Яблоки",
     "vegetables": "Овощи",
+    "herbs": "Зелень и травы",
     "fruit": "Фрукты",
     "bread": "Хлеб",
     "pastry": "Выпечка",
@@ -211,6 +213,15 @@ EXPLICIT_247_RE = re.compile(
     re.I,
 )
 TEXT_247_RE = re.compile(r"24\s*/\s*7|rund um die uhr|24\s*stunden|24\s*uur", re.I)
+PICK_YOUR_OWN_RE = re.compile(
+    r"(?<![a-zäöüßéèêëàâîïôùûçœ])("
+    r"pluktuin|zelfpluk|zelf\s+plukken|"
+    r"selbstpflück\w*|selbstpflueck\w*|selbst\s+pflücken|"
+    r"pick[\s\-]+your[\s\-]+own|"
+    r"libre[\s\-]+cueillette|auto-?cueillette|cueillette\s+à\s+la\s+ferme"
+    r")(?![a-zäöüßéèêëàâîïôùûçœ])",
+    re.I,
+)
 
 
 def utc_now_iso() -> str:
@@ -570,6 +581,42 @@ def _token_matches_good_vending(token: str) -> bool:
     return False
 
 
+NON_FARM_OFFICE_VALUES = {
+    "company", "ngo", "association", "it", "consulting", "financial", "insurance",
+    "lawyer", "advertising", "estate_agent", "architect", "government", "foundation",
+    "research", "telecommunication", "employment_agency", "accountant", "tax_advisor",
+    "newspaper", "educational_institution", "travel_agent", "moving_company",
+}
+
+NON_FARM_CONFECTIONERY_RE = re.compile(
+    r"choco|pralin|gelat|ijssalon|eisdiele|glacier|confiserie|bonbon|koffiebar|coffee\s*shop",
+    re.I,
+)
+
+FARM_VENDING_CONTEXT_RE = re.compile(
+    r"milch|melk|eier|oeuf|œuf|kartoffel|aardappel|hof|boerderij|ijsboerderij|regiomat|bauern|"
+    r"fleisch|vlees|grill|honig|honing|miel|käse|kaas|fromage|spargel|erdbeer|apfel|gemüse|obst|"
+    r"rohmilch|brood|boer|farm|ferme|fermier|alpe|alm|kuh|koe|hoeve",
+    re.I,
+)
+
+
+def is_office_not_retail(tags: dict[str, str]) -> bool:
+    """Reject corporate/NGO offices that lack retail shop hours or produce tags."""
+    office = tags.get("office", "").strip().lower()
+    if not office:
+        return False
+    if tags.get("amenity", "").lower() == "vending_machine":
+        return False
+    if tags.get("farm_shop", "").lower() == "yes" or tags.get("direct_sale", "").lower() == "yes":
+        return False
+    has_hours = bool(tags.get("opening_hours", "").strip())
+    has_prod = bool(tags.get("produce", "").strip() or tags.get("product", "").strip())
+    if office in NON_FARM_OFFICE_VALUES and not has_hours and not has_prod:
+        return True
+    return False
+
+
 def is_valid_vending(tags: dict[str, str]) -> bool:
     if tags.get("amenity", "").lower() != "vending_machine":
         return True
@@ -584,10 +631,7 @@ def is_valid_vending(tags: dict[str, str]) -> bool:
     ]).lower()
 
     has_good = any(_token_matches_good_vending(t) for t in tokens)
-    has_farm_name = bool(re.search(
-        r"milch|melk|eier|kartoffel|hof|boerderij|regiomat|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer|apfel|gemüse|obst|rohmilch|brood|boer",
-        name_blob,
-    ))
+    has_farm_name = bool(FARM_VENDING_CONTEXT_RE.search(name_blob))
 
     if tokens and tokens.issubset(BAD_VENDING_TOKENS) and not has_farm_name:
         return False
@@ -595,8 +639,19 @@ def is_valid_vending(tags: dict[str, str]) -> bool:
     if tokens == {"drinks"} and not has_farm_name:
         return False
     if tokens in ({"food"}, {"food", "drinks"}, {"drinks", "food"}) and not has_farm_name:
-        if not re.search(r"hof|farm|boer|land|regiomat|metzg|fleisch|bauern|milch|eier|imker|bakker|brood", name_blob):
+        if not re.search(r"hof|farm|boer|land|regiomat|metzg|fleisch|bauern|milch|eier|imker|bakker|brood|ferme", name_blob):
             return False
+
+    # Pure ice-cream / confectionery vending machines (e.g. chocolate shops / ice cream parlors)
+    # require explicit farm context; otherwise reject as non-farm vending.
+    non_ice_good = any(
+        _token_matches_good_vending(t) and t not in ("ice_cream", "food")
+        for t in tokens
+    )
+    if "ice_cream" in tokens and not non_ice_good and not has_farm_name:
+        return False
+    if NON_FARM_CONFECTIONERY_RE.search(name_blob) and not has_farm_name and not non_ice_good:
+        return False
 
     return has_good or has_farm_name
 
@@ -636,12 +691,35 @@ _SAFE_KEYWORD_PATTERNS: dict[str, str] = {
 }
 
 # Short standalone words that must always be bounded on both sides
+_SAFE_KEYWORD_PATTERNS.update({
+    "pomme": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pomme(?![a-zäöüßéèêëàâîïôùûçœ])(?!\s+de\s+terre)",
+    "pommes": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pommes(?![a-zäöüßéèêëàâîïôùûçœ])(?!\s+de\s+terre)",
+    "poire": r"(?<![a-zäöüßéèêëàâîïôùûçœ])poires?(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "poires": r"(?<![a-zäöüßéèêëàâîïôùûçœ])poires(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "lait": r"(?<![a-zäöüßéèêëàâîïôùûçœ])lait(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "oeuf": r"(?<![a-zäöüßéèêëàâîïôùûçœ])oeufs?(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "oeufs": r"(?<![a-zäöüßéèêëàâîïôùûçœ])oeufs(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "œuf": r"(?<![a-zäöüßéèêëàâîïôùûçœ])œufs?(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "œufs": r"(?<![a-zäöüßéèêëàâîïôùûçœ])œufs(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "porc": r"(?<![a-zäöüßéèêëàâîïôùûçœ])porcs?(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "oie": r"(?<![a-zäöüßéèêëàâîïôùûçœ])oies?(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "pain": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pains?(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "pains": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pains(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "tarte": r"(?<![a-zäöüßéèêëàâîïôùûçœ])tartes?(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "miel": r"(?<![a-zäöüßéèêëàâîïôùûçœ])miels?(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "pates": r"(?<![a-zäöüßéèêëàâîïôùûçœ])p[aâ]tes(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "pâtes": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pâtes(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "vin": r"(?<![a-zäöüßéèêëàâîïôùûçœ])vins?(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "vins": r"(?<![a-zäöüßéèêëàâîïôùûçœ])vins(?![a-zäöüßéèêëàâîïôùûçœ])",
+})
+
 _STRICT_WORD_KEYWORDS = {
     "milk", "egg", "eggs", "cheese", "butter", "quark", "kwark", "kefir", "dairy",
     "beef", "pork", "angus", "kip", "reh", "hirsch", "game", "venison", "bbq", "meat",
-    "vlees", "apple", "apples", "appel", "appels", "peren", "fruit", "bread", "brood",
-    "flour", "honey", "honing", "jam", "wine", "vin", "gin", "whisky", "whiskey",
-    "spirits", "cider", "viez", "cidre", "juice", "sap",
+    "vlees", "apple", "apples", "appel", "appels", "peren", "fruit", "fruits", "bread", "brood",
+    "flour", "honey", "honing", "jam", "wine", "vin", "vins", "gin", "whisky", "whiskey",
+    "spirits", "cider", "viez", "cidre", "juice", "sap", "herbs", "kruiden", "beurre",
+    "dinde", "canard", "salade", "courge", "fraise", "fraises", "verger", "peket",
 }
 
 SPECIFIC_MEAT_L2 = {"beef", "pork", "poultry", "game", "sausages", "bbq_meat"}
@@ -658,7 +736,7 @@ def compile_product_rules() -> list[tuple[re.Pattern[str], str, str]]:
             if low in _SAFE_KEYWORD_PATTERNS:
                 parts.append(_SAFE_KEYWORD_PATTERNS[low])
             elif len(low) <= 4 or low in _STRICT_WORD_KEYWORDS:
-                parts.append(rf"(?<![a-zäöüß]){re.escape(low)}(?![a-zäöüß])")
+                parts.append(rf"(?<![a-zäöüßéèêëàâîïôùûçœ]){re.escape(low)}(?![a-zäöüßéèêëàâîïôùûçœ])")
             else:
                 parts.append(re.escape(low))
         compiled.append((re.compile("|".join(parts), re.I), l1, l2))
@@ -973,6 +1051,15 @@ def normalize_osm_element(
             "quarantine_reason": "retail_or_chain_stopword",
         }, "retail_or_chain_stopword"
 
+    if is_office_not_retail(tags):
+        return {
+            "id": point_id,
+            "name": tags.get("name") or point_id,
+            "region_id": region["id"],
+            "osm_url": osm_url,
+            "quarantine_reason": "office_not_retail",
+        }, "office_not_retail"
+
     if not is_valid_vending(tags):
         return {
             "id": point_id,
@@ -1110,6 +1197,12 @@ def normalize_osm_element(
         or has_produce
     )
 
+    pick_your_own = (
+        tags.get("pick_your_own", "").lower() in ("yes", "only")
+        or tags.get("self_harvest", "").lower() in ("yes", "only")
+        or bool(PICK_YOUR_OWN_RE.search(" ".join([tags.get("name", ""), tags.get("description", ""), tags.get("note", "")])))
+    )
+
     photos = []
     for img_key in ("image", "image:0"):
         purl = clean_photo_url(tags.get(img_key))
@@ -1174,6 +1267,7 @@ def normalize_osm_element(
         "seasonal": seasonal,
         "self_service": self_service,
         "own_production": own_production,
+        "pick_your_own": pick_your_own,
         "preorder": tags.get("reservation", "").lower() in ("yes", "required"),
         "takeaway_uncertain": takeaway_uncertain,
         "photos": photos,
@@ -1537,7 +1631,7 @@ def rebuild_global_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.9")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.10")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")
