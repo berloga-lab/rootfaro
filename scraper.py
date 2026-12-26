@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v2.7)
+RootFaro OSM Data Scraper & Quality Pipeline (v2.8)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -48,7 +48,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.7 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/2.8 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -1292,23 +1292,30 @@ def rebuild_global_outputs(
     quarantine_reasons_by_region: dict[str, Counter],
     excluded_counts_by_region: dict[str, int],
     partial_run: bool = False,
+    failed_regions: set[str] | None = None,
 ) -> int:
     updated_at = utc_now_iso()
+    failed_set = set(failed_regions or ())
     all_merged_points: list[dict[str, Any]] = []
     region_summaries: list[dict[str, Any]] = []
+    failed_without_data: list[dict[str, Any]] = []
 
     for r in all_regions:
         rid = r["id"]
+        is_failed = rid in failed_set
         merged_file = MERGED_DIR / f"{rid}.json"
         if not merged_file.exists():
+            if is_failed:
+                failed_without_data.append({"id": rid, "name": r["name"], "country": r["country"]})
             continue
         raw = json.loads(merged_file.read_text(encoding="utf-8"))
         pts = raw if isinstance(raw, list) else raw.get("points", [])
         all_merged_points.extend(pts)
 
         q_file = QUARANTINE_DIR / f"{rid}.json"
+        q_has_file = q_file.exists()
         q_count = 0
-        if q_file.exists():
+        if q_has_file:
             q_raw = json.loads(q_file.read_text(encoding="utf-8"))
             q_list = q_raw if isinstance(q_raw, list) else q_raw.get("items", [])
             q_count = len(q_list)
@@ -1318,7 +1325,7 @@ def rebuild_global_outputs(
         v247_cnt = sum(1 for p in pts if p.get("is_24_7"))
         vending_cnt = sum(1 for p in pts if p.get("is_vending") or "vending" in (p.get("categories") or []) or "vending_247" in (p.get("categories") or []))
 
-        region_summaries.append({
+        rs_entry: dict[str, Any] = {
             "id": rid,
             "name": r["name"],
             "country": r["country"],
@@ -1329,8 +1336,12 @@ def rebuild_global_outputs(
             "vending_247": v247_cnt,
             "vending_total": vending_cnt,
             "quarantine": q_count,
+            "quarantine_known": bool(q_has_file and not is_failed),
             "excluded": excluded_counts_by_region.get(rid, 0),
-        })
+        }
+        if is_failed:
+            rs_entry["stale"] = True
+        region_summaries.append(rs_entry)
 
     unique_all = dedupe_points(all_merged_points)
     unique_all.sort(key=lambda p: (p.get("country", ""), p.get("region_id", ""), p.get("name", "")))
@@ -1393,31 +1404,48 @@ def rebuild_global_outputs(
             "bbox": c_bbox,
         })
 
-    write_json(
-        INDEX_FILE,
-        {
-            "updated_at": updated_at,
-            "sharded": True,
-            "total_unique_points": len(unique_all),
-            "countries": country_summaries,
-            "regions": region_summaries,
-        },
-        compact=False,
-    )
+    index_payload: dict[str, Any] = {
+        "updated_at": updated_at,
+        "sharded": True,
+        "total_unique_points": len(unique_all),
+        "countries": country_summaries,
+        "regions": region_summaries,
+    }
+    if failed_set:
+        index_payload["failed_regions"] = sorted(failed_set)
+
+    write_json(INDEX_FILE, index_payload, compact=False)
 
     lines = [
         "# RootFaro Data Report",
         "",
         f"- **Обновлено (UTC):** `{updated_at}`",
         f"- **Всего уникальных точек в базе:** **{len(unique_all)}**",
+    ]
+    if failed_set:
+        lines.append(f"- **⚠️ Не обновились в этом прогоне (оставлены прежние данные, если были):** `{', '.join(sorted(failed_set))}`")
+    lines.extend([
         "",
         "| Регион | Страна | Активных | Фермы | Производства | Автоматы | Подтв. 24/7 | Карантин |",
         "| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |",
-    ]
+    ])
     for rs in region_summaries:
+        if rs.get("stale"):
+            reg_label = f"⚠️ {rs['name']} (`{rs['id']}`)"
+            q_cell = f"~{rs['quarantine']} (устар.)" if rs["quarantine"] > 0 else "н/д (сбой)"
+        elif not rs.get("quarantine_known", True):
+            reg_label = f"{rs['name']} (`{rs['id']}`)"
+            q_cell = "н/д"
+        else:
+            reg_label = f"{rs['name']} (`{rs['id']}`)"
+            q_cell = str(rs["quarantine"])
         lines.append(
-            f"| {rs['name']} (`{rs['id']}`) | {rs['country']} | **{rs['active']}** | "
-            f"{rs['farm_shop']} | {rs['producer']} | {rs['vending_total']} | {rs['vending_247']} | {rs['quarantine']} |"
+            f"| {reg_label} | {rs['country']} | **{rs['active']}** | "
+            f"{rs['farm_shop']} | {rs['producer']} | {rs['vending_total']} | {rs['vending_247']} | {q_cell} |"
+        )
+    for fr in failed_without_data:
+        lines.append(
+            f"| ⚠️ {fr['name']} (`{fr['id']}`) | {fr['country']} | **н/д** | — | — | — | — | н/д (сбой) |"
         )
 
     if quarantine_reasons_by_region:
@@ -1435,7 +1463,7 @@ def rebuild_global_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.7")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.8")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")
@@ -1558,7 +1586,7 @@ def main() -> None:
         return
 
     partial = bool(target_rid or (args.max_regions and args.max_regions > 0))
-    total_unique = rebuild_global_outputs(all_regions, quarantine_reasons_by_region, excluded_counts_by_region, partial_run=partial)
+    total_unique = rebuild_global_outputs(all_regions, quarantine_reasons_by_region, excluded_counts_by_region, partial_run=partial, failed_regions=set(failed))
     print(f"\nГотово! Всего уникальных точек: {total_unique}. Отчёт сохранён в REPORT.md", flush=True)
 
 

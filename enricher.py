@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.5)
+RootFaro Bot-Enricher (v1.6)
 - Visits farm/producer websites from data/all_points.json with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -42,7 +42,7 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.5 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.6 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 DEFAULT_TIMEOUT_SEC = 15
@@ -51,12 +51,15 @@ ORPHAN_PRUNE_DAYS = 90
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
-    "ok": 30 * 24,            # 30 days for healthy sites
-    "dead": 7 * 24,           # 7 days (escalates to 60 days after 3+ consecutive dead checks)
-    "ssl_error": 7 * 24,      # 7 days in case SSL certificate is renewed
-    "error": 12,              # 12 hours for transient timeouts / 5xx errors
-    "blocked_ssrf": 30 * 24,  # 30 days for unsafe/internal URLs
+    "ok": 30 * 24,               # 30 days for healthy sites
+    "social_redirect": 30 * 24,  # 30 days for live sites redirecting to social media (link stays visible)
+    "dead": 7 * 24,              # 7 days once confirmed dead (24h after 1st fail; 60d after 3+ fails)
+    "ssl_error": 7 * 24,         # 7 days once confirmed broken SSL (24h after 1st fail)
+    "error": 12,                 # 12 hours for transient timeouts / 5xx errors
+    "blocked_ssrf": 30 * 24,     # 30 days for truly unsafe/internal URLs
 }
+HIDE_LINK_FAIL_THRESHOLD = 2     # Hide dead/SSL links only after 2 consecutive failures
+FIRST_FAIL_RETRY_TTL_HOURS = 24  # Re-check 1st dead/SSL failure after 24h before hiding
 DEAD_BACKOFF_THRESHOLD = 3
 DEAD_BACKOFF_TTL_HOURS = 60 * 24
 
@@ -133,17 +136,52 @@ def _compile_product_rules() -> list[tuple[re.Pattern[str], str, str]]:
     return compiled
 
 
+# Context words right after "biologisch" that mean biodegradable/waste rather than organic food
+ORGANIC_EXCLUDE_AFTER_RE = re.compile(
+    r"^\s*[-/]?\s*(?:"
+    r"abbaubar\w*|abgebaut\w*|kompostierbar\w*|zersetz\w*|verpackung\w*|"
+    r"reinig\w*|kläranlage\w*|klaeranlage\w*|abfall\w*|müll\w*|"
+    r"afbreekba\w*|composteerba\w*|afval\w*|verpakking\w*|"
+    r"degradable|biodegradable"
+    r")(?![a-zäöüß])",
+    re.I,
+)
+
+
+def _compile_bounded_keywords(keywords: tuple[str, ...] | list[str]) -> re.Pattern[str]:
+    """Compile keywords with strict letter boundaries to prevent substring matches (e.g. skal in Skala, visa in Visagist)."""
+    parts = []
+    for kw in keywords:
+        low = kw.lower()
+        esc = re.escape(low)
+        if low == "biologisch":
+            parts.append(r"(?<![a-zäöüß])biologisch(?:e[nrs]?)?(?![a-zäöüß])")
+        elif low in ("ec-karte", "ec karte", "kreditkarte", "girocard"):
+            parts.append(rf"(?<![a-zäöüß]){esc}[ns]?(?![a-zäöüß])")
+        elif low == "kontaktlos":
+            parts.append(r"(?<![a-zäöüß])kontaktlos(?:e[nsr]?)?(?![a-zäöüß])")
+        elif low == "bio-zertifiziert":
+            parts.append(r"(?<![a-zäöüß])bio-zertifiziert(?:e[nrs]?)?(?![a-zäöüß])")
+        else:
+            parts.append(rf"(?<![a-zäöüß]){esc}(?![a-zäöüß])")
+    return re.compile("|".join(parts), re.I)
+
+
 COMPILED_PRODUCT_RULES = _compile_product_rules()
 COMPILED_PAYMENT_RULES = {
-    pay_key: re.compile("|".join(re.escape(kw) for kw in kws), re.I)
+    pay_key: _compile_bounded_keywords(kws)
     for pay_key, kws in PAYMENT_SITE_RULES.items()
 }
-COMPILED_ORGANIC_RE = re.compile("|".join(re.escape(kw) for kw in ORGANIC_KEYWORDS), re.I)
+COMPILED_ORGANIC_RE = _compile_bounded_keywords(ORGANIC_KEYWORDS)
 COMPILED_SELF_SERVICE_RE = re.compile("|".join(re.escape(kw) for kw in SELF_SERVICE_KEYWORDS), re.I)
 
 
 class SSRFBlockedError(Exception):
     """Raised when a URL or redirect target violates SSRF / redirect safety rules."""
+
+
+class SkipDomainRedirectError(Exception):
+    """Raised when a live website redirects to a skipped social/aggregator domain (link stays visible)."""
 
 
 def utc_now() -> datetime:
@@ -154,14 +192,39 @@ def utc_now_iso() -> str:
     return utc_now().strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _entry_fail_count(entry: dict[str, Any]) -> int:
+    fc = entry.get("fail_count")
+    if fc is not None:
+        return int(fc)
+    dc = entry.get("dead_count")
+    if dc is not None:
+        return int(dc)
+    if entry.get("status") in ("dead", "ssl_error"):
+        return 1
+    return 0
+
+
+def _is_legacy_social_redirect(entry: dict[str, Any]) -> bool:
+    return (
+        entry.get("status") == "blocked_ssrf"
+        and "перенаправление на пропускаемый домен" in str(entry.get("error") or "").lower()
+    )
+
+
 def is_cache_fresh(entry: dict[str, Any], now: datetime | None = None) -> bool:
     checked_at = entry.get("checked_at")
     if not checked_at:
         return False
+    if _is_legacy_social_redirect(entry):
+        return False
     status = str(entry.get("status") or "error")
     ttl_hours = CACHE_TTL_HOURS.get(status, 12)
-    if status == "dead" and int(entry.get("dead_count") or 0) >= DEAD_BACKOFF_THRESHOLD:
-        ttl_hours = DEAD_BACKOFF_TTL_HOURS
+    if status in ("dead", "ssl_error"):
+        fc = _entry_fail_count(entry)
+        if fc < HIDE_LINK_FAIL_THRESHOLD:
+            ttl_hours = FIRST_FAIL_RETRY_TTL_HOURS
+        elif status == "dead" and fc >= DEAD_BACKOFF_THRESHOLD:
+            ttl_hours = DEAD_BACKOFF_TTL_HOURS
     try:
         dt = datetime.strptime(checked_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         ref_now = now or utc_now()
@@ -262,7 +325,7 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         abs_url = urllib.parse.urljoin(req.full_url, newurl)
         if should_skip_url(abs_url):
-            raise SSRFBlockedError(f"Перенаправление на пропускаемый домен: {abs_url}")
+            raise SkipDomainRedirectError(abs_url)
         validate_public_url(abs_url, resolve_dns=True)
         return super().redirect_request(req, fp, code, msg, headers, abs_url)
 
@@ -539,13 +602,22 @@ def html_to_clean_text(raw_html: str) -> str:
     return cleaned
 
 
-def _has_affirmative_match(pattern: re.Pattern[str], blob: str) -> bool:
-    """Return True if pattern matches anywhere in blob without a negation cue in the same clause."""
+def _has_affirmative_match(
+    pattern: re.Pattern[str],
+    blob: str,
+    exclude_after_re: re.Pattern[str] | None = None,
+) -> bool:
+    """Return True if pattern matches without a negation cue before or excluded context right after."""
     for m in pattern.finditer(blob):
         before = blob[max(0, m.start() - 32): m.start()]
         before = re.split(r"[.!?\n;,]", before)[-1]
-        if not NEGATION_BEFORE_RE.search(before):
-            return True
+        if NEGATION_BEFORE_RE.search(before):
+            continue
+        if exclude_after_re is not None:
+            after = blob[m.end(): m.end() + 32]
+            if exclude_after_re.search(after):
+                continue
+        return True
     return False
 
 
@@ -566,7 +638,7 @@ def extract_from_text(text: str, raw_html: str = "") -> dict[str, Any]:
         if _has_affirmative_match(regex, blob):
             payments_found.append(pay_key)
 
-    organic = _has_affirmative_match(COMPILED_ORGANIC_RE, blob)
+    organic = _has_affirmative_match(COMPILED_ORGANIC_RE, blob, exclude_after_re=ORGANIC_EXCLUDE_AFTER_RE)
     self_service = bool(COMPILED_SELF_SERVICE_RE.search(blob))
     is_24_7 = bool(SITE_247_RE.search(blob))
     opening_hours = extract_hours_from_text(text, raw_html)
@@ -657,6 +729,13 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC) -> dict[
             if truncated:
                 result["truncated"] = True
             return result
+    except SkipDomainRedirectError as exc:
+        return {
+            "status": "social_redirect",
+            "redirect_to": str(exc),
+            "checked_at": utc_now_iso(),
+            "extracted": {},
+        }
     except SSRFBlockedError as exc:
         return {
             "status": "blocked_ssrf",
@@ -859,7 +938,7 @@ def save_json(path: Path, data: Any, compact: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.5")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.6")
     parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=8, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -919,7 +998,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.5: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.6: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (всего в кэше: {len(cache)}) ===",
         flush=True,
     )
@@ -928,6 +1007,7 @@ def main() -> None:
 
     checked_now = 0
     ok_now = 0
+    social_now = 0
     dead_now = 0
     ssl_now = 0
     blocked_now = 0
@@ -949,20 +1029,44 @@ def main() -> None:
                     }
 
                 prev_entry = cache.get(url) or {}
+                prev_ext = prev_entry.get("extracted") or {}
+                prev_fails = _entry_fail_count(prev_entry)
                 st = res.get("status")
-                if st == "dead":
+
+                if st == "ok":
+                    res["fail_count"] = 0
+                    res["dead_count"] = 0
+                    ok_now += 1
+                elif st == "social_redirect":
+                    res["fail_count"] = 0
+                    res["dead_count"] = 0
+                    if not res.get("extracted") and prev_ext:
+                        res["extracted"] = prev_ext
+                    social_now += 1
+                elif st == "dead":
+                    new_fails = prev_fails + 1
+                    res["fail_count"] = new_fails
                     res["dead_count"] = int(prev_entry.get("dead_count") or 0) + 1
+                    if new_fails < HIDE_LINK_FAIL_THRESHOLD and prev_ext:
+                        res["extracted"] = prev_ext
                     dead_now += 1
+                elif st == "ssl_error":
+                    new_fails = prev_fails + 1
+                    res["fail_count"] = new_fails
+                    res["dead_count"] = int(prev_entry.get("dead_count") or 0)
+                    if new_fails < HIDE_LINK_FAIL_THRESHOLD and prev_ext:
+                        res["extracted"] = prev_ext
+                    ssl_now += 1
+                elif st == "blocked_ssrf":
+                    res["fail_count"] = prev_fails + 1
+                    blocked_now += 1
                 else:
-                    if st == "ok":
-                        res["dead_count"] = 0
-                        ok_now += 1
-                    elif st == "ssl_error":
-                        ssl_now += 1
-                    elif st == "blocked_ssrf":
-                        blocked_now += 1
-                    else:
-                        error_now += 1
+                    # Transient timeout / 5xx error: keep previous extracted data & failure counters intact
+                    res["fail_count"] = prev_fails
+                    res["dead_count"] = int(prev_entry.get("dead_count") or 0)
+                    if not res.get("extracted") and prev_ext:
+                        res["extracted"] = prev_ext
+                    error_now += 1
 
                 cache[url] = res
                 checked_now += 1
@@ -971,7 +1075,7 @@ def main() -> None:
         if not args.dry_run:
             save_json(CACHE_FILE, cache, compact=True)
         print(
-            f"  Проверено сейчас: {checked_now} (живых: {ok_now}, не работают: {dead_now}, "
+            f"  Проверено сейчас: {checked_now} (живых: {ok_now}, соцсети: {social_now}, не работают: {dead_now}, "
             f"битый SSL: {ssl_now}, заблокировано SSRF: {blocked_now}, временные ошибки: {error_now}"
             + (f", очищено старых из кэша: {pruned}" if pruned else "")
             + ")",
@@ -982,6 +1086,7 @@ def main() -> None:
     newly_added_products = 0
     dead_site_points: list[dict[str, str]] = []
     ssl_site_points: list[dict[str, str]] = []
+    pending_recheck_points = 0
 
     for p in points:
         contacts = p.get("contacts") or {}
@@ -991,16 +1096,53 @@ def main() -> None:
         c = cache[url]
         st = c.get("status")
 
-        if st == "dead":
-            dead_site_points.append({"id": p["id"], "name": p["name"], "url": url})
-            contacts["website"] = None
-            p["contacts"] = contacts
+        # Keep links that redirect to social media (including legacy cache entries before v1.6)
+        if st == "social_redirect" or _is_legacy_social_redirect(c):
+            ext = c.get("extracted") or {}
+            if ext:
+                changed, added_cnt = apply_enrichment_to_point(p, ext)
+                newly_added_products += added_cnt
+                if changed:
+                    enriched_points_count += 1
             continue
-        if st in ("ssl_error", "blocked_ssrf"):
+
+        # True SSRF (internal IP / forbidden port / scheme): hide immediately
+        if st == "blocked_ssrf":
             ssl_site_points.append({"id": p["id"], "name": p["name"], "url": url})
             contacts["website"] = None
             p["contacts"] = contacts
             continue
+
+        # Dead / broken SSL: hide only after HIDE_LINK_FAIL_THRESHOLD consecutive failures
+        if st in ("dead", "ssl_error"):
+            fc = _entry_fail_count(c)
+            if fc >= HIDE_LINK_FAIL_THRESHOLD:
+                if st == "dead":
+                    dead_site_points.append({"id": p["id"], "name": p["name"], "url": url})
+                else:
+                    ssl_site_points.append({"id": p["id"], "name": p["name"], "url": url})
+                contacts["website"] = None
+                p["contacts"] = contacts
+                continue
+            pending_recheck_points += 1
+            ext = c.get("extracted") or {}
+            if ext:
+                changed, added_cnt = apply_enrichment_to_point(p, ext)
+                newly_added_products += added_cnt
+                if changed:
+                    enriched_points_count += 1
+            continue
+
+        # Transient error: preserve link AND apply previously cached extracted data if any
+        if st == "error":
+            ext = c.get("extracted") or {}
+            if ext:
+                changed, added_cnt = apply_enrichment_to_point(p, ext)
+                newly_added_products += added_cnt
+                if changed:
+                    enriched_points_count += 1
+            continue
+
         if st != "ok":
             continue
 
@@ -1051,6 +1193,7 @@ def main() -> None:
         "queue_remaining": remaining_queue,
         "checked_this_run": checked_now,
         "ok_this_run": ok_now,
+        "social_redirect_this_run": social_now,
         "dead_this_run": dead_now,
         "ssl_error_this_run": ssl_now,
         "blocked_ssrf_this_run": blocked_now,
@@ -1060,6 +1203,7 @@ def main() -> None:
         "added_product_tags": newly_added_products,
         "dead_sites_total": len(dead_site_points),
         "ssl_sites_total": len(ssl_site_points),
+        "pending_recheck_total": pending_recheck_points,
         "dead_sites_sample": dead_site_points[:20],
         "ssl_sites_sample": ssl_site_points[:20],
     }
@@ -1072,7 +1216,7 @@ def main() -> None:
     extra = [
         "",
         "## Бот-обогатитель сайтов",
-        f"- **Проверено сайтов за запуск:** {checked_now} из {total_queue} в очереди (живых: {ok_now}, мёртвых: {dead_now}, битый SSL: {ssl_now}, SSRF-блок: {blocked_now}, временные ошибки: {error_now})",
+        f"- **Проверено сайтов за запуск:** {checked_now} из {total_queue} в очереди (живых: {ok_now}, соцсети: {social_now}, мёртвых: {dead_now}, битый SSL: {ssl_now}, SSRF-блок: {blocked_now}, временные ошибки: {error_now})",
         f"- **Всего в кэше бота:** {len(cache)} сайтов",
         f"- **Дополнено карточек данными с сайтов:** **{enriched_points_count}** (+{newly_added_products} тегов продуктов)",
         f"- **Скрыто проблемных ссылок (мёртвых / битый SSL):** {len(dead_site_points)} / {len(ssl_site_points)}",

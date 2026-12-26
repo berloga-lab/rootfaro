@@ -4576,6 +4576,36 @@
         searchSuggestBox.classList.add("open");
       }
 
+      const CITY_SUFFIX_RE = /(heim|stadt|dorf|berg|burg|bach|feld|hausen|kirchen|ingen|see|tal|brück|brueck|rode|werth|dam|wijk|veen|kerk|voort|bos|stadt|platz|markt)$/i;
+      const PRODUCT_STEM_RE = /^(яйц|молок|сыр|сир|масл|йогур|творо|морож|мяс|м'яс|свин|говяд|ялови|баран|птиц|птич|кури|курк|индей|інди|утк|качк|гус|дич|колба|ковба|ветчин|шинк|салям|сосис|гриль|шашл|мёд|мед|пасек|пасік|хлеб|хліб|выпеч|випіч|мук|борош|овощ|овоч|фрукт|карто|клубн|полун|спарж|ягод|яблок|яблук|груш|малин|голуб|лохин|череш|вишн|слив|тыкв|гарбуз|капуст|помид|томат|огур|огір|варен|джем|паст|макарон|пиво|вино|сидр|сок|сік|шнапс|ликер|лікёр|eggs?|milk|raw\s+milk|cheese|butter|yogurt|ice\s+cream|meat|pork|beef|poultry|chicken|venison|sausage|bbq|honey|bread|pastry|flour|jam|pasta|potato|asparagus|strawberr|berr|apple|vegetable|fruit|beer|wine|cider|juice|spirits|eier|milch|rohmilch|käse|kaese|butter|joghurt|quark|eis|fleisch|schwein|rind|geflügel|gefluegel|hähnchen|wildfleisch|wurst|bratwurst|schinken|salami|grill|honig|imker|brot|brötchen|kuchen|mehl|marmelade|nudeln|kartoffel|spargel|erdbeer|beeren|apfel|äpfel|birne|gemüse|obst|kürbis|bier|wein|schnaps|likör|saft|eieren|melk|kaas|boerenkaas|boter|kwark|boerenijs|vlees|varken|rund|kip|pluimvee|worst|honing|imkerij|brood|aardappel|asperge|aardbei|groente|appel|peren|sap|wijn|oeuf|œuf|lait|fromage|beurre|yaourt|glace|viande|porc|bœuf|boeuf|volaille|charcuterie|saucisse|miel|pain|pomme|fraise|asperge|légume|legume|bière|biere|cidre|jus)/i;
+
+      function isProductSearchQuery(queryText) {
+        const clean = String(queryText || "").trim().toLowerCase();
+        if (clean.length < 2) return false;
+        // Never block European town names ending in common toponym suffixes (e.g. Weinheim, Bierstadt, Honigsee)
+        if (clean.indexOf(" ") === -1 && CITY_SUFFIX_RE.test(clean)) return false;
+        if (PRODUCT_STEM_RE.test(clean)) return true;
+
+        // Also check dynamically against all multilingual SEARCH_SYNONYMS & active language product labels
+        const words = clean.split(/\s+/).filter(Boolean);
+        if (words.length === 0) return false;
+        const firstWord = words[0];
+        if (firstWord.length < 3) return false;
+
+        const synKeys = Object.keys(SEARCH_SYNONYMS);
+        for (let i = 0; i < synKeys.length; i++) {
+          const toks = SEARCH_SYNONYMS[synKeys[i]].toLowerCase().split(/\s+/);
+          for (let j = 0; j < toks.length; j++) {
+            const tok = toks[j];
+            if (tok.length < 3) continue;
+            if (tok === firstWord || (firstWord.length >= 4 && tok.indexOf(firstWord) === 0)) {
+              return true;
+            }
+          }
+        }
+        return false;
+      }
+
       function fetchPhotonSuggestions(queryText, autoPickFirst) {
         const q = queryText.trim();
         if (q.length < 2) {
@@ -4583,8 +4613,7 @@
           closeSearchSuggestions();
           return;
         }
-        const productWords = /^(яйц|молок|сыр|сир|мяс|м'яс|мёд|мед|хлеб|хліб|овощ|овоч|фрукт|карто|клубн|полун|спарж|пиво|вино|сок|сік|eggs|milk|cheese|meat|honey|bread|potato|eier|milch|käse|fleisch|honig|brot|kartoffel|melk|kaas|vlees|honing|brood|aardappel|oeuf|œuf|lait|fromage|viande|miel|pain)/i;
-        if (productWords.test(q)) {
+        if (isProductSearchQuery(q)) {
           lastPhotonResults = [];
           closeSearchSuggestions();
           return;
