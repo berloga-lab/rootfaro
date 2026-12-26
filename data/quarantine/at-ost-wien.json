@@ -168,28 +168,6 @@
     "quarantine_reason": "disused_or_closed"
   },
   {
-    "id": "osm-node-1442769991",
-    "name": "osm-node-1442769991",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/1442769991",
-    "tags": {
-      "building": "yes",
-      "craft": "beekeeper"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-1506154089",
-    "name": "Imkerei Vidmar",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/1506154089",
-    "tags": {
-      "craft": "beekeeper",
-      "name": "Imkerei Vidmar"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
     "id": "osm-node-1666815336",
     "name": "Parzer & Reibenwein",
     "region_id": "at-ost-wien",
@@ -314,6 +292,13 @@
       "name": "Haselbräu"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-node-3107252474",
+    "name": "Brennstüberl Geistreich",
+    "region_id": "at-ost-wien",
+    "osm_url": "https://www.openstreetmap.org/node/3107252474",
+    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-3162403558",
@@ -449,30 +434,6 @@
       "addr:street": "Quergasse",
       "craft": "winery",
       "name": "Weingut Michael Opitz"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-4202392525",
-    "name": "osm-node-4202392525",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/4202392525",
-    "tags": {
-      "craft": "beekeeper",
-      "man_made": "beehive",
-      "note": "Bienenstöcke"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-4202392537",
-    "name": "osm-node-4202392537",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/4202392537",
-    "tags": {
-      "craft": "beekeeper",
-      "man_made": "beehive",
-      "note": "Bienenstöcke"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
@@ -618,17 +579,6 @@
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
-    "id": "osm-node-4628048582",
-    "name": "osm-node-4628048582",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/4628048582",
-    "tags": {
-      "craft": "beekeeper",
-      "note": "Bienenstöcke"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
     "id": "osm-node-4639585947",
     "name": "Einfalt Johann, Schnapsbrennerei",
     "region_id": "at-ost-wien",
@@ -652,39 +602,6 @@
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/4703457489",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-4709803733",
-    "name": "osm-node-4709803733",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/4709803733",
-    "tags": {
-      "craft": "beekeeper",
-      "note": "Bienenstöcke"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-4709803735",
-    "name": "osm-node-4709803735",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/4709803735",
-    "tags": {
-      "craft": "beekeeper",
-      "note": "Bienenstöcke"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-4710200312",
-    "name": "osm-node-4710200312",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/4710200312",
-    "tags": {
-      "craft": "beekeeper",
-      "description": "Bienenstöcke"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-4777379131",
@@ -722,13 +639,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-4883644488",
-    "name": "osm-node-4883644488",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/4883644488",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-4960352629",
     "name": "Winzer Krems eG",
     "region_id": "at-ost-wien",
@@ -748,38 +658,6 @@
       "addr:street": "Untere Hauptstraße",
       "craft": "winery",
       "name": "Habersack"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-5191855537",
-    "name": "osm-node-5191855537",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/5191855537",
-    "tags": {
-      "craft": "beekeeper"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-5265332737",
-    "name": "osm-node-5265332737",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/5265332737",
-    "tags": {
-      "craft": "beekeeper",
-      "note": "Bienenstöcke"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-5328941378",
-    "name": "osm-node-5328941378",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/5328941378",
-    "tags": {
-      "craft": "beekeeper",
-      "note": "Bienenstöcke"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
@@ -812,35 +690,6 @@
       "name": "Wein Preisberger"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-5392208486",
-    "name": "osm-node-5392208486",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/5392208486",
-    "tags": {
-      "craft": "beekeeper",
-      "description": "Bienenstöcke"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-5392208487",
-    "name": "osm-node-5392208487",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/5392208487",
-    "tags": {
-      "craft": "beekeeper",
-      "description": "Bienenstöcke"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-5569350990",
-    "name": "Фермерская лавка",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/5569350990",
-    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-5599657047",
@@ -881,24 +730,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-5715769188",
-    "name": "osm-node-5715769188",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/5715769188",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-5758334613",
-    "name": "osm-node-5758334613",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/5758334613",
-    "tags": {
-      "craft": "beekeeper",
-      "note": "Bienenstöcke"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
     "id": "osm-node-5759119106",
     "name": "Hofladen-Automat",
     "region_id": "at-ost-wien",
@@ -927,13 +758,6 @@
       "name": "Weingut Keringer massiv wine's"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-5870945090",
-    "name": "osm-node-5870945090",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/5870945090",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-5984899390",
@@ -980,13 +804,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-6484275769",
-    "name": "osm-node-6484275769",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/6484275769",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-6515821393",
     "name": "Фермерский автомат",
     "region_id": "at-ost-wien",
@@ -1008,17 +825,6 @@
     "tags": {
       "craft": "winery",
       "name": "Weinbau Holzer"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-6847944257",
-    "name": "osm-node-6847944257",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/6847944257",
-    "tags": {
-      "craft": "beekeeper",
-      "description": "Bienenstöcke"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
@@ -1049,24 +855,6 @@
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/6927810168",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-6960007079",
-    "name": "Автомат • Großarler Bergbahnen",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/6960007079",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-6966996460",
-    "name": "osm-node-6966996460",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/6966996460",
-    "tags": {
-      "craft": "beekeeper",
-      "note": "Bienenstöcke"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-7002863848",
@@ -1158,18 +946,6 @@
       "check_date": "2025-11-24",
       "craft": "winery",
       "name": "Erich & Birgit Pittnauer"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-7432199736",
-    "name": "Imkerei Scheucher",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/7432199736",
-    "tags": {
-      "craft": "beekeeper",
-      "name": "Imkerei Scheucher",
-      "note": "auch Honig-Verkauf"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
@@ -1357,59 +1133,10 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-8250159472",
-    "name": "osm-node-8250159472",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/8250159472",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-8254804386",
     "name": "Fischspezialitäten Verkauf",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/8254804386",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-8264199980",
-    "name": "Schlagbauer Edelbrände",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/8264199980",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-8264732620",
-    "name": "Eiermann Bauernspezialitäten",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/8264732620",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-8268127736",
-    "name": "Bauernhof 'Laschet'",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/8268127736",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-8270471857",
-    "name": "Bauernhof 'Heil'",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/8270471857",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-8270471858",
-    "name": "Bauernhof 'Grasser'",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/8270471858",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-8270471859",
-    "name": "Bauernhof 'Buchegger'",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/8270471859",
     "quarantine_reason": "empty_card_no_data"
   },
   {
@@ -1485,25 +1212,11 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-8400993121",
-    "name": "Фермерский автомат",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/8400993121",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-node-8516035226",
     "name": "Фермерский автомат",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/8516035226",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-8587675479",
-    "name": "osm-node-8587675479",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/8587675479",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-8595274730",
@@ -1567,13 +1280,6 @@
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
-    "id": "osm-node-8972567802",
-    "name": "Фермерская лавка",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/8972567802",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-node-9020383702",
     "name": "Rundum G'sund Osliper Regionalladen",
     "region_id": "at-ost-wien",
@@ -1625,24 +1331,10 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-9071286549",
-    "name": "osm-node-9071286549",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/9071286549",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-9081693004",
     "name": "BistroBox",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/9081693004",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-9103102898",
-    "name": "osm-node-9103102898",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/9103102898",
     "quarantine_reason": "non_farm_vending"
   },
   {
@@ -1764,20 +1456,6 @@
       "name": "Honig aus Ennsdorf"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-9544802718",
-    "name": "osm-node-9544802718",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/9544802718",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-9573894958",
-    "name": "osm-node-9573894958",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/9573894958",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-9611014943",
@@ -1949,24 +1627,10 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-9952949982",
-    "name": "osm-node-9952949982",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/9952949982",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-9985945439",
     "name": "osm-node-9985945439",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/9985945439",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-10013812118",
-    "name": "osm-node-10013812118",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/10013812118",
     "quarantine_reason": "non_farm_vending"
   },
   {
@@ -2073,13 +1737,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-10591747356",
-    "name": "osm-node-10591747356",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/10591747356",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-10665560899",
     "name": "osm-node-10665560899",
     "region_id": "at-ost-wien",
@@ -2167,13 +1824,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-10996665904",
-    "name": "Bio-Hofladen WOLKE7",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/10996665904",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-node-11006247003",
     "name": "Blumen zum Selberpflücken",
     "region_id": "at-ost-wien",
@@ -2209,13 +1859,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-11089360660",
-    "name": "osm-node-11089360660",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/11089360660",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-11091107345",
     "name": "Simones Tag & Nachtkastl",
     "region_id": "at-ost-wien",
@@ -2242,13 +1885,6 @@
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/11123731162",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-11197578000",
-    "name": "osm-node-11197578000",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/11197578000",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-11222877168",
@@ -2379,19 +2015,6 @@
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
-    "id": "osm-node-11533306120",
-    "name": "osm-node-11533306120",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/11533306120",
-    "tags": {
-      "addr:city": "Ramsau am Dachstein",
-      "addr:postcode": "8972",
-      "addr:street": "Ramsau",
-      "craft": "beekeeper"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
     "id": "osm-node-11669267946",
     "name": "osm-node-11669267946",
     "region_id": "at-ost-wien",
@@ -2455,13 +2078,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-11847345613",
-    "name": "osm-node-11847345613",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/11847345613",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-11898724643",
     "name": "Genusslädchen",
     "region_id": "at-ost-wien",
@@ -2483,39 +2099,11 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-11935682166",
-    "name": "osm-node-11935682166",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/11935682166",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-11946164584",
-    "name": "osm-node-11946164584",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/11946164584",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-11978085561",
-    "name": "osm-node-11978085561",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/11978085561",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-12000596470",
     "name": "Фермерский автомат",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/12000596470",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-12012187314",
-    "name": "osm-node-12012187314",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/12012187314",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-12033716381",
@@ -2552,31 +2140,10 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-12068433020",
-    "name": "osm-node-12068433020",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/12068433020",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-12077468314",
-    "name": "osm-node-12077468314",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/12077468314",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-12091957520",
     "name": "osm-node-12091957520",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/12091957520",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-12109744022",
-    "name": "osm-node-12109744022",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/12109744022",
     "quarantine_reason": "non_farm_vending"
   },
   {
@@ -2608,13 +2175,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-12168457708",
-    "name": "osm-node-12168457708",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/12168457708",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-12218936528",
     "name": "osm-node-12218936528",
     "region_id": "at-ost-wien",
@@ -2626,20 +2186,6 @@
       "shop": "wine"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-12231652685",
-    "name": "osm-node-12231652685",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/12231652685",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-12231764018",
-    "name": "osm-node-12231764018",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/12231764018",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-12290366464",
@@ -2655,20 +2201,6 @@
       "name": "Weingut Gilg"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-12305014606",
-    "name": "osm-node-12305014606",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/12305014606",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-12314306390",
-    "name": "osm-node-12314306390",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/12314306390",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-12337035872",
@@ -2691,13 +2223,6 @@
       "name": "Weingut Blaues Haus"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-12364577109",
-    "name": "Фермерский автомат",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/12364577109",
-    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-12384346684",
@@ -2783,23 +2308,6 @@
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/12385944841",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-12441795555",
-    "name": "Brennerei König",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/12441795555",
-    "tags": {
-      "addr:city": "Markt Allhau",
-      "addr:housenumber": "28",
-      "addr:postcode": "7411",
-      "addr:street": "Gemeindestraße",
-      "craft": "distillery",
-      "name": "Brennerei König",
-      "operator": "Binder Helene",
-      "product": "spirits"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-12473686400",
@@ -2935,31 +2443,10 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-13022977334",
-    "name": "osm-node-13022977334",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13022977334",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-13023724857",
     "name": "osm-node-13023724857",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/13023724857",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-13039323538",
-    "name": "Фермерский автомат",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13039323538",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-13059626401",
-    "name": "osm-node-13059626401",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13059626401",
     "quarantine_reason": "non_farm_vending"
   },
   {
@@ -2982,13 +2469,6 @@
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/13072033582",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-13075750690",
-    "name": "osm-node-13075750690",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13075750690",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-13115717615",
@@ -3068,13 +2548,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-13336018206",
-    "name": "osm-node-13336018206",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13336018206",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-13337811714",
     "name": "osm-node-13337811714",
     "region_id": "at-ost-wien",
@@ -3145,13 +2618,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-13385863986",
-    "name": "osm-node-13385863986",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13385863986",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-13387631394",
     "name": "Gelati Eis Box",
     "region_id": "at-ost-wien",
@@ -3164,13 +2630,6 @@
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/13408915415",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-13450880181",
-    "name": "osm-node-13450880181",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13450880181",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-13510834408",
@@ -3205,34 +2664,6 @@
     "name": "osm-node-13633432882",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/13633432882",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-13639218918",
-    "name": "osm-node-13639218918",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13639218918",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-13639218919",
-    "name": "osm-node-13639218919",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13639218919",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-13639218920",
-    "name": "osm-node-13639218920",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13639218920",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-13639218921",
-    "name": "osm-node-13639218921",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13639218921",
     "quarantine_reason": "non_farm_vending"
   },
   {
@@ -3293,13 +2724,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-13727172214",
-    "name": "osm-node-13727172214",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13727172214",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-13732174962",
     "name": "osm-node-13732174962",
     "region_id": "at-ost-wien",
@@ -3351,20 +2775,6 @@
     "name": "osm-node-13827358902",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/13827358902",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-13881779748",
-    "name": "osm-node-13881779748",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13881779748",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-13881779749",
-    "name": "osm-node-13881779749",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13881779749",
     "quarantine_reason": "non_farm_vending"
   },
   {
@@ -3422,13 +2832,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-13939284982",
-    "name": "Фермерский автомат",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13939284982",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-node-13943061127",
     "name": "Bettina's Honig",
     "region_id": "at-ost-wien",
@@ -3449,17 +2852,6 @@
       "addr:street": "Moorgasse",
       "craft": "beekeeper",
       "name": "Bio Imkerei Boigenzahn"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-13965513511",
-    "name": "Weingut Wanger",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/13965513511",
-    "tags": {
-      "craft": "winery",
-      "name": "Weingut Wanger"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
@@ -3542,13 +2934,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-14052185801",
-    "name": "Lebensmittelautomat",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14052185801",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-14053475301",
     "name": "Lebensmittelautomat",
     "region_id": "at-ost-wien",
@@ -3556,39 +2941,11 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-14063733402",
-    "name": "osm-node-14063733402",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14063733402",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-14063734001",
-    "name": "osm-node-14063734001",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14063734001",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-14064001379",
     "name": "Fuchsteich Alpakas Alpakawanderungen, Hofladen",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/14064001379",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-14066252901",
-    "name": "osm-node-14066252901",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14066252901",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-14068841006",
-    "name": "osm-node-14068841006",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14068841006",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-14078302760",
@@ -3644,13 +3001,6 @@
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
-    "id": "osm-node-14134521401",
-    "name": "osm-node-14134521401",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14134521401",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-14135628715",
     "name": "Gut Buchenhof, Familie Wurzer",
     "region_id": "at-ost-wien",
@@ -3658,38 +3008,10 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-14137707020",
-    "name": "Фермерский автомат",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14137707020",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-node-14156221669",
     "name": "Фермерская лавка",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/14156221669",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-14160230515",
-    "name": "Фермерская лавка",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14160230515",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-14175902409",
-    "name": "osm-node-14175902409",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14175902409",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-14177562418",
-    "name": "Bio Hof Weißensteiner",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14177562418",
     "quarantine_reason": "empty_card_no_data"
   },
   {
@@ -3735,43 +3057,11 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-14270487763",
-    "name": "Erhard Hofbauer",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14270487763",
-    "tags": {
-      "craft": "beekeeper",
-      "name": "Erhard Hofbauer"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
     "id": "osm-node-14291181201",
     "name": "Фермерская лавка",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/14291181201",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-14297269607",
-    "name": "osm-node-14297269607",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14297269607",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-14297269801",
-    "name": "osm-node-14297269801",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14297269801",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-14297269804",
-    "name": "osm-node-14297269804",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14297269804",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-14318432102",
@@ -3783,13 +3073,6 @@
       "name": "Winzerhof Wiesinger"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-14319524721",
-    "name": "osm-node-14319524721",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14319524721",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-14324711112",
@@ -3849,46 +3132,11 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-14363101801",
-    "name": "osm-node-14363101801",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14363101801",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-14371617135",
     "name": "Фермерская лавка",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/14371617135",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-14376592101",
-    "name": "osm-node-14376592101",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14376592101",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-14376613501",
-    "name": "osm-node-14376613501",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14376613501",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-14376621001",
-    "name": "osm-node-14376621001",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14376621001",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-14376624301",
-    "name": "osm-node-14376624301",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14376624301",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-14378113662",
@@ -3909,20 +3157,6 @@
     "name": "Hofladen Aistleitner",
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/node/14399140253",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-14457996301",
-    "name": "osm-node-14457996301",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14457996301",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-14466080401",
-    "name": "Lienlbauers Hofladen",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/node/14466080401",
     "quarantine_reason": "empty_card_no_data"
   },
   {
@@ -3947,22 +3181,6 @@
       "craft": "beekeeper"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-68697421",
-    "name": "Brauhaus Augustinerbräu",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/68697421",
-    "tags": {
-      "building": "brewery",
-      "craft": "brewery",
-      "man_made": "works",
-      "name": "Brauhaus Augustinerbräu",
-      "name:zh": "啤酒屋",
-      "wikidata": "Q1306270",
-      "wikipedia": "de:Augustiner Bräu Kloster Mülln"
-    },
-    "quarantine_reason": "hospitality_no_contacts_or_takeaway"
   },
   {
     "id": "osm-way-82143884",
@@ -4112,32 +3330,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-121898652",
-    "name": "Brau Union Brauerei Schladming",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/121898652",
-    "tags": {
-      "addr:city": "Schladming",
-      "addr:country": "AT",
-      "addr:housenumber": "163",
-      "addr:postcode": "8970",
-      "addr:street": "Hammerfeldweg",
-      "at_bev:addr_date": "2016-10-02",
-      "check_date": "2025-08-28",
-      "craft": "brewery",
-      "landuse": "industrial",
-      "name": "Brau Union Brauerei Schladming"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-130544028",
-    "name": "Käseverkauf",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/130544028",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-way-136175829",
     "name": "osm-way-136175829",
     "region_id": "at-ost-wien",
@@ -4196,20 +3388,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-156403211",
-    "name": "Brau Union Brauerei Kaltenhausen",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/156403211",
-    "tags": {
-      "craft": "brewery",
-      "landuse": "industrial",
-      "name": "Brau Union Brauerei Kaltenhausen",
-      "wikidata": "Q1622961",
-      "wikipedia": "de:Hofbräu Kaltenhausen"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
     "id": "osm-way-160416051",
     "name": "Winzerhof Gsellmann",
     "region_id": "at-ost-wien",
@@ -4237,24 +3415,6 @@
       "check_date": "2024-05-01",
       "craft": "winery",
       "name": "Sektkellerei KATTUS"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-185696348",
-    "name": "Imkerei Erich Landner",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/185696348",
-    "tags": {
-      "addr:city": "Leoben",
-      "addr:country": "AT",
-      "addr:housenumber": "4",
-      "addr:postcode": "8700",
-      "addr:street": "Am Sturz",
-      "addr:suburb": "Judendorf",
-      "building": "yes",
-      "craft": "beekeeper",
-      "name": "Imkerei Erich Landner"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
@@ -4305,19 +3465,6 @@
       "craft": "winery",
       "landuse": "industrial",
       "name": "Winzerkeller Andau"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-231000702",
-    "name": "Trumer Privatbrauerei",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/231000702",
-    "tags": {
-      "craft": "brewery",
-      "landuse": "industrial",
-      "name": "Trumer Privatbrauerei",
-      "wikidata": "Q2456363"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
@@ -4384,24 +3531,6 @@
     "region_id": "at-ost-wien",
     "osm_url": "https://www.openstreetmap.org/way/279715738",
     "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-302221140",
-    "name": "Gusswerk",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/302221140",
-    "tags": {
-      "addr:city": "Hof bei Salzburg",
-      "addr:country": "AT",
-      "addr:housenumber": "3",
-      "addr:postcode": "5322",
-      "addr:street": "Römerstraße",
-      "building": "industrial",
-      "craft": "brewery",
-      "name": "Gusswerk",
-      "operator": "DI REINHOLD BARTA"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-302537452",
@@ -4579,20 +3708,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-367422791",
-    "name": "Imkerei und Imkereibedarf",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/367422791",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-384679422",
-    "name": "Pinzgau Bräu",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/384679422",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-394421544",
     "name": "Kellertrift",
     "region_id": "at-ost-wien",
@@ -4619,23 +3734,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-400631877",
-    "name": "Imkerei Franz Schuller",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/400631877",
-    "tags": {
-      "addr:city": "Pöllau",
-      "addr:country": "AT",
-      "addr:housenumber": "28",
-      "addr:place": "Hinteregg",
-      "addr:postcode": "8225",
-      "building": "yes",
-      "craft": "beekeeper",
-      "name": "Imkerei Franz Schuller"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
     "id": "osm-way-400874679",
     "name": "Bienenweide",
     "region_id": "at-ost-wien",
@@ -4646,37 +3744,6 @@
       "name": "Bienenweide"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-401794710",
-    "name": "PieberBiene",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/401794710",
-    "tags": {
-      "building": "yes",
-      "craft": "beekeeper",
-      "name": "PieberBiene"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-403836304",
-    "name": "Buschenschank Allmer",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/403836304",
-    "tags": {
-      "addr:city": "Pöllauberg",
-      "addr:country": "AT",
-      "addr:housenumber": "154",
-      "addr:place": "Oberneuberg",
-      "addr:postcode": "8225",
-      "amenity": "restaurant",
-      "building": "yes",
-      "craft": "winery",
-      "cuisine": "heuriger",
-      "name": "Buschenschank Allmer"
-    },
-    "quarantine_reason": "hospitality_no_contacts_or_takeaway"
   },
   {
     "id": "osm-way-411102884",
@@ -4929,30 +3996,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-481746245",
-    "name": "osm-way-481746245",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/481746245",
-    "tags": {
-      "building": "yes",
-      "craft": "beekeeper",
-      "note": "Gebäude mit Bienenstöcke"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-484879177",
-    "name": "osm-way-484879177",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/484879177",
-    "tags": {
-      "building": "yes",
-      "craft": "beekeeper",
-      "description": "Bienenhütte"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
     "id": "osm-way-494594110",
     "name": "osm-way-494594110",
     "region_id": "at-ost-wien",
@@ -4985,17 +4028,6 @@
       "check_date": "2026-03-29",
       "craft": "winery",
       "name": "Weingut WERNER ACHS"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-521872917",
-    "name": "osm-way-521872917",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/521872917",
-    "tags": {
-      "building": "yes",
-      "craft": "beekeeper"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
@@ -5221,13 +4253,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-688744748",
-    "name": "Фермерская лавка",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/688744748",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-way-695818227",
     "name": "Paradies-Hof",
     "region_id": "at-ost-wien",
@@ -5421,20 +4446,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-way-1482240510",
-    "name": "Boku FoodCoop",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/1482240510",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-way-1499287630",
-    "name": "Eisl Ei & Allerlei",
-    "region_id": "at-ost-wien",
-    "osm_url": "https://www.openstreetmap.org/way/1499287630",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-way-1587611984",
     "name": "osm-way-1587611984",
     "region_id": "at-ost-wien",
@@ -5444,5 +4455,12 @@
       "craft": "brewery"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-way-1482240510",
+    "name": "Boku FoodCoop",
+    "region_id": "at-ost-wien",
+    "osm_url": "https://www.openstreetmap.org/way/1482240510",
+    "quarantine_reason": "empty_card_no_data"
   }
 ]

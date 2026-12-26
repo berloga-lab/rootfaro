@@ -139,140 +139,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7523970881"
   },
   {
-    "id": "osm-node-10899339894",
-    "name": "Фермерский автомат • Яйца, Сыр",
-    "name_is_fallback": true,
-    "lat": 51.209287,
-    "lon": 5.787878,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs",
-      "cheese"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "cheese"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Su 07:30-21:00",
-      "raw": "Mo-Su 07:30-21:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Brandvenstraat 5",
-      "postcode": "6011SH",
-      "city": "Ell",
-      "formatted": "Brandvenstraat 5, 6011SH Ell"
-    },
-    "contacts": {
-      "website": "https://www.geitenkaaseneieren.nl",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10899339894"
-  },
-  {
-    "id": "osm-node-2929710681",
-    "name": "Fruitbedrijf Heijnen",
-    "name_is_fallback": false,
-    "lat": 51.260929,
-    "lon": 5.90031,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-17:30; Sa 09:00-16:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-17:30; Sa 09:00-16:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Roligt 7",
-      "postcode": "6088NG",
-      "city": "Roggel",
-      "formatted": "Roligt 7, 6088NG Roggel"
-    },
-    "contacts": {
-      "website": "https://www.fruitbedrijfheijnen.nl",
-      "phone": "+31 475 493 661"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2929710681"
-  },
-  {
     "id": "osm-node-2993009681",
     "name": "Tuinbouwbedrijf De Haas",
     "name_is_fallback": false,
@@ -657,6 +523,72 @@
     "osm_url": "https://www.openstreetmap.org/node/2764373179"
   },
   {
+    "id": "osm-node-2820686203",
+    "name": "Wijndomein De Boe",
+    "name_is_fallback": false,
+    "lat": 51.472305,
+    "lon": 3.565365,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Sa 10:00-12:00,13:00-17:00",
+      "self_service": null,
+      "raw": "Sa 10:00-12:00,13:00-17:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Jacoba van Beierenweg 2",
+      "postcode": "4371RK",
+      "city": "Koudekerke",
+      "formatted": "Jacoba van Beierenweg 2, 4371RK Koudekerke"
+    },
+    "contacts": {
+      "website": "https://www.wijndomeindeboe.nl",
+      "phone": "+31 118 236 090"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2820686203"
+  },
+  {
     "id": "osm-node-2821193225",
     "name": "Museumbrouwerij De Roos",
     "name_is_fallback": false,
@@ -853,68 +785,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9804274040"
-  },
-  {
-    "id": "osm-node-9510809238",
-    "name": "Appeltje - Eitje",
-    "name_is_fallback": false,
-    "lat": 51.830693,
-    "lon": 5.84542,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-21:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": "Groenestraat 261",
-      "postcode": null,
-      "city": "Nijmegen",
-      "formatted": "Groenestraat 261, Nijmegen"
-    },
-    "contacts": {
-      "website": "https://appeltje-eitje-automaten.nl/",
-      "phone": "+31 6 57 45 03 03"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9510809238"
   },
   {
     "id": "osm-node-9542983558",
@@ -1219,6 +1089,126 @@
     "osm_url": "https://www.openstreetmap.org/node/2796937698"
   },
   {
+    "id": "osm-node-2806859835",
+    "name": "De Zoete Kers",
+    "name_is_fallback": false,
+    "lat": 51.713896,
+    "lon": 3.777679,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Sa 09:00-17:30",
+      "self_service": null,
+      "raw": "Mo-Sa 09:00-17:30"
+    },
+    "payments": [],
+    "address": {
+      "street": "Wellandweg 1",
+      "postcode": "4326SL",
+      "city": "Noordwelle",
+      "formatted": "Wellandweg 1, 4326SL Noordwelle"
+    },
+    "contacts": {
+      "website": "https://www.dezoetekers.nl/index.php/35",
+      "phone": "+31 6 83247410"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2806859835"
+  },
+  {
+    "id": "osm-node-2820688447",
+    "name": "Bioduin",
+    "name_is_fallback": false,
+    "lat": 51.497707,
+    "lon": 3.576015,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "We 13:00-19:00; Th-Fr 09:00-16:00; Sa 09:00- 15:00",
+      "self_service": null,
+      "raw": "We 13:00-19:00; Th-Fr 09:00-16:00; Sa 09:00- 15:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Perduinsweg 3",
+      "postcode": "4371SC",
+      "city": "Koudekerke",
+      "formatted": "Perduinsweg 3, 4371SC Koudekerke"
+    },
+    "contacts": {
+      "website": "https://bioduin.nl/",
+      "phone": "+31 118 627 562"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2820688447"
+  },
+  {
     "id": "osm-node-2829615646",
     "name": "Landwinkel Hoeve Melsen",
     "name_is_fallback": false,
@@ -1279,186 +1269,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2829615646"
   },
   {
-    "id": "osm-node-3006306277",
-    "name": "Boerderij 'De Bosrand'",
-    "name_is_fallback": false,
-    "lat": 51.678541,
-    "lon": 5.64336,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 09:00-12:00, 13:00-18:00; Su,PH off",
-      "self_service": null,
-      "raw": "Mo-Sa 09:00-12:00, 13:00-18:00; Su,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Bosdreef 5A",
-      "postcode": "5406XB",
-      "city": "Uden",
-      "formatted": "Bosdreef 5A, 5406XB Uden"
-    },
-    "contacts": {
-      "website": "http://debosranduden.nl",
-      "phone": "+31 413 331 310"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3006306277"
-  },
-  {
-    "id": "osm-node-5175137469",
-    "name": "Biologische Tuinderij De Waog",
-    "name_is_fallback": false,
-    "lat": 51.273434,
-    "lon": 6.006247,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 17:00-20:00; Sa 09:00-16:00",
-      "self_service": null,
-      "raw": "Fr 17:00-20:00; Sa 09:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Dijk 2",
-      "postcode": "6086AM",
-      "city": "Neer",
-      "formatted": "Dijk 2, 6086AM Neer"
-    },
-    "contacts": {
-      "website": "https://dewaog.nl",
-      "phone": "+31 77 462 9009"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5175137469"
-  },
-  {
-    "id": "osm-node-9571476873",
-    "name": "Flavours of the Farm",
-    "name_is_fallback": false,
-    "lat": 51.252166,
-    "lon": 5.86437,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th-Fr 10:00-18:00; Sa 10:00-17:00",
-      "self_service": null,
-      "raw": "Th-Fr 10:00-18:00; Sa 10:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Bosscherkampweg 20a",
-      "postcode": "6093NH",
-      "city": "Heythuysen",
-      "formatted": "Bosscherkampweg 20a, 6093NH Heythuysen"
-    },
-    "contacts": {
-      "website": "https://www.kalkoen.nl",
-      "phone": "+31 495 700217"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9571476873"
-  },
-  {
     "id": "osm-node-9663618263",
     "name": "Phood Farm",
     "name_is_fallback": false,
@@ -1517,66 +1327,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9663618263"
-  },
-  {
-    "id": "osm-node-12101104330",
-    "name": "Verslokaal Leivere",
-    "name_is_fallback": false,
-    "lat": 51.249837,
-    "lon": 5.845185,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo 12:00-17:30; Tu-Fr 09:30-17:30; Sa 09:30-16:00",
-      "self_service": null,
-      "raw": "Mo 12:00-17:30; Tu-Fr 09:30-17:30; Sa 09:30-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorpstraat 9",
-      "postcode": "6091NJ",
-      "city": "Leveroy",
-      "formatted": "Dorpstraat 9, 6091NJ Leveroy"
-    },
-    "contacts": {
-      "website": "https://www.verslokaalleivere.nl",
-      "phone": "+31 6 47769433"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12101104330"
   },
   {
     "id": "osm-node-12228210159",
@@ -1699,66 +1449,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13742384715"
   },
   {
-    "id": "osm-way-56973446",
-    "name": "Landwinkel De Diervoort",
-    "name_is_fallback": false,
-    "lat": 51.79482,
-    "lon": 5.799831,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo,Su off; Tu-Sa 10:00-17:00",
-      "self_service": null,
-      "raw": "Mo,Su off; Tu-Sa 10:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Staddijk 17",
-      "postcode": "6603LM",
-      "city": null,
-      "formatted": "Staddijk 17, 6603LM"
-    },
-    "contacts": {
-      "website": "https://diervoort.nl",
-      "phone": "+31 24 344 2417"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/56973446"
-  },
-  {
     "id": "osm-node-2739140957",
     "name": "Bij Snoek (Melkveehouderij, IJsboerderij en Landwinkel)",
     "name_is_fallback": false,
@@ -1825,11 +1515,11 @@
     "osm_url": "https://www.openstreetmap.org/node/2739140957"
   },
   {
-    "id": "osm-node-2828037036",
-    "name": "Streekproduct Limburg",
+    "id": "osm-node-2825100000",
+    "name": "Hoogelandse Boerenzuivel",
     "name_is_fallback": false,
-    "lat": 51.259263,
-    "lon": 5.825997,
+    "lat": 51.507424,
+    "lon": 3.564347,
     "region_id": "nl-brabant",
     "country": "NL",
     "categories": [
@@ -1839,169 +1529,29 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "dairy_eggs",
-      "produce"
+      "dairy_eggs"
     ],
     "products_l2": [
-      "dairy_general",
-      "vegetables",
-      "fruit"
+      "dairy_general"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "dairy_general",
-      "vegetables",
-      "fruit"
+      "dairy_general"
     ],
     "hours": {
-      "shop": "Th 09:30-17:00; Fr,Sa 09:00-17:00",
+      "shop": "Mo,Tu 09:00-12:00,12:45-17:00; Th-Sa 09:00-12:00,13:00-17:00",
       "self_service": null,
-      "raw": "Th 09:30-17:00; Fr,Sa 09:00-17:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Leveroysedijk 10",
-      "postcode": "6091NV",
-      "city": "Leveroy",
-      "formatted": "Leveroysedijk 10, 6091NV Leveroy"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Groente en fruit, streekproducten, zuivel, kant-en-klaar",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2828037036"
-  },
-  {
-    "id": "osm-node-2840757135",
-    "name": "Brouwtoren",
-    "name_is_fallback": false,
-    "lat": 51.841529,
-    "lon": 5.86965,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th 18:00-00:00; Fr-Sa 14:00-00:00; Su 14:00-20:00",
-      "self_service": null,
-      "raw": "Th 18:00-00:00; Fr-Sa 14:00-00:00; Su 14:00-20:00"
+      "raw": "Mo,Tu 09:00-12:00,12:45-17:00; Th-Sa 09:00-12:00,13:00-17:00"
     },
     "payments": [],
     "address": {
-      "street": "Waldeck Pyrmontsingel 12",
-      "postcode": "6521BC",
-      "city": "Nijmegen",
-      "formatted": "Waldeck Pyrmontsingel 12, 6521BC Nijmegen"
+      "street": "Hogelandseweg 4",
+      "postcode": "4364SB",
+      "city": "Grijpskerke",
+      "formatted": "Hogelandseweg 4, 4364SB Grijpskerke"
     },
     "contacts": {
-      "website": "https://www.brouwtoren.nl",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Brouwerij en proeflokaal",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": true,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2840757135"
-  },
-  {
-    "id": "osm-node-2929706299",
-    "name": "Kraom Beer",
-    "name_is_fallback": false,
-    "lat": 51.257798,
-    "lon": 5.87901,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr-Su",
-      "self_service": null,
-      "raw": "Fr-Su"
-    },
-    "payments": [],
-    "address": {
-      "street": "Mennesweg 12",
-      "postcode": "6093NJ",
-      "city": "Heythuysen",
-      "formatted": "Mennesweg 12, 6093NJ Heythuysen"
-    },
-    "contacts": {
-      "website": "https://kraom.beer",
+      "website": "https://www.hoogelandseboerenzuivel.nl/",
       "phone": null
     },
     "amenities": {
@@ -2015,20 +1565,20 @@
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
-    "own_production": true,
+    "own_production": false,
     "pick_your_own": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 100,
+      "score": 85,
       "has_address": true,
       "has_hours": true,
       "has_contact": true,
-      "has_confirmed_products": true
+      "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2929706299"
+    "osm_url": "https://www.openstreetmap.org/node/2825100000"
   },
   {
     "id": "osm-node-2929829516",
@@ -2166,72 +1716,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4373321382"
   },
   {
-    "id": "osm-node-9804274038",
-    "name": "Aspergehof Huijbers",
-    "name_is_fallback": false,
-    "lat": 51.444453,
-    "lon": 5.636998,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "asparagus"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "asparagus"
-    ],
-    "hours": {
-      "shop": "Mo-Sa 08:30-18:00, Su 10:00-17:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:30-18:00, Su 10:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Bekelaar 20",
-      "postcode": "5731PG",
-      "city": "Mierlo",
-      "formatted": "Bekelaar 20, 5731PG Mierlo"
-    },
-    "contacts": {
-      "website": "https://www.aspergehofhuijbers.nl",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9804274038"
-  },
-  {
     "id": "osm-node-3647868592",
     "name": "Imkerij Stad en Streek",
     "name_is_fallback": false,
@@ -2297,145 +1781,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3647868592"
-  },
-  {
-    "id": "osm-node-13813701042",
-    "name": "Автомат • Tuinbedrijf Bonten",
-    "name_is_fallback": true,
-    "lat": 51.23636,
-    "lon": 5.887382,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes",
-      "asparagus",
-      "strawberries"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "potatoes",
-      "asparagus",
-      "strawberries"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Su 08:00-20:00",
-      "raw": "Mo-Su 08:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Koelenstraat 2",
-      "postcode": "6095PB",
-      "city": "Baexem",
-      "formatted": "Koelenstraat 2, 6095PB Baexem"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13813701042"
-  },
-  {
-    "id": "osm-node-13942286331",
-    "name": "Landwinkel Klein Amerika",
-    "name_is_fallback": false,
-    "lat": 51.760215,
-    "lon": 5.923928,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "asparagus"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "asparagus"
-    ],
-    "hours": {
-      "shop": "Th-Fr 09:00-12:30,13:00-17:30; Sa 09:00-17:30",
-      "self_service": null,
-      "raw": "Th-Fr 09:00-12:30,13:00-17:30; Sa 09:00-17:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://beijergroesbeek.nl/landwinkel/",
-      "phone": "+31 24 3975839"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Tijdens het aspergeseizoen dagelijks geopend van 7:00 tot 19:00.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13942286331"
   },
   {
     "id": "osm-node-13728279457",
@@ -2580,6 +1925,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2739149752"
+  },
+  {
+    "id": "osm-node-2770906267",
+    "name": "Bierbrouwerij Vermeersen",
+    "name_is_fallback": false,
+    "lat": 51.275852,
+    "lon": 4.048799,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Absdaalseweg 2",
+      "postcode": "4561GG",
+      "city": "Hulst",
+      "formatted": "Absdaalseweg 2, 4561GG Hulst"
+    },
+    "contacts": {
+      "website": "https://vermeersen.com",
+      "phone": "+31 114 310 660"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2770906267"
   },
   {
     "id": "osm-node-2780601943",
@@ -2834,6 +2245,66 @@
     "osm_url": "https://www.openstreetmap.org/node/2796498132"
   },
   {
+    "id": "osm-node-2799283294",
+    "name": "Ter Nisse",
+    "name_is_fallback": false,
+    "lat": 51.453034,
+    "lon": 3.857072,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Th 13:00-17:00; Fr 10:00-12:15,12:45-17:00; Sa 09:00-16:00",
+      "self_service": null,
+      "raw": "Mo-Th 13:00-17:00; Fr 10:00-12:15,12:45-17:00; Sa 09:00-16:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Zuidweg 8",
+      "postcode": "4443AB",
+      "city": "Nisse",
+      "formatted": "Zuidweg 8, 4443AB Nisse"
+    },
+    "contacts": {
+      "website": "https://www.ternisse.nl",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Kaasboerderij",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2799283294"
+  },
+  {
     "id": "osm-node-2821195547",
     "name": "Grutje",
     "name_is_fallback": false,
@@ -2892,6 +2363,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2821195547"
+  },
+  {
+    "id": "osm-node-2825099691",
+    "name": "Imkerij Poppendamme",
+    "name_is_fallback": false,
+    "lat": 51.520846,
+    "lon": 3.557256,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "craft": "beekeeper",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "products_confirmed": [
+      "honey"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Poppendamseweg 3",
+      "postcode": "4364SL",
+      "city": "Grijpskerke",
+      "formatted": "Poppendamseweg 3, 4364SL Grijpskerke"
+    },
+    "contacts": {
+      "website": "http://imkerijpoppendamme.nl",
+      "phone": "+31 118 616 966"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": true,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2825099691"
   },
   {
     "id": "osm-node-2839127367",
@@ -2955,38 +2492,44 @@
     "osm_url": "https://www.openstreetmap.org/node/2839127367"
   },
   {
-    "id": "osm-node-2901804647",
-    "name": "Brandevoortse Hoeve",
+    "id": "osm-node-2905821301",
+    "name": "Slot Oostende",
     "name_is_fallback": false,
-    "lat": 51.466847,
-    "lon": 5.613011,
+    "lat": 51.503401,
+    "lon": 3.889386,
     "region_id": "nl-brabant",
     "country": "NL",
     "categories": [
-      "farm_shop"
+      "producer"
     ],
-    "craft": null,
+    "craft": "brewery",
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
     "products_inferred": [],
     "hours": {
-      "shop": "Tu-Su 09:00-18:00",
+      "shop": null,
       "self_service": null,
-      "raw": "Tu-Su 09:00-18:00"
+      "raw": null
     },
     "payments": [],
     "address": {
-      "street": "Medevoort 23",
-      "postcode": "5707DD",
-      "city": "Helmond",
-      "formatted": "Medevoort 23, 5707DD Helmond"
+      "street": "Singelstraat 5",
+      "postcode": "4461HZ",
+      "city": "Goes",
+      "formatted": "Singelstraat 5, 4461HZ Goes"
     },
     "contacts": {
-      "website": "https://www.debrandevoortsehoeve.nl",
-      "phone": null
+      "website": "https://www.slotoostende.nl",
+      "phone": "+31 6 14562981"
     },
     "amenities": {
       "tasting": false,
@@ -2994,12 +2537,12 @@
       "parking": false,
       "workshops": false
     },
-    "notes": null,
+    "notes": "Slot Oostende is een historische plek, misschien wel de vroegst bebouwde plek van Goes. De geschiedenis is een nieuw leven ingeblazen in de vorm van een bierbrouwerij, restaurant, hotel, cafe en (bier)winkel.",
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
-    "own_production": false,
+    "own_production": true,
     "pick_your_own": false,
     "preorder": false,
     "takeaway_uncertain": false,
@@ -3007,19 +2550,19 @@
     "data_quality": {
       "score": 75,
       "has_address": true,
-      "has_hours": true,
+      "has_hours": false,
       "has_contact": true,
-      "has_confirmed_products": false
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2901804647"
+    "osm_url": "https://www.openstreetmap.org/node/2905821301"
   },
   {
-    "id": "osm-node-5790569162",
-    "name": "De Herder-Inn",
+    "id": "osm-node-2921109745",
+    "name": "Landwinkel Weststrate",
     "name_is_fallback": false,
-    "lat": 51.679395,
-    "lon": 5.773251,
+    "lat": 51.510245,
+    "lon": 3.601259,
     "region_id": "nl-brabant",
     "country": "NL",
     "categories": [
@@ -3033,19 +2576,19 @@
     "products_confirmed": [],
     "products_inferred": [],
     "hours": {
-      "shop": "Fr-Su 11:00-17:00",
+      "shop": "Tu-Fr 09:00-17:30; Sa 09:00-16:00",
       "self_service": null,
-      "raw": "Fr-Su 11:00-17:00"
+      "raw": "Tu-Fr 09:00-17:30; Sa 09:00-16:00"
     },
     "payments": [],
     "address": {
-      "street": "Nieuwenhofweg 5",
-      "postcode": "5451GG",
-      "city": "Mill",
-      "formatted": "Nieuwenhofweg 5, 5451GG Mill"
+      "street": "Sandberglaan 12A",
+      "postcode": "4333SB",
+      "city": "Middelburg",
+      "formatted": "Sandberglaan 12A, 4333SB Middelburg"
     },
     "contacts": {
-      "website": "https://www.groepsaccommodatiedenieuwenhof.nl/herderinn.html",
+      "website": "https://landwinkelweststrate.nl/",
       "phone": null
     },
     "amenities": {
@@ -3072,7 +2615,7 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5790569162"
+    "osm_url": "https://www.openstreetmap.org/node/2921109745"
   },
   {
     "id": "osm-node-8513119053",
@@ -3273,66 +2816,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11378560873"
   },
   {
-    "id": "osm-node-11834572486",
-    "name": "Appelboer Jurrius",
-    "name_is_fallback": false,
-    "lat": 51.464115,
-    "lon": 5.658387,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu 13:00-17:30; Sa 08:30-16:30",
-      "self_service": null,
-      "raw": "Tu 13:00-17:30; Sa 08:30-16:30"
-    },
-    "payments": [],
-    "address": {
-      "street": "Goorsebaan 16",
-      "postcode": "5706LG",
-      "city": "Helmond",
-      "formatted": "Goorsebaan 16, 5706LG Helmond"
-    },
-    "contacts": {
-      "website": "https://appelboer.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11834572486"
-  },
-  {
     "id": "osm-node-14014482150",
     "name": "Sprankenhof",
     "name_is_fallback": false,
@@ -3393,38 +2876,44 @@
     "osm_url": "https://www.openstreetmap.org/node/14014482150"
   },
   {
-    "id": "osm-way-289441233",
-    "name": "Tuinbedrijf Bonten",
+    "id": "osm-way-47343077",
+    "name": "De Dochter van de Korenaar",
     "name_is_fallback": false,
-    "lat": 51.236306,
-    "lon": 5.887363,
+    "lat": 51.446678,
+    "lon": 4.941225,
     "region_id": "nl-brabant",
     "country": "NL",
     "categories": [
-      "farm_shop"
+      "producer"
     ],
-    "craft": null,
+    "craft": "brewery",
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
     "products_inferred": [],
     "hours": {
-      "shop": "Mo-Th 16:00-17:00; Fr 10:00-11:30,16:00-17:00; Sa 09:00-12:00; Su 10:00-12:00",
+      "shop": null,
       "self_service": null,
-      "raw": "Mo-Th 16:00-17:00; Fr 10:00-11:30,16:00-17:00; Sa 09:00-12:00; Su 10:00-12:00"
+      "raw": null
     },
     "payments": [],
     "address": {
-      "street": "Koelenstraat 2",
-      "postcode": "6095PB",
-      "city": "Baexem",
-      "formatted": "Koelenstraat 2, 6095PB Baexem"
+      "street": "Oordeelstraat 3B",
+      "postcode": "2387",
+      "city": "Baarle-Hertog",
+      "formatted": "Oordeelstraat 3B, 2387 Baarle-Hertog"
     },
     "contacts": {
-      "website": "http://www.tuinbouwbedrijf-bonten.nl/",
-      "phone": null
+      "website": "https://www.dedochtervandekorenaar.be/nl/",
+      "phone": "+32 14 69 98 00"
     },
     "amenities": {
       "tasting": false,
@@ -3437,7 +2926,7 @@
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
-    "own_production": false,
+    "own_production": true,
     "pick_your_own": false,
     "preorder": false,
     "takeaway_uncertain": false,
@@ -3445,12 +2934,12 @@
     "data_quality": {
       "score": 75,
       "has_address": true,
-      "has_hours": true,
+      "has_hours": false,
       "has_contact": true,
-      "has_confirmed_products": false
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/289441233"
+    "osm_url": "https://www.openstreetmap.org/way/47343077"
   },
   {
     "id": "osm-node-12140567971",
@@ -3513,11 +3002,11 @@
     "osm_url": "https://www.openstreetmap.org/node/12140567971"
   },
   {
-    "id": "osm-node-2753033777",
-    "name": "Stevens Fruit",
-    "name_is_fallback": false,
-    "lat": 51.63281,
-    "lon": 5.968036,
+    "id": "osm-node-14490410712",
+    "name": "Фермерская лавка",
+    "name_is_fallback": true,
+    "lat": 51.549556,
+    "lon": 3.50036,
     "region_id": "nl-brabant",
     "country": "NL",
     "categories": [
@@ -3526,31 +3015,28 @@
     "craft": null,
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
+    "products_l1": [],
+    "products_l2": [],
     "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
+    "products_inferred": [],
     "hours": {
-      "shop": "Sa 09:00-15:00",
+      "shop": "Mo,Tu,Th,Fr 08:00-17:30; Sa 08:00-17:00; May-Sep We 08:00-12:30",
       "self_service": null,
-      "raw": "Sa 09:00-15:00"
+      "raw": "Mo,Tu,Th,Fr 08:00-17:30; Sa 08:00-17:00; May-Sep We 08:00-12:30"
     },
-    "payments": [],
+    "payments": [
+      "cash",
+      "card"
+    ],
     "address": {
-      "street": "Grotestraat 91a",
-      "postcode": "5836AD",
-      "city": "Sambeek",
-      "formatted": "Grotestraat 91a, 5836AD Sambeek"
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
     },
     "contacts": {
-      "website": null,
-      "phone": "+31 6 57 54 87 90"
+      "website": "http://www.zuivelhoeveaagtekerke.nl/",
+      "phone": null
     },
     "amenities": {
       "tasting": false,
@@ -3559,9 +3045,9 @@
       "workshops": false
     },
     "notes": null,
-    "organic": false,
+    "organic": true,
     "gmo_free": false,
-    "seasonal": false,
+    "seasonal": true,
     "self_service": false,
     "own_production": false,
     "pick_your_own": false,
@@ -3569,54 +3055,54 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 85,
-      "has_address": true,
+      "score": 50,
+      "has_address": false,
       "has_hours": true,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2753033777"
+    "osm_url": "https://www.openstreetmap.org/node/14490410712"
   },
   {
-    "id": "osm-way-1552588863",
-    "name": "Melktap de Hugtenhoeve",
+    "id": "osm-node-470859802",
+    "name": "Herberg",
     "name_is_fallback": false,
-    "lat": 51.321242,
-    "lon": 5.666537,
+    "lat": 51.298187,
+    "lon": 5.487788,
     "region_id": "nl-brabant",
     "country": "NL",
     "categories": [
-      "farm_shop"
+      "producer"
     ],
-    "craft": null,
+    "craft": "brewery",
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "dairy_eggs"
+      "drinks"
     ],
     "products_l2": [
-      "raw_milk"
+      "beer"
     ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "raw_milk"
+    "products_confirmed": [
+      "beer"
     ],
+    "products_inferred": [],
     "hours": {
-      "shop": "Mo-Su 07:00-22:00",
+      "shop": "Tu-Th 10:00-20:00; Fr,Sa 10:00-22:00; Su 10:00-20:00",
       "self_service": null,
-      "raw": "Mo-Su 07:00-22:00"
+      "raw": "Tu-Th 10:00-20:00; Fr,Sa 10:00-22:00; Su 10:00-20:00"
     },
     "payments": [],
     "address": {
-      "street": "Hugten 24",
-      "postcode": "6026RG",
-      "city": "Maarheeze",
-      "formatted": "Hugten 24, 6026RG Maarheeze"
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
     },
     "contacts": {
-      "website": null,
-      "phone": "+31 6 12133332"
+      "website": "https://achelsekluis.be",
+      "phone": null
     },
     "amenities": {
       "tasting": false,
@@ -3629,20 +3115,20 @@
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
-    "own_production": false,
+    "own_production": true,
     "pick_your_own": false,
     "preorder": false,
-    "takeaway_uncertain": false,
+    "takeaway_uncertain": true,
     "photos": [],
     "data_quality": {
-      "score": 85,
-      "has_address": true,
+      "score": 75,
+      "has_address": false,
       "has_hours": true,
       "has_contact": true,
-      "has_confirmed_products": false
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1552588863"
+    "osm_url": "https://www.openstreetmap.org/node/470859802"
   },
   {
     "id": "osm-node-2758972045",
@@ -3705,126 +3191,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2758972045"
   },
   {
-    "id": "osm-node-2827876106",
-    "name": "Boerderijwinkel Linders",
-    "name_is_fallback": false,
-    "lat": 51.292289,
-    "lon": 5.741586,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Strateris 32",
-      "postcode": "6031PD",
-      "city": "Nederweert",
-      "formatted": "Strateris 32, 6031PD Nederweert"
-    },
-    "contacts": {
-      "website": "http://www.linderswijen.nl",
-      "phone": "+31 495 634 064"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2827876106"
-  },
-  {
-    "id": "osm-node-2839103770",
-    "name": "Boerderijwinkel Smits",
-    "name_is_fallback": false,
-    "lat": 51.295383,
-    "lon": 5.578765,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "'t Winkel 3a",
-      "postcode": "6027NT",
-      "city": "Soerendonk",
-      "formatted": "'t Winkel 3a, 6027NT Soerendonk"
-    },
-    "contacts": {
-      "website": "https://www.boerderijwinkelsmits.nl/",
-      "phone": "+31 495 59 35 69"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2839103770"
-  },
-  {
     "id": "osm-node-2843547053",
     "name": "De Mooie Schuur",
     "name_is_fallback": false,
@@ -3885,6 +3251,66 @@
     "osm_url": "https://www.openstreetmap.org/node/2843547053"
   },
   {
+    "id": "osm-node-2906442583",
+    "name": "Landwinkel Elenbaas",
+    "name_is_fallback": false,
+    "lat": 51.502355,
+    "lon": 3.698289,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Langeweg 34",
+      "postcode": "4341RE",
+      "city": "Arnemuiden",
+      "formatted": "Langeweg 34, 4341RE Arnemuiden"
+    },
+    "contacts": {
+      "website": "https://landwinkelelenbaas.nl/",
+      "phone": "+31 118 603 337"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2906442583"
+  },
+  {
     "id": "osm-node-3781735960",
     "name": "Tuinderij en Weekendwinkel Hoek",
     "name_is_fallback": false,
@@ -3943,6 +3369,147 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3781735960"
+  },
+  {
+    "id": "osm-node-8251515606",
+    "name": "Фермерская лавка • Яйца, Картофель",
+    "name_is_fallback": true,
+    "lat": 51.348631,
+    "lon": 3.385596,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "produce",
+      "honey_pantry",
+      "drinks"
+    ],
+    "products_l2": [
+      "eggs",
+      "potatoes",
+      "vegetables",
+      "fruit",
+      "honey",
+      "jam",
+      "juice"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "potatoes",
+      "vegetables",
+      "fruit",
+      "honey",
+      "jam",
+      "juice"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "groenten, fruit, eieren, aardappelen, honing, jam, sap",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8251515606"
+  },
+  {
+    "id": "osm-node-10727257103",
+    "name": "Hoevevlees Saeftingherhof",
+    "name_is_fallback": false,
+    "lat": 51.327411,
+    "lon": 4.210668,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Hertog Prosperstraat 20",
+      "postcode": null,
+      "city": null,
+      "formatted": "Hertog Prosperstraat 20"
+    },
+    "contacts": {
+      "website": "http://2017.saeftingher.com/",
+      "phone": "+32 498 18 14 14"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10727257103"
   },
   {
     "id": "osm-way-1089741405",
@@ -4009,69 +3576,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/1089741405"
-  },
-  {
-    "id": "osm-node-2860266006",
-    "name": "Boerderijwinkel de Zijp",
-    "name_is_fallback": false,
-    "lat": 51.609813,
-    "lon": 5.702785,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Zijp 7",
-      "postcode": "5427HK",
-      "city": "Boekel",
-      "formatted": "Zijp 7, 5427HK Boekel"
-    },
-    "contacts": {
-      "website": "https://www.tuinbouwdezijp.nl",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2860266006"
   },
   {
     "id": "osm-node-2711198026",
@@ -4404,6 +3908,72 @@
     "osm_url": "https://www.openstreetmap.org/node/2769458799"
   },
   {
+    "id": "osm-node-2769780286",
+    "name": "The Holy Spiritus",
+    "name_is_fallback": false,
+    "lat": 51.261758,
+    "lon": 4.052879,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Hoofdstraat 4",
+      "postcode": "4564AP",
+      "city": "Sint Jansteen",
+      "formatted": "Hoofdstraat 4, 4564AP Sint Jansteen"
+    },
+    "contacts": {
+      "website": "https://theholyspiritus.com/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2769780286"
+  },
+  {
     "id": "osm-node-2772554552",
     "name": "Boerderijwinkel Els-hoeve",
     "name_is_fallback": false,
@@ -4462,72 +4032,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2772554552"
-  },
-  {
-    "id": "osm-node-2792182284",
-    "name": "Brouwerij de 7de Hemel",
-    "name_is_fallback": false,
-    "lat": 51.406791,
-    "lon": 6.039431,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Klassenweg 13",
-      "postcode": "5975PR",
-      "city": "Sevenum",
-      "formatted": "Klassenweg 13, 5975PR Sevenum"
-    },
-    "contacts": {
-      "website": "https://www.brouwerijde7dehemel.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2792182284"
   },
   {
     "id": "osm-node-2831938784",
@@ -4656,72 +4160,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2851084015"
   },
   {
-    "id": "osm-node-2870584578",
-    "name": "Juul's Groenten",
-    "name_is_fallback": false,
-    "lat": 51.641256,
-    "lon": 5.854936,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "De Quayweg 2",
-      "postcode": "5846AR",
-      "city": "Ledeacker",
-      "formatted": "De Quayweg 2, 5846AR Ledeacker"
-    },
-    "contacts": {
-      "website": "https://www.juulsgroenten.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2870584578"
-  },
-  {
     "id": "osm-node-4443643022",
     "name": "BijenBerkt",
     "name_is_fallback": false,
@@ -4786,6 +4224,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4443643022"
+  },
+  {
+    "id": "osm-node-5684489923",
+    "name": "Emelisse",
+    "name_is_fallback": false,
+    "lat": 51.482684,
+    "lon": 3.882677,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Diazweg 3",
+      "postcode": "4462HG",
+      "city": "Goes",
+      "formatted": "Diazweg 3, 4462HG Goes"
+    },
+    "contacts": {
+      "website": "https://emelisse.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5684489923"
   },
   {
     "id": "osm-node-5997672453",
@@ -4925,72 +4429,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10075296544"
   },
   {
-    "id": "osm-node-11040226505",
-    "name": "Imkerij Immenhof",
-    "name_is_fallback": false,
-    "lat": 51.767917,
-    "lon": 5.863718,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Rijksweg 224",
-      "postcode": "6582AB",
-      "city": "Heumen",
-      "formatted": "Rijksweg 224, 6582AB Heumen"
-    },
-    "contacts": {
-      "website": "https://imkerijimmenhof.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11040226505"
-  },
-  {
     "id": "osm-node-13082167701",
     "name": "Hof van Baarle",
     "name_is_fallback": false,
@@ -5055,74 +4493,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13082167701"
-  },
-  {
-    "id": "osm-node-13813785988",
-    "name": "Автомат • Berrybrothers",
-    "name_is_fallback": true,
-    "lat": 51.275693,
-    "lon": 5.909743,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "berries"
-    ],
-    "products_confirmed": [
-      "berries"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "Jun-Sep 00:00-24:00",
-      "raw": "Jun-Sep 00:00-24:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": "Strubben 2",
-      "postcode": "6088NN",
-      "city": "Roggel",
-      "formatted": "Strubben 2, 6088NN Roggel"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13813785988"
   },
   {
     "id": "osm-node-2961893801",
@@ -5305,27 +4675,33 @@
     "osm_url": "https://www.openstreetmap.org/node/4713196374"
   },
   {
-    "id": "osm-node-13081926466",
-    "name": "Landwinkel Wijchen - Het Vormer",
+    "id": "osm-node-6494474313",
+    "name": "Emelisse",
     "name_is_fallback": false,
-    "lat": 51.801136,
-    "lon": 5.702872,
+    "lat": 51.483096,
+    "lon": 3.882668,
     "region_id": "nl-brabant",
     "country": "NL",
     "categories": [
-      "farm_shop"
+      "producer"
     ],
-    "craft": null,
+    "craft": "brewery",
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
     "products_inferred": [],
     "hours": {
-      "shop": "Mo-Su 08:00-22:00",
+      "shop": null,
       "self_service": null,
-      "raw": "Mo-Su 08:00-22:00"
+      "raw": null
     },
     "payments": [],
     "address": {
@@ -5335,8 +4711,212 @@
       "formatted": null
     },
     "contacts": {
-      "website": "https://hetvormer.nl/landwinkel/",
+      "website": "https://www.emelisse.nl/",
+      "phone": "+31 6 14746754"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6494474313"
+  },
+  {
+    "id": "osm-node-6494474314",
+    "name": "Slot Oostende",
+    "name_is_fallback": false,
+    "lat": 51.482915,
+    "lon": 3.883038,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.slotoostende.nl/",
+      "phone": "+31 6 14562981"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6494474314"
+  },
+  {
+    "id": "osm-node-11037260382",
+    "name": "Автомат • Groen Goud Biervliet",
+    "name_is_fallback": true,
+    "lat": 51.326067,
+    "lon": 3.667975,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "produce"
+    ],
+    "products_l2": [
+      "eggs",
+      "potatoes"
+    ],
+    "products_confirmed": [
+      "eggs",
+      "potatoes"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
       "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11037260382"
+  },
+  {
+    "id": "osm-node-12638637639",
+    "name": "De Heerenhoeve",
+    "name_is_fallback": false,
+    "lat": 51.333728,
+    "lon": 3.513249,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "ice_cream"
+    ],
+    "products_confirmed": [
+      "ice_cream"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.heerenhoevezuivelenijs.nl/",
+      "phone": "+31 6 22325291"
     },
     "amenities": {
       "tasting": false,
@@ -5357,35 +4937,35 @@
     "data_quality": {
       "score": 50,
       "has_address": false,
-      "has_hours": true,
+      "has_hours": false,
       "has_contact": true,
-      "has_confirmed_products": false
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13081926466"
+    "osm_url": "https://www.openstreetmap.org/node/12638637639"
   },
   {
-    "id": "osm-node-13813400330",
-    "name": "Автомат • Melk- en Pluimveebedrijf Van Nieuwenhoven",
-    "name_is_fallback": true,
-    "lat": 51.286437,
-    "lon": 5.922464,
+    "id": "osm-way-141778916",
+    "name": "Wijnhoeve De Kleine Schorre",
+    "name_is_fallback": false,
+    "lat": 51.682673,
+    "lon": 3.98439,
     "region_id": "nl-brabant",
     "country": "NL",
     "categories": [
-      "vending"
+      "producer"
     ],
-    "craft": null,
+    "craft": "winery",
     "is_24_7": false,
-    "is_vending": true,
+    "is_vending": false,
     "products_l1": [
-      "dairy_eggs"
+      "drinks"
     ],
     "products_l2": [
-      "eggs"
+      "wine"
     ],
     "products_confirmed": [
-      "eggs"
+      "wine"
     ],
     "products_inferred": [],
     "hours": {
@@ -5393,85 +4973,16 @@
       "self_service": null,
       "raw": null
     },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Heide 7",
-      "postcode": "6088PC",
-      "city": "Roggel",
-      "formatted": "Heide 7, 6088PC Roggel"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+31 475 495028"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13813400330"
-  },
-  {
-    "id": "osm-node-2847397011",
-    "name": "Brouwerij Florijn",
-    "name_is_fallback": false,
-    "lat": 51.844499,
-    "lon": 5.867353,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Su-We 12:00-00:00; Fr-Sa 12:00-02:00; Th 12:00-01:00",
-      "self_service": null,
-      "raw": "Su-We 12:00-00:00; Fr-Sa 12:00-02:00; Th 12:00-01:00"
-    },
     "payments": [],
     "address": {
-      "street": "Mariënburg 67",
-      "postcode": "6511PS",
-      "city": "Nijmegen",
-      "formatted": "Mariënburg 67, 6511PS Nijmegen"
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
     },
     "contacts": {
-      "website": null,
-      "phone": null
+      "website": "https://www.dekleineschorre.nl",
+      "phone": "+31 111 401 550"
     },
     "amenities": {
       "tasting": false,
@@ -5490,14 +5001,146 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2847397011"
+    "osm_url": "https://www.openstreetmap.org/way/141778916"
+  },
+  {
+    "id": "osm-way-141778924",
+    "name": "Wijnhoeve De Kleine Schorre",
+    "name_is_fallback": false,
+    "lat": 51.679888,
+    "lon": 3.984607,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.dekleineschorre.nl",
+      "phone": "+31 111 401 550"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/141778924"
+  },
+  {
+    "id": "osm-way-432770337",
+    "name": "Wijnhoeve De Kleine Schorre",
+    "name_is_fallback": false,
+    "lat": 51.68305,
+    "lon": 3.987282,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.dekleineschorre.nl",
+      "phone": "+31 111 401 550"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/432770337"
   },
   {
     "id": "osm-node-2733073218",
@@ -5620,6 +5263,66 @@
     "osm_url": "https://www.openstreetmap.org/node/2761249827"
   },
   {
+    "id": "osm-node-2769273559",
+    "name": "De Groene Polderwinkel",
+    "name_is_fallback": false,
+    "lat": 51.346074,
+    "lon": 3.566947,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Groeneweg Oost 1B",
+      "postcode": "4507KL",
+      "city": "Schoondijke",
+      "formatted": "Groeneweg Oost 1B, 4507KL Schoondijke"
+    },
+    "contacts": {
+      "website": "https://www.degroenepolderwinkel.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2769273559"
+  },
+  {
     "id": "osm-node-2824089295",
     "name": "Piet van Meintjes Hoeve",
     "name_is_fallback": false,
@@ -5738,126 +5441,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2827193699"
-  },
-  {
-    "id": "osm-node-2861218003",
-    "name": "'t Boerenwinkeltje",
-    "name_is_fallback": false,
-    "lat": 51.662307,
-    "lon": 5.816023,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Verlorenhoek 1",
-      "postcode": "5446XL",
-      "city": "Wanroij",
-      "formatted": "Verlorenhoek 1, 5446XL Wanroij"
-    },
-    "contacts": {
-      "website": "https://www.boerenwinkeltje.nl",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2861218003"
-  },
-  {
-    "id": "osm-node-2913468776",
-    "name": "De Twee Linden",
-    "name_is_fallback": false,
-    "lat": 51.744001,
-    "lon": 5.674781,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Schaijksestraat 17",
-      "postcode": "5375KC",
-      "city": "Reek",
-      "formatted": "Schaijksestraat 17, 5375KC Reek"
-    },
-    "contacts": {
-      "website": "https://2linden.nl",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2913468776"
   },
   {
     "id": "osm-node-9476835727",
@@ -5986,66 +5569,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10816319461"
   },
   {
-    "id": "osm-node-11035420091",
-    "name": "De Cinquant",
-    "name_is_fallback": false,
-    "lat": 51.697475,
-    "lon": 5.847499,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.cinquant.nl/winkel/",
-      "phone": "+31 6 45927359"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11035420091"
-  },
-  {
     "id": "osm-node-13027000183",
     "name": "BFFL brAbAnt",
     "name_is_fallback": false,
@@ -6104,66 +5627,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13027000183"
-  },
-  {
-    "id": "osm-node-14127976134",
-    "name": "Derks Boerderijwinkel",
-    "name_is_fallback": false,
-    "lat": 51.635553,
-    "lon": 5.971582,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.derksboerderijwinkel.nl/",
-      "phone": "+31 6 25195954"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14127976134"
   },
   {
     "id": "osm-node-2738470234",
@@ -6487,72 +5950,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3607940489"
   },
   {
-    "id": "osm-node-3795863981",
-    "name": "Hoeve de Heivelden",
-    "name_is_fallback": false,
-    "lat": 51.602102,
-    "lon": 5.657388,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [
-      "fruit"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://hoevedeheivelden.nl",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3795863981"
-  },
-  {
     "id": "osm-node-6421747042",
     "name": "De Walhut",
     "name_is_fallback": false,
@@ -6617,6 +6014,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6421747042"
+  },
+  {
+    "id": "osm-node-6494474312",
+    "name": "Dutch Craft Beer",
+    "name_is_fallback": false,
+    "lat": 51.48285,
+    "lon": 3.882327,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.hetbiercollectief.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6494474312"
   },
   {
     "id": "osm-node-7329289282",
@@ -6885,6 +6348,72 @@
     "osm_url": "https://www.openstreetmap.org/node/9732491052"
   },
   {
+    "id": "osm-node-11358028377",
+    "name": "Brouwerij Kees",
+    "name_is_fallback": false,
+    "lat": 51.491884,
+    "lon": 3.643799,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://brouwerijkees.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11358028377"
+  },
+  {
     "id": "osm-node-11513979735",
     "name": "Strijder",
     "name_is_fallback": false,
@@ -7151,75 +6680,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13027215795"
   },
   {
-    "id": "osm-node-13813385682",
-    "name": "Автомат • Verstappen Aardbeien",
-    "name_is_fallback": true,
-    "lat": 51.286301,
-    "lon": 5.923736,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries"
-    ],
-    "products_confirmed": [
-      "strawberries"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Heide 6",
-      "postcode": "6088PD",
-      "city": "Roggel",
-      "formatted": "Heide 6, 6088PD Roggel"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13813385682"
-  },
-  {
     "id": "osm-way-279834664",
     "name": "Brouwerij La Trappe",
     "name_is_fallback": false,
@@ -7284,72 +6744,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/279834664"
-  },
-  {
-    "id": "osm-way-289454909",
-    "name": "Lindeboom Bierbrouwerij",
-    "name_is_fallback": false,
-    "lat": 51.258468,
-    "lon": 5.983934,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.lindeboom.nl",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/289454909"
   },
   {
     "id": "osm-node-2752477851",
@@ -7551,11 +6945,11 @@
     "osm_url": "https://www.openstreetmap.org/node/12815016802"
   },
   {
-    "id": "osm-node-3009043629",
-    "name": "Fruitbedrijf Kessels",
+    "id": "osm-node-2820684709",
+    "name": "Roelse",
     "name_is_fallback": false,
-    "lat": 51.332858,
-    "lon": 5.994075,
+    "lat": 51.479659,
+    "lon": 3.563806,
     "region_id": "nl-brabant",
     "country": "NL",
     "categories": [
@@ -7564,25 +6958,33 @@
     "craft": null,
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "apples"
+    ],
+    "products_confirmed": [
+      "apples"
+    ],
     "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
       "raw": null
     },
-    "payments": [],
+    "payments": [
+      "cash"
+    ],
     "address": {
-      "street": "Beekstraat 70",
-      "postcode": "5981NV",
-      "city": "Panningen",
-      "formatted": "Beekstraat 70, 5981NV Panningen"
+      "street": "Ter Poorteweg 13",
+      "postcode": "4371RL",
+      "city": "Koudekerke",
+      "formatted": "Ter Poorteweg 13, 4371RL Koudekerke"
     },
     "contacts": {
       "website": null,
-      "phone": "+31 77 307 5756"
+      "phone": null
     },
     "amenities": {
       "tasting": false,
@@ -7595,7 +6997,7 @@
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
-    "own_production": false,
+    "own_production": true,
     "pick_your_own": false,
     "preorder": false,
     "takeaway_uncertain": false,
@@ -7604,11 +7006,11 @@
       "score": 50,
       "has_address": true,
       "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
+      "has_contact": false,
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3009043629"
+    "osm_url": "https://www.openstreetmap.org/node/2820684709"
   },
   {
     "id": "osm-node-6405088887",
@@ -7960,33 +7362,27 @@
     "osm_url": "https://www.openstreetmap.org/node/13457475894"
   },
   {
-    "id": "osm-node-13813944912",
-    "name": "Автомат • Milderhoof",
-    "name_is_fallback": true,
-    "lat": 51.270116,
-    "lon": 5.810241,
+    "id": "osm-node-376314394",
+    "name": "Fruitteeltbedrijf Schorre",
+    "name_is_fallback": false,
+    "lat": 51.585743,
+    "lon": 3.606581,
     "region_id": "nl-brabant",
     "country": "NL",
     "categories": [
-      "vending"
+      "farm_shop"
     ],
     "craft": null,
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [
-      "cheese"
-    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
     "products_inferred": [],
     "hours": {
       "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
+      "self_service": null,
+      "raw": null
     },
     "payments": [],
     "address": {
@@ -7996,7 +7392,7 @@
       "formatted": null
     },
     "contacts": {
-      "website": null,
+      "website": "https://www.schorre.nl/nl/landwinkel",
       "phone": null
     },
     "amenities": {
@@ -8006,24 +7402,24 @@
       "workshops": false
     },
     "notes": null,
-    "organic": false,
+    "organic": true,
     "gmo_free": false,
     "seasonal": false,
-    "self_service": true,
+    "self_service": false,
     "own_production": false,
     "pick_your_own": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 50,
+      "score": 25,
       "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13813944912"
+    "osm_url": "https://www.openstreetmap.org/node/376314394"
   },
   {
     "id": "osm-node-2973489407",
@@ -8144,126 +7540,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10016896247"
-  },
-  {
-    "id": "osm-node-10964802489",
-    "name": "Rustpunt Melkveehouderij Eikelenboom",
-    "name_is_fallback": false,
-    "lat": 51.84833,
-    "lon": 4.20213,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://melkveehouderijeikelenboom.com/rustpunt/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10964802489"
-  },
-  {
-    "id": "osm-node-13428658900",
-    "name": "BesTFruit",
-    "name_is_fallback": false,
-    "lat": 51.844576,
-    "lon": 4.250774,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://bewustbijzonder.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13428658900"
   },
   {
     "id": "osm-way-277522384",
@@ -8390,6 +7666,77 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2851266740"
+  },
+  {
+    "id": "osm-node-6882668385",
+    "name": "Фермерская лавка • Яйца, Картофель",
+    "name_is_fallback": true,
+    "lat": 51.808614,
+    "lon": 3.888238,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "produce"
+    ],
+    "products_l2": [
+      "eggs",
+      "potatoes",
+      "vegetables"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "potatoes",
+      "vegetables"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "verkoop vanuit boerderij: seizoensgroenten, aardappelen, eieren en pompoenen",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6882668385"
   },
   {
     "id": "osm-node-5311735716",
@@ -8772,66 +8119,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8364871912"
   },
   {
-    "id": "osm-node-2742405978",
-    "name": "Kokkie's boerenwinkel",
-    "name_is_fallback": false,
-    "lat": 51.832999,
-    "lon": 4.296959,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hogeweg 24",
-      "postcode": "3212LG",
-      "city": "Simonshaven",
-      "formatted": "Hogeweg 24, 3212LG Simonshaven"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2742405978"
-  },
-  {
     "id": "osm-node-2769445778",
     "name": "De Kikkershoek",
     "name_is_fallback": false,
@@ -9010,6 +8297,66 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2781213574"
+  },
+  {
+    "id": "osm-node-2806297059",
+    "name": "Landwinkel De Fruitgaard",
+    "name_is_fallback": false,
+    "lat": 51.700142,
+    "lon": 3.75254,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Bouwmansweg 1",
+      "postcode": "4328SN",
+      "city": "Burgh-Haamstede",
+      "formatted": "Bouwmansweg 1, 4328SN Burgh-Haamstede"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2806297059"
   },
   {
     "id": "osm-node-2824123540",
@@ -9252,66 +8599,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2889987163"
   },
   {
-    "id": "osm-node-2928214087",
-    "name": "Boerderijwinkel Heijerhof",
-    "name_is_fallback": false,
-    "lat": 51.226474,
-    "lon": 5.909151,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Beekkant 9",
-      "postcode": "6095PE",
-      "city": "Baexem",
-      "formatted": "Beekkant 9, 6095PE Baexem"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2928214087"
-  },
-  {
     "id": "osm-node-2969291704",
     "name": "Фермерский автомат • Овощи, Фрукты",
     "name_is_fallback": true,
@@ -9380,66 +8667,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2969291704"
   },
   {
-    "id": "osm-node-3006821812",
-    "name": "Fruitbedrijf Kers en Zo",
-    "name_is_fallback": false,
-    "lat": 51.683568,
-    "lon": 5.830841,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hapseweg 19",
-      "postcode": "5454NS",
-      "city": "Sint Hubert",
-      "formatted": "Hapseweg 19, 5454NS Sint Hubert"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3006821812"
-  },
-  {
     "id": "osm-node-10723059853",
     "name": "Фермерский автомат • Клубника, Ягоды",
     "name_is_fallback": true,
@@ -9506,134 +8733,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10723059853"
-  },
-  {
-    "id": "osm-node-12094748876",
-    "name": "Фермерский автомат • Молоко, Яйца",
-    "name_is_fallback": true,
-    "lat": 51.270585,
-    "lon": 5.965537,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs"
-    ],
-    "products_confirmed": [
-      "milk",
-      "eggs"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12094748876"
-  },
-  {
-    "id": "osm-node-13064958351",
-    "name": "De Biezaak",
-    "name_is_fallback": false,
-    "lat": 51.209593,
-    "lon": 5.951229,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Schoolstraat 18",
-      "postcode": "6085BL",
-      "city": "Horn",
-      "formatted": "Schoolstraat 18, 6085BL Horn"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13064958351"
   },
   {
     "id": "osm-node-13922077951",
@@ -9832,6 +8931,66 @@
     "osm_url": "https://www.openstreetmap.org/node/14383351341"
   },
   {
+    "id": "osm-way-964511555",
+    "name": "Kwekerij Van Prooijen",
+    "name_is_fallback": false,
+    "lat": 51.743047,
+    "lon": 4.109797,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Boomvliet 9",
+      "postcode": "3247KG",
+      "city": "Dirksland",
+      "formatted": "Boomvliet 9, 3247KG Dirksland"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/964511555"
+  },
+  {
     "id": "osm-node-4688329359",
     "name": "Baarles Ei",
     "name_is_fallback": false,
@@ -10028,74 +9187,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9796672110"
   },
   {
-    "id": "osm-node-13440545712",
-    "name": "Автомат с яйцами",
-    "name_is_fallback": true,
-    "lat": 51.699959,
-    "lon": 5.926905,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [
-      "eggs"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13440545712"
-  },
-  {
     "id": "osm-node-14214135095",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -10164,138 +9255,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14214135095"
   },
   {
-    "id": "osm-node-4303105736",
-    "name": "Фермерская лавка • Спаржа",
-    "name_is_fallback": true,
-    "lat": 51.390288,
-    "lon": 5.849533,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "asparagus"
-    ],
-    "products_confirmed": [
-      "asparagus"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4303105736"
-  },
-  {
-    "id": "osm-node-5238908568",
-    "name": "Автомат с яйцами",
-    "name_is_fallback": true,
-    "lat": 51.589065,
-    "lon": 5.990628,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [
-      "eggs"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5238908568"
-  },
-  {
     "id": "osm-node-5567261124",
     "name": "Van Herk Fruit",
     "name_is_fallback": false,
@@ -10362,11 +9321,11 @@
     "osm_url": "https://www.openstreetmap.org/node/5567261124"
   },
   {
-    "id": "osm-node-6655774909",
-    "name": "Автомат • Pannenkoekenrestaurant Oude Maas",
+    "id": "osm-node-8945922207",
+    "name": "Молокомат",
     "name_is_fallback": true,
-    "lat": 51.833977,
-    "lon": 4.539399,
+    "lat": 51.585342,
+    "lon": 3.67315,
     "region_id": "nl-brabant",
     "country": "NL",
     "categories": [
@@ -10379,10 +9338,10 @@
       "dairy_eggs"
     ],
     "products_l2": [
-      "ice_cream"
+      "milk"
     ],
     "products_confirmed": [
-      "ice_cream"
+      "milk"
     ],
     "products_inferred": [],
     "hours": {
@@ -10425,7 +9384,7 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6655774909"
+    "osm_url": "https://www.openstreetmap.org/node/8945922207"
   },
   {
     "id": "osm-node-9083989621",
@@ -10560,6 +9519,72 @@
     "osm_url": "https://www.openstreetmap.org/node/9792407410"
   },
   {
+    "id": "osm-node-9803446741",
+    "name": "T Hof Noord Ambacht",
+    "name_is_fallback": false,
+    "lat": 51.494276,
+    "lon": 3.5893,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9803446741"
+  },
+  {
     "id": "osm-node-9851869967",
     "name": "Автомат • Melkgeitenhouderij van Lakwijk",
     "name_is_fallback": true,
@@ -10624,72 +9649,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9851869967"
-  },
-  {
-    "id": "osm-node-10222601361",
-    "name": "Автомат • Happy Ei",
-    "name_is_fallback": true,
-    "lat": 51.291183,
-    "lon": 5.756787,
-    "region_id": "nl-brabant",
-    "country": "NL",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [
-      "eggs"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10222601361"
   },
   {
     "id": "osm-node-10777971784",
@@ -10824,6 +9783,75 @@
     "osm_url": "https://www.openstreetmap.org/node/10874108347"
   },
   {
+    "id": "osm-node-11115917052",
+    "name": "Melktap",
+    "name_is_fallback": false,
+    "lat": 51.576063,
+    "lon": 3.582552,
+    "region_id": "nl-brabant",
+    "country": "NL",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11115917052"
+  },
+  {
     "id": "osm-node-12104639669",
     "name": "Koe & Co",
     "name_is_fallback": false,
@@ -10890,11 +9918,11 @@
     "osm_url": "https://www.openstreetmap.org/node/12104639669"
   },
   {
-    "id": "osm-node-13004889655",
-    "name": "Автомат с яйцами",
-    "name_is_fallback": true,
-    "lat": 51.841068,
-    "lon": 5.870301,
+    "id": "osm-node-13036888413",
+    "name": "Boerensoftijsautomaat",
+    "name_is_fallback": false,
+    "lat": 51.440215,
+    "lon": 4.398337,
     "region_id": "nl-brabant",
     "country": "NL",
     "categories": [
@@ -10907,10 +9935,10 @@
       "dairy_eggs"
     ],
     "products_l2": [
-      "eggs"
+      "ice_cream"
     ],
     "products_confirmed": [
-      "eggs"
+      "ice_cream"
     ],
     "products_inferred": [],
     "hours": {
@@ -10953,6 +9981,6 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13004889655"
+    "osm_url": "https://www.openstreetmap.org/node/13036888413"
   }
 ]

@@ -34,13 +34,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-742397357",
-    "name": "Pottbäckers Bauernladen",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/742397357",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-node-842201620",
     "name": "Wewel",
     "region_id": "de-nrw-muensterland",
@@ -55,6 +48,13 @@
       "name": "Wewel"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-node-842446729",
+    "name": "Фермерская лавка",
+    "region_id": "de-nrw-muensterland",
+    "osm_url": "https://www.openstreetmap.org/node/842446729",
+    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-1250317275",
@@ -78,13 +78,6 @@
     "region_id": "de-nrw-muensterland",
     "osm_url": "https://www.openstreetmap.org/node/1402228271",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-1586698462",
-    "name": "Rotthoffs Hof",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/1586698462",
-    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-2163062142",
@@ -161,16 +154,6 @@
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
-    "id": "osm-node-3510586123",
-    "name": "osm-node-3510586123",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/3510586123",
-    "tags": {
-      "craft": "beekeeper"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
     "id": "osm-node-3523153055",
     "name": "osm-node-3523153055",
     "region_id": "de-nrw-muensterland",
@@ -207,21 +190,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3656520329",
     "tags": {
       "craft": "beekeeper"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-3667522511",
-    "name": "osm-node-3667522511",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/3667522511",
-    "tags": {
-      "addr:city": "Voerde (Niederrhein)",
-      "addr:housenumber": "39",
-      "addr:postcode": "46562",
-      "addr:street": "Bussardstraße",
-      "craft": "beekeeper",
-      "operator": "Penkow"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
@@ -427,17 +395,6 @@
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
-    "id": "osm-node-4842361307",
-    "name": "Kühne Immobilien",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/4842361307",
-    "tags": {
-      "craft": "beekeeper",
-      "name": "Kühne Immobilien"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
     "id": "osm-node-5188799506",
     "name": "Lüdinghauser Brauwerkstatt",
     "region_id": "de-nrw-muensterland",
@@ -487,13 +444,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-6910489689",
-    "name": "Автомат • Geile Warenautomaten GmbH",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/6910489689",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-node-7086330927",
     "name": "Imker Dr. Look",
     "region_id": "de-nrw-muensterland",
@@ -533,11 +483,15 @@
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
-    "id": "osm-node-7688092973",
-    "name": "osm-node-7688092973",
+    "id": "osm-node-7755674117",
+    "name": "Imker",
     "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/7688092973",
-    "quarantine_reason": "non_farm_vending"
+    "osm_url": "https://www.openstreetmap.org/node/7755674117",
+    "tags": {
+      "craft": "beekeeper",
+      "name": "Imker"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-7935749590",
@@ -657,13 +611,6 @@
     "region_id": "de-nrw-muensterland",
     "osm_url": "https://www.openstreetmap.org/node/9274534498",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-9374560811",
-    "name": "Grenzdycker Milchtankstelle Schrammenbruchshof",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/9374560811",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-9386492851",
@@ -806,13 +753,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-10965120163",
-    "name": "osm-node-10965120163",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/10965120163",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-11186343713",
     "name": "osm-node-11186343713",
     "region_id": "de-nrw-muensterland",
@@ -834,28 +774,11 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-11231219837",
-    "name": "osm-node-11231219837",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/11231219837",
-    "tags": {
-      "craft": "beekeeper"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
     "id": "osm-node-11236737127",
     "name": "Hofbox",
     "region_id": "de-nrw-muensterland",
     "osm_url": "https://www.openstreetmap.org/node/11236737127",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-11253286230",
-    "name": "osm-node-11253286230",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/11253286230",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-11273072337",
@@ -875,13 +798,6 @@
     "region_id": "de-nrw-muensterland",
     "osm_url": "https://www.openstreetmap.org/node/11273098966",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-11405303712",
-    "name": "Hof Bleckmann",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/11405303712",
-    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-11497878958",
@@ -926,18 +842,22 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-11778093380",
-    "name": "Фермерская лавка",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/11778093380",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-node-11786822502",
     "name": "Casa",
     "region_id": "de-nrw-muensterland",
     "osm_url": "https://www.openstreetmap.org/node/11786822502",
     "quarantine_reason": "non_farm_vending"
+  },
+  {
+    "id": "osm-node-11887135101",
+    "name": "Stockhorst",
+    "region_id": "de-nrw-muensterland",
+    "osm_url": "https://www.openstreetmap.org/node/11887135101",
+    "tags": {
+      "craft": "beekeeper",
+      "name": "Stockhorst"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-11907381593",
@@ -1003,27 +923,6 @@
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
-    "id": "osm-node-12219182696",
-    "name": "osm-node-12219182696",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/12219182696",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-12264644530",
-    "name": "Фермерский автомат",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/12264644530",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-12379412361",
-    "name": "osm-node-12379412361",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/12379412361",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-12417335834",
     "name": "Автомат • Geile Warenautomaten GmbH",
     "region_id": "de-nrw-muensterland",
@@ -1050,20 +949,6 @@
     "region_id": "de-nrw-muensterland",
     "osm_url": "https://www.openstreetmap.org/node/12558603434",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-12651955841",
-    "name": "osm-node-12651955841",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/12651955841",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-12651955842",
-    "name": "osm-node-12651955842",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/12651955842",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-12806432035",
@@ -1213,29 +1098,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-13289338852",
-    "name": "Suderwicher Kornbrennerei",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/13289338852",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-13289345751",
-    "name": "Brauerei Kirchhellener Waldbräu",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/13289345751",
-    "tags": {
-      "addr:city": "Bottrop",
-      "addr:housenumber": "203",
-      "addr:postcode": "46244",
-      "addr:street": "Hackfurthstraße",
-      "craft": "brewery",
-      "name": "Brauerei Kirchhellener Waldbräu",
-      "product": "beer"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
     "id": "osm-node-13370115714",
     "name": "osm-node-13370115714",
     "region_id": "de-nrw-muensterland",
@@ -1248,13 +1110,6 @@
     "region_id": "de-nrw-muensterland",
     "osm_url": "https://www.openstreetmap.org/node/13382825615",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-13390398934",
-    "name": "osm-node-13390398934",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/13390398934",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-13404516541",
@@ -1327,24 +1182,10 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-14123248054",
-    "name": "Фермерская лавка",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/14123248054",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-node-14162871063",
     "name": "osm-node-14162871063",
     "region_id": "de-nrw-muensterland",
     "osm_url": "https://www.openstreetmap.org/node/14162871063",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-14222247015",
-    "name": "osm-node-14222247015",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/14222247015",
     "quarantine_reason": "non_farm_vending"
   },
   {
@@ -1400,13 +1241,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-14498618229",
-    "name": "Фермерская лавка",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/node/14498618229",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-node-14504437668",
     "name": "osm-node-14504437668",
     "region_id": "de-nrw-muensterland",
@@ -1442,18 +1276,14 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-way-76095532",
-    "name": "osm-way-76095532",
+    "id": "osm-way-97586188",
+    "name": "Imker",
     "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/way/76095532",
+    "osm_url": "https://www.openstreetmap.org/way/97586188",
     "tags": {
-      "addr:city": "Erwitte",
-      "addr:housenumber": "6",
-      "addr:postcode": "59597",
-      "addr:street": "Lannerweg",
-      "addr:suburb": "Ebbinghausen",
-      "building": "house",
-      "craft": "beekeeper"
+      "building": "detached",
+      "craft": "beekeeper",
+      "name": "Imker"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
@@ -1470,23 +1300,6 @@
       "addr:street": "Pagensstraße",
       "building": "yes",
       "craft": "beekeeper"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-145942954",
-    "name": "Lüner Braumanufaktur",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/way/145942954",
-    "tags": {
-      "addr:city": "Lünen",
-      "addr:country": "DE",
-      "addr:housenumber": "249",
-      "addr:postcode": "44534",
-      "addr:street": "Münsterstraße",
-      "building": "yes",
-      "craft": "distillery",
-      "name": "Lüner Braumanufaktur"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
@@ -1529,22 +1342,6 @@
     "region_id": "de-nrw-muensterland",
     "osm_url": "https://www.openstreetmap.org/way/296408344",
     "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-304762697",
-    "name": "osm-way-304762697",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/way/304762697",
-    "tags": {
-      "addr:city": "Wesel",
-      "addr:country": "DE",
-      "addr:housenumber": "19a",
-      "addr:postcode": "46485",
-      "addr:street": "Frankfurter Straße",
-      "building": "yes",
-      "craft": "beekeeper"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-306215297",
@@ -1652,13 +1449,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-700723686",
-    "name": "Oevel's Milchtankstelle",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/way/700723686",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-815959304",
     "name": "Milchtankstelle Dieckmann",
     "region_id": "de-nrw-muensterland",
@@ -1674,18 +1464,6 @@
       "building": "yes",
       "craft": "beekeeper",
       "name": "Tinas Bienenhütte"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-1138949552",
-    "name": "Bienenhaus",
-    "region_id": "de-nrw-muensterland",
-    "osm_url": "https://www.openstreetmap.org/way/1138949552",
-    "tags": {
-      "building": "yes",
-      "craft": "beekeeper",
-      "name": "Bienenhaus"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
