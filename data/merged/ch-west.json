@@ -62198,62 +62198,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4215013199"
   },
   {
-    "id": "osm-node-7154952068",
-    "name": "Hofladen Rütti",
-    "name_is_fallback": false,
-    "lat": 46.988566,
-    "lon": 7.463512,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "08:00-19:00",
-      "self_service": null,
-      "raw": "08:00-19:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7154952068"
-  },
-  {
     "id": "osm-node-7500127539",
     "name": "Biofarm",
     "name_is_fallback": false,
@@ -74094,6 +74038,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14337053561"
+  },
+  {
+    "id": "osm-node-14522088707",
+    "name": "Honig",
+    "name_is_fallback": false,
+    "lat": 46.693628,
+    "lon": 7.665719,
+    "region_id": "ch-west",
+    "country": "CH",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "honey"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14522088707"
   },
   {
     "id": "osm-way-1051310938",
