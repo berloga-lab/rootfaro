@@ -2,7 +2,10 @@ name: Update RootFaro OSM Data
 
 on:
   schedule:
+    # Weekly full OSM + Enricher refresh on Mondays at 04:00 UTC (fast via Geofabrik + osmium)
     - cron: "0 4 * * 1"
+    # Daily light website enricher Tue-Sun at 04:30 UTC (keeps website data & dead links fresh)
+    - cron: "30 4 * * 2,3,4,5,6,0"
   workflow_dispatch:
     inputs:
       mode:
@@ -14,6 +17,19 @@ on:
           - scraper
           - enricher
         default: both
+      source:
+        description: "Источник OSM (auto = Geofabrik+osmium / geofabrik / overpass)"
+        required: false
+        type: choice
+        options:
+          - auto
+          - geofabrik
+          - overpass
+        default: auto
+      country:
+        description: "ISO-код страны или список (например DE или NL,BE,LU; пусто = все)"
+        required: false
+        default: ""
       region:
         description: "ID одного региона (оставьте пустым для всех регионов)"
         required: false
@@ -37,6 +53,30 @@ jobs:
     timeout-minutes: 90
 
     steps:
+      - name: Determine effective run mode
+        id: cfg
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          INPUT_SOURCE: ${{ github.event.inputs.source }}
+          INPUT_COUNTRY: ${{ github.event.inputs.country }}
+          INPUT_REGION: ${{ github.event.inputs.region }}
+        run: |
+          if [ "$EVENT_NAME" = "schedule" ] && [ "$SCHEDULE_CRON" = "30 4 * * 2,3,4,5,6,0" ]; then
+            MODE="enricher"
+          else
+            MODE="${INPUT_MODE:-both}"
+          fi
+          SOURCE="${INPUT_SOURCE:-auto}"
+          COUNTRY="$(echo "$INPUT_COUNTRY" | xargs)"
+          REGION="$(echo "$INPUT_REGION" | xargs)"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "source=$SOURCE" >> "$GITHUB_OUTPUT"
+          echo "country=$COUNTRY" >> "$GITHUB_OUTPUT"
+          echo "region=$REGION" >> "$GITHUB_OUTPUT"
+          echo "Effective config: mode=$MODE source=$SOURCE country=$COUNTRY region=$REGION"
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -45,14 +85,26 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install osmium-tool (for fast Geofabrik PBF parsing)
+        if: ${{ steps.cfg.outputs.mode != 'enricher' && steps.cfg.outputs.source != 'overpass' }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool
+          osmium --version
+
       - name: Run RootFaro OSM Scraper
         id: scrape
-        if: ${{ github.event.inputs.mode != 'enricher' }}
+        if: ${{ steps.cfg.outputs.mode != 'enricher' }}
         env:
-          INPUT_REGION: ${{ github.event.inputs.region }}
+          INPUT_SOURCE: ${{ steps.cfg.outputs.source }}
+          INPUT_COUNTRY: ${{ steps.cfg.outputs.country }}
+          INPUT_REGION: ${{ steps.cfg.outputs.region }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
-          ARGS=""
+          ARGS="--source $INPUT_SOURCE"
+          if [ -n "$INPUT_COUNTRY" ]; then
+            ARGS="$ARGS --country $INPUT_COUNTRY"
+          fi
           if [ -n "$INPUT_REGION" ]; then
             ARGS="$ARGS --region $INPUT_REGION"
           fi
@@ -63,12 +115,16 @@ jobs:
 
       - name: Run RootFaro Website Bot-Enricher
         id: enrich
-        if: ${{ !cancelled() && github.event.inputs.mode != 'scraper' && (github.event.inputs.mode == 'enricher' || steps.scrape.outcome == 'success') }}
+        if: ${{ !cancelled() && steps.cfg.outputs.mode != 'scraper' && (steps.cfg.outputs.mode == 'enricher' || steps.scrape.outcome == 'success') }}
         env:
-          INPUT_REGION: ${{ github.event.inputs.region }}
+          INPUT_COUNTRY: ${{ steps.cfg.outputs.country }}
+          INPUT_REGION: ${{ steps.cfg.outputs.region }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
-          ARGS="--limit 500 --workers 16"
+          ARGS="--limit 500 --workers 12"
+          if [ -n "$INPUT_COUNTRY" ] && [[ "$INPUT_COUNTRY" != *,* ]]; then
+            ARGS="$ARGS --country $INPUT_COUNTRY"
+          fi
           if [ -n "$INPUT_REGION" ]; then
             ARGS="$ARGS --region $INPUT_REGION"
           fi
@@ -101,8 +157,10 @@ jobs:
           JOB_STATUS: ${{ job.status }}
           SCRAPE_OUTCOME: ${{ steps.scrape.outcome }}
           ENRICH_OUTCOME: ${{ steps.enrich.outcome }}
-          INPUT_MODE: ${{ github.event.inputs.mode }}
-          INPUT_REGION: ${{ github.event.inputs.region }}
+          INPUT_MODE: ${{ steps.cfg.outputs.mode }}
+          INPUT_SOURCE: ${{ steps.cfg.outputs.source }}
+          INPUT_COUNTRY: ${{ steps.cfg.outputs.country }}
+          INPUT_REGION: ${{ steps.cfg.outputs.region }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           REPO_NAME: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
@@ -124,6 +182,8 @@ jobs:
           scrape_out = os.environ.get("SCRAPE_OUTCOME", "")
           enrich_out = os.environ.get("ENRICH_OUTCOME", "")
           mode = os.environ.get("INPUT_MODE", "").strip() or "both"
+          source = os.environ.get("INPUT_SOURCE", "").strip() or "auto"
+          input_country = os.environ.get("INPUT_COUNTRY", "").strip()
           input_region = os.environ.get("INPUT_REGION", "").strip()
           dry_run = os.environ.get("DRY_RUN", "").strip().lower() == "true"
           repo = os.environ.get("REPO_NAME", "berloga-lab/rootfaro")
@@ -136,13 +196,15 @@ jobs:
           lines = []
           if status == "success" and not failed_regions:
               prefix = "🧪 [dry-run] " if dry_run else ""
-              lines.append(f"✅ {prefix}RootFaro: сбор и обогащение завершены (режим: {mode})")
+              lines.append(f"✅ {prefix}RootFaro: обновление завершено (режим: {mode}, источник: {source})")
           elif status == "success" and failed_regions:
               lines.append(f"⚠️ RootFaro: завершено частично (не собрались: {', '.join(failed_regions)})")
           else:
               lines.append(f"⚠️ RootFaro: запуск завершился со статусом {status} (scrape={scrape_out or 'skip'}, enrich={enrich_out or 'skip'})")
               lines.append("ℹ️ Внимание: при сбое цифры ниже могут относиться к прошлому успешному прогону.")
 
+          if input_country:
+              lines.append(f"Страны запуска: {input_country}")
           if input_region:
               lines.append(f"Регион запуска: {input_region}")
 
@@ -155,7 +217,7 @@ jobs:
                       mark = "⚠️ " if r.get("stale") else "• "
                       lines.append(
                           f"{mark}{r['name']}: {r['active']} "
-                          f"(фермы: {r.get('farm_shop', 0)}, автоматы: {r.get('vending_total', r.get('vending_247', 0))}, "
+                          f"(фермы: {r.get('farm_shop', 0)}, автоматы: {r.get('vending_total', 0)}, "
                           f"24/7: {r.get('vending_247', 0)}, карантин: {r.get('quarantine', 0)})"
                       )
 
@@ -191,7 +253,7 @@ jobs:
               url,
               data=data,
               method="POST",
-              headers={"User-Agent": "RootFaro-Bot/1.9 (+https://github.com/berloga-lab/rootfaro)"},
+              headers={"User-Agent": "RootFaro-Bot/1.11 (+https://github.com/berloga-lab/rootfaro)"},
           )
           try:
               with urllib.request.urlopen(req, timeout=15) as resp:
