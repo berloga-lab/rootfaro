@@ -3017,26 +3017,26 @@
       ];
 
       const FULL_DAY_TO_TOKEN = [
-        [/montag|maandag|monday/gi, "mo"],
-        [/dienstag|dinsdag|tuesday/gi, "tu"],
-        [/mittwoch|woensdag|wednesday/gi, "we"],
-        [/donnerstag|donderdag|thursday/gi, "th"],
-        [/freitag|vrijdag|friday/gi, "fr"],
-        [/samstag|sonnabend|zaterdag|saturday/gi, "sa"],
-        [/sonntag|zondag|sunday/gi, "su"],
-        [/feiertage|feiertag|feestdagen/gi, "ph"],
-        [/januar|januari/gi, "jan"],
-        [/februar|februari/gi, "feb"],
-        [/märz|maart|march/gi, "mar"],
-        [/april/gi, "apr"],
-        [/mai|mei/gi, "may"],
-        [/juni|june/gi, "jun"],
-        [/juli|july/gi, "jul"],
-        [/august|augustus/gi, "aug"],
-        [/september/gi, "sep"],
-        [/oktober|october/gi, "oct"],
-        [/november/gi, "nov"],
-        [/dezember|december/gi, "dec"]
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(montag|maandag|monday)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "mo"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(dienstag|dinsdag|tuesday)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "tu"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(mittwoch|woensdag|wednesday)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "we"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(donnerstag|donderdag|thursday)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "th"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(freitag|vrijdag|friday)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "fr"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(samstag|sonnabend|zaterdag|saturday)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "sa"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(sonntag|zondag|sunday)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "su"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(feiertage|feiertag|feestdagen)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "ph"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(januar|januari|january)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "jan"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(februar|februari|february)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "feb"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(märz|maart|march)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "mar"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(april)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "apr"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(mai|mei)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "may"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(juni|june)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "jun"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(juli|july)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "jul"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(august|augustus)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "aug"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(september)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "sep"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(oktober|october)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "oct"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(november)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "nov"],
+        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(dezember|december)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "dec"]
       ];
 
       function splitOpeningHoursRules(rawStr) {
@@ -3083,7 +3083,7 @@
         for (let i = 0; i < FULL_DAY_TO_TOKEN.length; i++) {
           const pat = FULL_DAY_TO_TOKEN[i][0];
           const tKey = FULL_DAY_TO_TOKEN[i][1];
-          s = s.replace(pat, function () { return putPh(getHoursToken(tKey)); });
+          s = s.replace(pat, function (_, pre) { return pre + putPh(getHoursToken(tKey)); });
         }
 
         // 2. Prepositions & short words (iOS-safe, no lookbehind)
@@ -3247,6 +3247,7 @@
         const rules = splitOpeningHoursRules(str);
         let matchedAnyRule = false;
         let result = null;
+        let phLocked = false;
 
         for (let i = 0; i < rules.length; i++) {
           const rule = rules[i];
@@ -3277,11 +3278,14 @@
           }
 
           matchedAnyRule = true;
-          const appliesToday = (days.indexOf(today) !== -1) || (includesPH && isHolidayToday);
+          const matchedPH = includesPH && isHolidayToday;
+          const appliesToday = (days.indexOf(today) !== -1) || matchedPH;
           if (!appliesToday) continue;
+          if (phLocked && !matchedPH) continue;
 
           if (timesPart === "off" || timesPart === "closed") {
             result = false;
+            if (matchedPH) phLocked = true;
             continue;
           }
 
@@ -3299,6 +3303,7 @@
             }
           }
           result = openInRule;
+          if (matchedPH) phLocked = true;
         }
 
         const finalVal = !matchedAnyRule ? null : (result === null ? false : result);
@@ -4698,7 +4703,7 @@
         searchSuggestBox.classList.add("open");
       }
 
-      const CITY_SUFFIX_RE = /(heim|stadt|dorf|berg|burg|bach|feld|hausen|kirchen|ingen|see|tal|brück|brueck|rode|werth|dam|wijk|veen|kerk|voort|bos|stadt|platz|markt)$/i;
+      const CITY_SUFFIX_RE = /(heim|stadt|dorf|berg|burg|bach|feld|hausen|kirchen|ingen|see|tal|brück|brueck|rode|werth|dam|wijk|veen|kerk|voort|bos|platz|markt)$/i;
       const PRODUCT_STEM_RE = /^(яйц|молок|сыр|сир|масл|йогур|творо|морож|мяс|м'яс|свин|говяд|ялови|баран|птиц|птич|кури|курк|индей|інди|утк|качк|гус|дич|колба|ковба|ветчин|шинк|салям|сосис|гриль|шашл|рыб|риб|форел|мёд|мед|пасек|пасік|хлеб|хліб|выпеч|випіч|мук|борош|овощ|овоч|зелен|трав|гриб|трюфел|фрукт|карто|клубн|полун|спарж|ягод|яблок|яблук|груш|малин|голуб|лохин|череш|вишн|слив|тыкв|гарбуз|капуст|помид|томат|огур|огір|варен|джем|паст|макарон|пиво|вино|сидр|сок|сік|шнапс|ликер|лікёр|eggs?|milk|raw\s+milk|cheese|butter|yogurt|ice\s+cream|meat|pork|beef|poultry|chicken|venison|sausage|bbq|honey|bread|pastry|flour|jam|pasta|potato|asparagus|strawberr|berr|apple|vegetable|fruit|beer|wine|cider|juice|spirits|eier|milch|rohmilch|käse|kaese|butter|joghurt|quark|eis|fleisch|schwein|rind|geflügel|gefluegel|hähnchen|wildfleisch|wurst|bratwurst|schinken|salami|grill|fisch|forell|honig|imker|brot|brötchen|kuchen|mehl|marmelade|nudeln|kartoffel|spargel|erdbeer|beeren|apfel|äpfel|birne|gemüse|kräuter|kraeuter|pilz|trüffel|trueffel|champignon|obst|kürbis|bier|wein|schnaps|likör|saft|eieren|melk|kaas|boerenkaas|boter|kwark|boerenijs|vlees|varken|rund|kip|pluimvee|worst|honing|imkerij|brood|aardappel|asperge|aardbei|groente|kruiden|paddenstoel|appel|peren|sap|wijn|oeuf|œuf|lait|fromage|beurre|yaourt|glace|viande|porc|bœuf|boeuf|volaille|charcuterie|saucisse|poisson|truite|miel|pain|pomme|fraise|asperge|légume|legume|herbes|champignon|truffe|bière|biere|cidre|jus)/i;
 
       function isProductSearchQuery(queryText) {
@@ -4821,7 +4826,7 @@
       searchInput.addEventListener("input", function () {
         if (searchPlaceAnchor) clearSearchPlaceAnchor();
         searchQuery = searchInput.value;
-        searchClear.classList.toggle("visible", searchQuery.length > 0);
+        searchClear.classList.toggle("visible", searchQuery.trim().length > 0);
         clearTimeout(searchDebounce);
         clearTimeout(photonDebounce);
         searchDebounce = setTimeout(function () { applyFilters(false); }, 160);

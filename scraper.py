@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v2.13)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.0 — Geofabrik + Osmium + Overpass Fallback)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -18,7 +18,10 @@ import hashlib
 import json
 import math
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -48,7 +51,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.13 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.0 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -450,7 +453,7 @@ def fetch_overpass(query: str, deadline_sec: int = REGION_DEADLINE_SEC) -> dict[
             if _PREFERRED_MIRROR == mirror:
                 _PREFERRED_MIRROR = None
             err_str = str(exc).lower()
-            if any(k in err_str for k in ("network is unreachable", "errno 101", "name or service not known", "connection refused", "502")):
+            if any(k in err_str for k in ("network is unreachable", "errno 101", "name or service not known", "connection refused", "502", "503", "504")):
                 _MIRROR_COOLDOWN_UNTIL[mirror] = time.monotonic() + DEAD_MIRROR_COOLDOWN_SEC
                 print(f"  [!] Ошибка {mirror}: {exc} (пропускаем зеркало на {DEAD_MIRROR_COOLDOWN_SEC}с)", flush=True)
             elif "429" in err_str:
@@ -463,6 +466,311 @@ def fetch_overpass(query: str, deadline_sec: int = REGION_DEADLINE_SEC) -> dict[
                 time.sleep(1)
 
     raise RuntimeError(f"Все зеркала Overpass недоступны. Последняя ошибка: {last_err}")
+
+
+# ================= GEOFABRIK (.osm.pbf) + OSMIUM-TOOL ENGINE =================
+
+GEOFABRIK_BASE_URL = "https://download.geofabrik.de/europe"
+
+# Country ISO -> Geofabrik Europe slug (covers current 6 + future European expansion)
+GEOFABRIK_COUNTRY_SLUGS: dict[str, str] = {
+    "AD": "andorra",
+    "AL": "albania",
+    "AT": "austria",
+    "BA": "bosnia-herzegovina",
+    "BE": "belgium",
+    "BG": "bulgaria",
+    "BY": "belarus",
+    "CH": "switzerland",
+    "CY": "cyprus",
+    "CZ": "czech-republic",
+    "DE": "germany",
+    "DK": "denmark",
+    "EE": "estonia",
+    "ES": "spain",
+    "FI": "finland",
+    "FR": "france",
+    "GB": "great-britain",
+    "GR": "greece",
+    "HR": "croatia",
+    "HU": "hungary",
+    "IE": "ireland-and-northern-ireland",
+    "IS": "iceland",
+    "IT": "italy",
+    "LI": "liechtenstein",
+    "LT": "lithuania",
+    "LU": "luxembourg",
+    "LV": "latvia",
+    "MC": "monaco",
+    "MD": "moldova",
+    "ME": "montenegro",
+    "MK": "macedonia",
+    "MT": "malta",
+    "NL": "netherlands",
+    "NO": "norway",
+    "PL": "poland",
+    "PT": "portugal",
+    "RO": "romania",
+    "RS": "serbia",
+    "SE": "sweden",
+    "SI": "slovenia",
+    "SK": "slovakia",
+    "UA": "ukraine",
+    "XK": "kosovo",
+}
+
+# Fast single-state sub-extracts for targeted --region runs in large countries
+GEOFABRIK_REGION_SLUGS: dict[str, str] = {
+    "de-nrw-muensterland": "germany/nordrhein-westfalen",
+    "de-nrw-ruhr-rhein": "germany/nordrhein-westfalen",
+    "de-nrw-aachen-eifel": "germany/nordrhein-westfalen",
+    "de-bw-nord": "germany/baden-wuerttemberg",
+    "de-bw-sued": "germany/baden-wuerttemberg",
+    "de-bayern-nord": "germany/bayern",
+    "de-bayern-sued": "germany/bayern",
+}
+
+ALLOWED_OSM_CRAFTS = {
+    "brewery", "winery", "distillery", "beekeeper", "cider", "oil_mill", "cheese", "dairy",
+}
+
+_OSM_VENDING_MATCH_RE = re.compile(
+    r"milk|egg|food|cheese|meat|sausage|potato|vegetable|fruit|apple|strawberr|berr|"
+    r"asparagus|honey|bread|ice_cream|dairy|butter|farm|regional|juice|wine|cider|bbq|grill|fish",
+    re.I,
+)
+_OSM_VENDING_NAME_RE = re.compile(
+    r"milch|melk|eier|kartoffel|hof|boerderij|regiomat|frische|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer",
+    re.I,
+)
+
+
+def has_osmium_cli() -> bool:
+    return shutil.which("osmium") is not None
+
+
+def _matches_rootfaro_osm_filter(el_type: str, tags: dict[str, str]) -> bool:
+    """Exact tag filter matching the Overpass query (drops auxiliary polygon nodes like entrance=yes)."""
+    if el_type not in ("node", "way"):
+        return False
+    shop = tags.get("shop", "").strip().lower()
+    if shop in ("farm", "honey"):
+        return True
+    if tags.get("farm_shop", "").strip().lower() == "yes":
+        return True
+    if tags.get("craft", "").strip().lower() in ALLOWED_OSM_CRAFTS:
+        return True
+    if tags.get("amenity", "").strip().lower() == "vending_machine":
+        vending_val = tags.get("vending", "")
+        if vending_val and _OSM_VENDING_MATCH_RE.search(vending_val):
+            return True
+        if el_type == "node" and _OSM_VENDING_NAME_RE.search(tags.get("name", "")):
+            return True
+        return False
+    if el_type == "node" and tags.get("place", "").strip().lower() == "farm" and tags.get("produce", "").strip():
+        return True
+    return False
+
+
+def _iter_lon_lat_pairs(coords: Any):
+    if not isinstance(coords, (list, tuple)) or not coords:
+        return
+    if isinstance(coords[0], (int, float)) and len(coords) >= 2 and isinstance(coords[1], (int, float)):
+        yield float(coords[0]), float(coords[1])
+        return
+    for item in coords:
+        yield from _iter_lon_lat_pairs(item)
+
+
+def _geometry_center(geom: dict[str, Any] | None) -> tuple[float, float] | None:
+    """Return (lat, lon) center matching Overpass 'out center' bbox-midpoint semantics."""
+    if not isinstance(geom, dict):
+        return None
+    gtype = geom.get("type")
+    coords = geom.get("coordinates")
+    if gtype == "Point" and isinstance(coords, (list, tuple)) and len(coords) >= 2:
+        return float(coords[1]), float(coords[0])
+    min_lon = min_lat = float("inf")
+    max_lon = max_lat = float("-inf")
+    found = False
+    for lon, lat in _iter_lon_lat_pairs(coords):
+        found = True
+        if lon < min_lon:
+            min_lon = lon
+        if lon > max_lon:
+            max_lon = lon
+        if lat < min_lat:
+            min_lat = lat
+        if lat > max_lat:
+            max_lat = lat
+    if not found:
+        return None
+    return (min_lat + max_lat) / 2.0, (min_lon + max_lon) / 2.0
+
+
+def parse_osmium_geojsonseq(path: Path) -> list[dict[str, Any]]:
+    """Parse RFC 7464 GeoJSONSeq exported by `osmium export -a type,id -f geojsonseq` into Overpass-like elements."""
+    elements: list[dict[str, Any]] = []
+    seen_keys: set[tuple[str, Any]] = set()
+    with path.open("r", encoding="utf-8", errors="replace") as fh:
+        for raw_line in fh:
+            line = raw_line.lstrip("\x1e").strip()
+            if not line:
+                continue
+            try:
+                feat = json.loads(line)
+            except Exception:
+                continue
+            props = feat.get("properties")
+            if not isinstance(props, dict):
+                continue
+            el_type = str(props.get("@type") or "").strip().lower()
+            el_id = props.get("@id")
+            if el_type not in ("node", "way") or el_id is None:
+                continue
+            key = (el_type, el_id)
+            if key in seen_keys:
+                continue
+            tags = {
+                str(k): str(v)
+                for k, v in props.items()
+                if not str(k).startswith("@") and v is not None
+            }
+            if not _matches_rootfaro_osm_filter(el_type, tags):
+                continue
+            center = _geometry_center(feat.get("geometry"))
+            if center is None:
+                continue
+            lat, lon = center
+            seen_keys.add(key)
+            elements.append({
+                "type": el_type,
+                "id": el_id,
+                "lat": lat,
+                "lon": lon,
+                "tags": tags,
+            })
+    return elements
+
+
+def download_geofabrik_pbf(slug: str, dest: Path, timeout_sec: int = 180) -> None:
+    url = f"{GEOFABRIK_BASE_URL}/{slug}-latest.osm.pbf"
+    last_err: Exception | None = None
+    for attempt in range(1, 3):
+        t0 = time.monotonic()
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="GET")
+            with urllib.request.urlopen(req, timeout=timeout_sec) as resp, dest.open("wb") as out:
+                total_bytes = 0
+                while True:
+                    chunk = resp.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    out.write(chunk)
+                    total_bytes += len(chunk)
+            if total_bytes < 10_000:
+                raise RuntimeError(f"Подозрительно маленький PBF-файл ({total_bytes} байт): {url}")
+            mb = total_bytes / (1024 * 1024)
+            print(f"  [geofabrik] Скачано {slug} ({mb:.1f} МБ) за {time.monotonic() - t0:.1f}с", flush=True)
+            return
+        except Exception as exc:
+            last_err = exc
+            dest.unlink(missing_ok=True)
+            print(f"  [!] Попытка {attempt}/2 скачать {url} не удалась: {exc}", flush=True)
+            if attempt < 2:
+                time.sleep(3)
+    raise RuntimeError(f"Не удалось скачать Geofabrik {url}: {last_err}")
+
+
+def fetch_geofabrik_elements(slug: str) -> list[dict[str, Any]]:
+    """Download a Geofabrik PBF, filter with osmium tags-filter, export geojsonseq, and clean up immediately."""
+    with tempfile.TemporaryDirectory(prefix="rootfaro_pbf_") as tmpdir:
+        tmp = Path(tmpdir)
+        raw_pbf = tmp / "input.osm.pbf"
+        filtered_pbf = tmp / "filtered.osm.pbf"
+        geojson_path = tmp / "export.geojsonseq"
+
+        download_geofabrik_pbf(slug, raw_pbf)
+
+        t1 = time.monotonic()
+        cmd_filter = [
+            "osmium", "tags-filter", "--overwrite",
+            "-o", str(filtered_pbf),
+            str(raw_pbf),
+            "nw/shop=farm",
+            "nw/farm_shop=yes",
+            "nw/shop=honey",
+            "nw/craft=brewery,winery,distillery,beekeeper,cider,oil_mill,cheese,dairy",
+            "nw/amenity=vending_machine",
+            "n/place=farm",
+        ]
+        res_f = subprocess.run(cmd_filter, capture_output=True, text=True)
+        raw_pbf.unlink(missing_ok=True)  # Free disk space immediately
+        if res_f.returncode != 0:
+            raise RuntimeError(f"osmium tags-filter failed ({res_f.returncode}): {res_f.stderr.strip()}")
+
+        cmd_export = [
+            "osmium", "export",
+            "-a", "type,id",
+            "-f", "geojsonseq",
+            "--overwrite",
+            "-o", str(geojson_path),
+            str(filtered_pbf),
+        ]
+        res_e = subprocess.run(cmd_export, capture_output=True, text=True)
+        filtered_pbf.unlink(missing_ok=True)
+        if res_e.returncode != 0:
+            raise RuntimeError(f"osmium export failed ({res_e.returncode}): {res_e.stderr.strip()}")
+
+        elements = parse_osmium_geojsonseq(geojson_path)
+        print(
+            f"  [osmium] Извлечено {len(elements)} релевантных объектов из {slug} за {time.monotonic() - t1:.1f}с",
+            flush=True,
+        )
+        return elements
+
+
+def assign_elements_to_regions(
+    elements: list[dict[str, Any]],
+    regions: list[dict[str, Any]],
+    allow_edge_fallback: bool = False,
+) -> dict[str, list[dict[str, Any]]]:
+    """Assign each country element to at most one best matching region by bbox (closest center on overlaps)."""
+    by_region: dict[str, list[dict[str, Any]]] = {r["id"]: [] for r in regions}
+    centers = {
+        r["id"]: ((r["bbox"][0] + r["bbox"][2]) / 2.0, (r["bbox"][1] + r["bbox"][3]) / 2.0)
+        for r in regions
+    }
+    for el in elements:
+        lat = el.get("lat")
+        lon = el.get("lon")
+        if lat is None or lon is None:
+            continue
+        matched: list[dict[str, Any]] = []
+        for r in regions:
+            s, w, n, e = r["bbox"]
+            if s <= lat <= n and w <= lon <= e:
+                matched.append(r)
+        if len(matched) == 1:
+            by_region[matched[0]["id"]].append(el)
+        elif len(matched) > 1:
+            best = min(matched, key=lambda r: haversine_m(lat, lon, centers[r["id"]][0], centers[r["id"]][1]))
+            by_region[best["id"]].append(el)
+        elif allow_edge_fallback and regions:
+            # Capture coastal islands / tiny border slivers within 35 km of nearest country region bbox
+            best_r = None
+            best_d = 35_000.0
+            for r in regions:
+                s, w, n, e = r["bbox"]
+                clamped_lat = min(max(lat, s), n)
+                clamped_lon = min(max(lon, w), e)
+                d = haversine_m(lat, lon, clamped_lat, clamped_lon)
+                if d < best_d:
+                    best_d = d
+                    best_r = r
+            if best_r is not None:
+                by_region[best_r["id"]].append(el)
+    return by_region
 
 
 _VALID_HOST_RE = re.compile(
@@ -1696,15 +2004,83 @@ def rebuild_global_outputs(
     return len(unique_all)
 
 
+
+def _process_region_elements(
+    region: dict[str, Any],
+    elements: list[dict[str, Any]],
+    exclude_ids: set[str],
+    manual_points: list[dict[str, Any]],
+    quarantine_reasons_by_region: dict[str, Counter],
+    excluded_counts_by_region: dict[str, int],
+    dry_run: bool,
+    min_ratio_guard: float,
+) -> None:
+    rid = region["id"]
+    auto_points: list[dict[str, Any]] = []
+    quarantine_items: list[dict[str, Any]] = []
+    reasons: Counter = Counter()
+
+    for el in elements:
+        pt, q_reason = normalize_osm_element(el, region, exclude_ids)
+        if q_reason:
+            reasons[q_reason] += 1
+            if pt is not None:
+                quarantine_items.append(pt)
+        elif pt is not None:
+            auto_points.append(pt)
+
+    auto_points = dedupe_points(auto_points)
+    merged_points = merge_manual_for_region(auto_points, manual_points, region)
+
+    old_file = AUTO_DIR / f"{rid}.json"
+    if old_file.exists():
+        old_raw = json.loads(old_file.read_text(encoding="utf-8"))
+        old_pts = old_raw if isinstance(old_raw, list) else old_raw.get("points", [])
+        if old_pts and len(auto_points) < len(old_pts) * min_ratio_guard:
+            quarantine_reasons_by_region[rid] = reasons
+            excluded_counts_by_region[rid] = reasons.get("manual_blacklist", 0)
+            print(
+                f"::warning::{rid}: получено {len(auto_points)} точек вместо {len(old_pts)}, оставлены прежние данные (карантин: {dict(reasons)})",
+                flush=True,
+            )
+            return
+
+    if not dry_run:
+        write_json(AUTO_DIR / f"{rid}.json", auto_points)
+        write_json(MERGED_DIR / f"{rid}.json", merged_points)
+        write_json(QUARANTINE_DIR / f"{rid}.json", quarantine_items)
+
+    quarantine_reasons_by_region[rid] = reasons
+    excluded_counts_by_region[rid] = reasons.get("manual_blacklist", 0)
+
+    farm_cnt = sum(1 for p in merged_points if "farm_shop" in p["categories"])
+    prod_cnt = sum(1 for p in merged_points if "producer" in p["categories"])
+    v247_cnt = sum(1 for p in merged_points if p["is_24_7"])
+    vend_cnt = sum(1 for p in merged_points if p.get("is_vending"))
+    print(
+        f"  [{rid}] Активных: {len(merged_points)} (фермы: {farm_cnt}, производства: {prod_cnt}, "
+        f"автоматы: {vend_cnt}, подтв. 24/7: {v247_cnt}) | Карантин: {len(quarantine_items)} "
+        f"{dict(reasons) if reasons else ''}",
+        flush=True,
+    )
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.13")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.0")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
+    parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
+    parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")
     args = parser.parse_args()
 
     all_regions = load_regions()
     target_rid = (args.region or "").strip()
+    country_filters = {
+        normalize_country_code(c, "cli")
+        for c in re.split(r"[,\s;]+", (args.country or "").strip())
+        if c.strip()
+    }
 
     if target_rid:
         selected = [r for r in all_regions if r["id"] == target_rid]
@@ -1713,6 +2089,11 @@ def main() -> None:
             sys.exit(1)
     else:
         selected = [r for r in all_regions if r["enabled"]]
+        if country_filters:
+            selected = [r for r in selected if r["country"] in country_filters]
+            if not selected:
+                print(f"Ошибка: активные регионы для стран {sorted(country_filters)} не найдены в regions.json", file=sys.stderr)
+                sys.exit(1)
 
     if args.max_regions and args.max_regions > 0:
         selected = selected[: args.max_regions]
@@ -1724,103 +2105,143 @@ def main() -> None:
     if args.dry_run:
         print("Режим --dry-run: файлы на диск записываться не будут.", flush=True)
 
+    use_geofabrik = False
+    if args.source == "geofabrik":
+        if not has_osmium_cli():
+            sys.exit("Ошибка: выбран --source geofabrik, но утилита osmium не установлена в системе.")
+        use_geofabrik = True
+    elif args.source == "auto":
+        use_geofabrik = has_osmium_cli()
+
+    print(
+        f"Источник OSM: {'Geofabrik (.osm.pbf + osmium)' if use_geofabrik else 'Overpass API'} | "
+        f"Регионов к сбору: {len(selected)}",
+        flush=True,
+    )
+
     quarantine_reasons_by_region: dict[str, Counter] = {}
     excluded_counts_by_region: dict[str, int] = {}
-
-    queue = [(r, 1) for r in selected]
     failed: list[str] = []
     done = 0
-    did_round2_pause = False
 
-    while queue:
-        region, round_no = queue.pop(0)
-        if round_no == 2 and not did_round2_pause:
-            did_round2_pause = True
-            print("Пауза 10с перед повторной попыткой неудавшихся регионов...", flush=True)
-            time.sleep(10)
+    overpass_fallback_regions: list[dict[str, Any]] = []
 
-        rid = region["id"]
-        print(
-            f"=== [{done + 1}/{len(selected)}] Сбор (раунд {round_no}): {region['name']} ({rid}, страна: {region['country']}) ===",
-            flush=True,
-        )
-        query = build_overpass_query(region)
-        try:
-            payload = fetch_overpass(query)
-        except RuntimeError as exc:
-            print(f"  [!] {rid}: {exc}", flush=True)
-            if round_no == 1:
-                queue.append((region, 2))
+    if use_geofabrik:
+        # Group selected regions by country so each country PBF is downloaded & filtered ONCE
+        by_country: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for r in selected:
+            by_country[r["country"]].append(r)
+
+        enabled_count_by_country = Counter(r["country"] for r in all_regions if r["enabled"])
+
+        for cc, country_regions in by_country.items():
+            # Use compact sub-extract if only 1 region (or all selected regions share the same sub-extract)
+            sub_slugs = {GEOFABRIK_REGION_SLUGS.get(r["id"]) for r in country_regions}
+            if len(sub_slugs) == 1 and None not in sub_slugs:
+                slug = next(iter(sub_slugs))
             else:
-                failed.append(rid)
-            continue
+                slug = GEOFABRIK_COUNTRY_SLUGS.get(cc)
 
-        done += 1
-        elements = payload.get("elements") or []
-        print(f"  Получено сырых объектов из OSM (внутри границ {region['country']}): {len(elements)}", flush=True)
-
-        auto_points: list[dict[str, Any]] = []
-        quarantine_items: list[dict[str, Any]] = []
-        reasons: Counter = Counter()
-
-        for el in elements:
-            pt, q_reason = normalize_osm_element(el, region, exclude_ids)
-            if q_reason:
-                reasons[q_reason] += 1
-                if pt is not None:
-                    quarantine_items.append(pt)
-            elif pt is not None:
-                auto_points.append(pt)
-
-        auto_points = dedupe_points(auto_points)
-        merged_points = merge_manual_for_region(auto_points, manual_points, region)
-
-        old_file = AUTO_DIR / f"{rid}.json"
-        if old_file.exists():
-            old_raw = json.loads(old_file.read_text(encoding="utf-8"))
-            old_pts = old_raw if isinstance(old_raw, list) else old_raw.get("points", [])
-            if old_pts and len(auto_points) < len(old_pts) * 0.5:
-                quarantine_reasons_by_region[rid] = reasons
-                excluded_counts_by_region[rid] = reasons.get("manual_blacklist", 0)
-                print(
-                    f"::warning::{rid}: получено {len(auto_points)} точек вместо {len(old_pts)}, оставлены прежние данные (карантин: {dict(reasons)})",
-                    flush=True,
-                )
+            if not slug:
+                print(f"  [!] Нет Geofabrik slug для страны {cc} — отправляем в Overpass fallback.", flush=True)
+                overpass_fallback_regions.extend(country_regions)
                 continue
 
-        if not args.dry_run:
-            write_json(AUTO_DIR / f"{rid}.json", auto_points)
-            write_json(MERGED_DIR / f"{rid}.json", merged_points)
-            write_json(QUARANTINE_DIR / f"{rid}.json", quarantine_items)
+            print(
+                f"=== [Geofabrik] Страна {cc} (extract: {slug}, регионов: {len(country_regions)}) ===",
+                flush=True,
+            )
+            try:
+                elements = fetch_geofabrik_elements(slug)
+            except Exception as exc:
+                print(f"  [!] Сбой Geofabrik для {cc} ({slug}): {exc}", flush=True)
+                if args.source == "auto":
+                    print(f"  [fallback] Переключаем регионы {cc} на Overpass...", flush=True)
+                    overpass_fallback_regions.extend(country_regions)
+                else:
+                    failed.extend(r["id"] for r in country_regions)
+                continue
 
-        quarantine_reasons_by_region[rid] = reasons
-        excluded_counts_by_region[rid] = reasons.get("manual_blacklist", 0)
+            is_full_country = (len(country_regions) >= enabled_count_by_country[cc]) and not target_rid
+            assigned = assign_elements_to_regions(elements, country_regions, allow_edge_fallback=is_full_country)
+            for region in country_regions:
+                reg_els = assigned.get(region["id"], [])
+                _process_region_elements(
+                    region=region,
+                    elements=reg_els,
+                    exclude_ids=exclude_ids,
+                    manual_points=manual_points,
+                    quarantine_reasons_by_region=quarantine_reasons_by_region,
+                    excluded_counts_by_region=excluded_counts_by_region,
+                    dry_run=args.dry_run,
+                    min_ratio_guard=0.15,
+                )
+                done += 1
+    else:
+        overpass_fallback_regions = list(selected)
 
-        farm_cnt = sum(1 for p in merged_points if "farm_shop" in p["categories"])
-        prod_cnt = sum(1 for p in merged_points if "producer" in p["categories"])
-        v247_cnt = sum(1 for p in merged_points if p["is_24_7"])
-        vend_cnt = sum(1 for p in merged_points if p.get("is_vending"))
-        print(
-            f"  Активных: {len(merged_points)} (фермы: {farm_cnt}, производства: {prod_cnt}, "
-            f"автоматы: {vend_cnt}, подтв. 24/7: {v247_cnt}) | Карантин: {len(quarantine_items)} "
-            f"{dict(reasons) if reasons else ''}",
-            flush=True,
-        )
+    # Overpass path (either explicit --source overpass, or fallback if osmium/Geofabrik failed)
+    if overpass_fallback_regions:
+        queue = [(r, 1) for r in overpass_fallback_regions]
+        did_round2_pause = False
 
-        if queue and queue[0][0]["id"] != rid:
-            time.sleep(2)
+        while queue:
+            region, round_no = queue.pop(0)
+            if round_no == 2 and not did_round2_pause:
+                did_round2_pause = True
+                print("Пауза 10с перед повторной попыткой неудавшихся регионов...", flush=True)
+                time.sleep(10)
+
+            rid = region["id"]
+            print(
+                f"=== [{done + 1}/{len(selected)}] Сбор Overpass (раунд {round_no}): {region['name']} ({rid}, страна: {region['country']}) ===",
+                flush=True,
+            )
+            query = build_overpass_query(region)
+            try:
+                payload = fetch_overpass(query)
+            except RuntimeError as exc:
+                print(f"  [!] {rid}: {exc}", flush=True)
+                if round_no == 1:
+                    queue.append((region, 2))
+                else:
+                    failed.append(rid)
+                continue
+
+            done += 1
+            elements = payload.get("elements") or []
+            print(f"  Получено сырых объектов из OSM (внутри границ {region['country']}): {len(elements)}", flush=True)
+            _process_region_elements(
+                region=region,
+                elements=elements,
+                exclude_ids=exclude_ids,
+                manual_points=manual_points,
+                quarantine_reasons_by_region=quarantine_reasons_by_region,
+                excluded_counts_by_region=excluded_counts_by_region,
+                dry_run=args.dry_run,
+                min_ratio_guard=0.5,
+            )
+            if queue and queue[0][0]["id"] != rid:
+                time.sleep(2)
 
     if failed:
         print(f"::warning::Не собраны регионы (оставлены прежние данные, если были): {', '.join(failed)}", flush=True)
     if selected and not done:
-        sys.exit("Ни один регион не собран: Overpass недоступен")
+        sys.exit("Ни один регион не собран: источник OSM недоступен")
 
     if args.dry_run:
         print("\nРежим --dry-run завершён успешно (файлы не изменялись).", flush=True)
         return
 
-    partial = bool(target_rid or (args.max_regions and args.max_regions > 0))
-    total_unique = rebuild_global_outputs(all_regions, quarantine_reasons_by_region, excluded_counts_by_region, partial_run=partial, failed_regions=set(failed))
+    enabled_total = sum(1 for r in all_regions if r["enabled"])
+    partial = bool(target_rid or country_filters or (args.max_regions and 0 < args.max_regions < enabled_total))
+    total_unique = rebuild_global_outputs(
+        all_regions,
+        quarantine_reasons_by_region,
+        excluded_counts_by_region,
+        partial_run=partial,
+        failed_regions=set(failed),
+    )
     print(f"\nГотово! Всего уникальных точек: {total_unique}. Отчёт сохранён в REPORT.md", flush=True)
 
 
