@@ -10880,6 +10880,71 @@
     "osm_url": "https://www.openstreetmap.org/node/10915750785"
   },
   {
+    "id": "osm-node-11236814280",
+    "name": "GreenPlantern",
+    "name_is_fallback": false,
+    "lat": 53.916438,
+    "lon": 10.824803,
+    "region_id": "de-nord",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "mushrooms"
+    ],
+    "products_confirmed": [
+      "mushrooms"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Sa 08:00-18:00",
+      "self_service": null,
+      "raw": "Mo-Sa 08:00-18:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Stolpstraße 15",
+      "postcode": "23569",
+      "city": "Lübeck",
+      "formatted": "Stolpstraße 15, 23569 Lübeck"
+    },
+    "contacts": {
+      "website": "https://greenplantern.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11236814280"
+  },
+  {
     "id": "osm-node-11444090950",
     "name": "Gut Haidehof",
     "name_is_fallback": false,
@@ -14785,65 +14850,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11078226694"
-  },
-  {
-    "id": "osm-node-11236814280",
-    "name": "GreenPlantern",
-    "name_is_fallback": false,
-    "lat": 53.916438,
-    "lon": 10.824803,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:00-18:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Stolpstraße 15",
-      "postcode": "23569",
-      "city": "Lübeck",
-      "formatted": "Stolpstraße 15, 23569 Lübeck"
-    },
-    "contacts": {
-      "website": "https://greenplantern.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11236814280"
   },
   {
     "id": "osm-node-11281363412",
@@ -36763,6 +36769,69 @@
     "osm_url": "https://www.openstreetmap.org/way/381005752"
   },
   {
+    "id": "osm-way-479010033",
+    "name": "Arbeitsstätte \"In der Lehmkuhl\"",
+    "name_is_fallback": false,
+    "lat": 54.196087,
+    "lon": 12.164501,
+    "region_id": "de-nord",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "mushrooms"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "mushrooms"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.ggp-gruppe.de/teilhabeleistungen-erwachsene/tagesstrukturierende-angebote/arbeitstagesstaette-in-der-lehmkuhl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Züchten und verkaufen verschiedene Speisepilze",
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/479010033"
+  },
+  {
     "id": "osm-way-1206543063",
     "name": "Dithmarscher Privatbrauerei Karl Hintz",
     "name_is_fallback": false,
@@ -41244,63 +41313,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/349443117"
-  },
-  {
-    "id": "osm-way-479010033",
-    "name": "Arbeitsstätte \"In der Lehmkuhl\"",
-    "name_is_fallback": false,
-    "lat": 54.196087,
-    "lon": 12.164501,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.ggp-gruppe.de/teilhabeleistungen-erwachsene/tagesstrukturierende-angebote/arbeitstagesstaette-in-der-lehmkuhl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Züchten und verkaufen verschiedene Speisepilze",
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/479010033"
   },
   {
     "id": "osm-way-1448303206",

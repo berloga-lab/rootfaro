@@ -162,6 +162,80 @@
     "osm_url": "https://www.openstreetmap.org/node/6717781329"
   },
   {
+    "id": "osm-node-2733440915",
+    "name": "de Versboerderij de Volharding",
+    "name_is_fallback": false,
+    "lat": 52.315834,
+    "lon": 4.708334,
+    "region_id": "nl-west-randstad",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "produce"
+    ],
+    "products_l2": [
+      "eggs",
+      "cheese",
+      "potatoes",
+      "vegetables",
+      "mushrooms",
+      "fruit"
+    ],
+    "products_confirmed": [
+      "eggs",
+      "cheese",
+      "potatoes",
+      "vegetables",
+      "mushrooms",
+      "fruit"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Tu-Fr 09:30-17:30; Sa 09:00-16:00",
+      "self_service": null,
+      "raw": "Tu-Fr 09:30-17:30; Sa 09:00-16:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Hoofdweg 516",
+      "postcode": "2132MH",
+      "city": "Hoofddorp",
+      "formatted": "Hoofdweg 516, 2132MH Hoofddorp"
+    },
+    "contacts": {
+      "website": "http://deversboerderij.nl",
+      "phone": "+31 23 561 6268"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2733440915"
+  },
+  {
     "id": "osm-node-2833410917",
     "name": "Boerderij Buitenverwachting",
     "name_is_fallback": false,
@@ -236,78 +310,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2833410917"
-  },
-  {
-    "id": "osm-node-2733440915",
-    "name": "de Versboerderij de Volharding",
-    "name_is_fallback": false,
-    "lat": 52.315834,
-    "lon": 4.708334,
-    "region_id": "nl-west-randstad",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "cheese",
-      "potatoes",
-      "vegetables",
-      "fruit"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "cheese",
-      "potatoes",
-      "vegetables",
-      "fruit"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Fr 09:30-17:30; Sa 09:00-16:00",
-      "self_service": null,
-      "raw": "Tu-Fr 09:30-17:30; Sa 09:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Hoofdweg 516",
-      "postcode": "2132MH",
-      "city": "Hoofddorp",
-      "formatted": "Hoofdweg 516, 2132MH Hoofddorp"
-    },
-    "contacts": {
-      "website": "http://deversboerderij.nl",
-      "phone": "+31 23 561 6268"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2733440915"
   },
   {
     "id": "osm-node-2833170261",
@@ -10652,6 +10654,87 @@
     "osm_url": "https://www.openstreetmap.org/node/11128571993"
   },
   {
+    "id": "osm-node-13728279457",
+    "name": "Автомат • Foodpoint Westerhoven",
+    "name_is_fallback": true,
+    "lat": 51.331845,
+    "lon": 5.402019,
+    "region_id": "nl-west-randstad",
+    "country": "NL",
+    "categories": [
+      "vending"
+    ],
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce",
+      "bakery"
+    ],
+    "products_l2": [
+      "eggs",
+      "cheese",
+      "meat_general",
+      "potatoes",
+      "vegetables",
+      "mushrooms",
+      "bread"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "cheese",
+      "meat_general",
+      "potatoes",
+      "vegetables",
+      "mushrooms",
+      "bread"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "card",
+      "mobile"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": "Onbemand streekproductenpunt met verse en lokale producten uit de regio. In onze automaten vind je brood en banket, zuivel, eieren, kaas, paddenstoelen, aardappelen, vlees, frisdrank, repen en snacks. Geopend ma-za 07:00-23:00, zo 09:00-23:00.",
+    "organic": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13728279457"
+  },
+  {
     "id": "osm-node-2600497384",
     "name": "Brouwerij Maximus B.V.",
     "name_is_fallback": false,
@@ -14554,85 +14637,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8567450330"
-  },
-  {
-    "id": "osm-node-13728279457",
-    "name": "Автомат • Foodpoint Westerhoven",
-    "name_is_fallback": true,
-    "lat": 51.331845,
-    "lon": 5.402019,
-    "region_id": "nl-west-randstad",
-    "country": "NL",
-    "categories": [
-      "vending"
-    ],
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "bakery"
-    ],
-    "products_l2": [
-      "eggs",
-      "cheese",
-      "meat_general",
-      "potatoes",
-      "vegetables",
-      "bread"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "cheese",
-      "meat_general",
-      "potatoes",
-      "vegetables",
-      "bread"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "card",
-      "mobile"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": "Onbemand streekproductenpunt met verse en lokale producten uit de regio. In onze automaten vind je brood en banket, zuivel, eieren, kaas, paddenstoelen, aardappelen, vlees, frisdrank, repen en snacks. Geopend ma-za 07:00-23:00, zo 09:00-23:00.",
-    "organic": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13728279457"
   },
   {
     "id": "osm-node-14159415766",

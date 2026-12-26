@@ -15090,6 +15090,78 @@
     "osm_url": "https://www.openstreetmap.org/node/7429980904"
   },
   {
+    "id": "osm-node-8462977315",
+    "name": "Hofladen Dengler",
+    "name_is_fallback": false,
+    "lat": 49.598518,
+    "lon": 10.932998,
+    "region_id": "de-bayern-nord",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "produce"
+    ],
+    "products_l2": [
+      "eggs",
+      "vegetables",
+      "mushrooms",
+      "fruit"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "vegetables",
+      "mushrooms",
+      "fruit"
+    ],
+    "hours": {
+      "shop": "Mo-Sa 07:00-20:00; Su,PH 08:00-12:00,18:00-20:00",
+      "self_service": null,
+      "raw": "Mo-Sa 07:00-20:00; Su,PH 08:00-12:00,18:00-20:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Reitersbergstraße 20",
+      "postcode": "91056",
+      "city": "Erlangen",
+      "formatted": "Reitersbergstraße 20, 91056 Erlangen"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8462977315"
+  },
+  {
     "id": "osm-node-9208264616",
     "name": "Автомат • Familie Klenk",
     "name_is_fallback": true,
@@ -19456,76 +19528,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7846053803"
-  },
-  {
-    "id": "osm-node-8462977315",
-    "name": "Hofladen Dengler",
-    "name_is_fallback": false,
-    "lat": 49.598518,
-    "lon": 10.932998,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "vegetables",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "vegetables",
-      "fruit"
-    ],
-    "hours": {
-      "shop": "Mo-Sa 07:00-20:00; Su,PH 08:00-12:00,18:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Sa 07:00-20:00; Su,PH 08:00-12:00,18:00-20:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Reitersbergstraße 20",
-      "postcode": "91056",
-      "city": "Erlangen",
-      "formatted": "Reitersbergstraße 20, 91056 Erlangen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8462977315"
   },
   {
     "id": "osm-node-8462977316",
@@ -27595,6 +27597,69 @@
     "osm_url": "https://www.openstreetmap.org/way/204317167"
   },
   {
+    "id": "osm-way-215059818",
+    "name": "Wild Speisepilze",
+    "name_is_fallback": false,
+    "lat": 49.867947,
+    "lon": 10.043066,
+    "region_id": "de-bayern-nord",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "mushrooms"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "mushrooms"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Burggrumbacher Straße 7",
+      "postcode": "97294",
+      "city": "Unterpleichfeld",
+      "formatted": "Burggrumbacher Straße 7, 97294 Unterpleichfeld"
+    },
+    "contacts": {
+      "website": "https://speisepilze.de",
+      "phone": "+49 9367 99373"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/215059818"
+  },
+  {
     "id": "osm-way-216053240",
     "name": "Gasthof-Brennerei Steinlein",
     "name_is_fallback": false,
@@ -34390,63 +34455,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/171750842"
-  },
-  {
-    "id": "osm-way-215059818",
-    "name": "Wild Speisepilze",
-    "name_is_fallback": false,
-    "lat": 49.867947,
-    "lon": 10.043066,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Burggrumbacher Straße 7",
-      "postcode": "97294",
-      "city": "Unterpleichfeld",
-      "formatted": "Burggrumbacher Straße 7, 97294 Unterpleichfeld"
-    },
-    "contacts": {
-      "website": "https://speisepilze.de",
-      "phone": "+49 9367 99373"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/215059818"
   },
   {
     "id": "osm-way-219720792",

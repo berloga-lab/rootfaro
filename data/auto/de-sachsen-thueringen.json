@@ -4635,6 +4635,69 @@
     "osm_url": "https://www.openstreetmap.org/node/6764461128"
   },
   {
+    "id": "osm-node-7603432012",
+    "name": "Trüffelhandel Kohlo",
+    "name_is_fallback": false,
+    "lat": 51.457498,
+    "lon": 12.636072,
+    "region_id": "de-sachsen-thueringen",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "mushrooms"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "mushrooms"
+    ],
+    "hours": {
+      "shop": "Tu,Th 18:00+; Mo,We,Fr,Sa,Su,PH off",
+      "self_service": null,
+      "raw": "Tu,Th 18:00+; Mo,We,Fr,Sa,Su,PH off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Schulstraße 20",
+      "postcode": "04838",
+      "city": "Eilenburg",
+      "formatted": "Schulstraße 20, 04838 Eilenburg"
+    },
+    "contacts": {
+      "website": "http://www.trueffel-jaeger.de/laden.html",
+      "phone": "+49 3423 603053"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7603432012"
+  },
+  {
     "id": "osm-node-7721012882",
     "name": "Hofladen Zitzmannmühle",
     "name_is_fallback": false,
@@ -10178,63 +10241,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7467296593"
   },
   {
-    "id": "osm-node-7603432012",
-    "name": "Trüffelhandel Kohlo",
-    "name_is_fallback": false,
-    "lat": 51.457498,
-    "lon": 12.636072,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu,Th 18:00+; Mo,We,Fr,Sa,Su,PH off",
-      "self_service": null,
-      "raw": "Tu,Th 18:00+; Mo,We,Fr,Sa,Su,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Schulstraße 20",
-      "postcode": "04838",
-      "city": "Eilenburg",
-      "formatted": "Schulstraße 20, 04838 Eilenburg"
-    },
-    "contacts": {
-      "website": "http://www.trueffel-jaeger.de/laden.html",
-      "phone": "+49 3423 603053"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7603432012"
-  },
-  {
     "id": "osm-node-7695800516",
     "name": "Straußenfarm Burkardt",
     "name_is_fallback": false,
@@ -14117,6 +14123,69 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12251291732"
+  },
+  {
+    "id": "osm-node-12703094861",
+    "name": "Pilzhof Breitenholz",
+    "name_is_fallback": false,
+    "lat": 51.382619,
+    "lon": 10.354423,
+    "region_id": "de-sachsen-thueringen",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "mushrooms"
+    ],
+    "products_confirmed": [
+      "mushrooms"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Fr 08:00-16:00; Sa 08:00-12:00; Su,PH off",
+      "self_service": null,
+      "raw": "Mo-Fr 08:00-16:00; Sa 08:00-12:00; Su,PH off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Waldstraße 25",
+      "postcode": "37327",
+      "city": "Leinefelde-Worbis",
+      "formatted": "Waldstraße 25, 37327 Leinefelde-Worbis"
+    },
+    "contacts": {
+      "website": "https://pilzhof-breitenholz.de",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12703094861"
   },
   {
     "id": "osm-node-12736411321",
@@ -20173,63 +20242,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12692677501"
-  },
-  {
-    "id": "osm-node-12703094861",
-    "name": "Pilzhof Breitenholz",
-    "name_is_fallback": false,
-    "lat": 51.382619,
-    "lon": 10.354423,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-16:00; Sa 08:00-12:00; Su,PH off",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-16:00; Sa 08:00-12:00; Su,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Waldstraße 25",
-      "postcode": "37327",
-      "city": "Leinefelde-Worbis",
-      "formatted": "Waldstraße 25, 37327 Leinefelde-Worbis"
-    },
-    "contacts": {
-      "website": "https://pilzhof-breitenholz.de",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12703094861"
   },
   {
     "id": "osm-node-12757337518",

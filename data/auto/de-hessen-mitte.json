@@ -32677,6 +32677,69 @@
     "osm_url": "https://www.openstreetmap.org/node/12251291732"
   },
   {
+    "id": "osm-node-12703094861",
+    "name": "Pilzhof Breitenholz",
+    "name_is_fallback": false,
+    "lat": 51.382619,
+    "lon": 10.354423,
+    "region_id": "de-hessen-mitte",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "mushrooms"
+    ],
+    "products_confirmed": [
+      "mushrooms"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Fr 08:00-16:00; Sa 08:00-12:00; Su,PH off",
+      "self_service": null,
+      "raw": "Mo-Fr 08:00-16:00; Sa 08:00-12:00; Su,PH off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Waldstraße 25",
+      "postcode": "37327",
+      "city": "Leinefelde-Worbis",
+      "formatted": "Waldstraße 25, 37327 Leinefelde-Worbis"
+    },
+    "contacts": {
+      "website": "https://pilzhof-breitenholz.de",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12703094861"
+  },
+  {
     "id": "osm-node-13094755881",
     "name": "Gemüsehof Reinheimer",
     "name_is_fallback": false,
@@ -54880,63 +54943,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12196447316"
   },
   {
-    "id": "osm-node-12703094861",
-    "name": "Pilzhof Breitenholz",
-    "name_is_fallback": false,
-    "lat": 51.382619,
-    "lon": 10.354423,
-    "region_id": "de-hessen-mitte",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-16:00; Sa 08:00-12:00; Su,PH off",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-16:00; Sa 08:00-12:00; Su,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Waldstraße 25",
-      "postcode": "37327",
-      "city": "Leinefelde-Worbis",
-      "formatted": "Waldstraße 25, 37327 Leinefelde-Worbis"
-    },
-    "contacts": {
-      "website": "https://pilzhof-breitenholz.de",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12703094861"
-  },
-  {
     "id": "osm-node-12788127221",
     "name": "Nicole Kost - Wein und Spirituosten",
     "name_is_fallback": false,
@@ -57685,6 +57691,69 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/211040047"
+  },
+  {
+    "id": "osm-way-215059818",
+    "name": "Wild Speisepilze",
+    "name_is_fallback": false,
+    "lat": 49.867947,
+    "lon": 10.043066,
+    "region_id": "de-hessen-mitte",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "mushrooms"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "mushrooms"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Burggrumbacher Straße 7",
+      "postcode": "97294",
+      "city": "Unterpleichfeld",
+      "formatted": "Burggrumbacher Straße 7, 97294 Unterpleichfeld"
+    },
+    "contacts": {
+      "website": "https://speisepilze.de",
+      "phone": "+49 9367 99373"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false
+    },
+    "notes": null,
+    "organic": true,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/215059818"
   },
   {
     "id": "osm-way-219116179",
@@ -71158,63 +71227,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/207708911"
-  },
-  {
-    "id": "osm-way-215059818",
-    "name": "Wild Speisepilze",
-    "name_is_fallback": false,
-    "lat": 49.867947,
-    "lon": 10.043066,
-    "region_id": "de-hessen-mitte",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Burggrumbacher Straße 7",
-      "postcode": "97294",
-      "city": "Unterpleichfeld",
-      "formatted": "Burggrumbacher Straße 7, 97294 Unterpleichfeld"
-    },
-    "contacts": {
-      "website": "https://speisepilze.de",
-      "phone": "+49 9367 99373"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false
-    },
-    "notes": null,
-    "organic": true,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/215059818"
   },
   {
     "id": "osm-way-223978090",
