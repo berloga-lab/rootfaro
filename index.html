@@ -3588,6 +3588,22 @@
         }
       }
 
+      const SPECIFIC_MEAT_L2 = ["beef", "pork", "poultry", "game", "sausages", "bbq_meat"];
+      const SPECIFIC_DAIRY_L2 = ["raw_milk", "milk", "cheese", "butter", "yogurt", "eggs", "ice_cream"];
+
+      function filterDisplayL2(keys, allPointKeys) {
+        const list = Array.isArray(keys) ? keys : [];
+        if (list.length === 0) return [];
+        const full = Array.isArray(allPointKeys) && allPointKeys.length ? allPointKeys : list;
+        const hasSpecificMeat = SPECIFIC_MEAT_L2.some(function (k) { return full.indexOf(k) !== -1; });
+        const hasSpecificDairy = SPECIFIC_DAIRY_L2.some(function (k) { return full.indexOf(k) !== -1; });
+        return list.filter(function (k) {
+          if (k === "meat_general" && hasSpecificMeat) return false;
+          if (k === "dairy_general" && hasSpecificDairy) return false;
+          return true;
+        });
+      }
+
       function buildPlaceCardHtml(p, distKm, showNoteControls) {
         const cats = p.categories || [];
         const isFav = favorites.has(p.id);
@@ -3626,8 +3642,9 @@
         const hoursPreview = formatOpeningHoursLocalized(hoursRawPreview);
         const subLine = [locStr, hoursPreview].filter(Boolean).join(" • ");
 
-        const tagKeys = (p.products_l2 && p.products_l2.length > 0)
-          ? p.products_l2.slice(0, 5).map(getL2Label)
+        const cleanCardL2 = filterDisplayL2(p.products_l2 || [], p.products_l2 || []);
+        const tagKeys = (cleanCardL2.length > 0)
+          ? cleanCardL2.slice(0, 5).map(getL2Label)
           : (p.products_l1 || []).map(function (k) { return (PRODUCT_L1_EMOJI[k] ? PRODUCT_L1_EMOJI[k] + " " : "") + getL1Label(k); });
 
         const prodTags = tagKeys.map(function (label) {
@@ -4067,19 +4084,24 @@
           (p.products_l2 || []).forEach(function (k) {
             if (!confSet.has(k) && !rawInfSet.has(k) && siteList.indexOf(k) === -1) siteList.push(k);
           });
+          const allL2ForClean = p.products_l2 || [];
+          const cleanSiteList = filterDisplayL2(siteList, allL2ForClean);
           const siteSet = new Set(siteList);
-          const infList = (p.products_inferred || []).filter(function (k) { return !confSet.has(k) && !siteSet.has(k); });
-          const confirmedTags = (p.products_confirmed || []).map(function (k) {
+          const infList = filterDisplayL2(
+            (p.products_inferred || []).filter(function (k) { return !confSet.has(k) && !siteSet.has(k); }),
+            allL2ForClean
+          );
+          const confirmedTags = filterDisplayL2(p.products_confirmed || [], allL2ForClean).map(function (k) {
             return '<span class="prod-tag">' + escapeHtml(getL2Label(k)) + "</span>";
           });
           const mainTags = l1Tags.concat(confirmedTags);
           if (mainTags.length > 0) {
             productsHtml += '<div class="tag-row">' + mainTags.join("") + "</div>";
           }
-          if (siteList.length > 0) {
+          if (cleanSiteList.length > 0) {
             productsHtml +=
               '<div class="inferred-note">' + escapeHtml(t("detail_products_site")) + "</div>" +
-              '<div class="tag-row">' + siteList.map(function (k) {
+              '<div class="tag-row">' + cleanSiteList.map(function (k) {
                 return '<span class="prod-tag-site">' + escapeHtml(getL2Label(k)) + "</span>";
               }).join("") + "</div>";
           }
@@ -4094,7 +4116,7 @@
             productsHtml = '<div class="info-muted">' + escapeHtml(t("detail_products_empty")) + "</div>";
           }
         } else {
-          const l2Tags = (p.products_l2 || []).map(function (k) {
+          const l2Tags = filterDisplayL2(p.products_l2 || [], p.products_l2 || []).map(function (k) {
             return '<span class="prod-tag">' + escapeHtml(getL2Label(k)) + "</span>";
           });
           productsHtml = (l1Tags.length || l2Tags.length)
@@ -4113,26 +4135,37 @@
         let hoursHtml = "";
         const hShop = p.hours && p.hours.shop;
         const hSelf = p.hours && p.hours.self_service;
+        const hSelfFromSite = Boolean(p.hours && p.hours.self_service_from_site);
         const hRaw = p.hours && p.hours.raw;
         const hSite = p.hours && p.hours.from_site;
+        const hasStaffedVenue = cats.indexOf("farm_shop") !== -1 || cats.indexOf("producer") !== -1;
         const hasValidWebsite = Boolean(p.contacts && isSafeHttpUrl(p.contacts.website));
 
         if (hShop && hSelf && hShop !== hSelf) {
           hoursHtml =
             '<div class="hours-row"><strong>' + escapeHtml(t("detail_hours_shop")) + "</strong><span>" + escapeHtml(formatOpeningHoursLocalized(hShop)) + "</span></div>" +
             '<div class="hours-row"><strong>' + escapeHtml(t("detail_hours_vending")) + "</strong><span>" + escapeHtml(formatOpeningHoursLocalized(hSelf)) + "</span></div>";
-        } else if (hRaw || hShop || hSelf) {
+        } else if (hRaw || hShop || (hSelf && !hSelfFromSite && !hSite)) {
           const hLines = formatOpeningHoursLinesLocalized(hRaw || hShop || hSelf);
           hoursHtml = '<div class="hours-lines">' + hLines.map(function (ln) {
             return "<div>" + escapeHtml(ln) + "</div>";
           }).join("") + "</div>";
-        } else if (hSite) {
-          const sLines = formatOpeningHoursLinesLocalized(hSite);
-          hoursHtml =
-            '<div class="inferred-note" style="margin-top:0;">' + escapeHtml(t("detail_hours_site_note")) + "</div>" +
-            '<div class="hours-lines">' + sLines.map(function (ln) {
+        } else if (hSite || (hSelf && hSelfFromSite)) {
+          hoursHtml = '<div class="inferred-note" style="margin-top:0;">' + escapeHtml(t("detail_hours_site_note")) + "</div>";
+          if (hSite && hSelf && hSite !== hSelf) {
+            hoursHtml +=
+              '<div class="hours-row"><strong>' + escapeHtml(t("detail_hours_shop")) + "</strong><span>" + escapeHtml(formatOpeningHoursLocalized(hSite)) + "</span></div>" +
+              '<div class="hours-row"><strong>' + escapeHtml(t("detail_hours_vending")) + "</strong><span>" + escapeHtml(formatOpeningHoursLocalized(hSelf)) + "</span></div>";
+          } else if (hSite) {
+            const sLines = formatOpeningHoursLinesLocalized(hSite);
+            hoursHtml += '<div class="hours-lines">' + sLines.map(function (ln) {
               return "<div>" + escapeHtml(ln) + "</div>";
             }).join("") + "</div>";
+          } else if (hasStaffedVenue) {
+            hoursHtml += '<div class="hours-row"><strong>' + escapeHtml(t("detail_hours_vending")) + "</strong><span>" + escapeHtml(formatOpeningHoursLocalized(hSelf)) + "</span></div>";
+          } else {
+            hoursHtml += '<div class="info-value">' + escapeHtml(formatOpeningHoursLocalized(hSelf)) + "</div>";
+          }
         } else if (isPoint247(p)) {
           hoursHtml = '<div class="info-value">' + escapeHtml(t("detail_hours_247")) + "</div>";
         } else if (isPointVending(p)) {
@@ -4227,7 +4260,9 @@
           notesBlock +
           '<div class="info-block">' +
             '<div class="info-label">' + escapeHtml(t("detail_address_label")) + "</div>" +
-            (addrText ? '<div class="info-value" style="margin-bottom:8px;">' + escapeHtml(addrText) + "</div>" : '<div class="info-muted" style="margin-bottom:8px;">' + escapeHtml(t("detail_address_unknown")) + "</div>") +
+            (addrText
+              ? ((p.address && p.address.from_site ? '<div class="inferred-note" style="margin-top:0;">' + escapeHtml(t("detail_hours_site_note")) + "</div>" : "") + '<div class="info-value" style="margin-bottom:8px;">' + escapeHtml(addrText) + "</div>")
+              : '<div class="info-muted" style="margin-bottom:8px;">' + escapeHtml(t("detail_address_unknown")) + "</div>") +
             '<div class="links-row">' + links.join("") + "</div>" +
           "</div>" +
           qualityBlock;

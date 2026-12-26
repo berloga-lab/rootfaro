@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v2.8)
+RootFaro OSM Data Scraper & Quality Pipeline (v2.9)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -48,7 +48,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.8 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/2.9 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -162,7 +162,7 @@ PRODUCT_RULES: list[tuple[list[str], str, str]] = [
     # Drinks
     (["wein", "weingut", "winery", "wijngaard", "wijn", "vin", "sekt"], "drinks", "wine"),
     (["bier", "brauerei", "brauhaus", "brauwerk", "brewery", "microbrewery", "brouwerij", "beer", "craftbeer"], "drinks", "beer"),
-    (["brennerei", "destillerie", "distillery", "schnaps", "likör", "likoer", "korn", "obstbrand", "gin", "whisky", "spirits", "stokerij"], "drinks", "spirits"),
+    (["brennerei", "destillerie", "distillery", "schnaps", "likör", "likoer", "doppelkorn", "kornbrand", "kornbranntwein", "obstbrand", "gin", "whisky", "whiskey", "spirits", "stokerij"], "drinks", "spirits"),
     (["cider", "apfelwein", "viez", "mosterei", "cidre"], "drinks", "cider"),
     (["apfelsaft", "saft", "juice", "sap", "fruchtsaft"], "drinks", "juice"),
 ]
@@ -601,28 +601,99 @@ def is_valid_vending(tags: dict[str, str]) -> bool:
     return has_good or has_farm_name
 
 
+# Custom boundary-safe patterns for short/ambiguous product keywords (prevents schWEIN->wine, ErdBEERen->beer,
+# proBIERen->beer, FEIERtag->eggs, ElemENTE->poultry, ComPUTEr->poultry, InSEKT->wine, Kohlensäure->kohl, etc.)
+_SAFE_KEYWORD_PATTERNS: dict[str, str] = {
+    "eier": r"(?<![a-zäöüß])(?:hühner|huehner|freiland|bio-?|hof|wachtel|enten|gänse|gaense|frisch|land|bauern)?eier(?:n)?(?![a-zäöüß])",
+    "boter": r"(?<![a-zäöüß])(?:boeren|room|kruiden|hoeve|bio-?)?boter(?![a-zäöüß])",
+    "kaas": r"(?<![a-zäöüß])(?:boeren|geiten|schapen|koeien|gras|kruiden|hoeve|bio-?)?kaas(?![a-zäöüß])",
+    "rind": r"(?<![a-zäöüß])(?:weide|bio-?|hof|mutterkuh|angus|limousin|galloway|jung)?rind(?:er|ern|s)?(?![a-zäöüß])",
+    "schwein": r"(?<![a-zäöüß])(?:bio-?|hof|stroh|freiland|duroc|bentheimer|iberico|ibérico|land|haus|mast)?schwein(?:e|en|s|efleisch|ebraten|eschnitzel)?(?![a-zäöüß])",
+    "ente": r"(?<![a-zäöüß])(?:flug|mulard|bauern|hof|bio-?|weide)?ente(?:n)?(?![a-zäöüß])",
+    "pute": r"(?<![a-zäöüß])(?:bio-?|hof|bauern|weide|freiland)?pute(?:n|nfleisch|nbrust)?(?![a-zäöüß])",
+    "gans": r"(?<![a-zäöüß])(?:weihnachts|martins|bauern|hof|bio-?|weide)?(?:gans|gänse|gaense)(?![a-zäöüß])",
+    "worst": r"(?<![a-zäöüß])(?:rook|lever|met|droge|boeren|grill|braad)?worst(?:en)?(?![a-zäöüß])",
+    "steak": r"(?<![a-zäöüß])(?:rinder|schweine|nacken|hüft|rump|filet|grill|t-bone|rib-eye)?steaks?(?![a-zäöüß])",
+    "kohl": r"(?<![a-zäöüß])(?:weiß|weiss|rot|grün|gruen|blumen|spitz|rosen|wirsing|china|früh|spät|dauer)?kohl(?![a-zäöüß])",
+    "salat": r"(?<![a-zäöüß])(?:feld|kopf|eisberg|blatt|pflück|endivien|kartoffel|kraut|gemüse|obst)?salat(?:e|en)?(?![a-zäöüß])",
+    "obst": r"(?<![a-zäöüß])(?:streu|kern|stein|beeren|frisch|bio-?|hof|tafel)?obst(?![a-zäöüß])",
+    "brot": r"(?<![a-zäöüß])(?:bauern|holzofen|vollkorn|roggen|weizen|dinkel|misch|sauerteig|land|hof|bio-?|frisch|weiß|weiss|schwarz|grau|knäcke|früchte|zwiebel|kartoffel)?brot(?:e|en)?(?![a-zäöüß])",
+    "torte": r"(?<![a-zäöüß])(?:obst|sahne|käse|apfel|erdbeer|hof|bauern|hochzeits)?torten?(?![a-zäöüß])",
+    "taart": r"(?<![a-zäöüß])(?:appel|vruchten|slagroom|boeren)?taart(?:en)?(?![a-zäöüß])",
+    "mehl": r"(?<![a-zäöüß])(?:weizen|dinkel|roggen|vollkorn|back|getreide|hof|bio-?|mais|buchweizen|emmer|einkorn)?mehl(?:e)?(?![a-zäöüß])",
+    "meel": r"(?<![a-zäöüß])(?:tarwe|spelt|rogge|volkoren|bloem|bak|pannenkoeken)?meel(?![a-zäöüß])",
+    "molen": r"(?<![a-zäöüß])(?:koren|graan|wind|water)?molen(?![a-zäöüß])",
+    "gelee": r"(?<![a-zäöüß])(?:frucht|apfel|quitten|johannisbeer|holunder|himbeer|wein)?gelees?(?![a-zäöüß])",
+    "pasta": r"(?<![a-zäöüß])(?:frische|hausgemachte|bio-?|eier|dinkel)?pasta(?![a-zäöüß])",
+    "essig": r"(?<![a-zäöüß])(?:apfel|wein|obst|kräuter|frucht|himbeer|balsamico|hof|bio-?)?essig(?:e)?(?![a-zäöüß])",
+    "senf": r"(?<![a-zäöüß])(?:honig|kräuter|feigen|bier|bauern|hof|bio-?)?senf(?![a-zäöüß])",
+    "wein": r"(?<![a-zäöüß])(?:rot|weiß|weiss|ros[eé]|land|obst|frucht|apfel|glüh|schaum|perl|tisch|qualitäts|prädikats|bio-?|haus|hof|winzer)?wein(?:e|en|es)?(?![a-zäöüß])",
+    "wijn": r"(?<![a-zäöüß])(?:rode|witte|ros[eé]|fruit|appel|land|streek|huis|bio-?)?wijn(?:en)?(?![a-zäöüß])",
+    "sekt": r"(?<![a-zäöüß])(?:winzer|bio-?|haus|hof|apfel|obst|frucht)?sekt(?:e)?(?![a-zäöüß])",
+    "bier": r"(?<![a-zäöüß])(?:craft|land|hof|haus|bio-?|natur|fest|pils|weizen|hell|dunkel|bock|keller|zwickel|alt|kölsch|märzen|radler|spezial|brauhaus)?bier(?:e|en|es)?(?![a-zäöüß])",
+    "beer": r"(?<![a-zäöüß])(?:craft\s+|local\s+|farm\s+)?beers?(?![a-zäöüß])",
+    "saft": r"(?<![a-zäöüß])(?:apfel|birnen|kirsch|trauben|johannisbeer|holunder|orangen|frucht|direkt|natur|bio-?|hof|streuobst|gemüse|möhren|karotten|rhabarber|quitten)?s[aä]ft(?:e|en)?(?![a-zäöüß])",
+}
+
+# Short standalone words that must always be bounded on both sides
+_STRICT_WORD_KEYWORDS = {
+    "milk", "egg", "eggs", "cheese", "butter", "quark", "kwark", "kefir", "dairy",
+    "beef", "pork", "angus", "kip", "reh", "hirsch", "game", "venison", "bbq", "meat",
+    "vlees", "apple", "apples", "appel", "appels", "peren", "fruit", "bread", "brood",
+    "flour", "honey", "honing", "jam", "wine", "vin", "gin", "whisky", "whiskey",
+    "spirits", "cider", "viez", "cidre", "juice", "sap",
+}
+
+SPECIFIC_MEAT_L2 = {"beef", "pork", "poultry", "game", "sausages", "bbq_meat"}
+SPECIFIC_DAIRY_L2 = {"raw_milk", "milk", "cheese", "butter", "yogurt", "eggs", "ice_cream"}
+
+
+def compile_product_rules() -> list[tuple[re.Pattern[str], str, str]]:
+    """Compile PRODUCT_RULES into boundary-safe regexes shared by scraper.py and enricher.py."""
+    compiled: list[tuple[re.Pattern[str], str, str]] = []
+    for keywords, l1, l2 in PRODUCT_RULES:
+        parts: list[str] = []
+        for kw in keywords:
+            low = kw.lower()
+            if low in _SAFE_KEYWORD_PATTERNS:
+                parts.append(_SAFE_KEYWORD_PATTERNS[low])
+            elif len(low) <= 4 or low in _STRICT_WORD_KEYWORDS:
+                parts.append(rf"(?<![a-zäöüß]){re.escape(low)}(?![a-zäöüß])")
+            else:
+                parts.append(re.escape(low))
+        compiled.append((re.compile("|".join(parts), re.I), l1, l2))
+    return compiled
+
+
+COMPILED_PRODUCT_RULES = compile_product_rules()
+
+
+def strip_redundant_generic_products(l2_list: list[str]) -> list[str]:
+    """Hide generic tags (meat_general, dairy_general) when specific subtypes are already present."""
+    if not l2_list:
+        return []
+    s = set(l2_list)
+    drop: set[str] = set()
+    if "meat_general" in s and (s & SPECIFIC_MEAT_L2):
+        drop.add("meat_general")
+    if "dairy_general" in s and (s & SPECIFIC_DAIRY_L2):
+        drop.add("dairy_general")
+    return [k for k in l2_list if k not in drop] if drop else list(l2_list)
+
+
 def _match_rules_on_blob(blob: str) -> tuple[list[str], list[str]]:
     l1_set: list[str] = []
     l2_set: list[str] = []
     padded = " " + blob.lower() + " "
 
-    for keywords, l1, l2 in PRODUCT_RULES:
-        matched = False
-        for kw in keywords:
-            if len(kw) <= 3:
-                if re.search(rf"(?<![a-zäöüß]){re.escape(kw)}(?![a-zäöüß])", padded):
-                    matched = True
-                    break
-            elif kw in padded:
-                matched = True
-                break
-        if matched:
+    for regex, l1, l2 in COMPILED_PRODUCT_RULES:
+        if regex.search(padded):
             if l1 not in l1_set:
                 l1_set.append(l1)
             if l2 not in l2_set:
                 l2_set.append(l2)
 
-    return l1_set, l2_set
+    return l1_set, strip_redundant_generic_products(l2_set)
 
 
 def extract_products_detailed(tags: dict[str, str]) -> dict[str, list[str]]:
@@ -659,12 +730,15 @@ def extract_products_detailed(tags: dict[str, str]) -> dict[str, list[str]]:
         if k not in all_l1:
             all_l1.append(k)
 
-    all_l2 = list(conf_l2)
-    only_inferred_l2: list[str] = []
+    combined_l2 = list(conf_l2)
     for k in inf_l2:
-        if k not in all_l2:
-            all_l2.append(k)
-            only_inferred_l2.append(k)
+        if k not in combined_l2:
+            combined_l2.append(k)
+    all_l2 = strip_redundant_generic_products(combined_l2)
+    all_l2_set = set(all_l2)
+    conf_l2 = [k for k in conf_l2 if k in all_l2_set]
+    conf_set = set(conf_l2)
+    only_inferred_l2 = [k for k in all_l2 if k not in conf_set]
 
     return {
         "products_l1": all_l1,
@@ -1463,7 +1537,7 @@ def rebuild_global_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.8")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.9")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")

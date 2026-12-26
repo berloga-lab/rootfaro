@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.6)
+RootFaro Bot-Enricher (v1.7)
 - Visits farm/producer websites from data/all_points.json with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -32,7 +32,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from scraper import PRODUCT_RULES
+from scraper import PRODUCT_RULES, compile_product_rules, strip_redundant_generic_products
 
 ROOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
@@ -42,12 +42,13 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.6 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.7 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 DEFAULT_TIMEOUT_SEC = 15
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
+EXTRACT_VERSION = 2  # Smoothly re-enriches old v1 ok entries with clean products + subpage hours/phone/address
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -121,19 +122,7 @@ SITE_247_RE = re.compile(
 )
 
 
-def _compile_product_rules() -> list[tuple[re.Pattern[str], str, str]]:
-    """Pre-compile PRODUCT_RULES once at import time for fast matching across large HTML pages."""
-    compiled = []
-    for keywords, l1, l2 in PRODUCT_RULES:
-        parts = []
-        for kw in keywords:
-            esc = re.escape(kw.lower())
-            if len(kw) <= 3:
-                parts.append(rf"(?<![a-zäöüß]){esc}(?![a-zäöüß])")
-            else:
-                parts.append(esc)
-        compiled.append((re.compile("|".join(parts)), l1, l2))
-    return compiled
+
 
 
 # Context words right after "biologisch" that mean biodegradable/waste rather than organic food
@@ -167,7 +156,7 @@ def _compile_bounded_keywords(keywords: tuple[str, ...] | list[str]) -> re.Patte
     return re.compile("|".join(parts), re.I)
 
 
-COMPILED_PRODUCT_RULES = _compile_product_rules()
+COMPILED_PRODUCT_RULES = compile_product_rules()
 COMPILED_PAYMENT_RULES = {
     pay_key: _compile_bounded_keywords(kws)
     for pay_key, kws in PAYMENT_SITE_RULES.items()
@@ -218,6 +207,8 @@ def is_cache_fresh(entry: dict[str, Any], now: datetime | None = None) -> bool:
     if _is_legacy_social_redirect(entry):
         return False
     status = str(entry.get("status") or "error")
+    if status == "ok" and int(entry.get("extract_version") or 1) < EXTRACT_VERSION:
+        return False
     ttl_hours = CACHE_TTL_HOURS.get(status, 12)
     if status in ("dead", "ssl_error"):
         fc = _entry_fail_count(entry)
@@ -373,7 +364,7 @@ SITE_HOURS_RULE_RE = re.compile(
     rf"(?<![a-zäöüß])"
     rf"(?P<days>(?:{_DAY_ALT})(?:\s*(?:[-–—]|bis|tot|to|/|&|,|\+|und|en|and)\s*(?:{_DAY_ALT})){{0,4}})"
     rf"\s*[:.]?\s*"
-    rf"(?P<times>{_ANY_TIME_RANGE}(?:\s*(?:,|&|und|en|and)\s*{_ANY_TIME_RANGE})?)",
+    rf"(?P<times>{_ANY_TIME_RANGE}(?:(?:\s*(?:,|&|\+|/|und|en|and)\s*|\s+){_ANY_TIME_RANGE}){{0,2}})",
     re.I,
 )
 
@@ -553,8 +544,40 @@ def extract_jsonld_hours(raw_html: str) -> str | None:
     return None
 
 
+def _compact_hours_entries(entries: list[tuple[str, str]]) -> list[str]:
+    """Merge consecutive single-day rules with identical time ranges (e.g. We, Th, Fr -> We-Fr)."""
+    if not entries:
+        return []
+    single_days = set(DAY_ORDER[:-1])  # Mo..Su
+    out: list[str] = []
+    i = 0
+    while i < len(entries):
+        d_str, t_str = entries[i]
+        if d_str in single_days:
+            group = [d_str]
+            j = i + 1
+            while j < len(entries):
+                nd, nt = entries[j]
+                if nt == t_str and nd in single_days and DAY_ORDER.index(nd) == DAY_ORDER.index(group[-1]) + 1:
+                    group.append(nd)
+                    j += 1
+                else:
+                    break
+            if len(group) >= 3:
+                out.append(f"{group[0]}-{group[-1]} {t_str}")
+            elif len(group) == 2:
+                out.append(f"{group[0]},{group[1]} {t_str}")
+            else:
+                out.append(f"{group[0]} {t_str}")
+            i = j
+        else:
+            out.append(f"{d_str} {t_str}")
+            i += 1
+    return out
+
+
 def _scan_hours_in_text(segment: str) -> list[str]:
-    found: list[str] = []
+    pairs: list[tuple[str, str]] = []
     seen: set[str] = set()
     for m in SITE_HOURS_RULE_RE.finditer(segment):
         days_raw = m.group("days")
@@ -567,13 +590,13 @@ def _scan_hours_in_text(segment: str) -> list[str]:
         times_norm = _normalize_site_times(m.group("times"))
         if not days_norm or not times_norm:
             continue
-        entry = f"{days_norm} {times_norm}"
-        if entry not in seen:
-            seen.add(entry)
-            found.append(entry)
-        if len(found) >= 6:
+        key = f"{days_norm} {times_norm}"
+        if key not in seen:
+            seen.add(key)
+            pairs.append((days_norm, times_norm))
+        if len(pairs) >= 7:
             break
-    return found
+    return _compact_hours_entries(pairs)
 
 
 def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
@@ -592,6 +615,275 @@ def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
     # Fallback: scan full page text
     full_matches = _scan_hours_in_text(text)
     return _join_rules_safely(full_matches) if full_matches else None
+
+
+
+# ================= PHONE, ADDRESS & SUBPAGE EXTRACTION =================
+
+TEL_LINK_RE = re.compile(r'href\s*=\s*["\']tel:([^"\']+)["\']', re.I)
+LABELED_PHONE_RE = re.compile(
+    r"(?<![a-zäöüß])(?:tel\.?|telefon|telefonnummer|mobil|mobiltelefon|handy|fon|phone|tél\.?|gsm)"
+    r"\s*[:.]?\s*"
+    r"(\+?\d[\d\s./\-()]{5,22}\d)",
+    re.I,
+)
+FAX_BEFORE_RE = re.compile(r"(?:tele)?fax\s*[:.]?\s*$", re.I)
+
+ADDRESS_HEADING_RE = re.compile(
+    r"(?<![a-zäöüß])(adresse|anschrift|standort|so\s+finden\s+sie\s+uns|kontakt|contact|hofladen|anfahrt|adres|bezoekadres)(?![a-zäöüß])",
+    re.I,
+)
+AGENCY_OR_LEGAL_BEFORE_RE = re.compile(
+    r"(webdesign|agentur|realisierung|umsetzung|erstellt\s+von|gestaltung|hoster|provider|"
+    r"amtsgericht|registergericht|handelsregister|aufsichtsbehörde|datenschutzbeauftragte|"
+    r"streitbeilegung|europäische\s+kommission|verbraucherschlichtungsstelle)",
+    re.I,
+)
+
+# Common European street suffix/prefix patterns (DE / NL / BE / LU / AT / CH / FR)
+_STREET_SUFFIX = (
+    r"(?:straße|strasse|str\.|weg|gasse|platz|allee|ring|damm|ufer|berg|hof|heide|kamp|feld|bach|tal|winkel|bühl|rain|graben|steg|pfad|chaussee|"
+    r"straat|laan|plein|dijk|kade|gracht|steeg|singel|dreef|pad|baan|steenweg|hoeve|veld|"
+    r"gässli|matt|acher|halde|acker)"
+)
+_STREET_SUFFIX_CI = r"(?i:" + _STREET_SUFFIX + r")"
+_STREET_PREFIX_CI = r"(?i:rue|avenue|av\.|boulevard|bd\.|chemin|route|allée|place|impasse|chaussée)"
+
+STREET_ADDR_RE = re.compile(
+    rf"(?P<street>"
+    rf"(?:[A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\-]{{1,32}}(?:[\s\-]+[A-Za-zÄÖÜäöüß.\-]{{1,24}}){{0,2}}(?:[\s\-]*{_STREET_SUFFIX_CI})"
+    rf"|{_STREET_PREFIX_CI}\s+(?:(?:de\s+la|de\s+l'|des|du|de|d')\s*)?[A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\-']{{1,32}}(?:[\s\-]+[A-Za-zÄÖÜäöüß.\-']{{1,20}}){{0,2}})"
+    rf"\s+\d{{1,4}}(?:\s?[-/]\s?\d{{1,4}})?(?:\s?[a-zA-Z])?"
+    rf")"
+    rf"\s*[,\n;|·•]?\s*"
+    rf"(?P<pc>(?:\d{{4}}\s?[A-Z]{{2}}|\d{{4,5}}))"
+    rf"\s+"
+    rf"(?P<city>[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{{1,28}}(?:[\s\-]+(?:am|an\s+der|im|in|bei|ob|op|aan|sur|de|den|der|van|le|la)?[\s\-]*[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{{1,24}}){{0,2}})",
+    re.U,
+)
+
+LEADING_STREET_LABEL_RE = re.compile(
+    r"^(?:kontakt|contact|adresse|anschrift|standort|anfahrt|impressum|bezoekadres|adres|geschlossen|geöffnet|openingstijden|öffnungszeiten)\s*[:.]?\s+",
+    re.I,
+)
+
+CITY_STOPWORDS = {
+    "tel", "telefon", "mobil", "fax", "mail", "email", "web", "http", "https", "www",
+    "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag",
+    "öffnungszeiten", "impressum", "datenschutz", "kontakt", "deutschland", "germany",
+    "niederlande", "netherlands", "belgien", "österreich", "schweiz",
+}
+
+
+def _clean_phone_candidate(raw: str) -> str | None:
+    s = urllib.parse.unquote(str(raw or "")).strip()
+    s = re.sub(r"^tel:\s*", "", s, flags=re.I)
+    s = re.sub(r"\(0\)", "", s)
+    s = re.sub(r"[^\d+\s/\-()]", "", s).strip()
+    digits = re.sub(r"\D", "", s)
+    if not (7 <= len(digits) <= 15):
+        return None
+    if re.match(r"^\d{2}\.\d{2}\.\d{4}$", raw.strip()):
+        return None
+    if len(set(digits)) <= 2:
+        return None
+    s = re.sub(r"\s+", " ", s).strip(" -/")
+    return s if len(s) >= 7 else None
+
+
+def _iter_jsonld_nodes(raw_html: str) -> list[dict[str, Any]]:
+    nodes_out: list[dict[str, Any]] = []
+    if not raw_html:
+        return nodes_out
+    blocks = re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', raw_html, flags=re.I | re.S)
+    for blk in blocks:
+        try:
+            obj = json.loads(blk.strip())
+        except Exception:
+            continue
+        items = obj if isinstance(obj, list) else [obj]
+        for n in items:
+            if isinstance(n, dict):
+                if isinstance(n.get("@graph"), list):
+                    nodes_out.extend([g for g in n["@graph"] if isinstance(g, dict)])
+                else:
+                    nodes_out.append(n)
+    return nodes_out
+
+
+def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
+    for node in _iter_jsonld_nodes(raw_html):
+        tel = node.get("telephone")
+        if isinstance(tel, list) and tel:
+            tel = tel[0]
+        if isinstance(tel, str):
+            cleaned = _clean_phone_candidate(tel)
+            if cleaned:
+                return cleaned
+
+    if raw_html:
+        for m in TEL_LINK_RE.finditer(raw_html):
+            before = raw_html[max(0, m.start() - 40): m.start()]
+            if re.search(r"fax", before, re.I):
+                continue
+            cleaned = _clean_phone_candidate(m.group(1))
+            if cleaned:
+                return cleaned
+
+    for m in LABELED_PHONE_RE.finditer(text):
+        before = text[max(0, m.start() - 20): m.start()]
+        if FAX_BEFORE_RE.search(before):
+            continue
+        cleaned = _clean_phone_candidate(m.group(1))
+        if cleaned:
+            return cleaned
+    return None
+
+
+def _postcode_matches_country(pc: str, country: str) -> bool:
+    c = (country or "").upper()
+    pc_clean = pc.strip().upper()
+    if c == "DE":
+        return bool(re.fullmatch(r"\d{5}", pc_clean))
+    if c == "NL":
+        return bool(re.fullmatch(r"\d{4}\s?[A-Z]{2}", pc_clean))
+    if c in ("BE", "LU", "AT", "CH"):
+        return bool(re.fullmatch(r"\d{4}", pc_clean))
+    if c == "FR":
+        return bool(re.fullmatch(r"\d{5}", pc_clean))
+    return bool(re.fullmatch(r"(?:\d{4}\s?[A-Z]{2}|\d{4,5})", pc_clean))
+
+
+def _trim_city_tail(city_raw: str) -> str:
+    tokens = city_raw.strip().split()
+    kept: list[str] = []
+    for tok in tokens:
+        if tok.lower().rstrip(".,:;") in CITY_STOPWORDS:
+            break
+        kept.append(tok.rstrip(".,:;"))
+    return " ".join(kept).strip()
+
+
+def _scan_address_in_segment(segment: str, country: str = "") -> dict[str, str] | None:
+    for m in STREET_ADDR_RE.finditer(segment):
+        before = segment[max(0, m.start() - 90): m.start()]
+        if AGENCY_OR_LEGAL_BEFORE_RE.search(before):
+            continue
+        street = re.sub(r"\s+", " ", m.group("street")).strip(" ,;|")
+        while True:
+            trimmed = LEADING_STREET_LABEL_RE.sub("", street).strip()
+            if trimmed == street:
+                break
+            street = trimmed
+        pc = re.sub(r"\s+", " ", m.group("pc")).strip().upper()
+        city = _trim_city_tail(m.group("city"))
+        if not street or len(street) < 5 or len(street) > 70:
+            continue
+        if not city or len(city) < 2 or len(city) > 45:
+            continue
+        if country and not _postcode_matches_country(pc, country):
+            continue
+        if re.match(r"^(?:tel|telefon|fax|mobil|e-?mail|website|uhr|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b", street, re.I):
+            continue
+        return {
+            "street": street,
+            "postcode": pc,
+            "city": city,
+            "formatted": f"{street}, {pc} {city}",
+        }
+    return None
+
+
+def extract_address_from_text(text: str, raw_html: str = "", country: str = "") -> dict[str, str] | None:
+    for node in _iter_jsonld_nodes(raw_html):
+        addr = node.get("address")
+        if isinstance(addr, list) and addr:
+            addr = addr[0]
+        if isinstance(addr, dict):
+            street = str(addr.get("streetAddress") or "").strip()
+            pc = str(addr.get("postalCode") or "").strip()
+            city = str(addr.get("addressLocality") or "").strip()
+            if street and city and (not pc or not country or _postcode_matches_country(pc, country)):
+                city_part = " ".join(x for x in (pc, city) if x)
+                return {
+                    "street": street,
+                    "postcode": pc,
+                    "city": city,
+                    "formatted": f"{street}, {city_part}" if city_part else street,
+                }
+
+    for hm in ADDRESS_HEADING_RE.finditer(text):
+        window = text[hm.end(): hm.end() + 350]
+        found = _scan_address_in_segment(window, country=country)
+        if found:
+            return found
+
+    return _scan_address_in_segment(text, country=country)
+
+
+HREF_LINK_RE = re.compile(r'<a\b[^>]*\bhref\s*=\s*["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', re.I | re.S)
+SUBPAGE_ASSET_EXT_RE = re.compile(r"\.(?:pdf|jpg|jpeg|png|webp|gif|svg|zip|mp4|mp3|doc|docx|xls|xlsx|ics)(?:\?|$)", re.I)
+
+SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, re.Pattern[str]]] = [
+    (100, re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires)", re.I)),
+    (85, re.compile(r"(hofladen|bauernladen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|automat|regiomat)", re.I)),
+    (75, re.compile(r"(kontakt|contact|anfahrt|standort|adresse|adres)", re.I)),
+    (40, re.compile(r"(impressum|over[\s\-_]*ons|über[\s\-_]*uns|ueber[\s\-_]*uns)", re.I)),
+]
+
+
+def _same_site_host(base_host: str, cand_host: str) -> bool:
+    b = base_host.lower().removeprefix("www.")
+    c = cand_host.lower().removeprefix("www.")
+    return bool(b and c and (b == c or c.endswith("." + b) or b.endswith("." + c)))
+
+
+def find_contact_subpage_url(base_url: str, raw_html: str) -> str | None:
+    """Pick at most 1 best same-domain subpage URL (opening hours / hofladen / contact / impressum)."""
+    if not raw_html:
+        return None
+    base_parsed = urllib.parse.urlparse(base_url)
+    base_host = (base_parsed.hostname or "").lower()
+    base_norm = base_url.rstrip("/")
+
+    best_score = 0
+    best_url: str | None = None
+    seen: set[str] = set()
+
+    for m in HREF_LINK_RE.finditer(raw_html):
+        raw_href = html_lib.unescape(m.group(1)).strip()
+        if not raw_href or raw_href.startswith(("mailto:", "tel:", "javascript:", "data:")):
+            continue
+        abs_url = urllib.parse.urljoin(base_url, raw_href).split("#", 1)[0]
+        if not abs_url or abs_url.rstrip("/") == base_norm or abs_url in seen:
+            continue
+        seen.add(abs_url)
+
+        parsed = urllib.parse.urlparse(abs_url)
+        if parsed.scheme.lower() not in ("http", "https"):
+            continue
+        if not _same_site_host(base_host, parsed.hostname or ""):
+            continue
+        if SUBPAGE_ASSET_EXT_RE.search(parsed.path or ""):
+            continue
+        if should_skip_url(abs_url):
+            continue
+
+        link_text = re.sub(r"<[^>]+>", " ", m.group(2))
+        link_text = html_lib.unescape(link_text)
+        haystack = f"{parsed.path} {link_text}"
+        if re.search(r"(datenschutz|privacy|cookie|widerruf|agb|login|cart|warenkorb|checkout|wp-admin)", haystack, re.I):
+            continue
+
+        score = 0
+        for pts, pat in SUBPAGE_PRIORITY_PATTERNS:
+            if pat.search(haystack):
+                score = max(score, pts)
+        if score > best_score:
+            best_score = score
+            best_url = abs_url
+
+    return best_url
 
 
 def html_to_clean_text(raw_html: str) -> str:
@@ -621,7 +913,7 @@ def _has_affirmative_match(
     return False
 
 
-def extract_from_text(text: str, raw_html: str = "") -> dict[str, Any]:
+def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[str, Any]:
     blob = " " + text.lower() + " "
 
     l1_found: list[str] = []
@@ -633,6 +925,8 @@ def extract_from_text(text: str, raw_html: str = "") -> dict[str, Any]:
             if l2 not in l2_found:
                 l2_found.append(l2)
 
+    l2_found = strip_redundant_generic_products(l2_found)
+
     payments_found: list[str] = []
     for pay_key, regex in COMPILED_PAYMENT_RULES.items():
         if _has_affirmative_match(regex, blob):
@@ -642,6 +936,8 @@ def extract_from_text(text: str, raw_html: str = "") -> dict[str, Any]:
     self_service = bool(COMPILED_SELF_SERVICE_RE.search(blob))
     is_24_7 = bool(SITE_247_RE.search(blob))
     opening_hours = extract_hours_from_text(text, raw_html)
+    phone = extract_phone_from_text(text, raw_html)
+    address = extract_address_from_text(text, raw_html, country=country)
 
     return {
         "products_l1": l1_found,
@@ -651,7 +947,42 @@ def extract_from_text(text: str, raw_html: str = "") -> dict[str, Any]:
         "self_service": self_service,
         "is_24_7": is_24_7,
         "opening_hours": opening_hours,
+        "phone": phone,
+        "address": address,
     }
+
+
+def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -> dict[str, Any]:
+    """Merge subpage findings into homepage findings without overwriting homepage hours/phone/address."""
+    out = dict(primary)
+    l1 = list(out.get("products_l1") or [])
+    for k in secondary.get("products_l1") or []:
+        if k not in l1:
+            l1.append(k)
+    l2 = list(out.get("products_l2") or [])
+    for k in secondary.get("products_l2") or []:
+        if k not in l2:
+            l2.append(k)
+    out["products_l1"] = l1
+    out["products_l2"] = strip_redundant_generic_products(l2)
+
+    pays = list(out.get("payments") or [])
+    for pk in secondary.get("payments") or []:
+        if pk not in pays:
+            pays.append(pk)
+    out["payments"] = pays
+
+    out["organic"] = bool(out.get("organic") or secondary.get("organic"))
+    out["self_service"] = bool(out.get("self_service") or secondary.get("self_service"))
+    out["is_24_7"] = bool(out.get("is_24_7") or secondary.get("is_24_7"))
+
+    if not out.get("opening_hours") and secondary.get("opening_hours"):
+        out["opening_hours"] = secondary["opening_hours"]
+    if not out.get("phone") and secondary.get("phone"):
+        out["phone"] = secondary["phone"]
+    if not out.get("address") and secondary.get("address"):
+        out["address"] = secondary["address"]
+    return out
 
 
 def _looks_like_html_bytes(raw_bytes: bytes) -> bool:
@@ -659,7 +990,7 @@ def _looks_like_html_bytes(raw_bytes: bytes) -> bool:
     return any(marker in head for marker in (b"<!doctype", b"<html", b"<head", b"<body", b"<meta"))
 
 
-def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC) -> dict[str, Any]:
+def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country: str = "") -> dict[str, Any]:
     try:
         validate_public_url(url, resolve_dns=True)
     except SSRFBlockedError as exc:
@@ -718,14 +1049,52 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC) -> dict[
             except LookupError:
                 raw_html = raw_bytes.decode("utf-8", errors="replace")
 
+            final_url = resp.geturl() or url
             text = html_to_clean_text(raw_html)
-            extracted = extract_from_text(text, raw_html)
+            extracted = extract_from_text(text, raw_html, country=country)
+
+            # Follow at most 1 same-domain contact/hours/hofladen subpage if hours, phone, or address are missing
+            subpage_used = None
+            if not extracted.get("opening_hours") or not extracted.get("phone") or not extracted.get("address"):
+                sub_url = find_contact_subpage_url(final_url, raw_html)
+                if sub_url:
+                    try:
+                        validate_public_url(sub_url, resolve_dns=True)
+                        sub_req = urllib.request.Request(
+                            sub_url,
+                            headers={
+                                "User-Agent": USER_AGENT,
+                                "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
+                                "Accept-Language": "de,nl,en;q=0.8",
+                            },
+                            method="GET",
+                        )
+                        with opener.open(sub_req, timeout=min(timeout_sec, 10)) as sresp:
+                            sctype = (sresp.headers.get("Content-Type") or "").lower()
+                            if not sctype or "text/html" in sctype or "application/xhtml" in sctype:
+                                sbytes = sresp.read(MAX_HTML_BYTES)
+                                if sctype or _looks_like_html_bytes(sbytes):
+                                    scharset = sresp.headers.get_content_charset() or "utf-8"
+                                    try:
+                                        shtml = sbytes.decode(scharset, errors="replace")
+                                    except LookupError:
+                                        shtml = sbytes.decode("utf-8", errors="replace")
+                                    stext = html_to_clean_text(shtml)
+                                    sub_ext = extract_from_text(stext, shtml, country=country)
+                                    extracted = _merge_extracted_dicts(extracted, sub_ext)
+                                    subpage_used = sub_url
+                    except Exception:
+                        pass
+
             result: dict[str, Any] = {
                 "status": "ok",
                 "http_code": resp.status,
                 "checked_at": utc_now_iso(),
+                "extract_version": EXTRACT_VERSION,
                 "extracted": extracted,
             }
+            if subpage_used:
+                result["subpage"] = subpage_used
             if truncated:
                 result["truncated"] = True
             return result
@@ -817,6 +1186,10 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
             newly_added += 1
             changed = True
 
+    p_l2 = strip_redundant_generic_products(p_l2)
+    p_l2_set = set(p_l2)
+    from_site = [k for k in from_site if k in p_l2_set]
+
     p["products_l1"] = p_l1
     if p_l1_from_site:
         p["products_l1_from_site"] = p_l1_from_site
@@ -860,10 +1233,6 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
         has_restricted_raw = bool(raw_h) and not EXPLICIT_247_RE.search(raw_h)
         has_restricted_self = bool(self_h) and not EXPLICIT_247_RE.search(self_h)
 
-        # Promote to 24/7 ONLY if:
-        # - vending-only point without explicit restricted OSM hours, OR
-        # - farm shop/producer whose website explicitly mentions a vending/self-service machine
-        #   and does not have restricted self-service hours (avoids "24/7 online shop" false positives)
         can_promote_247 = (
             (is_vending_only and not has_restricted_raw and not has_restricted_self)
             or (not is_vending_only and bool(ext.get("self_service")) and not has_restricted_self)
@@ -879,18 +1248,69 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
                 changed = True
             if ext.get("self_service") and not hours.get("self_service"):
                 hours["self_service"] = "24/7"
+                hours["self_service_from_site"] = True
                 p["hours"] = hours
                 changed = True
 
-    # 5. Website opening hours (stored separately in hours.from_site when OSM hours are missing)
+    # 5. Website opening hours (save whenever OSM shop/raw hours are missing, even if self_service=24/7)
     site_hours = ext.get("opening_hours")
     if site_hours:
         hours = dict(p.get("hours") or {})
-        if not hours.get("raw") and not hours.get("shop") and not hours.get("self_service"):
+        if not hours.get("raw") and not hours.get("shop"):
             if hours.get("from_site") != site_hours:
                 hours["from_site"] = site_hours
                 p["hours"] = hours
                 changed = True
+
+    # 6. Website phone & address (only when missing in OSM)
+    site_phone = ext.get("phone")
+    if site_phone:
+        contacts = dict(p.get("contacts") or {})
+        if not contacts.get("phone"):
+            contacts["phone"] = site_phone
+            contacts["phone_from_site"] = True
+            p["contacts"] = contacts
+            changed = True
+
+    site_addr = ext.get("address")
+    if isinstance(site_addr, dict) and site_addr.get("formatted"):
+        addr = dict(p.get("address") or {})
+        if not addr.get("formatted"):
+            addr["street"] = addr.get("street") or site_addr.get("street")
+            addr["postcode"] = addr.get("postcode") or site_addr.get("postcode")
+            addr["city"] = addr.get("city") or site_addr.get("city")
+            addr["formatted"] = site_addr["formatted"]
+            addr["from_site"] = True
+            p["address"] = addr
+            changed = True
+
+    # 7. Keep data_quality score consistent with enriched fields
+    if changed or p.get("data_quality") is not None:
+        addr_obj = p.get("address") or {}
+        hours_obj = p.get("hours") or {}
+        contacts_obj = p.get("contacts") or {}
+        has_address = bool(addr_obj.get("formatted"))
+        has_hours = bool(
+            hours_obj.get("raw")
+            or hours_obj.get("shop")
+            or hours_obj.get("self_service")
+            or hours_obj.get("from_site")
+        )
+        has_contact = bool(contacts_obj.get("website") or contacts_obj.get("phone"))
+        has_confirmed_products = bool(p.get("products_confirmed") or p.get("products_from_site"))
+        q_score = (
+            (25 if has_address else 0)
+            + (25 if has_hours else 0)
+            + (25 if has_contact else 0)
+            + (25 if has_confirmed_products else (10 if p.get("products_l2") else 0))
+        )
+        p["data_quality"] = {
+            "score": q_score,
+            "has_address": has_address,
+            "has_hours": has_hours,
+            "has_contact": has_contact,
+            "has_confirmed_products": has_confirmed_products,
+        }
 
     return changed, newly_added
 
@@ -938,7 +1358,7 @@ def save_json(path: Path, data: Any, compact: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.6")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.7")
     parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=8, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -960,6 +1380,7 @@ def main() -> None:
     filter_region = args.region.strip()
     active_urls: set[str] = set()
     url_priority: dict[str, int] = {}
+    url_country: dict[str, str] = {}
 
     for p in points:
         url = (p.get("contacts") or {}).get("website")
@@ -990,6 +1411,8 @@ def main() -> None:
 
         if url not in url_priority or prio > url_priority[url]:
             url_priority[url] = prio
+        if url not in url_country and p.get("country"):
+            url_country[url] = str(p.get("country") or "").upper()
 
     total_queue = len(url_priority)
     to_fetch = [
@@ -998,7 +1421,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.6: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.7: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (всего в кэше: {len(cache)}) ===",
         flush=True,
     )
@@ -1015,7 +1438,7 @@ def main() -> None:
 
     if to_fetch:
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            future_map = {pool.submit(fetch_and_analyze, url, args.timeout): url for url in to_fetch}
+            future_map = {pool.submit(fetch_and_analyze, url, args.timeout, url_country.get(url, "")): url for url in to_fetch}
             for fut in concurrent.futures.as_completed(future_map):
                 url = future_map[fut]
                 try:
