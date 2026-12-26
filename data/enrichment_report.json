@@ -1,21 +1,33 @@
 {
-  "updated_at": "2026-12-26T06:53:40Z",
-  "queue_total": 9537,
-  "queue_remaining": 9417,
-  "checked_this_run": 120,
-  "ok_this_run": 120,
-  "social_redirect_this_run": 0,
-  "dead_this_run": 0,
-  "ssl_error_this_run": 0,
+  "updated_at": "2026-12-26T07:45:59Z",
+  "queue_total": 9476,
+  "queue_remaining": 8976,
+  "checked_this_run": 500,
+  "ok_this_run": 429,
+  "social_redirect_this_run": 1,
+  "parked_this_run": 2,
+  "dead_this_run": 23,
+  "ssl_error_this_run": 9,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 0,
-  "total_cached_sites": 966,
-  "enriched_points": 701,
-  "added_product_tags": 3666,
-  "dead_sites_total": 0,
+  "error_this_run": 36,
+  "total_cached_sites": 1201,
+  "enriched_points": 877,
+  "added_product_tags": 4692,
+  "dead_sites_total": 2,
   "ssl_sites_total": 1,
-  "pending_recheck_total": 105,
-  "dead_sites_sample": [],
+  "pending_recheck_total": 137,
+  "dead_sites_sample": [
+    {
+      "id": "osm-node-7572669373",
+      "name": "Fruitmarkt Cools (Meerhout)",
+      "url": "https://www.fruitmarktcools.be/onze-winkels/meerhout/"
+    },
+    {
+      "id": "osm-node-9434021847",
+      "name": "Sonnwendhof",
+      "url": "http://www.sonnwendhof.de/"
+    }
+  ],
   "ssl_sites_sample": [
     {
       "id": "osm-way-439190448",
