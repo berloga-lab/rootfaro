@@ -2,10 +2,12 @@ name: Update RootFaro OSM Data
 
 on:
   schedule:
-    # Weekly full OSM + Enricher refresh on Mondays at 04:00 UTC (fast via Geofabrik + osmium)
+    # Monday 04:00 UTC: Core 6 countries (DE, NL, BE, LU, AT, CH)
     - cron: "0 4 * * 1"
-    # Daily light website enricher Tue-Sun at 04:30 UTC (keeps website data & dead links fresh)
-    - cron: "30 4 * * 2,3,4,5,6,0"
+    # Thursday 04:00 UTC: Wave 1 countries (FR, IT, PL, CZ, SK)
+    - cron: "0 4 * * 4"
+    # Tue, Wed, Fri, Sat, Sun 04:30 UTC: Daily light website enricher (500 sites/day)
+    - cron: "30 4 * * 2,3,5,6,0"
   workflow_dispatch:
     inputs:
       mode:
@@ -27,7 +29,7 @@ on:
           - overpass
         default: auto
       country:
-        description: "ISO-код страны или список (например DE или NL,BE,LU; пусто = все)"
+        description: "ISO-код страны или список (например FR,IT,PL,CZ,SK; пусто = все)"
         required: false
         default: ""
       region:
@@ -63,14 +65,22 @@ jobs:
           INPUT_COUNTRY: ${{ github.event.inputs.country }}
           INPUT_REGION: ${{ github.event.inputs.region }}
         run: |
-          if [ "$EVENT_NAME" = "schedule" ] && [ "$SCHEDULE_CRON" = "30 4 * * 2,3,4,5,6,0" ]; then
-            MODE="enricher"
-          else
-            MODE="${INPUT_MODE:-both}"
-          fi
           SOURCE="${INPUT_SOURCE:-auto}"
           COUNTRY="$(echo "$INPUT_COUNTRY" | xargs)"
           REGION="$(echo "$INPUT_REGION" | xargs)"
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            if [ "$SCHEDULE_CRON" = "0 4 * * 1" ]; then
+              MODE="both"
+              COUNTRY="DE,NL,BE,LU,AT,CH"
+            elif [ "$SCHEDULE_CRON" = "0 4 * * 4" ]; then
+              MODE="both"
+              COUNTRY="FR,IT,PL,CZ,SK"
+            else
+              MODE="enricher"
+            fi
+          else
+            MODE="${INPUT_MODE:-both}"
+          fi
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           echo "source=$SOURCE" >> "$GITHUB_OUTPUT"
           echo "country=$COUNTRY" >> "$GITHUB_OUTPUT"
@@ -122,7 +132,7 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
           ARGS="--limit 500 --workers 12"
-          if [ -n "$INPUT_COUNTRY" ] && [[ "$INPUT_COUNTRY" != *,* ]]; then
+          if [ -n "$INPUT_COUNTRY" ]; then
             ARGS="$ARGS --country $INPUT_COUNTRY"
           fi
           if [ -n "$INPUT_REGION" ]; then
@@ -139,7 +149,7 @@ jobs:
         run: |
           git config user.name "RootFaro Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ REPORT.md
+          git add -A data/ REPORT.md
           if git diff --staged --quiet; then
             echo "Изменений в базе нет."
           else
@@ -209,11 +219,16 @@ jobs:
               lines.append(f"Регион запуска: {input_region}")
 
           if idx:
-              lines.append(f"Всего уникальных точек: {idx.get('total_unique_points', 0)}")
+              lines.append(f"Всего уникальных точек: {idx.get('total_unique_points', 0)} (стран: {len(idx.get('countries') or [])})")
               lines.append(f"Обновлено (UTC): {idx.get('updated_at', '')}")
               if mode != "enricher":
                   lines.append("")
+                  filter_cc = {c.strip().upper() for c in input_country.replace(";", ",").split(",") if c.strip()}
                   for r in idx.get("regions", []):
+                      if filter_cc and str(r.get("country") or "").upper() not in filter_cc:
+                          continue
+                      if input_region and r.get("id") != input_region:
+                          continue
                       mark = "⚠️ " if r.get("stale") else "• "
                       lines.append(
                           f"{mark}{r['name']}: {r['active']} "
@@ -253,7 +268,7 @@ jobs:
               url,
               data=data,
               method="POST",
-              headers={"User-Agent": "RootFaro-Bot/1.11 (+https://github.com/berloga-lab/rootfaro)"},
+              headers={"User-Agent": "RootFaro-Bot/1.12 (+https://github.com/berloga-lab/rootfaro)"},
           )
           try:
               with urllib.request.urlopen(req, timeout=15) as resp:
