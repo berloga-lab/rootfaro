@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.9)
+RootFaro Bot-Enricher (v1.10)
 - Visits farm/producer websites from data/all_points.json with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -25,6 +25,7 @@ import json
 import re
 import socket
 import ssl
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -42,13 +43,13 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.9 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.10 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 DEFAULT_TIMEOUT_SEC = 15
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
-EXTRACT_VERSION = 4  # Re-enriches older ok entries with mushrooms/coins/biodynamisch/preorder/rural-addr/coming-soon/vacation
+EXTRACT_VERSION = 5  # Re-enriches older ok entries with ssl-fix/auch-card/mobile-pay/prose-hours/nl-phones/gmo-free/activities/verbal-closures
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -102,11 +103,50 @@ PAYMENT_SITE_RULES = {
     "cash": [
         "barzahlung", "bargeld", "nur bar", "contant", "cash only", "munten", "muntgeld", "kleingeld", "münzen", "muenzen",
     ],
+    "mobile": [
+        "apple pay", "google pay", "g pay", "twint", "payconiq", "tikkie",
+    ],
     "honesty_box": [
         "vertrauenskasse", "kasse des vertrauens", "honesty box",
         "geldkistje", "zelfbedieningskassa",
     ],
 }
+
+# "Wir akzeptieren auch Kartenzahlung" -> implies cash is accepted alongside card unless cashless is stated
+ALSO_CARD_RE = re.compile(
+    r"(?:(?:akzeptieren|nehmen|bieten|bezahlen|zahlen|betalen|accept)\s+(?:auch|ook|also|également)\s+[^.!?\n]{0,30}(?:karte|ec|pin|card|carte)"
+    r"|(?:auch|ook|also|également)\s+(?:mit\s+|met\s+|per\s+)?(?:karte|ec-?karte|kartenzahlung|girocard|pin|pinnen|card|bankkarte))",
+    re.I,
+)
+CARD_ONLY_RE = re.compile(
+    r"(?:nur\s+(?:karte|kartenzahlung|ec|bargeldlos)|bargeldlos|alleen\s+pin(?:nen)?|card\s+only|cashless|"
+    r"kein\s+bargeld|keine\s+barzahlung|geen\s+contant|sans\s+espèces)",
+    re.I,
+)
+HTML_MOBILE_PAY_RE = re.compile(r'(?:alt|title|aria-label)\s*=\s*["\'][^"\']*(?:apple[\s\-_]?pay|google[\s\-_]?pay|g[\s\-_]?pay|twint|payconiq)[^"\']*["\']', re.I)
+
+GMO_FREE_RE = re.compile(
+    r"(?<![a-zäöüß])(?:ohne\s+gentechnik|gentechnikfrei|non[\s\-]?gmo|gmo[\s\-]?vrij|zonder\s+gmo|sans\s+ogm)(?![a-zäöüß])",
+    re.I,
+)
+HTML_GMO_FREE_RE = re.compile(r"ohne[\s\-_]?gentechnik|gentechnikfrei", re.I)
+
+SITE_TASTING_RE = re.compile(
+    r"(?<![a-zäöüß])(?:proeverij(?:en)?|verkostung(?:en)?|weinprobe(?:n)?|bierprobe(?:n)?|dégustation(?:s)?|tasting(?:s)?)(?![a-zäöüß])",
+    re.I,
+)
+SITE_TOURS_RE = re.compile(
+    r"(?<![a-zäöüß])(?:rondleiding(?:en)?|hofführung(?:en)?|bauernhofführung(?:en)?|betriebsführung(?:en)?|weinbergsführung(?:en)?|farm\s+tours?|visite\s+de\s+la\s+ferme)(?![a-zäöüß])",
+    re.I,
+)
+SITE_WORKSHOPS_RE = re.compile(
+    r"(?<![a-zäöüß])(?:workshops?|bauernhofpädagogik|lernort\s+bauernhof|hofkurse?|kinderkurse?|kursangebote?)(?![a-zäöüß])",
+    re.I,
+)
+DIRECTIONS_HINT_RE = re.compile(
+    r"((?:gegenüber|tegenover|opposite)\s+(?:hausnummer|nr\.?|nummer|huisnummer)\s*\d+[a-zA-Z]?(?:[^.!?\n]{0,70})?)",
+    re.I,
+)
 
 ORGANIC_KEYWORDS = (
     "bioland", "demeter", "naturland", "bio-hof", "biohof",
@@ -368,13 +408,13 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
 
 # Full day names (unambiguous in any case)
 FULL_DAY_TO_OSM = {
-    "montag": "Mo", "montags": "Mo", "maandag": "Mo", "monday": "Mo", "lundi": "Mo",
-    "dienstag": "Tu", "dienstags": "Tu", "dinsdag": "Tu", "tuesday": "Tu", "mardi": "Tu",
-    "mittwoch": "We", "mittwochs": "We", "woensdag": "We", "wednesday": "We", "mercredi": "We",
-    "donnerstag": "Th", "donnerstags": "Th", "donderdag": "Th", "thursday": "Th", "jeudi": "Th",
-    "freitag": "Fr", "freitags": "Fr", "vrijdag": "Fr", "friday": "Fr", "vendredi": "Fr",
-    "samstag": "Sa", "samstags": "Sa", "sonnabend": "Sa", "zaterdag": "Sa", "saturday": "Sa", "samedi": "Sa",
-    "sonntag": "Su", "sonntags": "Su", "zondag": "Su", "sunday": "Su", "dimanche": "Su",
+    "montag": "Mo", "montags": "Mo", "maandag": "Mo", "maandags": "Mo", "monday": "Mo", "lundi": "Mo",
+    "dienstag": "Tu", "dienstags": "Tu", "dinsdag": "Tu", "dinsdags": "Tu", "tuesday": "Tu", "mardi": "Tu",
+    "mittwoch": "We", "mittwochs": "We", "woensdag": "We", "woensdags": "We", "wednesday": "We", "mercredi": "We",
+    "donnerstag": "Th", "donnerstags": "Th", "donderdag": "Th", "donderdags": "Th", "thursday": "Th", "jeudi": "Th",
+    "freitag": "Fr", "freitags": "Fr", "vrijdag": "Fr", "vrijdags": "Fr", "friday": "Fr", "vendredi": "Fr",
+    "samstag": "Sa", "samstags": "Sa", "sonnabend": "Sa", "zaterdag": "Sa", "zaterdags": "Sa", "saturday": "Sa", "samedi": "Sa",
+    "sonntag": "Su", "sonntags": "Su", "zondag": "Su", "zondags": "Su", "sunday": "Su", "dimanche": "Su",
     "feiertag": "PH", "feiertage": "PH", "feiertags": "PH", "feestdag": "PH", "feestdagen": "PH",
     "holiday": "PH", "holidays": "PH",
     "täglich": "Mo-Su", "taeglich": "Mo-Su", "dagelijks": "Mo-Su", "daily": "Mo-Su",
@@ -406,8 +446,25 @@ _ANY_TIME_RANGE = rf"(?:{_TIME_RANGE}|{_TIME_RANGE_SIMPLE})"
 SITE_HOURS_RULE_RE = re.compile(
     rf"(?<![a-zäöüß])"
     rf"(?P<days>(?:{_DAY_ALT})(?:\s*(?:[-–—]|bis|tot|to|/|&|,|\+|und|en|and)\s*(?:{_DAY_ALT})){{0,4}})"
-    rf"\s*[:.]?\s*"
+    rf"\s*[:,.]?\s*"
+    rf"(?:(?:(?:geöffnet|geoeffnet|offen|geopend|open|ouvert)\s+)?(?:von|ab|van|vanaf|from|de)\s+)?"
     rf"(?P<times>{_ANY_TIME_RANGE}(?:(?:\s*(?:,|&|\+|/|und|en|and)\s*|\s+){_ANY_TIME_RANGE}){{0,2}})",
+    re.I,
+)
+
+_MONTH_ALT = (
+    r"januar|januari|january|janvier|februar|februari|february|février|"
+    r"märz|maerz|maart|march|mars|april|avril|mai|mei|may|juni|june|juin|"
+    r"juli|july|juillet|august|augustus|août|september|septembre|"
+    r"oktober|october|octobre|november|novembre|dezember|december|décembre"
+)
+
+SEASONAL_WINDOW_RE = re.compile(
+    rf"(?:(?:öffnungszeiten|openingstijden|opening\s+hours|geöffnet|geopend|open|saison)\s+)?"
+    rf"(?:(?:von|vom|van|vanaf|ab|from)\s+)?"
+    rf"(?P<m1>(?:\d{{1,2}}\.?\s+)?(?:{_MONTH_ALT}))"
+    rf"\s*(?:bis|tot(?:\s+eind)?|t/m|to|[-–—])\s*"
+    rf"(?P<m2>(?:\d{{1,2}}\.?\s+|eind\s+|ende\s+)?(?:{_MONTH_ALT}))",
     re.I,
 )
 
@@ -713,8 +770,8 @@ LEADING_STREET_LABEL_RE = re.compile(
 # Rural Bauerschaft / hamlet address without street suffix (e.g. "Westrup 32, 59348 Lüdinghausen")
 # Only applied inside explicit address/contact windows or with strict stopword guards.
 RURAL_ADDR_RE = re.compile(
-    r"(?<![A-Za-zÄÖÜäöüß0-9])"
-    r"(?P<street>[A-ZÄÖÜ][a-zäöüß\-]{2,28}(?:[\s\-]+[A-ZÄÖÜ][a-zäöüß\-]{2,22})?\s+\d{1,4}(?:\s?[a-zA-Z])?)"
+    r"(?<![A-Za-zÄÖÜäöüß0-9\-])"
+    r"(?P<street>[A-ZÄÖÜ][a-zäöüß\-]{2,28}(?:\s+(?:am|an|im|in|bei|auf|der|den|de|van)\s+[A-ZÄÖÜ][a-zäöüß\-]{2,22})?\s+\d{1,4}(?:\s?[a-zA-Z])?)"
     r"\s*[,\n;|·•]?\s*"
     r"(?P<pc>(?:\d{4}\s?[A-Z]{2}|\d{4,5}))"
     r"\s+"
@@ -739,6 +796,16 @@ VACATION_NOTICE_RE = re.compile(
     r"(?P<d1>\d{1,2}\.\d{1,2}\.(?:\d{2,4})?)"
     r"\s*(?:bis|tot|au|to|[-–—])\s*(?:einschließlich\s+|inkl\.?\s+)?"
     r"(?P<d2>\d{1,2}\.\d{1,2}\.(?:\d{2,4})?)",
+    re.I,
+)
+
+VERBAL_CLOSURE_RE = re.compile(
+    rf"(?:hofladen|laden|winkel|geschäft|wir|wij)\s+(?:ist|bleibt|sind|is|zijn)\s+"
+    rf"(?:(?:ab|seit|vanaf|van)\s+(?:weihnachten|kerst|neujahr|\d{{1,2}}\.?\s*(?:{_MONTH_ALT}))\s+)?"
+    rf"(?:(?:im\s+)?urlaub|geschlossen|gesloten|in\s+betriebsferien|in\s+winterpause)"
+    rf"[^.!?\n]{{0,70}}?"
+    rf"(?:(?:öffnet|oeffnet|öffnen|wieder\s+(?:geöffnet|offen|da|open)|bis|tot)\s+(?:wieder\s+)?(?:am|ab|op)?\s*)"
+    rf"(?P<reopen>\d{{1,2}}\.?\s*(?:{_MONTH_ALT})(?:\s+\d{{4}})?|\d{{1,2}}\.\d{{1,2}}\.(?:\d{{2,4}})?)",
     re.I,
 )
 
@@ -813,19 +880,26 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
         if cleaned:
             return cleaned
 
-    # 4. Fallback: clean unlabeled European phone right after an address or contact heading
+    # 4. Fallback: clean unlabeled European phone right after an address, contact heading, or email
     unlabeled_re = re.compile(
         r"(?<!\d)("
         r"\+\d{2}\s?(?:\(0\)\s?)?\d{1,4}[\s./\-]\d{2,4}[\s./\-]?\d{2,6}"
         r"|0\d{2,4}\s?/\s?\d{4,8}"
+        r"|0\d{2,3}-\d{6,8}"
+        r"|06[\s\-]\d{8}"
+        r"|0\d{2,4}\s+\d{5,8}"
         r"|04\d{2}\s\d{2,3}\s\d{2,3}"
         r")(?!\d)"
     )
     windows: list[str] = []
     for hm in ADDRESS_HEADING_RE.finditer(text):
-        windows.append(text[hm.end(): hm.end() + 260])
+        windows.append(text[hm.end(): hm.end() + 300])
     for am in STREET_ADDR_RE.finditer(text):
-        windows.append(text[am.end(): am.end() + 120])
+        windows.append(text[am.end(): am.end() + 140])
+    for rm in RURAL_ADDR_RE.finditer(text):
+        windows.append(text[rm.end(): rm.end() + 140])
+    for em in re.finditer(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", text):
+        windows.append(text[max(0, em.start() - 80): em.end() + 140])
     for win in windows:
         for um in unlabeled_re.finditer(win):
             before = win[max(0, um.start() - 20): um.start()]
@@ -893,11 +967,32 @@ def _scan_rural_address_in_segment(segment: str, country: str = "") -> dict[str,
 
 def extract_vacation_notice(text: str) -> str | None:
     m = VACATION_NOTICE_RE.search(text)
-    if not m:
-        return None
-    d1 = m.group("d1").strip()
-    d2 = m.group("d2").strip()
-    return f"{d1} – {d2}"
+    if m:
+        d1 = m.group("d1").strip()
+        d2 = m.group("d2").strip()
+        return f"{d1} – {d2}"
+    vm = VERBAL_CLOSURE_RE.search(text)
+    if vm:
+        reopen = re.sub(r"\s+", " ", vm.group("reopen")).strip()
+        return f"→ {reopen}"
+    return None
+
+
+def extract_seasonal_note(text: str) -> str | None:
+    windows: list[str] = []
+    for hm in HOURS_HEADING_RE.finditer(text):
+        windows.append(text[max(0, hm.start() - 30): hm.end() + 450])
+    if not windows:
+        if SITE_HOURS_RULE_RE.search(text):
+            windows.append(text[:2500])
+    for win in windows:
+        m = SEASONAL_WINDOW_RE.search(win)
+        if m:
+            m1 = re.sub(r"\s+", " ", m.group("m1")).strip()
+            m2 = re.sub(r"\s+", " ", m.group("m2")).strip()
+            if m1.lower() != m2.lower():
+                return f"{m1} – {m2}"
+    return None
 
 
 def _scan_address_in_segment(segment: str, country: str = "") -> dict[str, str] | None:
@@ -1067,30 +1162,48 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
     for pay_key, regex in COMPILED_PAYMENT_RULES.items():
         if _has_affirmative_match(regex, blob):
             payments_found.append(pay_key)
+    if raw_html and "mobile" not in payments_found and HTML_MOBILE_PAY_RE.search(raw_html):
+        payments_found.append("mobile")
+    if "card" in payments_found and "cash" not in payments_found:
+        if ALSO_CARD_RE.search(text) and not CARD_ONLY_RE.search(text):
+            payments_found.append("cash")
 
     organic = _has_affirmative_match(COMPILED_ORGANIC_RE, blob, exclude_after_re=ORGANIC_EXCLUDE_AFTER_RE)
+    gmo_free = bool(GMO_FREE_RE.search(blob) or (raw_html and HTML_GMO_FREE_RE.search(raw_html)))
     self_service = bool(COMPILED_SELF_SERVICE_RE.search(blob))
     pick_your_own = bool(PICK_YOUR_OWN_RE.search(blob))
     preorder = bool(COMPILED_PREORDER_RE.search(blob))
+    tasting = bool(SITE_TASTING_RE.search(blob))
+    tours = bool(SITE_TOURS_RE.search(blob))
+    workshops = bool(SITE_WORKSHOPS_RE.search(blob))
     is_24_7 = bool(SITE_247_RE.search(blob))
     opening_hours = extract_hours_from_text(text, raw_html)
+    seasonal_note = extract_seasonal_note(text)
     phone = extract_phone_from_text(text, raw_html)
     address = extract_address_from_text(text, raw_html, country=country)
     vacation_notice = extract_vacation_notice(text)
+    dir_m = DIRECTIONS_HINT_RE.search(text)
+    directions_hint = re.sub(r"\s+", " ", dir_m.group(1)).strip() if dir_m else None
 
     return {
         "products_l1": l1_found,
         "products_l2": l2_found,
         "payments": payments_found,
         "organic": organic,
+        "gmo_free": gmo_free,
         "self_service": self_service,
         "pick_your_own": pick_your_own,
         "preorder": preorder,
+        "tasting": tasting,
+        "tours": tours,
+        "workshops": workshops,
         "is_24_7": is_24_7,
         "opening_hours": opening_hours,
+        "seasonal_note": seasonal_note,
         "phone": phone,
         "address": address,
         "vacation_notice": vacation_notice,
+        "directions_hint": directions_hint,
     }
 
 
@@ -1115,19 +1228,27 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
     out["payments"] = pays
 
     out["organic"] = bool(out.get("organic") or secondary.get("organic"))
+    out["gmo_free"] = bool(out.get("gmo_free") or secondary.get("gmo_free"))
     out["self_service"] = bool(out.get("self_service") or secondary.get("self_service"))
     out["pick_your_own"] = bool(out.get("pick_your_own") or secondary.get("pick_your_own"))
     out["preorder"] = bool(out.get("preorder") or secondary.get("preorder"))
+    out["tasting"] = bool(out.get("tasting") or secondary.get("tasting"))
+    out["tours"] = bool(out.get("tours") or secondary.get("tours"))
+    out["workshops"] = bool(out.get("workshops") or secondary.get("workshops"))
     out["is_24_7"] = bool(out.get("is_24_7") or secondary.get("is_24_7"))
 
     if not out.get("opening_hours") and secondary.get("opening_hours"):
         out["opening_hours"] = secondary["opening_hours"]
+    if not out.get("seasonal_note") and secondary.get("seasonal_note"):
+        out["seasonal_note"] = secondary["seasonal_note"]
     if not out.get("phone") and secondary.get("phone"):
         out["phone"] = secondary["phone"]
     if not out.get("address") and secondary.get("address"):
         out["address"] = secondary["address"]
     if not out.get("vacation_notice") and secondary.get("vacation_notice"):
         out["vacation_notice"] = secondary["vacation_notice"]
+    if not out.get("directions_hint") and secondary.get("directions_hint"):
+        out["directions_hint"] = secondary["directions_hint"]
     return out
 
 
@@ -1154,9 +1275,19 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
             "extracted": {},
         }
     except socket.gaierror as exc:
+        confirmed_nx = False
+        try:
+            _resolve_host_ips.cache_clear()
+            time.sleep(1.5)
+            validate_public_url(url, resolve_dns=True)
+        except socket.gaierror:
+            confirmed_nx = True
+        except Exception:
+            pass
         return {
             "status": "dead",
             "error": str(exc),
+            "confirmed_fail": confirmed_nx,
             "checked_at": utc_now_iso(),
             "extracted": {},
         }
@@ -1286,10 +1417,11 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
             "checked_at": utc_now_iso(),
             "extracted": {},
         }
-    except ssl.SSLCertVerificationError as exc:
+    except ssl.SSLError as exc:
         return {
             "status": "ssl_error",
             "error": str(exc),
+            "confirmed_fail": True,
             "checked_at": utc_now_iso(),
             "extracted": {},
         }
@@ -1307,6 +1439,7 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
             return {
                 "status": "ssl_error",
                 "error": str(exc),
+                "confirmed_fail": True,
                 "checked_at": utc_now_iso(),
                 "extracted": {},
             }
@@ -1388,6 +1521,9 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
     if ext.get("organic") and not p.get("organic"):
         p["organic"] = True
         changed = True
+    if ext.get("gmo_free") and not p.get("gmo_free"):
+        p["gmo_free"] = True
+        changed = True
     if ext.get("self_service") and not p.get("self_service"):
         p["self_service"] = True
         changed = True
@@ -1400,6 +1536,17 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
     if ext.get("vacation_notice") and p.get("vacation_notice") != ext.get("vacation_notice"):
         p["vacation_notice"] = ext["vacation_notice"]
         changed = True
+    if ext.get("directions_hint") and not p.get("directions_hint"):
+        p["directions_hint"] = ext["directions_hint"]
+        changed = True
+
+    if ext.get("tasting") or ext.get("tours") or ext.get("workshops"):
+        am = dict(p.get("amenities") or {})
+        for am_k in ("tasting", "tours", "workshops"):
+            if ext.get(am_k) and not am.get(am_k):
+                am[am_k] = True
+                changed = True
+        p["amenities"] = am
 
     # 4. Safe 24/7 propagation
     if ext.get("is_24_7"):
@@ -1435,7 +1582,7 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
                 p["hours"] = hours
                 changed = True
 
-    # 5. Website opening hours (save whenever OSM shop/raw hours are missing, even if self_service=24/7)
+    # 5. Website opening hours & seasonal note
     site_hours = ext.get("opening_hours")
     if site_hours:
         hours = dict(p.get("hours") or {})
@@ -1444,6 +1591,17 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
                 hours["from_site"] = site_hours
                 p["hours"] = hours
                 changed = True
+
+    seasonal_note = ext.get("seasonal_note")
+    if seasonal_note:
+        hours = dict(p.get("hours") or {})
+        if hours.get("seasonal_note") != seasonal_note:
+            hours["seasonal_note"] = seasonal_note
+            p["hours"] = hours
+            changed = True
+        if not p.get("seasonal"):
+            p["seasonal"] = True
+            changed = True
 
     # 6. Website phone & address (only when missing in OSM)
     site_phone = ext.get("phone")
@@ -1466,17 +1624,24 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
             addr["from_site"] = True
             p["address"] = addr
             changed = True
-        elif not addr.get("postcode") or not addr.get("city"):
-            # Complete partial OSM address (e.g. street-only "Zuidstraat 43") with postcode/city from site
+        elif (
+            not addr.get("postcode")
+            or not addr.get("city")
+            or not addr.get("street")
+            or re.fullmatch(r"\d+[a-zA-Z]?(?:\s*[-/]\s*\d+[a-zA-Z]?)?", str(addr.get("street") or "").strip())
+        ):
+            cur_street = str(addr.get("street") or "").strip()
+            is_num_only = bool(re.fullmatch(r"\d+[a-zA-Z]?(?:\s*[-/]\s*\d+[a-zA-Z]?)?", cur_street))
+            street_val = site_addr.get("street") if (not cur_street or is_num_only) else cur_street
             new_pc = addr.get("postcode") or site_addr.get("postcode")
             new_city = addr.get("city") or site_addr.get("city")
-            if new_pc != addr.get("postcode") or new_city != addr.get("city"):
-                street_val = addr.get("street") or site_addr.get("street")
-                city_part = " ".join(x for x in (new_pc, new_city) if x)
+            city_part = " ".join(x for x in (new_pc, new_city) if x)
+            new_formatted = ", ".join(x for x in (street_val, city_part) if x) or site_addr["formatted"]
+            if new_formatted != addr.get("formatted"):
                 addr["street"] = street_val
                 addr["postcode"] = new_pc
                 addr["city"] = new_city
-                addr["formatted"] = ", ".join(x for x in (street_val, city_part) if x) or site_addr["formatted"]
+                addr["formatted"] = new_formatted
                 addr["from_site"] = True
                 p["address"] = addr
                 changed = True
@@ -1555,7 +1720,7 @@ def save_json(path: Path, data: Any, compact: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.9")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.10")
     parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=12, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -1618,7 +1783,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.9: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.10: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (всего в кэше: {len(cache)}) ===",
         flush=True,
     )
@@ -1665,14 +1830,16 @@ def main() -> None:
                         res["extracted"] = prev_ext
                     social_now += 1
                 elif st == "dead":
-                    new_fails = prev_fails + 1
+                    step = HIDE_LINK_FAIL_THRESHOLD if res.get("confirmed_fail") else 1
+                    new_fails = max(prev_fails + 1, step)
                     res["fail_count"] = new_fails
                     res["dead_count"] = int(prev_entry.get("dead_count") or 0) + 1
                     if new_fails < HIDE_LINK_FAIL_THRESHOLD and prev_ext:
                         res["extracted"] = prev_ext
                     dead_now += 1
                 elif st == "ssl_error":
-                    new_fails = prev_fails + 1
+                    step = HIDE_LINK_FAIL_THRESHOLD if res.get("confirmed_fail") else 1
+                    new_fails = max(prev_fails + 1, step)
                     res["fail_count"] = new_fails
                     res["dead_count"] = int(prev_entry.get("dead_count") or 0)
                     if new_fails < HIDE_LINK_FAIL_THRESHOLD and prev_ext:

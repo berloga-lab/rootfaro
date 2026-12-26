@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v2.11)
+RootFaro OSM Data Scraper & Quality Pipeline (v2.12)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -48,7 +48,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.11 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/2.12 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -684,7 +684,7 @@ _SAFE_KEYWORD_PATTERNS: dict[str, str] = {
     "pasta": r"(?<![a-zäöüß])(?:frische|hausgemachte|bio-?|eier|dinkel)?pasta(?![a-zäöüß])",
     "essig": r"(?<![a-zäöüß])(?:apfel|wein|obst|kräuter|frucht|himbeer|balsamico|hof|bio-?)?essig(?:e)?(?![a-zäöüß])",
     "senf": r"(?<![a-zäöüß])(?:honig|kräuter|feigen|bier|bauern|hof|bio-?)?senf(?![a-zäöüß])",
-    "wein": r"(?<![a-zäöüß])(?:rot|weiß|weiss|ros[eé]|land|obst|frucht|apfel|glüh|schaum|perl|tisch|qualitäts|prädikats|bio-?|haus|hof|winzer)?wein(?:e|en|es)?(?![a-zäöüß])",
+    "wein": r"(?<![a-zäöüß])(?:rot|weiß|weiss|ros[eé]|land|obst|frucht|apfel|schaum|perl|tisch|qualitäts|prädikats|bio-?|haus|hof|winzer)?wein(?:e|en|es)?(?![a-zäöüß])",
     "wijn": r"(?<![a-zäöüß])(?:rode|witte|ros[eé]|fruit|appel|land|streek|huis|bio-?)?wijn(?:en)?(?![a-zäöüß])",
     "sekt": r"(?<![a-zäöüß])(?:winzer|bio-?|haus|hof|apfel|obst|frucht)?sekt(?:e)?(?![a-zäöüß])",
     "bier": r"(?<![a-zäöüß])(?:craft|land|hof|haus|bio-?|natur|fest|pils|weizen|hell|dunkel|bock|keller|zwickel|alt|kölsch|märzen|radler|spezial|brauhaus)?bier(?:e|en|es)?(?![a-zäöüß])",
@@ -923,7 +923,7 @@ def build_fallback_name(
     if prod_suffix:
         return f"Фермерская лавка{prod_suffix}"
 
-    street = tags.get("addr:street", "").strip()
+    street = (tags.get("addr:street") or tags.get("addr:place") or "").strip()
     if street:
         return f"Фермерская лавка ({street})"
     return "Фермерская лавка"
@@ -1151,7 +1151,7 @@ def normalize_osm_element(
 
     payments = extract_payments(tags)
 
-    street = tags.get("addr:street", "").strip()
+    street = (tags.get("addr:street") or tags.get("addr:place") or "").strip()
     housenumber = tags.get("addr:housenumber", "").strip()
     postcode = tags.get("addr:postcode", "").strip()
     city = (
@@ -1211,10 +1211,16 @@ def normalize_osm_element(
         if purl and purl not in photos:
             photos.append(purl)
 
+    gmo_free = (
+        tags.get("gmo_free", "").lower() in ("yes", "only")
+        or any(k in name_and_desc for k in ("ohne gentechnik", "gentechnikfrei", "non-gmo", "gmo-vrij"))
+    )
+
     amenities = {
         "tasting": tags.get("tasting", "").lower() == "yes",
         "tours": (tags.get("tourism", "").lower() == "attraction" or tags.get("guided_tours", "").lower() == "yes"),
         "parking": tags.get("parking", "").lower() in ("yes", "surface", "customers"),
+        "workshops": False,
     }
     notes = (tags.get("description:ru") or tags.get("description") or "").strip() or None
 
@@ -1232,6 +1238,15 @@ def normalize_osm_element(
         + (25 if has_confirmed_products else (10 if products_l2 else 0))
     )
 
+    if quality_score == 0 and not products_l1 and not products_l2:
+        return {
+            "id": point_id,
+            "name": name,
+            "region_id": region["id"],
+            "osm_url": osm_url,
+            "quarantine_reason": "empty_card_no_data",
+        }, "empty_card_no_data"
+
     point: dict[str, Any] = {
         "id": point_id,
         "name": name,
@@ -1241,6 +1256,7 @@ def normalize_osm_element(
         "region_id": region["id"],
         "country": region["country"],
         "categories": categories,
+        "craft": craft or None,
         "is_24_7": is_24_7,
         "is_vending": is_vending,
         "products_l1": products_l1,
@@ -1266,6 +1282,7 @@ def normalize_osm_element(
         "amenities": amenities,
         "notes": notes,
         "organic": organic,
+        "gmo_free": gmo_free,
         "seasonal": seasonal,
         "self_service": self_service,
         "own_production": own_production,
@@ -1633,7 +1650,7 @@ def rebuild_global_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.11")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.12")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")
