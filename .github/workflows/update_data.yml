@@ -5,10 +5,24 @@ on:
     - cron: "0 4 * * 1"
   workflow_dispatch:
     inputs:
+      mode:
+        description: "Режим запуска (both / scraper / enricher)"
+        required: false
+        type: choice
+        options:
+          - both
+          - scraper
+          - enricher
+        default: both
       region:
-        description: "ID одного региона (оставьте пустым для сбора всех регионов)"
+        description: "ID одного региона (оставьте пустым для всех регионов)"
         required: false
         default: ""
+      dry_run:
+        description: "Тестовый прогон без коммита (--dry-run)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -20,6 +34,7 @@ concurrency:
 jobs:
   collect-osm-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
 
     steps:
       - name: Checkout repository
@@ -31,20 +46,40 @@ jobs:
           python-version: "3.11"
 
       - name: Run RootFaro OSM Scraper
+        id: scrape
+        if: ${{ github.event.inputs.mode != 'enricher' }}
         env:
           INPUT_REGION: ${{ github.event.inputs.region }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
+          ARGS=""
           if [ -n "$INPUT_REGION" ]; then
-            python scraper.py --region "$INPUT_REGION"
-          else
-            python scraper.py
+            ARGS="$ARGS --region $INPUT_REGION"
           fi
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python scraper.py $ARGS
 
       - name: Run RootFaro Website Bot-Enricher
+        id: enrich
+        if: ${{ !cancelled() && github.event.inputs.mode != 'scraper' && (github.event.inputs.mode == 'enricher' || steps.scrape.outcome == 'success') }}
+        env:
+          INPUT_REGION: ${{ github.event.inputs.region }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
-          python enricher.py --limit 500 --workers 16
+          ARGS="--limit 500 --workers 16"
+          if [ -n "$INPUT_REGION" ]; then
+            ARGS="$ARGS --region $INPUT_REGION"
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python enricher.py $ARGS
 
       - name: Commit and push updated data
+        id: commit
+        if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' && (steps.scrape.outcome == 'success' || steps.enrich.outcome == 'success') }}
         run: |
           git config user.name "RootFaro Bot"
           git config user.email "actions@users.noreply.github.com"
@@ -53,16 +88,22 @@ jobs:
             echo "Изменений в базе нет."
           else
             git commit -m "chore(data): update RootFaro OSM & enriched points"
+            git pull --rebase origin main
             git push
           fi
 
       - name: Notify Telegram
         if: always()
+        continue-on-error: true
         env:
           TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           JOB_STATUS: ${{ job.status }}
+          SCRAPE_OUTCOME: ${{ steps.scrape.outcome }}
+          ENRICH_OUTCOME: ${{ steps.enrich.outcome }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
           INPUT_REGION: ${{ github.event.inputs.region }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
           REPO_NAME: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
         run: |
@@ -80,31 +121,43 @@ jobs:
               raise SystemExit(0)
 
           status = os.environ.get("JOB_STATUS", "unknown")
+          scrape_out = os.environ.get("SCRAPE_OUTCOME", "")
+          enrich_out = os.environ.get("ENRICH_OUTCOME", "")
+          mode = os.environ.get("INPUT_MODE", "").strip() or "both"
           input_region = os.environ.get("INPUT_REGION", "").strip()
+          dry_run = os.environ.get("DRY_RUN", "").strip().lower() == "true"
           repo = os.environ.get("REPO_NAME", "berloga-lab/rootfaro")
           run_id = os.environ.get("RUN_ID", "")
 
+          idx_file = Path("data/index.json")
+          idx = json.loads(idx_file.read_text(encoding="utf-8")) if idx_file.exists() else {}
+          failed_regions = idx.get("failed_regions") or []
+
           lines = []
-          if status == "success":
-              lines.append("✅ RootFaro: сбор и обогащение завершены")
+          if status == "success" and not failed_regions:
+              prefix = "🧪 [dry-run] " if dry_run else ""
+              lines.append(f"✅ {prefix}RootFaro: сбор и обогащение завершены (режим: {mode})")
+          elif status == "success" and failed_regions:
+              lines.append(f"⚠️ RootFaro: завершено частично (не собрались: {', '.join(failed_regions)})")
           else:
-              lines.append(f"⚠️ RootFaro: запуск завершился со статусом {status}")
+              lines.append(f"⚠️ RootFaro: запуск завершился со статусом {status} (scrape={scrape_out or 'skip'}, enrich={enrich_out or 'skip'})")
+              lines.append("ℹ️ Внимание: при сбое цифры ниже могут относиться к прошлому успешному прогону.")
 
           if input_region:
               lines.append(f"Регион запуска: {input_region}")
 
-          idx_file = Path("data/index.json")
-          if idx_file.exists():
-              idx = json.loads(idx_file.read_text(encoding="utf-8"))
+          if idx:
               lines.append(f"Всего уникальных точек: {idx.get('total_unique_points', 0)}")
               lines.append(f"Обновлено (UTC): {idx.get('updated_at', '')}")
-              lines.append("")
-              for r in idx.get("regions", []):
-                  lines.append(
-                      f"• {r['name']}: {r['active']} "
-                      f"(фермы: {r.get('farm_shop', 0)}, автоматы: {r.get('vending_total', r.get('vending_247', 0))}, "
-                      f"24/7: {r.get('vending_247', 0)}, карантин: {r.get('quarantine', 0)})"
-                  )
+              if mode != "enricher":
+                  lines.append("")
+                  for r in idx.get("regions", []):
+                      mark = "⚠️ " if r.get("stale") else "• "
+                      lines.append(
+                          f"{mark}{r['name']}: {r['active']} "
+                          f"(фермы: {r.get('farm_shop', 0)}, автоматы: {r.get('vending_total', r.get('vending_247', 0))}, "
+                          f"24/7: {r.get('vending_247', 0)}, карантин: {r.get('quarantine', 0)})"
+                      )
 
           enr_file = Path("data/enrichment_report.json")
           if enr_file.exists():
@@ -117,19 +170,32 @@ jobs:
                   f"скрыто мёртвых/SSL: {enr.get('dead_sites_total', 0)}/{enr.get('ssl_sites_total', 0)})"
               )
 
-          lines.append("")
-          lines.append(f"Отчёт: https://github.com/{repo}/blob/main/REPORT.md")
+          footer = ["", f"Отчёт: https://github.com/{repo}/blob/main/REPORT.md"]
           if run_id:
-              lines.append(f"Лог запуска: https://github.com/{repo}/actions/runs/{run_id}")
+              footer.append(f"Лог запуска: https://github.com/{repo}/actions/runs/{run_id}")
 
-          msg = "\n".join(lines)
+          body_txt = "\n".join(lines)
+          footer_txt = "\n".join(footer)
+          max_body = 4000 - len(footer_txt)
+          if len(body_txt) > max_body:
+              body_txt = body_txt[: max(0, max_body - 20)].rstrip() + "\n… (сокращено)"
+          msg = body_txt + footer_txt
+
           url = f"https://api.telegram.org/bot{token}/sendMessage"
           data = urllib.parse.urlencode({
               "chat_id": chat_id,
               "text": msg,
               "disable_web_page_preview": "true",
           }).encode("utf-8")
-          req = urllib.request.Request(url, data=data, method="POST")
-          with urllib.request.urlopen(req, timeout=15) as resp:
-              print("Telegram sent:", resp.status)
+          req = urllib.request.Request(
+              url,
+              data=data,
+              method="POST",
+              headers={"User-Agent": "RootFaro-Bot/1.9 (+https://github.com/berloga-lab/rootfaro)"},
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  print("Telegram sent:", resp.status)
+          except Exception as exc:
+              print(f"Telegram notification failed (non-fatal): {exc}")
           EOF
