@@ -6,8 +6,10 @@ on:
     - cron: "0 4 * * 1"
     # Thursday 04:00 UTC: Wave 1 countries (FR, IT, PL, CZ, SK)
     - cron: "0 4 * * 4"
-    # Tue, Wed, Fri, Sat, Sun 04:30 UTC: Daily light website enricher (500 sites/day)
-    - cron: "30 4 * * 2,3,5,6,0"
+    # Saturday 04:00 UTC: Wave 2 countries (ES, PT, GB, IE, DK, SE, NO, FI)
+    - cron: "0 4 * * 6"
+    # Tue, Wed, Fri, Sun 04:30 UTC: Daily light website enricher (500 sites/day)
+    - cron: "30 4 * * 2,3,5,0"
   workflow_dispatch:
     inputs:
       mode:
@@ -29,7 +31,7 @@ on:
           - overpass
         default: auto
       country:
-        description: "ISO-код страны или список (например FR,IT,PL,CZ,SK; пусто = все)"
+        description: "ISO-код страны или список (например ES,PT,GB,IE,DK,SE,NO,FI; пусто = все)"
         required: false
         default: ""
       region:
@@ -75,6 +77,9 @@ jobs:
             elif [ "$SCHEDULE_CRON" = "0 4 * * 4" ]; then
               MODE="both"
               COUNTRY="FR,IT,PL,CZ,SK"
+            elif [ "$SCHEDULE_CRON" = "0 4 * * 6" ]; then
+              MODE="both"
+              COUNTRY="ES,PT,GB,IE,DK,SE,NO,FI"
             else
               MODE="enricher"
             fi
@@ -268,7 +273,7 @@ jobs:
               url,
               data=data,
               method="POST",
-              headers={"User-Agent": "RootFaro-Bot/1.12 (+https://github.com/berloga-lab/rootfaro)"},
+              headers={"User-Agent": "RootFaro-Bot/1.13 (+https://github.com/berloga-lab/rootfaro)"},
           )
           try:
               with urllib.request.urlopen(req, timeout=15) as resp:
