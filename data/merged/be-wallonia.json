@@ -10170,75 +10170,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11140771569"
   },
   {
-    "id": "osm-node-11206170208",
-    "name": "Автомат • Delhaize",
-    "name_is_fallback": true,
-    "lat": 50.051048,
-    "lon": 5.512964,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [
-      "milk"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11206170208"
-  },
-  {
     "id": "osm-node-11235431138",
     "name": "Ferme Des Eaux Bonnes",
     "name_is_fallback": false,
@@ -16564,6 +16495,72 @@
     "osm_url": "https://www.openstreetmap.org/node/9231319875"
   },
   {
+    "id": "osm-node-9697843117",
+    "name": "Ma conserverie",
+    "name_is_fallback": false,
+    "lat": 49.557288,
+    "lon": 5.739876,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "preserves"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "preserves"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+32 484 71 95 49"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9697843117"
+  },
+  {
     "id": "osm-node-10138061187",
     "name": "La Relève - Ferme en ville",
     "name_is_fallback": false,
@@ -20795,66 +20792,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9381553105"
-  },
-  {
-    "id": "osm-node-9697843117",
-    "name": "Ma conserverie",
-    "name_is_fallback": false,
-    "lat": 49.557288,
-    "lon": 5.739876,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+32 484 71 95 49"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9697843117"
   },
   {
     "id": "osm-node-9901878039",

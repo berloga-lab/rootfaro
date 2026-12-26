@@ -19079,66 +19079,6 @@
     "osm_url": "https://www.openstreetmap.org/way/507262373"
   },
   {
-    "id": "osm-way-686317743",
-    "name": "Hofladen Billau",
-    "name_is_fallback": false,
-    "lat": 49.592809,
-    "lon": 8.469423,
-    "region_id": "de-bw-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu 10:00-12:00; Th 16:00-18:00; Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "Tu 10:00-12:00; Th 16:00-18:00; Sa 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Römerstraße 58",
-      "postcode": "68623",
-      "city": "Lampertheim",
-      "formatted": "Römerstraße 58, 68623 Lampertheim"
-    },
-    "contacts": {
-      "website": "https://www.billau-jungpflanzen.de/",
-      "phone": "+49 6206 950760"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/686317743"
-  },
-  {
     "id": "osm-way-740487188",
     "name": "Bauernladen Steinmetz",
     "name_is_fallback": false,
@@ -40514,6 +40454,72 @@
     "osm_url": "https://www.openstreetmap.org/way/700271507"
   },
   {
+    "id": "osm-way-740255545",
+    "name": "Casa Verdura - Edith's Hofladen",
+    "name_is_fallback": false,
+    "lat": 49.47211,
+    "lon": 8.323055,
+    "region_id": "de-bw-nord",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Fußgönheimer Straße 59",
+      "postcode": "67071",
+      "city": "Ludwigshafen am Rhein",
+      "formatted": "Fußgönheimer Straße 59, 67071 Ludwigshafen am Rhein"
+    },
+    "contacts": {
+      "website": "http://www.casaverdura.de",
+      "phone": "+49 6237 597339"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/740255545"
+  },
+  {
     "id": "osm-way-751278758",
     "name": "J. Biffar Wein & Sekt GmbH",
     "name_is_fallback": false,
@@ -46665,66 +46671,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/305917909"
-  },
-  {
-    "id": "osm-way-740255545",
-    "name": "Casa Verdura - Edith's Hofladen",
-    "name_is_fallback": false,
-    "lat": 49.47211,
-    "lon": 8.323055,
-    "region_id": "de-bw-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Fußgönheimer Straße 59",
-      "postcode": "67071",
-      "city": "Ludwigshafen am Rhein",
-      "formatted": "Fußgönheimer Straße 59, 67071 Ludwigshafen am Rhein"
-    },
-    "contacts": {
-      "website": "http://www.casaverdura.de",
-      "phone": "+49 6237 597339"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/740255545"
   },
   {
     "id": "osm-node-3623842316",

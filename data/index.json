@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26T19:37:15Z",
+  "updated_at": "2026-12-26T20:36:01Z",
   "sharded": true,
-  "total_unique_points": 19470,
+  "total_unique_points": 30427,
   "countries": [
     {
       "code": "AT",
@@ -16,7 +16,7 @@
     },
     {
       "code": "BE",
-      "count": 1638,
+      "count": 1637,
       "file": "data/countries/be.json",
       "bbox": [
         49.49,
@@ -37,14 +37,47 @@
       ]
     },
     {
+      "code": "CZ",
+      "count": 538,
+      "file": "data/countries/cz.json",
+      "bbox": [
+        48.55,
+        12.08,
+        51.06,
+        18.87
+      ]
+    },
+    {
       "code": "DE",
-      "count": 12787,
+      "count": 12786,
       "file": "data/countries/de.json",
       "bbox": [
         47.27,
         5.85,
         55.06,
         15.05
+      ]
+    },
+    {
+      "code": "FR",
+      "count": 7382,
+      "file": "data/countries/fr.json",
+      "bbox": [
+        41.3,
+        -5.2,
+        51.15,
+        9.6
+      ]
+    },
+    {
+      "code": "IT",
+      "count": 2294,
+      "file": "data/countries/it.json",
+      "bbox": [
+        36.6,
+        6.6,
+        47.1,
+        18.55
       ]
     },
     {
@@ -67,6 +100,28 @@
         3.35,
         53.56,
         7.25
+      ]
+    },
+    {
+      "code": "PL",
+      "count": 442,
+      "file": "data/countries/pl.json",
+      "bbox": [
+        49.0,
+        14.1,
+        54.85,
+        24.15
+      ]
+    },
+    {
+      "code": "SK",
+      "count": 303,
+      "file": "data/countries/sk.json",
+      "bbox": [
+        47.73,
+        16.83,
+        49.62,
+        22.57
       ]
     }
   ],
@@ -252,12 +307,12 @@
         49.75,
         10.15
       ],
-      "active": 1781,
-      "farm_shop": 762,
+      "active": 1780,
+      "farm_shop": 761,
       "producer": 601,
       "vending_247": 189,
       "vending_total": 438,
-      "quarantine": 1109,
+      "quarantine": 1111,
       "quarantine_known": true,
       "excluded": 0
     },
@@ -442,12 +497,12 @@
         50.72,
         6.41
       ],
-      "active": 399,
+      "active": 398,
       "farm_shop": 211,
       "producer": 90,
-      "vending_247": 33,
-      "vending_total": 104,
-      "quarantine": 199,
+      "vending_247": 32,
+      "vending_total": 103,
+      "quarantine": 200,
       "quarantine_known": true,
       "excluded": 0
     },
@@ -562,6 +617,272 @@
       "vending_247": 182,
       "vending_total": 141,
       "quarantine": 721,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "fr-nord-paris",
+      "name": "Франция — Париж, Нормандия и Север",
+      "country": "FR",
+      "bbox": [
+        48.45,
+        -1.95,
+        51.15,
+        4.25
+      ],
+      "active": 851,
+      "farm_shop": 431,
+      "producer": 215,
+      "vending_247": 28,
+      "vending_total": 205,
+      "quarantine": 1098,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "fr-est",
+      "name": "Франция — Эльзас, Лотарингия и Восток",
+      "country": "FR",
+      "bbox": [
+        46.1,
+        4.25,
+        49.65,
+        8.25
+      ],
+      "active": 1171,
+      "farm_shop": 499,
+      "producer": 440,
+      "vending_247": 70,
+      "vending_total": 242,
+      "quarantine": 606,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "fr-ouest",
+      "name": "Франция — Бретань, Луара и Запад",
+      "country": "FR",
+      "bbox": [
+        46.1,
+        -5.2,
+        48.9,
+        4.25
+      ],
+      "active": 2165,
+      "farm_shop": 861,
+      "producer": 821,
+      "vending_247": 36,
+      "vending_total": 505,
+      "quarantine": 749,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "fr-sud-ouest",
+      "name": "Франция — Бордо, Тулуза и Юго-Запад",
+      "country": "FR",
+      "bbox": [
+        42.3,
+        -1.85,
+        46.1,
+        3.0
+      ],
+      "active": 1710,
+      "farm_shop": 843,
+      "producer": 728,
+      "vending_247": 27,
+      "vending_total": 155,
+      "quarantine": 1087,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "fr-sud-est",
+      "name": "Франция — Лион, Прованс, Альпы и Корсика",
+      "country": "FR",
+      "bbox": [
+        41.3,
+        3.0,
+        46.1,
+        9.6
+      ],
+      "active": 1506,
+      "farm_shop": 888,
+      "producer": 530,
+      "vending_247": 26,
+      "vending_total": 111,
+      "quarantine": 1054,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "it-nord-ovest",
+      "name": "Италия — Ломбардия, Пьемонт и Лигурия",
+      "country": "IT",
+      "bbox": [
+        43.75,
+        6.6,
+        46.55,
+        10.5
+      ],
+      "active": 671,
+      "farm_shop": 259,
+      "producer": 243,
+      "vending_247": 45,
+      "vending_total": 175,
+      "quarantine": 672,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "it-nord-est",
+      "name": "Италия — Венето, Южный Тироль и Эмилия",
+      "country": "IT",
+      "bbox": [
+        43.75,
+        10.5,
+        47.1,
+        13.95
+      ],
+      "active": 881,
+      "farm_shop": 326,
+      "producer": 476,
+      "vending_247": 10,
+      "vending_total": 85,
+      "quarantine": 678,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "it-centro",
+      "name": "Италия — Тоскана, Умбрия, Марке и Рим",
+      "country": "IT",
+      "bbox": [
+        41.2,
+        9.8,
+        43.75,
+        14.5
+      ],
+      "active": 464,
+      "farm_shop": 125,
+      "producer": 330,
+      "vending_247": 2,
+      "vending_total": 14,
+      "quarantine": 525,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "it-sud",
+      "name": "Италия — Юг, Сицилия и Сардиния",
+      "country": "IT",
+      "bbox": [
+        36.6,
+        8.1,
+        41.95,
+        18.55
+      ],
+      "active": 282,
+      "farm_shop": 87,
+      "producer": 158,
+      "vending_247": 22,
+      "vending_total": 38,
+      "quarantine": 482,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "pl-west",
+      "name": "Польша — Запад (Познань, Вроцлав, Щецин)",
+      "country": "PL",
+      "bbox": [
+        50.0,
+        14.1,
+        54.85,
+        18.2
+      ],
+      "active": 141,
+      "farm_shop": 78,
+      "producer": 51,
+      "vending_247": 3,
+      "vending_total": 14,
+      "quarantine": 255,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "pl-nord-ost",
+      "name": "Польша — Центр и Север (Варшава, Гданьск)",
+      "country": "PL",
+      "bbox": [
+        51.4,
+        18.2,
+        54.85,
+        24.15
+      ],
+      "active": 116,
+      "farm_shop": 68,
+      "producer": 41,
+      "vending_247": 3,
+      "vending_total": 11,
+      "quarantine": 242,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "pl-sued",
+      "name": "Польша — Юг (Краков, Силезия, Карпаты)",
+      "country": "PL",
+      "bbox": [
+        49.0,
+        17.5,
+        51.4,
+        24.15
+      ],
+      "active": 188,
+      "farm_shop": 77,
+      "producer": 86,
+      "vending_247": 2,
+      "vending_total": 26,
+      "quarantine": 435,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "cz-all",
+      "name": "Чехия",
+      "country": "CZ",
+      "bbox": [
+        48.55,
+        12.08,
+        51.06,
+        18.87
+      ],
+      "active": 553,
+      "farm_shop": 122,
+      "producer": 364,
+      "vending_247": 6,
+      "vending_total": 70,
+      "quarantine": 564,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "sk-all",
+      "name": "Словакия",
+      "country": "SK",
+      "bbox": [
+        47.73,
+        16.83,
+        49.62,
+        22.57
+      ],
+      "active": 306,
+      "farm_shop": 76,
+      "producer": 168,
+      "vending_247": 8,
+      "vending_total": 63,
+      "quarantine": 206,
       "quarantine_known": true,
       "excluded": 0
     }
