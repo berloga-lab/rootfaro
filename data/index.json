@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26T20:36:01Z",
+  "updated_at": "2026-12-26T23:10:20Z",
   "sharded": true,
-  "total_unique_points": 30427,
+  "total_unique_points": 34436,
   "countries": [
     {
       "code": "AT",
@@ -59,6 +59,39 @@
       ]
     },
     {
+      "code": "DK",
+      "count": 850,
+      "file": "data/countries/dk.json",
+      "bbox": [
+        54.55,
+        8.05,
+        57.76,
+        15.2
+      ]
+    },
+    {
+      "code": "ES",
+      "count": 962,
+      "file": "data/countries/es.json",
+      "bbox": [
+        35.95,
+        -9.35,
+        43.82,
+        4.35
+      ]
+    },
+    {
+      "code": "FI",
+      "count": 157,
+      "file": "data/countries/fi.json",
+      "bbox": [
+        59.75,
+        19.5,
+        70.1,
+        31.6
+      ]
+    },
+    {
       "code": "FR",
       "count": 7382,
       "file": "data/countries/fr.json",
@@ -67,6 +100,28 @@
         -5.2,
         51.15,
         9.6
+      ]
+    },
+    {
+      "code": "GB",
+      "count": 1336,
+      "file": "data/countries/gb.json",
+      "bbox": [
+        49.892,
+        -8.65,
+        60.86,
+        1.8
+      ]
+    },
+    {
+      "code": "IE",
+      "count": 158,
+      "file": "data/countries/ie.json",
+      "bbox": [
+        51.4,
+        -10.5,
+        55.45,
+        -5.4
       ]
     },
     {
@@ -103,6 +158,17 @@
       ]
     },
     {
+      "code": "NO",
+      "count": 176,
+      "file": "data/countries/no.json",
+      "bbox": [
+        57.95,
+        4.5,
+        71.2,
+        31.2
+      ]
+    },
+    {
       "code": "PL",
       "count": 442,
       "file": "data/countries/pl.json",
@@ -111,6 +177,28 @@
         14.1,
         54.85,
         24.15
+      ]
+    },
+    {
+      "code": "PT",
+      "count": 110,
+      "file": "data/countries/pt.json",
+      "bbox": [
+        36.95,
+        -9.55,
+        42.16,
+        -6.18
+      ]
+    },
+    {
+      "code": "SE",
+      "count": 260,
+      "file": "data/countries/se.json",
+      "bbox": [
+        55.3,
+        10.95,
+        69.07,
+        24.2
       ]
     },
     {
@@ -143,7 +231,7 @@
       "vending_total": 136,
       "quarantine": 185,
       "quarantine_known": true,
-      "excluded": 1
+      "excluded": 0
     },
     {
       "id": "de-nrw-ruhr-rhein",
@@ -883,6 +971,253 @@
       "vending_247": 8,
       "vending_total": 63,
       "quarantine": 206,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "es-nord",
+      "name": "Испания — Север и Каталония (Барселона, Бильбао)",
+      "country": "ES",
+      "bbox": [
+        40.5,
+        -9.35,
+        43.82,
+        3.35
+      ],
+      "active": 691,
+      "farm_shop": 121,
+      "producer": 542,
+      "vending_247": 17,
+      "vending_total": 29,
+      "quarantine": 1198,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "es-centro-este",
+      "name": "Испания — Центр, Валенсия и Балеары (Мадрид)",
+      "country": "ES",
+      "bbox": [
+        38.0,
+        -7.55,
+        40.5,
+        4.35
+      ],
+      "active": 174,
+      "farm_shop": 43,
+      "producer": 125,
+      "vending_247": 2,
+      "vending_total": 7,
+      "quarantine": 448,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "es-sur",
+      "name": "Испания — Андалусия и Юг (Севилья, Малага)",
+      "country": "ES",
+      "bbox": [
+        35.95,
+        -7.55,
+        38.0,
+        -0.6
+      ],
+      "active": 97,
+      "farm_shop": 34,
+      "producer": 57,
+      "vending_247": 1,
+      "vending_total": 6,
+      "quarantine": 292,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "pt-all",
+      "name": "Португалия",
+      "country": "PT",
+      "bbox": [
+        36.95,
+        -9.55,
+        42.16,
+        -6.18
+      ],
+      "active": 112,
+      "farm_shop": 34,
+      "producer": 74,
+      "vending_247": 1,
+      "vending_total": 6,
+      "quarantine": 388,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "gb-south",
+      "name": "Великобритания — Юг, Лондон и Уэльс",
+      "country": "GB",
+      "bbox": [
+        49.9,
+        -6.45,
+        53.0,
+        1.8
+      ],
+      "active": 868,
+      "farm_shop": 567,
+      "producer": 243,
+      "vending_247": 17,
+      "vending_total": 60,
+      "quarantine": 814,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "gb-north",
+      "name": "Великобритания — Мидлендс и Север Англии",
+      "country": "GB",
+      "bbox": [
+        53.0,
+        -5.0,
+        55.82,
+        0.2
+      ],
+      "active": 292,
+      "farm_shop": 156,
+      "producer": 85,
+      "vending_247": 6,
+      "vending_total": 51,
+      "quarantine": 333,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "gb-scotland",
+      "name": "Великобритания — Шотландия",
+      "country": "GB",
+      "bbox": [
+        54.63,
+        -8.65,
+        60.86,
+        -0.7
+      ],
+      "active": 176,
+      "farm_shop": 61,
+      "producer": 111,
+      "vending_247": 3,
+      "vending_total": 4,
+      "quarantine": 163,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "ie-all",
+      "name": "Ирландия",
+      "country": "IE",
+      "bbox": [
+        51.4,
+        -10.5,
+        55.45,
+        -5.4
+      ],
+      "active": 158,
+      "farm_shop": 34,
+      "producer": 98,
+      "vending_247": 2,
+      "vending_total": 26,
+      "quarantine": 127,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "dk-all",
+      "name": "Дания",
+      "country": "DK",
+      "bbox": [
+        54.55,
+        8.05,
+        57.76,
+        15.2
+      ],
+      "active": 850,
+      "farm_shop": 658,
+      "producer": 209,
+      "vending_247": 10,
+      "vending_total": 3,
+      "quarantine": 357,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "se-south",
+      "name": "Швеция — Юг и Стокгольм (Мальмё, Гётеборг)",
+      "country": "SE",
+      "bbox": [
+        55.3,
+        10.95,
+        60.5,
+        19.35
+      ],
+      "active": 229,
+      "farm_shop": 176,
+      "producer": 54,
+      "vending_247": 4,
+      "vending_total": 0,
+      "quarantine": 132,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "se-north",
+      "name": "Швеция — Центр и Север",
+      "country": "SE",
+      "bbox": [
+        60.5,
+        11.9,
+        69.07,
+        24.2
+      ],
+      "active": 31,
+      "farm_shop": 23,
+      "producer": 7,
+      "vending_247": 0,
+      "vending_total": 1,
+      "quarantine": 23,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "no-all",
+      "name": "Норвегия",
+      "country": "NO",
+      "bbox": [
+        57.95,
+        4.5,
+        71.2,
+        31.2
+      ],
+      "active": 176,
+      "farm_shop": 94,
+      "producer": 84,
+      "vending_247": 11,
+      "vending_total": 1,
+      "quarantine": 91,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "fi-all",
+      "name": "Финляндия",
+      "country": "FI",
+      "bbox": [
+        59.75,
+        19.5,
+        70.1,
+        31.6
+      ],
+      "active": 158,
+      "farm_shop": 100,
+      "producer": 59,
+      "vending_247": 5,
+      "vending_total": 0,
+      "quarantine": 88,
       "quarantine_known": true,
       "excluded": 0
     }
