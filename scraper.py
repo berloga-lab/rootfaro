@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v2.12)
+RootFaro OSM Data Scraper & Quality Pipeline (v2.13)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -48,7 +48,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/2.12 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/2.13 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -114,7 +114,7 @@ GOOD_VENDING_TOKENS = {
     "potatoes", "vegetables", "fruit", "apples", "strawberries", "berries",
     "asparagus", "honey", "bread", "bakery", "ice_cream", "dairy", "butter",
     "yogurt", "jam", "pasta", "farm", "farm_products", "regional_products",
-    "juice", "apple_juice", "wine", "cider", "oil", "flour", "pumpkins",
+    "juice", "apple_juice", "wine", "cider", "oil", "flour", "pumpkins", "fish",
 }
 
 # Disused / abandoned OSM prefixes
@@ -141,6 +141,7 @@ PRODUCT_RULES: list[tuple[list[str], str, str]] = [
     (["wurst", "würstchen", "schinken", "salami", "mettwurst", "bratwurst", "sausage", "sausages", "worst", "charcuterie", "saucisse", "saucisses", "saucisson", "jambon"], "meat", "sausages"),
     (["grillfleisch", "grillgut", "grillautomat", "bbq", "steak"], "meat", "bbq_meat"),
     (["fleisch", "meat", "vlees", "viande", "viandes", "metzgerei", "fleischerei", "hofmetzgerei", "slagerij", "boucherie"], "meat", "meat_general"),
+    (["fisch", "forelle", "forellen", "lachs", "karpfen", "saibling", "zander", "fischerei", "fischzucht", "teichwirtschaft", "flossomat", "geflossenschaft", "verse vis", "gerookte vis", "viswinkel", "viskwekerij", "forellenkwekerij", "kibbeling", "zalm", "paling", "poisson", "poissons", "truite", "truites", "saumon", "pisciculture", "poissonnerie", "fresh fish", "smoked fish", "fish farm", "trout", "salmon"], "meat", "fish"),
     # Produce
     (["kartoffel", "kartoffeln", "potato", "potatoes", "aardappel", "aardappelen", "pommes de terre", "pomme de terre"], "produce", "potatoes"),
     (["spargel", "asparagus", "asperge", "asperges"], "produce", "asparagus"),
@@ -185,6 +186,7 @@ L2_RU_SHORT = {
     "sausages": "Колбасы",
     "bbq_meat": "Мясо для гриля",
     "meat_general": "Мясо",
+    "fish": "Рыба",
     "potatoes": "Картофель",
     "asparagus": "Спаржа",
     "strawberries": "Клубника",
@@ -375,7 +377,7 @@ def build_overpass_query(region: dict[str, Any]) -> str:
         f'  nw["farm_shop"="yes"]{loc};\n'
         f'  nw["shop"="honey"]{loc};\n'
         f'  nw["craft"~"^(brewery|winery|distillery|beekeeper|cider|oil_mill|cheese|dairy)$"]{loc};\n'
-        f'  nw["amenity"="vending_machine"]["vending"~"milk|egg|food|cheese|meat|sausage|potato|vegetable|fruit|apple|strawberr|berr|asparagus|honey|bread|ice_cream|dairy|butter|farm|regional|juice|wine|cider|bbq|grill",i]{loc};\n'
+        f'  nw["amenity"="vending_machine"]["vending"~"milk|egg|food|cheese|meat|sausage|potato|vegetable|fruit|apple|strawberr|berr|asparagus|honey|bread|ice_cream|dairy|butter|farm|regional|juice|wine|cider|bbq|grill|fish",i]{loc};\n'
         f'  node["amenity"="vending_machine"]["name"~"milch|melk|eier|kartoffel|hof|boerderij|regiomat|frische|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer",i]{loc};\n'
         f'  node["place"="farm"]["produce"]{loc};\n'
         ");\n"
@@ -463,19 +465,47 @@ def fetch_overpass(query: str, deadline_sec: int = REGION_DEADLINE_SEC) -> dict[
     raise RuntimeError(f"Все зеркала Overpass недоступны. Последняя ошибка: {last_err}")
 
 
+_VALID_HOST_RE = re.compile(
+    r"^[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?)*\.[a-z]{2,}$",
+    re.I,
+)
+
+
 def clean_url(url: str | None) -> str | None:
     if not url:
         return None
     u = url.strip()
-    if not u:
+    if not u or any(ch.isspace() for ch in u):
+        return None
+    if re.match(r"^(javascript|mailto|tel|data):", u, re.I):
         return None
     if re.match(r"^[a-z][a-z0-9+.-]*://", u, re.I):
         if not re.match(r"^https?://", u, re.I):
             return None
-        return u
-    if re.match(r"^(javascript|mailto|tel|data):", u, re.I):
+    else:
+        if u.lower().rstrip(":/") in ("http", "https"):
+            return None
+        u = "https://" + u
+    try:
+        parsed = urllib.parse.urlparse(u)
+    except Exception:
         return None
-    return "https://" + u
+    scheme = (parsed.scheme or "").lower()
+    host = (parsed.hostname or "").strip().lower().rstrip(".")
+    if scheme not in ("http", "https") or not host:
+        return None
+    try:
+        ascii_host = host.encode("idna").decode("ascii")
+    except Exception:
+        return None
+    if not _VALID_HOST_RE.match(ascii_host):
+        return None
+    try:
+        port = parsed.port
+    except ValueError:
+        return None
+    netloc = f"{host}:{port}" if port is not None else host
+    return urllib.parse.urlunparse((scheme, netloc, parsed.path, parsed.params, parsed.query, parsed.fragment))
 
 
 def clean_photo_url(val: str | None) -> str | None:
@@ -671,6 +701,7 @@ _SAFE_KEYWORD_PATTERNS: dict[str, str] = {
     "gans": r"(?<![a-zäöüß])(?:weihnachts|martins|bauern|hof|bio-?|weide)?(?:gans|gänse|gaense)(?![a-zäöüß])",
     "worst": r"(?<![a-zäöüß])(?:rook|lever|met|droge|boeren|grill|braad)?worst(?:en)?(?![a-zäöüß])",
     "steak": r"(?<![a-zäöüß])(?:rinder|schweine|nacken|hüft|rump|filet|grill|t-bone|rib-eye)?steaks?(?![a-zäöüß])",
+    "fisch": r"(?<![a-zäöüß])(?:frisch|räucher|raeucher|süßwasser|suesswasser|speise|teich|hof|bio-?)?fisch(?:e|en|es)?(?![a-zäöüß])",
     "kohl": r"(?<![a-zäöüß])(?:weiß|weiss|rot|grün|gruen|blumen|spitz|rosen|wirsing|china|früh|spät|dauer)?kohl(?![a-zäöüß])",
     "salat": r"(?<![a-zäöüß])(?:feld|kopf|eisberg|blatt|pflück|endivien|kartoffel|kraut|gemüse|obst)?salat(?:e|en)?(?![a-zäöüß])",
     "obst": r"(?<![a-zäöüß])(?:streu|kern|stein|beeren|frisch|bio-?|hof|tafel)?obst(?![a-zäöüß])",
@@ -1104,9 +1135,7 @@ def normalize_osm_element(
     is_24_7 = has_247_hours or (amenity == "vending_machine" and has_247_text and not has_restricted_hours)
     is_vending = (amenity == "vending_machine") or bool(oh_self)
 
-    if is_24_7:
-        categories.append("vending_247")
-    elif amenity == "vending_machine":
+    if is_vending:
         categories.append("vending")
 
     if not categories:
@@ -1367,22 +1396,40 @@ def dedupe_points(points: list[dict[str, Any]]) -> list[dict[str, Any]]:
         pprods = set(p.get("products_l2") or [])
 
         is_dup = False
+        p_norm = re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", pname)).strip()
+        p_is_fallback = bool(p.get("name_is_fallback"))
         for dx in (-1, 0, 1):
             if is_dup:
                 break
             for dy in (-1, 0, 1):
                 for k in grid.get((country, gx + dx, gy + dy), ()):
                     dist = haversine_m(k["lat"], k["lon"], plat, plon)
-                    if dist > 25.0:
+                    if dist > 45.0:
                         continue
                     kname = (k.get("name") or "").strip().lower()
-                    if pname and pname == kname:
+                    k_norm = re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", kname)).strip()
+                    kcats = set(k.get("categories") or [])
+                    kprods = set(k.get("products_l2") or [])
+                    if dist <= 25.0 and pname and pname == kname and (pcats & kcats):
+                        if pcats == {"vending"} and kcats == {"vending"} and pprods and kprods and not (pprods & kprods):
+                            continue
                         is_dup = True
                         break
-                    if dist <= 18.0 and _names_similar(pname, kname):
-                        kcats = set(k.get("categories") or [])
-                        kprods = set(k.get("products_l2") or [])
-                        if (pcats & kcats) or (pprods & kprods) or (not pprods and not kprods):
+                    if (
+                        dist <= 45.0
+                        and p_norm
+                        and len(p_norm) >= 4
+                        and p_norm == k_norm
+                        and not p_is_fallback
+                        and not k.get("name_is_fallback")
+                        and (pcats & kcats)
+                    ):
+                        if pcats == {"vending"} and kcats == {"vending"} and pprods and kprods and not (pprods & kprods):
+                            continue
+                        is_dup = True
+                        break
+                    if dist <= 18.0 and _names_similar(pname, kname) and (pcats & kcats):
+                        if (pprods & kprods) or (not pprods and not kprods):
                             is_dup = True
                             break
                 if is_dup:
@@ -1510,7 +1557,7 @@ def rebuild_global_outputs(
         farm_cnt = sum(1 for p in pts if "farm_shop" in (p.get("categories") or []))
         prod_cnt = sum(1 for p in pts if "producer" in (p.get("categories") or []))
         v247_cnt = sum(1 for p in pts if p.get("is_24_7"))
-        vending_cnt = sum(1 for p in pts if p.get("is_vending") or "vending" in (p.get("categories") or []) or "vending_247" in (p.get("categories") or []))
+        vending_cnt = sum(1 for p in pts if p.get("is_vending") or "vending" in (p.get("categories") or []))
 
         rs_entry: dict[str, Any] = {
             "id": rid,
@@ -1650,7 +1697,7 @@ def rebuild_global_outputs(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.12")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v2.13")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")

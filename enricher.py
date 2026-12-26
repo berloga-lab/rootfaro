@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.10)
+RootFaro Bot-Enricher (v1.11)
 - Visits farm/producer websites from data/all_points.json with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -33,7 +33,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from scraper import PICK_YOUR_OWN_RE, PRODUCT_RULES, compile_product_rules, strip_redundant_generic_products
+from scraper import PICK_YOUR_OWN_RE, PRODUCT_RULES, clean_url, compile_product_rules, strip_redundant_generic_products
 
 ROOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
@@ -43,13 +43,13 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.10 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.11 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 DEFAULT_TIMEOUT_SEC = 15
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
-EXTRACT_VERSION = 5  # Re-enriches older ok entries with ssl-fix/auch-card/mobile-pay/prose-hours/nl-phones/gmo-free/activities/verbal-closures
+EXTRACT_VERSION = 6  # Re-enriches older ok entries with clean-city/am-street/24x7-days/vending-hours/fish/parked-html/url-norm
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -84,13 +84,22 @@ PARKED_CONTENT_RE = re.compile(
     r"(?:"
     r"this\s+domain\s+(?:is\s+for\s+sale|is\s+parked|has\s+expired)|"
     r"buy\s+this\s+domain|domain\s+for\s+sale|"
-    r"diese\s+domain\s+(?:steht\s+zum\s+verkauf|ist\s+geparkt|wurde\s+reserviert)|"
+    r"diese\s+domain\s+(?:steht\s+zum\s+verkauf|ist\s+geparkt|wurde\s+(?:erfolgreich\s+)?(?:reserviert|registriert))|"
     r"domain\s+(?:kaufen|zu\s+verkaufen)|"
-    r"hier\s+entsteht\s+(?:eine\s+neue|in\s+kürze\s+eine\s+neue)\s+(?:internet|web)(?:präsenz|seite|site)|"
+    r"hier\s+entsteht\s+(?:in\s+kürze\s+)?(?:eine\s+neue|ein\s+neuer)\s+(?:internet|web)(?:präsenz|seite|site|auftritt)|"
     r"in\s+kürze\s+erwartet\s+sie\s+hier\s+eine\s+neue\s+(?:internet|web)(?:präsenz|seite|site)|"
+    r"(?:website|webseite|homepage|internetpräsenz)\s+(?:ist\s+|befindet\s+sich\s+)?(?:im\s+aufbau|in\s+bearbeitung)|"
     r"(?:a\s+new\s+)?website\s+(?:will\s+be\s+|is\s+)?coming\s+soon|"
+    r"apache2?\s+(?:ubuntu|debian)\s+default\s+page|welcome\s+to\s+nginx!|"
     r"profile\s+type\s*[-–]\s*businesses|\d+\s+\.eco\s+profiles?"
     r")",
+    re.I,
+)
+
+PARKED_HTML_RE = re.compile(
+    r"(?:in\s+kürze\s+erwartet\s+sie\s+hier\s+eine\s+neue\s+internetpräsenz|"
+    r"a\s+new\s+website\s+will\s+be\s+coming\s+soon|"
+    r"strato[\-_]?(?:park|placeholder|coming)|sedoparking|parkingcrew)",
     re.I,
 )
 
@@ -183,10 +192,24 @@ SITE_247_RE = re.compile(
     r"(?:"
     r"24\s*/\s*7|"
     r"rund\s+um\s+die\s+uhr|"
+    r"24\s*(?:stunden|std\.?|uur|hours?)\s*(?:am\s+tag|per\s+dag|a\s+day)?\s*[,/·•&+\-]?\s*7\s*(?:tage|dagen|days?)|"
     r"(?<!innerhalb\s)(?<!binnen\s)(?<!within\s)"
     r"24\s*(?:stunden|std\.?|uur)\s*(?:am\s+tag\s+|per\s+dag\s+)?"
     r"(?:geöffnet|offen|open|geopend|erreichbar|zugänglich|verfügbar|täglich|dagelijks|automat|regiomat|selbstbedienung|zelfbediening)"
     r")",
+    re.I,
+)
+
+VENDING_MACHINE_SITE_RE = re.compile(
+    r"(?<![a-zäöüß])(?:regiomat|regiobox|verkaufsautomat|hofautomat|milchautomat|eierautomat|"
+    r"flossomat|grillautomat|wurstautomat|frischeautomat|melktap|milchtankstelle)(?![a-zäöüß])",
+    re.I,
+)
+
+VENDING_HOURS_CUE_RE = re.compile(
+    r"(?<![a-zäöüß])(?:flossomat|regiomat|regiobox|verkaufsautomat|hofautomat|milchautomat|"
+    r"eierautomat|automat|selbstbedienungs?[\-\s]?(?:point|hütte|laden|station|automat)?|"
+    r"sb[\-\s]?(?:point|hütte|laden|station|automat)|zelfbediening\w*|melktap|milchtankstelle)(?![a-zäöüß])",
     re.I,
 )
 
@@ -717,6 +740,21 @@ def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
     return _join_rules_safely(full_matches) if full_matches else None
 
 
+def extract_self_service_hours(text: str) -> str | None:
+    """Extract dedicated vending / self-service schedule near an automat/self-service heading."""
+    for m in VENDING_HOURS_CUE_RE.finditer(text):
+        win = text[m.end(): m.end() + 180]
+        cut = re.search(r"(?<![a-zäöüß])(?:vorbestellung|vorbestellen|abholung|hofladen|ladenzeiten|wochenmärkte)(?![a-zäöüß])", win, re.I)
+        if cut:
+            win = win[: cut.start()]
+        if SITE_247_RE.search(win):
+            return "24/7"
+        scoped = _scan_hours_in_text(win)
+        if scoped:
+            return _join_rules_safely(scoped)
+    return None
+
+
 
 # ================= PHONE, ADDRESS & SUBPAGE EXTRACTION =================
 
@@ -749,6 +787,23 @@ _STREET_SUFFIX = (
 _STREET_SUFFIX_CI = r"(?i:" + _STREET_SUFFIX + r")"
 _STREET_PREFIX_CI = r"(?i:rue|avenue|av\.|boulevard|bd\.|chemin|route|allée|place|impasse|chaussée)"
 
+_CITY_PREFIX = (
+    r"(?:Bad|St\.?|Sankt|Sint|Den|De|Het|Nieuw|Oud|Saint|Sainte|Le|La|Les|"
+    r"Groß|Gross|Klein|Alt|Neu|Ober|Unter|Nieder|Hohen|Schloss|Kloster|Burg|Markt)"
+)
+_CITY_CONN = (
+    r"(?:am|an\s+der|an\s+dem|im|in\s+der|in|bei|ob\s+der|ob|op|"
+    r"aan\s+de[nm]?|aan\s+het|aan|sur|de\s+la|de|den|der|van|le|la|les|vor|unter|auf)"
+)
+_CITY_PAT = (
+    rf"(?:(?:{_CITY_PREFIX})\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{{1,26}}|[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{{1,28}})"
+    rf"(?:(?:\s*-\s*|\s+{_CITY_CONN}\s+)[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{{1,24}}){{0,2}}"
+)
+_RURAL_STREET_PRE = (
+    r"(?:(?:Am|Im|An(?:\s+der|\s+dem)?|Auf(?:\s+de[mr])?|In(?:\s+der)?|"
+    r"Zu[mr]|Bei(?:\s+der)?|Vor(?:\s+de[mr])?|Unter(?:\s+de[mr])?|Hinter(?:\s+de[mr])?)\s+)?"
+)
+
 STREET_ADDR_RE = re.compile(
     rf"(?P<street>"
     rf"(?:[A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\-]{{1,32}}(?:[\s\-]+[A-Za-zÄÖÜäöüß.\-]{{1,24}}){{0,2}}(?:[\s\-]*{_STREET_SUFFIX_CI})"
@@ -758,24 +813,23 @@ STREET_ADDR_RE = re.compile(
     rf"\s*[,\n;|·•]?\s*"
     rf"(?P<pc>(?:\d{{4}}\s?[A-Z]{{2}}|\d{{4,5}}))"
     rf"\s+"
-    rf"(?P<city>[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{{1,28}}(?:[\s\-]+(?:am|an\s+der|im|in|bei|ob|op|aan|sur|de|den|der|van|le|la)?[\s\-]*[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{{1,24}}){{0,2}})",
+    rf"(?P<city>{_CITY_PAT})",
     re.U,
 )
 
 LEADING_STREET_LABEL_RE = re.compile(
-    r"^(?:kontakt|contact|adresse|anschrift|standort|anfahrt|impressum|bezoekadres|adres|geschlossen|geöffnet|openingstijden|öffnungszeiten)\s*[:.]?\s+",
+    r"^(?:kontakt|contact|adresse|anschrift|standort|anfahrt|impressum|bezoekadres|adres|besuch|besuchen|abholung|verkauf|filiale|geschlossen|geöffnet|openingstijden|öffnungszeiten)\s*[:.]?\s+",
     re.I,
 )
 
-# Rural Bauerschaft / hamlet address without street suffix (e.g. "Westrup 32, 59348 Lüdinghausen")
-# Only applied inside explicit address/contact windows or with strict stopword guards.
+# Rural Bauerschaft / hamlet address without street suffix (e.g. "Westrup 32, 59348 Lüdinghausen", "Am Esch 12, 48465 Samern")
 RURAL_ADDR_RE = re.compile(
-    r"(?<![A-Za-zÄÖÜäöüß0-9\-])"
-    r"(?P<street>[A-ZÄÖÜ][a-zäöüß\-]{2,28}(?:\s+(?:am|an|im|in|bei|auf|der|den|de|van)\s+[A-ZÄÖÜ][a-zäöüß\-]{2,22})?\s+\d{1,4}(?:\s?[a-zA-Z])?)"
-    r"\s*[,\n;|·•]?\s*"
-    r"(?P<pc>(?:\d{4}\s?[A-Z]{2}|\d{4,5}))"
-    r"\s+"
-    r"(?P<city>[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{1,28}(?:[\s\-]+(?:am|an\s+der|im|in|bei|ob|op|aan|sur|de|den|der|van|le|la)?[\s\-]*[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{1,24}){0,2})",
+    rf"(?<![A-Za-zÄÖÜäöüß0-9\-])"
+    rf"(?P<street>{_RURAL_STREET_PRE}[A-ZÄÖÜ][a-zäöüß\-]{{2,28}}(?:\s+(?:am|an|im|in|bei|auf|der|den|de|van)\s+[A-ZÄÖÜ][a-zäöüß\-]{{2,22}})?\s+\d{{1,4}}(?:\s?[a-zA-Z])?)"
+    rf"\s*[,\n;|·•]?\s*"
+    rf"(?P<pc>(?:\d{{4}}\s?[A-Z]{{2}}|\d{{4,5}}))"
+    rf"\s+"
+    rf"(?P<city>{_CITY_PAT})",
     re.U,
 )
 
@@ -810,10 +864,12 @@ VERBAL_CLOSURE_RE = re.compile(
 )
 
 CITY_STOPWORDS = {
-    "tel", "telefon", "mobil", "fax", "mail", "email", "web", "http", "https", "www",
+    "tel", "telefon", "fon", "phone", "tél", "gsm", "mobil", "handy", "fax",
+    "mail", "e-mail", "email", "web", "http", "https", "www", "info", "home",
     "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag",
-    "öffnungszeiten", "impressum", "datenschutz", "kontakt", "deutschland", "germany",
-    "niederlande", "netherlands", "belgien", "österreich", "schweiz",
+    "täglich", "geöffnet", "geschlossen", "öffnungszeiten", "impressum", "datenschutz",
+    "kontakt", "contact", "besuch", "hofladen", "automat", "verkaufsautomat", "flossomat",
+    "deutschland", "germany", "niederlande", "netherlands", "belgien", "österreich", "schweiz",
 }
 
 
@@ -887,7 +943,9 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
         r"|0\d{2,4}\s?/\s?\d{4,8}"
         r"|0\d{2,3}-\d{6,8}"
         r"|06[\s\-]\d{8}"
+        r"|01[567]\d[\s/\-]?\d{7,8}"
         r"|0\d{2,4}\s+\d{5,8}"
+        r"|0\d{2,4}[\s/\-]\d{2,4}[\s\-]\d{2,4}(?:[\s\-]\d{1,4})?"
         r"|04\d{2}\s\d{2,3}\s\d{2,3}"
         r")(?!\d)"
     )
@@ -1049,7 +1107,24 @@ def extract_address_from_text(text: str, raw_html: str = "", country: str = "") 
         if found:
             return found
 
-    return _scan_address_in_segment(text, country=country) or _scan_rural_address_in_segment(text, country=country)
+    found = _scan_address_in_segment(text, country=country) or _scan_rural_address_in_segment(text, country=country)
+    if found:
+        return found
+    # Fallback: reversed European footer format "48465 Samern · Am Esch 12"
+    rev_re = re.compile(
+        rf"(?<!\d)(?P<pc>(?:\d{{4}}\s?[A-Z]{{2}}|\d{{4,5}}))\s+(?P<city>{_CITY_PAT})\s*[·•,|/\-]\s*"
+        rf"(?P<street>{_RURAL_STREET_PRE}[A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\-]{{2,30}}\s+\d{{1,4}}(?:\s?[a-zA-Z])?)",
+        re.U,
+    )
+    for m in rev_re.finditer(text):
+        pc = re.sub(r"\s+", " ", m.group("pc")).strip().upper()
+        if country and not _postcode_matches_country(pc, country):
+            continue
+        street = re.sub(r"\s+", " ", m.group("street")).strip(" ,;|·•")
+        city = _trim_city_tail(m.group("city"))
+        if street and city and not RURAL_STREET_STOP_RE.search(street):
+            return {"street": street, "postcode": pc, "city": city, "formatted": f"{street}, {pc} {city}"}
+    return None
 
 
 HREF_LINK_RE = re.compile(r'<a\b[^>]*\bhref\s*=\s*["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', re.I | re.S)
@@ -1176,7 +1251,9 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
     tasting = bool(SITE_TASTING_RE.search(blob))
     tours = bool(SITE_TOURS_RE.search(blob))
     workshops = bool(SITE_WORKSHOPS_RE.search(blob))
-    is_24_7 = bool(SITE_247_RE.search(blob))
+    has_vending_machine = bool(VENDING_MACHINE_SITE_RE.search(blob))
+    self_service_hours = extract_self_service_hours(text)
+    is_24_7 = bool(SITE_247_RE.search(blob)) or (self_service_hours == "24/7")
     opening_hours = extract_hours_from_text(text, raw_html)
     seasonal_note = extract_seasonal_note(text)
     phone = extract_phone_from_text(text, raw_html)
@@ -1197,8 +1274,10 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         "tasting": tasting,
         "tours": tours,
         "workshops": workshops,
+        "has_vending_machine": has_vending_machine,
         "is_24_7": is_24_7,
         "opening_hours": opening_hours,
+        "self_service_hours": self_service_hours,
         "seasonal_note": seasonal_note,
         "phone": phone,
         "address": address,
@@ -1235,10 +1314,13 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
     out["tasting"] = bool(out.get("tasting") or secondary.get("tasting"))
     out["tours"] = bool(out.get("tours") or secondary.get("tours"))
     out["workshops"] = bool(out.get("workshops") or secondary.get("workshops"))
+    out["has_vending_machine"] = bool(out.get("has_vending_machine") or secondary.get("has_vending_machine"))
     out["is_24_7"] = bool(out.get("is_24_7") or secondary.get("is_24_7"))
 
     if not out.get("opening_hours") and secondary.get("opening_hours"):
         out["opening_hours"] = secondary["opening_hours"]
+    if not out.get("self_service_hours") and secondary.get("self_service_hours"):
+        out["self_service_hours"] = secondary["self_service_hours"]
     if not out.get("seasonal_note") and secondary.get("seasonal_note"):
         out["seasonal_note"] = secondary["seasonal_note"]
     if not out.get("phone") and secondary.get("phone"):
@@ -1342,10 +1424,12 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                     "extracted": {},
                 }
             text = html_to_clean_text(raw_html)
-            if len(text) < 4000 and PARKED_CONTENT_RE.search(text):
+            if (len(text) < 4000 and PARKED_CONTENT_RE.search(text)) or (
+                len(text) < 400 and PARKED_HTML_RE.search(raw_html[:12000])
+            ):
                 return {
                     "status": "parked",
-                    "error": "Обнаружена парковочная страница или каталог доменов",
+                    "error": "Обнаружена парковочная страница или заглушка (coming soon)",
                     "checked_at": utc_now_iso(),
                     "extracted": {},
                 }
@@ -1548,7 +1632,7 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
                 changed = True
         p["amenities"] = am
 
-    # 4. Safe 24/7 propagation
+    # 4. Safe 24/7 & vending hours propagation (decoupled: 24/7 never turns a regular farm shop into a vending machine)
     if ext.get("is_24_7"):
         if not p.get("site_mentions_24_7"):
             p["site_mentions_24_7"] = True
@@ -1572,17 +1656,39 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
             if not p.get("is_24_7"):
                 p["is_24_7"] = True
                 changed = True
-            if "vending_247" not in cats:
-                cats.append("vending_247")
-                p["categories"] = cats
-                changed = True
-            if ext.get("self_service") and not hours.get("self_service"):
+            if ext.get("has_vending_machine") or p.get("is_vending"):
+                if not p.get("is_vending"):
+                    p["is_vending"] = True
+                    changed = True
+                if "vending" not in cats:
+                    cats.append("vending")
+                    p["categories"] = cats
+                    changed = True
+            if (ext.get("self_service") or ext.get("has_vending_machine")) and not hours.get("self_service"):
                 hours["self_service"] = "24/7"
                 hours["self_service_from_site"] = True
                 p["hours"] = hours
                 changed = True
 
-    # 5. Website opening hours & seasonal note
+    # 5. Website opening hours, separate vending/self-service hours & seasonal note
+    site_self_hours = ext.get("self_service_hours")
+    if site_self_hours:
+        hours = dict(p.get("hours") or {})
+        existing_shop = str(hours.get("shop") or hours.get("raw") or "").strip()
+        if (not hours.get("self_service") or hours.get("self_service_from_site")) and site_self_hours != existing_shop:
+            if hours.get("self_service") != site_self_hours:
+                hours["self_service"] = site_self_hours
+                hours["self_service_from_site"] = True
+                p["hours"] = hours
+                changed = True
+            if ext.get("has_vending_machine") and not p.get("is_vending"):
+                p["is_vending"] = True
+                cats = list(p.get("categories") or [])
+                if "vending" not in cats:
+                    cats.append("vending")
+                    p["categories"] = cats
+                changed = True
+
     site_hours = ext.get("opening_hours")
     if site_hours:
         hours = dict(p.get("hours") or {})
@@ -1603,27 +1709,29 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
             p["seasonal"] = True
             changed = True
 
-    # 6. Website phone & address (only when missing in OSM)
+    # 6. Website phone & address (fill when missing in OSM, or refresh previous from_site values)
     site_phone = ext.get("phone")
     if site_phone:
         contacts = dict(p.get("contacts") or {})
-        if not contacts.get("phone"):
-            contacts["phone"] = site_phone
-            contacts["phone_from_site"] = True
-            p["contacts"] = contacts
-            changed = True
+        if not contacts.get("phone") or contacts.get("phone_from_site"):
+            if contacts.get("phone") != site_phone:
+                contacts["phone"] = site_phone
+                contacts["phone_from_site"] = True
+                p["contacts"] = contacts
+                changed = True
 
     site_addr = ext.get("address")
     if isinstance(site_addr, dict) and site_addr.get("formatted"):
         addr = dict(p.get("address") or {})
-        if not addr.get("formatted"):
-            addr["street"] = addr.get("street") or site_addr.get("street")
-            addr["postcode"] = addr.get("postcode") or site_addr.get("postcode")
-            addr["city"] = addr.get("city") or site_addr.get("city")
-            addr["formatted"] = site_addr["formatted"]
-            addr["from_site"] = True
-            p["address"] = addr
-            changed = True
+        if not addr.get("formatted") or addr.get("from_site"):
+            if addr.get("formatted") != site_addr["formatted"] or addr.get("city") != site_addr.get("city"):
+                addr["street"] = site_addr.get("street")
+                addr["postcode"] = site_addr.get("postcode")
+                addr["city"] = site_addr.get("city")
+                addr["formatted"] = site_addr["formatted"]
+                addr["from_site"] = True
+                p["address"] = addr
+                changed = True
         elif (
             not addr.get("postcode")
             or not addr.get("city")
@@ -1647,34 +1755,63 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
                 changed = True
 
     # 7. Keep data_quality score consistent with enriched fields
-    if changed or p.get("data_quality") is not None:
-        addr_obj = p.get("address") or {}
-        hours_obj = p.get("hours") or {}
-        contacts_obj = p.get("contacts") or {}
-        has_address = bool(addr_obj.get("formatted"))
-        has_hours = bool(
-            hours_obj.get("raw")
-            or hours_obj.get("shop")
-            or hours_obj.get("self_service")
-            or hours_obj.get("from_site")
-        )
-        has_contact = bool(contacts_obj.get("website") or contacts_obj.get("phone"))
-        has_confirmed_products = bool(p.get("products_confirmed") or p.get("products_from_site"))
-        q_score = (
-            (25 if has_address else 0)
-            + (25 if has_hours else 0)
-            + (25 if has_contact else 0)
-            + (25 if has_confirmed_products else (10 if p.get("products_l2") else 0))
-        )
-        p["data_quality"] = {
-            "score": q_score,
-            "has_address": has_address,
-            "has_hours": has_hours,
-            "has_contact": has_contact,
-            "has_confirmed_products": has_confirmed_products,
-        }
+    if recompute_data_quality(p):
+        changed = True
 
     return changed, newly_added
+
+
+def recompute_data_quality(p: dict[str, Any]) -> bool:
+    """Recompute data_quality deterministically from current point fields. Returns True if changed."""
+    addr_obj = p.get("address") or {}
+    hours_obj = p.get("hours") or {}
+    contacts_obj = p.get("contacts") or {}
+    has_address = bool(addr_obj.get("formatted"))
+    has_hours = bool(
+        hours_obj.get("raw")
+        or hours_obj.get("shop")
+        or hours_obj.get("self_service")
+        or hours_obj.get("from_site")
+    )
+    has_contact = bool(contacts_obj.get("website") or contacts_obj.get("phone"))
+    has_confirmed_products = bool(p.get("products_confirmed") or p.get("products_from_site"))
+    q_score = (
+        (25 if has_address else 0)
+        + (25 if has_hours else 0)
+        + (25 if has_contact else 0)
+        + (25 if has_confirmed_products else (10 if p.get("products_l2") else 0))
+    )
+    new_dq = {
+        "score": q_score,
+        "has_address": has_address,
+        "has_hours": has_hours,
+        "has_contact": has_contact,
+        "has_confirmed_products": has_confirmed_products,
+    }
+    if p.get("data_quality") != new_dq:
+        p["data_quality"] = new_dq
+        return True
+    return False
+
+
+def normalize_point_hygiene(p: dict[str, Any]) -> None:
+    """Normalize legacy categories (decouple vending_247 from non-vending shops) and website URLs."""
+    cats = list(p.get("categories") or [])
+    if "vending_247" in cats:
+        cats = [c for c in cats if c != "vending_247"]
+        if p.get("is_vending") and "vending" not in cats:
+            cats.append("vending")
+        if not cats:
+            cats.append("vending" if p.get("is_vending") else "farm_shop")
+        p["categories"] = cats
+
+    contacts = p.get("contacts") or {}
+    raw_url = contacts.get("website")
+    if raw_url:
+        norm = clean_url(raw_url)
+        if norm != raw_url:
+            contacts["website"] = norm
+            p["contacts"] = contacts
 
 
 def load_cache() -> dict[str, Any]:
@@ -1720,7 +1857,7 @@ def save_json(path: Path, data: Any, compact: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.10")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.11")
     parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=12, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -1745,6 +1882,7 @@ def main() -> None:
     url_country: dict[str, str] = {}
 
     for p in points:
+        normalize_point_hygiene(p)
         url = (p.get("contacts") or {}).get("website")
         if url:
             active_urls.add(url)
@@ -1783,7 +1921,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.10: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.11: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (всего в кэше: {len(cache)}) ===",
         flush=True,
     )
@@ -1880,9 +2018,11 @@ def main() -> None:
     pending_recheck_points = 0
 
     for p in points:
+        normalize_point_hygiene(p)
         contacts = p.get("contacts") or {}
         url = contacts.get("website")
         if not url or url not in cache:
+            recompute_data_quality(p)
             continue
         c = cache[url]
         st = c.get("status")
@@ -1902,6 +2042,7 @@ def main() -> None:
             dead_site_points.append({"id": p["id"], "name": p["name"], "url": url})
             contacts["website"] = None
             p["contacts"] = contacts
+            recompute_data_quality(p)
             continue
 
         # True SSRF (internal IP / forbidden port / scheme): hide immediately
@@ -1909,6 +2050,7 @@ def main() -> None:
             ssl_site_points.append({"id": p["id"], "name": p["name"], "url": url})
             contacts["website"] = None
             p["contacts"] = contacts
+            recompute_data_quality(p)
             continue
 
         # Dead / broken SSL: hide only after HIDE_LINK_FAIL_THRESHOLD consecutive failures
@@ -1921,6 +2063,7 @@ def main() -> None:
                     ssl_site_points.append({"id": p["id"], "name": p["name"], "url": url})
                 contacts["website"] = None
                 p["contacts"] = contacts
+                recompute_data_quality(p)
                 continue
             pending_recheck_points += 1
             ext = c.get("extracted") or {}
