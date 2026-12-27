@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.13 — Sharded Europe)
+RootFaro Bot-Enricher (v1.14 — Full Europe)
 - Visits farm/producer websites from data/all_points.json with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -43,7 +43,7 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.13 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.14 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 DEFAULT_TIMEOUT_SEC = 15
@@ -107,10 +107,10 @@ PAYMENT_SITE_RULES = {
     "card": [
         "ec-karte", "ec karte", "kartenzahlung", "girocard", "kreditkarte",
         "kontaktlos", "pinnen", "pinbetaling", "pinautomaat", "bancontact",
-        "maestro", "mastercard", "visa", "bancomat", "carta di credito", "carte bancaire", "karta płatnicza", "płatność kartą", "platba kartou", "kartou", "tarjeta", "multibanco", "dankort", "kortbetaling", "kortbetalning", "korttimaksu",
+        "maestro", "mastercard", "visa", "bancomat", "carta di credito", "carte bancaire", "karta płatnicza", "płatność kartą", "platba kartou", "kartou", "tarjeta", "multibanco", "dankort", "kortbetaling", "kortbetalning", "korttimaksu", "bankkártya", "karticom", "plačilo s kartico", "plata cu cardul", "оплата карткою", "оплата картой", "kaardimakse",
     ],
     "cash": [
-        "barzahlung", "bargeld", "nur bar", "contant", "cash only", "munten", "muntgeld", "kleingeld", "münzen", "muenzen", "contanti", "espèces", "gotówka", "hotovost", "hotovosť", "efectivo", "dinheiro", "kontant", "kontanter", "käteinen",
+        "barzahlung", "bargeld", "nur bar", "contant", "cash only", "munten", "muntgeld", "kleingeld", "münzen", "muenzen", "contanti", "espèces", "gotówka", "hotovost", "hotovosť", "efectivo", "dinheiro", "kontant", "kontanter", "käteinen", "készpénz", "gotovina", "numerar", "готівка", "наличные", "sularaha",
     ],
     "mobile": [
         "apple pay", "google pay", "g pay", "twint", "payconiq", "tikkie", "swish", "vipps", "mobilepay", "mb way", "bizum",
@@ -431,13 +431,13 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
 
 # Full day names (unambiguous in any case)
 FULL_DAY_TO_OSM = {
-    "montag": "Mo", "montags": "Mo", "maandag": "Mo", "maandags": "Mo", "monday": "Mo", "lundi": "Mo", "lunedì": "Mo", "lunedi": "Mo", "poniedziałek": "Mo", "pondělí": "Mo", "pondelok": "Mo", "lunes": "Mo", "segunda-feira": "Mo", "mandag": "Mo", "måndag": "Mo", "maanantai": "Mo",
-    "dienstag": "Tu", "dienstags": "Tu", "dinsdag": "Tu", "dinsdags": "Tu", "tuesday": "Tu", "mardi": "Tu", "martedì": "Tu", "martedi": "Tu", "wtorek": "Tu", "úterý": "Tu", "utorok": "Tu", "martes": "Tu", "terça-feira": "Tu", "tirsdag": "Tu", "tisdag": "Tu", "tiistai": "Tu",
-    "mittwoch": "We", "mittwochs": "We", "woensdag": "We", "woensdags": "We", "wednesday": "We", "mercredi": "We", "mercoledì": "We", "mercoledi": "We", "środa": "We", "středa": "We", "streda": "We", "miércoles": "We", "miercoles": "We", "quarta-feira": "We", "onsdag": "We", "keskiviikko": "We",
-    "donnerstag": "Th", "donnerstags": "Th", "donderdag": "Th", "donderdags": "Th", "thursday": "Th", "jeudi": "Th", "giovedì": "Th", "giovedi": "Th", "czwartek": "Th", "čtvrtek": "Th", "štvrtok": "Th", "jueves": "Th", "quinta-feira": "Th", "torsdag": "Th", "torstai": "Th",
-    "freitag": "Fr", "freitags": "Fr", "vrijdag": "Fr", "vrijdags": "Fr", "friday": "Fr", "vendredi": "Fr", "venerdì": "Fr", "venerdi": "Fr", "piątek": "Fr", "pátek": "Fr", "piatok": "Fr", "viernes": "Fr", "sexta-feira": "Fr", "fredag": "Fr", "perjantai": "Fr",
-    "samstag": "Sa", "samstags": "Sa", "sonnabend": "Sa", "zaterdag": "Sa", "zaterdags": "Sa", "saturday": "Sa", "samedi": "Sa", "sabato": "Sa", "sobota": "Sa", "sábado": "Sa", "sabado": "Sa", "lørdag": "Sa", "lördag": "Sa", "lauantai": "Sa",
-    "sonntag": "Su", "sonntags": "Su", "zondag": "Su", "zondags": "Su", "sunday": "Su", "dimanche": "Su", "domenica": "Su", "niedziela": "Su", "neděle": "Su", "nedeľa": "Su", "domingo": "Su", "søndag": "Su", "söndag": "Su", "sunnuntai": "Su",
+    "montag": "Mo", "montags": "Mo", "maandag": "Mo", "maandags": "Mo", "monday": "Mo", "lundi": "Mo", "lunedì": "Mo", "lunedi": "Mo", "poniedziałek": "Mo", "pondělí": "Mo", "pondelok": "Mo", "lunes": "Mo", "segunda-feira": "Mo", "mandag": "Mo", "måndag": "Mo", "maanantai": "Mo", "hétfő": "Mo", "ponedjeljak": "Mo", "ponedeljek": "Mo", "luni": "Mo", "понеділок": "Mo", "понедельник": "Mo", "esmaspäev": "Mo",
+    "dienstag": "Tu", "dienstags": "Tu", "dinsdag": "Tu", "dinsdags": "Tu", "tuesday": "Tu", "mardi": "Tu", "martedì": "Tu", "martedi": "Tu", "wtorek": "Tu", "úterý": "Tu", "utorok": "Tu", "martes": "Tu", "terça-feira": "Tu", "tirsdag": "Tu", "tisdag": "Tu", "tiistai": "Tu", "kedd": "Tu", "utorak": "Tu", "torek": "Tu", "marți": "Tu", "вівторок": "Tu", "вторник": "Tu", "teisipäev": "Tu",
+    "mittwoch": "We", "mittwochs": "We", "woensdag": "We", "woensdags": "We", "wednesday": "We", "mercredi": "We", "mercoledì": "We", "mercoledi": "We", "środa": "We", "středa": "We", "streda": "We", "miércoles": "We", "miercoles": "We", "quarta-feira": "We", "onsdag": "We", "keskiviikko": "We", "szerda": "We", "srijeda": "We", "sreda": "We", "miercuri": "We", "середа": "We", "среда": "We", "kolmapäev": "We",
+    "donnerstag": "Th", "donnerstags": "Th", "donderdag": "Th", "donderdags": "Th", "thursday": "Th", "jeudi": "Th", "giovedì": "Th", "giovedi": "Th", "czwartek": "Th", "čtvrtek": "Th", "štvrtok": "Th", "jueves": "Th", "quinta-feira": "Th", "torsdag": "Th", "torstai": "Th", "csütörtök": "Th", "četvrtak": "Th", "četrtek": "Th", "joi": "Th", "четвер": "Th", "четверг": "Th", "neljapäev": "Th",
+    "freitag": "Fr", "freitags": "Fr", "vrijdag": "Fr", "vrijdags": "Fr", "friday": "Fr", "vendredi": "Fr", "venerdì": "Fr", "venerdi": "Fr", "piątek": "Fr", "pátek": "Fr", "piatok": "Fr", "viernes": "Fr", "sexta-feira": "Fr", "fredag": "Fr", "perjantai": "Fr", "péntek": "Fr", "petak": "Fr", "petek": "Fr", "vineri": "Fr", "п'ятниця": "Fr", "пятница": "Fr", "reede": "Fr",
+    "samstag": "Sa", "samstags": "Sa", "sonnabend": "Sa", "zaterdag": "Sa", "zaterdags": "Sa", "saturday": "Sa", "samedi": "Sa", "sabato": "Sa", "sobota": "Sa", "sábado": "Sa", "sabado": "Sa", "lørdag": "Sa", "lördag": "Sa", "lauantai": "Sa", "szombat": "Sa", "subota": "Sa", "sobota": "Sa", "sâmbătă": "Sa", "субота": "Sa", "суббота": "Sa", "laupäev": "Sa",
+    "sonntag": "Su", "sonntags": "Su", "zondag": "Su", "zondags": "Su", "sunday": "Su", "dimanche": "Su", "domenica": "Su", "niedziela": "Su", "neděle": "Su", "nedeľa": "Su", "domingo": "Su", "søndag": "Su", "söndag": "Su", "sunnuntai": "Su", "vasárnap": "Su", "nedjelja": "Su", "nedelja": "Su", "duminică": "Su", "неділя": "Su", "воскресенье": "Su", "pühapäev": "Su",
     "feiertag": "PH", "feiertage": "PH", "feiertags": "PH", "feestdag": "PH", "feestdagen": "PH",
     "holiday": "PH", "holidays": "PH",
     "täglich": "Mo-Su", "taeglich": "Mo-Su", "dagelijks": "Mo-Su", "daily": "Mo-Su",
@@ -492,7 +492,7 @@ SEASONAL_WINDOW_RE = re.compile(
 )
 
 HOURS_HEADING_RE = re.compile(
-    r"(öffnungszeiten|oeffnungszeiten|openingstijden|opening\s+hours|horaires|ladenzeiten|verkaufszeiten|hofladenzeiten|orari|godziny\s+otwarcia|otevírací\s+doba|otváracie\s+hodiny|horario|horário|åbningstider|öppettider|åpningstider|aukioloajat)",
+    r"(öffnungszeiten|oeffnungszeiten|openingstijden|opening\s+hours|horaires|ladenzeiten|verkaufszeiten|hofladenzeiten|orari|godziny\s+otwarcia|otevírací\s+doba|otváracie\s+hodiny|horario|horário|åbningstider|öppettider|åpningstider|aukioloajat|nyitvatartás|radno\s+vrijeme|delovni\s+čas|program|графік\s+роботи|години\s+роботи|время\s+работы|lahtiolekuajad|darba\s+laiks|darbo\s+laikas)",
     re.I,
 )
 
@@ -972,7 +972,7 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
 def _postcode_matches_country(pc: str, country: str) -> bool:
     c = (country or "").upper()
     pc_clean = pc.strip().upper()
-    if c in ("DE", "FR", "IT", "ES", "FI"):
+    if c in ("DE", "FR", "IT", "ES", "FI", "HR", "EE", "LT", "RS", "BA", "ME", "UA"):
         return bool(re.fullmatch(r"\d{5}", pc_clean))
     if c == "NL":
         return bool(re.fullmatch(r"\d{4}\s?[A-Z]{2}", pc_clean))
@@ -980,11 +980,15 @@ def _postcode_matches_country(pc: str, country: str) -> bool:
         return bool(re.fullmatch(r"\d{2}-\d{3}", pc_clean))
     if c == "PT":
         return bool(re.fullmatch(r"\d{4}-\d{3}", pc_clean))
-    if c in ("CZ", "SK", "SE"):
+    if c in ("CZ", "SK", "SE", "GR"):
         return bool(re.fullmatch(r"\d{3}\s?\d{2}", pc_clean))
-    if c in ("BE", "LU", "AT", "CH", "DK", "NO", "HU", "SI"):
-        return bool(re.fullmatch(r"\d{4}", pc_clean))
-    return bool(re.fullmatch(r"(?:\d{4}\s?[A-Z]{2}|\d{2}-\d{3}|\d{3}\s?\d{2}|\d{4,5})", pc_clean))
+    if c in ("BE", "LU", "AT", "CH", "DK", "NO", "HU", "SI", "BG", "LV", "MK", "AL", "CY", "MD"):
+        return bool(re.fullmatch(r"(?:LV-)?\d{4}", pc_clean))
+    if c == "RO":
+        return bool(re.fullmatch(r"\d{6}", pc_clean))
+    if c == "IS":
+        return bool(re.fullmatch(r"\d{3}", pc_clean))
+    return bool(re.fullmatch(r"(?:\d{4}\s?[A-Z]{2}|\d{2}-\d{3}|\d{3}\s?\d{2}|\d{4,6})", pc_clean))
 
 
 def _trim_city_tail(city_raw: str) -> str:
@@ -1861,7 +1865,7 @@ def save_json(path: Path, data: Any, compact: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.13")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.14")
     parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=12, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -1945,7 +1949,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.13: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.14: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (всего в кэше: {len(cache)}) ===",
         flush=True,
     )

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v3.2 — Sharded Europe + Geofabrik + Osmium)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.3 — Full Europe (38 Countries) + Geofabrik + Osmium)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -51,7 +51,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.2 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.3 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -100,6 +100,9 @@ CHAIN_STOPWORDS = [
     "rema 1000", "føtex", "fotex", "bilka", "meny", "fakta", "kvickly", "superbrugsen",
     "ica supermarket", "ica maxi", "ica nära", "willys", "hemköp", "hemkop", "city gross",
     "kiwi minipris", "bunnpris", "joker butikk", "k-market", "k-supermarket", "k-citymarket", "s-market", "prisma",
+    "konzum", "plodine", "studenac", "tommy market", "mercator", "mega image", "profi market", "profi super",
+    "fantastico", "rimi hyper", "rimi mini", "rimi super", "maxima ", "selver", "norfa", "sklavenitis", "vassilopoulos",
+    "атб-маркет", "сільпо", "сильпо", "фора", "varus", "варус", "novus", "новус", "ашан", "linella", "krónan",
     # Non-food supply / equipment stores (e.g. beekeeping equipment, animal feed, garden centers)
     "imkereibedarf", "bienenbedarf", "imkerbedarf", "landhandel", "futterhandel",
     "gartencenter", "tierbedarf", "reitsport", "baumarkt", "raiffeisen-markt", "raiffeisenmarkt",
@@ -138,49 +141,49 @@ DISUSED_PREFIXES = (
 # Product keyword mapping -> (L1, L2) (also imported by enricher.py)
 PRODUCT_RULES: list[tuple[list[str], str, str]] = [
     # Dairy & Eggs
-    (["rohmilch", "raw_milk", "raw milk", "rauwe melk", "lait cru", "milchtankstelle", "melktap", "latte crudo", "surowe mleko", "syrové mléko", "surové mlieko", "leche cruda", "leite cru", "råmælk", "råmjölk", "raakamaito"], "dairy_eggs", "raw_milk"),
-    (["milch", "milk", "melk", "lait", "laiterie", "milchautomat", "latte", "latteria", "mleko", "mlekomat", "mléko", "mlékomat", "mlieko", "mliekomat", "leche", "leite", "mælk", "mjölk", "maito"], "dairy_eggs", "milk"),
-    (["eier", "egg", "eggs", "eieren", "oeuf", "oeufs", "œuf", "œufs", "eierautomat", "eierhütte", "eierhof", "uova", "jajka", "jaja", "jajkomat", "vejce", "vajíčka", "vajcia", "huevos", "ovos", "æg", "ägg", "kananmunat"], "dairy_eggs", "eggs"),
-    (["käse", "kaese", "cheese", "kaas", "fromage", "fromages", "fromagerie", "käserei", "kaasmakerij", "boerenkaas", "formaggio", "formaggi", "caseificio", "sery", "serowarnia", "sýr", "sýry", "sýrárna", "syr", "syry", "syráreň", "queso", "quesería", "queijo", "queijaria", "gårdsost", "getost", "ostbutik", "ostbod", "gårdsmejeri", "juusto", "juustola"], "dairy_eggs", "cheese"),
-    (["butter", "boter", "beurre", "burro", "masło", "máslo", "maslo", "mantequilla", "manteiga", "smør", "smör", "voi"], "dairy_eggs", "butter"),
-    (["joghurt", "yogurt", "yoghurt", "yaourt", "yaourts", "quark", "kwark", "kefir", "jogurt", "twaróg", "tvaroh", "ricotta", "yoghurt", "jugurtti"], "dairy_eggs", "yogurt"),
+    (["rohmilch", "raw_milk", "raw milk", "rauwe melk", "lait cru", "milchtankstelle", "melktap", "latte crudo", "surowe mleko", "syrové mléko", "surové mlieko", "leche cruda", "leite cru", "råmælk", "råmjölk", "raakamaito", "nyers tej", "sirovo mlijeko", "surovo mleko", "lapte crud", "сире молоко", "сырое молоко"], "dairy_eggs", "raw_milk"),
+    (["milch", "milk", "melk", "lait", "laiterie", "milchautomat", "latte", "latteria", "mleko", "mlekomat", "mléko", "mlékomat", "mlieko", "mliekomat", "leche", "leite", "mælk", "mjölk", "maito", "tejautomata", "mlijeko", "mljekomat", "mlekomat", "lapte", "piim", "piens", "pienas", "молоко", "молокомат", "мляко"], "dairy_eggs", "milk"),
+    (["eier", "egg", "eggs", "eieren", "oeuf", "oeufs", "œuf", "œufs", "eierautomat", "eierhütte", "eierhof", "uova", "jajka", "jaja", "jajkomat", "vejce", "vajíčka", "vajcia", "huevos", "ovos", "æg", "ägg", "kananmunat", "tojás", "jaja", "jajca", "ouă", "munad", "lauku olas", "vistu olas", "kiaušiniai", "яйця", "яйца", "αυγά"], "dairy_eggs", "eggs"),
+    (["käse", "kaese", "cheese", "kaas", "fromage", "fromages", "fromagerie", "käserei", "kaasmakerij", "boerenkaas", "formaggio", "formaggi", "caseificio", "sery", "serowarnia", "sýr", "sýry", "sýrárna", "syr", "syry", "syráreň", "queso", "quesería", "queijo", "queijaria", "gårdsost", "getost", "ostbutik", "ostbod", "gårdsmejeri", "juusto", "juustola", "sajt", "sajtműhely", "sirana", "sirarstvo", "brânză", "cașcaval", "juust", "siers", "sūris", "сир", "сироварня", "сыр", "сыроварня", "сирене", "τυρί"], "dairy_eggs", "cheese"),
+    (["butter", "boter", "beurre", "burro", "masło", "máslo", "maslo", "mantequilla", "manteiga", "smør", "smör", "voi", "maslac", "või", "sviests", "sviestas", "вершкове масло", "сливочное масло"], "dairy_eggs", "butter"),
+    (["joghurt", "yogurt", "yoghurt", "yaourt", "yaourts", "quark", "kwark", "kefir", "jogurt", "twaróg", "tvaroh", "ricotta", "yoghurt", "jugurtti", "joghurt", "skuta", "smântână", "творог", "йогурт", "кисело мляко"], "dairy_eggs", "yogurt"),
     (["bauernhofeis", "hofeis", "boerenijs", "ice_cream", "ice cream", "eisautomat", "ijsboerderij", "milcheis", "glace fermière", "glace artisanale", "crème glacée", "gelato artigianale", "lody rzemieślnicze", "zmrzlina"], "dairy_eggs", "ice_cream"),
-    (["molkerei", "dairy", "zuivel", "milchprodukte", "produits laitiers", "latticini", "nabiał", "mléčné výrobky", "mliečne výrobky", "lácteos", "laticínios", "mejeri", "meieri", "meijeri"], "dairy_eggs", "dairy_general"),
+    (["molkerei", "dairy", "zuivel", "milchprodukte", "produits laitiers", "latticini", "nabiał", "mléčné výrobky", "mliečne výrobky", "lácteos", "laticínios", "mejeri", "meieri", "meijeri", "mljekara", "mlekarna", "lactate", "молочні продукти", "молочная продукция"], "dairy_eggs", "dairy_general"),
     # Meat & Poultry
-    (["rindfleisch", "rind", "beef", "rundvlees", "boeuf", "bœuf", "viande bovine", "angus", "galloway", "limousin", "highland", "manzo", "wołowina", "hovězí", "hovädzie", "ternera", "novilho", "oksekød", "nötkött", "storfekjøtt", "naudanliha"], "meat", "beef"),
-    (["schweinefleisch", "schwein", "pork", "varkensvlees", "porc", "viande de porc", "porc fermier", "maiale", "suino", "wieprzowina", "vepřové", "bravčové", "cerdo", "porco", "svinekød", "fläskkött", "sianliha"], "meat", "pork"),
-    (["geflügel", "gefluegel", "hähnchen", "hühner", "pute", "ente", "gans", "poultry", "kip", "pluimvee", "volaille", "volailles", "poulet", "poulets", "canard", "dinde", "oie", "pollame", "pollo", "drób", "drůbež", "hydina", "aves", "frango", "fjerkræ", "fågel", "kyckling", "siipikarja"], "meat", "poultry"),
-    (["wildfleisch", "wildbret", "hirsch", "reh", "wildschwein", "game", "venison", "gibier", "chevreuil", "sanglier", "selvaggina", "dziczyzna", "zvěřina", "zverina", "vildt", "vilt", "riista"], "meat", "game"),
-    (["wurst", "würstchen", "schinken", "salami", "mettwurst", "bratwurst", "sausage", "sausages", "worst", "charcuterie", "saucisse", "saucisses", "saucisson", "jambon", "salumi", "salumificio", "prosciutto", "salsiccia", "wędliny", "kiełbasa", "uzeniny", "klobása", "klobásy", "embutidos", "jamón", "enchidos", "chouriço", "presunto", "pølser", "korv", "makkara"], "meat", "sausages"),
+    (["rindfleisch", "rind", "beef", "rundvlees", "boeuf", "bœuf", "viande bovine", "angus", "galloway", "limousin", "highland", "manzo", "wołowina", "hovězí", "hovädzie", "ternera", "novilho", "oksekød", "nötkött", "storfekjøtt", "naudanliha", "marhahús", "govedina", "яловичина", "говядина"], "meat", "beef"),
+    (["schweinefleisch", "schwein", "pork", "varkensvlees", "porc", "viande de porc", "porc fermier", "maiale", "suino", "wieprzowina", "vepřové", "bravčové", "cerdo", "porco", "svinekød", "fläskkött", "sianliha", "sertéshús", "svinjetina", "свинина"], "meat", "pork"),
+    (["geflügel", "gefluegel", "hähnchen", "hühner", "pute", "ente", "gans", "poultry", "kip", "pluimvee", "volaille", "volailles", "poulet", "poulets", "canard", "dinde", "oie", "pollame", "pollo", "drób", "drůbež", "hydina", "aves", "frango", "fjerkræ", "fågel", "kyckling", "siipikarja", "baromfi", "perad", "perutnina", "птиця", "птица", "курятина"], "meat", "poultry"),
+    (["wildfleisch", "wildbret", "hirsch", "reh", "wildschwein", "game", "venison", "gibier", "chevreuil", "sanglier", "selvaggina", "dziczyzna", "zvěřina", "zverina", "vildt", "vilt", "riista", "vadhús", "divljač", "divjad", "дичина", "дичь"], "meat", "game"),
+    (["wurst", "würstchen", "schinken", "salami", "mettwurst", "bratwurst", "sausage", "sausages", "worst", "charcuterie", "saucisse", "saucisses", "saucisson", "jambon", "salumi", "salumificio", "prosciutto", "salsiccia", "wędliny", "kiełbasa", "uzeniny", "klobása", "klobásy", "embutidos", "jamón", "enchidos", "chouriço", "presunto", "pølser", "korv", "makkara", "kolbász", "szalámi", "kulen", "pršut", "kobasice", "klobase", "cârnați", "ковбаса", "колбаса", "сало", "луканка"], "meat", "sausages"),
     (["grillfleisch", "grillgut", "grillautomat", "bbq", "steak"], "meat", "bbq_meat"),
-    (["fleisch", "meat", "vlees", "viande", "viandes", "metzgerei", "fleischerei", "hofmetzgerei", "slagerij", "boucherie", "macelleria", "carne", "mięso", "maso", "mäso", "řeznictví", "mäsiarstvo", "carnicería", "talho", "slagter", "gårdschark", "kød", "kött", "kjøtt", "liha"], "meat", "meat_general"),
-    (["fisch", "forelle", "forellen", "lachs", "karpfen", "saibling", "zander", "fischerei", "fischzucht", "teichwirtschaft", "flossomat", "geflossenschaft", "verse vis", "gerookte vis", "viswinkel", "viskwekerij", "forellenkwekerij", "kibbeling", "zalm", "paling", "poisson", "poissons", "truite", "truites", "saumon", "pisciculture", "poissonnerie", "fresh fish", "smoked fish", "fish farm", "trout", "salmon", "pesce", "trota", "pescheria", "ryby", "pstrąg", "karp", "pstruh", "kapr", "rybárna", "pescado", "peixe", "fisk", "røgeri", "rökeri", "kala", "kalatila"], "meat", "fish"),
+    (["fleisch", "meat", "vlees", "viande", "viandes", "metzgerei", "fleischerei", "hofmetzgerei", "slagerij", "boucherie", "macelleria", "carne", "mięso", "maso", "mäso", "řeznictví", "mäsiarstvo", "carnicería", "talho", "slagter", "gårdschark", "kød", "kött", "kjøtt", "liha", "hentes", "mesnica", "măcelărie", "м'ясо", "мясо", "месо"], "meat", "meat_general"),
+    (["fisch", "forelle", "forellen", "lachs", "karpfen", "saibling", "zander", "fischerei", "fischzucht", "teichwirtschaft", "flossomat", "geflossenschaft", "verse vis", "gerookte vis", "viswinkel", "viskwekerij", "forellenkwekerij", "kibbeling", "zalm", "paling", "poisson", "poissons", "truite", "truites", "saumon", "pisciculture", "poissonnerie", "fresh fish", "smoked fish", "fish farm", "trout", "salmon", "pesce", "trota", "pescheria", "ryby", "pstrąg", "karp", "pstruh", "kapr", "rybárna", "pescado", "peixe", "fisk", "røgeri", "rökeri", "kala", "kalatila", "ribarnica", "ribgogojnica", "păstrăvărie", "păstrăv", "pește", "zivis", "žuvis", "риба", "форель", "рыба", "риба"], "meat", "fish"),
     # Produce
-    (["kartoffel", "kartoffeln", "potato", "potatoes", "aardappel", "aardappelen", "pommes de terre", "pomme de terre", "patate", "ziemniaki", "brambory", "zemiaky", "patatas", "batatas", "kartofler", "potatis", "poteter", "peruna", "perunat"], "produce", "potatoes"),
-    (["spargel", "asparagus", "asperge", "asperges", "asparagi", "szparagi", "chřest", "špargľa", "espárragos", "espargos", "asparges", "sparris", "parsa"], "produce", "asparagus"),
-    (["erdbeer", "erdbeeren", "strawberry", "strawberries", "aardbei", "aardbeien", "fraise", "fraises", "fragole", "truskawki", "jahody", "fresas", "morangos", "jordbær", "jordgubbar", "mansikka", "mansikat"], "produce", "strawberries"),
-    (["beeren", "blaubeer", "heidelbeer", "himbeer", "brombeer", "johannisbeer", "berries", "bessen", "frambozen", "framboise", "framboises", "myrtille", "myrtilles", "groseille", "mûres", "petits fruits", "frutti di bosco", "mirtilli", "lamponi", "jagody", "maliny", "borówki", "borůvky", "čučoriedky", "arandanos", "arándanos", "frutos vermelhos", "bær", "bär", "marjat"], "produce", "berries"),
-    (["apfel", "äpfel", "aepfel", "birne", "birnen", "apple", "apples", "appel", "appels", "peren", "pomme", "pommes", "poire", "poires", "verger", "streuobst", "mele", "pere", "jabłka", "gruszki", "jablka", "jablká", "hrušky", "manzanas", "maçãs", "æbler", "äpplen", "epler", "omenat"], "produce", "apples"),
-    (["gemüse", "gemuese", "vegetable", "vegetables", "groente", "groenten", "légume", "légumes", "legume", "legumes", "maraîcher", "maraîchage", "kürbis", "kuerbis", "pompoen", "potiron", "courge", "kohl", "tomaten", "salat", "salade", "zwiebel", "verdura", "verdure", "ortaggi", "warzywa", "zelenina", "verduras", "legumes", "grøntsager", "grönsaker", "grønnsaker", "vihannekset"], "produce", "vegetables"),
-    (["kräuter", "kraeuter", "küchenkräuter", "gewürzkräuter", "kruiden", "keukenkruiden", "herbs", "fresh herbs", "herbes aromatiques", "fines herbes", "erbe aromatiche", "zioła", "bylinky", "hierbas", "ervas aromáticas", "krydderurter", "örter", "yrtit"], "produce", "herbs"),
-    (["pilze", "speisepilze", "champignon", "champignons", "trüffel", "trueffel", "truffe", "truffes", "paddenstoelen", "paddestoelen", "shiitake", "austernpilze", "pfifferlinge", "steinpilze", "mushroom", "mushrooms", "funghi", "tartufo", "tartufi", "grzyby", "pieczarki", "houby", "huby", "hlíva", "setas", "cogumelos", "svampe", "svamp", "sienet"], "produce", "mushrooms"),
-    (["obst", "fruit", "fruits", "kirschen", "pflaumen", "zwetschgen", "kersen", "cerises", "prunes", "frutta", "owoce", "ovoce", "ovocie", "fruta", "frugt", "frukt", "hedelmät"], "produce", "fruit"),
+    (["kartoffel", "kartoffeln", "potato", "potatoes", "aardappel", "aardappelen", "pommes de terre", "pomme de terre", "patate", "ziemniaki", "brambory", "zemiaky", "patatas", "batatas", "kartofler", "potatis", "poteter", "peruna", "perunat", "burgonya", "krumpli", "krumpir", "krompir", "cartofi", "kartul", "kartupeļi", "bulvės", "картопля", "картофель", "картофи"], "produce", "potatoes"),
+    (["spargel", "asparagus", "asperge", "asperges", "asparagi", "szparagi", "chřest", "špargľa", "espárragos", "espargos", "asparges", "sparris", "parsa", "spárga", "šparoge", "šparglji", "спаржа"], "produce", "asparagus"),
+    (["erdbeer", "erdbeeren", "strawberry", "strawberries", "aardbei", "aardbeien", "fraise", "fraises", "fragole", "truskawki", "jahody", "fresas", "morangos", "jordbær", "jordgubbar", "mansikka", "mansikat", "eper", "jagode", "căpșuni", "maasikad", "zemenes", "braškės", "полуниця", "клубника", "ягоди"], "produce", "strawberries"),
+    (["beeren", "blaubeer", "heidelbeer", "himbeer", "brombeer", "johannisbeer", "berries", "bessen", "frambozen", "framboise", "framboises", "myrtille", "myrtilles", "groseille", "mûres", "petits fruits", "frutti di bosco", "mirtilli", "lamponi", "jagody", "maliny", "borówki", "borůvky", "čučoriedky", "arandanos", "arándanos", "frutos vermelhos", "bær", "bär", "marjat", "bogyós", "maline", "borovnice", "fructe de pădure", "marjad", "ogas", "uogos", "ягоди", "ягоды", "малина", "лохина"], "produce", "berries"),
+    (["apfel", "äpfel", "aepfel", "birne", "birnen", "apple", "apples", "appel", "appels", "peren", "pomme", "pommes", "poire", "poires", "verger", "streuobst", "mele", "pere", "jabłka", "gruszki", "jablka", "jablká", "hrušky", "manzanas", "maçãs", "æbler", "äpplen", "epler", "omenat", "almalé", "friss alma", "jabuke", "jabolka", "livadă", "mere proaspete", "õunad", "āboli", "obuoliai", "яблука", "яблоки", "груші"], "produce", "apples"),
+    (["gemüse", "gemuese", "vegetable", "vegetables", "groente", "groenten", "légume", "légumes", "legume", "legumes", "maraîcher", "maraîchage", "kürbis", "kuerbis", "pompoen", "potiron", "courge", "kohl", "tomaten", "salat", "salade", "zwiebel", "verdura", "verdure", "ortaggi", "warzywa", "zelenina", "verduras", "legumes", "grøntsager", "grönsaker", "grønnsaker", "vihannekset", "zöldség", "povrće", "zelenjava", "legume", "köögiviljad", "dārzeņi", "daržovės", "овочі", "овощи", "зеленчуци", "λαχανικά"], "produce", "vegetables"),
+    (["kräuter", "kraeuter", "küchenkräuter", "gewürzkräuter", "kruiden", "keukenkruiden", "herbs", "fresh herbs", "herbes aromatiques", "fines herbes", "erbe aromatiche", "zioła", "bylinky", "hierbas", "ervas aromáticas", "krydderurter", "örter", "yrtit", "fűszernövény", "začinsko bilje", "zelišča", "зелень", "трави", "травы"], "produce", "herbs"),
+    (["pilze", "speisepilze", "champignon", "champignons", "trüffel", "trueffel", "truffe", "truffes", "paddenstoelen", "paddestoelen", "shiitake", "austernpilze", "pfifferlinge", "steinpilze", "mushroom", "mushrooms", "funghi", "tartufo", "tartufi", "grzyby", "pieczarki", "houby", "huby", "hlíva", "setas", "cogumelos", "svampe", "svamp", "sienet", "gomba", "gljive", "tartufi", "gobe", "ciuperci", "seened", "sēnes", "grybai", "гриби", "грибы", "гъби"], "produce", "mushrooms"),
+    (["obst", "fruit", "fruits", "kirschen", "pflaumen", "zwetschgen", "kersen", "cerises", "prunes", "frutta", "owoce", "ovoce", "ovocie", "fruta", "frugt", "frukt", "hedelmät", "gyümölcs", "voće", "sadje", "fructe", "puuviljad", "augļi", "vaisiai", "фрукти", "фрукты", "плодове", "φρούτα"], "produce", "fruit"),
     # Bakery
-    (["brot", "brötchen", "bread", "brood", "pain", "pains", "pain au levain", "hofbäckerei", "holzofenbrot", "bäckerei", "bakkerij", "bakery", "boulangerie", "pane", "panificio", "forno", "chleb", "piekarnia", "chléb", "chlieb", "pekárna", "pekáreň", "panadería", "padaria", "pão", "brød", "bröd", "bageri", "leipä", "leipomo"], "bakery", "bread"),
+    (["brot", "brötchen", "bread", "brood", "pain", "pains", "pain au levain", "hofbäckerei", "holzofenbrot", "bäckerei", "bakkerij", "bakery", "boulangerie", "pane", "panificio", "forno", "chleb", "piekarnia", "chléb", "chlieb", "pekárna", "pekáreň", "panadería", "padaria", "pão", "brød", "bröd", "bageri", "leipä", "leipomo", "pékség", "kenyér", "pekara", "pekarna", "brutărie", "pâine", "leib", "maize", "duona", "хліб", "пекарня", "хлеб", "пекарна"], "bakery", "bread"),
     (["kuchen", "torte", "gebäck", "pastry", "taart", "waffel", "pâtisserie", "patisserie", "gâteau", "gâteaux", "tarte", "tartes", "gaufre", "gaufres", "pasticceria", "dolci", "ciasta", "cukiernia", "pečivo", "koláče"], "bakery", "pastry"),
-    (["mehl", "mühle", "muehle", "flour", "meel", "molen", "farine", "farines", "moulin", "getreide", "farina", "mulino", "mąka", "młyn", "mouka", "múka", "mlýn", "harina", "farinha", "moinho", "stenmalet mel", "hvedemel", "rugmel", "mjöl", "kvarn", "jauhot", "mylly"], "bakery", "flour"),
+    (["mehl", "mühle", "muehle", "flour", "meel", "molen", "farine", "farines", "moulin", "getreide", "farina", "mulino", "mąka", "młyn", "mouka", "múka", "mlýn", "harina", "farinha", "moinho", "stenmalet mel", "hvedemel", "rugmel", "mjöl", "kvarn", "jauhot", "mylly", "malom", "liszt", "mlin", "brašno", "moka", "moară", "făină", "jahu", "milti", "miltai", "борошно", "мука", "млин"], "bakery", "flour"),
     # Honey & Pantry
-    (["honig", "imker", "imkerei", "bienen", "honey", "honing", "miel", "beekeeper", "imkerij", "apiculteur", "apiculture", "rucher", "miele", "apicoltura", "miód", "pasieka", "med", "včelařství", "včelárstvo", "včelař", "miel", "mel artesanal", "mel de abelha", "apicultura", "honning", "honung", "biavl", "biodling", "hunaja"], "honey_pantry", "honey"),
-    (["marmelade", "konfitüre", "fruchtaufstrich", "jam", "gelee", "gelée", "confiture", "confitures", "marmellata", "confettura", "dżem", "konfitury", "marmeláda", "džem", "mermelada", "compota", "marmelad", "syltetøj", "hillo"], "honey_pantry", "jam"),
-    (["rapsöl", "leinöl", "walnussöl", "ölmühle", "oelmuehle", "oil_mill", "speiseöl", "huile de colza", "huile de noix", "huile d'olive", "huilerie", "olio d'oliva", "olio extravergine", "frantoio", "olej tłoczony", "olejarnia", "aceite de oliva", "almazara", "azeite", "lagar", "rapsolie", "rapsolja", "rypsiöljy"], "honey_pantry", "oil"),
+    (["honig", "imker", "imkerei", "bienen", "honey", "honing", "miel", "beekeeper", "imkerij", "apiculteur", "apiculture", "rucher", "miele", "apicoltura", "miód", "pasieka", "med", "včelařství", "včelárstvo", "včelař", "miel", "mel artesanal", "mel de abelha", "apicultura", "honning", "honung", "biavl", "biodling", "hunaja", "méhészet", "méz", "pčelarstvo", "čebelarstvo", "stupină", "miere", "mesindus", "mesi", "medus", "битничество", "пасіка", "мед", "пасека", "мёд", "пчелин", "μέλι"], "honey_pantry", "honey"),
+    (["marmelade", "konfitüre", "fruchtaufstrich", "jam", "gelee", "gelée", "confiture", "confitures", "marmellata", "confettura", "dżem", "konfitury", "marmeláda", "džem", "mermelada", "compota", "marmelad", "syltetøj", "hillo", "lekvár", "džem", "pekmez", "marmelada", "dulceață", "gem de fructe", "kodumoos", "marjamoos", "ievārījums", "uogienė", "варення", "варенье", "джем"], "honey_pantry", "jam"),
+    (["rapsöl", "leinöl", "walnussöl", "ölmühle", "oelmuehle", "oil_mill", "speiseöl", "huile de colza", "huile de noix", "huile d'olive", "huilerie", "olio d'oliva", "olio extravergine", "frantoio", "olej tłoczony", "olejarnia", "aceite de oliva", "almazara", "azeite", "lagar", "rapsolie", "rapsolja", "rypsiöljy", "maslinovo ulje", "bučino ulje", "bučno olje", "ελαιόλαδο", "олія", "маслобойня"], "honey_pantry", "oil"),
     (["nudeln", "eiernudeln", "pasta", "pâtes", "pates", "pasta fresca", "makaron", "těstoviny", "cestoviny"], "honey_pantry", "pasta"),
     (["eingemachtes", "konserven", "senf", "essig", "chutney", "preserves", "eintopf", "conserves", "bocaux", "moutarde", "vinaigre", "conserve", "sottoli", "przetwory", "zavařeniny", "zaváraniny"], "honey_pantry", "preserves"),
     # Drinks
-    (["wein", "weingut", "winery", "wijngaard", "wijn", "vin", "vins", "vin rouge", "vin blanc", "vin rosé", "vignoble", "domaine viticole", "viticulteur", "sekt", "vino", "vini", "cantina", "azienda vinicola", "wino", "winnica", "víno", "vinařství", "vinárstvo", "bodega", "vinho", "adega", "vingård", "viinitila"], "drinks", "wine"),
-    (["bier", "brauerei", "brauhaus", "brauwerk", "brewery", "microbrewery", "brouwerij", "beer", "craftbeer", "bière", "bières", "biere", "bieres", "brasserie artisanale", "microbrasserie", "birra", "birrificio", "piwo", "browar", "pivo", "pivovar", "minipivovar", "cerveza", "cervecería", "cerveja", "cervejaria", "øl", "öl", "bryggeri", "panimo", "olut"], "drinks", "beer"),
-    (["brennerei", "destillerie", "distillery", "distillerie", "schnaps", "likör", "likoer", "liqueur", "liqueurs", "doppelkorn", "kornbrand", "kornbranntwein", "obstbrand", "eau-de-vie", "eau de vie", "genièvre", "peket", "gin", "whisky", "whiskey", "spirits", "stokerij", "grappa", "distilleria", "liquori", "nalewki", "destylarnia", "pálenice", "pálenica", "destiláty", "slivovice", "destilería", "destilaria", "aguardente", "destilleri", "tislaamo"], "drinks", "spirits"),
-    (["cider", "apfelwein", "viez", "mosterei", "cidre", "cidrerie", "sidro", "cydr", "moštárna", "sidra", "mosteri", "siideri"], "drinks", "cider"),
-    (["apfelsaft", "saft", "juice", "sap", "fruchtsaft", "jus de pomme", "jus de fruits", "jus fermier", "succo", "succhi", "soki", "sok tłoczony", "mošt", "mušt", "džus", "zumo", "sumo", "æblemost", "äppelmust", "mehu"], "drinks", "juice"),
+    (["wein", "weingut", "winery", "wijngaard", "wijn", "vin", "vins", "vin rouge", "vin blanc", "vin rosé", "vignoble", "domaine viticole", "viticulteur", "sekt", "vino", "vini", "cantina", "azienda vinicola", "wino", "winnica", "víno", "vinařství", "vinárstvo", "bodega", "vinho", "adega", "vingård", "viinitila", "pincészet", "borászat", "vinarija", "vinska klet", "cramă", "виноробня", "винодельня", "винарна", "οινοποιείο"], "drinks", "wine"),
+    (["bier", "brauerei", "brauhaus", "brauwerk", "brewery", "microbrewery", "brouwerij", "beer", "craftbeer", "bière", "bières", "biere", "bieres", "brasserie artisanale", "microbrasserie", "birra", "birrificio", "piwo", "browar", "pivo", "pivovar", "minipivovar", "cerveza", "cervecería", "cerveja", "cervejaria", "øl", "öl", "bryggeri", "panimo", "olut", "sörfőzde", "pivovara", "pivovarna", "berărie", "pruulikoda", "alus darītava", "alaus darykla", "броварня", "пивоварня", "пиво", "ζυθοποιείο"], "drinks", "beer"),
+    (["brennerei", "destillerie", "distillery", "distillerie", "schnaps", "likör", "likoer", "liqueur", "liqueurs", "doppelkorn", "kornbrand", "kornbranntwein", "obstbrand", "eau-de-vie", "eau de vie", "genièvre", "peket", "gin", "whisky", "whiskey", "spirits", "stokerij", "grappa", "distilleria", "liquori", "nalewki", "destylarnia", "pálenice", "pálenica", "destiláty", "slivovice", "destilería", "destilaria", "aguardente", "destilleri", "tislaamo", "pálinkafőzde", "pálinka", "destilerija", "rakija", "țuică", "pălincă", "distilerie", "ракия", "настоянки"], "drinks", "spirits"),
+    (["cider", "apfelwein", "viez", "mosterei", "cidre", "cidrerie", "sidro", "cydr", "moštárna", "sidra", "mosteri", "siideri", "siider", "sidrs", "sidras", "сидр"], "drinks", "cider"),
+    (["apfelsaft", "saft", "juice", "sap", "fruchtsaft", "jus de pomme", "jus de fruits", "jus fermier", "succo", "succhi", "soki", "sok tłoczony", "mošt", "mušt", "džus", "zumo", "sumo", "æblemost", "äppelmust", "mehu", "gyümölcslé", "sokovi", "jabolčni sok", "suc de mere", "mahl", "sula", "sultys", "сік", "сок"], "drinks", "juice"),
 ]
 
 L2_RU_SHORT = {
@@ -553,7 +556,8 @@ _OSM_VENDING_MATCH_RE = re.compile(
 _OSM_VENDING_NAME_RE = re.compile(
     r"milch|melk|eier|kartoffel|hof|boerderij|regiomat|frische|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer|"
     r"ferme|lait|fromage|latte|uova|fattoria|mlekomat|jajkomat|mlékomat|mliekomat|farmář|farmár|leche|queso|"
-    r"leite|queijo|gårdsbutik|gårdbutik|gårdsutsalg|mjölk|mælk|maito|tilamyynti",
+    r"leite|queijo|gårdsbutik|gårdbutik|gårdsutsalg|mjölk|mælk|maito|tilamyynti|"
+    r"mljekomat|tejautomata|kmetija|молокомат|фермерськ|фермерск",
     re.I,
 )
 
@@ -954,7 +958,8 @@ FARM_VENDING_CONTEXT_RE = re.compile(
     r"mlekomat|jajkomat|gospodarstw|pasiek|serowar|"
     r"mlékomat|mliekomat|farmář|farmár|včelař|včelár|sýr|syr|vejce|vajcia|"
     r"leche|granja|queso|huevos|leite|quinta|queijo|ovos|"
-    r"gårdsbutik|gårdbutik|gårdsutsalg|mjölk|mælk|maito|tilamyynti|maatila",
+    r"gårdsbutik|gårdbutik|gårdsutsalg|mjölk|mælk|maito|tilamyynti|maatila|"
+    r"mljekomat|mlekomat|tejautomata|opg\b|kmetija|piena\s+autom|piimaautomaat|молокомат|фермерськ|фермерск|пасік|пасек|сироварн|сыроварн",
     re.I,
 )
 
@@ -1082,6 +1087,7 @@ _STRICT_WORD_KEYWORDS = {
     "med", "syr", "sýr", "sery", "pane", "vino", "vini", "wino", "víno", "piwo", "pivo",
     "uova", "jaja", "maso", "mäso", "karp", "kapr", "ryby", "mele", "pere", "soki", "zumo", "latte", "carne",
     "ost", "mel", "voi", "æg", "ägg", "pão", "kød", "kött", "liha", "fisk", "kala", "bær", "bär", "øl", "öl", "olut", "mehu", "ovos", "sumo", "vilt", "korv",
+    "sajt", "alma", "eper", "méz", "mesi", "gem", "mere", "piim", "leib", "mahl", "sula", "või", "olas", "moos", "сало", "сир", "сыр", "мед", "мёд", "сік", "сок", "пиво", "хліб", "хлеб", "риба", "рыба", "олія", "млин",
 }
 
 SPECIFIC_MEAT_L2 = {"beef", "pork", "poultry", "game", "sausages", "bbq_meat"}
@@ -1098,7 +1104,7 @@ def compile_product_rules() -> list[tuple[re.Pattern[str], str, str]]:
             if low in _SAFE_KEYWORD_PATTERNS:
                 parts.append(_SAFE_KEYWORD_PATTERNS[low])
             elif len(low) <= 4 or low in _STRICT_WORD_KEYWORDS:
-                parts.append(rf"(?<![a-zäöüßéèêëàâîïôùûçœ]){re.escape(low)}(?![a-zäöüßéèêëàâîïôùûçœ])")
+                parts.append(rf"(?<!\w){re.escape(low)}(?!\w)")
             else:
                 parts.append(re.escape(low))
         compiled.append((re.compile("|".join(parts), re.I), l1, l2))
@@ -2081,7 +2087,7 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.2")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.3")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")
