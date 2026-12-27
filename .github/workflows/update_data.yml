@@ -54,6 +54,15 @@ on:
         description: "Мягкий лимит времени enricher в минутах (0 = без лимита)"
         required: false
         default: ""
+      enrich_url:
+        description: "Точечная проверка одного URL/домена (например hof-wahlkamp.de; авто-режим enricher)"
+        required: false
+        default: ""
+      enrich_force:
+        description: "Игнорировать TTL кэша enricher (--force)"
+        required: false
+        type: boolean
+        default: false
       dry_run:
         description: "Тестовый прогон без коммита (--dry-run)"
         required: false
@@ -85,6 +94,8 @@ jobs:
           INPUT_ENRICH_LIMIT: ${{ github.event.inputs.enrich_limit }}
           INPUT_ENRICH_WORKERS: ${{ github.event.inputs.enrich_workers }}
           INPUT_ENRICH_MAX_MINUTES: ${{ github.event.inputs.enrich_max_minutes }}
+          INPUT_ENRICH_URL: ${{ github.event.inputs.enrich_url }}
+          INPUT_ENRICH_FORCE: ${{ github.event.inputs.enrich_force }}
         run: |
           SOURCE="${INPUT_SOURCE:-auto}"
           COUNTRY="$(echo "$INPUT_COUNTRY" | xargs)"
@@ -92,6 +103,8 @@ jobs:
           ENRICH_LIMIT="$(echo "$INPUT_ENRICH_LIMIT" | xargs)"
           ENRICH_WORKERS="$(echo "$INPUT_ENRICH_WORKERS" | xargs)"
           ENRICH_MAX_MIN="$(echo "$INPUT_ENRICH_MAX_MINUTES" | xargs)"
+          ENRICH_URL="$(echo "$INPUT_ENRICH_URL" | xargs)"
+          ENRICH_FORCE="${INPUT_ENRICH_FORCE:-false}"
 
           if [ "$EVENT_NAME" = "schedule" ]; then
             if [ "$SCHEDULE_CRON" = "0 4 * * 1" ]; then
@@ -111,6 +124,9 @@ jobs:
             fi
           else
             MODE="${INPUT_MODE:-both}"
+            if [ -n "$ENRICH_URL" ]; then
+              MODE="enricher"
+            fi
           fi
 
           if [ "$MODE" = "enricher" ]; then
@@ -130,7 +146,9 @@ jobs:
           echo "enrich_limit=$ENRICH_LIMIT" >> "$GITHUB_OUTPUT"
           echo "enrich_workers=$ENRICH_WORKERS" >> "$GITHUB_OUTPUT"
           echo "enrich_max_minutes=$ENRICH_MAX_MIN" >> "$GITHUB_OUTPUT"
-          echo "Effective config: mode=$MODE source=$SOURCE country=$COUNTRY region=$REGION limit=$ENRICH_LIMIT workers=$ENRICH_WORKERS max_min=$ENRICH_MAX_MIN"
+          echo "enrich_url=$ENRICH_URL" >> "$GITHUB_OUTPUT"
+          echo "enrich_force=$ENRICH_FORCE" >> "$GITHUB_OUTPUT"
+          echo "Effective config: mode=$MODE source=$SOURCE country=$COUNTRY region=$REGION limit=$ENRICH_LIMIT workers=$ENRICH_WORKERS max_min=$ENRICH_MAX_MIN url=$ENRICH_URL force=$ENRICH_FORCE"
 
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -154,6 +172,7 @@ jobs:
           INPUT_SOURCE: ${{ steps.cfg.outputs.source }}
           INPUT_COUNTRY: ${{ steps.cfg.outputs.country }}
           INPUT_REGION: ${{ steps.cfg.outputs.region }}
+          INPUT_ENRICH_URL: ${{ steps.cfg.outputs.enrich_url }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
           ARGS="--source $INPUT_SOURCE"
@@ -177,19 +196,27 @@ jobs:
           ENRICH_LIMIT: ${{ steps.cfg.outputs.enrich_limit }}
           ENRICH_WORKERS: ${{ steps.cfg.outputs.enrich_workers }}
           ENRICH_MAX_MIN: ${{ steps.cfg.outputs.enrich_max_minutes }}
+          ENRICH_URL: ${{ steps.cfg.outputs.enrich_url }}
+          ENRICH_FORCE: ${{ steps.cfg.outputs.enrich_force }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
-          ARGS="--limit $ENRICH_LIMIT --workers $ENRICH_WORKERS --timeout 8 --max-minutes $ENRICH_MAX_MIN"
+          ARGS=(--limit "$ENRICH_LIMIT" --workers "$ENRICH_WORKERS" --timeout 8 --max-minutes "$ENRICH_MAX_MIN")
           if [ -n "$INPUT_COUNTRY" ]; then
-            ARGS="$ARGS --country $INPUT_COUNTRY"
+            ARGS+=(--country "$INPUT_COUNTRY")
           fi
           if [ -n "$INPUT_REGION" ]; then
-            ARGS="$ARGS --region $INPUT_REGION"
+            ARGS+=(--region "$INPUT_REGION")
+          fi
+          if [ -n "$ENRICH_URL" ]; then
+            ARGS+=(--url "$ENRICH_URL")
+          fi
+          if [ "$ENRICH_FORCE" = "true" ]; then
+            ARGS+=(--force)
           fi
           if [ "$DRY_RUN" = "true" ]; then
-            ARGS="$ARGS --dry-run"
+            ARGS+=(--dry-run)
           fi
-          python enricher.py $ARGS
+          python enricher.py "${ARGS[@]}"
 
       - name: Commit and push updated data
         id: commit
@@ -243,6 +270,7 @@ jobs:
           source = os.environ.get("INPUT_SOURCE", "").strip() or "auto"
           input_country = os.environ.get("INPUT_COUNTRY", "").strip()
           input_region = os.environ.get("INPUT_REGION", "").strip()
+          input_enrich_url = os.environ.get("INPUT_ENRICH_URL", "").strip()
           dry_run = os.environ.get("DRY_RUN", "").strip().lower() == "true"
           repo = os.environ.get("REPO_NAME", "berloga-lab/rootfaro")
           run_id = os.environ.get("RUN_ID", "")
@@ -265,6 +293,8 @@ jobs:
               lines.append(f"Страны запуска: {input_country}")
           if input_region:
               lines.append(f"Регион запуска: {input_region}")
+          if input_enrich_url:
+              lines.append(f"Точечная проверка URL: {input_enrich_url}")
 
           if idx:
               lines.append(f"Всего уникальных точек: {idx.get('total_unique_points', 0)} (стран: {len(idx.get('countries') or [])})")
@@ -285,7 +315,7 @@ jobs:
                       )
 
           enr_file = Path("data/enrichment_report.json")
-          if enr_file.exists():
+          if enr_file.exists() and not input_enrich_url:
               enr = json.loads(enr_file.read_text(encoding="utf-8"))
               lines.append("")
               lines.append(
@@ -318,7 +348,7 @@ jobs:
               url,
               data=data,
               method="POST",
-              headers={"User-Agent": "RootFaro-Bot/1.16 (+https://github.com/berloga-lab/rootfaro)"},
+              headers={"User-Agent": "RootFaro-Bot/1.18 (+https://github.com/berloga-lab/rootfaro)"},
           )
           try:
               with urllib.request.urlopen(req, timeout=15) as resp:
