@@ -10,8 +10,10 @@ on:
     - cron: "0 4 * * 6"
     # Sunday 04:00 UTC: Wave 3 countries (East, South-East, Baltics & Islands)
     - cron: "0 4 * * 0"
-    # Tue, Wed, Fri 04:30 UTC: Light website enricher (500 sites/day)
+    # Tue, Wed, Fri 04:30 UTC: Fast website enricher (up to 1500 sites, max 25 min)
     - cron: "30 4 * * 2,3,5"
+    # Daily 16:00 UTC: Evening website enricher (fast backlog clearance; skips in <15s when queue is empty)
+    - cron: "0 16 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -33,11 +35,23 @@ on:
           - overpass
         default: auto
       country:
-        description: "ISO-код страны или список (например HU,HR,SI,GR,RO,BG...; пусто = все)"
+        description: "ISO-код страны или список (например DE,NL,BE; пусто = все)"
         required: false
         default: ""
       region:
         description: "ID одного региона (оставьте пустым для всех регионов)"
+        required: false
+        default: ""
+      enrich_limit:
+        description: "Лимит сайтов для enricher (пусто = авто: 1000 в both / 1500 в enricher)"
+        required: false
+        default: ""
+      enrich_workers:
+        description: "Потоки enricher (пусто = авто: 20 в both / 24 в enricher)"
+        required: false
+        default: ""
+      enrich_max_minutes:
+        description: "Мягкий лимит времени enricher в минутах (0 = без лимита)"
         required: false
         default: ""
       dry_run:
@@ -68,10 +82,17 @@ jobs:
           INPUT_SOURCE: ${{ github.event.inputs.source }}
           INPUT_COUNTRY: ${{ github.event.inputs.country }}
           INPUT_REGION: ${{ github.event.inputs.region }}
+          INPUT_ENRICH_LIMIT: ${{ github.event.inputs.enrich_limit }}
+          INPUT_ENRICH_WORKERS: ${{ github.event.inputs.enrich_workers }}
+          INPUT_ENRICH_MAX_MINUTES: ${{ github.event.inputs.enrich_max_minutes }}
         run: |
           SOURCE="${INPUT_SOURCE:-auto}"
           COUNTRY="$(echo "$INPUT_COUNTRY" | xargs)"
           REGION="$(echo "$INPUT_REGION" | xargs)"
+          ENRICH_LIMIT="$(echo "$INPUT_ENRICH_LIMIT" | xargs)"
+          ENRICH_WORKERS="$(echo "$INPUT_ENRICH_WORKERS" | xargs)"
+          ENRICH_MAX_MIN="$(echo "$INPUT_ENRICH_MAX_MINUTES" | xargs)"
+
           if [ "$EVENT_NAME" = "schedule" ]; then
             if [ "$SCHEDULE_CRON" = "0 4 * * 1" ]; then
               MODE="both"
@@ -91,11 +112,25 @@ jobs:
           else
             MODE="${INPUT_MODE:-both}"
           fi
+
+          if [ "$MODE" = "enricher" ]; then
+            ENRICH_LIMIT="${ENRICH_LIMIT:-1500}"
+            ENRICH_WORKERS="${ENRICH_WORKERS:-24}"
+            ENRICH_MAX_MIN="${ENRICH_MAX_MIN:-25}"
+          else
+            ENRICH_LIMIT="${ENRICH_LIMIT:-1000}"
+            ENRICH_WORKERS="${ENRICH_WORKERS:-20}"
+            ENRICH_MAX_MIN="${ENRICH_MAX_MIN:-20}"
+          fi
+
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           echo "source=$SOURCE" >> "$GITHUB_OUTPUT"
           echo "country=$COUNTRY" >> "$GITHUB_OUTPUT"
           echo "region=$REGION" >> "$GITHUB_OUTPUT"
-          echo "Effective config: mode=$MODE source=$SOURCE country=$COUNTRY region=$REGION"
+          echo "enrich_limit=$ENRICH_LIMIT" >> "$GITHUB_OUTPUT"
+          echo "enrich_workers=$ENRICH_WORKERS" >> "$GITHUB_OUTPUT"
+          echo "enrich_max_minutes=$ENRICH_MAX_MIN" >> "$GITHUB_OUTPUT"
+          echo "Effective config: mode=$MODE source=$SOURCE country=$COUNTRY region=$REGION limit=$ENRICH_LIMIT workers=$ENRICH_WORKERS max_min=$ENRICH_MAX_MIN"
 
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -139,9 +174,12 @@ jobs:
         env:
           INPUT_COUNTRY: ${{ steps.cfg.outputs.country }}
           INPUT_REGION: ${{ steps.cfg.outputs.region }}
+          ENRICH_LIMIT: ${{ steps.cfg.outputs.enrich_limit }}
+          ENRICH_WORKERS: ${{ steps.cfg.outputs.enrich_workers }}
+          ENRICH_MAX_MIN: ${{ steps.cfg.outputs.enrich_max_minutes }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
-          ARGS="--limit 500 --workers 12"
+          ARGS="--limit $ENRICH_LIMIT --workers $ENRICH_WORKERS --timeout 8 --max-minutes $ENRICH_MAX_MIN"
           if [ -n "$INPUT_COUNTRY" ]; then
             ARGS="$ARGS --country $INPUT_COUNTRY"
           fi
@@ -252,9 +290,11 @@ jobs:
               lines.append("")
               lines.append(
                   f"🤖 Бот-обогатитель: проверено {enr.get('checked_this_run', 0)} сайтов "
-                  f"(осталось в очереди: {enr.get('queue_remaining', 0)}, "
+                  f"(в очереди осталось: {enr.get('queue_remaining', 0)}, "
                   f"дополнено карточек: {enr.get('enriched_points', 0)}, "
-                  f"скрыто мёртвых/SSL: {enr.get('dead_sites_total', 0)}/{enr.get('ssl_sites_total', 0)})"
+                  f"отсеяно не прямых: {enr.get('excluded_non_direct_total', 0)}, "
+                  f"скрыто мёртвых/каталоги/SSL: {enr.get('dead_sites_total', 0)}/"
+                  f"{enr.get('directory_sites_total', 0)}/{enr.get('ssl_sites_total', 0)})"
               )
 
           footer = ["", f"Отчёт: https://github.com/{repo}/blob/main/REPORT.md"]
@@ -278,7 +318,7 @@ jobs:
               url,
               data=data,
               method="POST",
-              headers={"User-Agent": "RootFaro-Bot/1.14 (+https://github.com/berloga-lab/rootfaro)"},
+              headers={"User-Agent": "RootFaro-Bot/1.16 (+https://github.com/berloga-lab/rootfaro)"},
           )
           try:
               with urllib.request.urlopen(req, timeout=15) as resp:
