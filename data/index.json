@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-27T05:05:51Z",
+  "updated_at": "2026-12-27T05:41:26Z",
   "sharded": true,
-  "total_unique_points": 35856,
+  "total_unique_points": 36097,
   "countries": [
     {
       "code": "AL",
@@ -408,6 +408,17 @@
         16.83,
         49.62,
         22.57
+      ]
+    },
+    {
+      "code": "UA",
+      "count": 241,
+      "file": "data/countries/ua.json",
+      "bbox": [
+        44.38,
+        22.13,
+        52.38,
+        40.23
       ]
     }
   ],
@@ -1705,6 +1716,25 @@
       "excluded": 0
     },
     {
+      "id": "ua-all",
+      "name": "Украина",
+      "country": "UA",
+      "bbox": [
+        44.38,
+        22.13,
+        52.38,
+        40.23
+      ],
+      "active": 242,
+      "farm_shop": 187,
+      "producer": 54,
+      "vending_247": 2,
+      "vending_total": 1,
+      "quarantine": 896,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
       "id": "is-all",
       "name": "Исландия",
       "country": "IS",
@@ -1720,9 +1750,8 @@
       "vending_247": 1,
       "vending_total": 0,
       "quarantine": 11,
-      "quarantine_known": false,
-      "excluded": 0,
-      "stale": true
+      "quarantine_known": true,
+      "excluded": 0
     },
     {
       "id": "cy-all",
@@ -1762,9 +1791,5 @@
       "quarantine_known": true,
       "excluded": 0
     }
-  ],
-  "failed_regions": [
-    "is-all",
-    "ua-all"
   ]
 }
