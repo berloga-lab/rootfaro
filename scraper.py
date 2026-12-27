@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v3.3 — Full Europe (38 Countries) + Geofabrik + Osmium)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.4 — Full Europe (38 Countries) + Geofabrik + Osmium)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
 - Accurate 24/7 detection (distinguishes confirmed 24/7 vs daytime vending machines)
-- Confirmed vs inferred product extraction + per-point data_quality score
+- Pan-European product extraction without cross-language false positives (fixes Nordic `med`->honey & IT/RO `voi`->butter)
+- Multi-lingual organic, pick-your-own (SJÄLVPLOCK/itsepoiminta), "by appointment" hours, and European payment tags
+- Early quarantine for non-direct/B2B/wholesale-only/private OSM entries & stripping of association directory URLs
+- Clean European address formatting (no bare-postcode-only formatted addresses, Italian `snc`, postcode normalization)
 - Soft hospitality check: flags brewpubs/Brauhaus for takeaway check, quarantines those with no contacts
 - Spatial-hash O(N) deduplication & careful manual merge (stable MD5 IDs, non-empty updates)
 - Sharded per-country JSON output (data/countries/<cc>.json) + --dry-run / --max-regions CLI flags
@@ -14,6 +17,7 @@ RootFaro OSM Data Scraper & Quality Pipeline (v3.3 — Full Europe (38 Countries
 from __future__ import annotations
 
 import argparse
+import calendar
 import hashlib
 import json
 import math
@@ -27,6 +31,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
+from datetime import date as _date
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -51,7 +56,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.3 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.4 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 45
 HTTP_TIMEOUT = 55
 REGION_DEADLINE_SEC = 120
@@ -75,6 +80,20 @@ VALID_ISO_COUNTRIES = {
     "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "SE", "SI",
     "SK", "SM", "UA", "VA", "XK",
 }
+
+# Known non-farm directory / parking domains to strip from OSM website tags (keeping the farm card itself)
+STRIP_WEBSITE_DOMAINS = (
+    "hmlry.fi",
+    "profiles.eco",
+    "go.eco",
+    "sedo.com",
+    "sedoparking.com",
+    "dan.com",
+    "afternic.com",
+    "hugedomains.com",
+    "bodis.com",
+    "parkingcrew.net",
+)
 
 # Substring stopwords (retail chains, non-food agricultural supply stores, fuel, fastfood)
 CHAIN_STOPWORDS = [
@@ -139,51 +158,52 @@ DISUSED_PREFIXES = (
 )
 
 # Product keyword mapping -> (L1, L2) (also imported by enricher.py)
+# NOTE: Avoid bare cross-language homographs like "med" (DA/SV/NO "with") and "voi" (IT/RO "you/will")
 PRODUCT_RULES: list[tuple[list[str], str, str]] = [
     # Dairy & Eggs
     (["rohmilch", "raw_milk", "raw milk", "rauwe melk", "lait cru", "milchtankstelle", "melktap", "latte crudo", "surowe mleko", "syrové mléko", "surové mlieko", "leche cruda", "leite cru", "råmælk", "råmjölk", "raakamaito", "nyers tej", "sirovo mlijeko", "surovo mleko", "lapte crud", "сире молоко", "сырое молоко"], "dairy_eggs", "raw_milk"),
-    (["milch", "milk", "melk", "lait", "laiterie", "milchautomat", "latte", "latteria", "mleko", "mlekomat", "mléko", "mlékomat", "mlieko", "mliekomat", "leche", "leite", "mælk", "mjölk", "maito", "tejautomata", "mlijeko", "mljekomat", "mlekomat", "lapte", "piim", "piens", "pienas", "молоко", "молокомат", "мляко"], "dairy_eggs", "milk"),
-    (["eier", "egg", "eggs", "eieren", "oeuf", "oeufs", "œuf", "œufs", "eierautomat", "eierhütte", "eierhof", "uova", "jajka", "jaja", "jajkomat", "vejce", "vajíčka", "vajcia", "huevos", "ovos", "æg", "ägg", "kananmunat", "tojás", "jaja", "jajca", "ouă", "munad", "lauku olas", "vistu olas", "kiaušiniai", "яйця", "яйца", "αυγά"], "dairy_eggs", "eggs"),
+    (["milch", "milk", "melk", "lait", "laiterie", "milchautomat", "latte", "latteria", "mleko", "mlekomat", "mléko", "mlékomat", "mlieko", "mliekomat", "leche", "leite", "mælk", "mjölk", "maito", "tejautomata", "mlijeko", "mljekomat", "lapte", "piim", "piens", "pienas", "молоко", "молокомат", "мляко"], "dairy_eggs", "milk"),
+    (["eier", "egg", "eggs", "eieren", "oeuf", "oeufs", "œuf", "œufs", "eierautomat", "eierhütte", "eierhof", "uova", "jajka", "jaja", "jajkomat", "vejce", "vajíčka", "vajcia", "huevos", "ovos", "æg", "ägg", "gårdsägg", "kananmunat", "kananmunia", "tojás", "jajca", "ouă", "munad", "lauku olas", "vistu olas", "kiaušiniai", "яйця", "яйца", "αυγά"], "dairy_eggs", "eggs"),
     (["käse", "kaese", "cheese", "kaas", "fromage", "fromages", "fromagerie", "käserei", "kaasmakerij", "boerenkaas", "formaggio", "formaggi", "caseificio", "sery", "serowarnia", "sýr", "sýry", "sýrárna", "syr", "syry", "syráreň", "queso", "quesería", "queijo", "queijaria", "gårdsost", "getost", "ostbutik", "ostbod", "gårdsmejeri", "juusto", "juustola", "sajt", "sajtműhely", "sirana", "sirarstvo", "brânză", "cașcaval", "juust", "siers", "sūris", "сир", "сироварня", "сыр", "сыроварня", "сирене", "τυρί"], "dairy_eggs", "cheese"),
-    (["butter", "boter", "beurre", "burro", "masło", "máslo", "maslo", "mantequilla", "manteiga", "smør", "smör", "voi", "maslac", "või", "sviests", "sviestas", "вершкове масло", "сливочное масло"], "dairy_eggs", "butter"),
-    (["joghurt", "yogurt", "yoghurt", "yaourt", "yaourts", "quark", "kwark", "kefir", "jogurt", "twaróg", "tvaroh", "ricotta", "yoghurt", "jugurtti", "joghurt", "skuta", "smântână", "творог", "йогурт", "кисело мляко"], "dairy_eggs", "yogurt"),
-    (["bauernhofeis", "hofeis", "boerenijs", "ice_cream", "ice cream", "eisautomat", "ijsboerderij", "milcheis", "glace fermière", "glace artisanale", "crème glacée", "gelato artigianale", "lody rzemieślnicze", "zmrzlina"], "dairy_eggs", "ice_cream"),
+    (["butter", "boter", "beurre", "burro", "masło", "máslo", "maslo", "mantequilla", "manteiga", "smør", "smör", "kirnuvoi", "tilavoi", "meijerivoi", "luomuvoi", "maslac", "või", "sviests", "sviestas", "вершкове масло", "сливочное масло"], "dairy_eggs", "butter"),
+    (["joghurt", "yogurt", "yoghurt", "yaourt", "yaourts", "quark", "kwark", "kefir", "jogurt", "twaróg", "tvaroh", "ricotta", "jugurtti", "skuta", "smântână", "творог", "йогурт", "кисело мляко"], "dairy_eggs", "yogurt"),
+    (["bauernhofeis", "hofeis", "boerenijs", "boerderij-ijs", "ice_cream", "ice cream", "eisautomat", "ijsboerderij", "milcheis", "glace fermière", "glaces fermières", "glace artisanale", "crème glacée", "gelato artigianale", "hjemmelavet is", "gård-is", "gårdsis", "isbutik", "isbod", "gårdsglass", "glassbar", "lody rzemieślnicze", "zmrzlina", "домашнее мороженое"], "dairy_eggs", "ice_cream"),
     (["molkerei", "dairy", "zuivel", "milchprodukte", "produits laitiers", "latticini", "nabiał", "mléčné výrobky", "mliečne výrobky", "lácteos", "laticínios", "mejeri", "meieri", "meijeri", "mljekara", "mlekarna", "lactate", "молочні продукти", "молочная продукция"], "dairy_eggs", "dairy_general"),
     # Meat & Poultry
-    (["rindfleisch", "rind", "beef", "rundvlees", "boeuf", "bœuf", "viande bovine", "angus", "galloway", "limousin", "highland", "manzo", "wołowina", "hovězí", "hovädzie", "ternera", "novilho", "oksekød", "nötkött", "storfekjøtt", "naudanliha", "marhahús", "govedina", "яловичина", "говядина"], "meat", "beef"),
+    (["rindfleisch", "rind", "beef", "rundvlees", "boeuf", "bœuf", "viande de boeuf", "viande de bœuf", "viande bovine", "angus", "galloway", "limousin", "highland", "manzo", "carne bovina", "wołowina", "hovězí", "hovädzie", "ternera", "novilho", "oksekød", "nötkött", "storfekjøtt", "naudanliha", "naudanlihaa", "marhahús", "govedina", "яловичина", "говядина"], "meat", "beef"),
     (["schweinefleisch", "schwein", "pork", "varkensvlees", "porc", "viande de porc", "porc fermier", "maiale", "suino", "wieprzowina", "vepřové", "bravčové", "cerdo", "porco", "svinekød", "fläskkött", "sianliha", "sertéshús", "svinjetina", "свинина"], "meat", "pork"),
     (["geflügel", "gefluegel", "hähnchen", "hühner", "pute", "ente", "gans", "poultry", "kip", "pluimvee", "volaille", "volailles", "poulet", "poulets", "canard", "dinde", "oie", "pollame", "pollo", "drób", "drůbež", "hydina", "aves", "frango", "fjerkræ", "fågel", "kyckling", "siipikarja", "baromfi", "perad", "perutnina", "птиця", "птица", "курятина"], "meat", "poultry"),
-    (["wildfleisch", "wildbret", "hirsch", "reh", "wildschwein", "game", "venison", "gibier", "chevreuil", "sanglier", "selvaggina", "dziczyzna", "zvěřina", "zverina", "vildt", "vilt", "riista", "vadhús", "divljač", "divjad", "дичина", "дичь"], "meat", "game"),
-    (["wurst", "würstchen", "schinken", "salami", "mettwurst", "bratwurst", "sausage", "sausages", "worst", "charcuterie", "saucisse", "saucisses", "saucisson", "jambon", "salumi", "salumificio", "prosciutto", "salsiccia", "wędliny", "kiełbasa", "uzeniny", "klobása", "klobásy", "embutidos", "jamón", "enchidos", "chouriço", "presunto", "pølser", "korv", "makkara", "kolbász", "szalámi", "kulen", "pršut", "kobasice", "klobase", "cârnați", "ковбаса", "колбаса", "сало", "луканка"], "meat", "sausages"),
+    (["wildfleisch", "wildbret", "hirsch", "reh", "wildschwein", "game", "venison", "gibier", "chevreuil", "sanglier", "selvaggina", "dziczyzna", "zvěřina", "zverina", "vildtkød", "viltkött", "vildt", "vilt", "riista", "vadhús", "divljač", "divjad", "дичина", "дичь"], "meat", "game"),
+    (["wurst", "würstchen", "schinken", "speck", "selcher", "geselchtes", "leberkäse", "salami", "mettwurst", "bratwurst", "sausage", "sausages", "worst", "charcuterie", "saucisse", "saucisses", "saucisson", "jambon", "salumi", "salumificio", "prosciutto", "salsiccia", "wędliny", "kiełbasa", "uzeniny", "klobása", "klobásy", "embutidos", "jamón", "enchidos", "chouriço", "presunto", "pølser", "korv", "makkara", "kolbász", "szalámi", "kulen", "pršut", "kobasice", "klobase", "cârnați", "ковбаса", "колбаса", "сало", "луканка"], "meat", "sausages"),
     (["grillfleisch", "grillgut", "grillautomat", "bbq", "steak"], "meat", "bbq_meat"),
     (["fleisch", "meat", "vlees", "viande", "viandes", "metzgerei", "fleischerei", "hofmetzgerei", "slagerij", "boucherie", "macelleria", "carne", "mięso", "maso", "mäso", "řeznictví", "mäsiarstvo", "carnicería", "talho", "slagter", "gårdschark", "kød", "kött", "kjøtt", "liha", "hentes", "mesnica", "măcelărie", "м'ясо", "мясо", "месо"], "meat", "meat_general"),
-    (["fisch", "forelle", "forellen", "lachs", "karpfen", "saibling", "zander", "fischerei", "fischzucht", "teichwirtschaft", "flossomat", "geflossenschaft", "verse vis", "gerookte vis", "viswinkel", "viskwekerij", "forellenkwekerij", "kibbeling", "zalm", "paling", "poisson", "poissons", "truite", "truites", "saumon", "pisciculture", "poissonnerie", "fresh fish", "smoked fish", "fish farm", "trout", "salmon", "pesce", "trota", "pescheria", "ryby", "pstrąg", "karp", "pstruh", "kapr", "rybárna", "pescado", "peixe", "fisk", "røgeri", "rökeri", "kala", "kalatila", "ribarnica", "ribgogojnica", "păstrăvărie", "păstrăv", "pește", "zivis", "žuvis", "риба", "форель", "рыба", "риба"], "meat", "fish"),
+    (["fisch", "forelle", "forellen", "lachs", "karpfen", "saibling", "zander", "fischerei", "fischzucht", "teichwirtschaft", "flossomat", "geflossenschaft", "verse vis", "gerookte vis", "viswinkel", "viskwekerij", "forellenkwekerij", "kibbeling", "zalm", "paling", "poisson", "poissons", "truite", "truites", "saumon", "pisciculture", "poissonnerie", "fresh fish", "smoked fish", "fish farm", "trout", "salmon", "pesce", "trota", "pescheria", "ryby", "pstrąg", "karp", "pstruh", "kapr", "rybárna", "pescado", "peixe", "fisk", "røgeri", "rökeri", "kala", "kalatila", "ribarnica", "ribgogojnica", "păstrăvărie", "păstrăv", "pește", "zivis", "žuvis", "риба", "форель", "рыба"], "meat", "fish"),
     # Produce
-    (["kartoffel", "kartoffeln", "potato", "potatoes", "aardappel", "aardappelen", "pommes de terre", "pomme de terre", "patate", "ziemniaki", "brambory", "zemiaky", "patatas", "batatas", "kartofler", "potatis", "poteter", "peruna", "perunat", "burgonya", "krumpli", "krumpir", "krompir", "cartofi", "kartul", "kartupeļi", "bulvės", "картопля", "картофель", "картофи"], "produce", "potatoes"),
+    (["kartoffel", "kartoffeln", "potato", "potatoes", "aardappel", "aardappelen", "pommes de terre", "pomme de terre", "patate", "ziemniaki", "brambory", "zemiaky", "patatas", "batatas", "kartofler", "potatis", "poteter", "peruna", "perunat", "ruokaperuna", "burgonya", "krumpli", "krumpir", "krompir", "cartofi", "kartul", "kartupeļi", "bulvės", "картопля", "картофель", "картофи"], "produce", "potatoes"),
     (["spargel", "asparagus", "asperge", "asperges", "asparagi", "szparagi", "chřest", "špargľa", "espárragos", "espargos", "asparges", "sparris", "parsa", "spárga", "šparoge", "šparglji", "спаржа"], "produce", "asparagus"),
-    (["erdbeer", "erdbeeren", "strawberry", "strawberries", "aardbei", "aardbeien", "fraise", "fraises", "fragole", "truskawki", "jahody", "fresas", "morangos", "jordbær", "jordgubbar", "mansikka", "mansikat", "eper", "jagode", "căpșuni", "maasikad", "zemenes", "braškės", "полуниця", "клубника", "ягоди"], "produce", "strawberries"),
-    (["beeren", "blaubeer", "heidelbeer", "himbeer", "brombeer", "johannisbeer", "berries", "bessen", "frambozen", "framboise", "framboises", "myrtille", "myrtilles", "groseille", "mûres", "petits fruits", "frutti di bosco", "mirtilli", "lamponi", "jagody", "maliny", "borówki", "borůvky", "čučoriedky", "arandanos", "arándanos", "frutos vermelhos", "bær", "bär", "marjat", "bogyós", "maline", "borovnice", "fructe de pădure", "marjad", "ogas", "uogos", "ягоди", "ягоды", "малина", "лохина"], "produce", "berries"),
+    (["erdbeer", "erdbeeren", "strawberry", "strawberries", "aardbei", "aardbeien", "fraise", "fraises", "fragole", "truskawki", "jahody", "fresas", "morangos", "jordbær", "jordgubbar", "mansikka", "mansikat", "mansikkatila", "eper", "jagode", "căpșuni", "maasikad", "zemenes", "braškės", "полуниця", "клубника"], "produce", "strawberries"),
+    (["beeren", "blaubeer", "heidelbeer", "himbeer", "brombeer", "johannisbeer", "berries", "bessen", "frambozen", "framboise", "framboises", "myrtille", "myrtilles", "groseille", "mûres", "petits fruits", "frutti di bosco", "mirtilli", "lamponi", "jagody", "maliny", "borówki", "borůvky", "čučoriedky", "arandanos", "arándanos", "frutos vermelhos", "bær", "bär", "marjat", "marjatila", "bogyós", "maline", "borovnice", "fructe de pădure", "marjad", "ogas", "uogos", "ягоди", "ягоды", "малина", "лохина"], "produce", "berries"),
     (["apfel", "äpfel", "aepfel", "birne", "birnen", "apple", "apples", "appel", "appels", "peren", "pomme", "pommes", "poire", "poires", "verger", "streuobst", "mele", "pere", "jabłka", "gruszki", "jablka", "jablká", "hrušky", "manzanas", "maçãs", "æbler", "äpplen", "epler", "omenat", "almalé", "friss alma", "jabuke", "jabolka", "livadă", "mere proaspete", "õunad", "āboli", "obuoliai", "яблука", "яблоки", "груші"], "produce", "apples"),
-    (["gemüse", "gemuese", "vegetable", "vegetables", "groente", "groenten", "légume", "légumes", "legume", "legumes", "maraîcher", "maraîchage", "kürbis", "kuerbis", "pompoen", "potiron", "courge", "kohl", "tomaten", "salat", "salade", "zwiebel", "verdura", "verdure", "ortaggi", "warzywa", "zelenina", "verduras", "legumes", "grøntsager", "grönsaker", "grønnsaker", "vihannekset", "zöldség", "povrće", "zelenjava", "legume", "köögiviljad", "dārzeņi", "daržovės", "овочі", "овощи", "зеленчуци", "λαχανικά"], "produce", "vegetables"),
+    (["gemüse", "gemuese", "vegetable", "vegetables", "groente", "groenten", "légume", "légumes", "legume", "legumes", "maraîcher", "maraîchage", "kürbis", "kuerbis", "pompoen", "potiron", "courge", "kohl", "tomaten", "salat", "salade", "zwiebel", "verdura", "verdure", "ortaggi", "warzywa", "zelenina", "verduras", "grøntsager", "grönsaker", "grønnsaker", "ärtor", "ærter", "vihannekset", "herneet", "herneitä", "zöldség", "povrće", "zelenjava", "köögiviljad", "dārzeņi", "daržovės", "овочі", "овощи", "зеленчуци", "λαχανικά"], "produce", "vegetables"),
     (["kräuter", "kraeuter", "küchenkräuter", "gewürzkräuter", "kruiden", "keukenkruiden", "herbs", "fresh herbs", "herbes aromatiques", "fines herbes", "erbe aromatiche", "zioła", "bylinky", "hierbas", "ervas aromáticas", "krydderurter", "örter", "yrtit", "fűszernövény", "začinsko bilje", "zelišča", "зелень", "трави", "травы"], "produce", "herbs"),
-    (["pilze", "speisepilze", "champignon", "champignons", "trüffel", "trueffel", "truffe", "truffes", "paddenstoelen", "paddestoelen", "shiitake", "austernpilze", "pfifferlinge", "steinpilze", "mushroom", "mushrooms", "funghi", "tartufo", "tartufi", "grzyby", "pieczarki", "houby", "huby", "hlíva", "setas", "cogumelos", "svampe", "svamp", "sienet", "gomba", "gljive", "tartufi", "gobe", "ciuperci", "seened", "sēnes", "grybai", "гриби", "грибы", "гъби"], "produce", "mushrooms"),
+    (["pilze", "speisepilze", "champignon", "champignons", "trüffel", "trueffel", "truffe", "truffes", "paddenstoelen", "paddestoelen", "shiitake", "austernpilze", "pfifferlinge", "steinpilze", "mushroom", "mushrooms", "funghi", "tartufo", "tartufi", "grzyby", "pieczarki", "houby", "huby", "hlíva", "setas", "cogumelos", "svampe", "svamp", "sienet", "gomba", "gljive", "gobe", "ciuperci", "seened", "sēnes", "grybai", "гриби", "грибы", "гъби"], "produce", "mushrooms"),
     (["obst", "fruit", "fruits", "kirschen", "pflaumen", "zwetschgen", "kersen", "cerises", "prunes", "frutta", "owoce", "ovoce", "ovocie", "fruta", "frugt", "frukt", "hedelmät", "gyümölcs", "voće", "sadje", "fructe", "puuviljad", "augļi", "vaisiai", "фрукти", "фрукты", "плодове", "φρούτα"], "produce", "fruit"),
     # Bakery
-    (["brot", "brötchen", "bread", "brood", "pain", "pains", "pain au levain", "hofbäckerei", "holzofenbrot", "bäckerei", "bakkerij", "bakery", "boulangerie", "pane", "panificio", "forno", "chleb", "piekarnia", "chléb", "chlieb", "pekárna", "pekáreň", "panadería", "padaria", "pão", "brød", "bröd", "bageri", "leipä", "leipomo", "pékség", "kenyér", "pekara", "pekarna", "brutărie", "pâine", "leib", "maize", "duona", "хліб", "пекарня", "хлеб", "пекарна"], "bakery", "bread"),
+    (["brot", "brötchen", "bread", "brood", "pain", "pains", "pain au levain", "hofbäckerei", "holzofenbrot", "bauernbrot", "bäckerei", "bakkerij", "bakery", "boulangerie", "pane", "panificio", "forno", "chleb", "piekarnia", "chléb", "chlieb", "pekárna", "pekáreň", "panadería", "padaria", "pão", "brød", "surdejsbrød", "bröd", "surdegsbröd", "bageri", "leipä", "leipomo", "pékség", "kenyér", "pekara", "pekarna", "brutărie", "pâine", "leib", "maize", "duona", "хліб", "пекарня", "хлеб", "пекарна"], "bakery", "bread"),
     (["kuchen", "torte", "gebäck", "pastry", "taart", "waffel", "pâtisserie", "patisserie", "gâteau", "gâteaux", "tarte", "tartes", "gaufre", "gaufres", "pasticceria", "dolci", "ciasta", "cukiernia", "pečivo", "koláče"], "bakery", "pastry"),
     (["mehl", "mühle", "muehle", "flour", "meel", "molen", "farine", "farines", "moulin", "getreide", "farina", "mulino", "mąka", "młyn", "mouka", "múka", "mlýn", "harina", "farinha", "moinho", "stenmalet mel", "hvedemel", "rugmel", "mjöl", "kvarn", "jauhot", "mylly", "malom", "liszt", "mlin", "brašno", "moka", "moară", "făină", "jahu", "milti", "miltai", "борошно", "мука", "млин"], "bakery", "flour"),
     # Honey & Pantry
-    (["honig", "imker", "imkerei", "bienen", "honey", "honing", "miel", "beekeeper", "imkerij", "apiculteur", "apiculture", "rucher", "miele", "apicoltura", "miód", "pasieka", "med", "včelařství", "včelárstvo", "včelař", "miel", "mel artesanal", "mel de abelha", "apicultura", "honning", "honung", "biavl", "biodling", "hunaja", "méhészet", "méz", "pčelarstvo", "čebelarstvo", "stupină", "miere", "mesindus", "mesi", "medus", "битничество", "пасіка", "мед", "пасека", "мёд", "пчелин", "μέλι"], "honey_pantry", "honey"),
-    (["marmelade", "konfitüre", "fruchtaufstrich", "jam", "gelee", "gelée", "confiture", "confitures", "marmellata", "confettura", "dżem", "konfitury", "marmeláda", "džem", "mermelada", "compota", "marmelad", "syltetøj", "hillo", "lekvár", "džem", "pekmez", "marmelada", "dulceață", "gem de fructe", "kodumoos", "marjamoos", "ievārījums", "uogienė", "варення", "варенье", "джем"], "honey_pantry", "jam"),
-    (["rapsöl", "leinöl", "walnussöl", "ölmühle", "oelmuehle", "oil_mill", "speiseöl", "huile de colza", "huile de noix", "huile d'olive", "huilerie", "olio d'oliva", "olio extravergine", "frantoio", "olej tłoczony", "olejarnia", "aceite de oliva", "almazara", "azeite", "lagar", "rapsolie", "rapsolja", "rypsiöljy", "maslinovo ulje", "bučino ulje", "bučno olje", "ελαιόλαδο", "олія", "маслобойня"], "honey_pantry", "oil"),
+    (["honig", "imker", "imkerei", "bienen", "honey", "honing", "miel", "beekeeper", "imkerij", "apiculteur", "apiculture", "rucher", "miele", "miele biologico", "apicoltura", "miód", "pasieka", "včelí med", "domácí med", "domáci med", "lesní med", "květový med", "včelařství", "včelárstvo", "včelař", "domaći med", "domači med", "mel artesanal", "mel de abelha", "apicultura", "honning", "honung", "biavl", "biodling", "hunaja", "hunajaa", "méhészet", "méz", "pčelarstvo", "čebelarstvo", "stupină", "miere", "mesindus", "mesi", "medus", "битничество", "пасіка", "мед", "пасека", "мёд", "пчелин", "μέλι"], "honey_pantry", "honey"),
+    (["marmelade", "konfitüre", "fruchtaufstrich", "jam", "gelee", "gelée", "confiture", "confitures", "marmellata", "confettura", "dżem", "konfitury", "marmeláda", "džem", "mermelada", "compota", "marmelad", "syltetøj", "hillo", "lekvár", "pekmez", "marmelada", "dulceață", "gem de fructe", "kodumoos", "marjamoos", "ievārījums", "uogienė", "варення", "варенье", "джем"], "honey_pantry", "jam"),
+    (["rapsöl", "leinöl", "walnussöl", "ölmühle", "oelmuehle", "oil_mill", "speiseöl", "huile de colza", "huile de noix", "huile d'olive", "huilerie", "olio d'oliva", "olio extravergine", "frantoio", "frantoio oleario", "olej tłoczony", "olejarnia", "aceite de oliva", "almazara", "azeite", "lagar", "rapsolie", "rapsolja", "kallpressad olja", "rypsiöljy", "maslinovo ulje", "bučino ulje", "bučno olje", "ελαιόλαδο", "олія", "маслобойня"], "honey_pantry", "oil"),
     (["nudeln", "eiernudeln", "pasta", "pâtes", "pates", "pasta fresca", "makaron", "těstoviny", "cestoviny"], "honey_pantry", "pasta"),
-    (["eingemachtes", "konserven", "senf", "essig", "chutney", "preserves", "eintopf", "conserves", "bocaux", "moutarde", "vinaigre", "conserve", "sottoli", "przetwory", "zavařeniny", "zaváraniny"], "honey_pantry", "preserves"),
+    (["eingemachtes", "eingewecktes", "konserven", "senf", "essig", "chutney", "preserves", "eintopf", "conserves", "bocaux", "plats cuisinés", "plats cuisines", "moutarde", "vinaigre", "conserve", "sottoli", "przetwory", "zavařeniny", "zaváraniny"], "honey_pantry", "preserves"),
     # Drinks
     (["wein", "weingut", "winery", "wijngaard", "wijn", "vin", "vins", "vin rouge", "vin blanc", "vin rosé", "vignoble", "domaine viticole", "viticulteur", "sekt", "vino", "vini", "cantina", "azienda vinicola", "wino", "winnica", "víno", "vinařství", "vinárstvo", "bodega", "vinho", "adega", "vingård", "viinitila", "pincészet", "borászat", "vinarija", "vinska klet", "cramă", "виноробня", "винодельня", "винарна", "οινοποιείο"], "drinks", "wine"),
-    (["bier", "brauerei", "brauhaus", "brauwerk", "brewery", "microbrewery", "brouwerij", "beer", "craftbeer", "bière", "bières", "biere", "bieres", "brasserie artisanale", "microbrasserie", "birra", "birrificio", "piwo", "browar", "pivo", "pivovar", "minipivovar", "cerveza", "cervecería", "cerveja", "cervejaria", "øl", "öl", "bryggeri", "panimo", "olut", "sörfőzde", "pivovara", "pivovarna", "berărie", "pruulikoda", "alus darītava", "alaus darykla", "броварня", "пивоварня", "пиво", "ζυθοποιείο"], "drinks", "beer"),
-    (["brennerei", "destillerie", "distillery", "distillerie", "schnaps", "likör", "likoer", "liqueur", "liqueurs", "doppelkorn", "kornbrand", "kornbranntwein", "obstbrand", "eau-de-vie", "eau de vie", "genièvre", "peket", "gin", "whisky", "whiskey", "spirits", "stokerij", "grappa", "distilleria", "liquori", "nalewki", "destylarnia", "pálenice", "pálenica", "destiláty", "slivovice", "destilería", "destilaria", "aguardente", "destilleri", "tislaamo", "pálinkafőzde", "pálinka", "destilerija", "rakija", "țuică", "pălincă", "distilerie", "ракия", "настоянки"], "drinks", "spirits"),
+    (["bier", "brauerei", "brauhaus", "brauwerk", "brewery", "microbrewery", "brouwerij", "beer", "craftbeer", "bière", "bières", "biere", "bieres", "brasserie artisanale", "microbrasserie", "birra", "birrificio", "piwo", "browar", "pivo", "pivovar", "minipivovar", "cerveza", "cervecería", "cerveja", "cervejaria", "øl", "öl", "bryggeri", "mikrobryggeri", "panimo", "olut", "sörfőzde", "pivovara", "pivovarna", "berărie", "pruulikoda", "alus darītava", "alaus darykla", "броварня", "пивоварня", "пиво", "ζυθοποιείο"], "drinks", "beer"),
+    (["brennerei", "destillerie", "distillery", "distillerie", "brænderi", "schnaps", "likör", "likoer", "liqueur", "liqueurs", "doppelkorn", "kornbrand", "kornbranntwein", "obstbrand", "eau-de-vie", "eau de vie", "genièvre", "peket", "gin", "whisky", "whiskey", "spirits", "stokerij", "grappa", "distilleria", "liquori", "nalewki", "destylarnia", "pálenice", "pálenica", "destiláty", "slivovice", "destilería", "destilaria", "aguardente", "destilleri", "tislaamo", "pálinkafőzde", "pálinka", "destilerija", "rakija", "țuică", "pălincă", "distilerie", "ракия", "настоянки"], "drinks", "spirits"),
     (["cider", "apfelwein", "viez", "mosterei", "cidre", "cidrerie", "sidro", "cydr", "moštárna", "sidra", "mosteri", "siideri", "siider", "sidrs", "sidras", "сидр"], "drinks", "cider"),
-    (["apfelsaft", "saft", "juice", "sap", "fruchtsaft", "jus de pomme", "jus de fruits", "jus fermier", "succo", "succhi", "soki", "sok tłoczony", "mošt", "mušt", "džus", "zumo", "sumo", "æblemost", "äppelmust", "mehu", "gyümölcslé", "sokovi", "jabolčni sok", "suc de mere", "mahl", "sula", "sultys", "сік", "сок"], "drinks", "juice"),
+    (["apfelsaft", "saft", "juice", "sap", "fruchtsaft", "jus de pomme", "jus de fruits", "jus fermier", "succo", "succhi", "soki", "sok tłoczony", "mošt", "mušt", "džus", "zumo", "sumo", "æblemost", "äppelmust", "eplemost", "mehu", "mehut", "marjamehu", "tuoremehu", "gyümölcslé", "sokovi", "jabolčni sok", "suc de mere", "mahl", "augļu sula", "ābolu sula", "sultys", "сік", "сок"], "drinks", "juice"),
 ]
 
 L2_RU_SHORT = {
@@ -232,17 +252,60 @@ EXPLICIT_247_RE = re.compile(
     r"(?:24\s*/\s*7|00:00\s*-\s*24:00)\s*$",
     re.I,
 )
-TEXT_247_RE = re.compile(r"24\s*/\s*7|rund um die uhr|24\s*stunden|24\s*uur", re.I)
+TEXT_247_RE = re.compile(r"24\s*/\s*7|rund um die uhr|24\s*stunden|24\s*uur|døgnet\s+rundt|dygnet\s+runt", re.I)
+
 PICK_YOUR_OWN_RE = re.compile(
-    r"(?<![a-zäöüßéèêëàâîïôùûçœ])("
+    r"(?<![a-zäöüßåæøéèêëàâîïôùûçœа-яё])("
     r"pluktuin|zelfpluk|zelf\s+plukken|"
     r"selbstpflück\w*|selbstpflueck\w*|selbst\s+pflücken|"
     r"pick[\s\-]+your[\s\-]+own|"
     r"libre[\s\-]+cueillette|auto-?cueillette|cueillette\s+à\s+la\s+ferme|"
-    r"autoraccolta|raccolta\s+diretta|samozbiór|samosběr|samozber"
-    r")(?![a-zäöüßéèêëàâîïôùûçœ])",
+    r"autoraccolta|raccolta\s+diretta|samozbiór|samosběr|samozber|"
+    r"självplock(?:ning)?|selvpluk(?:k)?|itsepoiminta|szedd\s+magad|самосбор|самозбір"
+    r")(?![a-zäöüßåæøéèêëàâîïôùûçœа-яё])",
     re.I,
 )
+
+# Multi-lingual organic cues in OSM name/description/label
+OSM_ORGANIC_RE = re.compile(
+    r"(?<![a-zäöüßåæø])("
+    r"bioland|demeter|naturland|biohof|bio-hof|bio-zertifiziert|biologisch\w*|"
+    r"biologico|biologica|agricoltura\s+biologica|agriculture\s+biologique|"
+    r"ekologiczny|ekologiczne|ekologické|biofarma|"
+    r"økologi\w*|ekologisk\w*|ekologi|krav-?märkt|luomu(?:tila|tuote)?|luonnonmukainen"
+    r")(?![a-zäöüßåæø])",
+    re.I,
+)
+
+# Localized "by appointment" OSM opening_hours values -> normalized to "by appointment"
+BY_APPOINTMENT_OSM_RE = re.compile(
+    r"^\s*(?:"
+    r"by\s+appointment(?:\s+only)?|"
+    r"etter\s+avtale|efter\s+aftale|efter\s+överenskommelse|enligt\s+överenskommelse|"
+    r"sopimuksen\s+mukaan|nach\s+(?:telefonischer\s+)?(?:vereinbarung|absprache)|"
+    r"op\s+afspraak|sur\s+rendez[\-\s]?vous|su\s+appuntamento|"
+    r"po\s+dogovoru|uz\s+najavu|előzetes\s+bejelentkezéssel"
+    r")\.?\s*$",
+    re.I,
+)
+
+# Explicit non-direct / wholesale-only / online-only / aggregator descriptions in OSM
+NON_DIRECT_OSM_RE = re.compile(
+    r"(?:"
+    r"wholesale\s+only|b2b\s+only|no\s+retail|online\s+only|webshop\s+only|"
+    r"kein(?:en?)?\s+(?:hofladen|direktverkauf|einzelhandel|ladenverkauf)|"
+    r"ausschließlich\s+(?:großhandel|online|b2b)|"
+    r"pas\s+de\s+vente\s+(?:sur\s+place|à\s+la\s+ferme|au\s+détail)|"
+    r"boutiques?\s+partenaires?|plateforme\s+en\s+ligne|"
+    r"nessuna\s+vendita\s+(?:diretta|al\s+dettaglio)|"
+    r"ei\s+(?:vähittäismyyntiä|vähittäiskauppaa|suoramyyntiä)|"
+    r"ingen\s+(?:gårdbutik|gårdsbutik|detailsalg)|"
+    r"kun\s+(?:engros|webshop)|endast\s+(?:grossist|webbshop)"
+    r")",
+    re.I,
+)
+
+SLAVIC_HONEY_COUNTRIES = {"CZ", "SK", "HR", "SI", "BA", "RS", "ME", "MK", "BG"}
 
 
 def utc_now_iso() -> str:
@@ -378,8 +441,8 @@ def build_overpass_query(region: dict[str, Any]) -> str:
     """
     Fast inline Overpass query:
     - Uses inline (area.c)(bbox) so Overpass applies the bbox spatial index FIRST
-    - Uses nw (nodes+ways) instead of nwr to avoid heavy relation traversals (OSM relations are intentionally skipped for speed)
-    - Drops slow building=farm / landuse=farmyard polygon scans that timed out in dense regions like Flanders
+    - Uses nw (nodes+ways) instead of nwr to avoid heavy relation traversals
+    - Drops slow building=farm / landuse=farmyard polygon scans
     """
     s, w, n, e = region["bbox"]
     bbox_str = f"{s},{w},{n},{e}"
@@ -486,7 +549,7 @@ def fetch_overpass(query: str, deadline_sec: int = REGION_DEADLINE_SEC) -> dict[
 
 GEOFABRIK_BASE_URL = "https://download.geofabrik.de/europe"
 
-# Country ISO -> Geofabrik Europe slug (covers current 6 + future European expansion)
+# Country ISO -> Geofabrik Europe slug
 GEOFABRIK_COUNTRY_SLUGS: dict[str, str] = {
     "AD": "andorra",
     "AL": "albania",
@@ -555,8 +618,8 @@ _OSM_VENDING_MATCH_RE = re.compile(
 )
 _OSM_VENDING_NAME_RE = re.compile(
     r"milch|melk|eier|kartoffel|hof|boerderij|regiomat|frische|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer|"
-    r"ferme|lait|fromage|latte|uova|fattoria|mlekomat|jajkomat|mlékomat|mliekomat|farmář|farmár|leche|queso|"
-    r"leite|queijo|gårdsbutik|gårdbutik|gårdsutsalg|mjölk|mælk|maito|tilamyynti|"
+    r"ferme|lait|fromage|latte|uova|fattoria|frantoio|mlekomat|jajkomat|mlékomat|mliekomat|farmář|farmár|leche|queso|"
+    r"leite|queijo|gårdsbutik|gårdbutik|gårdbod|gårdsutsalg|mjölk|mælk|maito|tilamyynti|tilamyymälä|tilapuoti|suoramyynti|"
     r"mljekomat|tejautomata|kmetija|молокомат|фермерськ|фермерск",
     re.I,
 )
@@ -722,7 +785,7 @@ def fetch_geofabrik_elements(slug: str) -> list[dict[str, Any]]:
             "n/place=farm",
         ]
         res_f = subprocess.run(cmd_filter, capture_output=True, text=True)
-        raw_pbf.unlink(missing_ok=True)  # Free disk space immediately
+        raw_pbf.unlink(missing_ok=True)
         if res_f.returncode != 0:
             raise RuntimeError(f"osmium tags-filter failed ({res_f.returncode}): {res_f.stderr.strip()}")
 
@@ -774,7 +837,6 @@ def assign_elements_to_regions(
             best = min(matched, key=lambda r: haversine_m(lat, lon, centers[r["id"]][0], centers[r["id"]][1]))
             by_region[best["id"]].append(el)
         elif allow_edge_fallback and regions:
-            # Capture coastal islands / tiny border slivers within 35 km of nearest country region bbox
             best_r = None
             best_d = 35_000.0
             for r in regions:
@@ -794,6 +856,11 @@ _VALID_HOST_RE = re.compile(
     r"^[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?)*\.[a-z]{2,}$",
     re.I,
 )
+
+
+def _is_strip_website_domain(host: str) -> bool:
+    h = host.lower().rstrip(".")
+    return any(h == dom or h.endswith("." + dom) for dom in STRIP_WEBSITE_DOMAINS)
 
 
 def clean_url(url: str | None) -> str | None:
@@ -819,6 +886,8 @@ def clean_url(url: str | None) -> str | None:
     host = (parsed.hostname or "").strip().lower().rstrip(".")
     if scheme not in ("http", "https") or not host:
         return None
+    if _is_strip_website_domain(host):
+        return None
     try:
         ascii_host = host.encode("idna").decode("ascii")
     except Exception:
@@ -833,6 +902,21 @@ def clean_url(url: str | None) -> str | None:
     return urllib.parse.urlunparse((scheme, netloc, parsed.path, parsed.params, parsed.query, parsed.fragment))
 
 
+def clean_phone(raw: str | None) -> str | None:
+    if not raw:
+        return None
+    parts = [p.strip() for p in re.split(r"[;|]", str(raw)) if p.strip()]
+    for part in parts:
+        s = re.sub(r"^tel:\s*", "", part, flags=re.I).strip()
+        s = re.sub(r"^\(\+(\d{1,3})\)", r"+\1", s)
+        s = re.sub(r"\(0\)", "", s)
+        s = re.sub(r"\s+", " ", s).strip()
+        digits = re.sub(r"\D", "", s)
+        if 7 <= len(digits) <= 15:
+            return s
+    return None
+
+
 def clean_photo_url(val: str | None) -> str | None:
     if not val:
         return None
@@ -840,6 +924,33 @@ def clean_photo_url(val: str | None) -> str | None:
     if re.match(r"^https://.+\.(jpg|jpeg|png|webp)(\?.*)?$", u, re.I):
         return u
     return None
+
+
+def normalize_osm_postcode(raw_pc: str) -> str:
+    pc = re.sub(r"\s+", " ", (raw_pc or "").strip().upper())
+    pc = re.sub(
+        r"^(?:DK|SE|NO|FI|DE|AT|CH|NL|BE|LU|FR|IT|ES|PT|PL|CZ|SK|HU|HR|SI|BA|RS|RO|BG|EE|LV|LT|D|A|B|F|I|L|N|S)-",
+        "",
+        pc,
+    )
+    return pc.strip()
+
+
+def normalize_osm_city(raw_city: str) -> str:
+    city = re.sub(r"\s+", " ", (raw_city or "").strip())
+    tokens = city.split()
+    if len(tokens) >= 2 and tokens[-1].isupper() and len(tokens[-1]) >= 4 and tokens[-1].isalpha():
+        city = " ".join(tokens[:-1])
+    return city.strip(" ,;-")
+
+
+def normalize_osm_hours(raw_oh: str) -> str:
+    oh = (raw_oh or "").strip()
+    if not oh:
+        return ""
+    if BY_APPOINTMENT_OSM_RE.match(oh):
+        return "by appointment"
+    return oh
 
 
 FORMER_OR_CLOSED_RE = re.compile(
@@ -868,12 +979,9 @@ def _is_past_end_date(raw_val: str, today: datetime | None = None) -> bool:
     day = int(m.group(3)) if m.group(3) else 31
     if not (1 <= month <= 12):
         return False
-    # Clamp day to valid end of month (e.g. Feb -> 28/29, Apr -> 30)
-    import calendar
     max_day = calendar.monthrange(year, month)[1]
     day = min(day, max_day)
     try:
-        from datetime import date as _date
         return _date(year, month, day) < ref
     except ValueError:
         return False
@@ -890,7 +998,6 @@ def has_disused_tag(tags: dict[str, str]) -> bool:
     if _is_past_end_date(tags.get("end_date", "")):
         return True
 
-    # Historical / former sites without active shop or vending tags
     is_active_retail = (
         tags.get("shop", "").lower() in ("farm", "honey")
         or tags.get("farm_shop", "").lower() == "yes"
@@ -899,7 +1006,6 @@ def has_disused_tag(tags: dict[str, str]) -> bool:
     if tags.get("historic", "").strip() and not is_active_retail:
         return True
 
-    # Detect closed/former places described in name or description (e.g. "ehem. Hansa-Brauerei")
     text_blob = " ".join([
         tags.get("name", ""),
         tags.get("description", ""),
@@ -954,12 +1060,12 @@ FARM_VENDING_CONTEXT_RE = re.compile(
     r"milch|melk|eier|oeuf|œuf|kartoffel|aardappel|hof|boerderij|ijsboerderij|regiomat|bauern|"
     r"fleisch|vlees|grill|honig|honing|miel|käse|kaas|fromage|spargel|erdbeer|apfel|gemüse|obst|"
     r"rohmilch|brood|boer|farm|ferme|fermier|alpe|alm|kuh|koe|hoeve|"
-    r"latte|lattematica|fattoria|azienda\s+agricola|caseificio|uova|formaggio|"
+    r"latte|lattematica|fattoria|azienda\s+agricola|caseificio|frantoio|uova|formaggio|"
     r"mlekomat|jajkomat|gospodarstw|pasiek|serowar|"
     r"mlékomat|mliekomat|farmář|farmár|včelař|včelár|sýr|syr|vejce|vajcia|"
     r"leche|granja|queso|huevos|leite|quinta|queijo|ovos|"
-    r"gårdsbutik|gårdbutik|gårdsutsalg|mjölk|mælk|maito|tilamyynti|maatila|"
-    r"mljekomat|mlekomat|tejautomata|opg\b|kmetija|piena\s+autom|piimaautomaat|молокомат|фермерськ|фермерск|пасік|пасек|сироварн|сыроварн",
+    r"gårdsbutik|gårdbutik|gårdbod|gårdsutsalg|mjölk|mælk|maito|tilamyynti|tilamyymälä|tilapuoti|suoramyynti|maatila|"
+    r"mljekomat|tejautomata|opg\b|kmetija|piena\s+autom|piimaautomaat|молокомат|фермерськ|фермерск|пасік|пасек|сироварн|сыроварн",
     re.I,
 )
 
@@ -977,6 +1083,34 @@ def is_office_not_retail(tags: dict[str, str]) -> bool:
     has_prod = bool(tags.get("produce", "").strip() or tags.get("product", "").strip())
     if office in NON_FARM_OFFICE_VALUES and not has_hours and not has_prod:
         return True
+    return False
+
+
+def is_non_direct_osm(tags: dict[str, str]) -> bool:
+    """Reject explicit wholesale-only, no-retail, private-access, or aggregator OSM objects."""
+    if tags.get("amenity", "").lower() == "vending_machine":
+        return False
+    has_direct_retail = (
+        tags.get("shop", "").lower() in ("farm", "honey")
+        or tags.get("farm_shop", "").lower() == "yes"
+        or tags.get("direct_sale", "").lower() in ("yes", "only")
+        or tags.get("retail", "").lower() in ("yes", "only")
+    )
+    if not has_direct_retail:
+        if tags.get("direct_sale", "").lower() == "no" or tags.get("retail", "").lower() == "no":
+            return True
+        if tags.get("wholesale", "").lower() in ("yes", "only"):
+            return True
+        if tags.get("access", "").lower() in ("private", "no"):
+            return True
+    if tags.get("farm_shop", "").lower() != "yes":
+        blob = " ".join([
+            tags.get("name", ""),
+            tags.get("description", ""),
+            tags.get("note", ""),
+        ])
+        if blob.strip() and NON_DIRECT_OSM_RE.search(blob):
+            return True
     return False
 
 
@@ -1005,8 +1139,6 @@ def is_valid_vending(tags: dict[str, str]) -> bool:
         if not re.search(r"hof|farm|boer|land|regiomat|metzg|fleisch|bauern|milch|eier|imker|bakker|brood|ferme", name_blob):
             return False
 
-    # Pure ice-cream / confectionery vending machines (e.g. chocolate shops / ice cream parlors)
-    # require explicit farm context; otherwise reject as non-farm vending.
     non_ice_good = any(
         _token_matches_good_vending(t) and t not in ("ice_cream", "food")
         for t in tokens
@@ -1019,8 +1151,7 @@ def is_valid_vending(tags: dict[str, str]) -> bool:
     return has_good or has_farm_name
 
 
-# Custom boundary-safe patterns for short/ambiguous product keywords (prevents schWEIN->wine, ErdBEERen->beer,
-# proBIERen->beer, FEIERtag->eggs, ElemENTE->poultry, ComPUTEr->poultry, InSEKT->wine, Kohlensäure->kohl, etc.)
+# Custom boundary-safe patterns for short/ambiguous product keywords
 _SAFE_KEYWORD_PATTERNS: dict[str, str] = {
     "eier": r"(?<![a-zäöüß])(?:hühner|huehner|freiland|bio-?|hof|wachtel|enten|gänse|gaense|frisch|land|bauern)?eier(?:n)?(?![a-zäöüß])",
     "boter": r"(?<![a-zäöüß])(?:boeren|room|kruiden|hoeve|bio-?)?boter(?![a-zäöüß])",
@@ -1052,9 +1183,9 @@ _SAFE_KEYWORD_PATTERNS: dict[str, str] = {
     "bier": r"(?<![a-zäöüß])(?:craft|land|hof|haus|bio-?|natur|fest|pils|weizen|hell|dunkel|bock|keller|zwickel|alt|kölsch|märzen|radler|spezial|brauhaus)?bier(?:e|en|es)?(?![a-zäöüß])",
     "beer": r"(?<![a-zäöüß])(?:craft\s+|local\s+|farm\s+)?beers?(?![a-zäöüß])",
     "saft": r"(?<![a-zäöüß])(?:apfel|birnen|kirsch|trauben|johannisbeer|holunder|orangen|frucht|direkt|natur|bio-?|hof|streuobst|gemüse|möhren|karotten|rhabarber|quitten)?s[aä]ft(?:e|en)?(?![a-zäöüß])",
+    "speck": r"(?<![a-zäöüß])(?:bauern|schinken|frühstücks|räucher|tiroler|kärntner|karree|bauch)?speck(?![a-zäöüß])",
 }
 
-# Short standalone words that must always be bounded on both sides
 _SAFE_KEYWORD_PATTERNS.update({
     "pomme": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pomme(?![a-zäöüßéèêëàâîïôùûçœ])(?!\s+de\s+terre)",
     "pommes": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pommes(?![a-zäöüßéèêëàâîïôùûçœ])(?!\s+de\s+terre)",
@@ -1084,10 +1215,12 @@ _STRICT_WORD_KEYWORDS = {
     "flour", "honey", "honing", "jam", "wine", "vin", "vins", "gin", "whisky", "whiskey",
     "spirits", "cider", "viez", "cidre", "juice", "sap", "herbs", "kruiden", "beurre",
     "dinde", "canard", "salade", "courge", "fraise", "fraises", "verger", "peket",
-    "med", "syr", "sýr", "sery", "pane", "vino", "vini", "wino", "víno", "piwo", "pivo",
+    "syr", "sýr", "sery", "pane", "vino", "vini", "wino", "víno", "piwo", "pivo",
     "uova", "jaja", "maso", "mäso", "karp", "kapr", "ryby", "mele", "pere", "soki", "zumo", "latte", "carne",
-    "ost", "mel", "voi", "æg", "ägg", "pão", "kød", "kött", "liha", "fisk", "kala", "bær", "bär", "øl", "öl", "olut", "mehu", "ovos", "sumo", "vilt", "korv",
-    "sajt", "alma", "eper", "méz", "mesi", "gem", "mere", "piim", "leib", "mahl", "sula", "või", "olas", "moos", "сало", "сир", "сыр", "мед", "мёд", "сік", "сок", "пиво", "хліб", "хлеб", "риба", "рыба", "олія", "млин",
+    "ost", "mel", "æg", "ägg", "pão", "kød", "kött", "liha", "fisk", "kala", "bær", "bär", "øl", "öl", "olut",
+    "mehu", "mehut", "ovos", "sumo", "vilt", "vildt", "korv", "ärtor", "ærter",
+    "sajt", "alma", "eper", "méz", "mesi", "gem", "mere", "piim", "leib", "mahl", "või", "olas", "moos",
+    "сало", "сир", "сыр", "мед", "мёд", "сік", "сок", "пиво", "хліб", "хлеб", "риба", "рыба", "олія", "млин",
 }
 
 SPECIFIC_MEAT_L2 = {"beef", "pork", "poultry", "game", "sausages", "bbq_meat"}
@@ -1142,7 +1275,7 @@ def _match_rules_on_blob(blob: str) -> tuple[list[str], list[str]]:
     return l1_set, strip_redundant_generic_products(l2_set)
 
 
-def extract_products_detailed(tags: dict[str, str]) -> dict[str, list[str]]:
+def extract_products_detailed(tags: dict[str, str], country: str = "") -> dict[str, list[str]]:
     structured_parts = [
         tags.get("produce", ""),
         tags.get("product", ""),
@@ -1162,8 +1295,24 @@ def extract_products_detailed(tags: dict[str, str]) -> dict[str, list[str]]:
         tags.get("note", ""),
     ]
 
-    conf_l1, conf_l2 = _match_rules_on_blob(" ".join(structured_parts))
-    inf_l1, inf_l2 = _match_rules_on_blob(" ".join(inferred_parts))
+    structured_blob = " ".join(structured_parts)
+    inferred_blob = " ".join(inferred_parts)
+
+    conf_l1, conf_l2 = _match_rules_on_blob(structured_blob)
+    inf_l1, inf_l2 = _match_rules_on_blob(inferred_blob)
+
+    # Country-safe Slavic "med" (honey) only in Slavic countries (avoids DA/SV/NO "med" = "with")
+    if (country or "").upper() in SLAVIC_HONEY_COUNTRIES:
+        if re.search(r"(?<!\w)med(?!\w)", structured_blob, re.I):
+            if "honey_pantry" not in conf_l1:
+                conf_l1.append("honey_pantry")
+            if "honey" not in conf_l2:
+                conf_l2.append("honey")
+        elif re.search(r"(?<!\w)med(?!\w)", inferred_blob, re.I):
+            if "honey_pantry" not in inf_l1:
+                inf_l1.append("honey_pantry")
+            if "honey" not in inf_l2:
+                inf_l2.append("honey")
 
     if tags.get("shop", "").lower() == "honey" or tags.get("craft", "").lower() == "beekeeper":
         if "honey_pantry" not in conf_l1:
@@ -1194,8 +1343,8 @@ def extract_products_detailed(tags: dict[str, str]) -> dict[str, list[str]]:
     }
 
 
-def extract_products(tags: dict[str, str]) -> tuple[list[str], list[str]]:
-    res = extract_products_detailed(tags)
+def extract_products(tags: dict[str, str], country: str = "") -> tuple[list[str], list[str]]:
+    res = extract_products_detailed(tags, country=country)
     return res["products_l1"], res["products_l2"]
 
 
@@ -1206,8 +1355,13 @@ def extract_payments(tags: dict[str, str]) -> list[str]:
         "payment:cards", "payment:debit_cards", "payment:credit_cards",
         "payment:girocard", "payment:maestro", "payment:visa", "payment:mastercard",
         "payment:contactless", "payment:ec_cards", "payment:v_pay",
+        "payment:bancontact", "payment:dankort", "payment:bancomat",
     )
-    mobile_keys = ("payment:apple_pay", "payment:google_pay", "payment:paypal", "payment:qr_code")
+    mobile_keys = (
+        "payment:apple_pay", "payment:google_pay", "payment:paypal", "payment:qr_code",
+        "payment:mobilepay", "payment:swish", "payment:vipps", "payment:twint",
+        "payment:payconiq", "payment:tikkie", "payment:bizum", "payment:mb_way",
+    )
 
     if any(tags.get(k, "").lower() in ("yes", "only") for k in cash_keys):
         pays.append("cash")
@@ -1226,7 +1380,13 @@ def extract_payments(tags: dict[str, str]) -> list[str]:
     if (
         tags.get("payment:honesty_box", "").lower() == "yes"
         or tags.get("honesty_box", "").lower() == "yes"
-        or any(w in blob for w in ("vertrauenskasse", "kasse des vertrauens", "honesty box", "geldkistje", "zelfbediening"))
+        or any(
+            w in blob
+            for w in (
+                "vertrauenskasse", "kasse des vertrauens", "honesty box",
+                "geldkistje", "zelfbediening", "selvbetjening", "självbetjäning",
+            )
+        )
     ):
         pays.append("honesty_box")
 
@@ -1308,7 +1468,9 @@ HOSPITALITY_NAME_RE = re.compile(
 )
 RETAIL_CUE_RE = re.compile(
     r"(hofladen|ab\s+hof|direktverkauf|flaschenverkauf|rampenverkauf|"
-    r"werksverkauf|getränkeverkauf|verkauf\s+ab|winkel|takeaway|to\s*go|bottle\s*shop)",
+    r"werksverkauf|getränkeverkauf|verkauf\s+ab|winkel|takeaway|to\s*go|bottle\s*shop|"
+    r"gårdbutik|gårdsbutik|gårdsbutikk|gårdbod|tilamyymälä|tilapuoti|"
+    r"vendita\s+diretta|spaccio|wine\s+shop|wine\s+store|caveau|boutique\s+à\s+la\s+ferme|cellar\s+door|farm\s+shop)",
     re.I,
 )
 TIME_START_RE = re.compile(r"(\d{1,2}):(\d{2})\s*-\s*\d{1,2}:\d{2}")
@@ -1337,7 +1499,6 @@ def is_uncertain_takeaway_venue(
     if "producer" not in categories or "farm_shop" in categories or is_vending:
         return False
 
-    # Explicit takeaway or retail shop tags clear the warning
     if tags.get("takeaway", "").strip().lower() in ("yes", "only"):
         return False
     if tags.get("direct_sale", "").strip().lower() in ("yes", "only"):
@@ -1428,6 +1589,15 @@ def normalize_osm_element(
             "quarantine_reason": "office_not_retail",
         }, "office_not_retail"
 
+    if is_non_direct_osm(tags):
+        return {
+            "id": point_id,
+            "name": tags.get("name") or point_id,
+            "region_id": region["id"],
+            "osm_url": osm_url,
+            "quarantine_reason": "non_direct_or_wholesale",
+        }, "non_direct_or_wholesale"
+
     if not is_valid_vending(tags):
         return {
             "id": point_id,
@@ -1459,8 +1629,8 @@ def normalize_osm_element(
     if craft in ("brewery", "winery", "distillery", "beekeeper", "cider", "oil_mill", "cheese", "dairy"):
         categories.append("producer")
 
-    oh_raw = tags.get("opening_hours", "").strip()
-    oh_self = (tags.get("opening_hours:self_service") or tags.get("opening_hours:vending") or "").strip()
+    oh_raw = normalize_osm_hours(tags.get("opening_hours", ""))
+    oh_self = normalize_osm_hours(tags.get("opening_hours:self_service") or tags.get("opening_hours:vending") or "")
 
     has_247_hours = bool(EXPLICIT_247_RE.search(oh_raw)) or bool(EXPLICIT_247_RE.search(oh_self))
     has_restricted_hours = bool(oh_raw) and not has_247_hours
@@ -1482,7 +1652,7 @@ def normalize_osm_element(
             categories.append("farm_shop")
 
     website = clean_url(tags.get("website") or tags.get("contact:website") or tags.get("url"))
-    phone = (tags.get("phone") or tags.get("contact:phone") or "").strip() or None
+    phone = clean_phone(tags.get("phone") or tags.get("contact:phone"))
     email = (tags.get("email") or tags.get("contact:email") or "").strip() or None
 
     takeaway_uncertain = is_uncertain_takeaway_venue(tags, categories, is_vending, oh_raw)
@@ -1507,7 +1677,7 @@ def normalize_osm_element(
                 "quarantine_reason": "producer_no_contacts_or_hours",
             }, "producer_no_contacts_or_hours"
 
-    prod_info = extract_products_detailed(tags)
+    prod_info = extract_products_detailed(tags, country=region["country"])
     products_l1 = prod_info["products_l1"]
     products_l2 = prod_info["products_l2"]
     confirmed_l2 = prod_info["confirmed_l2"]
@@ -1517,30 +1687,40 @@ def normalize_osm_element(
 
     street = (tags.get("addr:street") or tags.get("addr:place") or "").strip()
     housenumber = tags.get("addr:housenumber", "").strip()
-    postcode = tags.get("addr:postcode", "").strip()
-    city = (
+    postcode = normalize_osm_postcode(tags.get("addr:postcode", ""))
+    city = normalize_osm_city(
         tags.get("addr:city")
         or tags.get("addr:village")
         or tags.get("addr:town")
         or tags.get("addr:hamlet")
         or ""
-    ).strip()
+    )
 
-    street_part = " ".join(x for x in (street, housenumber) if x)
+    if street and housenumber and re.fullmatch(r"s\.?n\.?c\.?", housenumber, re.I):
+        street_part = f"{street}, snc"
+    else:
+        street_part = " ".join(x for x in (street, housenumber) if x)
     city_part = " ".join(x for x in (postcode, city) if x)
-    formatted_addr = ", ".join(x for x in (street_part, city_part) if x) or None
+
+    # Avoid emitting a bare postcode (e.g. "09088") as a formatted address so enricher can fill street+city cleanly
+    if street_part:
+        formatted_addr = ", ".join(x for x in (street_part, city_part) if x) or None
+    elif city:
+        formatted_addr = city_part or city
+    else:
+        formatted_addr = None
 
     name_and_desc = " ".join([
         tags.get("name", ""),
         tags.get("description", ""),
         tags.get("organic", ""),
         tags.get("label", ""),
-    ]).lower()
+    ])
 
     organic = (
         tags.get("organic", "").lower() in ("yes", "only")
         or tags.get("bio", "").lower() == "yes"
-        or any(k in name_and_desc for k in ("bioland", "demeter", "naturland", "biohof", "bio-hof", "biologisch", "biologico", "biologica", "agriculture biologique", "ekologiczny", "ekologiczne", "biofarma"))
+        or bool(OSM_ORGANIC_RE.search(name_and_desc))
     )
 
     seasonal_tag = tags.get("seasonal", "").strip().lower()
@@ -1554,6 +1734,7 @@ def normalize_osm_element(
         tags.get("self_service", "").lower() in ("yes", "only")
         or "honesty_box" in payments
         or amenity == "vending_machine"
+        or bool(re.search(r"gårdbod|selvbetjening|självbetjäning|itsepalvelu|vejbod", name_and_desc, re.I))
     )
 
     own_production = (
@@ -1577,7 +1758,7 @@ def normalize_osm_element(
 
     gmo_free = (
         tags.get("gmo_free", "").lower() in ("yes", "only")
-        or any(k in name_and_desc for k in ("ohne gentechnik", "gentechnikfrei", "non-gmo", "gmo-vrij"))
+        or any(k in name_and_desc.lower() for k in ("ohne gentechnik", "gentechnikfrei", "non-gmo", "gmo-vrij"))
     )
 
     amenities = {
@@ -1915,11 +2096,9 @@ def rebuild_global_outputs(
     unique_all = dedupe_points(all_merged_points)
     unique_all.sort(key=lambda p: (p.get("country", ""), p.get("region_id", ""), p.get("name", "")))
 
-    # Sharded-only architecture: remove legacy monolithic all_points.json so repo stays light at 40+ countries
     if ALL_POINTS_FILE.exists():
         ALL_POINTS_FILE.unlink(missing_ok=True)
 
-    # Write per-country shards (data/countries/<cc>.json) for scalable lazy-loading
     points_by_country: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for p in unique_all:
         cc = str(p.get("country") or "").upper()
@@ -1949,7 +2128,6 @@ def rebuild_global_outputs(
             compact=True,
         )
 
-        # Country bbox = union of its region bboxes and actual points
         s_vals = [b[0] for b in region_bboxes_by_country.get(cc, [])] + [float(p["lat"]) for p in c_pts]
         w_vals = [b[1] for b in region_bboxes_by_country.get(cc, [])] + [float(p["lon"]) for p in c_pts]
         n_vals = [b[2] for b in region_bboxes_by_country.get(cc, [])] + [float(p["lat"]) for p in c_pts]
@@ -2025,7 +2203,6 @@ def rebuild_global_outputs(
     return len(unique_all)
 
 
-
 def _process_region_elements(
     region: dict[str, Any],
     elements: list[dict[str, Any]],
@@ -2087,7 +2264,7 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.3")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.4")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")
@@ -2148,7 +2325,6 @@ def main() -> None:
     overpass_fallback_regions: list[dict[str, Any]] = []
 
     if use_geofabrik:
-        # Group selected regions by country so each country PBF is downloaded & filtered ONCE
         by_country: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for r in selected:
             by_country[r["country"]].append(r)
@@ -2156,7 +2332,6 @@ def main() -> None:
         enabled_count_by_country = Counter(r["country"] for r in all_regions if r["enabled"])
 
         for cc, country_regions in by_country.items():
-            # Use compact sub-extract if only 1 region (or all selected regions share the same sub-extract)
             sub_slugs = {GEOFABRIK_REGION_SLUGS.get(r["id"]) for r in country_regions}
             if len(sub_slugs) == 1 and None not in sub_slugs:
                 slug = next(iter(sub_slugs))
@@ -2201,7 +2376,6 @@ def main() -> None:
     else:
         overpass_fallback_regions = list(selected)
 
-    # Overpass path (either explicit --source overpass, or fallback if osmium/Geofabrik failed)
     if overpass_fallback_regions:
         queue = [(r, 1) for r in overpass_fallback_regions]
         did_round2_pause = False
