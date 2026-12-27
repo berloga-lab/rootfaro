@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.17 — Full Europe, Context-Aware Product Filtering & Preorder Schedules)
+RootFaro Bot-Enricher (v1.18 — Structured Preorder/Slaughter Schedules, Delivery, Clean Re-Enrichment & --url)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -15,9 +15,9 @@ RootFaro Bot-Enricher (v1.17 — Full Europe, Context-Aware Product Filtering & 
 - Multi-lingual opening hours (Schema.org JSON-LD + DE/NL/EN/FR/DK/SE/NO/FI/IT/ES/PL/CZ/SK/HU/HR/RU),
   including "by appointment" (Etter avtale / efter aftale / nach Vereinbarung), pick-your-own (SJÄLVPLOCK),
   seasonal closures, and protection against online-shop "24/7" & mall management office hours
-- Crawls up to 2 best same-domain subpages (hours/shop + contact/address) when data is missing
+- Crawls up to 3 best same-domain subpages (hours/schedule, shop/order/delivery, contact/products) when data is missing
 - High-throughput networking: shared SSLContext, gzip/deflate compression, smart subpage budget, 90d TTL for complete cards, dirty-only shard writes, and --max-minutes graceful deadline
-- CLI options: --limit, --workers, --timeout, --max-minutes, --country, --region, --force, --dry-run
+- CLI options: --limit, --workers, --timeout, --max-minutes, --country, --region, --url, --force, --dry-run
 """
 
 from __future__ import annotations
@@ -51,17 +51,17 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.17 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.18 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
-MAX_SUBPAGES = 2
+MAX_SUBPAGES = 3
 DEFAULT_TIMEOUT_SEC = 8
 SUBPAGE_TIMEOUT_SEC = 5
 SLOW_HOST_THRESHOLD_SEC = 5.0
 COMPLETE_OK_TTL_HOURS = 90 * 24  # 90 days for already-complete healthy cards
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
-EXTRACT_VERSION = 8  # Re-enriches ok entries with v1.17 recipe/press noise guards, delivery & preorder schedules
+EXTRACT_VERSION = 9  # Re-enriches ok entries with v1.18 structured preorder schedules, delivery, phone fix & clean tag replacement
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -452,13 +452,14 @@ RESOLD_THIRD_PARTY_CONTEXT_RE = re.compile(
 )
 THIRD_PARTY_SENSITIVE_L2 = {"beer", "craft_beer", "wine", "spirits"}
 
-# Recipe, baking pairing & newspaper/press quote noise cues (e.g. Walnuss-Manufaktur / Hof Wahlkamp)
+# Recipe, baking pairing, press quote & price-comparison noise cues (e.g. Walnuss-Manufaktur / Hof Wahlkamp)
 RECIPE_OR_PRESS_NOISE_RE = re.compile(
     r"(?:"
     r"rezept\w*|zutaten|zubereitung|backanleitung|backtipps?|backen\s+mit|"
     r"schmeckt\s+(?:besonders\s+)?(?:gut\s+)?zu|passt\s+(?:hervorragend\s+)?zu|"
     r"verbesser\w*\s+(?:den\s+)?geschmack\s+von|verfeiner\w*\s+[^.\n]{0,30}(?:brot|kuchen|gericht)|"
     r"zeitungsartikel|aus\s+der\s+zeitung|wn\s+ascheberg|leserbrief|pressemitteilung|"
+    r"preise\s+richten\s+sich\s+nach|orientier\w*\s+sich\s+an\s+den\s+preisen|örtlichen\s+metzger\w*|"
     r"recipe\w*|ingredients?|baking\s+tips?|pairs?\s+with|goes?\s+well\s+with|newspaper\s+article|"
     r"recept\w*|składniki|przepis\w*|wypieki|artykuł\s+prasowy|"
     r"recept\w*|ingredience|pečení|novinový\s+článek|"
@@ -487,7 +488,7 @@ PREORDER_SCHEDULE_RE = re.compile(
 
 LOCAL_DELIVERY_RE = re.compile(
     r"(?:"
-    r"wir\s+liefern\b|lieferservice\b|heimatlieferung\b|lieferung\s+nach\b|gegen\s+(?:einen\s+)?(?:kleinen\s+)?aufpreis\s+liefer\w*|"
+    r"wir\s+liefern\b|liefern\s+wir\b|lieferservice\b|heimatlieferung\b|lieferung\s+nach\b|gegen\s+(?:einen\s+)?(?:kleinen\s+|geringen\s+)?aufpreis[^.\n]{0,40}liefer\w*|"
     r"we\s+deliver\b|home\s+delivery\b|local\s+delivery\b|dostawa\s+do\b|rozwozimy\b|rozvážíme\b|rozvážame\b|"
     r"доставка\s+в\b|доставляем\s+в\b|доставка\s+у\b"
     r")",
@@ -1256,9 +1257,10 @@ def extract_self_service_hours(text: str) -> str | None:
 
 TEL_LINK_RE = re.compile(r'href\s*=\s*["\']tel:([^"\']+)["\']', re.I)
 LABELED_PHONE_RE = re.compile(
-    r"(?<![a-zäöüßåæø])(?:tel\.?(?:\s*(?:shop|ufficio|office|laden|butik|direkt))?|telefon|telefonnummer|telefoon|telefono|"
-    r"tlf\.?|puh\.?|puhelin|mobil|mobiltelefon|mobile|cell\.?|cellulare|handy|fon|phone|tél\.?|gsm)"
-    r"\s*[:.]?\s*"
+    r"(?<![a-zäöüßåæø])(?:tel\.?(?:\s*(?:shop|ufficio|office|laden|butik|direkt))?|telefonisch|per\s+telefon|telefon|telefonnummer|telefoon|telefono|"
+    r"tlf\.?|puh\.?|puhelin|mobil|mobiltelefon|mobile|cell\.?|cellulare|handy|fon|by\s+phone|phone|par\s+téléphone|tél\.?|gsm|"
+    r"telefonicznie|telefonicky|по\s+телефону|телефоном)"
+    r"\s*[:.(]?\s*"
     r"((?:\(\+\d{1,3}\)|\+?\d)[\d\s./\-()]{5,24}\d)",
     re.I,
 )
@@ -1431,7 +1433,10 @@ def _clean_phone_candidate(raw: str) -> str | None:
         return None
     if len(set(digits)) <= 2:
         return None
-    s = re.sub(r"\s+", " ", s).strip(" -/")
+    s = re.sub(r"\s*-\s*", "-", s)
+    s = re.sub(r"\s+", " ", s).strip(" -/()")
+    if s.count(")") > s.count("("):
+        s = s.rstrip(")")
     return s if len(s) >= 7 else None
 
 
@@ -1770,10 +1775,10 @@ HREF_LINK_RE = re.compile(r'<a\b[^>]*\bhref\s*=\s*["\']([^"\'#]+)["\'][^>]*>(.*?
 SUBPAGE_ASSET_EXT_RE = re.compile(r"\.(?:pdf|jpg|jpeg|png|webp|gif|svg|zip|mp4|mp3|doc|docx|xls|xlsx|ics)(?:\?|$)", re.I)
 
 SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
-    (100, "hours", re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires|åbningstider|öppettider|åpningstider|aukioloajat|orari|nyitvatart)", re.I)),
-    (90, "shop", re.compile(r"(hofladen|bauernladen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta)", re.I)),
+    (100, "hours", re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires|åbningstider|öppettider|åpningstider|aukioloajat|orari|nyitvatart|schlachttermin|verkaufstermin|termine)", re.I)),
+    (90, "shop", re.compile(r"(hofladen|bauernladen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta)", re.I)),
     (80, "contact", re.compile(r"(kontakt|contact|contatti|dove[\s\-_]*siamo|ota[\s\-_]*yhteyttä|yhteystiedot|hitta[\s\-_]*hit|find[\s\-_]*os|anfahrt|standort|adresse|adres|adresa|kapcsolat)", re.I)),
-    (55, "products", re.compile(r"(tuotteet|produits|prodotti|sortiment|produkte)", re.I)),
+    (60, "products", re.compile(r"(tuotteet|produits|prodotti|sortiment|produkte|preise|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|direktvermarktung)", re.I)),
     (40, "about", re.compile(r"(impressum|over[\s\-_]*ons|über[\s\-_]*uns|ueber[\s\-_]*uns|om[\s\-_]*os)", re.I)),
 ]
 
@@ -1967,6 +1972,9 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
     self_service_hours = extract_self_service_hours(text)
     is_24_7 = _has_physical_247_match(text) or (self_service_hours == "24/7")
     opening_hours = extract_hours_from_text(text, raw_html)
+    preorder_schedule = extract_preorder_schedule(text, raw_html)
+    delivery_areas, delivery_fee = extract_delivery_info(text)
+    order_methods = extract_order_methods(text)
     seasonal_note = extract_seasonal_note(text)
     seasonal_closed = bool(SEASON_CLOSED_RE.search(text))
     phone = extract_phone_from_text(text, raw_html)
@@ -1980,11 +1988,16 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         "products_l1": l1_found,
         "products_l2": l2_found,
         "payments": payments_found,
+        "site_payments_checked": True,
         "organic": organic,
         "gmo_free": gmo_free,
         "self_service": self_service,
         "pick_your_own": pick_your_own,
-        "preorder": preorder,
+        "preorder": preorder or bool(preorder_schedule),
+        "preorder_schedule": preorder_schedule,
+        "delivery_areas": delivery_areas,
+        "delivery_fee": delivery_fee,
+        "order_methods": order_methods,
         "tasting": tasting,
         "tours": tours,
         "workshops": workshops,
@@ -2036,6 +2049,35 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
         ):
             out["opening_hours"] = secondary["opening_hours"]
 
+    if secondary.get("preorder_schedule"):
+        cur_ps = dict(out.get("preorder_schedule") or {})
+        sec_ps = secondary["preorder_schedule"]
+        if isinstance(sec_ps, dict):
+            if not cur_ps:
+                cur_ps = dict(sec_ps)
+            else:
+                if sec_ps.get("type") == "slaughter_dates":
+                    cur_ps["type"] = "slaughter_dates"
+                for pk, pv in sec_ps.items():
+                    if pk != "type" and pv and not cur_ps.get(pk):
+                        cur_ps[pk] = pv
+            out["preorder_schedule"] = cur_ps
+            out["preorder"] = True
+
+    d_areas = list(out.get("delivery_areas") or [])
+    for area in secondary.get("delivery_areas") or []:
+        if area not in d_areas and len(d_areas) < 8:
+            d_areas.append(area)
+    out["delivery_areas"] = d_areas
+    out["delivery_fee"] = bool(out.get("delivery_fee") or secondary.get("delivery_fee"))
+
+    om_list = list(out.get("order_methods") or [])
+    for om in secondary.get("order_methods") or []:
+        if om not in om_list:
+            om_list.append(om)
+    out["order_methods"] = om_list
+    out["site_payments_checked"] = bool(out.get("site_payments_checked") or secondary.get("site_payments_checked"))
+
     if not out.get("self_service_hours") and secondary.get("self_service_hours"):
         out["self_service_hours"] = secondary["self_service_hours"]
     if not out.get("seasonal_note") and secondary.get("seasonal_note"):
@@ -2062,6 +2104,170 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
     if len(merged_addrs) > 1:
         out["addresses"] = merged_addrs[:6]
     return out
+
+
+_DE_NUM_WORDS = {
+    "ein": 1, "eine": 1, "einen": 1, "einem": 1, "einer": 1,
+    "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "fuenf": 5,
+    "sechs": 6, "sieben": 7, "acht": 8,
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+}
+
+_SLAUGHTER_CUE_RE = re.compile(
+    r"(?:schlachttermin\w*|geschlachtet|gechlachtet|schlachten\s+je|schlachtung\b|slaughter\s+date\w*|ubój|porážk\w*|убо[йя])",
+    re.I,
+)
+_MONTHLY_RANGE_RE = re.compile(
+    r"(?P<n1>\d+|ein|zwei|drei|vier|fünf|fuenf|one|two|three|four)\s*(?:bis|[-–—]|to)\s*"
+    r"(?P<n2>\d+|zwei|drei|vier|fünf|fuenf|sechs|two|three|four|five|six)\s*"
+    r"(?:mal|x|schwein\w*|tier\w*|rind\w*|pigs?|cattle)?\s*(?:pro|im|per|a)\s*(?:monat|month)",
+    re.I,
+)
+_MID_MONTH_RE = re.compile(r"(?:zur\s+mitte\s+des\s+monats|mitte\s+des\s+monats|mid[\-\s]?month)", re.I)
+_POULTRY_FREQ_RE = re.compile(
+    r"(?:hähnchen|hühner|geflügel|chicken|poultry|kurczak|drůbež)[^.\n]{0,80}?"
+    r"(?P<cnt>\d+|ein|zwei|drei|vier|once|twice)\s*(?:x|mal)?\s*(?:jährlich|im\s+jahr|pro\s+jahr|a\s+year|per\s+year|yearly)",
+    re.I,
+)
+_FRESH_AFTER_SALE_RE = re.compile(
+    r"(?:bis\s+zu\s+|up\s+to\s+)(?P<days>\d+|ein|eine|zwei|drei|vier|fünf|fuenf|sechs|sieben|one|two|three|four|five|six|seven)\s*"
+    r"(?:tag(?:e|en)?|days?)\s*(?:nach\s+(?:jeweiligem\s+)?(?:verkaufstermin|schlachttermin|abholtermin)|after\s+(?:the\s+)?(?:sale|collection|slaughter)\s+date)",
+    re.I,
+)
+_FROZEN_ALWAYS_RE = re.compile(
+    r"(?:tiefgefroren\w*[^.\n]{0,60}(?:immer|jederzeit|ständig|durchgehend)\s+verfügbar|"
+    r"(?:immer|jederzeit|ständig)\s+tiefgefroren\w*[^.\n]{0,30}verfügbar|"
+    r"deep[\-\s]?frozen[^.\n]{0,40}always\s+available|"
+    r"frozen\s+(?:meat|products?)\s+always\s+available)",
+    re.I,
+)
+_SCHEDULE_IMG_RE = re.compile(
+    r'<img\b[^>]+(?:alt|title|src)\s*=\s*["\'][^"\']*(?:termin|schlacht|verkauf|abhol|preis|kalender|schedule|calendar)[^"\']*["\']',
+    re.I,
+)
+_DELIVERY_AREAS_DE_RE = re.compile(
+    r"(?i:(?:liefern\s+wir|lieferung)(?:\s+(?:die\s+ware|ihre\s+bestellung|euch|ihnen|gerne|auch)){0,3}"
+    r"(?:\s+gegen\s+(?:einen\s+)?(?:geringen|kleinen|leichten|moderaten)?\s*aufpreis)?"
+    r"\s+(?:nach|in\s+den\s+raum|in))\s+"
+    r"(?P<areas>[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-]{2,32}(?:\s*(?:(?i:bzw\.?|und|oder)|,|/)\s*[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-]{2,32}){0,4})",
+    re.U,
+)
+_DELIVERY_AREAS_EN_RE = re.compile(
+    r"(?i:(?:we\s+deliver|local\s+delivery|home\s+delivery)(?:\s+(?:orders|goods|products))?(?:\s+for\s+a\s+small\s+fee)?\s+to)\s+"
+    rf"(?P<areas>[{_UC}][{_AL}\-]{{2,32}}(?:\s*(?:(?i:and|or)|,|/)\s*[{_UC}][{_AL}\-]{{2,32}}){{0,4}})",
+    re.U,
+)
+_DELIVERY_FEE_RE = re.compile(
+    r"(?:gegen\s+(?:einen\s+)?(?:geringen|kleinen|leichten|moderaten)?\s*aufpreis|liefergebühr|versandkosten|"
+    r"small\s+(?:delivery\s+)?fee|delivery\s+charge|surcharge|aufpreis)",
+    re.I,
+)
+_DELIVERY_AREA_STOP = {
+    "Absprache", "Vereinbarung", "Wunsch", "Bestellung", "Hause", "Haus", "Deutschland",
+    "Europa", "Umkreis", "Umgebung", "Region", "Aufpreis", "Anfrage", "Voraus", "Folge",
+}
+_ORDER_CTX_PHONE_RE = re.compile(
+    r"(?:bestell\w*[^.!\n]{0,120}(?:telefonisch|per\s+telefon|anrufen)|(?:telefonisch|per\s+telefon)\s*\(?\+?\d|"
+    r"order\w*[^.!\n]{0,80}(?:by\s+phone|phone)|zamów\w*[^.!\n]{0,60}telefoniczn|заказ\w*[^.!\n]{0,60}телефон)",
+    re.I,
+)
+_ORDER_CTX_FORM_RE = re.compile(
+    r"(?:kontaktformular|bestellformular|contact\s+form|order\s+form|formulaire\s+de\s+(?:contact|commande)|formularz\s+kontaktow|контактн\w*\s+форм)",
+    re.I,
+)
+_ORDER_CTX_EMAIL_RE = re.compile(
+    r"(?:bestell\w*[^.!\n]{0,100}(?:e[\-\s]?mail|mail)|order\w*[^.!\n]{0,80}(?:e[\-\s]?mail|email)|per\s+e[\-\s]?mail\s+bestell)",
+    re.I,
+)
+_ORDER_CTX_ONLINE_RE = re.compile(
+    r"(?:online\s+bestell\w*|bestel\s+online|click\s*&\s*collect|click\s+and\s+collect|réservez\s+votre\s+colis)",
+    re.I,
+)
+
+
+def _to_small_int(tok: str) -> int | None:
+    low = tok.strip().lower()
+    if low.isdigit():
+        return int(low)
+    if low == "once":
+        return 1
+    if low == "twice":
+        return 2
+    return _DE_NUM_WORDS.get(low)
+
+
+def extract_order_methods(text: str) -> list[str]:
+    methods: list[str] = []
+    if _ORDER_CTX_PHONE_RE.search(text):
+        methods.append("phone")
+    if _ORDER_CTX_FORM_RE.search(text):
+        methods.append("contact_form")
+    if _ORDER_CTX_EMAIL_RE.search(text):
+        methods.append("email")
+    if _ORDER_CTX_ONLINE_RE.search(text):
+        methods.append("online")
+    return methods
+
+
+def extract_delivery_info(text: str) -> tuple[list[str], bool]:
+    areas: list[str] = []
+    seen: set[str] = set()
+    for pat in (_DELIVERY_AREAS_DE_RE, _DELIVERY_AREAS_EN_RE):
+        for m in pat.finditer(text):
+            raw_chunk = m.group("areas").strip(" .,;:")
+            parts = re.split(r"\s*(?:bzw\.?|und|oder|and|or|,|/)\s*", raw_chunk, flags=re.I)
+            for part in parts:
+                clean = part.strip(" .,;:()").rstrip(".")
+                if not clean or len(clean) < 3 or clean in _DELIVERY_AREA_STOP:
+                    continue
+                if clean.lower() not in seen:
+                    seen.add(clean.lower())
+                    areas.append(clean)
+            if len(areas) >= 8:
+                break
+    has_fee = bool((areas or LOCAL_DELIVERY_RE.search(text)) and _DELIVERY_FEE_RE.search(text))
+    return areas[:8], has_fee
+
+
+def extract_preorder_schedule(text: str, raw_html: str = "") -> dict[str, Any] | None:
+    """Extract structured slaughter/pre-order schedule details without relying on hardcoded farm names."""
+    has_preorder_cue = bool(PREORDER_SCHEDULE_RE.search(text))
+    has_slaughter = bool(_SLAUGHTER_CUE_RE.search(text))
+    if not (has_preorder_cue or has_slaughter):
+        return None
+
+    sched: dict[str, Any] = {
+        "type": "slaughter_dates" if has_slaughter else "preorder_dates",
+    }
+
+    mm = _MONTHLY_RANGE_RE.search(text)
+    if mm:
+        n1 = _to_small_int(mm.group("n1"))
+        n2 = _to_small_int(mm.group("n2"))
+        if n1 and n2 and n1 <= n2 <= 20:
+            sched["freq_monthly"] = f"{n1}-{n2}"
+    if _MID_MONTH_RE.search(text):
+        sched["mid_month"] = True
+
+    pm = _POULTRY_FREQ_RE.search(text)
+    if pm:
+        cnt = _to_small_int(pm.group("cnt"))
+        if cnt and 1 <= cnt <= 12:
+            sched["poultry_per_year"] = cnt
+
+    fm = _FRESH_AFTER_SALE_RE.search(text)
+    if fm:
+        days = _to_small_int(fm.group("days"))
+        if days and 1 <= days <= 14:
+            sched["fresh_after_days"] = days
+
+    if _FROZEN_ALWAYS_RE.search(text):
+        sched["frozen_available"] = True
+
+    if raw_html and _SCHEDULE_IMG_RE.search(raw_html):
+        sched["schedule_on_site_image"] = True
+
+    return sched
 
 
 def _looks_like_html_bytes(raw_bytes: bytes) -> bool:
@@ -2242,7 +2448,12 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
 
             # Smart subpage budget: skip subpages on slow hosts; use 2nd subpage only if hours or address are still missing
             subpages_used: list[str] = []
-            need_subpage = not extracted.get("opening_hours") or not extracted.get("address") or not extracted.get("phone")
+            need_subpage = (
+                not extracted.get("opening_hours")
+                or not extracted.get("address")
+                or not extracted.get("phone")
+                or (extracted.get("preorder") and not extracted.get("preorder_schedule"))
+            )
             if need_subpage and main_elapsed <= SLOW_HOST_THRESHOLD_SEC:
                 sub_urls = find_contact_subpage_urls(final_url, raw_html, max_urls=MAX_SUBPAGES)
                 sub_timeout = min(timeout_sec, SUBPAGE_TIMEOUT_SEC)
@@ -2419,62 +2630,139 @@ def _is_bare_postcode_or_city(addr: dict[str, Any]) -> bool:
     return False
 
 
-def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[bool, int]:
+def apply_enrichment_to_point(
+    p: dict[str, Any],
+    ext: dict[str, Any],
+    replace_site_data: bool = True,
+) -> tuple[bool, int]:
     """
-    Merge website-extracted data into a point while preserving provenance
-    (`products_from_site`, `products_l1_from_site`, `payments_from_site`, `hours.from_site`)
-    and preventing false 24/7 flags on daytime farm shops/producers.
+    Merge website-extracted data into a point while preserving OSM provenance.
+    When `replace_site_data=True`, stale site-derived tags (`products_from_site`,
+    `products_l1_from_site`, `payments_from_site`, `hours.from_site`, `preorder_schedule`,
+    `delivery_areas`, `order_methods`) are cleanly replaced with the latest extraction so
+    removed junk tags never linger across enricher upgrades.
     Returns (changed, newly_added_site_products_count).
     """
     changed = False
     newly_added = 0
 
-    # 1. Products: keep confirmed OSM tags untouched, track website findings separately
-    p_l1 = list(p.get("products_l1") or [])
-    p_l1_from_site = list(p.get("products_l1_from_site") or [])
-    p_l2 = list(p.get("products_l2") or [])
-    confirmed_set = set(p.get("products_confirmed") or [])
-    from_site = list(p.get("products_from_site") or [])
+    # 1. Products: keep OSM-confirmed/inferred tags untouched, replace stale website findings cleanly
+    old_l1 = list(p.get("products_l1") or [])
+    old_l1_from_site = list(p.get("products_l1_from_site") or [])
+    old_l2 = list(p.get("products_l2") or [])
+    old_from_site = list(p.get("products_from_site") or [])
 
-    for k in ext.get("products_l1") or []:
-        if k not in p_l1:
-            p_l1.append(k)
-            if k not in p_l1_from_site:
-                p_l1_from_site.append(k)
-            changed = True
+    confirmed_list = list(p.get("products_confirmed") or [])
+    inferred_list = list(p.get("products_inferred") or [])
+    confirmed_set = set(confirmed_list)
+    inferred_set = set(inferred_list)
+    has_split_osm = ("products_confirmed" in p) or ("products_inferred" in p)
 
-    for k in ext.get("products_l2") or []:
-        if k not in confirmed_set and k not in from_site:
-            from_site.append(k)
-            changed = True
-        if k not in p_l2:
-            p_l2.append(k)
-            newly_added += 1
-            changed = True
+    ext_l1 = list(ext.get("products_l1") or [])
+    ext_l2 = list(ext.get("products_l2") or [])
 
-    p_l2 = strip_redundant_generic_products(p_l2)
-    p_l2_set = set(p_l2)
-    from_site = [k for k in from_site if k in p_l2_set]
+    if replace_site_data:
+        old_l1_site_set = set(old_l1_from_site)
+        base_l1 = [k for k in old_l1 if k not in old_l1_site_set]
+        new_l1 = list(base_l1)
+        new_l1_from_site: list[str] = []
+        for k in ext_l1:
+            if k not in new_l1:
+                new_l1.append(k)
+                new_l1_from_site.append(k)
 
-    p["products_l1"] = p_l1
-    if p_l1_from_site:
-        p["products_l1_from_site"] = p_l1_from_site
-    p["products_l2"] = p_l2
-    if from_site:
-        p["products_from_site"] = from_site
+        if has_split_osm:
+            base_l2: list[str] = []
+            for k in confirmed_list + inferred_list:
+                if k not in base_l2:
+                    base_l2.append(k)
+        else:
+            old_site_set = set(old_from_site)
+            base_l2 = [k for k in old_l2 if k not in old_site_set]
 
-    # 2. Payments (track site-derived payment methods separately as well)
-    p_pays = list(p.get("payments") or [])
-    pays_from_site = list(p.get("payments_from_site") or [])
-    for pk in ext.get("payments") or []:
-        if pk not in p_pays:
-            p_pays.append(pk)
-            if pk not in pays_from_site:
-                pays_from_site.append(pk)
-            changed = True
-    p["payments"] = p_pays
-    if pays_from_site:
-        p["payments_from_site"] = pays_from_site
+        new_l2 = list(base_l2)
+        new_from_site: list[str] = []
+        for k in ext_l2:
+            if k not in confirmed_set and k not in new_from_site:
+                if (not has_split_osm) or (k not in inferred_set):
+                    new_from_site.append(k)
+            if k not in new_l2:
+                new_l2.append(k)
+                if k not in old_l2:
+                    newly_added += 1
+    else:
+        new_l1 = list(old_l1)
+        new_l1_from_site = list(old_l1_from_site)
+        for k in ext_l1:
+            if k not in new_l1:
+                new_l1.append(k)
+                if k not in new_l1_from_site:
+                    new_l1_from_site.append(k)
+        new_l2 = list(old_l2)
+        new_from_site = list(old_from_site)
+        for k in ext_l2:
+            if k not in confirmed_set and k not in new_from_site:
+                new_from_site.append(k)
+            if k not in new_l2:
+                new_l2.append(k)
+                newly_added += 1
+
+    new_l2 = strip_redundant_generic_products(new_l2)
+    new_l2_set = set(new_l2)
+    new_from_site = [k for k in new_from_site if k in new_l2_set]
+
+    if new_l1 != old_l1:
+        p["products_l1"] = new_l1
+        changed = True
+    if new_l1_from_site != old_l1_from_site:
+        if new_l1_from_site:
+            p["products_l1_from_site"] = new_l1_from_site
+        else:
+            p.pop("products_l1_from_site", None)
+        changed = True
+    if new_l2 != old_l2:
+        p["products_l2"] = new_l2
+        changed = True
+    if new_from_site != old_from_site:
+        if new_from_site:
+            p["products_from_site"] = new_from_site
+        else:
+            p.pop("products_from_site", None)
+        changed = True
+
+    # 2. Payments: keep OSM tags untouched, cleanly replace stale site-derived payment methods
+    old_pays = list(p.get("payments") or [])
+    old_pays_site = list(p.get("payments_from_site") or [])
+    ext_pays = list(ext.get("payments") or [])
+    if replace_site_data:
+        old_pays_site_set = set(old_pays_site)
+        new_pays = [pk for pk in old_pays if pk not in old_pays_site_set]
+        new_pays_site: list[str] = []
+        for pk in ext_pays:
+            if pk not in new_pays:
+                new_pays.append(pk)
+                new_pays_site.append(pk)
+    else:
+        new_pays = list(old_pays)
+        new_pays_site = list(old_pays_site)
+        for pk in ext_pays:
+            if pk not in new_pays:
+                new_pays.append(pk)
+                if pk not in new_pays_site:
+                    new_pays_site.append(pk)
+
+    if new_pays != old_pays:
+        p["payments"] = new_pays
+        changed = True
+    if new_pays_site != old_pays_site:
+        if new_pays_site:
+            p["payments_from_site"] = new_pays_site
+        else:
+            p.pop("payments_from_site", None)
+        changed = True
+    if ext.get("site_payments_checked") and not p.get("site_payments_checked"):
+        p["site_payments_checked"] = True
+        changed = True
 
     # 3. Organic, self-service, PYO, seasonal flags
     if ext.get("organic") and not p.get("organic"):
@@ -2575,6 +2863,50 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
                 hours["from_site"] = site_hours
                 p["hours"] = hours
                 changed = True
+    elif replace_site_data and isinstance(p.get("hours"), dict) and p["hours"].get("from_site"):
+        hours = dict(p["hours"])
+        hours.pop("from_site", None)
+        p["hours"] = hours
+        changed = True
+
+    ps = ext.get("preorder_schedule")
+    if isinstance(ps, dict) and ps:
+        if p.get("preorder_schedule") != ps:
+            p["preorder_schedule"] = ps
+            changed = True
+        if not p.get("preorder"):
+            p["preorder"] = True
+            changed = True
+    elif replace_site_data and "preorder_schedule" in p:
+        p.pop("preorder_schedule", None)
+        changed = True
+
+    d_areas = list(ext.get("delivery_areas") or [])
+    if d_areas:
+        if p.get("delivery_areas") != d_areas:
+            p["delivery_areas"] = d_areas
+            changed = True
+    elif replace_site_data and "delivery_areas" in p:
+        p.pop("delivery_areas", None)
+        changed = True
+
+    d_fee = bool(ext.get("delivery_fee"))
+    if d_fee:
+        if not p.get("delivery_fee"):
+            p["delivery_fee"] = True
+            changed = True
+    elif replace_site_data and "delivery_fee" in p:
+        p.pop("delivery_fee", None)
+        changed = True
+
+    o_methods = list(ext.get("order_methods") or [])
+    if o_methods:
+        if p.get("order_methods") != o_methods:
+            p["order_methods"] = o_methods
+            changed = True
+    elif replace_site_data and "order_methods" in p:
+        p.pop("order_methods", None)
+        changed = True
 
     seasonal_note = ext.get("seasonal_note")
     if seasonal_note:
@@ -2665,6 +2997,7 @@ def recompute_data_quality(p: dict[str, Any]) -> bool:
         or hours_obj.get("shop")
         or hours_obj.get("self_service")
         or hours_obj.get("from_site")
+        or p.get("preorder_schedule")
     )
     has_contact = bool(contacts_obj.get("website") or contacts_obj.get("phone"))
     has_confirmed_products = bool(p.get("products_confirmed") or p.get("products_from_site"))
@@ -2760,6 +3093,7 @@ def _point_missing_priority(p: dict[str, Any]) -> tuple[int, bool]:
         or hours_obj.get("shop")
         or hours_obj.get("self_service")
         or hours_obj.get("from_site")
+        or p.get("preorder_schedule")
     )
     has_address = bool(addr_obj.get("formatted")) and not _is_bare_postcode_or_city(addr_obj)
     has_payments = bool(p.get("payments"))
@@ -2781,13 +3115,14 @@ def _point_missing_priority(p: dict[str, Any]) -> tuple[int, bool]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.16")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.18")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
     parser.add_argument("--max-minutes", type=float, default=0.0, help="Мягкий лимит времени работы в минутах (0 = без лимита)")
     parser.add_argument("--country", default="", help="Фильтр по ISO-коду страны (например, DE)")
     parser.add_argument("--region", default="", help="Фильтр по region_id")
+    parser.add_argument("--url", default="", help="Точечная проверка одного URL или домена (например, hof-wahlkamp.de)")
     parser.add_argument("--force", action="store_true", help="Игнорировать TTL кэша для выбранных сайтов")
     parser.add_argument("--dry-run", action="store_true", help="Проверить сайты без записи файлов на диск")
     args = parser.parse_args()
@@ -2830,8 +3165,11 @@ def main() -> None:
         if c.strip()
     }
     filter_region = args.region.strip()
+    filter_url = re.sub(r"^https?://", "", (args.url or "").strip().lower()).removeprefix("www.").rstrip("/")
+    effective_force = bool(args.force or filter_url)
     active_urls: set[str] = set()
     url_candidates: dict[str, dict[str, Any]] = {}
+    url_target_before: dict[str, dict[str, Any]] = {}
 
     for p in points:
         normalize_point_hygiene(p)
@@ -2840,10 +3178,30 @@ def main() -> None:
             active_urls.add(url)
         if not url or should_skip_url(url):
             continue
-        if filter_countries and str(p.get("country") or "").upper() not in filter_countries:
-            continue
-        if filter_region and str(p.get("region_id") or "") != filter_region:
-            continue
+        if filter_url:
+            norm_u = re.sub(r"^https?://", "", url.lower()).removeprefix("www.").rstrip("/")
+            if filter_url not in norm_u:
+                continue
+            url_target_before[str(p.get("id") or url)] = {
+                "name": p.get("name"),
+                "url": url,
+                "products_confirmed": list(p.get("products_confirmed") or []),
+                "products_inferred": list(p.get("products_inferred") or []),
+                "products_from_site": list(p.get("products_from_site") or []),
+                "products_l2": list(p.get("products_l2") or []),
+                "payments": list(p.get("payments") or []),
+                "hours": dict(p.get("hours") or {}),
+                "phone": (p.get("contacts") or {}).get("phone"),
+                "address": (p.get("address") or {}).get("formatted"),
+                "preorder_schedule": p.get("preorder_schedule"),
+                "delivery_areas": list(p.get("delivery_areas") or []),
+                "order_methods": list(p.get("order_methods") or []),
+            }
+        else:
+            if filter_countries and str(p.get("country") or "").upper() not in filter_countries:
+                continue
+            if filter_region and str(p.get("region_id") or "") != filter_region:
+                continue
 
         miss_prio, pt_complete = _point_missing_priority(p)
         if str(p.get("source") or "").startswith("manual"):
@@ -2869,7 +3227,7 @@ def main() -> None:
 
     for url, info in url_candidates.items():
         in_cache = url in cache
-        if not args.force and in_cache and is_cache_fresh(cache[url], now=ref_now, is_complete=info["complete"]):
+        if not effective_force and in_cache and is_cache_fresh(cache[url], now=ref_now, is_complete=info["complete"]):
             if info["complete"] and cache[url].get("status") == "ok":
                 skipped_complete_fresh += 1
             continue
@@ -2898,7 +3256,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.16: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.18: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -3063,7 +3421,7 @@ def main() -> None:
         if st == "social_redirect" or _is_legacy_social_redirect(c):
             ext = c.get("extracted") or {}
             if ext:
-                changed, added_cnt = apply_enrichment_to_point(p, ext)
+                changed, added_cnt = apply_enrichment_to_point(p, ext, replace_site_data=False)
                 newly_added_products += added_cnt
                 if changed:
                     enriched_points_count += 1
@@ -3113,7 +3471,7 @@ def main() -> None:
             pending_recheck_points += 1
             ext = c.get("extracted") or {}
             if ext:
-                changed, added_cnt = apply_enrichment_to_point(p, ext)
+                changed, added_cnt = apply_enrichment_to_point(p, ext, replace_site_data=False)
                 newly_added_products += added_cnt
                 if changed:
                     enriched_points_count += 1
@@ -3124,7 +3482,7 @@ def main() -> None:
         if st == "error":
             ext = c.get("extracted") or {}
             if ext:
-                changed, added_cnt = apply_enrichment_to_point(p, ext)
+                changed, added_cnt = apply_enrichment_to_point(p, ext, replace_site_data=False)
                 newly_added_products += added_cnt
                 if changed:
                     enriched_points_count += 1
@@ -3133,10 +3491,29 @@ def main() -> None:
 
         if st == "ok":
             ext = c.get("extracted") or {}
-            changed, added_cnt = apply_enrichment_to_point(p, ext)
+            changed, added_cnt = apply_enrichment_to_point(p, ext, replace_site_data=True)
             newly_added_products += added_cnt
             if changed:
                 enriched_points_count += 1
+            if filter_url and url in url_candidates:
+                pid_key = str(p.get("id") or url)
+                print(f"\n--- DIAGNOSTIC [--url {filter_url}] {p.get('name')} ({pid_key}) ---", flush=True)
+                print(f"  URL: {url} | HTTP={c.get('http_code')} | subpages={c.get('subpages') or ([c['subpage']] if c.get('subpage') else [])}", flush=True)
+                if pid_key in url_target_before:
+                    b = url_target_before[pid_key]
+                    print(f"  BEFORE products_l2={b['products_l2']} (from_site={b['products_from_site']})", flush=True)
+                    print(f"  BEFORE phone={b['phone']} | addr={b['address']} | payments={b['payments']}", flush=True)
+                print(f"  AFTER  products_confirmed={p.get('products_confirmed')}", flush=True)
+                print(f"  AFTER  products_inferred={p.get('products_inferred')}", flush=True)
+                print(f"  AFTER  products_from_site={p.get('products_from_site')}", flush=True)
+                print(f"  AFTER  products_l2={p.get('products_l2')}", flush=True)
+                print(f"  AFTER  hours={p.get('hours')}", flush=True)
+                print(f"  AFTER  preorder_schedule={p.get('preorder_schedule')}", flush=True)
+                print(f"  AFTER  delivery_areas={p.get('delivery_areas')} | delivery_fee={p.get('delivery_fee')}", flush=True)
+                print(f"  AFTER  order_methods={p.get('order_methods')}", flush=True)
+                print(f"  AFTER  payments={p.get('payments')} | site_payments_checked={p.get('site_payments_checked')}", flush=True)
+                print(f"  AFTER  phone={(p.get('contacts') or {}).get('phone')} | addr={(p.get('address') or {}).get('formatted')}", flush=True)
+                print(f"  AFTER  data_quality={p.get('data_quality')}", flush=True)
         kept_points.append(p)
 
     if args.dry_run:
@@ -3172,6 +3549,17 @@ def main() -> None:
                 compact=True,
             )
             written_shards += 1
+
+    if filter_url:
+        total_elapsed = time.monotonic() - run_started
+        if not url_candidates:
+            print(f"[!] По фильтру --url '{filter_url}' ни одной карточки с таким сайтом не найдено.", flush=True)
+        print(
+            f"Точечная проверка --url завершена за {total_elapsed:.1f}с! "
+            f"Обновлено шардов стран: {written_shards}/{len(by_country)}.",
+            flush=True,
+        )
+        return
 
     report_data = {
         "updated_at": utc_now_iso(),
