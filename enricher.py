@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.19 — Pan-European Hours/Addresses/Subpages, Soft-404, Agrochem/Hotel-SPA/Mass-Alcohol Filtering & Clean Amenities)
+RootFaro Bot-Enricher (v1.20 — Stronger Soft-404, Multiline Archive/Pairing Hygiene, Glovo/Sauna/Off-topic Filtering, Winery Shop Detection & Dead-Site Tag Cleanup)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -58,7 +58,7 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.19 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.20 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 MAX_SUBPAGES = 3
@@ -68,7 +68,7 @@ SLOW_HOST_THRESHOLD_SEC = 5.0
 COMPLETE_OK_TTL_HOURS = 90 * 24  # 90 days for already-complete healthy cards
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
-EXTRACT_VERSION = 10  # Re-enriches ok entries with v1.19 pan-European hours/addresses/subpages, soft-404, non-direct filters & clean amenities
+EXTRACT_VERSION = 11  # Re-enriches ok entries with v1.20 soft-404, archive/pairing hygiene, Glovo/sauna/off-topic filters & winery shop detection
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -144,6 +144,7 @@ SKIP_DOMAINS = (
 
 # Domain brokers, parking services, and generic TLD profile directories (not real farm websites)
 PARKED_DOMAINS = (
+    "business.site",
     "profiles.eco", "go.eco", "sedo.com", "sedoparking.com", "dan.com",
     "afternic.com", "hugedomains.com", "bodis.com", "parkingcrew.net",
     "domainmarket.com", "sav.com", "undeveloped.com", "above.com",
@@ -369,22 +370,79 @@ AGROCHEM_STRONG_RE = re.compile(
 # Non-direct sales: 5) Pure Hotel / SPA / Resort / Entertainment complex without on-site farm shop (e.g. Publo)
 HOTEL_SPA_COMPLEX_RE = re.compile(
     r"(?:"
-    r"готельно[\s\-]+розважальн\w*|готель\s+та\s+(?:spa|спа)|отельно[\s\-]+развлекательн\w*|отель\s+и\s+(?:spa|спа)|"
+    r"готельно[\s\-]+розважальн\w*|готельно[\s\-]+ресторанн\w*|готель\s+та\s+(?:spa|спа)|отельно[\s\-]+развлекательн\w*|отель\s+и\s+(?:spa|спа)|"
     r"spa[\s\-]+(?:hotel|центр|center|resort|комплекс)|спа[\s\-]+(?:отель|готель|центр|комплекс)|"
     r"hotel\s*(?:&|and|und|en|et|e|i|și|si|ta)\s*(?:spa|wellness|resort)|"
     r"wellness[\s\-]?hotel|resort\s*(?:&|and)\s*spa|complex\s+hotelier|hotel\s+cu\s+spa|"
-    r"kylpylähotelli|gyógyszálló|termál\s+hotel|база\s+(?:відпочинку|отдыха)|відпочинковий\s+комплекс"
+    r"kylpylähotelli|gyógyszálló|termál\s+hotel|база\s+(?:відпочинку|отдыха)|відпочинковий\s+комплекс|"
+    r"заміськ\w*\s+комплекс|загородн\w*\s+комплекс|лазн[яі]\s+(?:та|і|и)\s+чан\w*|бан[яи]\s+(?:и|та|і)\s+(?:саун\w*|чан\w*|домик\w*|котедж\w*)|"
+    r"оренда\s+(?:будиночків|котеджів)|аренда\s+(?:домиков|коттеджей)|будиночк\w*\s+для\s+відпочинку|домик\w*\s+для\s+отдыха"
     r")",
     re.I,
 )
 
 ROOM_BOOKING_RE = re.compile(
     r"(?:"
-    r"бронювання\s+номерів|забронировать\s+номер|номери\s+та\s+ціни|номера\s+и\s+цены|"
+    r"бронювання\s+(?:номерів|будиночків|котеджів|бані|лазні|сауни)|забронировать\s+(?:номер|домик|коттедж|баню|сауну)|"
+    r"номери\s+та\s+ціни|номера\s+и\s+цены|оренда\s+(?:будиночк\w*|котедж\w*|сауни|бані|лазні)|аренда\s+(?:домик\w*|коттедж\w*|сауны|бани)|"
     r"book\s+a\s+room|rooms?\s*(?:&|and)\s*rates|zimmer\s+buchen|kamer\s+boeken|"
     r"réserver\s+une\s+chambre|prenota\s+una\s+camera|rezervare\s+camere|"
     r"rezerwacja\s+pokoi|rezervace\s+pokoje|szobafoglalás|rezervacija\s+soba"
     r")",
+    re.I,
+)
+
+BATHHOUSE_LEISURE_CUE_RE = re.compile(
+    r"(?<![^\W\d_])(?:баня|банька|лазня|сауна|sauna|чан(?:и|ы)?|котедж\w*|коттедж\w*|будиночк\w*|домик\w*|басейн|бассейн|альтанк\w*|беседк\w*)(?![^\W\d_])",
+    re.I,
+)
+
+AGGREGATOR_DELIVERY_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"glovo|bolt\s+food|uber\s+eats|wolt|lieferando|just\s+eat|deliveroo|zakaz\.ua|"
+    r"завантажуй(?:те)?\s+(?:наш\s+)?додаток|скачай(?:те)?\s+(?:наше\s+)?приложение|"
+    r"замовляй(?:те)?\s+(?:у|в)\s+(?:glovo|додатку|застосунку)|заказывай(?:те)?\s+в\s+(?:glovo|приложении)|"
+    r"мобільн\w*\s+(?:додаток|застосунок)|мобильн\w*\s+приложение"
+    r")(?![^\W\d_])",
+    re.I,
+)
+
+RETAIL_CHAIN_RE = re.compile(
+    r"(?:"
+    r"мережа\s+(?:магазинів|крамниць|пивних|маркетів|фірмових)|сеть\s+(?:магазинов|пивных|маркетов|фирменных)|"
+    r"фірмова\s+мережа|фирменная\s+сеть|наші\s+магазини|наши\s+магазины|карта\s+магазинів|карта\s+магазинов|"
+    r"франшиза|franchise|filialnetz|unsere\s+filialen"
+    r")",
+    re.I,
+)
+
+# Off-topic industry / hijacked-domain profile mismatch (e.g. billiards factory, auto parts, real estate) with zero food/drink cues
+OFFTOPIC_INDUSTRY_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"бильярдн\w*\s+издел\w*|бильярдн\w*\s+стол\w*|більярдн\w*\s+вироб\w*|billiard\s+tables?|mese\s+de\s+biliard|"
+    r"автозапчаст\w*|шиномонтаж|недвижимост\w*|нерухоміст\w*|микрозайм\w*|мікрокредит\w*|криптовалют\w*"
+    r")(?![^\W\d_])",
+    re.I,
+)
+
+FOOD_OR_DRINK_PROFILE_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"вино|винороб\w*|винодель\w*|бровар\w*|пиво|дивин|дівін|divin|vinars|cognac|коньяк|лик[её]р|лікер|lichior|distilat\w*|"
+    r"м[её]д|пасік\w*|пасек\w*|сир|сыр|молок\w*|яйц\w*|м'?яс\w*|овоч\w*|овощ\w*|фрукт\w*|ферм\w*|"
+    r"farm|hof|boerderij|ferme|cantina|winery|brewery|distillery|honey|cheese|milk|eggs|wine|beer|spirits|cider|juice|"
+    r"vinărie|cramă|bere|miere|brânz[ăa]|lapte|ouă|legume|fructe"
+    r")(?![^\W\d_])",
+    re.I,
+)
+
+# Direct bottle/product shop or shopping cart cues on winery/producer sites (used to soften takeaway warning)
+SITE_SHOP_OR_CART_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"корзина|кошик|coș(?:\s+de\s+cumpărături)?|warenkorb|winkelwagen|panier|carrello|shopping\s+cart|"
+    r"wine\s+shop|wine\s+store|e[\-\s]?shop|online[\-\s]?shop|webshop|"
+    r"інтернет[\-\s]?магазин|интернет[\-\s]?магазин|онлайн[\-\s]?магазин|magazin\s+online|"
+    r"купить\s+вино|купити\s+вино|cumpără\s+vin|купити\s+онлайн|купить\s+онлайн"
+    r")(?![^\W\d_])",
     re.I,
 )
 
@@ -612,7 +670,22 @@ RECIPE_OR_PRESS_NOISE_RE = re.compile(
     r"recipe\w*|ingredients?|baking\s+tips?|pairs?\s+with|goes?\s+well\s+with|great\s+with\s+cheese|newspaper\s+article|"
     r"recept\w*|składniki|przepis\w*|wypieki|artykuł\s+prasowy|"
     r"ingredience|pečení|novinový\s+článek|rețet[ăe]|ingrediente|"
-    r"рецепт\w*|ингредиент\w*|інгредієнт\w*|газет\w*\s+стат\w*|заголовок\s+стать\w*|рецепт\w*\s+випічк\w*"
+    r"рецепт\w*|ингредиент\w*|інгредієнт\w*|газет\w*\s+стат\w*|заголовок\s+стать\w*|рецепт\w*\s+випічк\w*|"
+    r"гастроном\w*|пода(?:є|е|ё)т(?:ь)?ся\s+(?:з|с|к|до)|подавать\s+(?:с|к)|подавати\s+(?:з|до)|"
+    r"к\s+блюдам\s+из|до\s+страв\s+з|блюд\w*\s+из|страв\w*\s+з|ідеально\s+(?:до|з)|идеально\s+(?:к|с)|"
+    r"чудово\s+(?:до|з)|рекоменд\w*\s+(?:к|с|до|з)|закуск\w*|бел\w*\s+мяс\w*|красн\w*\s+мяс\w*|"
+    r"se\s+servește\s+cu|se\s+serveste\s+cu|se\s+asociază\s+cu|asociere\s+culinar\w*|preparate\s+din|"
+    r"served\s+with|ideal\s+with|perfect\s+with|great\s+with|accompan\w*|passt\s+zu|servieren\s+zu|begleiter\s+zu|"
+    r"accord\s+mets|abbinament\w*|pasuje\s+do|podawać\s+do"
+    r")",
+    re.I,
+)
+
+# Wine mentioned only as raw distillate / base for divin, cognac, or brandy (e.g. Calarasi Divin)
+DISTILLATE_WINE_NOISE_RE = re.compile(
+    r"(?:"
+    r"винн\w*\s+дистил\w*|виноматеріал\w*|виноматериал\w*|виноградн\w*\s+спирт\w*|виноградн\w*\s+дистил\w*|"
+    r"distilat\w*\s+de\s+vin|distilate\s+de\s+vin|divin\b|дивин\b|дівін\b|коньяк\w*|cognac|brandy|vinars"
     r")",
     re.I,
 )
@@ -620,7 +693,8 @@ RECIPE_OR_PRESS_NOISE_RE = re.compile(
 # Products that are frequently mentioned incidentally, in allergen tables, pairings, or recipe ingredients
 NOISE_SENSITIVE_L2 = {
     "eggs", "bread", "flour", "beer", "craft_beer", "wine", "spirits",
-    "poultry", "vegetables", "fish", "apples", "fruit", "cheese", "honey",
+    "poultry", "game", "beef", "pork", "sausages", "meat_general", "dairy_general",
+    "vegetables", "fish", "apples", "fruit", "cheese", "honey",
 }
 
 # Preorder / slaughter / sale-date schedule & local delivery cues (e.g. Hof Wahlkamp TERMINE / Bestellung / Verkaufstermin)
@@ -950,14 +1024,35 @@ def is_directory_page(url: str, text: str, raw_html: str = "") -> bool:
     return bool(DIRECTORY_CONTENT_RE.search(sample))
 
 
+_HEADING_TAG_RE = re.compile(r"<h[12]\b[^>]*>(.*?)</h[12]>", re.I | re.S)
+
+
 def is_soft_404(text: str, raw_html: str = "") -> bool:
     """Detect HTTP 200 soft-404 error pages across European languages (e.g. 'Сторінку не знайдено')."""
     head = extract_html_head_text(raw_html)
     if head and SOFT_404_TITLE_RE.search(head):
         return True
-    if len(text) < 2500 and SOFT_404_BODY_RE.search(text):
+    if raw_html:
+        for hm in _HEADING_TAG_RE.finditer(raw_html[:60000]):
+            h_txt = html_lib.unescape(re.sub(r"<[^>]+>", " ", hm.group(1)))
+            if SOFT_404_BODY_RE.search(h_txt) or SOFT_404_TITLE_RE.search(h_txt):
+                return True
+    if len(text) < 10000 and SOFT_404_BODY_RE.search(text):
         return True
     return False
+
+
+def is_offtopic_mismatch(text: str, raw_html: str = "") -> bool:
+    """Detect non-food/off-topic hijacked or mismatched websites (e.g. billiards factory with zero food/drink cues)."""
+    head = extract_html_head_text(raw_html)
+    sample = f"{head}\n{text[:15000]}"
+    if not OFFTOPIC_INDUSTRY_RE.search(sample):
+        return False
+    if HAS_ONSITE_SHOP_RE.search(sample):
+        return False
+    if FOOD_OR_DRINK_PROFILE_RE.search(sample):
+        return False
+    return True
 
 
 def detect_non_direct_site(text: str, raw_html: str = "", extracted: dict[str, Any] | None = None) -> str | None:
@@ -991,14 +1086,26 @@ def detect_non_direct_site(text: str, raw_html: str = "", extracted: dict[str, A
     if (len(agro_matches) >= 2 and not has_onsite) or (len(agro_matches) >= 1 and not has_onsite and not (extracted or {}).get("products_l2")):
         return "agrochem_or_b2b_industrial"
 
-    # 4. Pure Hotel / SPA / Resort complex without on-site farm shop or winery cellar
+    # 4. Pure Hotel / SPA / Resort / Bathhouse / Cottage leisure complex without on-site farm shop
     if not has_onsite:
         if HOTEL_SPA_COMPLEX_RE.search(sample):
             return "hotel_spa_hospitality"
-        if ROOM_BOOKING_RE.search(sample) and re.search(r"(?<![^\W\d_])(?:spa|спа|wellness|resort)(?![^\W\d_])", sample, re.I):
+        if ROOM_BOOKING_RE.search(sample) and re.search(r"(?<![^\W\d_])(?:spa|спа|wellness|resort|баня|лазня|сауна|sauna|чан|котедж\w*|коттедж\w*|будиночк\w*|домик\w*)(?![^\W\d_])", sample, re.I):
+            return "hotel_spa_hospitality"
+        bath_hits = {m.group(0).lower() for m in BATHHOUSE_LEISURE_CUE_RE.finditer(sample)}
+        if len(bath_hits) >= 2:
             return "hotel_spa_hospitality"
 
-    # 5. Mass-market brewery / alcohol e-commerce with nationwide delivery and no on-site farm shop
+    # 5. Chain retail / aggregator delivery apps (Glovo, Bolt Food, Wolt + store chain / app)
+    if not has_onsite:
+        has_agg_delivery = bool(AGGREGATOR_DELIVERY_RE.search(sample))
+        has_chain = bool(RETAIL_CHAIN_RE.search(sample))
+        if has_agg_delivery and (has_chain or MASS_ALCOHOL_BRAND_RE.search(sample)):
+            return "chain_or_aggregator_delivery"
+        if has_agg_delivery and re.search(r"(?<![^\W\d_])(?:glovo|bolt\s+food|uber\s+eats|wolt|lieferando)(?![^\W\d_])", sample, re.I):
+            return "chain_or_aggregator_delivery"
+
+    # 6. Mass-market brewery / alcohol e-commerce with nationwide delivery and no on-site farm shop
     if not has_onsite and NATIONWIDE_DELIVERY_RE.search(sample) and MASS_ALCOHOL_BRAND_RE.search(sample):
         return "mass_market_alcohol_ecommerce"
 
@@ -1469,7 +1576,7 @@ LABELED_PHONE_RE = re.compile(
     r"(?<![^\W\d_])(?:tel\.+(?:\s*(?:shop|ufficio|office|laden|butik|direkt))?|tel(?:\s*(?:shop|ufficio|office|laden|butik|direkt))?|"
     r"telefonisch|per\s+telefon|telefon|telefonnummer|telefoon|telefono|tālr\.?|τηλ\.?|"
     r"tlf\.?|puh\.?|puhelin|mobil|mobiltelefon|mobile|cell\.?|cellulare|handy|fon|by\s+phone|phone|par\s+téléphone|tél\.?|gsm|"
-    r"telefonicznie|telefonicky|тел\.+|тел|телефон|моб\.?|мобільний|по\s+телефону|телефоном|viber|вайбер)"
+    r"telefonicznie|telefonicky|тел\.+|тел|телефон[уа]?|моб(?:\.\s*тел\.?)?|мобільн\w*(?:\s+телефону)?|мобильн\w*(?:\s+телефону)?|по\s+(?:мобільному\s+|мобильному\s+)?телефону|телефоном|номеру|viber|вайбер)"
     r"\s*[:.(]?\s*"
     r"((?:\(\+\d{1,3}\)|\+?\d)[\d\s./\-()]{5,24}\d)",
     re.I,
@@ -1489,7 +1596,7 @@ ADDRESS_HEADING_RE = re.compile(
     r"(?<![^\W\d_])(adresse|anschrift|standort|so\s+finden\s+sie\s+uns|kontakt|kontaktinformasjon|contact|contacte|date\s+de\s+contact|"
     r"contatti|dove\s+siamo|yhteystiedot|ota\s+yhteyttä|adresa|hofladen|anfahrt|adres|bezoekadres|kapcsolat|"
     r"sede\s+frantoio|wine\s+shop|wine\s+store|stabilimento|address|locație|locatie|"
-    r"контактна\s+інформація|контакти|контакты|адреса|адрес|місцезнаходження|як\s+нас\s+знайти|επικοινωνία)(?![^\W\d_])",
+    r"контактна\s+інформація|контакти|контакты|адреса|адрес|місцезнаходження|як\s+нас\s+знайти|бронирование|бронювання|rezervare|rezervări|επικοινωνία)(?![^\W\d_])",
     re.I,
 )
 AGENCY_OR_LEGAL_BEFORE_RE = re.compile(
@@ -1505,7 +1612,9 @@ SHOP_ADDR_CUE_RE = re.compile(
 )
 LEGAL_HQ_CUE_RE = re.compile(
     r"(?:sede\s+legale|legal\s+address|postadres|postanschrift|rechnungsadresse|"
-    r"betriebs-\s*und\s+verwaltungs|center[\s\-]?management)",
+    r"betriebs-\s*und\s+verwaltungs|center[\s\-]?management|"
+    r"счет[а]?[\-\s]?фактур\w*|счёт[\-\s]?фактур\w*|рахунок[\-\s]?фактур\w*|"
+    r"юридичн\w*\s+адрес\w*|юридическ\w*\s+адрес\w*|sediu\s+social|facturare)",
     re.I,
 )
 
@@ -1744,7 +1853,7 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
     for rm in RURAL_ADDR_RE.finditer(text):
         windows.append((text[max(0, rm.start() - 60): rm.start()], text[rm.end(): rm.end() + 160]))
     for em in re.finditer(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", text):
-        windows.append((text[max(0, em.start() - 80): em.start()], text[max(0, em.start() - 80): em.end() + 160]))
+        windows.append((text[max(0, em.start() - 260): em.start()], text[max(0, em.start() - 260): em.end() + 160]))
     for hdr_ctx, win in windows:
         for um in unlabeled_re.finditer(win):
             before = win[max(0, um.start() - 30): um.start()]
@@ -1965,6 +2074,8 @@ def _collect_address_candidates(text: str, raw_html: str = "", country: str = ""
                 if AGENCY_OR_LEGAL_BEFORE_RE.search(before):
                     continue
                 score = 40 + (20 if ADDRESS_HEADING_RE.search(before[-80:]) else 0)
+                if LEGAL_HQ_CUE_RE.search(before[-90:]):
+                    score -= 55
                 _add(m.group("street"), m.group("pc") or "", m.group("city"), score, nearby_phone=_extract_nearby_phone(text, m.end()))
 
     cands.sort(key=lambda d: d["_score"], reverse=True)
@@ -2161,7 +2272,21 @@ def _product_match_is_recipe_or_press_noise(regex: re.Pattern[str], blob: str) -
     return found_any
 
 
-_ARCHIVE_LINE_RE = re.compile(r"^\s*(?:архів(?:и)?|архив(?:ы)?|archives?|tag|category|категорія|категория|рубрика)\b.*$", re.I | re.M)
+_ARCHIVE_LINE_RE = re.compile(
+    r"^\s*(?:архів(?:и)?|архив(?:ы)?|archives?|tag|category|категорія|категория|рубрика)\b[^\n]*(?:\n\s*[^\n]{1,40})?$",
+    re.I | re.M,
+)
+
+
+def _wine_match_is_distillate_only(regex: re.Pattern[str], blob: str) -> bool:
+    """Return True if every 'wine' match on a divin/brandy/distillery page only refers to wine distillates."""
+    found_any = False
+    for m in regex.finditer(blob):
+        found_any = True
+        sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0), radius=140)
+        if not DISTILLATE_WINE_NOISE_RE.search(sentence):
+            return False
+    return found_any
 
 
 def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[str, Any]:
@@ -2177,6 +2302,8 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
             if l2 in THIRD_PARTY_SENSITIVE_L2 and _product_match_is_third_party_only(regex, blob):
                 continue
             if l2 in NOISE_SENSITIVE_L2 and _product_match_is_recipe_or_press_noise(regex, blob):
+                continue
+            if l2 == "wine" and _wine_match_is_distillate_only(regex, blob):
                 continue
             if l1 not in l1_found:
                 l1_found.append(l1)
@@ -2203,10 +2330,15 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
     gmo_free = bool(GMO_FREE_RE.search(blob) or (raw_html and HTML_GMO_FREE_RE.search(raw_html)))
     self_service = bool(COMPILED_SELF_SERVICE_RE.search(blob))
     pick_your_own = bool(PICK_YOUR_OWN_RE.search(blob) or EXTRA_PICK_YOUR_OWN_RE.search(blob))
-    preorder = bool(
+    has_agg_app = bool(AGGREGATOR_DELIVERY_RE.search(blob))
+    preorder = (not has_agg_app) and bool(
         COMPILED_PREORDER_RE.search(blob)
         or PREORDER_SCHEDULE_RE.search(blob)
         or LOCAL_DELIVERY_RE.search(blob)
+    )
+    site_has_shop = bool(
+        HAS_ONSITE_SHOP_RE.search(f"{head_text}\n{text[:15000]}")
+        or SITE_SHOP_OR_CART_RE.search(f"{head_text}\n{text[:15000]}")
     )
     tasting = bool(SITE_TASTING_RE.search(blob))
     tours = bool(SITE_TOURS_RE.search(blob))
@@ -2244,8 +2376,9 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         "tasting": tasting,
         "tours": tours,
         "workshops": workshops,
+        "site_has_shop": site_has_shop,
         "hospitality_caution": bool(
-            not HAS_ONSITE_SHOP_RE.search(f"{head_text}\n{text[:15000]}")
+            not site_has_shop
             and len({m.group(0).lower() for m in SITE_HOSPITALITY_CAUTION_RE.finditer(text[:15000])}) >= 2
         ),
         "has_vending_machine": has_vending_machine,
@@ -2286,7 +2419,7 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
 
     for flag in (
         "organic", "gmo_free", "self_service", "pick_your_own", "preorder",
-        "tasting", "tours", "workshops", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
+        "site_has_shop", "tasting", "tours", "workshops", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
     ):
         out[flag] = bool(out.get(flag) or secondary.get(flag))
 
@@ -2672,6 +2805,14 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                     "checked_at": utc_now_iso(),
                     "extracted": {},
                 }
+            if is_offtopic_mismatch(text, raw_html):
+                return {
+                    "status": "parked",
+                    "reason": "offtopic_mismatch",
+                    "error": "Профиль сайта не совпадает с фермерской/пищевой продукцией",
+                    "checked_at": utc_now_iso(),
+                    "extracted": {},
+                }
             if is_soft_404(text, raw_html):
                 return {
                     "status": "dead",
@@ -2919,6 +3060,18 @@ def apply_enrichment_to_point(
     ext_l1 = list(ext.get("products_l1") or [])
     ext_l2 = list(ext.get("products_l2") or [])
 
+    # Pure alcohol producers (winery/distillery/brewery without farm_shop) should not pick up
+    # food-pairing meat/game/poultry/fish tags from wine descriptions or animal brand logos.
+    p_cats = set(p.get("categories") or [])
+    p_craft = str(p.get("craft") or "").lower()
+    if p_craft in ("winery", "distillery", "brewery") and "farm_shop" not in p_cats:
+        pairing_noise = {"poultry", "game", "beef", "pork", "fish", "meat_general"}
+        ext_l2 = [k for k in ext_l2 if k not in pairing_noise]
+        if p_craft == "distillery" and "wine" in ext_l2 and "spirits" in (set(p.get("products_confirmed") or []) | set(ext_l2)):
+            ext_l2 = [k for k in ext_l2 if k != "wine"]
+        if not any(k in ext_l2 for k in ("beef", "pork", "poultry", "game", "sausages", "bbq_meat", "meat_general", "fish")):
+            ext_l1 = [k for k in ext_l1 if k != "meat"]
+
     if replace_site_data:
         old_l1_site_set = set(old_l1_from_site)
         base_l1 = [k for k in old_l1 if k not in old_l1_site_set]
@@ -3082,7 +3235,20 @@ def apply_enrichment_to_point(
             p.pop("amenities_from_site", None)
         changed = True
 
-    if ext.get("hospitality_caution") and "producer" in (p.get("categories") or []) and "farm_shop" not in (p.get("categories") or []):
+    if ext.get("site_has_shop"):
+        if not p.get("site_has_shop"):
+            p["site_has_shop"] = True
+            changed = True
+        # Full-featured wineries with an on-site shop or online cart sell bottles directly
+        is_winery_point = (
+            str(p.get("craft") or "").lower() == "winery"
+            or ("wine" in (p.get("products_l2") or []) and str(p.get("craft") or "").lower() != "brewery")
+        )
+        if is_winery_point and p.get("takeaway_uncertain"):
+            p["takeaway_uncertain"] = False
+            changed = True
+
+    if ext.get("hospitality_caution") and not ext.get("site_has_shop") and "producer" in (p.get("categories") or []) and "farm_shop" not in (p.get("categories") or []):
         if not p.get("takeaway_uncertain"):
             p["takeaway_uncertain"] = True
             changed = True
@@ -3275,6 +3441,16 @@ def apply_enrichment_to_point(
     return changed, newly_added
 
 
+def strip_site_enrichment_from_point(p: dict[str, Any]) -> bool:
+    """Clear stale website-extracted tags/hours/payments when a website link is hidden as dead/soft-404/parked."""
+    changed, _ = apply_enrichment_to_point(p, {}, replace_site_data=True)
+    for k in ("site_has_shop", "site_payments_checked", "site_mentions_24_7"):
+        if k in p:
+            p.pop(k, None)
+            changed = True
+    return changed
+
+
 def recompute_data_quality(p: dict[str, Any]) -> bool:
     """Recompute data_quality deterministically from current point fields. Returns True if changed."""
     addr_obj = p.get("address") or {}
@@ -3405,7 +3581,7 @@ def _point_missing_priority(p: dict[str, Any]) -> tuple[int, bool]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.19")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.20")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -3547,7 +3723,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.19: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.20: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -3719,34 +3895,37 @@ def main() -> None:
             kept_points.append(p)
             continue
 
-        # Association / multi-farm directory URL (e.g. hmlry.fi): hide wrong link, keep the real farm point
+        # Association / multi-farm directory URL (e.g. hmlry.fi): hide wrong link, strip stale site tags, keep the farm point
         if st == "directory":
             directory_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
             contacts["website"] = None
             p["contacts"] = contacts
+            strip_site_enrichment_from_point(p)
             recompute_data_quality(p)
             kept_points.append(p)
             continue
 
-        # Parked / domain-broker / Wix placeholder / gambling hijack: hide link
+        # Parked / domain-broker / Wix placeholder / gambling hijack / off-topic mismatch: hide link & strip stale site tags
         if st == "parked":
             dead_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
             contacts["website"] = None
             p["contacts"] = contacts
+            strip_site_enrichment_from_point(p)
             recompute_data_quality(p)
             kept_points.append(p)
             continue
 
-        # True SSRF (internal IP / forbidden port / scheme): hide immediately
+        # True SSRF (internal IP / forbidden port / scheme): hide immediately & strip stale site tags
         if st == "blocked_ssrf":
             ssl_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
             contacts["website"] = None
             p["contacts"] = contacts
+            strip_site_enrichment_from_point(p)
             recompute_data_quality(p)
             kept_points.append(p)
             continue
 
-        # Dead / broken SSL: hide only after HIDE_LINK_FAIL_THRESHOLD consecutive failures
+        # Dead / soft-404 / broken SSL: hide & strip stale site tags once confirmed
         if st in ("dead", "ssl_error"):
             fc = _entry_fail_count(c)
             if fc >= HIDE_LINK_FAIL_THRESHOLD:
@@ -3756,6 +3935,7 @@ def main() -> None:
                     ssl_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
                 contacts["website"] = None
                 p["contacts"] = contacts
+                strip_site_enrichment_from_point(p)
                 recompute_data_quality(p)
                 kept_points.append(p)
                 continue
@@ -3816,6 +3996,29 @@ def main() -> None:
             flush=True,
         )
         return
+
+    # Post-enrichment hygiene: drop non-manual incomplete cards that still have zero products and no live site left
+    final_kept_points: list[dict[str, Any]] = []
+    dropped_empty_stubs = 0
+    for p in kept_points:
+        is_manual = str(p.get("source") or "").startswith("manual")
+        has_prods = bool(p.get("products_l2") or p.get("products_l1"))
+        site_u = (p.get("contacts") or {}).get("website")
+        has_live_site = bool(site_u and not is_social_or_messenger_url(site_u))
+        dq = p.get("data_quality") or {}
+        if (
+            not is_manual
+            and not p.get("is_24_7")
+            and not has_prods
+            and not has_live_site
+            and (not dq.get("has_contact") or not dq.get("has_hours"))
+        ):
+            dropped_empty_stubs += 1
+            continue
+        final_kept_points.append(p)
+    if dropped_empty_stubs:
+        print(f"  Отсеяно неполных карточек без списка товаров: {dropped_empty_stubs}", flush=True)
+    kept_points = final_kept_points
 
     # Save only changed per-country shards (data/countries/<cc>.json) to keep I/O and git diffs minimal
     by_country: dict[str, list[dict[str, Any]]] = {}

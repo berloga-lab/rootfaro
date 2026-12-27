@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v3.7 — Pan-European Dictionaries, Address/Social Hygiene & Agrochem/B2B/Hospitality Parity)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.8 — Generic Grocery/Sauna Filtering, Empty-Products Quarantine, Diacritic-Safe Regex & Manual Point Normalization)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -60,7 +60,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.7 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.8 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 35
 HTTP_TIMEOUT = 45
 REGION_DEADLINE_SEC = 90
@@ -88,6 +88,7 @@ VALID_ISO_COUNTRIES = {
 
 # Known non-farm directory / parking domains to strip from OSM website tags (keeping the farm card itself)
 STRIP_WEBSITE_DOMAINS = (
+    "business.site",
     "hmlry.fi",
     "profiles.eco",
     "go.eco",
@@ -170,7 +171,20 @@ CHAIN_STOPWORDS = [
 
 # Short stopwords requiring strict word boundaries (e.g. "spar" must NOT match "spargel")
 CHAIN_WORD_STOPWORDS_RE = re.compile(
-    r"(?<![a-zäöüß])(spar|kiosk|cbd)(?![a-zäöüß])",
+    r"(?<![^\W\d_])(spar|kiosk|cbd)(?![^\W\d_])",
+    re.I,
+)
+
+# Generic corner/grocery stores mistakenly tagged as shop=farm in OSM (without farm_shop=yes or produce)
+GENERIC_GROCERY_NAME_RE = re.compile(
+    r"^\s*(?:"
+    r"продуктов(?:ий|ый)\s+магазин|продовольч(?:ий|ий\s+товари)|продовольственный\s+магазин|"
+    r"магазин\s+продукт(?:ів|ов)|продукт(?:и|ы)(?:\s+харчування|\s+питания)?|"
+    r"гастроном|міні[\-\s]?маркет|мини[\-\s]?маркет|крамниця\s+продуктів|"
+    r"magazin\s+alimentar|alimentara|magazin\s+de\s+produse\s+alimentare|"
+    r"sklep\s+spożywczy|potraviny|večerka|élelmiszerbolt|lebensmittelgeschäft|"
+    r"grocery\s+store|convenience\s+store|mini[\-\s]?market"
+    r")(?:\s*№?\s*\d+)?\s*$",
     re.I,
 )
 
@@ -242,7 +256,7 @@ PRODUCT_RULES: list[tuple[list[str], str, str]] = [
     # Drinks
     (["wein", "weingut", "winery", "wijngaard", "wijn", "vin", "vins", "vin rouge", "vin blanc", "vin rosé", "vignoble", "domaine viticole", "viticulteur", "sekt", "vino", "vini", "cantina", "azienda vinicola", "wino", "winnica", "víno", "vinařství", "vinárstvo", "bodega", "vinho", "adega", "vingård", "viinitila", "pincészet", "borászat", "vinarija", "vinska klet", "cramă", "виноробня", "винодельня", "винарна", "οινοποιείο"], "drinks", "wine"),
     (["bier", "brauerei", "brauhaus", "brauwerk", "brewery", "microbrewery", "brouwerij", "beer", "craftbeer", "bière", "bières", "biere", "bieres", "brasserie artisanale", "microbrasserie", "birra", "birrificio", "piwo", "browar", "pivo", "pivovar", "minipivovar", "cerveza", "cervecería", "cerveja", "cervejaria", "øl", "öl", "bryggeri", "mikrobryggeri", "panimo", "olut", "sörfőzde", "pivovara", "pivovarna", "berărie", "pruulikoda", "alus darītava", "alaus darykla", "броварня", "пивоварня", "пиво", "ζυθοποιείο"], "drinks", "beer"),
-    (["brennerei", "destillerie", "distillery", "distillerie", "brænderi", "schnaps", "likör", "likoer", "liqueur", "liqueurs", "doppelkorn", "kornbrand", "kornbranntwein", "obstbrand", "eau-de-vie", "eau de vie", "genièvre", "peket", "gin", "whisky", "whiskey", "spirits", "stokerij", "grappa", "distilleria", "liquori", "nalewki", "destylarnia", "pálenice", "pálenica", "destiláty", "slivovice", "destilería", "destilaria", "aguardente", "destilleri", "tislaamo", "pálinkafőzde", "pálinka", "destilerija", "rakija", "țuică", "pălincă", "distilerie", "ракия", "настоянки"], "drinks", "spirits"),
+    (["brennerei", "destillerie", "distillery", "distillerie", "brænderi", "schnaps", "likör", "likoer", "liqueur", "liqueurs", "doppelkorn", "kornbrand", "kornbranntwein", "obstbrand", "eau-de-vie", "eau de vie", "genièvre", "peket", "gin", "whisky", "whiskey", "spirits", "stokerij", "grappa", "distilleria", "liquori", "nalewki", "destylarnia", "pálenice", "pálenica", "destiláty", "slivovice", "destilería", "destilaria", "aguardente", "destilleri", "tislaamo", "pálinkafőzde", "pálinka", "destilerija", "rakija", "țuică", "pălincă", "distilerie", "divin", "vinars", "brandy", "cognac", "дивин", "дівін", "коньяк", "бренді", "бренди", "ракия", "настоянки"], "drinks", "spirits"),
     (["cider", "apfelwein", "viez", "mosterei", "cidre", "cidrerie", "sidro", "cydr", "moštárna", "sidra", "mosteri", "siideri", "siider", "sidrs", "sidras", "сидр"], "drinks", "cider"),
     (["apfelsaft", "saft", "juice", "sap", "fruchtsaft", "jus de pomme", "jus de fruits", "jus fermier", "succo", "succhi", "soki", "sok tłoczony", "mošt", "mušt", "džus", "zumo", "sumo", "æblemost", "äppelmust", "eplemost", "mehu", "mehut", "marjamehu", "tuoremehu", "gyümölcslé", "sokovi", "jabolčni sok", "suc de mere", "mahl", "augļu sula", "ābolu sula", "sultys", "сік", "сок"], "drinks", "juice"),
 ]
@@ -1226,6 +1240,14 @@ def matches_chain_stopword(tags: dict[str, str]) -> bool:
             return True
     if CHAIN_WORD_STOPWORDS_RE.search(haystack):
         return True
+    raw_name = (tags.get("name") or "").strip()
+    if (
+        raw_name
+        and GENERIC_GROCERY_NAME_RE.match(raw_name)
+        and tags.get("farm_shop", "").lower() != "yes"
+        and not tags.get("produce", "").strip()
+    ):
+        return True
     return False
 
 
@@ -1345,59 +1367,59 @@ def is_valid_vending(tags: dict[str, str]) -> bool:
 
 # Custom boundary-safe patterns for short/ambiguous product keywords
 _SAFE_KEYWORD_PATTERNS: dict[str, str] = {
-    "eier": r"(?<![a-zäöüß])(?:hühner|huehner|freiland|bio-?|hof|wachtel|enten|gänse|gaense|frisch|land|bauern)?eier(?:n)?(?![a-zäöüß])",
-    "boter": r"(?<![a-zäöüß])(?:boeren|room|kruiden|hoeve|bio-?)?boter(?![a-zäöüß])",
-    "kaas": r"(?<![a-zäöüß])(?:boeren|geiten|schapen|koeien|gras|kruiden|hoeve|bio-?)?kaas(?![a-zäöüß])",
-    "rind": r"(?<![a-zäöüß])(?:weide|bio-?|hof|mutterkuh|angus|limousin|galloway|jung)?rind(?:er|ern|s)?(?![a-zäöüß])",
-    "schwein": r"(?<![a-zäöüß])(?:bio-?|hof|stroh|freiland|duroc|bentheimer|iberico|ibérico|land|haus|mast)?schwein(?:e|en|s|efleisch|ebraten|eschnitzel)?(?![a-zäöüß])",
-    "ente": r"(?<![a-zäöüß])(?:flug|mulard|bauern|hof|bio-?|weide)?ente(?:n)?(?![a-zäöüß])",
-    "pute": r"(?<![a-zäöüß])(?:bio-?|hof|bauern|weide|freiland)?pute(?:n|nfleisch|nbrust)?(?![a-zäöüß])",
-    "gans": r"(?<![a-zäöüß])(?:weihnachts|martins|bauern|hof|bio-?|weide)?(?:gans|gänse|gaense)(?![a-zäöüß])",
-    "worst": r"(?<![a-zäöüß])(?:rook|lever|met|droge|boeren|grill|braad)?worst(?:en)?(?![a-zäöüß])",
-    "steak": r"(?<![a-zäöüß])(?:rinder|schweine|nacken|hüft|rump|filet|grill|t-bone|rib-eye)?steaks?(?![a-zäöüß])",
-    "fisch": r"(?<![a-zäöüß])(?:frisch|räucher|raeucher|süßwasser|suesswasser|speise|teich|hof|bio-?)?fisch(?:e|en|es)?(?![a-zäöüß])",
-    "kohl": r"(?<![a-zäöüß])(?:weiß|weiss|rot|grün|gruen|blumen|spitz|rosen|wirsing|china|früh|spät|dauer)?kohl(?![a-zäöüß])",
-    "salat": r"(?<![a-zäöüß])(?:feld|kopf|eisberg|blatt|pflück|endivien|kartoffel|kraut|gemüse|obst)?salat(?:e|en)?(?![a-zäöüß])",
-    "obst": r"(?<![a-zäöüß])(?:streu|kern|stein|beeren|frisch|bio-?|hof|tafel)?obst(?![a-zäöüß])",
-    "brot": r"(?<![a-zäöüß])(?<!bienen)(?:bauern|holzofen|vollkorn|roggen|weizen|dinkel|misch|sauerteig|land|hof|bio-?|frisch|weiß|weiss|schwarz|grau|knäcke|früchte|zwiebel|kartoffel)?brot(?:e|en)?(?![a-zäöüß])",
-    "torte": r"(?<![a-zäöüß])(?:obst|sahne|käse|apfel|erdbeer|hof|bauern|hochzeits)?torten?(?![a-zäöüß])",
-    "taart": r"(?<![a-zäöüß])(?:appel|vruchten|slagroom|boeren)?taart(?:en)?(?![a-zäöüß])",
-    "mehl": r"(?<![a-zäöüß])(?:weizen|dinkel|roggen|vollkorn|back|getreide|hof|bio-?|mais|buchweizen|emmer|einkorn)?mehl(?:e)?(?![a-zäöüß])",
-    "meel": r"(?<![a-zäöüß])(?:tarwe|spelt|rogge|volkoren|bloem|bak|pannenkoeken)?meel(?![a-zäöüß])",
-    "molen": r"(?<![a-zäöüß])(?:koren|graan|wind|water)?molen(?![a-zäöüß])",
-    "gelee": r"(?<![a-zäöüß])(?:frucht|apfel|quitten|johannisbeer|holunder|himbeer|wein)?gelees?(?![a-zäöüß])",
-    "pasta": r"(?<![a-zäöüß])(?:frische|hausgemachte|bio-?|eier|dinkel)?pasta(?![a-zäöüß])",
-    "essig": r"(?<![a-zäöüß])(?:apfel|wein|obst|kräuter|frucht|himbeer|balsamico|hof|bio-?)?essig(?:e)?(?![a-zäöüß])",
-    "senf": r"(?<![a-zäöüß])(?:honig|kräuter|feigen|bier|bauern|hof|bio-?)?senf(?![a-zäöüß])",
-    "wein": r"(?<![a-zäöüß])(?:rot|weiß|weiss|ros[eé]|land|obst|frucht|apfel|schaum|perl|tisch|qualitäts|prädikats|bio-?|haus|hof|winzer)?wein(?:e|en|es)?(?![a-zäöüß])",
-    "wijn": r"(?<![a-zäöüß])(?:rode|witte|ros[eé]|fruit|appel|land|streek|huis|bio-?)?wijn(?:en)?(?![a-zäöüß])",
-    "sekt": r"(?<![a-zäöüß])(?:winzer|bio-?|haus|hof|apfel|obst|frucht)?sekt(?:e)?(?![a-zäöüß])",
-    "bier": r"(?<![a-zäöüß])(?:craft|land|hof|haus|bio-?|natur|fest|pils|weizen|hell|dunkel|bock|keller|zwickel|alt|kölsch|märzen|radler|spezial|brauhaus)?bier(?:e|en|es)?(?![a-zäöüß])",
-    "beer": r"(?<![a-zäöüß])(?:craft\s+|local\s+|farm\s+)?beers?(?![a-zäöüß])",
-    "saft": r"(?<![a-zäöüß])(?:apfel|birnen|kirsch|trauben|johannisbeer|holunder|orangen|frucht|direkt|natur|bio-?|hof|streuobst|gemüse|möhren|karotten|rhabarber|quitten)?s[aä]ft(?:e|en)?(?![a-zäöüß])",
-    "speck": r"(?<![a-zäöüß])(?:bauern|schinken|frühstücks|räucher|tiroler|kärntner|karree|bauch)?speck(?![a-zäöüß])",
-    "eieren": r"(?<![a-zäöüß])(?:scharrel|vrije-?uitloop|bio-?|boeren|kippen)?eieren(?![a-zäöüß])",
-    "lachs": r"(?<![a-zäöüß])(?:räucher|raeucher|bio-?|wild|frisch|see|stremel)?lachs(?:filet|forelle|en|es)?(?![a-zäöüß])",
-    "forelle": r"(?<![a-zäöüß])(?:räucher|raeucher|lachs|regenbogen|bach|frisch|bio-?)?forelle(?![a-zäöüß])",
-    "forellen": r"(?<![a-zäöüß])(?:räucher|raeucher|lachs|regenbogen|bach|frisch|bio-?)?forellen(?![a-zäöüß])",
-    "zander": r"(?<![a-zäöüß])(?:frisch|räucher|raeucher|see)?zander(?:filet|s)?(?![a-zäöüß])",
-    "birne": r"(?<![a-zäöüß])(?:tafel|streuobst|bio-?|hof|frisch|koch|most|saft|williams)?birne(?![a-zäöüß])",
-    "birnen": r"(?<![a-zäöüß])(?:tafel|streuobst|bio-?|hof|frisch|koch|most|saft|williams)?birnen(?![a-zäöüß])",
+    "eier": r"(?<![^\W\d_])(?:hühner|huehner|freiland|bio-?|hof|wachtel|enten|gänse|gaense|frisch|land|bauern)?eier(?:n)?(?![^\W\d_])",
+    "boter": r"(?<![^\W\d_])(?:boeren|room|kruiden|hoeve|bio-?)?boter(?![^\W\d_])",
+    "kaas": r"(?<![^\W\d_])(?:boeren|geiten|schapen|koeien|gras|kruiden|hoeve|bio-?)?kaas(?![^\W\d_])",
+    "rind": r"(?<![^\W\d_])(?:weide|bio-?|hof|mutterkuh|angus|limousin|galloway|jung)?rind(?:er|ern|s)?(?![^\W\d_])",
+    "schwein": r"(?<![^\W\d_])(?:bio-?|hof|stroh|freiland|duroc|bentheimer|iberico|ibérico|land|haus|mast)?schwein(?:e|en|s|efleisch|ebraten|eschnitzel)?(?![^\W\d_])",
+    "ente": r"(?<![^\W\d_])(?:flug|mulard|bauern|hof|bio-?|weide)?ente(?:n)?(?![^\W\d_])",
+    "pute": r"(?<![^\W\d_])(?:bio-?|hof|bauern|weide|freiland)?pute(?:n|nfleisch|nbrust)?(?![^\W\d_])",
+    "gans": r"(?<![^\W\d_])(?:weihnachts|martins|bauern|hof|bio-?|weide)?(?:gans|gänse|gaense)(?![^\W\d_])",
+    "worst": r"(?<![^\W\d_])(?:rook|lever|met|droge|boeren|grill|braad)?worst(?:en)?(?![^\W\d_])",
+    "steak": r"(?<![^\W\d_])(?:rinder|schweine|nacken|hüft|rump|filet|grill|t-bone|rib-eye)?steaks?(?![^\W\d_])",
+    "fisch": r"(?<![^\W\d_])(?:frisch|räucher|raeucher|süßwasser|suesswasser|speise|teich|hof|bio-?)?fisch(?:e|en|es)?(?![^\W\d_])",
+    "kohl": r"(?<![^\W\d_])(?:weiß|weiss|rot|grün|gruen|blumen|spitz|rosen|wirsing|china|früh|spät|dauer)?kohl(?![^\W\d_])",
+    "salat": r"(?<![^\W\d_])(?:feld|kopf|eisberg|blatt|pflück|endivien|kartoffel|kraut|gemüse|obst)?salat(?:e|en)?(?![^\W\d_])",
+    "obst": r"(?<![^\W\d_])(?:streu|kern|stein|beeren|frisch|bio-?|hof|tafel)?obst(?![^\W\d_])",
+    "brot": r"(?<![^\W\d_])(?<!bienen)(?:bauern|holzofen|vollkorn|roggen|weizen|dinkel|misch|sauerteig|land|hof|bio-?|frisch|weiß|weiss|schwarz|grau|knäcke|früchte|zwiebel|kartoffel)?brot(?:e|en)?(?![^\W\d_])",
+    "torte": r"(?<![^\W\d_])(?:obst|sahne|käse|apfel|erdbeer|hof|bauern|hochzeits)?torten?(?![^\W\d_])",
+    "taart": r"(?<![^\W\d_])(?:appel|vruchten|slagroom|boeren)?taart(?:en)?(?![^\W\d_])",
+    "mehl": r"(?<![^\W\d_])(?:weizen|dinkel|roggen|vollkorn|back|getreide|hof|bio-?|mais|buchweizen|emmer|einkorn)?mehl(?:e)?(?![^\W\d_])",
+    "meel": r"(?<![^\W\d_])(?:tarwe|spelt|rogge|volkoren|bloem|bak|pannenkoeken)?meel(?![^\W\d_])",
+    "molen": r"(?<![^\W\d_])(?:koren|graan|wind|water)?molen(?![^\W\d_])",
+    "gelee": r"(?<![^\W\d_])(?:frucht|apfel|quitten|johannisbeer|holunder|himbeer|wein)?gelees?(?![^\W\d_])",
+    "pasta": r"(?<![^\W\d_])(?:frische|hausgemachte|bio-?|eier|dinkel)?pasta(?![^\W\d_])",
+    "essig": r"(?<![^\W\d_])(?:apfel|wein|obst|kräuter|frucht|himbeer|balsamico|hof|bio-?)?essig(?:e)?(?![^\W\d_])",
+    "senf": r"(?<![^\W\d_])(?:honig|kräuter|feigen|bier|bauern|hof|bio-?)?senf(?![^\W\d_])",
+    "wein": r"(?<![^\W\d_])(?:rot|weiß|weiss|ros[eé]|land|obst|frucht|apfel|schaum|perl|tisch|qualitäts|prädikats|bio-?|haus|hof|winzer)?wein(?:e|en|es)?(?![^\W\d_])",
+    "wijn": r"(?<![^\W\d_])(?:rode|witte|ros[eé]|fruit|appel|land|streek|huis|bio-?)?wijn(?:en)?(?![^\W\d_])",
+    "sekt": r"(?<![^\W\d_])(?:winzer|bio-?|haus|hof|apfel|obst|frucht)?sekt(?:e)?(?![^\W\d_])",
+    "bier": r"(?<![^\W\d_])(?:craft|land|hof|haus|bio-?|natur|fest|pils|weizen|hell|dunkel|bock|keller|zwickel|alt|kölsch|märzen|radler|spezial|brauhaus)?bier(?:e|en|es)?(?![^\W\d_])",
+    "beer": r"(?<![^\W\d_])(?:craft\s+|local\s+|farm\s+)?beers?(?![^\W\d_])",
+    "saft": r"(?<![^\W\d_])(?:apfel|birnen|kirsch|trauben|johannisbeer|holunder|orangen|frucht|direkt|natur|bio-?|hof|streuobst|gemüse|möhren|karotten|rhabarber|quitten)?s[aä]ft(?:e|en)?(?![^\W\d_])",
+    "speck": r"(?<![^\W\d_])(?:bauern|schinken|frühstücks|räucher|tiroler|kärntner|karree|bauch)?speck(?![^\W\d_])",
+    "eieren": r"(?<![^\W\d_])(?:scharrel|vrije-?uitloop|bio-?|boeren|kippen)?eieren(?![^\W\d_])",
+    "lachs": r"(?<![^\W\d_])(?:räucher|raeucher|bio-?|wild|frisch|see|stremel)?lachs(?:filet|forelle|en|es)?(?![^\W\d_])",
+    "forelle": r"(?<![^\W\d_])(?:räucher|raeucher|lachs|regenbogen|bach|frisch|bio-?)?forelle(?![^\W\d_])",
+    "forellen": r"(?<![^\W\d_])(?:räucher|raeucher|lachs|regenbogen|bach|frisch|bio-?)?forellen(?![^\W\d_])",
+    "zander": r"(?<![^\W\d_])(?:frisch|räucher|raeucher|see)?zander(?:filet|s)?(?![^\W\d_])",
+    "birne": r"(?<![^\W\d_])(?:tafel|streuobst|bio-?|hof|frisch|koch|most|saft|williams)?birne(?![^\W\d_])",
+    "birnen": r"(?<![^\W\d_])(?:tafel|streuobst|bio-?|hof|frisch|koch|most|saft|williams)?birnen(?![^\W\d_])",
 }
 
 _SAFE_KEYWORD_PATTERNS.update({
-    "pomme": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pomme(?![a-zäöüßéèêëàâîïôùûçœ])(?!\s+de\s+terre)",
-    "pommes": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pommes(?![a-zäöüßéèêëàâîïôùûçœ])(?!\s+de\s+terre)",
-    "poire": r"(?<![a-zäöüßéèêëàâîïôùûçœ])poires?(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "poires": r"(?<![a-zäöüßéèêëàâîïôùûçœ])poires(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "lait": r"(?<![a-zäöüßéèêëàâîïôùûçœ])lait(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "oeuf": r"(?<![a-zäöüßéèêëàâîïôùûçœ])oeufs?(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "oeufs": r"(?<![a-zäöüßéèêëàâîïôùûçœ])oeufs(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "œuf": r"(?<![a-zäöüßéèêëàâîïôùûçœ])œufs?(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "œufs": r"(?<![a-zäöüßéèêëàâîïôùûçœ])œufs(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "porc": r"(?<![a-zäöüßéèêëàâîïôùûçœ])porcs?(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "oie": r"(?<![a-zäöüßéèêëàâîïôùûçœ])oies?(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "pain": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pains?(?![a-zäöüßéèêëàâîïôùûçœ])(?!\s+d['’]abeilles?)",
+    "pomme": r"(?<![^\W\d_])pomme(?![^\W\d_])(?!\s+de\s+terre)",
+    "pommes": r"(?<![^\W\d_])pommes(?![^\W\d_])(?!\s+de\s+terre)",
+    "poire": r"(?<![^\W\d_])poires?(?![^\W\d_])",
+    "poires": r"(?<![^\W\d_])poires(?![^\W\d_])",
+    "lait": r"(?<![^\W\d_])lait(?![^\W\d_])",
+    "oeuf": r"(?<![^\W\d_])oeufs?(?![^\W\d_])",
+    "oeufs": r"(?<![^\W\d_])oeufs(?![^\W\d_])",
+    "œuf": r"(?<![^\W\d_])œufs?(?![^\W\d_])",
+    "œufs": r"(?<![^\W\d_])œufs(?![^\W\d_])",
+    "porc": r"(?<![^\W\d_])porcs?(?![^\W\d_])",
+    "oie": r"(?<![^\W\d_])oies?(?![^\W\d_])",
+    "pain": r"(?<![^\W\d_])pains?(?![^\W\d_])(?!\s+d['’]abeilles?)",
     "bread": r"(?<!bee\s)(?<!\w)bread(?!\w)",
     "хліб": r"(?<!бджолиний\s)(?<!бджолиного\s)(?<!бджолиним\s)(?<!\w)хліб(?!\w)",
     "хлеб": r"(?<!пчелиный\s)(?<!пчелиного\s)(?<!пчелиным\s)(?<!\w)хлеб(?!\w)",
@@ -1405,13 +1427,13 @@ _SAFE_KEYWORD_PATTERNS.update({
     "pane": r"(?<!\w)pane(?!\w)(?!\s+d['’]api)",
     "chleb": r"(?<!\w)chleb(?!\w)(?!\s+pszczeli)",
     "chléb": r"(?<!\w)chléb(?!\w)(?!\s+včelí)",
-    "pains": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pains(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "tarte": r"(?<![a-zäöüßéèêëàâîïôùûçœ])tartes?(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "miel": r"(?<![a-zäöüßéèêëàâîïôùûçœ])miels?(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "pates": r"(?<![a-zäöüßéèêëàâîïôùûçœ])p[aâ]tes(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "pâtes": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pâtes(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "vin": r"(?<![a-zäöüßéèêëàâîïôùûçœ])vins?(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "vins": r"(?<![a-zäöüßéèêëàâîïôùûçœ])vins(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "pains": r"(?<![^\W\d_])pains(?![^\W\d_])",
+    "tarte": r"(?<![^\W\d_])tartes?(?![^\W\d_])",
+    "miel": r"(?<![^\W\d_])miels?(?![^\W\d_])",
+    "pates": r"(?<![^\W\d_])p[aâ]tes(?![^\W\d_])",
+    "pâtes": r"(?<![^\W\d_])pâtes(?![^\W\d_])",
+    "vin": r"(?<![^\W\d_])vins?(?![^\W\d_])",
+    "vins": r"(?<![^\W\d_])vins(?![^\W\d_])",
 })
 
 _STRICT_WORD_KEYWORDS = {
@@ -1687,7 +1709,9 @@ HOSPITALITY_NAME_RE = re.compile(
     r"weinstube|straußwirtschaft|strausswirtschaft|buschenschank|besenwirtschaft|heuriger|"
     r"hotel|hotell|resort|spa|wellness|pensiune|restauracja|karczma|hospoda|penzion|"
     r"csárda|étterem|konoba|restoran|gostilna|kafana|taverna|ravintola|"
-    r"готель|отель|ресторан|паб|корчма|колиба|садиба|база\s+відпочинку|база\s+отдыха|ταβέρνα|ξενοδοχείο"
+    r"готель|отель|ресторан|паб|корчма|колиба|садиба|база\s+відпочинку|база\s+отдыха|"
+    r"баня|банька|сауна|чан|чани|котедж\w*|коттедж\w*|будиночк\w*|домик\w*|відпочинк\w*|заміськ\w*\s+комплекс|загородн\w*\s+комплекс|"
+    r"sauna|glamping|ταβέρνα|ξενοδοχείο"
     r")(?![^\W\d_])",
     re.I,
 )
@@ -1898,9 +1922,10 @@ def normalize_osm_element(
     email = (tags.get("email") or tags.get("contact:email") or "").strip() or None
 
     takeaway_uncertain = is_uncertain_takeaway_venue(tags, categories, is_vending, oh_raw)
+    has_real_website = bool(website and not is_social_or_messenger_url(website))
 
     if "producer" in categories and "farm_shop" not in categories and not is_24_7:
-        if takeaway_uncertain and not (website and not is_social_or_messenger_url(website)) and not phone and not email:
+        if takeaway_uncertain and not has_real_website and not phone and not email:
             return {
                 "id": point_id,
                 "name": tags.get("name") or point_id,
@@ -1909,7 +1934,7 @@ def normalize_osm_element(
                 "tags": tags,
                 "quarantine_reason": "hospitality_no_contacts_or_takeaway",
             }, "hospitality_no_contacts_or_takeaway"
-        if not website and not phone and not email and not oh_raw:
+        if not has_real_website and not phone and not email and not oh_raw:
             return {
                 "id": point_id,
                 "name": tags.get("name") or point_id,
@@ -2036,6 +2061,32 @@ def normalize_osm_element(
             "osm_url": osm_url,
             "quarantine_reason": "empty_card_no_data",
         }, "empty_card_no_data"
+
+    if (
+        "producer" in categories
+        and "farm_shop" not in categories
+        and not is_24_7
+        and not has_contact
+        and not email
+        and not has_address
+    ):
+        return {
+            "id": point_id,
+            "name": name,
+            "region_id": region["id"],
+            "osm_url": osm_url,
+            "quarantine_reason": "producer_no_contacts_or_address",
+        }, "producer_no_contacts_or_address"
+
+    if not products_l1 and not products_l2 and not has_real_website and not is_24_7:
+        if not has_contact or not has_hours:
+            return {
+                "id": point_id,
+                "name": name,
+                "region_id": region["id"],
+                "osm_url": osm_url,
+                "quarantine_reason": "empty_products_incomplete",
+            }, "empty_products_incomplete"
 
     point: dict[str, Any] = {
         "id": point_id,
@@ -2209,6 +2260,109 @@ def stable_manual_id(rid: str, mp: dict[str, Any]) -> str:
     return f"manual-{rid}-{digest}"
 
 
+L2_TO_L1_MAP: dict[str, str] = {l2: l1 for _, l1, l2 in PRODUCT_RULES}
+
+
+def normalize_manual_point(mp: dict[str, Any], region: dict[str, Any]) -> dict[str, Any]:
+    """Fill missing schema fields for lightweight manual entries in data/manual/points.json."""
+    out = dict(mp)
+    rid = region["id"]
+    out.setdefault("region_id", rid)
+    out.setdefault("country", region["country"])
+    out.setdefault("source", "manual")
+    out["lat"] = round(float(out["lat"]), 6)
+    out["lon"] = round(float(out["lon"]), 6)
+    out.setdefault("id", stable_manual_id(rid, out))
+
+    is_24_7 = bool(out.get("is_24_7"))
+    is_vending = bool(out.get("is_vending"))
+    cats = list(out.get("categories") or [])
+    if not cats:
+        cats = ["vending"] if (is_vending or is_24_7) else ["farm_shop"]
+    out["categories"] = cats
+    out["is_24_7"] = is_24_7
+    out["is_vending"] = is_vending or ("vending" in cats)
+
+    l2 = strip_redundant_generic_products(list(out.get("products_l2") or []))
+    l1 = list(out.get("products_l1") or [])
+    for k2 in l2:
+        k1 = L2_TO_L1_MAP.get(k2)
+        if k1 and k1 not in l1:
+            l1.append(k1)
+    out["products_l1"] = l1
+    out["products_l2"] = l2
+    out.setdefault("products_confirmed", list(l2))
+    out.setdefault("products_inferred", [])
+
+    raw_hours = out.get("hours")
+    if isinstance(raw_hours, str):
+        oh = raw_hours.strip()
+        out["hours"] = {
+            "shop": oh if ("farm_shop" in cats or "producer" in cats) else None,
+            "self_service": oh if out["is_vending"] else None,
+            "raw": oh or None,
+        }
+    elif isinstance(raw_hours, dict):
+        out["hours"] = {
+            "shop": raw_hours.get("shop"),
+            "self_service": raw_hours.get("self_service"),
+            "raw": raw_hours.get("raw") or raw_hours.get("shop") or raw_hours.get("self_service"),
+        }
+    else:
+        oh = "24/7" if is_24_7 else None
+        out["hours"] = {"shop": None, "self_service": oh if out["is_vending"] else None, "raw": oh}
+
+    raw_addr = out.get("address")
+    if isinstance(raw_addr, str):
+        fmt = raw_addr.strip() or None
+        out["address"] = {"street": fmt, "postcode": None, "city": None, "formatted": fmt}
+    elif isinstance(raw_addr, dict):
+        street = raw_addr.get("street")
+        pc = raw_addr.get("postcode")
+        city = raw_addr.get("city")
+        city_part = " ".join(x for x in (pc, city) if x)
+        fmt = raw_addr.get("formatted") or (", ".join(x for x in (street, city_part) if x) or None)
+        out["address"] = {"street": street, "postcode": pc, "city": city, "formatted": fmt}
+    else:
+        out["address"] = {"street": None, "postcode": None, "city": None, "formatted": None}
+
+    raw_contacts = out.get("contacts")
+    if not isinstance(raw_contacts, dict):
+        raw_contacts = {}
+    out["contacts"] = {
+        "website": clean_url(raw_contacts.get("website") or out.pop("website", None)),
+        "phone": clean_phone(raw_contacts.get("phone") or out.pop("phone", None)),
+    }
+
+    out.setdefault("payments", [])
+    out.setdefault("amenities", {"tasting": False, "tours": False, "parking": False, "workshops": False})
+    out.setdefault("notes", None)
+    out.setdefault("organic", False)
+    out.setdefault("gmo_free", False)
+    out.setdefault("seasonal", False)
+    out.setdefault("self_service", out["is_vending"] or ("honesty_box" in out["payments"]))
+    out.setdefault("own_production", True)
+    out.setdefault("pick_your_own", False)
+    out.setdefault("preorder", False)
+    out.setdefault("takeaway_uncertain", False)
+    out.setdefault("photos", [])
+    out.setdefault("name_is_fallback", False)
+
+    has_address = bool(out["address"].get("formatted"))
+    has_hours = bool(out["hours"].get("raw") or out["hours"].get("shop") or out["hours"].get("self_service") or is_24_7)
+    site = out["contacts"].get("website")
+    has_contact = bool(out["contacts"].get("phone") or (site and not is_social_or_messenger_url(site)))
+    has_confirmed = bool(out.get("products_confirmed") or l2)
+    out["data_quality"] = {
+        "score": (25 if has_address else 0) + (25 if has_hours else 0) + (25 if has_contact else 0) + (25 if has_confirmed else 0),
+        "has_address": has_address,
+        "has_hours": has_hours,
+        "has_contact": has_contact,
+        "has_confirmed_products": has_confirmed,
+    }
+    return out
+
+
 def merge_manual_for_region(
     auto_points: list[dict[str, Any]],
     manual_points: list[dict[str, Any]],
@@ -2267,8 +2421,7 @@ def merge_manual_for_region(
             merged[matched_idx] = combined
         else:
             mp.pop("override_nearby", None)
-            mp.setdefault("id", stable_manual_id(rid, mp))
-            merged.append(mp)
+            merged.append(normalize_manual_point(mp, region))
 
     return dedupe_points(merged)
 
@@ -2620,7 +2773,7 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.7")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.8")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")
