@@ -1,48 +1,242 @@
 {
-  "updated_at": "2026-12-27T14:28:37Z",
-  "queue_total": 0,
-  "queue_remaining": 0,
-  "checked_this_run": 0,
-  "ok_this_run": 0,
+  "updated_at": "2026-12-27T16:29:36Z",
+  "queue_total": 16779,
+  "queue_remaining": 15279,
+  "checked_this_run": 1500,
+  "ok_this_run": 1129,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
-  "non_direct_this_run": 0,
-  "parked_this_run": 0,
-  "dead_this_run": 0,
-  "ssl_error_this_run": 0,
+  "non_direct_this_run": 2,
+  "parked_this_run": 7,
+  "dead_this_run": 211,
+  "ssl_error_this_run": 50,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 0,
-  "total_cached_sites": 11535,
-  "enriched_points": 15,
-  "added_product_tags": 30,
-  "excluded_non_direct_total": 0,
+  "error_this_run": 101,
+  "total_cached_sites": 12957,
+  "enriched_points": 1175,
+  "added_product_tags": 2680,
+  "excluded_non_direct_total": 2,
   "directory_sites_total": 0,
-  "dead_sites_total": 4,
-  "ssl_sites_total": 0,
-  "pending_recheck_total": 939,
-  "excluded_non_direct_sample": [],
+  "dead_sites_total": 69,
+  "ssl_sites_total": 51,
+  "pending_recheck_total": 1037,
+  "excluded_non_direct_sample": [
+    {
+      "id": "osm-node-9203374254",
+      "name": "Branderiet",
+      "url": "https://branderiet.dk/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-8691498418",
+      "name": "Skelleris Webshop",
+      "url": "https://www.skelleris.dk/",
+      "reason": "no_retail_b2b_or_online_only"
+    }
+  ],
   "directory_sites_sample": [],
   "dead_sites_sample": [
     {
-      "id": "osm-node-9906912885",
-      "name": "Castlehill",
-      "url": "https://www.castlehill.beer/"
+      "id": "osm-node-8061938171",
+      "name": "Hofladen Jaklhof",
+      "url": "https://www.jaklhof.at/fuer-dich/"
     },
     {
-      "id": "osm-node-3920649052",
-      "name": "Кельтський Двір",
-      "url": "http://keltic-yard.com"
+      "id": "osm-node-11054242634",
+      "name": "Автомат • Der Hofveitl",
+      "url": "https://meinhof-meinweg.at/at/der-hofveitl"
     },
     {
-      "id": "osm-node-6600848409",
-      "name": "Одеська приватна пивоварня",
-      "url": "https://pivoodessa.od.ua/"
+      "id": "osm-node-5108237582",
+      "name": "Lafferhof 24h Frischeautomat",
+      "url": "https://www.kulinarisches-erbe.at/produzent/lafferhof/"
     },
     {
-      "id": "osm-node-9211954295",
-      "name": "Черкаська Баварія",
-      "url": "http://bavaria.ck.ua/"
+      "id": "osm-node-4720464511",
+      "name": "Delices Fermiers",
+      "url": "http://www.delicesfermiers.be/"
+    },
+    {
+      "id": "osm-node-9671030917",
+      "name": "Ferme Lejeune",
+      "url": "https://ferme-lejeune-hognoul.business.site/"
+    },
+    {
+      "id": "osm-node-5269966552",
+      "name": "Haflingerhof",
+      "url": "https://www.haflingerhof.ch"
+    },
+    {
+      "id": "osm-node-6879384709",
+      "name": "Hofladen Familie Sigrist",
+      "url": "https://sigi-buur.business.site/"
+    },
+    {
+      "id": "osm-node-7481816432",
+      "name": "Hoflädeli Frei",
+      "url": "https://www.frei-hoerhausen.ch/hofladen.php"
+    },
+    {
+      "id": "osm-node-1424453659",
+      "name": "Schaub's Bauernhof-Glace",
+      "url": "https://www.langacker.ch/rund-ums-glace/schaubs-bauernhofglace"
+    },
+    {
+      "id": "osm-node-10261890330",
+      "name": "Schnyderhof",
+      "url": "https://www.schnyderhof.ch/hof-bewohner"
+    },
+    {
+      "id": "osm-node-6234518693",
+      "name": "SennHofladen",
+      "url": "http://sennhofladen.ch/"
+    },
+    {
+      "id": "osm-node-8869676778",
+      "name": "rosaduft und dornen",
+      "url": "http://rosaduft.ch/"
+    },
+    {
+      "id": "osm-node-12618227351",
+      "name": "Фермерская лавка",
+      "url": "https://haemmigs-hoflaedeli.ch"
+    },
+    {
+      "id": "osm-node-11805519016",
+      "name": "Agro Idée",
+      "url": "https://www.agro-idee.ch/"
+    },
+    {
+      "id": "osm-way-242083822",
+      "name": "Bangomarkt",
+      "url": "https://www.bangomarkt.com/"
+    },
+    {
+      "id": "osm-node-13083871435",
+      "name": "Bec à Bonbons",
+      "url": "https://becabonbons.ch"
+    },
+    {
+      "id": "osm-node-8630135550",
+      "name": "Bösigers Hofladen",
+      "url": "https://bösigershofladen.ch"
+    },
+    {
+      "id": "osm-node-10007187893",
+      "name": "Maag's Hoflädeli",
+      "url": "http://www.maags-hofprodukte.ch/"
+    },
+    {
+      "id": "osm-way-1247685915",
+      "name": "Self-Pick Schiffenen",
+      "url": "http://www.selfpick.ch"
+    },
+    {
+      "id": "osm-node-6083555256",
+      "name": "Vogt Farm",
+      "url": "https://www.vogtfarm.ch/"
     }
   ],
-  "ssl_sites_sample": []
+  "ssl_sites_sample": [
+    {
+      "id": "osm-node-9592180045",
+      "name": "Chrimberg-Hof",
+      "url": "https://www.chrimberg-hof.ch/"
+    },
+    {
+      "id": "osm-node-10188333265",
+      "name": "Kalberei Ober Schluchen",
+      "url": "https://kalberei.ch/"
+    },
+    {
+      "id": "osm-node-12995780208",
+      "name": "Villa Betlis",
+      "url": "https://villam.ch"
+    },
+    {
+      "id": "osm-node-4081217353",
+      "name": "Фермерская лавка (Via al Ronco)",
+      "url": "https://www.dioniso.ch/"
+    },
+    {
+      "id": "osm-node-9661113540",
+      "name": "Hofladen Wald-und-Tier",
+      "url": "https://www.wald-und-tier.ch/"
+    },
+    {
+      "id": "osm-node-9942817509",
+      "name": "Фермерская лавка",
+      "url": "https://regio-farm.ch"
+    },
+    {
+      "id": "osm-node-7956313354",
+      "name": "Ovocnářské družstvo - obchod",
+      "url": "https://www.jablka.cz/"
+    },
+    {
+      "id": "osm-node-12161503450",
+      "name": "Žácký pivovar Auersperg",
+      "url": "https://www.pivovarauersperg.cz/"
+    },
+    {
+      "id": "osm-node-12288958991",
+      "name": "Borst",
+      "url": "https://www.direktvermarktung-borst.de/index.php/hofladen"
+    },
+    {
+      "id": "osm-node-8315909606",
+      "name": "Schererhof",
+      "url": "https://www.genuss-vom-schererhof.de/hofladen/"
+    },
+    {
+      "id": "osm-node-1364216887",
+      "name": "Hofladen Kilchberg",
+      "url": "https://hofladen-kilchberg.jimdo.com"
+    },
+    {
+      "id": "osm-node-10541849764",
+      "name": "Bioland-Hof Heber",
+      "url": "https://www.biolandhof-heber.de"
+    },
+    {
+      "id": "osm-node-14268670007",
+      "name": "Bauernmarkt Boltenhagen",
+      "url": "https://www.bauernmarkt-boltenhagen.de/start/"
+    },
+    {
+      "id": "osm-way-158670786",
+      "name": "Biohof Haithabu",
+      "url": "https://www.biohof-haithabu.de/"
+    },
+    {
+      "id": "osm-node-6405671511",
+      "name": "Hof Prüßmann",
+      "url": "https://hof-pruessmann.jimdo.com/"
+    },
+    {
+      "id": "osm-node-9814962705",
+      "name": "Hof Röhrkasten",
+      "url": "https://www.spargelhof-roehrkasten.de/"
+    },
+    {
+      "id": "osm-node-5652162170",
+      "name": "Фермерская лавка",
+      "url": "https://www.obsthofreikfeindt.de/"
+    },
+    {
+      "id": "osm-node-6333610962",
+      "name": "Sommers Hofladen",
+      "url": "https://www.sommers-hof.de/"
+    },
+    {
+      "id": "osm-way-446551896",
+      "name": "Haus Vogelsang Landfrucht GbR",
+      "url": "https://www.landfrucht.de/"
+    },
+    {
+      "id": "osm-node-4361439078",
+      "name": "Hofladen Oesehof Seifersdorf",
+      "url": "https://www.oese-hof-seifersdorf.de/"
+    }
+  ]
 }
