@@ -1,0 +1,185 @@
+{
+  "type": "FeatureCollection",
+  "name": "rootfaro_excluded_zones_ua",
+  "metadata": {
+    "country": "UA",
+    "purpose": "Hide points in Crimea and temporarily occupied / active combat zones of Ukraine",
+    "updated_at": "2026-12-27"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ua-crimea",
+        "name": "Crimea & Sevastopol",
+        "reason": "excluded_zone_ua"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.4,
+              45.4
+            ],
+            [
+              32.95,
+              45.85
+            ],
+            [
+              33.5,
+              46.22
+            ],
+            [
+              34.35,
+              46.15
+            ],
+            [
+              35.1,
+              45.95
+            ],
+            [
+              36.7,
+              45.55
+            ],
+            [
+              36.7,
+              44.95
+            ],
+            [
+              35.6,
+              44.8
+            ],
+            [
+              34.35,
+              44.3
+            ],
+            [
+              33.3,
+              44.35
+            ],
+            [
+              33.15,
+              44.85
+            ],
+            [
+              32.4,
+              45.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ua-occupied-frontline",
+        "name": "Occupied territories & active combat frontline (East & South UA)",
+        "reason": "excluded_zone_ua"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              31.48,
+              46.5
+            ],
+            [
+              32.15,
+              46.62
+            ],
+            [
+              32.55,
+              46.7
+            ],
+            [
+              33.1,
+              46.88
+            ],
+            [
+              33.85,
+              47.42
+            ],
+            [
+              34.48,
+              47.55
+            ],
+            [
+              35.3,
+              47.58
+            ],
+            [
+              35.95,
+              47.62
+            ],
+            [
+              36.75,
+              47.92
+            ],
+            [
+              37.05,
+              48.35
+            ],
+            [
+              37.55,
+              48.68
+            ],
+            [
+              37.75,
+              49.05
+            ],
+            [
+              37.5,
+              49.78
+            ],
+            [
+              37.15,
+              50.2
+            ],
+            [
+              36.65,
+              50.36
+            ],
+            [
+              38.2,
+              50.25
+            ],
+            [
+              40.25,
+              49.6
+            ],
+            [
+              40.25,
+              47.7
+            ],
+            [
+              38.3,
+              47.0
+            ],
+            [
+              36.6,
+              46.4
+            ],
+            [
+              34.8,
+              45.95
+            ],
+            [
+              33.5,
+              46.18
+            ],
+            [
+              32.5,
+              45.95
+            ],
+            [
+              31.48,
+              46.5
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
