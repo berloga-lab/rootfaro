@@ -1,229 +1,205 @@
 {
-  "updated_at": "2026-12-27T05:41:36Z",
-  "queue_total": 30,
-  "queue_remaining": 0,
-  "checked_this_run": 30,
-  "ok_this_run": 20,
-  "social_redirect_this_run": 0,
-  "directory_this_run": 0,
-  "non_direct_this_run": 0,
-  "parked_this_run": 0,
-  "dead_this_run": 9,
-  "ssl_error_this_run": 1,
+  "updated_at": "2026-12-27T05:54:47Z",
+  "queue_total": 17433,
+  "queue_remaining": 15933,
+  "checked_this_run": 1500,
+  "ok_this_run": 1171,
+  "social_redirect_this_run": 2,
+  "directory_this_run": 2,
+  "non_direct_this_run": 4,
+  "parked_this_run": 8,
+  "dead_this_run": 144,
+  "ssl_error_this_run": 30,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 0,
-  "total_cached_sites": 6987,
-  "enriched_points": 4689,
-  "added_product_tags": 20224,
-  "excluded_non_direct_total": 0,
-  "directory_sites_total": 0,
-  "dead_sites_total": 208,
-  "ssl_sites_total": 53,
-  "pending_recheck_total": 582,
-  "excluded_non_direct_sample": [],
-  "directory_sites_sample": [],
+  "error_this_run": 139,
+  "total_cached_sites": 8487,
+  "enriched_points": 1222,
+  "added_product_tags": 2447,
+  "excluded_non_direct_total": 4,
+  "directory_sites_total": 2,
+  "dead_sites_total": 8,
+  "ssl_sites_total": 31,
+  "pending_recheck_total": 729,
+  "excluded_non_direct_sample": [
+    {
+      "id": "osm-node-11865918774",
+      "name": "Barley Field",
+      "url": "https://www.barleyfield.dk/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-12960230271",
+      "name": "Wild Distillery",
+      "url": "https://wilddistillery.dk/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-11352522515",
+      "name": "La micro-ferme des États Unis",
+      "url": "https://www.etatsunis.farm",
+      "reason": "no_retail_b2b_or_online_only"
+    },
+    {
+      "id": "osm-way-929329126",
+      "name": "Cotswolds Distillery",
+      "url": "https://www.cotswoldsdistillery.com/",
+      "reason": "wide_retail_distribution"
+    }
+  ],
+  "directory_sites_sample": [
+    {
+      "id": "osm-node-10017773661",
+      "name": "Amap de Jon'",
+      "url": "https://www.amap44.org/item/amap-de-jon/"
+    },
+    {
+      "id": "osm-node-1865786350",
+      "name": "Ferme de Fons des Ores",
+      "url": "https://www.ferme-biologique.fr/"
+    }
+  ],
   "dead_sites_sample": [
     {
-      "id": "osm-node-4911491735",
-      "name": "Kantina Kokomani Vineyard",
-      "url": "http://www.kokomani-winery.com/winery/"
+      "id": "osm-node-9283167395",
+      "name": "DK Kød",
+      "url": "https://xn--grillkd-v1a.dk/"
     },
     {
-      "id": "osm-node-5237135010",
-      "name": "Kantina e Veres \"Enisa\"",
-      "url": "http://wineroad.al/?page_id=527"
+      "id": "osm-node-10712095956",
+      "name": "Holtensminde Vingaard",
+      "url": "https://holtensminde.dk/"
     },
     {
-      "id": "osm-node-3737018364",
-      "name": "Çobo Winery",
-      "url": "http://www.cobowineryonline.com/"
+      "id": "osm-node-9339143766",
+      "name": "Zenas Pedersholt",
+      "url": "https://zenas.dk/"
     },
     {
-      "id": "osm-node-12384393019",
-      "name": "Biohof Weber",
-      "url": "https://www.biohof-weber.at"
+      "id": "osm-node-5378030633",
+      "name": "Mémoire de la vigne",
+      "url": "https://www.vigneantan.com/"
     },
     {
-      "id": "osm-node-2477829955",
-      "name": "Eva's Naturkostladen",
-      "url": "https://www.evas-naturkostladen.at/"
+      "id": "osm-node-13052288801",
+      "name": "Yarde Cider",
+      "url": "https://orcharddrinks.co.uk"
     },
     {
-      "id": "osm-node-12182674468",
-      "name": "Kürnberger Ziege",
-      "url": "https://www.kuernbergerziege.at/impressum/"
+      "id": "osm-node-12506728000",
+      "name": "Casal Pilozzo",
+      "url": "https://www.casalpilozzo.it/"
     },
     {
-      "id": "osm-node-9792526210",
-      "name": "Natur ab Hof",
-      "url": "https://www.sonnenklee.at/erdbeeren/"
+      "id": "osm-node-7458936321",
+      "name": "Cooperativa Sociale Palazzetti",
+      "url": "http://www.coopalazzetti.it"
     },
     {
-      "id": "osm-node-2562938229",
-      "name": "Winzerhof Otto Kletzer",
-      "url": "https://www.kletzerwein.com"
-    },
-    {
-      "id": "osm-way-152683741",
-      "name": "Ziegenhof Welser Heide",
-      "url": "http://www.ziegenhof-welserheide.at/"
-    },
-    {
-      "id": "osm-way-262435679",
-      "name": "Фермерская лавка (Wachtberg)",
-      "url": "http://www.waldviertlerkraeuter.at"
-    },
-    {
-      "id": "osm-node-7096872852",
-      "name": "Arztenbauerhof",
-      "url": "http://www.arztenbauerhof.at/index.html"
-    },
-    {
-      "id": "osm-node-9525241080",
-      "name": "Biohof Freiler",
-      "url": "https://www.freiler-milch.at/"
-    },
-    {
-      "id": "osm-node-4704789190",
-      "name": "Franz Kicker",
-      "url": "https://www.kicker.or.at/"
-    },
-    {
-      "id": "osm-node-4704795104",
-      "name": "Haus 3 Thermen",
-      "url": "http://www.haus3thermen.at"
-    },
-    {
-      "id": "osm-way-285102389",
-      "name": "Hofladen Kröpfl",
-      "url": "http://www.hofladen-kroepfl.at/"
-    },
-    {
-      "id": "osm-node-9626616900",
-      "name": "De Fruitschuur",
-      "url": "https://fruitschuurrillaar.be/"
-    },
-    {
-      "id": "osm-node-5695241242",
-      "name": "Fruitmarkt Cools",
-      "url": "https://www.fruitmarktcools.be/"
-    },
-    {
-      "id": "osm-node-7572669373",
-      "name": "Fruitmarkt Cools (Meerhout)",
-      "url": "https://www.fruitmarktcools.be/onze-winkels/meerhout/"
-    },
-    {
-      "id": "osm-node-7655714125",
-      "name": "La boutique de terroirs",
-      "url": "http://www.boutiquedeterroirs.be/"
-    },
-    {
-      "id": "osm-node-7025707775",
-      "name": "Ferme de la barrière",
-      "url": "http://www.fermedelabarriere.be/"
+      "id": "osm-node-1607632802",
+      "name": "Corte Fenilazzo",
+      "url": "https://cortefenilazzo.it/"
     }
   ],
   "ssl_sites_sample": [
     {
-      "id": "osm-node-10914653769",
-      "name": "Biobauernhof Leeb",
-      "url": "https://www.bauernhof-leeb.at"
+      "id": "osm-way-99009150",
+      "name": "Chateau Bzenec",
+      "url": "https://www.chateaubzenec.cz/"
     },
     {
-      "id": "osm-node-958135672",
-      "name": "Biogemüße Hummer / Stemberger",
-      "url": "http://bio-leonding.jimdo.com"
+      "id": "osm-way-256184942",
+      "name": "Helf",
+      "url": "https://www.pivovarhelf.cz/"
     },
     {
-      "id": "osm-way-377203582",
-      "name": "Hauer der Biobauer",
-      "url": "https://www.hauerderbiobauer.at/"
+      "id": "osm-way-60691960",
+      "name": "Pivovar Rampušák",
+      "url": "https://www.pivovardobruska.cz/"
     },
     {
-      "id": "osm-node-9001112246",
-      "name": "Jagahof Dangl",
-      "url": "https://www.jagahof.at/"
+      "id": "osm-node-5587521940",
+      "name": "Weingut Bierle & Gästehaus Vinetum",
+      "url": "https://www.weingut-bierle.de/"
     },
     {
-      "id": "osm-node-10124252761",
-      "name": "Little-Texas Ranch",
-      "url": "https://www.little-texas.at/"
+      "id": "osm-node-12801763954",
+      "name": "Imkerei Goldmann",
+      "url": "https://www.imkerei-goldmann.de"
     },
     {
-      "id": "osm-way-440596833",
-      "name": "Hirmann",
-      "url": "https://www.alles-essig.at/"
+      "id": "osm-node-7357058242",
+      "name": "Автомат • Fleischerei Stefan Schulz GmbH",
+      "url": "https://www.fleischerei-schulz.de/"
     },
     {
-      "id": "osm-way-208562323",
-      "name": "Regele Keuschn`",
-      "url": "https://www.kuerbiskerne.at/"
+      "id": "osm-node-9347124623",
+      "name": "Avijll",
+      "url": "https://www.avijll.dk/"
     },
     {
-      "id": "osm-node-6509413254",
-      "name": "Фермерская лавка (Masternitzen)",
-      "url": "https://lucky-bur.jimdo.com/"
+      "id": "osm-node-9283167392",
+      "name": "Kræmmergaard",
+      "url": "https://www.xn--krmmergrd-c3af.dk/"
     },
     {
-      "id": "osm-way-439190448",
-      "name": "Pom d'Happy",
-      "url": "http://www.pomdhappy.biz"
+      "id": "osm-node-8809600517",
+      "name": "Lerbjerg skov & vingård",
+      "url": "https://www.lerbjergskov.dk/"
     },
     {
-      "id": "osm-node-3782570244",
-      "name": "Obsthof Hoffmann",
-      "url": "http://www.obsthof-hoffmann.de"
+      "id": "osm-node-4724723307",
+      "name": "Sneum Vingård",
+      "url": "https://www.sneumvingaard.com/vineri/"
     },
     {
-      "id": "osm-way-452754163",
-      "name": "Hof Schäfer",
-      "url": "https://www.hof-schaefer.de/"
+      "id": "osm-node-8809516117",
+      "name": "Vinhuset Gabriel",
+      "url": "https://www.vh-gabriel.dk/"
     },
     {
-      "id": "osm-node-7613529652",
-      "name": "Hof Spielbrink",
-      "url": "https://www.dorbaum-spargel.de/"
+      "id": "osm-node-10828041181",
+      "name": "Âvijll - Vådrummet",
+      "url": "https://www.avijll.dk/"
     },
     {
-      "id": "osm-node-7701788326",
-      "name": "Hofladen Buerbank",
-      "url": "https://www.hofladen-buerbank.de/"
+      "id": "osm-way-119226160",
+      "name": "Bodega Sotes",
+      "url": "https://cooperativadesotes.com/"
     },
     {
-      "id": "osm-node-10121392311",
-      "name": "Hofladen Terwei",
-      "url": "https://www.hofladen-terwei.de"
+      "id": "osm-node-10115758715",
+      "name": "Tierra de Cubas",
+      "url": "https://www.tierradecubas.es/"
     },
     {
-      "id": "osm-way-188475425",
-      "name": "Irmgards Bauernlädchen",
-      "url": "https://www.irmgards-bauernlaedchen.de/"
+      "id": "osm-node-13867227718",
+      "name": "Perroflaco",
+      "url": "https://cervezaperroflaco.com"
     },
     {
-      "id": "osm-node-1629675436",
-      "name": "Lütke Zutelgte",
-      "url": "https://www.luetkezutelgte.de/"
+      "id": "osm-node-7529999306",
+      "name": "AMAP La Rainette",
+      "url": "https://amaplarainette.fr"
     },
     {
-      "id": "osm-way-285494748",
-      "name": "Niederrhein-Westfälische Braumanufaktur",
-      "url": "https://www.nrw-braumanufaktur.nrw/"
+      "id": "osm-node-4546174323",
+      "name": "Bières artisanales Artzner",
+      "url": "https://www.biereperle.com"
     },
     {
-      "id": "osm-node-1990235278",
-      "name": "Brasselers Bauernladen",
-      "url": "https://brasselers-bauernladen.de/"
+      "id": "osm-node-7038471014",
+      "name": "Cave des Grands Crus Blancs",
+      "url": "https://www.lesgrandscrusblancs.com/"
     },
     {
-      "id": "osm-node-5384277403",
-      "name": "Bio Oase",
-      "url": "http://www.biooase-bioprodukte.de/biooase"
+      "id": "osm-node-7809836481",
+      "name": "Ferme de la Grange en Haye",
+      "url": "https://www.ferme-de-la-grange-en-haye.fr/"
     },
     {
-      "id": "osm-node-9223556645",
-      "name": "Fjand Gårdbutik",
-      "url": "https://fjand-gaardbutik.dk/"
+      "id": "osm-node-4853114407",
+      "name": "Brasserie des 3 loups",
+      "url": "https://www.brasserie-les3loups.com/"
     }
   ]
 }
