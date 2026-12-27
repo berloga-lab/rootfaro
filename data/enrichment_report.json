@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-27T17:12:06Z",
-  "queue_total": 28,
+  "updated_at": "2026-12-27T19:40:16Z",
+  "queue_total": 26,
   "queue_remaining": 0,
-  "checked_this_run": 28,
-  "ok_this_run": 26,
+  "checked_this_run": 26,
+  "ok_this_run": 24,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
   "non_direct_this_run": 2,
@@ -13,19 +13,31 @@
   "blocked_ssrf_this_run": 0,
   "error_this_run": 0,
   "total_cached_sites": 12957,
-  "enriched_points": 211,
-  "added_product_tags": 54,
-  "excluded_non_direct_total": 2,
+  "enriched_points": 462,
+  "added_product_tags": 36,
+  "excluded_non_direct_total": 4,
   "directory_sites_total": 0,
   "dead_sites_total": 5,
   "ssl_sites_total": 0,
-  "pending_recheck_total": 1037,
+  "pending_recheck_total": 1017,
   "excluded_non_direct_sample": [
+    {
+      "id": "osm-way-852326161",
+      "name": "Hott's, Хотяніська броварня",
+      "url": "https://www.pivo.kiev.ua/",
+      "reason": "hotel_spa_hospitality"
+    },
     {
       "id": "osm-node-10143784096",
       "name": "Кіблер",
       "url": "https://publo.com.ua/",
       "reason": "hotel_spa_hospitality"
+    },
+    {
+      "id": "osm-node-11056314448",
+      "name": "Пивне Ремесло",
+      "url": "https://pivnoe-remeslo.com.ua",
+      "reason": "chain_or_aggregator_delivery"
     },
     {
       "id": "osm-way-181600832",
