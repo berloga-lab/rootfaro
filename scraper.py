@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v3.5 — Full Europe (38 Countries) + Fast Streaming Osmium & Prefetch)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.6 — Full Europe + UA/Crimea Geo-Exclusion & Boundary-Safe Product Rules)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -48,6 +48,7 @@ QUARANTINE_DIR = DATA_DIR / "quarantine"
 COUNTRIES_DIR = DATA_DIR / "countries"
 MANUAL_POINTS_FILE = DATA_DIR / "manual" / "points.json"
 MANUAL_EXCLUDE_FILE = DATA_DIR / "manual" / "exclude.json"
+UA_EXCLUDED_ZONES_FILE = DATA_DIR / "excluded_zones_ua.geojson"
 ALL_POINTS_FILE = DATA_DIR / "all_points.json"
 INDEX_FILE = DATA_DIR / "index.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
@@ -59,7 +60,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.5 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.6 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 35
 HTTP_TIMEOUT = 45
 REGION_DEADLINE_SEC = 90
@@ -323,6 +324,107 @@ def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     dl = math.radians(lon2 - lon1)
     a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
     return r * 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+
+_EXCLUDED_ZONES_CACHE: dict[str, list[dict[str, Any]]] = {}
+
+
+def _ring_bbox(ring: list[list[float]]) -> tuple[float, float, float, float]:
+    lons = [pt[0] for pt in ring]
+    lats = [pt[1] for pt in ring]
+    return min(lats), min(lons), max(lats), max(lons)
+
+
+def _point_in_ring(lon: float, lat: float, ring: list[list[float]]) -> bool:
+    inside = False
+    n = len(ring)
+    if n < 3:
+        return False
+    j = n - 1
+    for i in range(n):
+        xi, yi = ring[i][0], ring[i][1]
+        xj, yj = ring[j][0], ring[j][1]
+        if (yi > lat) != (yj > lat):
+            denom = yj - yi
+            if denom != 0.0:
+                x_intersect = (xj - xi) * (lat - yi) / denom + xi
+                if lon < x_intersect:
+                    inside = not inside
+        j = i
+    return inside
+
+
+def _point_in_polygon(lon: float, lat: float, rings: list[list[list[float]]]) -> bool:
+    if not rings or not _point_in_ring(lon, lat, rings[0]):
+        return False
+    for hole in rings[1:]:
+        if _point_in_ring(lon, lat, hole):
+            return False
+    return True
+
+
+def load_excluded_geo_zones(path: Path | None = None) -> list[dict[str, Any]]:
+    """Load GeoJSON exclusion polygons (e.g. data/excluded_zones_ua.geojson) with precomputed bboxes."""
+    target = path or UA_EXCLUDED_ZONES_FILE
+    key = str(target.resolve())
+    if key in _EXCLUDED_ZONES_CACHE:
+        return _EXCLUDED_ZONES_CACHE[key]
+    zones: list[dict[str, Any]] = []
+    if not target.exists():
+        _EXCLUDED_ZONES_CACHE[key] = zones
+        return zones
+    try:
+        raw = json.loads(target.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"  [!] Не удалось прочитать гео-маску {target}: {exc}", flush=True)
+        _EXCLUDED_ZONES_CACHE[key] = zones
+        return zones
+
+    features = raw.get("features", []) if isinstance(raw, dict) else []
+    for idx, feat in enumerate(features):
+        if not isinstance(feat, dict):
+            continue
+        geom = feat.get("geometry") or {}
+        gtype = geom.get("type")
+        coords = geom.get("coordinates") or []
+        props = feat.get("properties") or {}
+        zid = str(props.get("id") or props.get("name") or f"zone-{idx}")
+        polys: list[list[list[list[float]]]] = []
+        if gtype == "Polygon" and coords:
+            polys.append(coords)
+        elif gtype == "MultiPolygon" and coords:
+            polys.extend(coords)
+        for poly in polys:
+            if not poly or not poly[0]:
+                continue
+            zones.append({
+                "id": zid,
+                "bbox": _ring_bbox(poly[0]),
+                "rings": poly,
+            })
+    _EXCLUDED_ZONES_CACHE[key] = zones
+    return zones
+
+
+def is_point_in_excluded_geo_zones(
+    lat: float,
+    lon: float,
+    country: str = "",
+    zones: list[dict[str, Any]] | None = None,
+) -> str | None:
+    """Return excluded zone ID if (lat, lon) falls inside UA/Crimea exclusion mask, else None."""
+    if country and country.strip().upper() != "UA":
+        return None
+    active_zones = zones if zones is not None else load_excluded_geo_zones()
+    if not active_zones:
+        return None
+    for z in active_zones:
+        s, w, n, e = z["bbox"]
+        if not (s <= lat <= n and w <= lon <= e):
+            continue
+        if _point_in_polygon(lon, lat, z["rings"]):
+            return z["id"]
+    return None
 
 
 def normalize_country_code(raw_country: str, rid: str) -> str:
@@ -1224,6 +1326,13 @@ _SAFE_KEYWORD_PATTERNS: dict[str, str] = {
     "beer": r"(?<![a-zäöüß])(?:craft\s+|local\s+|farm\s+)?beers?(?![a-zäöüß])",
     "saft": r"(?<![a-zäöüß])(?:apfel|birnen|kirsch|trauben|johannisbeer|holunder|orangen|frucht|direkt|natur|bio-?|hof|streuobst|gemüse|möhren|karotten|rhabarber|quitten)?s[aä]ft(?:e|en)?(?![a-zäöüß])",
     "speck": r"(?<![a-zäöüß])(?:bauern|schinken|frühstücks|räucher|tiroler|kärntner|karree|bauch)?speck(?![a-zäöüß])",
+    "eieren": r"(?<![a-zäöüß])(?:scharrel|vrije-?uitloop|bio-?|boeren|kippen)?eieren(?![a-zäöüß])",
+    "lachs": r"(?<![a-zäöüß])(?:räucher|raeucher|bio-?|wild|frisch|see|stremel)?lachs(?:filet|forelle|en|es)?(?![a-zäöüß])",
+    "forelle": r"(?<![a-zäöüß])(?:räucher|raeucher|lachs|regenbogen|bach|frisch|bio-?)?forelle(?![a-zäöüß])",
+    "forellen": r"(?<![a-zäöüß])(?:räucher|raeucher|lachs|regenbogen|bach|frisch|bio-?)?forellen(?![a-zäöüß])",
+    "zander": r"(?<![a-zäöüß])(?:frisch|räucher|raeucher|see)?zander(?:filet|s)?(?![a-zäöüß])",
+    "birne": r"(?<![a-zäöüß])(?:tafel|streuobst|bio-?|hof|frisch|koch|most|saft|williams)?birne(?![a-zäöüß])",
+    "birnen": r"(?<![a-zäöüß])(?:tafel|streuobst|bio-?|hof|frisch|koch|most|saft|williams)?birnen(?![a-zäöüß])",
 }
 
 _SAFE_KEYWORD_PATTERNS.update({
@@ -1261,6 +1370,22 @@ _STRICT_WORD_KEYWORDS = {
     "mehu", "mehut", "ovos", "sumo", "vilt", "vildt", "korv", "ärtor", "ærter",
     "sajt", "alma", "eper", "méz", "mesi", "gem", "mere", "piim", "leib", "mahl", "või", "olas", "moos",
     "сало", "сир", "сыр", "мед", "мёд", "сік", "сок", "пиво", "хліб", "хлеб", "риба", "рыба", "олія", "млин",
+    "paling", "trota", "pesce", "trout", "salmon", "pollo", "maiale", "suino", "cerdo", "porco",
+    "forno", "burro", "maize", "lagar", "hentes", "talho", "sidro", "sidra", "succo", "succhi",
+    "svamp", "svampe", "parsa", "peruna", "patate", "frutta", "dolci", "ciasta", "farina", "moulin",
+    "rucher", "bodega", "adega", "vinho", "birra", "biere", "bieres", "bière", "bières", "grappa",
+    "rakija", "bocaux", "munad", "jajka", "jajca", "vejce", "vajcia", "huevos", "tojás",
+    "queso", "queijo", "juusto", "juust", "siers", "sūris", "maslo", "masło", "máslo",
+    "yogurt", "yaourt", "jogurt", "boeuf", "manzo", "poulet", "poulets", "frango", "fågel", "perad",
+    "gibier", "riista", "divjad", "viande", "mięso", "kjøtt", "peixe", "pescado", "zivis", "žuvis",
+    "potato", "krumpli", "kartul", "chřest", "jahody", "fresas", "jagode", "maliny", "marjat",
+    "maline", "marjad", "uogos", "omenat", "jabuke", "õunad", "āboli", "herneet", "povrće",
+    "zioła", "örter", "yrtit", "funghi", "grzyby", "houby", "setas", "sienet", "gomba", "gljive",
+    "seened", "sēnes", "grybai", "kersen", "prunes", "owoce", "ovoce", "fruta", "frugt", "frukt",
+    "sadje", "fructe", "bakery", "chleb", "chléb", "chlieb", "bageri", "leipä", "kenyér", "pekara",
+    "pâine", "duona", "pastry", "mouka", "harina", "kvarn", "jauhot", "mylly", "malom", "liszt",
+    "brašno", "moară", "făină", "milti", "miltai", "miele", "honung", "biavl", "hunaja", "miere",
+    "medus", "hillo", "lekvár", "pekmez", "azeite", "winery", "brewery", "pivovar", "panimo",
 }
 
 SPECIFIC_MEAT_L2 = {"beef", "pork", "poultry", "game", "sausages", "bbq_meat"}
@@ -1601,6 +1726,20 @@ def normalize_osm_element(
             "osm_url": osm_url,
             "quarantine_reason": "manual_blacklist",
         }, "manual_blacklist"
+
+    if region["country"] == "UA":
+        excl_zone = is_point_in_excluded_geo_zones(float(lat), float(lon), "UA")
+        if excl_zone:
+            return {
+                "id": point_id,
+                "name": tags.get("name") or point_id,
+                "lat": round(float(lat), 6),
+                "lon": round(float(lon), 6),
+                "region_id": region["id"],
+                "osm_url": osm_url,
+                "excluded_zone": excl_zone,
+                "quarantine_reason": "excluded_zone_ua",
+            }, "excluded_zone_ua"
 
     if has_disused_tag(tags):
         return {
@@ -2121,6 +2260,24 @@ def rebuild_global_outputs(
             try:
                 sp = json.loads(shard_path.read_text(encoding="utf-8"))
                 c_pts = sp.get("points", []) if isinstance(sp, dict) else sp
+                if cc == "UA" and load_excluded_geo_zones():
+                    filtered_ua = [
+                        pt for pt in c_pts
+                        if not is_point_in_excluded_geo_zones(float(pt["lat"]), float(pt["lon"]), "UA")
+                    ]
+                    if len(filtered_ua) != len(c_pts):
+                        c_pts = filtered_ua
+                        write_json(
+                            shard_path,
+                            {
+                                "updated_at": updated_at,
+                                "country": cc,
+                                "count": len(c_pts),
+                                "points": c_pts,
+                            },
+                            compact=True,
+                        )
+                        written_shards += 1
             except Exception:
                 is_untouched = False
 
@@ -2224,6 +2381,11 @@ def rebuild_global_outputs(
                     c_bboxes.append(r["bbox"])
 
             c_pts = dedupe_points(raw_country_pts)
+            if cc == "UA" and load_excluded_geo_zones():
+                c_pts = [
+                    pt for pt in c_pts
+                    if not is_point_in_excluded_geo_zones(float(pt["lat"]), float(pt["lon"]), "UA")
+                ]
             c_pts.sort(key=lambda p: (p.get("country", ""), p.get("region_id", ""), p.get("name", "")))
 
             if c_pts:
@@ -2392,7 +2554,7 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.5")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.6")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")
