@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.14 — Full Europe)
-- Visits farm/producer websites from data/all_points.json with strict SSL validation
+RootFaro Bot-Enricher (v1.15 — Full Europe)
+- Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
-- Smart status-based cache TTL: ok=30d, dead=7d (60d after 3+ consecutive failures), ssl_error=7d,
-  temporary error/timeout=12h; auto-prunes stale orphan URLs and writes compact cache JSON
-- Pre-compiled product regexes + negation-aware payment & organic detection ("keine Kartenzahlung", "kein Bio")
-- Context-aware opening hours extraction from Schema.org JSON-LD (openingHours & openingHoursSpecification)
-  and page text (DE/NL/EN/FR) with false-positive protection against ambiguous tokens ("do", "sam", "dim")
-- Separates website findings into `products_from_site`, `products_l1_from_site`, `payments_from_site`,
-  and `hours.from_site`; safe `is_24_7` propagation that never overrides restricted farm shop hours
+- Detects parked/unconnected domains (Wix, Strato, Sedo), gambling/casino domain hijacks, association
+  directories (hides broken/wrong links while keeping the farm), and non-direct-sales sites
+  (aggregators/marketplaces, B2B/private-label/online-only without retail, wide retail distribution maps)
+- Smart status-based cache TTL: ok=30d, social_redirect=30d, directory=30d, non_direct=30d, parked=14d,
+  dead=7d (60d after 3+ consecutive failures), ssl_error=7d, temporary error/timeout=12h
+- Multi-country European address & phone extraction (DE/NL/BE/FR/DK/SE/NO/FI/IT/AT/CH/BA/HR/RS/HU/PL/CZ/SK),
+  supporting country-prefixed postcodes (DK-9690), spaced postcodes (456 91), Italian `snc`, parenthesized
+  country codes `(+39)`, shop-vs-office/legal-HQ prioritization, and multi-location city matching
+- Multi-lingual opening hours (Schema.org JSON-LD + DE/NL/EN/FR/DK/SE/NO/FI/IT/ES/PL/CZ/SK/HU/HR/RU),
+  including "by appointment" (Etter avtale / efter aftale / nach Vereinbarung), pick-your-own (SJÄLVPLOCK),
+  seasonal closures, and protection against online-shop "24/7" & mall management office hours
+- Crawls up to 2 best same-domain subpages (hours/shop + contact/address) when data is missing
 - CLI options: --limit, --workers, --timeout, --country, --region, --force, --dry-run
 """
 
@@ -43,19 +48,22 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.14 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.15 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
+MAX_SUBPAGES = 2
 DEFAULT_TIMEOUT_SEC = 15
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
-EXTRACT_VERSION = 6  # Re-enriches older ok entries with clean-city/am-street/24x7-days/vending-hours/fish/parked-html/url-norm
+EXTRACT_VERSION = 7  # Re-enriches older ok entries with v1.15 EU rules (gambling/wix/non-direct/EU-addr/phone/hours)
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
     "ok": 30 * 24,               # 30 days for healthy sites
     "social_redirect": 30 * 24,  # 30 days for live sites redirecting to social media (link stays visible)
-    "parked": 14 * 24,           # 14 days for parked/for-sale domains or generic directories (e.g. profiles.eco)
+    "directory": 30 * 24,        # 30 days for association/directory map sites (hide wrong link, keep point)
+    "non_direct": 30 * 24,       # 30 days for aggregators, B2B-no-retail, pure distribution networks
+    "parked": 14 * 24,           # 14 days for parked/for-sale/Wix/gambling-hijacked domains
     "dead": 7 * 24,              # 7 days once confirmed dead (24h after 1st fail; 60d after 3+ fails)
     "ssl_error": 7 * 24,         # 7 days once confirmed broken SSL (24h after 1st fail)
     "error": 12,                 # 12 hours for transient timeouts / 5xx errors
@@ -65,6 +73,30 @@ HIDE_LINK_FAIL_THRESHOLD = 2     # Hide dead/SSL links only after 2 consecutive 
 FIRST_FAIL_RETRY_TTL_HOURS = 24  # Re-check 1st dead/SSL failure after 24h before hiding
 DEAD_BACKOFF_THRESHOLD = 3
 DEAD_BACKOFF_TTL_HOURS = 60 * 24
+
+COUNTRY_ACCEPT_LANG = {
+    "DE": "de,en;q=0.7",
+    "AT": "de-AT,de;q=0.9,en;q=0.6",
+    "CH": "de-CH,fr-CH,it-CH,en;q=0.6",
+    "NL": "nl,en;q=0.7",
+    "BE": "nl-BE,fr-BE,en;q=0.6",
+    "FR": "fr,en;q=0.7",
+    "DK": "da,en;q=0.7",
+    "SE": "sv,en;q=0.7",
+    "NO": "nb,no,nn,en;q=0.7",
+    "FI": "fi,sv;q=0.6,en;q=0.6",
+    "IT": "it,en;q=0.7",
+    "HU": "hu,en;q=0.7",
+    "BA": "bs,hr,sr,en;q=0.7",
+    "HR": "hr,en;q=0.7",
+    "RS": "sr,en;q=0.7",
+    "SI": "sl,en;q=0.7",
+    "PL": "pl,en;q=0.7",
+    "CZ": "cs,en;q=0.7",
+    "SK": "sk,en;q=0.7",
+    "ES": "es,en;q=0.7",
+    "PT": "pt,en;q=0.7",
+}
 
 SKIP_DOMAINS = (
     "facebook.com", "instagram.com", "twitter.com", "x.com", "tiktok.com",
@@ -80,17 +112,31 @@ PARKED_DOMAINS = (
     "namebright.com", "epik.com", "domainagents.com",
 )
 
+# Known association / multi-farm directory domains (link should be hidden, not scraped as a single farm)
+DIRECTORY_DOMAINS = (
+    "hmlry.fi",
+)
+
 PARKED_CONTENT_RE = re.compile(
     r"(?:"
-    r"this\s+domain\s+(?:is\s+for\s+sale|is\s+parked|has\s+expired)|"
+    r"this\s+domain\s+(?:is\s+for\s+sale|is\s+parked|has\s+expired|is\s+not\s+connected|isn'?t\s+connected)|"
+    r"looks\s+like\s+this\s+domain\s+isn'?t\s+connected|"
+    r"reconnect\s+your\s+domain|"
+    r"этот\s+домен\s+не\s+подключ[её]н\s+к\s+сайту|"
+    r"this\s+domain\s+is\s+connected\s+to\s+a\s+website\s+but\s+no\s+site\s+is\s+published|"
     r"buy\s+this\s+domain|domain\s+for\s+sale|"
     r"diese\s+domain\s+(?:steht\s+zum\s+verkauf|ist\s+geparkt|wurde\s+(?:erfolgreich\s+)?(?:reserviert|registriert))|"
     r"domain\s+(?:kaufen|zu\s+verkaufen)|"
+    r"domænet\s+er\s+(?:til\s+salg|parkeret)|"
+    r"domänen\s+är\s+(?:till\s+salu|parkerad)|"
+    r"domaine\s+(?:à\s+vendre|expiré|parké)|"
+    r"dominio\s+(?:in\s+vendita|scaduto|parcheggiato)|"
     r"hier\s+entsteht\s+(?:in\s+kürze\s+)?(?:eine\s+neue|ein\s+neuer)\s+(?:internet|web)(?:präsenz|seite|site|auftritt)|"
     r"in\s+kürze\s+erwartet\s+sie\s+hier\s+eine\s+neue\s+(?:internet|web)(?:präsenz|seite|site)|"
     r"(?:website|webseite|homepage|internetpräsenz)\s+(?:ist\s+|befindet\s+sich\s+)?(?:im\s+aufbau|in\s+bearbeitung)|"
     r"(?:a\s+new\s+)?website\s+(?:will\s+be\s+|is\s+)?coming\s+soon|"
     r"apache2?\s+(?:ubuntu|debian)\s+default\s+page|welcome\s+to\s+nginx!|"
+    r"account\s+(?:has\s+been\s+)?suspended|"
     r"profile\s+type\s*[-–]\s*businesses|\d+\s+\.eco\s+profiles?"
     r")",
     re.I,
@@ -99,7 +145,128 @@ PARKED_CONTENT_RE = re.compile(
 PARKED_HTML_RE = re.compile(
     r"(?:in\s+kürze\s+erwartet\s+sie\s+hier\s+eine\s+neue\s+internetpräsenz|"
     r"a\s+new\s+website\s+will\s+be\s+coming\s+soon|"
+    r"reconnect\s+your\s+domain\s*\|\s*wix\.com|"
+    r"domain\s+not\s+connected.*wix|"
     r"strato[\-_]?(?:park|placeholder|coming)|sedoparking|parkingcrew)",
+    re.I,
+)
+
+# Hijacked expired domains turned into online casino / gambling affiliate sites
+GAMBLING_TITLE_RE = re.compile(
+    r"(?<![a-zäöüßåæø])(?:online\s+casino(?:er|s)?|nye\s+casinoer|best(?:e)?\s+casino(?:er|s)?|"
+    r"casino\s+(?:bonus|anmeldelse|guide|udbetaling|spiele|test)|"
+    r"spillemyndigheden|sportsbook|online\s+betting|kasyno\s+online|nettikasino)(?![a-zäöüßåæø])",
+    re.I,
+)
+
+GAMBLING_STRONG_RE = re.compile(
+    r"(?<![a-zäöüßåæø])("
+    r"online\s+casino(?:er|s)?|nye\s+casinoer|besøg\s+casino|hent\s+bonus|"
+    r"spillemyndigheden|udbetalingstider|spiludvalg|velkomstbonus|indbetalingsbonus|"
+    r"free\s*spins?|\d+\s*fs\b|slot\s*machines?|online\s+slots|casino\s+bonus|"
+    r"anmeldelse\s+af\s+online\s+casinoer|bookmaker|sportsbook|live\s+roulette|"
+    r"blackjack|wager(?:ing)?\s+requirement|spielothek|online[\s\-]?glücksspiel|"
+    r"wettanbieter|goksite|nettikasino|kasyno\s+online"
+    r")(?![a-zäöüßåæø])",
+    re.I,
+)
+
+# Association / multi-farm directory pages (e.g., hmlry.fi Finnish Fruit & Berry Growers Association)
+DIRECTORY_CONTENT_RE = re.compile(
+    r"(?:"
+    r"hedelmän-?\s*ja\s+marjanviljelijäin\s+liitto|"
+    r"финской\s+ассоциации\s+производителей\s+фруктов\s+и\s+ягод|"
+    r"suoramyyntipisteet\s+kartalla|löydä\s+lähin\s+suoramyynti|"
+    r"отфильтруйте\s+отображаемые\s+на\s+карте\s+точки|"
+    r"под\s+картой\s+вы\s+найд[её]те\s+точки\s+продаж|"
+    r"annuaire\s+des\s+producteurs|trouver\s+un\s+producteur\s+près\s+de\s+chez\s+vous|"
+    r"find\s+(?:all|nearest)\s+farm\s+shops\s+on\s+the\s+map"
+    r")",
+    re.I,
+)
+
+# Affirmative signals that a physical on-site shop / cellar / direct sale exists at the farm/producer
+HAS_ONSITE_SHOP_RE = re.compile(
+    r"(?:"
+    r"hofladen|hofverkauf|ab[\s\-]hof|bauernladen|bauernstand|direktverkauf\s+(?:ab\s+hof|vor\s+ort|auf\s+dem\s+hof)|"
+    r"verkaufsautomat|regiomat|milchtankstelle|selbstpflücke|vinothek|"
+    r"boerderijwinkel|hoevewinkel|landwinkel|melktap|verkoop\s+aan\s+huis|zelfpluk|"
+    r"boutique\s+à\s+la\s+ferme|magasin\s+(?:à\s+la\s+|de\s+la\s+)?ferme|vente\s+à\s+la\s+ferme|"
+    r"retrait\s+(?:à\s+la\s+ferme|dans\s+la\s+boutique\s+à\s+la\s+ferme)|caveau\s+de\s+(?:vente|dégustation)|"
+    r"gårdbutik(?:ken)?|gårdbod(?:en)?|stalddørssalg|besøg\s+butikken|butik\s+på\s+(?:gården|brænderiet|vingården)|"
+    r"gårdsbutik(?:en)?|självplock|gårdsförsäljning|"
+    r"gårdsbutikk(?:en)?|gardsbutikk(?:en)?|gårdsutsalg|selvplukk|"
+    r"tilamyymälä|tilapuoti|itsepoiminta|suoramyyntitila|myymälä\s+avoinna|"
+    r"vendita\s+diretta\s+(?:in\s+azienda|in\s+cantina|in\s+frantoio)|direttamente\s+in\s+azienda|"
+    r"spaccio\s+aziendale|punto\s+vendita\s+aziendale|wine\s+shop|wine\s+store|enoteca\s+aziendale|"
+    r"acquistare\s+(?:direttamente\s+)?(?:in\s+azienda|in\s+sede|sul\s+posto|in\s+cantina|in\s+frantoio)|"
+    r"приобрести\s+непосредственно\s+на\s+месте|фермерский\s+магазин\s+открыт|"
+    r"farm\s+shop|on[\-\s]?site\s+shop|cellar\s+door|pick\s+your\s+own|visit\s+our\s+(?:shop|farm\s+shop)|"
+    r"prodej\s+ze\s+dvora|predaj\s+z\s+dvora|sprzedaż\s+bezpośrednia|pincebolt|mintabolt"
+    r")",
+    re.I,
+)
+
+# Non-direct sales: 1) Aggregators / marketplaces / partner-store networks (e.g. Secrets de Paysans)
+AGGREGATOR_SITE_RE = re.compile(
+    r"(?:"
+    r"boutiques?\s+partenaires?\s+et\s+vente\s+directe\s+auprès\s+des\s+producteurs|"
+    r"(?:canaux\s+de\s+vente|trois\s+canaux)[^.\n]{0,120}(?:boutiques?\s+partenaires?|plateforme\s+en\s+ligne)|"
+    r"(?:boutiques?\s+partenaires?)[^.\n]{0,160}(?:plateforme\s+en\s+ligne|auprès\s+des\s+producteurs)|"
+    r"plateforme\s+(?:de\s+vente\s+)?en\s+ligne[^.\n]{0,100}(?:producteurs\s+locaux|circuits\s+courts)|"
+    r"online\s+marketplace\s+for\s+(?:local\s+)?(?:farmers|producers)"
+    r")",
+    re.I,
+)
+
+# Non-direct sales: 2) Explicit "no retail / online-only / B2B private label" (e.g. Korpiahon Hunaja)
+EXPLICIT_NO_RETAIL_RE = re.compile(
+    r"(?:"
+    r"ei\s+(?:harjoita|tee|ole)\s+(?:vähittäismyyntiä|vähittäiskauppaa|suoramyyntiä|tilamyymälää)|"
+    r"vähittäismyynti\s+(?:ainoastaan|vain)\s+verkkokaup|"
+    r"не\s+занимается\s+розничной\s+торговлей|"
+    r"does\s+not\s+(?:do|engage\s+in|offer|have)\s+(?:any\s+)?retail|"
+    r"no\s+retail\s+(?:sales|shop|store|outlet)|"
+    r"no\s+(?:farm\s+shop|direct\s+sales\s+on[\-\s]?site|on[\-\s]?site\s+sales)|"
+    r"only\s+(?:available\s+)?(?:online|via\s+(?:our\s+)?(?:webshop|online\s+store))|"
+    r"wholesale\s+only|b2b\s+only|"
+    r"kein(?:en?)?\s+(?:hofladen|direktverkauf|einzelhandel|ladenverkauf|werksverkauf)|"
+    r"ausschließlich\s+(?:online|großhandel|b2b|im\s+onlineshop)|"
+    r"geen\s+(?:boerderijwinkel|winkel\s+aan\s+huis|particuliere\s+verkoop)|"
+    r"pas\s+de\s+vente\s+(?:sur\s+place|à\s+la\s+ferme|au\s+détail)|"
+    r"uniquement\s+(?:en\s+ligne|aux\s+professionnels)|"
+    r"nessuna\s+vendita\s+(?:diretta|al\s+dettaglio)|"
+    r"ingen\s+(?:gårdbutik|gårdsbutik|gårdsbutikk|detailsalg|butikssalg)|"
+    r"kun\s+(?:webshop|online|engros)|endast\s+(?:webbshop|online|grossist)"
+    r")",
+    re.I,
+)
+
+B2B_PRIVATE_LABEL_RE = re.compile(
+    r"(?:private\s+label|omilla\s+tuotemerkeillä|под\s+собственными\s+торговыми\s+марками|"
+    r"lohnabfüllung|eigenmarken|contract\s+manufacturing|co[\-\s]?packing)",
+    re.I,
+)
+
+ONLINE_ONLY_CUE_RE = re.compile(
+    r"(?:verkkokauppa|suomalainen\s+verkkokauppa|webshop|webbshop|netbutik|online[\-\s]?shop|e[\-\s]?shop|"
+    r"интернет[\-\s]?магазин|wholesale|großhandel|b2b)",
+    re.I,
+)
+
+# Non-direct sales: 3) Wide retail distribution / stockist map without physical farm shop (e.g. Streit-Zagonyi)
+DISTRIBUTION_LOCATOR_RE = re.compile(
+    r"(?:"
+    r"hol\s+kóstolhatom\s+meg|hol\s+kapható|válassz(?:on)?\s+várost|"
+    r"где\s+я\s+могу\s+это\s+попробовать|выберите\s+город|"
+    r"where\s+to\s+buy|where\s+can\s+i\s+(?:try|buy)\s+it|find\s+a\s+(?:stockist|retailer)|"
+    r"verkaufspunkte\s+finden|händlersuche|jälleenmyyjät\s+kartalla|återförsäljare\s+karta"
+    r")",
+    re.I,
+)
+DISTRIBUTION_MAP_HTML_RE = re.compile(
+    r"(?:leaflet|markercluster|store[\-_]?locator|stockist[\-_]?map|dealer[\-_]?locator|"
+    r"L\.marker\s*\(|google\.maps\.Marker)",
     re.I,
 )
 
@@ -107,13 +274,21 @@ PAYMENT_SITE_RULES = {
     "card": [
         "ec-karte", "ec karte", "kartenzahlung", "girocard", "kreditkarte",
         "kontaktlos", "pinnen", "pinbetaling", "pinautomaat", "bancontact",
-        "maestro", "mastercard", "visa", "bancomat", "carta di credito", "carte bancaire", "karta płatnicza", "płatność kartą", "platba kartou", "kartou", "tarjeta", "multibanco", "dankort", "kortbetaling", "kortbetalning", "korttimaksu", "bankkártya", "karticom", "plačilo s kartico", "plata cu cardul", "оплата карткою", "оплата картой", "kaardimakse",
+        "maestro", "mastercard", "visa", "bancomat", "carta di credito", "carte bancaire",
+        "karta płatnicza", "płatność kartą", "platba kartou", "kartou", "tarjeta",
+        "multibanco", "dankort", "kortbetaling", "kortbetalning", "korttimaksu",
+        "bankkártya", "karticom", "plačilo s kartico", "plata cu cardul",
+        "оплата карткою", "оплата картой", "kaardimakse",
     ],
     "cash": [
-        "barzahlung", "bargeld", "nur bar", "contant", "cash only", "munten", "muntgeld", "kleingeld", "münzen", "muenzen", "contanti", "espèces", "gotówka", "hotovost", "hotovosť", "efectivo", "dinheiro", "kontant", "kontanter", "käteinen", "készpénz", "gotovina", "numerar", "готівка", "наличные", "sularaha",
+        "barzahlung", "bargeld", "nur bar", "contant", "cash only", "munten", "muntgeld",
+        "kleingeld", "münzen", "muenzen", "contanti", "espèces", "gotówka", "hotovost",
+        "hotovosť", "efectivo", "dinheiro", "kontant", "kontanter", "käteinen", "készpénz",
+        "gotovina", "numerar", "готівка", "наличные", "sularaha",
     ],
     "mobile": [
-        "apple pay", "google pay", "g pay", "twint", "payconiq", "tikkie", "swish", "vipps", "mobilepay", "mb way", "bizum",
+        "apple pay", "google pay", "g pay", "twint", "payconiq", "tikkie",
+        "swish", "vipps", "mobilepay", "mb way", "bizum",
     ],
     "honesty_box": [
         "vertrauenskasse", "kasse des vertrauens", "honesty box",
@@ -132,24 +307,30 @@ CARD_ONLY_RE = re.compile(
     r"kein\s+bargeld|keine\s+barzahlung|geen\s+contant|sans\s+espèces)",
     re.I,
 )
-HTML_MOBILE_PAY_RE = re.compile(r'(?:alt|title|aria-label)\s*=\s*["\'][^"\']*(?:apple[\s\-_]?pay|google[\s\-_]?pay|g[\s\-_]?pay|twint|payconiq)[^"\']*["\']', re.I)
+HTML_MOBILE_PAY_RE = re.compile(
+    r'(?:alt|title|aria-label)\s*=\s*["\'][^"\']*(?:apple[\s\-_]?pay|google[\s\-_]?pay|g[\s\-_]?pay|twint|payconiq|mobilepay|swish|vipps)[^"\']*["\']',
+    re.I,
+)
 
 GMO_FREE_RE = re.compile(
-    r"(?<![a-zäöüß])(?:ohne\s+gentechnik|gentechnikfrei|non[\s\-]?gmo|gmo[\s\-]?vrij|zonder\s+gmo|sans\s+ogm)(?![a-zäöüß])",
+    r"(?<![a-zäöüßåæø])(?:ohne\s+gentechnik|gentechnikfrei|non[\s\-]?gmo|gmo[\s\-]?vrij|zonder\s+gmo|sans\s+ogm)(?![a-zäöüßåæø])",
     re.I,
 )
 HTML_GMO_FREE_RE = re.compile(r"ohne[\s\-_]?gentechnik|gentechnikfrei", re.I)
 
 SITE_TASTING_RE = re.compile(
-    r"(?<![a-zäöüß])(?:proeverij(?:en)?|verkostung(?:en)?|weinprobe(?:n)?|bierprobe(?:n)?|dégustation(?:s)?|tasting(?:s)?)(?![a-zäöüß])",
+    r"(?<![a-zäöüßåæø])(?:proeverij(?:en)?|verkostung(?:en)?|weinprobe(?:n)?|bierprobe(?:n)?|"
+    r"dégustation(?:s)?|degustazion[ei]|tasting(?:s)?|vinsmagning|ølsmagning|provsmakning|borkóstoló)(?![a-zäöüßåæø])",
     re.I,
 )
 SITE_TOURS_RE = re.compile(
-    r"(?<![a-zäöüß])(?:rondleiding(?:en)?|hofführung(?:en)?|bauernhofführung(?:en)?|betriebsführung(?:en)?|weinbergsführung(?:en)?|farm\s+tours?|visite\s+de\s+la\s+ferme)(?![a-zäöüß])",
+    r"(?<![a-zäöüßåæø])(?:rondleiding(?:en)?|hofführung(?:en)?|bauernhofführung(?:en)?|"
+    r"betriebsführung(?:en)?|weinbergsführung(?:en)?|farm\s+tours?|visite\s+de\s+la\s+ferme|"
+    r"visita\s+guidata|rundvisning)(?![a-zäöüßåæø])",
     re.I,
 )
 SITE_WORKSHOPS_RE = re.compile(
-    r"(?<![a-zäöüß])(?:workshops?|bauernhofpädagogik|lernort\s+bauernhof|hofkurse?|kinderkurse?|kursangebote?)(?![a-zäöüß])",
+    r"(?<![a-zäöüßåæø])(?:workshops?|bauernhofpädagogik|lernort\s+bauernhof|hofkurse?|kinderkurse?|kursangebote?)(?![a-zäöüßåæø])",
     re.I,
 )
 DIRECTIONS_HINT_RE = re.compile(
@@ -157,42 +338,74 @@ DIRECTIONS_HINT_RE = re.compile(
     re.I,
 )
 
+# Multi-lingual pick-your-own (extends scraper.PICK_YOUR_OWN_RE with Nordic/IT/HU/Slavic)
+EXTRA_PICK_YOUR_OWN_RE = re.compile(
+    r"(?<![a-zäöüßåæøа-яё])(?:"
+    r"självplock(?:ning)?|selvpluk(?:k)?|itsepoiminta|"
+    r"auto[\-\s]?cueillette|cueillette\s+libre|raccolta\s+diretta|"
+    r"szedd\s+magad|samosběr|samozber|samozbiór|самосбор"
+    r")(?![a-zäöüßåæøа-яё])",
+    re.I,
+)
+
 ORGANIC_KEYWORDS = (
     "bioland", "demeter", "naturland", "bio-hof", "biohof",
     "bio-zertifiziert", "ökologischer landbau", "biologisch", "skal",
-    "eu-bio", "bio-siegel", "ekokeurmerk", "biodynamisch", "biologisch-dynamisch", "bio-dynamisch", "biologico", "biologica", "agriculture biologique", "ekologiczny", "ekologiczne", "biofarma", "ekologické",
+    "eu-bio", "bio-siegel", "ekokeurmerk", "biodynamisch", "biologisch-dynamisch", "bio-dynamisch",
+    "biologico", "biologica", "agricoltura biologica", "miele biologico", "vino biologico", "olio biologico",
+    "agriculture biologique", "ekologiczny", "ekologiczne", "biofarma", "ekologické",
+    "økologisk", "økologi", "ø-mærket", "ekologisk", "ekologiskt", "ekologiska", "krav-märkt", "kravmärkt",
+    "luomu", "luomutila", "luomutuote", "luonnonmukainen",
+)
+
+EU_BIO_CERT_RE = re.compile(
+    r"\b(?:DE|NL|BE|FR|IT|AT|CH|DK|SE|NO|FI|ES|PT|PL|CZ|SK|HU|HR|SI|RO|BG|EE|LV|LT)-BIO-\d{2,3}\b",
+    re.I,
 )
 
 SELF_SERVICE_KEYWORDS = (
     "regiomat", "verkaufsautomat", "hofautomat", "milchautomat", "eierautomat",
-    "selbstbedienung", "zelfbediening", "melktap", "milchtankstelle", "distributeur automatique", "distributore automatico", "mlekomat", "jajkomat", "mlékomat", "mliekomat", "samoobsluha", "samoobsługa",
+    "selbstbedienung", "zelfbediening", "melktap", "milchtankstelle",
+    "distributeur automatique", "distributore automatico",
+    "mlekomat", "jajkomat", "mlékomat", "mliekomat", "samoobsluha", "samoobsługa",
+    "selvbetjening", "självbetjäning", "itsepalvelu",
 )
 
 PREORDER_KEYWORDS = (
     "online bestellen", "bestel online", "vorbestellen", "vorbestellung",
     "afhaalcode", "abholcode", "abholfach", "abholstation",
-    "click & collect", "click and collect",
+    "click & collect", "click and collect", "réservez votre colis",
 )
 
 # Negation cues immediately preceding a payment or organic keyword (clause-scoped window)
 NEGATION_BEFORE_RE = re.compile(
-    r"(?<![a-zäöüß])("
+    r"(?<![a-zäöüßåæø])("
     r"kein|keine|keinen|keiner|keines|nicht|ohne|"
     r"no|not|without|"
     r"geen|niet|zonder|"
-    r"pas\s+de|pas\s+d'|sans|aucun|aucune"
-    r")(?![a-zäöüß])",
+    r"pas\s+de|pas\s+d'|sans|aucun|aucune|"
+    r"ingen|ikke|ej|utan|ei|senza|non"
+    r")(?![a-zäöüßåæø])",
     re.I,
 )
 
 EXPLICIT_247_RE = re.compile(r"24\s*/\s*7|00:00\s*-\s*24:00", re.I)
+
+# Online-shop context around "24/7" (e.g. "24/7 i netbutikken") must NOT mark physical farm shop as 24/7
+ONLINE_SHOP_247_CONTEXT_RE = re.compile(
+    r"(?:netbutik\w*|webshop\w*|webbshop\w*|verkkokaup\w*|online[\s\-]?shop|onlineshop|"
+    r"e[\-\s]?shop|boutique\s+en\s+ligne|shop\s+online|internet[\s\-]?shop|интернет[\-\s]?магазин|"
+    r"online\s+bestell\w*|bestellen\s+sie\s+rund\s+um\s+die\s+uhr)",
+    re.I,
+)
 
 # Context-aware 24/7 detection (avoids false positives like "innerhalb 24 Stunden liefern")
 SITE_247_RE = re.compile(
     r"(?:"
     r"24\s*/\s*7|"
     r"rund\s+um\s+die\s+uhr|"
-    r"24\s*(?:stunden|std\.?|uur|hours?)\s*(?:am\s+tag|per\s+dag|a\s+day)?\s*[,/·•&+\-]?\s*7\s*(?:tage|dagen|days?)|"
+    r"døgnet\s+rundt|dygnet\s+runt|"
+    r"24\s*(?:stunden|std\.?|uur|hours?|timer|timmar)\s*(?:am\s+tag|per\s+dag|a\s+day)?\s*[,/·•&+\-]?\s*7\s*(?:tage|dagen|days?|dage|dagar)|"
     r"(?<!innerhalb\s)(?<!binnen\s)(?<!within\s)"
     r"24\s*(?:stunden|std\.?|uur)\s*(?:am\s+tag\s+|per\s+dag\s+)?"
     r"(?:geöffnet|offen|open|geopend|erreichbar|zugänglich|verfügbar|täglich|dagelijks|automat|regiomat|selbstbedienung|zelfbediening)"
@@ -201,21 +414,18 @@ SITE_247_RE = re.compile(
 )
 
 VENDING_MACHINE_SITE_RE = re.compile(
-    r"(?<![a-zäöüß])(?:regiomat|regiobox|verkaufsautomat|hofautomat|milchautomat|eierautomat|"
-    r"flossomat|grillautomat|wurstautomat|frischeautomat|melktap|milchtankstelle)(?![a-zäöüß])",
+    r"(?<![a-zäöüßåæø])(?:regiomat|regiobox|verkaufsautomat|hofautomat|milchautomat|eierautomat|"
+    r"flossomat|grillautomat|wurstautomat|frischeautomat|melktap|milchtankstelle|"
+    r"distributeur\s+automatique|distributore\s+automatico)(?![a-zäöüßåæø])",
     re.I,
 )
 
 VENDING_HOURS_CUE_RE = re.compile(
-    r"(?<![a-zäöüß])(?:flossomat|regiomat|regiobox|verkaufsautomat|hofautomat|milchautomat|"
+    r"(?<![a-zäöüßåæø])(?:flossomat|regiomat|regiobox|verkaufsautomat|hofautomat|milchautomat|"
     r"eierautomat|automat|selbstbedienungs?[\-\s]?(?:point|hütte|laden|station|automat)?|"
-    r"sb[\-\s]?(?:point|hütte|laden|station|automat)|zelfbediening\w*|melktap|milchtankstelle)(?![a-zäöüß])",
+    r"sb[\-\s]?(?:point|hütte|laden|station|automat)|zelfbediening\w*|melktap|milchtankstelle)(?![a-zäöüßåæø])",
     re.I,
 )
-
-
-
-
 
 # Context words right after "biologisch" that mean biodegradable/waste rather than organic food
 ORGANIC_EXCLUDE_AFTER_RE = re.compile(
@@ -223,10 +433,18 @@ ORGANIC_EXCLUDE_AFTER_RE = re.compile(
     r"abbaubar\w*|abgebaut\w*|kompostierbar\w*|zersetz\w*|verpackung\w*|"
     r"reinig\w*|kläranlage\w*|klaeranlage\w*|abfall\w*|müll\w*|"
     r"afbreekba\w*|composteerba\w*|afval\w*|verpakking\w*|"
-    r"degradable|biodegradable"
-    r")(?![a-zäöüß])",
+    r"degradable|biodegradable|nedbrydelig\w*|nedbrytbar\w*"
+    r")(?![a-zäöüßåæø])",
     re.I,
 )
+
+# Third-party supplier context (e.g. Lille Fjordgaard selling craft beer / natural wine "from local suppliers")
+RESOLD_THIRD_PARTY_CONTEXT_RE = re.compile(
+    r"(?:lokale\s+leverandører|lokala\s+leverantörer|local\s+suppliers?|lokale[rn]?\s+lieferanten|"
+    r"producteurs?\s+locaux|местных\s+поставщиков|от\s+местных\s+производителей|fremdprodukte)",
+    re.I,
+)
+THIRD_PARTY_SENSITIVE_L2 = {"beer", "craft_beer", "wine", "spirits"}
 
 
 def _compile_bounded_keywords(keywords: tuple[str, ...] | list[str]) -> re.Pattern[str]:
@@ -236,19 +454,70 @@ def _compile_bounded_keywords(keywords: tuple[str, ...] | list[str]) -> re.Patte
         low = kw.lower()
         esc = re.escape(low)
         if low == "biologisch":
-            parts.append(r"(?<![a-zäöüß])biologisch(?:e[nrs]?)?(?![a-zäöüß])")
+            parts.append(r"(?<![a-zäöüßåæø])biologisch(?:e[nrs]?)?(?![a-zäöüßåæø])")
         elif low in ("ec-karte", "ec karte", "kreditkarte", "girocard"):
-            parts.append(rf"(?<![a-zäöüß]){esc}[ns]?(?![a-zäöüß])")
+            parts.append(rf"(?<![a-zäöüßåæø]){esc}[ns]?(?![a-zäöüßåæø])")
         elif low == "kontaktlos":
-            parts.append(r"(?<![a-zäöüß])kontaktlos(?:e[nsr]?)?(?![a-zäöüß])")
+            parts.append(r"(?<![a-zäöüßåæø])kontaktlos(?:e[nsr]?)?(?![a-zäöüßåæø])")
         elif low == "bio-zertifiziert":
-            parts.append(r"(?<![a-zäöüß])bio-zertifiziert(?:e[nrs]?)?(?![a-zäöüß])")
+            parts.append(r"(?<![a-zäöüßåæø])bio-zertifiziert(?:e[nrs]?)?(?![a-zäöüßåæø])")
+        elif low == "økologisk":
+            parts.append(r"(?<![a-zäöüßåæø])økologisk[e]?(?![a-zäöüßåæø])")
         else:
-            parts.append(rf"(?<![a-zäöüß]){esc}(?![a-zäöüß])")
+            parts.append(rf"(?<![a-zäöüßåæø]){esc}(?![a-zäöüßåæø])")
     return re.compile("|".join(parts), re.I)
 
 
-COMPILED_PRODUCT_RULES = compile_product_rules()
+def _build_extra_site_product_rules() -> list[tuple[re.Pattern[str], str, str]]:
+    """
+    Build supplementary European website product regexes strictly mapped to existing (l1, l2)
+    keys present in scraper.PRODUCT_RULES so no unknown/untranslated keys are ever emitted.
+    """
+    valid_l2_to_l1: dict[str, str] = {}
+    for entry in PRODUCT_RULES:
+        if isinstance(entry, (list, tuple)) and len(entry) >= 3:
+            a, b, c = entry[0], entry[1], entry[2]
+            if isinstance(b, str) and isinstance(c, str):
+                valid_l2_to_l1[c] = b
+            elif isinstance(a, str) and isinstance(b, str):
+                valid_l2_to_l1[b] = a
+
+    def _pick_pair(*candidates: str) -> tuple[str, str] | None:
+        for l2 in candidates:
+            if l2 in valid_l2_to_l1:
+                return valid_l2_to_l1[l2], l2
+        return None
+
+    raw_specs: list[tuple[tuple[str, ...], str]] = [
+        # Beef (Ferme de la Gourdaine: viande de boeuf Aubrac; Hukanmäen tila: Highland / naudanliha)
+        (("beef", "meat"), r"(?<![a-zäöüßåæø])(?:viande\s+de\s+b(?:oe|œ)uf|b(?:oe|œ)uf\s+(?:aubrac|charolais|limousin|bio)|naudanliha\w*|highland[\s\-–—]+(?:beef|(?:laatu)?liha\w*|nauta\w*|cattle)|oksekød|nötkött|storfekjøtt|carne\s+bovina)(?![a-zäöüßåæø])"),
+        # Preserves / jarred meals (Ferme de la Gourdaine: plats cuisinés, bocaux, conserves)
+        (("preserves", "pantry"), r"(?<![a-zäöüßåæø])(?:plats\s+cuisinés?|bocaux|conserves?\s+(?:fermières?|artisanales?|maison)|eingewecktes?|eingemachtes?)(?![a-zäöüßåæø])"),
+        # Ice cream (Lille Fjordgaard: hjemmelavet is / isbutik / gårdsglass / gelato)
+        (("ice_cream", "dairy"), r"(?<![a-zäöüßåæøа-яё])(?:hjemmelavet\s+is|gård[\-\s]?is|isbutik|isbod|gårdsglass|glassbar|gelato\s+artigianale|bauernhofeis|hofeis|boerderij[\-\s]?ijs|glaces?\s+fermières?|домашне\w*\s+морожен\w*|лавк\w*\s+мороженого)(?![a-zäöüßåæøа-яё])"),
+        # Eggs (Röe Gård: ägg; Nordic/FI)
+        (("eggs",), r"(?<![a-zäöüßåæø])(?:ägg|æg|gårdsägg|kananmun(?:at|ia))(?![a-zäöüßåæø])"),
+        # Vegetable / olive / rapeseed oil (Röe Gård: rapsolja; Frantoio Sammartino: olio extravergine)
+        (("oil",), r"(?<![a-zäöüßåæø])(?:rapsolja|rapsolie|rypsiöljy|olio\s+extravergine|olio\s+d['’]oliva|frantoio\s+oleario|kallpressad\s+olja)(?![a-zäöüßåæø])"),
+        # Juice (Ali-Alhan Tila: marjamehu / mehu / соки из ягод; Nordic must/most)
+        (("juice",), r"(?<![a-zäöüßåæøа-яё])(?:marjamehu\w*|tuoremehu\w*|omenam?ehu\w*|mehut|äppelmust|æblemost|eplemost|jus\s+de\s+(?:pomme|fruits?)|соки?\s+из\s+[^\n.]{0,30}ягод)(?![a-zäöüßåæøа-яё])"),
+        # Cured meat / sausages / smoked pork (Bauernstand Schaschel: Speck, Salami, Selcher, Leberkäse)
+        (("sausages", "cured_meat", "meat"), r"(?<![a-zäöüßåæøа-яё])(?:speck|selcher|geselchtes|salami|leberkäse|bauernwurst|сельхер|копч[её]н\w*\s+свинин\w*|бекон\w*|салями)(?![a-zäöüßåæøа-яё])"),
+        # Vegetables / peas (Röe Gård: ärtor; Ali-Alhan Tila: herne / горох)
+        (("vegetables",), r"(?<![a-zäöüßåæøа-яё])(?:ärtor|ærter|herne(?:et|itä)?|свеж\w*\s+[^\n.]{0,20}горох)(?![a-zäöüßåæøа-яё])"),
+        # Bread / sourdough (Lille Fjordgaard / Bauernstand Schaschel: surdejsbrød, bauernbrot)
+        (("bread", "bakery"), r"(?<![a-zäöüßåæø])(?:surdejsbrød|surdegsbröd|bauernbrot|pain\s+au\s+levain)(?![a-zäöüßåæø])"),
+    ]
+
+    compiled: list[tuple[re.Pattern[str], str, str]] = []
+    for cand_l2s, pat in raw_specs:
+        pair = _pick_pair(*cand_l2s)
+        if pair:
+            compiled.append((re.compile(pat, re.I), pair[0], pair[1]))
+    return compiled
+
+
+COMPILED_PRODUCT_RULES = list(compile_product_rules()) + _build_extra_site_product_rules()
 COMPILED_PAYMENT_RULES = {
     pay_key: _compile_bounded_keywords(kws)
     for pay_key, kws in PAYMENT_SITE_RULES.items()
@@ -268,6 +537,10 @@ class SkipDomainRedirectError(Exception):
 
 class ParkedDomainError(Exception):
     """Raised when a URL or redirect lands on a parked domain or domain-broker directory."""
+
+
+class DirectoryDomainError(Exception):
+    """Raised when a URL or redirect lands on a known association/multi-farm directory."""
 
 
 def utc_now() -> datetime:
@@ -336,6 +609,13 @@ def is_parked_domain(url: str) -> bool:
     return any(host == dom or host.endswith("." + dom) for dom in PARKED_DOMAINS)
 
 
+def is_directory_domain(url: str) -> bool:
+    host = (urllib.parse.urlparse(url).hostname or "").lower().rstrip(".")
+    if not host:
+        return False
+    return any(host == dom or host.endswith("." + dom) for dom in DIRECTORY_DOMAINS)
+
+
 def is_public_ip(ip_str: str) -> bool:
     try:
         ip = ipaddress.ip_address(ip_str)
@@ -363,11 +643,7 @@ def _resolve_host_ips(host: str, port: int) -> tuple[str, ...]:
 
 
 def validate_public_url(url: str, resolve_dns: bool = True) -> None:
-    """
-    Best-effort SSRF protection: validates scheme, host, port, and resolved IPs.
-    (Note: urllib performs its own DNS lookup on connect, so DNS rebinding is not
-    eliminated at socket level, which is acceptable for GitHub Actions CI runs.)
-    """
+    """Best-effort SSRF protection: validates scheme, host, port, and resolved IPs."""
     parsed = urllib.parse.urlparse(url)
     scheme = (parsed.scheme or "").lower()
     if scheme not in ("http", "https"):
@@ -390,7 +666,6 @@ def validate_public_url(url: str, resolve_dns: bool = True) -> None:
     if port not in ALLOWED_PORTS:
         raise SSRFBlockedError(f"Нестандартный порт запрещён: {port}")
 
-    # Direct IP literal check
     try:
         ipaddress.ip_address(host)
         if not is_public_ip(host):
@@ -421,83 +696,230 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
         abs_url = urllib.parse.urljoin(req.full_url, newurl)
         if is_parked_domain(abs_url):
             raise ParkedDomainError(abs_url)
+        if is_directory_domain(abs_url):
+            raise DirectoryDomainError(abs_url)
         if should_skip_url(abs_url):
             raise SkipDomainRedirectError(abs_url)
         validate_public_url(abs_url, resolve_dns=True)
         return super().redirect_request(req, fp, code, msg, headers, abs_url)
 
 
+# ================= SITE CLASSIFICATION (HIJACK / DIRECTORY / NON-DIRECT) =================
+
+def extract_html_head_text(raw_html: str) -> str:
+    """Extract <title> and meta description for organic/gambling/parked checks."""
+    if not raw_html:
+        return ""
+    parts: list[str] = []
+    tm = re.search(r"<title[^>]*>(.*?)</title>", raw_html[:20000], flags=re.I | re.S)
+    if tm:
+        parts.append(html_lib.unescape(re.sub(r"<[^>]+>", " ", tm.group(1))))
+    for dm in re.finditer(
+        r'<meta\b[^>]+(?:name|property)\s*=\s*["\'](?:description|og:title|og:description)["\'][^>]+content\s*=\s*["\']([^"\']+)["\']',
+        raw_html[:20000],
+        flags=re.I,
+    ):
+        parts.append(html_lib.unescape(dm.group(1)))
+    return re.sub(r"\s+", " ", " ".join(parts)).strip()
+
+
+def is_gambling_hijack(text: str, raw_html: str = "") -> bool:
+    head = extract_html_head_text(raw_html)
+    if head and GAMBLING_TITLE_RE.search(head):
+        return True
+    sample = f"{head}\n{text[:15000]}"
+    matches = {m.group(0).lower() for m in GAMBLING_STRONG_RE.finditer(sample)}
+    if len(matches) >= 3:
+        return True
+    if len(matches) >= 2 and any(
+        kw in m
+        for m in matches
+        for kw in ("casino", "spillemyndigheden", "hent bonus", "free spin", "betting", "bookmaker", "kasino", "kasyno")
+    ):
+        return True
+    return False
+
+
+def is_directory_page(url: str, text: str, raw_html: str = "") -> bool:
+    if is_directory_domain(url):
+        return True
+    head = extract_html_head_text(raw_html)
+    sample = f"{head}\n{text[:6000]}"
+    return bool(DIRECTORY_CONTENT_RE.search(sample))
+
+
+def detect_non_direct_site(text: str, raw_html: str = "", extracted: dict[str, Any] | None = None) -> str | None:
+    """
+    Detect websites that clearly fall outside direct on-site farm/producer sales:
+      1. Aggregators / marketplaces / partner-store networks (e.g. Secrets de Paysans)
+      2. Explicit "no retail / online-only" or B2B private-label producers without on-site shop (e.g. Korpiahon Hunaja)
+      3. Wide retail distribution / stockist locator sites without any on-site shop signal (e.g. Streit-Zagonyi)
+    Never excludes producers that have a confirmed on-site shop/cellar/tasting room (e.g. Frølund Økologi, Nordisk Brænderi, Arbarèe).
+    """
+    sample = text[:20000]
+    has_onsite = bool(HAS_ONSITE_SHOP_RE.search(sample))
+    has_hours = bool((extracted or {}).get("opening_hours") or (extracted or {}).get("self_service_hours"))
+
+    # 1. Aggregator / marketplace / partner stores
+    if AGGREGATOR_SITE_RE.search(sample):
+        return "aggregator_marketplace"
+
+    # 2. Explicit statement of no retail / online-only / B2B
+    if EXPLICIT_NO_RETAIL_RE.search(sample):
+        return "no_retail_b2b_or_online_only"
+    if B2B_PRIVATE_LABEL_RE.search(sample) and ONLINE_ONLY_CUE_RE.search(sample) and not has_onsite:
+        return "b2b_private_label"
+
+    # 3. Wide distribution stockist map with no on-site shop or hours
+    if DISTRIBUTION_LOCATOR_RE.search(sample) and not has_onsite and not has_hours:
+        if DISTRIBUTION_MAP_HTML_RE.search(raw_html) or re.search(r"<select\b", raw_html, re.I):
+            return "wide_retail_distribution"
+
+    return None
+
+
 # ================= OPENING HOURS EXTRACTION =================
 
 # Full day names (unambiguous in any case)
 FULL_DAY_TO_OSM = {
-    "montag": "Mo", "montags": "Mo", "maandag": "Mo", "maandags": "Mo", "monday": "Mo", "lundi": "Mo", "lunedì": "Mo", "lunedi": "Mo", "poniedziałek": "Mo", "pondělí": "Mo", "pondelok": "Mo", "lunes": "Mo", "segunda-feira": "Mo", "mandag": "Mo", "måndag": "Mo", "maanantai": "Mo", "hétfő": "Mo", "ponedjeljak": "Mo", "ponedeljek": "Mo", "luni": "Mo", "понеділок": "Mo", "понедельник": "Mo", "esmaspäev": "Mo",
-    "dienstag": "Tu", "dienstags": "Tu", "dinsdag": "Tu", "dinsdags": "Tu", "tuesday": "Tu", "mardi": "Tu", "martedì": "Tu", "martedi": "Tu", "wtorek": "Tu", "úterý": "Tu", "utorok": "Tu", "martes": "Tu", "terça-feira": "Tu", "tirsdag": "Tu", "tisdag": "Tu", "tiistai": "Tu", "kedd": "Tu", "utorak": "Tu", "torek": "Tu", "marți": "Tu", "вівторок": "Tu", "вторник": "Tu", "teisipäev": "Tu",
-    "mittwoch": "We", "mittwochs": "We", "woensdag": "We", "woensdags": "We", "wednesday": "We", "mercredi": "We", "mercoledì": "We", "mercoledi": "We", "środa": "We", "středa": "We", "streda": "We", "miércoles": "We", "miercoles": "We", "quarta-feira": "We", "onsdag": "We", "keskiviikko": "We", "szerda": "We", "srijeda": "We", "sreda": "We", "miercuri": "We", "середа": "We", "среда": "We", "kolmapäev": "We",
-    "donnerstag": "Th", "donnerstags": "Th", "donderdag": "Th", "donderdags": "Th", "thursday": "Th", "jeudi": "Th", "giovedì": "Th", "giovedi": "Th", "czwartek": "Th", "čtvrtek": "Th", "štvrtok": "Th", "jueves": "Th", "quinta-feira": "Th", "torsdag": "Th", "torstai": "Th", "csütörtök": "Th", "četvrtak": "Th", "četrtek": "Th", "joi": "Th", "четвер": "Th", "четверг": "Th", "neljapäev": "Th",
-    "freitag": "Fr", "freitags": "Fr", "vrijdag": "Fr", "vrijdags": "Fr", "friday": "Fr", "vendredi": "Fr", "venerdì": "Fr", "venerdi": "Fr", "piątek": "Fr", "pátek": "Fr", "piatok": "Fr", "viernes": "Fr", "sexta-feira": "Fr", "fredag": "Fr", "perjantai": "Fr", "péntek": "Fr", "petak": "Fr", "petek": "Fr", "vineri": "Fr", "п'ятниця": "Fr", "пятница": "Fr", "reede": "Fr",
-    "samstag": "Sa", "samstags": "Sa", "sonnabend": "Sa", "zaterdag": "Sa", "zaterdags": "Sa", "saturday": "Sa", "samedi": "Sa", "sabato": "Sa", "sobota": "Sa", "sábado": "Sa", "sabado": "Sa", "lørdag": "Sa", "lördag": "Sa", "lauantai": "Sa", "szombat": "Sa", "subota": "Sa", "sobota": "Sa", "sâmbătă": "Sa", "субота": "Sa", "суббота": "Sa", "laupäev": "Sa",
-    "sonntag": "Su", "sonntags": "Su", "zondag": "Su", "zondags": "Su", "sunday": "Su", "dimanche": "Su", "domenica": "Su", "niedziela": "Su", "neděle": "Su", "nedeľa": "Su", "domingo": "Su", "søndag": "Su", "söndag": "Su", "sunnuntai": "Su", "vasárnap": "Su", "nedjelja": "Su", "nedelja": "Su", "duminică": "Su", "неділя": "Su", "воскресенье": "Su", "pühapäev": "Su",
+    "montag": "Mo", "montags": "Mo", "maandag": "Mo", "maandags": "Mo", "monday": "Mo", "lundi": "Mo", "lunedì": "Mo", "lunedi": "Mo",
+    "poniedziałek": "Mo", "pondělí": "Mo", "pondelok": "Mo", "lunes": "Mo", "segunda-feira": "Mo",
+    "mandag": "Mo", "mandage": "Mo", "måndag": "Mo", "måndagar": "Mo", "maanantai": "Mo", "maanantaisin": "Mo",
+    "hétfő": "Mo", "ponedjeljak": "Mo", "ponedeljek": "Mo", "luni": "Mo", "понеділок": "Mo", "понедельник": "Mo", "esmaspäev": "Mo",
+
+    "dienstag": "Tu", "dienstags": "Tu", "dinsdag": "Tu", "dinsdags": "Tu", "tuesday": "Tu", "mardi": "Tu", "martedì": "Tu", "martedi": "Tu",
+    "wtorek": "Tu", "úterý": "Tu", "utorok": "Tu", "martes": "Tu", "terça-feira": "Tu",
+    "tirsdag": "Tu", "tirsdage": "Tu", "tisdag": "Tu", "tisdagar": "Tu", "tiistai": "Tu", "tiistaisin": "Tu",
+    "kedd": "Tu", "utorak": "Tu", "torek": "Tu", "marți": "Tu", "вівторок": "Tu", "вторник": "Tu", "teisipäev": "Tu",
+
+    "mittwoch": "We", "mittwochs": "We", "woensdag": "We", "woensdags": "We", "wednesday": "We", "mercredi": "We", "mercoledì": "We", "mercoledi": "We",
+    "środa": "We", "středa": "We", "streda": "We", "miércoles": "We", "miercoles": "We", "quarta-feira": "We",
+    "onsdag": "We", "onsdage": "We", "onsdagar": "We", "keskiviikko": "We", "keskiviikkoisin": "We",
+    "szerda": "We", "srijeda": "We", "sreda": "We", "miercuri": "We", "середа": "We", "среда": "We", "kolmapäev": "We",
+
+    "donnerstag": "Th", "donnerstags": "Th", "donderdag": "Th", "donderdags": "Th", "thursday": "Th", "jeudi": "Th", "giovedì": "Th", "giovedi": "Th",
+    "czwartek": "Th", "čtvrtek": "Th", "štvrtok": "Th", "jueves": "Th", "quinta-feira": "Th",
+    "torsdag": "Th", "torsdage": "Th", "torsdagar": "Th", "torstai": "Th", "torstaisin": "Th",
+    "csütörtök": "Th", "četvrtak": "Th", "četrtek": "Th", "joi": "Th", "четвер": "Th", "четверг": "Th", "neljapäev": "Th",
+
+    "freitag": "Fr", "freitags": "Fr", "vrijdag": "Fr", "vrijdags": "Fr", "friday": "Fr", "vendredi": "Fr", "venerdì": "Fr", "venerdi": "Fr",
+    "piątek": "Fr", "pátek": "Fr", "piatok": "Fr", "viernes": "Fr", "sexta-feira": "Fr",
+    "fredag": "Fr", "fredage": "Fr", "fredagar": "Fr", "perjantai": "Fr", "perjantaisin": "Fr",
+    "péntek": "Fr", "petak": "Fr", "petek": "Fr", "vineri": "Fr", "п'ятниця": "Fr", "пятница": "Fr", "пятницам": "Fr", "reede": "Fr",
+
+    "samstag": "Sa", "samstags": "Sa", "sonnabend": "Sa", "zaterdag": "Sa", "zaterdags": "Sa", "saturday": "Sa", "samedi": "Sa", "sabato": "Sa",
+    "sobota": "Sa", "sábado": "Sa", "sabado": "Sa",
+    "lørdag": "Sa", "lørdage": "Sa", "lördag": "Sa", "lördagar": "Sa", "lauantai": "Sa", "lauantaisin": "Sa",
+    "szombat": "Sa", "subota": "Sa", "sâmbătă": "Sa", "субота": "Sa", "суббота": "Sa", "laupäev": "Sa",
+
+    "sonntag": "Su", "sonntags": "Su", "zondag": "Su", "zondags": "Su", "sunday": "Su", "dimanche": "Su", "domenica": "Su",
+    "niedziela": "Su", "neděle": "Su", "nedeľa": "Su", "domingo": "Su",
+    "søndag": "Su", "søndage": "Su", "söndag": "Su", "söndagar": "Su", "sunnuntai": "Su", "sunnuntaisin": "Su",
+    "vasárnap": "Su", "nedjelja": "Su", "nedelja": "Su", "duminică": "Su", "неділя": "Su", "воскресенье": "Su", "pühapäev": "Su",
+
     "feiertag": "PH", "feiertage": "PH", "feiertags": "PH", "feestdag": "PH", "feestdagen": "PH",
-    "holiday": "PH", "holidays": "PH",
+    "holiday": "PH", "holidays": "PH", "helligdage": "PH", "helgdagar": "PH",
+
+    "hverdage": "Mo-Fr", "hverdag": "Mo-Fr", "vardagar": "Mo-Fr", "ukedager": "Mo-Fr", "arkisin": "Mo-Fr",
+    "werktags": "Mo-Fr", "werkdagen": "Mo-Fr", "weekdays": "Mo-Fr",
     "täglich": "Mo-Su", "taeglich": "Mo-Su", "dagelijks": "Mo-Su", "daily": "Mo-Su",
+    "hver dag": "Mo-Su", "alle dage": "Mo-Su", "alla dagar": "Mo-Su", "joka päivä": "Mo-Su",
+    "tutti i giorni": "Mo-Su", "tous les jours": "Mo-Su",
 }
 
-# Short abbreviations (require uppercase first letter when standalone to avoid "we do", "sam", "dim", "mar")
+# Short abbreviations (require uppercase first letter when standalone to avoid "we do", "sam", "dim", "mar", "to", "pe")
 SHORT_DAY_TO_OSM = {
-    "mo": "Mo", "ma": "Mo", "mon": "Mo", "lun": "Mo",
-    "di": "Tu", "tu": "Tu", "tue": "Tu", "mar": "Tu",
-    "mi": "We", "wo": "We", "we": "We", "wed": "We", "mer": "We",
-    "do": "Th", "th": "Th", "thu": "Th", "jeu": "Th",
-    "fr": "Fr", "vr": "Fr", "fri": "Fr", "ven": "Fr",
-    "sa": "Sa", "za": "Sa", "sat": "Sa", "sam": "Sa",
-    "so": "Su", "zo": "Su", "su": "Su", "sun": "Su", "dim": "Su",
+    "mo": "Mo", "ma": "Mo", "mon": "Mo", "lun": "Mo", "mån": "Mo", "man": "Mo", "пн": "Mo",
+    "di": "Tu", "tu": "Tu", "tue": "Tu", "mar": "Tu", "ti": "Tu", "tis": "Tu", "tirs": "Tu", "вт": "Tu",
+    "mi": "We", "wo": "We", "we": "We", "wed": "We", "mer": "We", "ke": "We", "ons": "We", "ср": "We",
+    "do": "Th", "th": "Th", "thu": "Th", "jeu": "Th", "to": "Th", "tor": "Th", "tors": "Th", "чт": "Th",
+    "fr": "Fr", "vr": "Fr", "fri": "Fr", "ven": "Fr", "pe": "Fr", "fre": "Fr", "пт": "Fr",
+    "sa": "Sa", "za": "Sa", "sat": "Sa", "sam": "Sa", "la": "Sa", "lör": "Sa", "lør": "Sa", "сб": "Sa",
+    "so": "Su", "zo": "Su", "su": "Su", "sun": "Su", "dim": "Su", "sön": "Su", "søn": "Su", "вс": "Su",
     "ph": "PH",
 }
 
 ALL_DAY_TO_OSM = {**FULL_DAY_TO_OSM, **SHORT_DAY_TO_OSM}
 AMBIGUOUS_LOWERCASE_SHORT = {
     "do", "sam", "dim", "mar", "mer", "lun", "ma", "sa", "so", "mo", "we", "fr", "di", "mi", "tu", "th", "vr", "za", "zo",
+    "to", "ti", "ke", "pe", "la", "su", "man", "tor", "ons", "fre",
 }
 
 _DAY_ALT = "|".join(sorted(ALL_DAY_TO_OSM.keys(), key=len, reverse=True))
 _TIME_POINT = r"\d{1,2}(?:[:.]\d{2})"
-_TIME_RANGE = rf"{_TIME_POINT}\s*(?:[-–—]|bis|tot|to)\s*{_TIME_POINT}(?:\s*(?:uhr|uur|h))?"
-_TIME_RANGE_SIMPLE = r"\d{1,2}\s*(?:[-–—]|bis|tot|to)\s*\d{1,2}\s*(?:uhr|uur)"
-_ANY_TIME_RANGE = rf"(?:{_TIME_RANGE}|{_TIME_RANGE_SIMPLE})"
+_TIME_RANGE = rf"{_TIME_POINT}\s*(?:[-–—]|bis|tot|to|til|till|до|alle|a)\s*{_TIME_POINT}(?:\s*(?:uhr|uur|h))?"
+_TIME_RANGE_SIMPLE = r"\d{1,2}\s*(?:[-–—]|bis|tot|to|til|till)\s*\d{1,2}\s*(?:uhr|uur|h)"
+_TIME_RANGE_CUED = r"(?:(?:fra|kl\.?|klo|von|ab|from|alle|с)\s+)\d{1,2}(?:[:.]\d{2})?\s*(?:[-–—]|bis|tot|to|til|till|до)\s*\d{1,2}(?:[:.]\d{2})?(?:\s*(?:uhr|uur|h))?"
+_ANY_TIME_RANGE = rf"(?:{_TIME_RANGE}|{_TIME_RANGE_SIMPLE}|{_TIME_RANGE_CUED})"
 
 SITE_HOURS_RULE_RE = re.compile(
-    rf"(?<![a-zäöüß])"
-    rf"(?P<days>(?:{_DAY_ALT})(?:\s*(?:[-–—]|bis|tot|to|/|&|,|\+|und|en|and)\s*(?:{_DAY_ALT})){{0,4}})"
+    rf"(?<![a-zäöüßåæøа-яё])"
+    rf"(?P<days>(?:{_DAY_ALT})(?:\s*(?:[-–—]|bis|tot|to|til|till|по|/|&|,|\+|und|en|and|og|och|ja)\s*(?:{_DAY_ALT})){{0,4}})"
     rf"\s*[:,.]?\s*"
-    rf"(?:(?:(?:geöffnet|geoeffnet|offen|geopend|open|ouvert)\s+)?(?:von|ab|van|vanaf|from|de)\s+)?"
-    rf"(?P<times>{_ANY_TIME_RANGE}(?:(?:\s*(?:,|&|\+|/|und|en|and)\s*|\s+){_ANY_TIME_RANGE}){{0,2}})",
+    rf"(?:(?:(?:geöffnet|geoeffnet|offen|geopend|open|ouvert|åben|öppen|åpen|avoinna|открыто)\s+)?(?:von|ab|van|vanaf|from|de|fra|kl\.?|klo|dalle|с)\s+)?"
+    rf"(?P<times>{_ANY_TIME_RANGE}(?:(?:\s*(?:,|&|\+|/|und|en|and|og|och|ja|e)\s*|\s+){_ANY_TIME_RANGE}){{0,2}})",
+    re.I,
+)
+
+# Standalone "by appointment" schedule (NO: Etter avtale, DK: efter aftale, DE: nach Vereinbarung, etc.)
+BY_APPOINTMENT_RE = re.compile(
+    r"(?<![a-zäöüßåæø])(?:"
+    r"etter\s+avtale|efter\s+aftale|efter\s+överenskommelse|enligt\s+överenskommelse|"
+    r"sopimuksen\s+mukaan|nach\s+(?:telefonischer\s+)?(?:vereinbarung|absprache)|"
+    r"op\s+afspraak|sur\s+rendez[\-\s]?vous|su\s+appuntamento|by\s+appointment(?:\s+only)?|"
+    r"po\s+dogovoru|uz\s+najavu|előzetes\s+bejelentkezés(?:sel|\s+alapján)"
+    r")(?![a-zäöüßåæø])",
     re.I,
 )
 
 _MONTH_ALT = (
-    r"januar|januari|january|janvier|februar|februari|february|février|"
-    r"märz|maerz|maart|march|mars|april|avril|mai|mei|may|juni|june|juin|"
-    r"juli|july|juillet|august|augustus|août|september|septembre|"
-    r"oktober|october|octobre|november|novembre|dezember|december|décembre"
+    r"januar|januari|january|janvier|gennaio|tammikuu|январ[ья]|"
+    r"februar|februari|february|février|febbraio|helmikuu|феврал[ья]|"
+    r"märz|maerz|maart|march|mars|marzo|maaliskuu|март[а]?|"
+    r"april|avril|aprile|huhtikuu|апрел[ья]|"
+    r"mai|mei|may|maj|maggio|toukokuu|ма[йя]|"
+    r"juni|june|juin|giugno|kesäkuu|июн[ья]|"
+    r"juli|july|juillet|luglio|heinäkuu|июл[ья]|"
+    r"august|augustus|augusti|août|agosto|elokuu|август[а]?|"
+    r"september|septembre|settembre|syyskuu|сентябр[ья]|"
+    r"oktober|october|octobre|ottobre|lokakuu|октябр[ья]|"
+    r"november|novembre|marraskuu|ноябр[ья]|"
+    r"dezember|december|décembre|dicembre|joulukuu|декабр[ья]"
 )
 
 SEASONAL_WINDOW_RE = re.compile(
-    rf"(?:(?:öffnungszeiten|openingstijden|opening\s+hours|geöffnet|geopend|open|saison)\s+)?"
-    rf"(?:(?:von|vom|van|vanaf|ab|from)\s+)?"
+    rf"(?:(?:öffnungszeiten|openingstijden|opening\s+hours|geöffnet|geopend|open|saison|säsong|sæson|sesong|kausi)\s+)?"
+    rf"(?:(?:von|vom|van|vanaf|ab|from|fra|från|dal)\s+)?"
     rf"(?P<m1>(?:\d{{1,2}}\.?\s+)?(?:{_MONTH_ALT}))"
-    rf"\s*(?:bis|tot(?:\s+eind)?|t/m|to|[-–—])\s*"
+    rf"\s*(?:bis|tot(?:\s+eind)?|t/m|to|til|till|al|[-–—])\s*"
     rf"(?P<m2>(?:\d{{1,2}}\.?\s+|eind\s+|ende\s+)?(?:{_MONTH_ALT}))",
     re.I,
 )
 
+SEASON_CLOSED_RE = re.compile(
+    r"(?:"
+    r"stänger\s+(?:igen\s+)?(?:helt\s+)?för\s+säsongen|stängt\s+för\s+säsongen|"
+    r"lukket\s+for\s+sæsonen|stengt\s+for\s+sesongen|"
+    r"suljettu\s+kaudelta|kausi\s+on\s+päättynyt|"
+    r"saison\s+(?:ist\s+)?(?:beendet|vorbei)|gesloten\s+tot\s+het\s+volgende\s+seizoen|"
+    r"closed\s+for\s+the\s+season|fermé\s+pour\s+la\s+saison|chiuso\s+per\s+la\s+stagione"
+    r")",
+    re.I,
+)
+
 HOURS_HEADING_RE = re.compile(
-    r"(öffnungszeiten|oeffnungszeiten|openingstijden|opening\s+hours|horaires|ladenzeiten|verkaufszeiten|hofladenzeiten|orari|godziny\s+otwarcia|otevírací\s+doba|otváracie\s+hodiny|horario|horário|åbningstider|öppettider|åpningstider|aukioloajat|nyitvatartás|radno\s+vrijeme|delovni\s+čas|program|графік\s+роботи|години\s+роботи|время\s+работы|lahtiolekuajad|darba\s+laiks|darbo\s+laikas)",
+    r"(öffnungszeiten|oeffnungszeiten|openingstijden|opening\s+hours|horaires|ladenzeiten|verkaufszeiten|"
+    r"hofladenzeiten|orari(?:\s+di\s+apertura)?|godziny\s+otwarcia|otevírací\s+doba|otváracie\s+hodiny|"
+    r"horario|horário|åbningstider|öppettider|åpningstider|aukioloajat|nyitvatartás|radno\s+vrijeme|"
+    r"delovni\s+čas|program|графік\s+роботи|години\s+роботи|время\s+работы|часы\s+работы|"
+    r"lahtiolekuajad|darba\s+laiks|darbo\s+laikas)",
     re.I,
 )
 
 DELIVERY_CONTEXT_BEFORE_RE = re.compile(
-    r"(lieferung|lieferzeiten|versand|zustellung|delivery|bezorging|livraison)\s*[:\-–]?\s*$",
+    r"(lieferung|lieferzeiten|versand|zustellung|delivery|bezorging|livraison|"
+    r"center[\s\-]?management|betriebs-\s*und\s+verwaltungs|verwaltungsbüro|"
+    r"support[\s\-]?center|центр\s+поддержки|центр\s+управления|bürozeiten|office\s+hours)\s*[:\-–]?\s*$",
     re.I,
 )
 
@@ -509,7 +931,7 @@ DAY_ORDER = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su", "PH"]
 
 
 def _is_ambiguous_day_match(days_raw: str) -> bool:
-    """Reject lowercase ambiguous 2-3 letter tokens when standalone (e.g., English 'do', 'we', 'so')."""
+    """Reject lowercase ambiguous 2-3 letter tokens when standalone (e.g., English 'do', 'we', 'so', 'to')."""
     stripped = days_raw.strip()
     low = stripped.lower()
     if low in AMBIGUOUS_LOWERCASE_SHORT and stripped == low:
@@ -518,7 +940,14 @@ def _is_ambiguous_day_match(days_raw: str) -> bool:
 
 
 def _normalize_site_days(days_raw: str) -> str:
-    tokens = re.split(r"(\s*(?:[-–—/,&+])\s*|\s+(?:bis|tot|to|und|en|and|a|do|i|e)\s+)", days_raw.strip(), flags=re.I)
+    low_full = re.sub(r"\s+", " ", days_raw.strip().lower())
+    if low_full in ALL_DAY_TO_OSM:
+        return ALL_DAY_TO_OSM[low_full]
+    tokens = re.split(
+        r"(\s*(?:[-–—/,&+])\s*|\s+(?:bis|tot|to|til|till|по|und|en|and|og|och|ja|a|do|i|e)\s+)",
+        days_raw.strip(),
+        flags=re.I,
+    )
     out: list[str] = []
     for tok in tokens:
         t_clean = tok.strip().lower()
@@ -526,7 +955,7 @@ def _normalize_site_days(days_raw: str) -> str:
             continue
         if t_clean in ALL_DAY_TO_OSM:
             out.append(ALL_DAY_TO_OSM[t_clean])
-        elif t_clean in ("-", "–", "—", "bis", "tot", "to", "do", "a"):
+        elif t_clean in ("-", "–", "—", "bis", "tot", "to", "til", "till", "по", "do", "a"):
             out.append("-")
         else:
             out.append(",")
@@ -537,7 +966,7 @@ def _normalize_site_days(days_raw: str) -> str:
 
 def _normalize_site_times(times_raw: str) -> str | None:
     pairs = re.findall(
-        r"(\d{1,2})(?:[:.](\d{2}))?\s*(?:[-–—]|bis|tot|to)\s*(\d{1,2})(?:[:.](\d{2}))?",
+        r"(\d{1,2})(?:[:.](\d{2}))?\s*(?:[-–—]|bis|tot|to|til|till|до|alle|a)\s*(\d{1,2})(?:[:.](\d{2}))?",
         times_raw,
         flags=re.I,
     )
@@ -551,7 +980,6 @@ def _normalize_site_times(times_raw: str) -> str | None:
             return None
         if ih1 == 0 and im1 == 0 and ih2 == 0 and im2 == 0:
             return None
-        # Convert 00:00 end time to 24:00 (standard OSM format)
         if ih2 == 0 and im2 == 0 and ih1 > 0:
             ih2 = 24
         if ih1 == ih2 and im1 == im2:
@@ -633,37 +1061,23 @@ def _join_rules_safely(rules: list[str], max_len: int = 240) -> str | None:
 
 
 def extract_jsonld_hours(raw_html: str) -> str | None:
-    blocks = re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', raw_html, flags=re.I | re.S)
-    for blk in blocks:
-        try:
-            obj = json.loads(blk.strip())
-        except Exception:
-            continue
-        nodes = obj if isinstance(obj, list) else [obj]
-        expanded: list[dict[str, Any]] = []
-        for n in nodes:
-            if isinstance(n, dict):
-                if isinstance(n.get("@graph"), list):
-                    expanded.extend([g for g in n["@graph"] if isinstance(g, dict)])
-                else:
-                    expanded.append(n)
-        for node in expanded:
-            spec = node.get("openingHoursSpecification")
-            if spec:
-                parsed_spec = _parse_jsonld_spec(spec)
-                if parsed_spec:
-                    return parsed_spec
-            oh = node.get("openingHours")
-            if isinstance(oh, str) and len(oh.strip()) >= 6:
-                rules = [r.strip() for r in oh.split(";") if r.strip()]
-                joined = _join_rules_safely(rules)
-                if joined:
-                    return joined
-            if isinstance(oh, list):
-                strs = [str(x).strip() for x in oh if isinstance(x, str) and x.strip()]
-                joined = _join_rules_safely(strs)
-                if joined:
-                    return joined
+    for node in _iter_jsonld_nodes(raw_html):
+        spec = node.get("openingHoursSpecification")
+        if spec:
+            parsed_spec = _parse_jsonld_spec(spec)
+            if parsed_spec:
+                return parsed_spec
+        oh = node.get("openingHours")
+        if isinstance(oh, str) and len(oh.strip()) >= 6:
+            rules = [r.strip() for r in oh.split(";") if r.strip()]
+            joined = _join_rules_safely(rules)
+            if joined:
+                return joined
+        if isinstance(oh, list):
+            strs = [str(x).strip() for x in oh if isinstance(x, str) and x.strip()]
+            joined = _join_rules_safely(strs)
+            if joined:
+                return joined
     return None
 
 
@@ -706,7 +1120,7 @@ def _scan_hours_in_text(segment: str) -> list[str]:
         days_raw = m.group("days")
         if _is_ambiguous_day_match(days_raw):
             continue
-        before = segment[max(0, m.start() - 35): m.start()]
+        before = segment[max(0, m.start() - 120): m.start()]
         if DELIVERY_CONTEXT_BEFORE_RE.search(before):
             continue
         days_norm = _normalize_site_days(days_raw)
@@ -728,26 +1142,57 @@ def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
         if jld:
             return jld
 
-    # Prefer matches inside a dedicated Opening Hours section when present
+    # Prefer matches inside a dedicated Opening Hours section when present (skipping admin/office blocks)
     for hm in HOURS_HEADING_RE.finditer(text):
-        window = text[hm.end(): hm.end() + 450]
+        before_h = text[max(0, hm.start() - 120): hm.start()]
+        if DELIVERY_CONTEXT_BEFORE_RE.search(before_h):
+            continue
+        window = text[hm.end(): hm.end() + 500]
         scoped = _scan_hours_in_text(window)
         if scoped:
             return _join_rules_safely(scoped)
+        if BY_APPOINTMENT_RE.search(window[:140]):
+            return "by appointment"
 
-    # Fallback: scan full page text
+    # Fallback: scan full page text for concrete hours
     full_matches = _scan_hours_in_text(text)
-    return _join_rules_safely(full_matches) if full_matches else None
+    if full_matches:
+        return _join_rules_safely(full_matches)
+
+    # Fallback: standalone "by appointment" cue
+    if BY_APPOINTMENT_RE.search(text[:6000]):
+        return "by appointment"
+    return None
+
+
+def _has_physical_247_match(text: str) -> bool:
+    """Return True if 24/7 appears in text outside an online-shop context (e.g. '24/7 i netbutikken')."""
+    for m in SITE_247_RE.finditer(text):
+        clause_start = max(0, m.start() - 45)
+        clause_end = min(len(text), m.end() + 45)
+        left = re.split(r"[.!?\n]", text[clause_start:m.start()])[-1]
+        right = re.split(r"[.!?\n]", text[m.end():clause_end])[0]
+        local_sentence = f"{left} {m.group(0)} {right}"
+        if ONLINE_SHOP_247_CONTEXT_RE.search(local_sentence):
+            continue
+        if NEGATION_BEFORE_RE.search(left):
+            continue
+        return True
+    return False
 
 
 def extract_self_service_hours(text: str) -> str | None:
     """Extract dedicated vending / self-service schedule near an automat/self-service heading."""
     for m in VENDING_HOURS_CUE_RE.finditer(text):
         win = text[m.end(): m.end() + 180]
-        cut = re.search(r"(?<![a-zäöüß])(?:vorbestellung|vorbestellen|abholung|hofladen|ladenzeiten|wochenmärkte)(?![a-zäöüß])", win, re.I)
+        cut = re.search(
+            r"(?<![a-zäöüßåæø])(?:vorbestellung|vorbestellen|abholung|hofladen|ladenzeiten|wochenmärkte)(?![a-zäöüßåæø])",
+            win,
+            re.I,
+        )
         if cut:
             win = win[: cut.start()]
-        if SITE_247_RE.search(win):
+        if _has_physical_247_match(win):
             return "24/7"
         scoped = _scan_hours_in_text(win)
         if scoped:
@@ -755,80 +1200,125 @@ def extract_self_service_hours(text: str) -> str | None:
     return None
 
 
-
 # ================= PHONE, ADDRESS & SUBPAGE EXTRACTION =================
 
 TEL_LINK_RE = re.compile(r'href\s*=\s*["\']tel:([^"\']+)["\']', re.I)
 LABELED_PHONE_RE = re.compile(
-    r"(?<![a-zäöüß])(?:tel\.?|telefon|telefonnummer|mobil|mobiltelefon|handy|fon|phone|tél\.?|gsm)"
+    r"(?<![a-zäöüßåæø])(?:tel\.?(?:\s*(?:shop|ufficio|office|laden|butik|direkt))?|telefon|telefonnummer|telefoon|telefono|"
+    r"tlf\.?|puh\.?|puhelin|mobil|mobiltelefon|mobile|cell\.?|cellulare|handy|fon|phone|tél\.?|gsm)"
     r"\s*[:.]?\s*"
-    r"(\+?\d[\d\s./\-()]{5,22}\d)",
+    r"((?:\(\+\d{1,3}\)|\+?\d)[\d\s./\-()]{5,24}\d)",
     re.I,
 )
 FAX_BEFORE_RE = re.compile(r"(?:tele)?fax\s*[:.]?\s*$", re.I)
 
+PHONE_SHOP_CUE_RE = re.compile(
+    r"(?:shop|wine\s*shop|wine\s*store|hofladen|butik|laden|boutique|vendita|cantina|frantoio|spaccio|direkt|direct)",
+    re.I,
+)
+PHONE_OFFICE_CUE_RE = re.compile(
+    r"(?:ufficio|office|büro|verwaltung|sede\s+legale|administration|management|presse|wholesale|großhandel|b2b)",
+    re.I,
+)
+
 ADDRESS_HEADING_RE = re.compile(
-    r"(?<![a-zäöüß])(adresse|anschrift|standort|so\s+finden\s+sie\s+uns|kontakt|contact|hofladen|anfahrt|adres|bezoekadres)(?![a-zäöüß])",
+    r"(?<![a-zäöüßåæø])(adresse|anschrift|standort|so\s+finden\s+sie\s+uns|kontakt|kontaktinformasjon|contact|"
+    r"contatti|dove\s+siamo|yhteystiedot|ota\s+yhteyttä|adresa|hofladen|anfahrt|adres|bezoekadres|"
+    r"sede\s+frantoio|wine\s+shop|wine\s+store|stabilimento|address)(?![a-zäöüßåæø])",
     re.I,
 )
 AGENCY_OR_LEGAL_BEFORE_RE = re.compile(
-    r"(webdesign|agentur|realisierung|umsetzung|erstellt\s+von|gestaltung|hoster|provider|"
+    r"(webdesign|agentur|realisierung|umsetzung|erstellt\s+von|gestaltung|hoster|provider|by\s+sitisulweb|"
     r"amtsgericht|registergericht|handelsregister|aufsichtsbehörde|datenschutzbeauftragte|"
     r"streitbeilegung|europäische\s+kommission|verbraucherschlichtungsstelle)",
     re.I,
 )
+SHOP_ADDR_CUE_RE = re.compile(
+    r"(?:wine\s+shop|wine\s+store|sede\s+frantoio|frantoio|cantina|stabilimento|spaccio|punto\s+vendita|"
+    r"hofladen|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|boutique|bezoekadres|besuchsadresse|dove\s+siamo)",
+    re.I,
+)
+LEGAL_HQ_CUE_RE = re.compile(
+    r"(?:sede\s+legale|legal\s+address|postadres|postanschrift|rechnungsadresse|"
+    r"betriebs-\s*und\s+verwaltungs|center[\s\-]?management)",
+    re.I,
+)
 
-# Common European street suffix/prefix patterns (DE / NL / BE / LU / AT / CH / FR)
+# Pan-European uppercase / lowercase Latin characters (DE, NL, FR, IT, DK, SE, NO, FI, PL, CZ, SK, HU, HR, BA, SI, ES, PT)
+_UC = r"A-ZÄÖÜÅÆØÉÈÊËÀÂÇÎÏÔÙÛÑÓÚÍÁÝČĎĚŇŘŠŤŮŽŁŚŹŻĆŃŐŰĐ"
+_LC = r"a-zäöüßåæøéèêëàâçîïôùûñóúíáýčďěňřšťůžłśźżćńőűđ"
+_AL = _UC + _LC
+
+# Common European street suffix/prefix patterns
 _STREET_SUFFIX = (
     r"(?:straße|strasse|str\.|weg|gasse|platz|allee|ring|damm|ufer|berg|hof|heide|kamp|feld|bach|tal|winkel|bühl|rain|graben|steg|pfad|chaussee|"
     r"straat|laan|plein|dijk|kade|gracht|steeg|singel|dreef|pad|baan|steenweg|hoeve|veld|"
-    r"gässli|matt|acher|halde|acker)"
+    r"gässli|matt|acher|halde|acker|"
+    r"vej|vei|veien|vegen|gade|gate|gata|gatan|väg|vägen|allé|alle|bakke|bakken|backe|backen|"
+    r"toft|toften|vænge|vænget|gård|gaard|plads|torv|torg|torget|sti|stien|stig|stigen|gränd|mark|marken|"
+    r"tie|katu|kuja|polku|raitti|väylä|tori|aukio|ranta|mäki|tila|"
+    r"utca|út|tér|köz|ulica|cesta|brdo|put|trg|park)"
 )
 _STREET_SUFFIX_CI = r"(?i:" + _STREET_SUFFIX + r")"
-_STREET_PREFIX_CI = r"(?i:rue|avenue|av\.|boulevard|bd\.|chemin|route|allée|place|impasse|chaussée)"
+_STREET_PREFIX_CI = (
+    r"(?i:rue|avenue|av\.|boulevard|bd\.|chemin|route|allée|place|impasse|chaussée|"
+    r"via|viale|piazza|piazzale|corso|vicolo|largo|contrada|c\.da|località|loc\.|strada|s\.da|frazione|fraz\.|borgo|ul\.|ulica)"
+)
 
 _CITY_PREFIX = (
-    r"(?:Bad|St\.?|Sankt|Sint|Den|De|Het|Nieuw|Oud|Saint|Sainte|Le|La|Les|"
-    r"Groß|Gross|Klein|Alt|Neu|Ober|Unter|Nieder|Hohen|Schloss|Kloster|Burg|Markt)"
+    r"(?:Bad|St\.?|Sankt|Sint|San|Santa|Santo|Den|De|Het|Nieuw|Oud|Saint|Sainte|Le|La|Les|"
+    r"Groß|Gross|Klein|Alt|Neu|Ober|Unter|Nieder|Hohen|Schloss|Kloster|Burg|Markt|Ruvo|Nørre|Sønder|Vester|Øster)"
 )
 _CITY_CONN = (
     r"(?:am|an\s+der|an\s+dem|im|in\s+der|in|bei|ob\s+der|ob|op|"
-    r"aan\s+de[nm]?|aan\s+het|aan|sur|de\s+la|de|den|der|van|le|la|les|vor|unter|auf)"
+    r"aan\s+de[nm]?|aan\s+het|aan|sur|de\s+la|de|den|der|van|le|la|les|vor|unter|auf|di|del|della|sul|sulla)"
 )
 _CITY_PAT = (
-    rf"(?:(?:{_CITY_PREFIX})\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{{1,26}}|[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{{1,28}})"
-    rf"(?:(?:\s*-\s*|\s+{_CITY_CONN}\s+)[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-']{{1,24}}){{0,2}}"
+    rf"(?:(?:{_CITY_PREFIX})\s+[{_UC}][{_AL}\-']{{1,26}}|[{_UC}][{_AL}\-']{{1,28}})"
+    rf"(?:(?:\s*-\s*|\s+{_CITY_CONN}\s+)[{_UC}][{_AL}\-']{{1,24}}){{0,3}}"
+    rf"(?:[ \t]+(?:\([A-Z]{{2}}\)|[A-Z]{{2}}(?![{_AL}])))?"
 )
 _RURAL_STREET_PRE = (
     r"(?:(?:Am|Im|An(?:\s+der|\s+dem)?|Auf(?:\s+de[mr])?|In(?:\s+der)?|"
     r"Zu[mr]|Bei(?:\s+der)?|Vor(?:\s+de[mr])?|Unter(?:\s+de[mr])?|Hinter(?:\s+de[mr])?)\s+)?"
 )
 
+_PC_PREFIX = r"(?:(?:DK|SE|NO|FI|DE|AT|CH|NL|BE|LU|FR|IT|ES|PT|PL|CZ|SK|HU|HR|SI|BA|RS|RO|BG|EE|LV|LT|D|A|B|F|I|L|N|S)-)?"
+_PC_CORE = r"(?:\d{4}\s?[A-Z]{2}|\d{3}\s\d{2}|\d{2}-\d{3}|\d{4}-\d{3}|\d{4,6})"
+_PC_PAT = rf"{_PC_PREFIX}{_PC_CORE}"
+
+# Optional intermediate hamlet/locality line (e.g. "Hjortdalvej 227\nVester Svenstrup\nDK-9690 Fjerritslev")
+_OPT_LOCALITY_LINE = rf"(?:\n[{_UC}][{_AL}\- ]{{2,30}}\n)?"
+
+_HOUSE_NO = r"(?:[ \t]*,?[ \t]*(?:s\.?n\.?c\.?|(?:n\.?[ \t]*)?\d{1,4}(?:[ \t]?[-/][ \t]?\d{1,4})?(?:[ \t]?[a-zA-Z])?))"
+
 STREET_ADDR_RE = re.compile(
     rf"(?P<street>"
-    rf"(?:[A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\-]{{1,32}}(?:[\s\-]+[A-Za-zÄÖÜäöüß.\-]{{1,24}}){{0,2}}(?:[\s\-]*{_STREET_SUFFIX_CI})"
-    rf"|{_STREET_PREFIX_CI}\s+(?:(?:de\s+la|de\s+l'|des|du|de|d')\s*)?[A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\-']{{1,32}}(?:[\s\-]+[A-Za-zÄÖÜäöüß.\-']{{1,20}}){{0,2}})"
-    rf"\s+\d{{1,4}}(?:\s?[-/]\s?\d{{1,4}})?(?:\s?[a-zA-Z])?"
+    rf"(?:[{_UC}][{_AL}.\-']{{1,32}}(?:[ \-]+[{_AL}.\-']{{1,24}}){{0,3}}(?:[ \-]*{_STREET_SUFFIX_CI})"
+    rf"|{_STREET_PREFIX_CI}[ \t]+(?:(?:de\s+la|de\s+l'|des|du|de|d'|della|dello|dei|del)[ \t]*)?[{_UC}][{_AL}.\-']{{1,32}}(?:[ \-]+[{_AL}.\-']{{1,24}}){{0,3}})"
+    rf"{_HOUSE_NO}?"
     rf")"
-    rf"\s*[,\n;|·•]?\s*"
-    rf"(?P<pc>(?:\d{{4}}\s?[A-Z]{{2}}|\d{{4,5}}))"
-    rf"\s+"
+    rf"(?:[ \t]*[,;|·•–\-]?[ \t]*\n?|[ \t]+){_OPT_LOCALITY_LINE}"
+    rf"(?P<pc>{_PC_PAT})"
+    rf"[ \t]+"
     rf"(?P<city>{_CITY_PAT})",
     re.U,
 )
 
 LEADING_STREET_LABEL_RE = re.compile(
-    r"^(?:kontakt|contact|adresse|anschrift|standort|anfahrt|impressum|bezoekadres|adres|besuch|besuchen|abholung|verkauf|filiale|geschlossen|geöffnet|openingstijden|öffnungszeiten)\s*[:.]?\s+",
+    r"^(?:kontakt|contact|adresse|anschrift|standort|anfahrt|impressum|bezoekadres|adres|adresa|"
+    r"besuch|besuchen|abholung|verkauf|filiale|geschlossen|geöffnet|openingstijden|öffnungszeiten|"
+    r"sede\s+frantoio|sede\s+legale|sede|stabilimento|dove\s+siamo|address)\s*[:.]?\s+",
     re.I,
 )
 
-# Rural Bauerschaft / hamlet address without street suffix (e.g. "Westrup 32, 59348 Lüdinghausen", "Am Esch 12, 48465 Samern")
+# Rural Bauerschaft / hamlet / Nordic farm address without street suffix
 RURAL_ADDR_RE = re.compile(
-    rf"(?<![A-Za-zÄÖÜäöüß0-9\-])"
-    rf"(?P<street>{_RURAL_STREET_PRE}[A-ZÄÖÜ][a-zäöüß\-]{{2,28}}(?:\s+(?:am|an|im|in|bei|auf|der|den|de|van)\s+[A-ZÄÖÜ][a-zäöüß\-]{{2,22}})?\s+\d{{1,4}}(?:\s?[a-zA-Z])?)"
-    rf"\s*[,\n;|·•]?\s*"
-    rf"(?P<pc>(?:\d{{4}}\s?[A-Z]{{2}}|\d{{4,5}}))"
-    rf"\s+"
+    rf"(?<![{_AL}0-9\-])"
+    rf"(?P<street>{_RURAL_STREET_PRE}[{_UC}][{_LC}\-']{{2,28}}(?:[ \t]+(?:am|an|im|in|bei|auf|der|den|de|van)?[ \t]*[{_UC}][{_LC}\-']{{2,24}})?(?:[ \t]+\d{{1,4}}(?:[ \t]?[a-zA-Z])?)?)"
+    rf"(?:[ \t]*[,;|·•]?[ \t]*\n?|[ \t]+){_OPT_LOCALITY_LINE}"
+    rf"(?P<pc>{_PC_PAT})"
+    rf"[ \t]+"
     rf"(?P<city>{_CITY_PAT})",
     re.U,
 )
@@ -837,7 +1327,8 @@ RURAL_STREET_STOP_RE = re.compile(
     r"^(?:tel|telefon|fax|mobil|e-?mail|website|uhr|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|"
     r"januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|"
     r"ab|bis|vom|zum|zur|der|die|das|und|oder|nur|mit|für|bei|nach|seit|über|unter|"
-    r"gmbh|gbr|kg|ag|ohg|ug|ev|bv|nv|hof|hofladen|ferme|boerderij|kontakt|contact|adresse|adres|impressum|copyright)\b",
+    r"gmbh|gbr|kg|ag|ohg|ug|ev|bv|nv|aps|oy|ab|as|srl|spa|hof|hofladen|ferme|boerderij|"
+    r"kontakt|contact|adresse|adres|adresa|impressum|copyright|cvr|vat|iva|sede|stabilimento)\b",
     re.I,
 )
 
@@ -864,18 +1355,21 @@ VERBAL_CLOSURE_RE = re.compile(
 )
 
 CITY_STOPWORDS = {
-    "tel", "telefon", "fon", "phone", "tél", "gsm", "mobil", "handy", "fax",
-    "mail", "e-mail", "email", "web", "http", "https", "www", "info", "home",
+    "tel", "telefon", "fon", "phone", "tél", "gsm", "mobil", "handy", "fax", "puh", "tlf",
+    "mail", "e-mail", "email", "web", "http", "https", "www", "info", "home", "cvr", "p.iva",
     "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag",
     "täglich", "geöffnet", "geschlossen", "öffnungszeiten", "impressum", "datenschutz",
     "kontakt", "contact", "besuch", "hofladen", "automat", "verkaufsautomat", "flossomat",
     "deutschland", "germany", "niederlande", "netherlands", "belgien", "österreich", "schweiz",
+    "italy", "italia", "danmark", "denmark", "sverige", "sweden", "norge", "norway",
+    "suomi", "finland", "france", "bih", "republika", "srpska", "sardegna", "sardinia",
 }
 
 
 def _clean_phone_candidate(raw: str) -> str | None:
     s = urllib.parse.unquote(str(raw or "")).strip()
     s = re.sub(r"^tel:\s*", "", s, flags=re.I)
+    s = re.sub(r"^\(\+(\d{1,3})\)", r"+\1", s)  # (+39) 327 ... -> +39 327 ...
     s = re.sub(r"\(0\)", "", s)
     s = re.sub(r"[^\d+\s/\-()]", "", s).strip()
     digits = re.sub(r"\D", "", s)
@@ -910,68 +1404,96 @@ def _iter_jsonld_nodes(raw_html: str) -> list[dict[str, Any]]:
 
 
 def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
+    """Extract best phone number, preferring Shop/Cantina/Frantoio numbers over Office/Ufficio numbers."""
+    candidates: list[tuple[int, str]] = []
+    seen_digits: set[str] = set()
+
+    def _add_cand(raw_val: str, base_score: int, context: str = "") -> None:
+        cleaned = _clean_phone_candidate(raw_val)
+        if not cleaned:
+            return
+        digs = re.sub(r"\D", "", cleaned)
+        score = base_score
+        if context:
+            if PHONE_SHOP_CUE_RE.search(context):
+                score += 30
+            if PHONE_OFFICE_CUE_RE.search(context):
+                score -= 25
+        if digs in seen_digits:
+            for idx, (old_sc, old_val) in enumerate(candidates):
+                if re.sub(r"\D", "", old_val) == digs and score > old_sc:
+                    candidates[idx] = (score, cleaned)
+            return
+        seen_digits.add(digs)
+        candidates.append((score, cleaned))
+
     for node in _iter_jsonld_nodes(raw_html):
         tel = node.get("telephone")
         if isinstance(tel, list) and tel:
-            tel = tel[0]
-        if isinstance(tel, str):
-            cleaned = _clean_phone_candidate(tel)
-            if cleaned:
-                return cleaned
+            for t in tel:
+                if isinstance(t, str):
+                    _add_cand(t, 50)
+        elif isinstance(tel, str):
+            _add_cand(tel, 50)
 
     if raw_html:
         for m in TEL_LINK_RE.finditer(raw_html):
-            before = raw_html[max(0, m.start() - 40): m.start()]
+            before = raw_html[max(0, m.start() - 80): m.start()]
             if re.search(r"fax", before, re.I):
                 continue
-            cleaned = _clean_phone_candidate(m.group(1))
-            if cleaned:
-                return cleaned
+            _add_cand(m.group(1), 40, before)
 
     for m in LABELED_PHONE_RE.finditer(text):
-        before = text[max(0, m.start() - 20): m.start()]
+        before = text[max(0, m.start() - 60): m.start()]
         if FAX_BEFORE_RE.search(before):
             continue
-        cleaned = _clean_phone_candidate(m.group(1))
-        if cleaned:
-            return cleaned
+        _add_cand(m.group(1), 35, text[max(0, m.start() - 60): m.start() + 25])
 
-    # 4. Fallback: clean unlabeled European phone right after an address, contact heading, or email
+    # Fallback: clean unlabeled European phone right after an address, contact heading, or email
     unlabeled_re = re.compile(
         r"(?<!\d)("
-        r"\+\d{2}\s?(?:\(0\)\s?)?\d{1,4}[\s./\-]\d{2,4}[\s./\-]?\d{2,6}"
+        r"(?:\(\+\d{1,3}\)|\+\d{1,3})(?:[\s./\-()]+\d{1,10}){1,5}"
+        r"|\+\d{7,14}"
         r"|0\d{2,4}\s?/\s?\d{4,8}"
-        r"|0\d{2,3}-\d{6,8}"
+        r"|0\d{2,3}-\d{5,8}"
         r"|06[\s\-]\d{8}"
         r"|01[567]\d[\s/\-]?\d{7,8}"
-        r"|0\d{2,4}\s+\d{5,8}"
+        r"|0\d{2,4}\s+\d{3,4}(?:\s+\d{2,4}){1,2}"
         r"|0\d{2,4}[\s/\-]\d{2,4}[\s\-]\d{2,4}(?:[\s\-]\d{1,4})?"
         r"|04\d{2}\s\d{2,3}\s\d{2,3}"
         r")(?!\d)"
     )
-    windows: list[str] = []
+    windows: list[tuple[str, str]] = []
     for hm in ADDRESS_HEADING_RE.finditer(text):
-        windows.append(text[hm.end(): hm.end() + 300])
+        windows.append((text[max(0, hm.start() - 30): hm.end()], text[hm.end(): hm.end() + 320]))
     for am in STREET_ADDR_RE.finditer(text):
-        windows.append(text[am.end(): am.end() + 140])
+        windows.append((text[max(0, am.start() - 60): am.start()], text[am.end(): am.end() + 160]))
     for rm in RURAL_ADDR_RE.finditer(text):
-        windows.append(text[rm.end(): rm.end() + 140])
+        windows.append((text[max(0, rm.start() - 60): rm.start()], text[rm.end(): rm.end() + 160]))
     for em in re.finditer(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", text):
-        windows.append(text[max(0, em.start() - 80): em.end() + 140])
-    for win in windows:
+        windows.append((text[max(0, em.start() - 80): em.start()], text[max(0, em.start() - 80): em.end() + 160]))
+    for hdr_ctx, win in windows:
         for um in unlabeled_re.finditer(win):
-            before = win[max(0, um.start() - 20): um.start()]
+            before = win[max(0, um.start() - 30): um.start()]
             if FAX_BEFORE_RE.search(before):
                 continue
-            cleaned = _clean_phone_candidate(um.group(1))
-            if cleaned:
-                return cleaned
-    return None
+            _add_cand(um.group(1), 20, f"{hdr_ctx} {before}")
+
+    if not candidates:
+        return None
+    candidates.sort(key=lambda kv: kv[0], reverse=True)
+    return candidates[0][1]
+
+
+def _normalize_postcode(pc_raw: str) -> str:
+    pc = re.sub(r"\s+", " ", pc_raw.strip().upper())
+    pc = re.sub(r"^(?:DK|SE|NO|FI|DE|AT|CH|NL|BE|LU|FR|IT|ES|PT|PL|CZ|SK|HU|HR|SI|BA|RS|RO|BG|EE|LV|LT|D|A|B|F|I|L|N|S)-", "", pc)
+    return pc.strip()
 
 
 def _postcode_matches_country(pc: str, country: str) -> bool:
     c = (country or "").upper()
-    pc_clean = pc.strip().upper()
+    pc_clean = _normalize_postcode(pc)
     if c in ("DE", "FR", "IT", "ES", "FI", "HR", "EE", "LT", "RS", "BA", "ME", "UA"):
         return bool(re.fullmatch(r"\d{5}", pc_clean))
     if c == "NL":
@@ -983,52 +1505,183 @@ def _postcode_matches_country(pc: str, country: str) -> bool:
     if c in ("CZ", "SK", "SE", "GR"):
         return bool(re.fullmatch(r"\d{3}\s?\d{2}", pc_clean))
     if c in ("BE", "LU", "AT", "CH", "DK", "NO", "HU", "SI", "BG", "LV", "MK", "AL", "CY", "MD"):
-        return bool(re.fullmatch(r"(?:LV-)?\d{4}", pc_clean))
+        return bool(re.fullmatch(r"\d{4}", pc_clean))
     if c == "RO":
         return bool(re.fullmatch(r"\d{6}", pc_clean))
     if c == "IS":
         return bool(re.fullmatch(r"\d{3}", pc_clean))
-    return bool(re.fullmatch(r"(?:\d{4}\s?[A-Z]{2}|\d{2}-\d{3}|\d{3}\s?\d{2}|\d{4,6})", pc_clean))
+    return bool(re.fullmatch(r"(?:\d{4}\s?[A-Z]{2}|\d{2}-\d{3}|\d{4}-\d{3}|\d{3}\s?\d{2}|\d{4,6})", pc_clean))
 
 
-def _trim_city_tail(city_raw: str) -> str:
+def _trim_city_tail(city_raw: str, country: str = "") -> str:
     tokens = city_raw.strip().split()
     kept: list[str] = []
     for tok in tokens:
-        if tok.lower().rstrip(".,:;") in CITY_STOPWORDS:
+        clean_tok = tok.rstrip(".,:;|")
+        low = clean_tok.lower().strip("()")
+        if low in CITY_STOPWORDS:
             break
-        kept.append(tok.rstrip(".,:;"))
-    return " ".join(kept).strip()
+        kept.append(clean_tok)
+    # Normalize trailing ALL-CAPS Finnish municipality tail (e.g. "Ylämylly LIPERI" -> "Ylämylly")
+    if len(kept) >= 2 and kept[-1].isupper() and len(kept[-1]) >= 4 and kept[-1].isalpha():
+        kept = kept[:-1]
+    # Preserve Italian 2-letter province code cleanly as "(SS)" if written bare "SS"
+    if (country or "").upper() == "IT" and len(kept) >= 2 and re.fullmatch(r"[A-Z]{2}", kept[-1]):
+        kept[-1] = f"({kept[-1]})"
+    return " ".join(kept).strip(" ,;-|")
 
 
-def _scan_rural_address_in_segment(segment: str, country: str = "") -> dict[str, str] | None:
-    for m in RURAL_ADDR_RE.finditer(segment):
-        before = segment[max(0, m.start() - 90): m.start()]
+def _extract_nearby_phone(segment: str, pos_end: int) -> str | None:
+    tail = segment[pos_end: pos_end + 180]
+    m = LABELED_PHONE_RE.search(tail)
+    if m and not FAX_BEFORE_RE.search(tail[max(0, m.start() - 20): m.start()]):
+        return _clean_phone_candidate(m.group(1))
+    um = re.search(r"(?<!\d)((?:\(\+\d{1,3}\)|\+\d{1,3})(?:[\s./\-()]+\d{1,10}){1,5}|\+\d{7,14})(?!\d)", tail)
+    if um and not FAX_BEFORE_RE.search(tail[max(0, um.start() - 20): um.start()]):
+        return _clean_phone_candidate(um.group(1))
+    return None
+
+
+def _clean_street_candidate(street_raw: str) -> str:
+    street = re.sub(r"\s+", " ", street_raw).strip(" ,;|–-")
+    street = re.sub(r",\s*(s\.?n\.?c\.?)\b", r", \1", street, flags=re.I)
+    while True:
+        trimmed = LEADING_STREET_LABEL_RE.sub("", street).strip()
+        if trimmed == street:
+            break
+        street = trimmed
+    return street.strip(" ,;|–-")
+
+
+def _collect_address_candidates(text: str, raw_html: str = "", country: str = "") -> list[dict[str, Any]]:
+    """Collect and score all plausible addresses on the page (handles shop vs legal HQ and multi-branch pages)."""
+    cands: list[dict[str, Any]] = []
+    seen_keys: set[str] = set()
+
+    def _add(street: str, pc: str, city: str, score: int, nearby_phone: str | None = None) -> None:
+        street = _clean_street_candidate(street)
+        pc_norm = _normalize_postcode(pc) if pc else ""
+        city_clean = _trim_city_tail(city, country=country)
+        if not street or len(street) < 4 or len(street) > 80:
+            return
+        if not city_clean or len(city_clean) < 2 or len(city_clean) > 50:
+            return
+        if pc_norm and country and not _postcode_matches_country(pc_norm, country):
+            return
+        city_part = " ".join(x for x in (pc_norm, city_clean) if x)
+        formatted = f"{street}, {city_part}" if city_part else street
+        dedup_key = f"{street.lower()}|{pc_norm}|{city_clean.lower()}"
+        if dedup_key in seen_keys:
+            for existing in cands:
+                if existing["_key"] == dedup_key:
+                    if score > existing["_score"]:
+                        existing["_score"] = score
+                    if nearby_phone and not existing.get("phone"):
+                        existing["phone"] = nearby_phone
+            return
+        seen_keys.add(dedup_key)
+        entry: dict[str, Any] = {
+            "street": street,
+            "postcode": pc_norm,
+            "city": city_clean,
+            "formatted": formatted,
+            "_score": score,
+            "_key": dedup_key,
+        }
+        if nearby_phone:
+            entry["phone"] = nearby_phone
+        cands.append(entry)
+
+    # 1. Schema.org JSON-LD address
+    for node in _iter_jsonld_nodes(raw_html):
+        addr = node.get("address")
+        if isinstance(addr, list) and addr:
+            addr = addr[0]
+        if isinstance(addr, dict):
+            street = str(addr.get("streetAddress") or "").strip()
+            pc = str(addr.get("postalCode") or "").strip()
+            city = str(addr.get("addressLocality") or "").strip()
+            tel = node.get("telephone")
+            tel_clean = _clean_phone_candidate(tel[0] if isinstance(tel, list) and tel else tel) if tel else None
+            if street and city:
+                _add(street, pc, city, 70, nearby_phone=tel_clean)
+
+    # 2. Scan street addresses and rural/hamlet addresses across full text
+    def _scan_with_regex(regex: re.Pattern[str], base_score: int, check_rural_stop: bool) -> None:
+        for m in regex.finditer(text):
+            before = text[max(0, m.start() - 120): m.start()]
+            if AGENCY_OR_LEGAL_BEFORE_RE.search(before):
+                continue
+            street = _clean_street_candidate(m.group("street"))
+            if not street:
+                continue
+            if re.match(r"^(?:tel|telefon|fax|mobil|e-?mail|website|uhr|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b", street, re.I):
+                continue
+            if check_rural_stop and RURAL_STREET_STOP_RE.search(street):
+                continue
+            score = base_score
+            if re.search(r"(?:\d|s\.?n\.?c\.?)", street, re.I):
+                score += 10
+            if ADDRESS_HEADING_RE.search(before[-80:]):
+                score += 15
+            if SHOP_ADDR_CUE_RE.search(before[-90:]):
+                score += 40
+            if LEGAL_HQ_CUE_RE.search(before[-90:]):
+                score -= 55
+            elif re.search(r"(?:società\s+agricola|impresa\s+individuale)", before[-90:], re.I) and not SHOP_ADDR_CUE_RE.search(before[-90:]):
+                score -= 25
+            after_short = text[m.end(): m.end() + 70]
+            if re.search(r"(?:p\.?\s*iva|partita\s+iva|codice\s+rea|c\.f\.)", after_short, re.I) and not SHOP_ADDR_CUE_RE.search(before[-90:]):
+                score -= 20
+
+            nearby_phone = _extract_nearby_phone(text, m.end())
+            _add(street, m.group("pc"), m.group("city"), score, nearby_phone=nearby_phone)
+
+    _scan_with_regex(STREET_ADDR_RE, base_score=45, check_rural_stop=False)
+    _scan_with_regex(RURAL_ADDR_RE, base_score=30, check_rural_stop=True)
+
+    # 3. Fallback: reversed European footer format "48465 Samern · Am Esch 12"
+    rev_re = re.compile(
+        rf"(?<!\d)(?P<pc>{_PC_PAT})\s+(?P<city>{_CITY_PAT})\s*[·•,|/\-]\s*"
+        rf"(?P<street>{_RURAL_STREET_PRE}[{_UC}][{_AL}.\-]{{2,30}}\s+\d{{1,4}}(?:\s?[a-zA-Z])?)",
+        re.U,
+    )
+    for m in rev_re.finditer(text):
+        before = text[max(0, m.start() - 100): m.start()]
         if AGENCY_OR_LEGAL_BEFORE_RE.search(before):
             continue
-        street = re.sub(r"\s+", " ", m.group("street")).strip(" ,;|")
-        while True:
-            trimmed = LEADING_STREET_LABEL_RE.sub("", street).strip()
-            if trimmed == street:
-                break
-            street = trimmed
-        if not street or len(street) < 5 or len(street) > 55:
-            continue
-        if RURAL_STREET_STOP_RE.search(street):
-            continue
-        pc = re.sub(r"\s+", " ", m.group("pc")).strip().upper()
-        city = _trim_city_tail(m.group("city"))
-        if not city or len(city) < 2 or len(city) > 45:
-            continue
-        if country and not _postcode_matches_country(pc, country):
-            continue
-        return {
-            "street": street,
-            "postcode": pc,
-            "city": city,
-            "formatted": f"{street}, {pc} {city}",
-        }
-    return None
+        street = _clean_street_candidate(m.group("street"))
+        if street and not RURAL_STREET_STOP_RE.search(street):
+            score = 25 - (40 if LEGAL_HQ_CUE_RE.search(before[-80:]) else 0)
+            _add(street, m.group("pc"), m.group("city"), score, nearby_phone=_extract_nearby_phone(text, m.end()))
+
+    # 4. Fallback for Italian Località/Contrada without postcode on the same line (e.g. "Località San Giuliano, 1 - Simaxis (OR)")
+    if (country or "").upper() in ("", "IT"):
+        it_loc_re = re.compile(
+            rf"(?P<street>(?:Località|Loc\.|Contrada|C\.da|Via|Viale|Strada|S\.da|Frazione|Fraz\.)\s+"
+            rf"[{_UC}][{_AL}.\-']{{1,30}}(?:\s+[{_AL}.\-']{{1,24}}){{0,3}}{_HOUSE_NO})"
+            rf"\s*[-–—,]\s*"
+            rf"(?P<city>[{_UC}][{_AL}\-']{{2,28}}(?:\s+[{_UC}][{_AL}\-']{{2,20}})?\s*\([A-Z]{{2}}\))",
+            re.U,
+        )
+        for m in it_loc_re.finditer(text):
+            before = text[max(0, m.start() - 100): m.start()]
+            if AGENCY_OR_LEGAL_BEFORE_RE.search(before):
+                continue
+            score = 35 + (30 if SHOP_ADDR_CUE_RE.search(before[-80:]) else 0) - (50 if LEGAL_HQ_CUE_RE.search(before[-80:]) else 0)
+            _add(m.group("street"), "", m.group("city"), score, nearby_phone=_extract_nearby_phone(text, m.end()))
+
+    cands.sort(key=lambda d: d["_score"], reverse=True)
+    cleaned_out: list[dict[str, Any]] = []
+    for d in cands[:6]:
+        item = {k: v for k, v in d.items() if not k.startswith("_")}
+        cleaned_out.append(item)
+    return cleaned_out
+
+
+def extract_address_from_text(text: str, raw_html: str = "", country: str = "") -> dict[str, Any] | None:
+    cands = _collect_address_candidates(text, raw_html=raw_html, country=country)
+    return cands[0] if cands else None
 
 
 def extract_vacation_notice(text: str) -> str | None:
@@ -1061,88 +1714,15 @@ def extract_seasonal_note(text: str) -> str | None:
     return None
 
 
-def _scan_address_in_segment(segment: str, country: str = "") -> dict[str, str] | None:
-    for m in STREET_ADDR_RE.finditer(segment):
-        before = segment[max(0, m.start() - 90): m.start()]
-        if AGENCY_OR_LEGAL_BEFORE_RE.search(before):
-            continue
-        street = re.sub(r"\s+", " ", m.group("street")).strip(" ,;|")
-        while True:
-            trimmed = LEADING_STREET_LABEL_RE.sub("", street).strip()
-            if trimmed == street:
-                break
-            street = trimmed
-        pc = re.sub(r"\s+", " ", m.group("pc")).strip().upper()
-        city = _trim_city_tail(m.group("city"))
-        if not street or len(street) < 5 or len(street) > 70:
-            continue
-        if not city or len(city) < 2 or len(city) > 45:
-            continue
-        if country and not _postcode_matches_country(pc, country):
-            continue
-        if re.match(r"^(?:tel|telefon|fax|mobil|e-?mail|website|uhr|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b", street, re.I):
-            continue
-        return {
-            "street": street,
-            "postcode": pc,
-            "city": city,
-            "formatted": f"{street}, {pc} {city}",
-        }
-    return None
-
-
-def extract_address_from_text(text: str, raw_html: str = "", country: str = "") -> dict[str, str] | None:
-    for node in _iter_jsonld_nodes(raw_html):
-        addr = node.get("address")
-        if isinstance(addr, list) and addr:
-            addr = addr[0]
-        if isinstance(addr, dict):
-            street = str(addr.get("streetAddress") or "").strip()
-            pc = str(addr.get("postalCode") or "").strip()
-            city = str(addr.get("addressLocality") or "").strip()
-            if street and city and (not pc or not country or _postcode_matches_country(pc, country)):
-                city_part = " ".join(x for x in (pc, city) if x)
-                return {
-                    "street": street,
-                    "postcode": pc,
-                    "city": city,
-                    "formatted": f"{street}, {city_part}" if city_part else street,
-                }
-
-    for hm in ADDRESS_HEADING_RE.finditer(text):
-        window = text[hm.end(): hm.end() + 350]
-        found = _scan_address_in_segment(window, country=country) or _scan_rural_address_in_segment(window, country=country)
-        if found:
-            return found
-
-    found = _scan_address_in_segment(text, country=country) or _scan_rural_address_in_segment(text, country=country)
-    if found:
-        return found
-    # Fallback: reversed European footer format "48465 Samern · Am Esch 12"
-    rev_re = re.compile(
-        rf"(?<!\d)(?P<pc>(?:\d{{4}}\s?[A-Z]{{2}}|\d{{4,5}}))\s+(?P<city>{_CITY_PAT})\s*[·•,|/\-]\s*"
-        rf"(?P<street>{_RURAL_STREET_PRE}[A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\-]{{2,30}}\s+\d{{1,4}}(?:\s?[a-zA-Z])?)",
-        re.U,
-    )
-    for m in rev_re.finditer(text):
-        pc = re.sub(r"\s+", " ", m.group("pc")).strip().upper()
-        if country and not _postcode_matches_country(pc, country):
-            continue
-        street = re.sub(r"\s+", " ", m.group("street")).strip(" ,;|·•")
-        city = _trim_city_tail(m.group("city"))
-        if street and city and not RURAL_STREET_STOP_RE.search(street):
-            return {"street": street, "postcode": pc, "city": city, "formatted": f"{street}, {pc} {city}"}
-    return None
-
-
 HREF_LINK_RE = re.compile(r'<a\b[^>]*\bhref\s*=\s*["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', re.I | re.S)
 SUBPAGE_ASSET_EXT_RE = re.compile(r"\.(?:pdf|jpg|jpeg|png|webp|gif|svg|zip|mp4|mp3|doc|docx|xls|xlsx|ics)(?:\?|$)", re.I)
 
-SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, re.Pattern[str]]] = [
-    (100, re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires)", re.I)),
-    (85, re.compile(r"(hofladen|bauernladen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|automat|regiomat)", re.I)),
-    (75, re.compile(r"(kontakt|contact|anfahrt|standort|adresse|adres)", re.I)),
-    (40, re.compile(r"(impressum|over[\s\-_]*ons|über[\s\-_]*uns|ueber[\s\-_]*uns)", re.I)),
+SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
+    (100, "hours", re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires|åbningstider|öppettider|åpningstider|aukioloajat|orari|nyitvatart)", re.I)),
+    (90, "shop", re.compile(r"(hofladen|bauernladen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta)", re.I)),
+    (80, "contact", re.compile(r"(kontakt|contact|contatti|dove[\s\-_]*siamo|ota[\s\-_]*yhteyttä|yhteystiedot|hitta[\s\-_]*hit|find[\s\-_]*os|anfahrt|standort|adresse|adres|adresa|kapcsolat)", re.I)),
+    (55, "products", re.compile(r"(tuotteet|produits|prodotti|sortiment|produkte)", re.I)),
+    (40, "about", re.compile(r"(impressum|over[\s\-_]*ons|über[\s\-_]*uns|ueber[\s\-_]*uns|om[\s\-_]*os)", re.I)),
 ]
 
 
@@ -1152,16 +1732,15 @@ def _same_site_host(base_host: str, cand_host: str) -> bool:
     return bool(b and c and (b == c or c.endswith("." + b) or b.endswith("." + c)))
 
 
-def find_contact_subpage_url(base_url: str, raw_html: str) -> str | None:
-    """Pick at most 1 best same-domain subpage URL (opening hours / hofladen / contact / impressum)."""
+def find_contact_subpage_urls(base_url: str, raw_html: str, max_urls: int = MAX_SUBPAGES) -> list[str]:
+    """Pick up to `max_urls` best same-domain subpages (e.g. 1 hours/shop page + 1 contact/address page)."""
     if not raw_html:
-        return None
+        return []
     base_parsed = urllib.parse.urlparse(base_url)
     base_host = (base_parsed.hostname or "").lower()
     base_norm = base_url.rstrip("/")
 
-    best_score = 0
-    best_url: str | None = None
+    scored: list[tuple[int, str, str]] = []
     seen: set[str] = set()
 
     for m in HREF_LINK_RE.finditer(raw_html):
@@ -1186,26 +1765,55 @@ def find_contact_subpage_url(base_url: str, raw_html: str) -> str | None:
         link_text = re.sub(r"<[^>]+>", " ", m.group(2))
         link_text = html_lib.unescape(link_text)
         haystack = f"{parsed.path} {link_text}"
-        if re.search(r"(datenschutz|privacy|cookie|widerruf|agb|login|cart|warenkorb|checkout|wp-admin)", haystack, re.I):
+        if re.search(r"(datenschutz|privacy|cookie|widerruf|agb|login|cart|warenkorb|checkout|wp-admin|handelsbetingelser|villkor)", haystack, re.I):
             continue
 
-        score = 0
-        for pts, pat in SUBPAGE_PRIORITY_PATTERNS:
-            if pat.search(haystack):
-                score = max(score, pts)
-        if score > best_score:
-            best_score = score
-            best_url = abs_url
+        best_pts = 0
+        best_bucket = ""
+        for pts, bucket, pat in SUBPAGE_PRIORITY_PATTERNS:
+            if pat.search(haystack) and pts > best_pts:
+                best_pts = pts
+                best_bucket = bucket
+        if best_pts > 0:
+            scored.append((best_pts, best_bucket, abs_url))
 
-    return best_url
+    scored.sort(key=lambda x: x[0], reverse=True)
+    picked: list[str] = []
+    used_buckets: set[str] = set()
+    for _, bucket, url in scored:
+        if len(picked) >= max_urls:
+            break
+        if bucket not in used_buckets:
+            picked.append(url)
+            used_buckets.add(bucket)
+    for _, _, url in scored:
+        if len(picked) >= max_urls:
+            break
+        if url not in picked:
+            picked.append(url)
+    return picked
+
+
+def find_contact_subpage_url(base_url: str, raw_html: str) -> str | None:
+    """Backward-compatible helper returning the single top subpage URL."""
+    urls = find_contact_subpage_urls(base_url, raw_html, max_urls=1)
+    return urls[0] if urls else None
 
 
 def html_to_clean_text(raw_html: str) -> str:
+    """Convert HTML to clean text while preserving line breaks across block elements."""
     cleaned = re.sub(r"<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw_html, flags=re.I | re.S)
+    cleaned = re.sub(r"<br\s*/?>", "\n", cleaned, flags=re.I)
+    cleaned = re.sub(
+        r"</(?:p|div|li|tr|h[1-6]|section|article|header|footer|dd|dt|address|blockquote)>",
+        "\n",
+        cleaned,
+        flags=re.I,
+    )
     cleaned = re.sub(r"<[^>]+>", " ", cleaned)
     cleaned = html_lib.unescape(cleaned)
-    cleaned = re.sub(r"\s+", " ", cleaned).strip()
-    return cleaned
+    lines = [re.sub(r"[ \t\r\f\v]+", " ", ln).strip() for ln in cleaned.split("\n")]
+    return "\n".join(ln for ln in lines if ln)
 
 
 def _has_affirmative_match(
@@ -1227,13 +1835,32 @@ def _has_affirmative_match(
     return False
 
 
+def _product_match_is_third_party_only(regex: re.Pattern[str], blob: str) -> bool:
+    """Return True if every match of `regex` sits inside a 'from local suppliers' sentence."""
+    found_any = False
+    for m in regex.finditer(blob):
+        found_any = True
+        sent_start = max(0, m.start() - 120)
+        sent_end = min(len(blob), m.end() + 120)
+        left = re.split(r"[.!?\n]", blob[sent_start:m.start()])[-1]
+        right = re.split(r"[.!?\n]", blob[m.end():sent_end])[0]
+        sentence = f"{left} {m.group(0)} {right}"
+        if not RESOLD_THIRD_PARTY_CONTEXT_RE.search(sentence):
+            return False
+    return found_any
+
+
 def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[str, Any]:
+    head_text = extract_html_head_text(raw_html)
     blob = " " + text.lower() + " "
+    head_and_blob = f" {head_text.lower()}\n{blob}"
 
     l1_found: list[str] = []
     l2_found: list[str] = []
     for regex, l1, l2 in COMPILED_PRODUCT_RULES:
         if regex.search(blob):
+            if l2 in THIRD_PARTY_SENSITIVE_L2 and _product_match_is_third_party_only(regex, blob):
+                continue
             if l1 not in l1_found:
                 l1_found.append(l1)
             if l2 not in l2_found:
@@ -1251,26 +1878,32 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         if ALSO_CARD_RE.search(text) and not CARD_ONLY_RE.search(text):
             payments_found.append("cash")
 
-    organic = _has_affirmative_match(COMPILED_ORGANIC_RE, blob, exclude_after_re=ORGANIC_EXCLUDE_AFTER_RE)
+    organic = (
+        _has_affirmative_match(COMPILED_ORGANIC_RE, head_and_blob, exclude_after_re=ORGANIC_EXCLUDE_AFTER_RE)
+        or bool(EU_BIO_CERT_RE.search(text))
+        or bool(raw_html and EU_BIO_CERT_RE.search(raw_html[:30000]))
+    )
     gmo_free = bool(GMO_FREE_RE.search(blob) or (raw_html and HTML_GMO_FREE_RE.search(raw_html)))
     self_service = bool(COMPILED_SELF_SERVICE_RE.search(blob))
-    pick_your_own = bool(PICK_YOUR_OWN_RE.search(blob))
+    pick_your_own = bool(PICK_YOUR_OWN_RE.search(blob) or EXTRA_PICK_YOUR_OWN_RE.search(blob))
     preorder = bool(COMPILED_PREORDER_RE.search(blob))
     tasting = bool(SITE_TASTING_RE.search(blob))
     tours = bool(SITE_TOURS_RE.search(blob))
     workshops = bool(SITE_WORKSHOPS_RE.search(blob))
     has_vending_machine = bool(VENDING_MACHINE_SITE_RE.search(blob))
     self_service_hours = extract_self_service_hours(text)
-    is_24_7 = bool(SITE_247_RE.search(blob)) or (self_service_hours == "24/7")
+    is_24_7 = _has_physical_247_match(text) or (self_service_hours == "24/7")
     opening_hours = extract_hours_from_text(text, raw_html)
     seasonal_note = extract_seasonal_note(text)
+    seasonal_closed = bool(SEASON_CLOSED_RE.search(text))
     phone = extract_phone_from_text(text, raw_html)
-    address = extract_address_from_text(text, raw_html, country=country)
+    addresses = _collect_address_candidates(text, raw_html, country=country)
+    address = addresses[0] if addresses else None
     vacation_notice = extract_vacation_notice(text)
     dir_m = DIRECTIONS_HINT_RE.search(text)
     directions_hint = re.sub(r"\s+", " ", dir_m.group(1)).strip() if dir_m else None
 
-    return {
+    out: dict[str, Any] = {
         "products_l1": l1_found,
         "products_l2": l2_found,
         "payments": payments_found,
@@ -1287,15 +1920,19 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         "opening_hours": opening_hours,
         "self_service_hours": self_service_hours,
         "seasonal_note": seasonal_note,
+        "seasonal_closed": seasonal_closed,
         "phone": phone,
         "address": address,
         "vacation_notice": vacation_notice,
         "directions_hint": directions_hint,
     }
+    if len(addresses) > 1:
+        out["addresses"] = addresses
+    return out
 
 
 def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -> dict[str, Any]:
-    """Merge subpage findings into homepage findings without overwriting homepage hours/phone/address."""
+    """Merge subpage findings into homepage findings without overwriting stronger homepage hours/phone/address."""
     out = dict(primary)
     l1 = list(out.get("products_l1") or [])
     for k in secondary.get("products_l1") or []:
@@ -1314,19 +1951,18 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
             pays.append(pk)
     out["payments"] = pays
 
-    out["organic"] = bool(out.get("organic") or secondary.get("organic"))
-    out["gmo_free"] = bool(out.get("gmo_free") or secondary.get("gmo_free"))
-    out["self_service"] = bool(out.get("self_service") or secondary.get("self_service"))
-    out["pick_your_own"] = bool(out.get("pick_your_own") or secondary.get("pick_your_own"))
-    out["preorder"] = bool(out.get("preorder") or secondary.get("preorder"))
-    out["tasting"] = bool(out.get("tasting") or secondary.get("tasting"))
-    out["tours"] = bool(out.get("tours") or secondary.get("tours"))
-    out["workshops"] = bool(out.get("workshops") or secondary.get("workshops"))
-    out["has_vending_machine"] = bool(out.get("has_vending_machine") or secondary.get("has_vending_machine"))
-    out["is_24_7"] = bool(out.get("is_24_7") or secondary.get("is_24_7"))
+    for flag in (
+        "organic", "gmo_free", "self_service", "pick_your_own", "preorder",
+        "tasting", "tours", "workshops", "has_vending_machine", "is_24_7", "seasonal_closed",
+    ):
+        out[flag] = bool(out.get(flag) or secondary.get(flag))
 
-    if not out.get("opening_hours") and secondary.get("opening_hours"):
-        out["opening_hours"] = secondary["opening_hours"]
+    if secondary.get("opening_hours"):
+        if not out.get("opening_hours") or (
+            out.get("opening_hours") == "by appointment" and secondary["opening_hours"] != "by appointment"
+        ):
+            out["opening_hours"] = secondary["opening_hours"]
+
     if not out.get("self_service_hours") and secondary.get("self_service_hours"):
         out["self_service_hours"] = secondary["self_service_hours"]
     if not out.get("seasonal_note") and secondary.get("seasonal_note"):
@@ -1339,6 +1975,19 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
         out["vacation_notice"] = secondary["vacation_notice"]
     if not out.get("directions_hint") and secondary.get("directions_hint"):
         out["directions_hint"] = secondary["directions_hint"]
+
+    merged_addrs: list[dict[str, Any]] = []
+    seen_fmt: set[str] = set()
+    for src in (primary, secondary):
+        src_list = src.get("addresses") or ([src["address"]] if src.get("address") else [])
+        for a in src_list:
+            if isinstance(a, dict) and a.get("formatted"):
+                key = a["formatted"].lower()
+                if key not in seen_fmt:
+                    seen_fmt.add(key)
+                    merged_addrs.append(a)
+    if len(merged_addrs) > 1:
+        out["addresses"] = merged_addrs[:6]
     return out
 
 
@@ -1347,11 +1996,27 @@ def _looks_like_html_bytes(raw_bytes: bytes) -> bool:
     return any(marker in head for marker in (b"<!doctype", b"<html", b"<head", b"<body", b"<meta"))
 
 
+def _make_headers(country: str = "") -> dict[str, str]:
+    accept_lang = COUNTRY_ACCEPT_LANG.get((country or "").upper(), "de,nl,en;q=0.8")
+    return {
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": accept_lang,
+    }
+
+
 def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country: str = "") -> dict[str, Any]:
     if is_parked_domain(url):
         return {
             "status": "parked",
             "error": f"Парковочный домен или каталог: {url}",
+            "checked_at": utc_now_iso(),
+            "extracted": {},
+        }
+    if is_directory_domain(url):
+        return {
+            "status": "directory",
+            "error": f"Сайт ассоциации / каталога точек: {url}",
             "checked_at": utc_now_iso(),
             "extracted": {},
         }
@@ -1388,15 +2053,8 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
         SafeRedirectHandler(),
     )
 
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "de,nl,en;q=0.8",
-        },
-        method="GET",
-    )
+    headers = _make_headers(country)
+    req = urllib.request.Request(url, headers=headers, method="GET")
     try:
         with opener.open(req, timeout=timeout_sec) as resp:
             ctype = (resp.headers.get("Content-Type") or "").lower()
@@ -1405,6 +2063,7 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                     "status": "ok",
                     "http_code": resp.status,
                     "checked_at": utc_now_iso(),
+                    "extract_version": EXTRACT_VERSION,
                     "extracted": {},
                 }
             raw_bytes = resp.read(MAX_HTML_BYTES)
@@ -1413,6 +2072,7 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                     "status": "ok",
                     "http_code": resp.status,
                     "checked_at": utc_now_iso(),
+                    "extract_version": EXTRACT_VERSION,
                     "extracted": {},
                 }
 
@@ -1431,34 +2091,53 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                     "checked_at": utc_now_iso(),
                     "extracted": {},
                 }
-            text = html_to_clean_text(raw_html)
-            if (len(text) < 4000 and PARKED_CONTENT_RE.search(text)) or (
-                len(text) < 400 and PARKED_HTML_RE.search(raw_html[:12000])
-            ):
+            if is_directory_domain(final_url):
                 return {
-                    "status": "parked",
-                    "error": "Обнаружена парковочная страница или заглушка (coming soon)",
+                    "status": "directory",
+                    "redirect_to": final_url,
                     "checked_at": utc_now_iso(),
                     "extracted": {},
                 }
-            extracted = extract_from_text(text, raw_html, country=country)
 
-            # Follow at most 1 same-domain contact/hours/hofladen subpage if hours, phone, or address are missing
-            subpage_used = None
+            text = html_to_clean_text(raw_html)
+            if is_gambling_hijack(text, raw_html):
+                return {
+                    "status": "parked",
+                    "reason": "gambling_hijack",
+                    "error": "Домен перехвачен под казино / гэмблинг",
+                    "checked_at": utc_now_iso(),
+                    "extracted": {},
+                }
+            if (len(text) < 4000 and PARKED_CONTENT_RE.search(text)) or PARKED_HTML_RE.search(raw_html[:15000]):
+                return {
+                    "status": "parked",
+                    "reason": "placeholder_or_unconnected",
+                    "error": "Обнаружена парковочная страница или непривязанный домен",
+                    "checked_at": utc_now_iso(),
+                    "extracted": {},
+                }
+            if is_directory_page(final_url, text, raw_html):
+                return {
+                    "status": "directory",
+                    "error": "Обнаружен каталог / карта ассоциации производителей",
+                    "checked_at": utc_now_iso(),
+                    "extracted": {},
+                }
+
+            extracted = extract_from_text(text, raw_html, country=country)
+            combined_text = text
+            combined_html = raw_html
+
+            # Follow up to MAX_SUBPAGES same-domain shop/hours/contact subpages if hours, phone, or address are missing
+            subpages_used: list[str] = []
             if not extracted.get("opening_hours") or not extracted.get("phone") or not extracted.get("address"):
-                sub_url = find_contact_subpage_url(final_url, raw_html)
-                if sub_url:
+                sub_urls = find_contact_subpage_urls(final_url, raw_html, max_urls=MAX_SUBPAGES)
+                for sub_url in sub_urls:
+                    if extracted.get("opening_hours") and extracted.get("phone") and extracted.get("address"):
+                        break
                     try:
                         validate_public_url(sub_url, resolve_dns=True)
-                        sub_req = urllib.request.Request(
-                            sub_url,
-                            headers={
-                                "User-Agent": USER_AGENT,
-                                "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
-                                "Accept-Language": "de,nl,en;q=0.8",
-                            },
-                            method="GET",
-                        )
+                        sub_req = urllib.request.Request(sub_url, headers=headers, method="GET")
                         with opener.open(sub_req, timeout=min(timeout_sec, 10)) as sresp:
                             sctype = (sresp.headers.get("Content-Type") or "").lower()
                             if not sctype or "text/html" in sctype or "application/xhtml" in sctype:
@@ -1472,9 +2151,23 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                                     stext = html_to_clean_text(shtml)
                                     sub_ext = extract_from_text(stext, shtml, country=country)
                                     extracted = _merge_extracted_dicts(extracted, sub_ext)
-                                    subpage_used = sub_url
+                                    combined_text += "\n" + stext[:10000]
+                                    combined_html += "\n" + shtml[:10000]
+                                    subpages_used.append(sub_url)
                     except Exception:
                         pass
+
+            # Re-check non-direct classification AFTER checking subpages (so e.g. /pages/butik saves Nordisk Brænderi!)
+            non_direct_reason = detect_non_direct_site(combined_text, combined_html, extracted=extracted)
+            if non_direct_reason:
+                return {
+                    "status": "non_direct",
+                    "reason": non_direct_reason,
+                    "error": f"Не прямые продажи на месте ({non_direct_reason})",
+                    "checked_at": utc_now_iso(),
+                    "extract_version": EXTRACT_VERSION,
+                    "extracted": {},
+                }
 
             result: dict[str, Any] = {
                 "status": "ok",
@@ -1483,14 +2176,23 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                 "extract_version": EXTRACT_VERSION,
                 "extracted": extracted,
             }
-            if subpage_used:
-                result["subpage"] = subpage_used
+            if subpages_used:
+                result["subpage"] = subpages_used[0]
+                if len(subpages_used) > 1:
+                    result["subpages"] = subpages_used
             if truncated:
                 result["truncated"] = True
             return result
     except ParkedDomainError as exc:
         return {
             "status": "parked",
+            "redirect_to": str(exc),
+            "checked_at": utc_now_iso(),
+            "extracted": {},
+        }
+    except DirectoryDomainError as exc:
+        return {
+            "status": "directory",
             "redirect_to": str(exc),
             "checked_at": utc_now_iso(),
             "extracted": {},
@@ -1536,7 +2238,11 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                 "extracted": {},
             }
         reason_str = str(exc).lower()
-        status = "dead" if ("name or service not known" in reason_str or "nodename nor servname" in reason_str or "getaddrinfo failed" in reason_str) else "error"
+        status = (
+            "dead"
+            if ("name or service not known" in reason_str or "nodename nor servname" in reason_str or "getaddrinfo failed" in reason_str)
+            else "error"
+        )
         return {
             "status": status,
             "error": str(exc),
@@ -1550,6 +2256,49 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
             "checked_at": utc_now_iso(),
             "extracted": {},
         }
+
+
+def _select_best_site_address_for_point(p: dict[str, Any], ext: dict[str, Any]) -> dict[str, Any] | None:
+    """When a website lists multiple locations (e.g. Crifo Wine Stores), match the one corresponding to this point."""
+    addrs = ext.get("addresses")
+    if isinstance(addrs, list) and len(addrs) > 1:
+        p_addr = p.get("address") or {}
+        p_pc = _normalize_postcode(str(p_addr.get("postcode") or ""))
+        p_city = str(p_addr.get("city") or p.get("city") or "").strip().lower()
+        p_street = str(p_addr.get("street") or "").strip().lower()
+        best: dict[str, Any] | None = None
+        best_score = -1
+        for cand in addrs:
+            if not isinstance(cand, dict) or not cand.get("formatted"):
+                continue
+            sc = 0
+            c_pc = _normalize_postcode(str(cand.get("postcode") or ""))
+            c_city = str(cand.get("city") or "").strip().lower()
+            c_street = str(cand.get("street") or "").strip().lower()
+            if p_pc and c_pc and p_pc == c_pc:
+                sc += 50
+            if p_city and c_city and (p_city in c_city or c_city in p_city):
+                sc += 40
+            if p_street and c_street and (p_street in c_street or c_street in p_street):
+                sc += 30
+            if sc > best_score:
+                best_score = sc
+                best = cand
+        if best is not None and best_score > 0:
+            return best
+    addr = ext.get("address")
+    return addr if isinstance(addr, dict) and addr.get("formatted") else None
+
+
+def _is_bare_postcode_or_city(addr: dict[str, Any]) -> bool:
+    fmt = str(addr.get("formatted") or "").strip()
+    if not fmt:
+        return True
+    if re.fullmatch(r"\d{4,6}", fmt):
+        return True
+    if not addr.get("street") and (not addr.get("postcode") or not addr.get("city")):
+        return True
+    return False
 
 
 def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[bool, int]:
@@ -1609,7 +2358,7 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
     if pays_from_site:
         p["payments_from_site"] = pays_from_site
 
-    # 3. Organic & self-service flags
+    # 3. Organic, self-service, PYO, seasonal flags
     if ext.get("organic") and not p.get("organic"):
         p["organic"] = True
         changed = True
@@ -1624,6 +2373,9 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
         changed = True
     if ext.get("preorder") and not p.get("preorder"):
         p["preorder"] = True
+        changed = True
+    if ext.get("seasonal_closed") and not p.get("seasonal"):
+        p["seasonal"] = True
         changed = True
     if ext.get("vacation_notice") and p.get("vacation_notice") != ext.get("vacation_notice"):
         p["vacation_notice"] = ext["vacation_notice"]
@@ -1640,7 +2392,7 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
                 changed = True
         p["amenities"] = am
 
-    # 4. Safe 24/7 & vending hours propagation (decoupled: 24/7 never turns a regular farm shop into a vending machine)
+    # 4. Safe 24/7 & vending hours propagation
     if ext.get("is_24_7"):
         if not p.get("site_mentions_24_7"):
             p["site_mentions_24_7"] = True
@@ -1717,8 +2469,9 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
             p["seasonal"] = True
             changed = True
 
-    # 6. Website phone & address (fill when missing in OSM, or refresh previous from_site values)
-    site_phone = ext.get("phone")
+    # 6. Website address & phone (match multi-location block to point city/postcode when available)
+    site_addr = _select_best_site_address_for_point(p, ext)
+    site_phone = (site_addr.get("phone") if isinstance(site_addr, dict) else None) or ext.get("phone")
     if site_phone:
         contacts = dict(p.get("contacts") or {})
         if not contacts.get("phone") or contacts.get("phone_from_site"):
@@ -1728,27 +2481,41 @@ def apply_enrichment_to_point(p: dict[str, Any], ext: dict[str, Any]) -> tuple[b
                 p["contacts"] = contacts
                 changed = True
 
-    site_addr = ext.get("address")
     if isinstance(site_addr, dict) and site_addr.get("formatted"):
         addr = dict(p.get("address") or {})
-        if not addr.get("formatted") or addr.get("from_site"):
-            if addr.get("formatted") != site_addr["formatted"] or addr.get("city") != site_addr.get("city"):
-                addr["street"] = site_addr.get("street")
-                addr["postcode"] = site_addr.get("postcode")
-                addr["city"] = site_addr.get("city")
-                addr["formatted"] = site_addr["formatted"]
+        cur_street = str(addr.get("street") or "").strip()
+        cur_has_num = bool(re.search(r"(?:\d|s\.?n\.?c\.?)", cur_street, re.I))
+        site_street = str(site_addr.get("street") or "").strip()
+        site_has_num = bool(re.search(r"(?:\d|s\.?n\.?c\.?)", site_street, re.I))
+
+        if not addr.get("formatted") or addr.get("from_site") or _is_bare_postcode_or_city(addr):
+            new_pc = site_addr.get("postcode") or addr.get("postcode")
+            new_city = site_addr.get("city") or addr.get("city")
+            new_street = site_street or cur_street
+            city_part = " ".join(x for x in (new_pc, new_city) if x)
+            new_formatted = ", ".join(x for x in (new_street, city_part) if x) or site_addr["formatted"]
+            if addr.get("formatted") != new_formatted or addr.get("city") != new_city:
+                addr["street"] = new_street or None
+                addr["postcode"] = new_pc or None
+                addr["city"] = new_city or None
+                addr["formatted"] = new_formatted
                 addr["from_site"] = True
                 p["address"] = addr
                 changed = True
         elif (
             not addr.get("postcode")
             or not addr.get("city")
-            or not addr.get("street")
-            or re.fullmatch(r"\d+[a-zA-Z]?(?:\s*[-/]\s*\d+[a-zA-Z]?)?", str(addr.get("street") or "").strip())
+            or not cur_street
+            or (not cur_has_num and site_has_num)
+            or re.fullmatch(r"\d+[a-zA-Z]?(?:\s*[-/]\s*\d+[a-zA-Z]?)?", cur_street)
         ):
-            cur_street = str(addr.get("street") or "").strip()
             is_num_only = bool(re.fullmatch(r"\d+[a-zA-Z]?(?:\s*[-/]\s*\d+[a-zA-Z]?)?", cur_street))
-            street_val = site_addr.get("street") if (not cur_street or is_num_only) else cur_street
+            if not cur_street or is_num_only:
+                street_val = site_street
+            elif not cur_has_num and site_has_num and cur_street.lower() in site_street.lower():
+                street_val = site_street
+            else:
+                street_val = cur_street
             new_pc = addr.get("postcode") or site_addr.get("postcode")
             new_city = addr.get("city") or site_addr.get("city")
             city_part = " ".join(x for x in (new_pc, new_city) if x)
@@ -1865,7 +2632,7 @@ def save_json(path: Path, data: Any, compact: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.14")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.15")
     parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=12, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -1932,7 +2699,6 @@ def main() -> None:
             prio += 6
         if not p.get("payments"):
             prio += 5
-        # Lower priority for repeatedly dead sites
         prev_dead = int((cache.get(url) or {}).get("dead_count") or 0)
         if prev_dead >= DEAD_BACKOFF_THRESHOLD:
             prio -= 10
@@ -1949,7 +2715,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.14: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.15: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (всего в кэше: {len(cache)}) ===",
         flush=True,
     )
@@ -1959,6 +2725,8 @@ def main() -> None:
     checked_now = 0
     ok_now = 0
     social_now = 0
+    directory_now = 0
+    non_direct_now = 0
     parked_now = 0
     dead_now = 0
     ssl_now = 0
@@ -1967,7 +2735,10 @@ def main() -> None:
 
     if to_fetch:
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            future_map = {pool.submit(fetch_and_analyze, url, args.timeout, url_country.get(url, "")): url for url in to_fetch}
+            future_map = {
+                pool.submit(fetch_and_analyze, url, args.timeout, url_country.get(url, "")): url
+                for url in to_fetch
+            }
             for fut in concurrent.futures.as_completed(future_map):
                 url = future_map[fut]
                 try:
@@ -1995,6 +2766,12 @@ def main() -> None:
                     if not res.get("extracted") and prev_ext:
                         res["extracted"] = prev_ext
                     social_now += 1
+                elif st == "directory":
+                    res["fail_count"] = 0
+                    directory_now += 1
+                elif st == "non_direct":
+                    res["fail_count"] = 0
+                    non_direct_now += 1
                 elif st == "dead":
                     step = HIDE_LINK_FAIL_THRESHOLD if res.get("confirmed_fail") else 1
                     new_fails = max(prev_fails + 1, step)
@@ -2018,7 +2795,6 @@ def main() -> None:
                     res["fail_count"] = prev_fails + 1
                     blocked_now += 1
                 else:
-                    # Transient timeout / 5xx error: keep previous extracted data & failure counters intact
                     res["fail_count"] = prev_fails
                     res["dead_count"] = int(prev_entry.get("dead_count") or 0)
                     if not res.get("extracted") and prev_ext:
@@ -2032,7 +2808,8 @@ def main() -> None:
         if not args.dry_run:
             save_json(CACHE_FILE, cache, compact=True)
         print(
-            f"  Проверено сейчас: {checked_now} (живых: {ok_now}, соцсети: {social_now}, парковка: {parked_now}, не работают: {dead_now}, "
+            f"  Проверено сейчас: {checked_now} (живых: {ok_now}, соцсети: {social_now}, каталоги: {directory_now}, "
+            f"не прямые: {non_direct_now}, парковка/казино: {parked_now}, не работают: {dead_now}, "
             f"битый SSL: {ssl_now}, заблокировано SSRF: {blocked_now}, временные ошибки: {error_now}"
             + (f", очищено старых из кэша: {pruned}" if pruned else "")
             + ")",
@@ -2043,7 +2820,10 @@ def main() -> None:
     newly_added_products = 0
     dead_site_points: list[dict[str, str]] = []
     ssl_site_points: list[dict[str, str]] = []
+    directory_site_points: list[dict[str, str]] = []
+    excluded_non_direct_points: list[dict[str, str]] = []
     pending_recheck_points = 0
+    kept_points: list[dict[str, Any]] = []
 
     for p in points:
         normalize_point_hygiene(p)
@@ -2051,9 +2831,20 @@ def main() -> None:
         url = contacts.get("website")
         if not url or url not in cache:
             recompute_data_quality(p)
+            kept_points.append(p)
             continue
         c = cache[url]
         st = c.get("status")
+
+        # Confirmed non-direct site (aggregator, B2B/online-only without retail, wide retail distribution): exclude point
+        if st == "non_direct" and not str(p.get("source") or "").startswith("manual"):
+            excluded_non_direct_points.append({
+                "id": p.get("id", ""),
+                "name": p.get("name", ""),
+                "url": url,
+                "reason": str(c.get("reason") or "non_direct"),
+            })
+            continue
 
         # Keep links that redirect to social media (including legacy cache entries before v1.6)
         if st == "social_redirect" or _is_legacy_social_redirect(c):
@@ -2063,22 +2854,34 @@ def main() -> None:
                 newly_added_products += added_cnt
                 if changed:
                     enriched_points_count += 1
+            kept_points.append(p)
             continue
 
-        # Parked / domain-broker / directory page (e.g. profiles.eco): hide link
-        if st == "parked":
-            dead_site_points.append({"id": p["id"], "name": p["name"], "url": url})
+        # Association / multi-farm directory URL (e.g. hmlry.fi): hide wrong link, keep the real farm point
+        if st == "directory":
+            directory_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
             contacts["website"] = None
             p["contacts"] = contacts
             recompute_data_quality(p)
+            kept_points.append(p)
+            continue
+
+        # Parked / domain-broker / Wix placeholder / gambling hijack: hide link
+        if st == "parked":
+            dead_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
+            contacts["website"] = None
+            p["contacts"] = contacts
+            recompute_data_quality(p)
+            kept_points.append(p)
             continue
 
         # True SSRF (internal IP / forbidden port / scheme): hide immediately
         if st == "blocked_ssrf":
-            ssl_site_points.append({"id": p["id"], "name": p["name"], "url": url})
+            ssl_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
             contacts["website"] = None
             p["contacts"] = contacts
             recompute_data_quality(p)
+            kept_points.append(p)
             continue
 
         # Dead / broken SSL: hide only after HIDE_LINK_FAIL_THRESHOLD consecutive failures
@@ -2086,12 +2889,13 @@ def main() -> None:
             fc = _entry_fail_count(c)
             if fc >= HIDE_LINK_FAIL_THRESHOLD:
                 if st == "dead":
-                    dead_site_points.append({"id": p["id"], "name": p["name"], "url": url})
+                    dead_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
                 else:
-                    ssl_site_points.append({"id": p["id"], "name": p["name"], "url": url})
+                    ssl_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
                 contacts["website"] = None
                 p["contacts"] = contacts
                 recompute_data_quality(p)
+                kept_points.append(p)
                 continue
             pending_recheck_points += 1
             ext = c.get("extracted") or {}
@@ -2100,6 +2904,7 @@ def main() -> None:
                 newly_added_products += added_cnt
                 if changed:
                     enriched_points_count += 1
+            kept_points.append(p)
             continue
 
         # Transient error: preserve link AND apply previously cached extracted data if any
@@ -2110,28 +2915,29 @@ def main() -> None:
                 newly_added_products += added_cnt
                 if changed:
                     enriched_points_count += 1
+            kept_points.append(p)
             continue
 
-        if st != "ok":
-            continue
-
-        ext = c.get("extracted") or {}
-        changed, added_cnt = apply_enrichment_to_point(p, ext)
-        newly_added_products += added_cnt
-        if changed:
-            enriched_points_count += 1
+        if st == "ok":
+            ext = c.get("extracted") or {}
+            changed, added_cnt = apply_enrichment_to_point(p, ext)
+            newly_added_products += added_cnt
+            if changed:
+                enriched_points_count += 1
+        kept_points.append(p)
 
     if args.dry_run:
         print(
             f"[dry-run] Обогащено карточек: {enriched_points_count} (+{newly_added_products} тегов продуктов). "
-            f"Битых ссылок: мёртвых={len(dead_site_points)}, SSL/SSRF={len(ssl_site_points)}.",
+            f"Исключено не прямых: {len(excluded_non_direct_points)}. "
+            f"Скрыто ссылок: мёртвых/парковка/казино={len(dead_site_points)}, каталоги={len(directory_site_points)}, SSL/SSRF={len(ssl_site_points)}.",
             flush=True,
         )
         return
 
-    # Save enriched points directly to per-country shards (data/countries/<cc>.json) — no monolithic all_points.json
+    # Save enriched points directly to per-country shards (data/countries/<cc>.json)
     by_country: dict[str, list[dict[str, Any]]] = {}
-    for p in points:
+    for p in kept_points:
         cc = str(p.get("country") or "").upper()
         if cc:
             by_country.setdefault(cc, []).append(p)
@@ -2156,6 +2962,8 @@ def main() -> None:
         "checked_this_run": checked_now,
         "ok_this_run": ok_now,
         "social_redirect_this_run": social_now,
+        "directory_this_run": directory_now,
+        "non_direct_this_run": non_direct_now,
         "parked_this_run": parked_now,
         "dead_this_run": dead_now,
         "ssl_error_this_run": ssl_now,
@@ -2164,9 +2972,13 @@ def main() -> None:
         "total_cached_sites": len(cache),
         "enriched_points": enriched_points_count,
         "added_product_tags": newly_added_products,
+        "excluded_non_direct_total": len(excluded_non_direct_points),
+        "directory_sites_total": len(directory_site_points),
         "dead_sites_total": len(dead_site_points),
         "ssl_sites_total": len(ssl_site_points),
         "pending_recheck_total": pending_recheck_points,
+        "excluded_non_direct_sample": excluded_non_direct_points[:20],
+        "directory_sites_sample": directory_site_points[:20],
         "dead_sites_sample": dead_site_points[:20],
         "ssl_sites_sample": ssl_site_points[:20],
     }
@@ -2179,16 +2991,23 @@ def main() -> None:
     extra = [
         "",
         "## Бот-обогатитель сайтов",
-        f"- **Проверено сайтов за запуск:** {checked_now} из {total_queue} в очереди (живых: {ok_now}, соцсети: {social_now}, парковка: {parked_now}, мёртвых: {dead_now}, битый SSL: {ssl_now}, SSRF-блок: {blocked_now}, временные ошибки: {error_now})",
+        (
+            f"- **Проверено сайтов за запуск:** {checked_now} из {total_queue} в очереди "
+            f"(живых: {ok_now}, соцсети: {social_now}, каталоги: {directory_now}, не прямые: {non_direct_now}, "
+            f"парковка/казино: {parked_now}, мёртвых: {dead_now}, битый SSL: {ssl_now}, "
+            f"SSRF-блок: {blocked_now}, временные ошибки: {error_now})"
+        ),
         f"- **Всего в кэше бота:** {len(cache)} сайтов",
         f"- **Дополнено карточек данными с сайтов:** **{enriched_points_count}** (+{newly_added_products} тегов продуктов)",
-        f"- **Скрыто проблемных ссылок (мёртвых / битый SSL):** {len(dead_site_points)} / {len(ssl_site_points)}",
+        f"- **Отсеяно не прямых продаж (агрегаторы / B2B / дистрибуция):** {len(excluded_non_direct_points)}",
+        f"- **Скрыто проблемных ссылок (мёртвых/парковка/казино / каталоги / битый SSL):** {len(dead_site_points)} / {len(directory_site_points)} / {len(ssl_site_points)}",
     ]
     REPORT_FILE.write_text(rep.rstrip() + "\n" + "\n".join(extra) + "\n", encoding="utf-8")
 
     print(
         f"Готово! Обогащено карточек: {enriched_points_count} (+{newly_added_products} тегов продуктов). "
-        f"Скрыто битых ссылок: мёртвых={len(dead_site_points)}, SSL/SSRF={len(ssl_site_points)}.",
+        f"Отсеяно не прямых: {len(excluded_non_direct_points)}. "
+        f"Скрыто ссылок: мёртвых/парковка/казино={len(dead_site_points)}, каталоги={len(directory_site_points)}, SSL/SSRF={len(ssl_site_points)}.",
         flush=True,
     )
 
