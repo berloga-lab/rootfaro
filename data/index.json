@@ -1,8 +1,19 @@
 {
-  "updated_at": "2026-12-26T23:10:20Z",
+  "updated_at": "2026-12-27T02:01:15Z",
   "sharded": true,
-  "total_unique_points": 34436,
+  "total_unique_points": 35856,
   "countries": [
+    {
+      "code": "AL",
+      "count": 18,
+      "file": "data/countries/al.json",
+      "bbox": [
+        39.64,
+        19.26,
+        42.67,
+        21.06
+      ]
+    },
     {
       "code": "AT",
       "count": 2026,
@@ -12,6 +23,17 @@
         9.53,
         49.02,
         17.16
+      ]
+    },
+    {
+      "code": "BA",
+      "count": 18,
+      "file": "data/countries/ba.json",
+      "bbox": [
+        42.55,
+        15.72,
+        45.28,
+        19.63
       ]
     },
     {
@@ -26,6 +48,17 @@
       ]
     },
     {
+      "code": "BG",
+      "count": 69,
+      "file": "data/countries/bg.json",
+      "bbox": [
+        41.23,
+        22.35,
+        44.22,
+        28.62
+      ]
+    },
+    {
       "code": "CH",
       "count": 2135,
       "file": "data/countries/ch.json",
@@ -34,6 +67,17 @@
         5.95,
         47.81,
         10.5
+      ]
+    },
+    {
+      "code": "CY",
+      "count": 29,
+      "file": "data/countries/cy.json",
+      "bbox": [
+        34.56,
+        32.25,
+        35.72,
+        34.61
       ]
     },
     {
@@ -67,6 +111,17 @@
         8.05,
         57.76,
         15.2
+      ]
+    },
+    {
+      "code": "EE",
+      "count": 38,
+      "file": "data/countries/ee.json",
+      "bbox": [
+        57.5,
+        21.75,
+        59.7,
+        28.21
       ]
     },
     {
@@ -114,6 +169,39 @@
       ]
     },
     {
+      "code": "GR",
+      "count": 170,
+      "file": "data/countries/gr.json",
+      "bbox": [
+        34.8,
+        19.37,
+        41.75,
+        29.65
+      ]
+    },
+    {
+      "code": "HR",
+      "count": 220,
+      "file": "data/countries/hr.json",
+      "bbox": [
+        42.38,
+        13.48,
+        46.56,
+        19.45
+      ]
+    },
+    {
+      "code": "HU",
+      "count": 327,
+      "file": "data/countries/hu.json",
+      "bbox": [
+        45.73,
+        16.11,
+        48.59,
+        22.9
+      ]
+    },
+    {
       "code": "IE",
       "count": 158,
       "file": "data/countries/ie.json",
@@ -122,6 +210,17 @@
         -10.5,
         55.45,
         -5.4
+      ]
+    },
+    {
+      "code": "IS",
+      "count": 8,
+      "file": "data/countries/is.json",
+      "bbox": [
+        63.3,
+        -24.55,
+        66.57,
+        -13.48
       ]
     },
     {
@@ -136,6 +235,17 @@
       ]
     },
     {
+      "code": "LT",
+      "count": 20,
+      "file": "data/countries/lt.json",
+      "bbox": [
+        53.89,
+        20.93,
+        56.45,
+        26.84
+      ]
+    },
+    {
       "code": "LU",
       "count": 60,
       "file": "data/countries/lu.json",
@@ -144,6 +254,61 @@
         5.73,
         50.19,
         6.53
+      ]
+    },
+    {
+      "code": "LV",
+      "count": 51,
+      "file": "data/countries/lv.json",
+      "bbox": [
+        55.67,
+        20.96,
+        58.09,
+        28.25
+      ]
+    },
+    {
+      "code": "MD",
+      "count": 66,
+      "file": "data/countries/md.json",
+      "bbox": [
+        45.46,
+        26.61,
+        48.5,
+        30.17
+      ]
+    },
+    {
+      "code": "ME",
+      "count": 15,
+      "file": "data/countries/me.json",
+      "bbox": [
+        41.84,
+        18.43,
+        43.56,
+        20.36
+      ]
+    },
+    {
+      "code": "MK",
+      "count": 10,
+      "file": "data/countries/mk.json",
+      "bbox": [
+        40.85,
+        20.45,
+        42.38,
+        23.04
+      ]
+    },
+    {
+      "code": "MT",
+      "count": 5,
+      "file": "data/countries/mt.json",
+      "bbox": [
+        35.78,
+        14.18,
+        36.09,
+        14.58
       ]
     },
     {
@@ -191,6 +356,28 @@
       ]
     },
     {
+      "code": "RO",
+      "count": 97,
+      "file": "data/countries/ro.json",
+      "bbox": [
+        43.61,
+        20.26,
+        48.27,
+        29.73
+      ]
+    },
+    {
+      "code": "RS",
+      "count": 55,
+      "file": "data/countries/rs.json",
+      "bbox": [
+        42.23,
+        18.81,
+        46.19,
+        23.01
+      ]
+    },
+    {
       "code": "SE",
       "count": 260,
       "file": "data/countries/se.json",
@@ -199,6 +386,17 @@
         10.95,
         69.07,
         24.2
+      ]
+    },
+    {
+      "code": "SI",
+      "count": 204,
+      "file": "data/countries/si.json",
+      "bbox": [
+        45.42,
+        13.37,
+        46.88,
+        16.61
       ]
     },
     {
@@ -1220,6 +1418,351 @@
       "quarantine": 88,
       "quarantine_known": true,
       "excluded": 0
+    },
+    {
+      "id": "hu-all",
+      "name": "Венгрия",
+      "country": "HU",
+      "bbox": [
+        45.73,
+        16.11,
+        48.59,
+        22.9
+      ],
+      "active": 327,
+      "farm_shop": 75,
+      "producer": 230,
+      "vending_247": 5,
+      "vending_total": 25,
+      "quarantine": 581,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "hr-all",
+      "name": "Хорватия",
+      "country": "HR",
+      "bbox": [
+        42.38,
+        13.48,
+        46.56,
+        19.45
+      ],
+      "active": 220,
+      "farm_shop": 90,
+      "producer": 78,
+      "vending_247": 6,
+      "vending_total": 57,
+      "quarantine": 234,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "si-all",
+      "name": "Словения",
+      "country": "SI",
+      "bbox": [
+        45.42,
+        13.37,
+        46.88,
+        16.61
+      ],
+      "active": 209,
+      "farm_shop": 54,
+      "producer": 76,
+      "vending_247": 10,
+      "vending_total": 81,
+      "quarantine": 135,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "gr-all",
+      "name": "Греция",
+      "country": "GR",
+      "bbox": [
+        34.8,
+        19.37,
+        41.75,
+        29.65
+      ],
+      "active": 170,
+      "farm_shop": 54,
+      "producer": 111,
+      "vending_247": 3,
+      "vending_total": 7,
+      "quarantine": 191,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "ro-all",
+      "name": "Румыния",
+      "country": "RO",
+      "bbox": [
+        43.61,
+        20.26,
+        48.27,
+        29.73
+      ],
+      "active": 97,
+      "farm_shop": 29,
+      "producer": 28,
+      "vending_247": 4,
+      "vending_total": 40,
+      "quarantine": 133,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "bg-all",
+      "name": "Болгария",
+      "country": "BG",
+      "bbox": [
+        41.23,
+        22.35,
+        44.22,
+        28.62
+      ],
+      "active": 69,
+      "farm_shop": 34,
+      "producer": 23,
+      "vending_247": 1,
+      "vending_total": 12,
+      "quarantine": 178,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "ee-all",
+      "name": "Эстония",
+      "country": "EE",
+      "bbox": [
+        57.5,
+        21.75,
+        59.7,
+        28.21
+      ],
+      "active": 38,
+      "farm_shop": 15,
+      "producer": 18,
+      "vending_247": 0,
+      "vending_total": 5,
+      "quarantine": 29,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "lv-all",
+      "name": "Латвия",
+      "country": "LV",
+      "bbox": [
+        55.67,
+        20.96,
+        58.09,
+        28.25
+      ],
+      "active": 51,
+      "farm_shop": 26,
+      "producer": 19,
+      "vending_247": 0,
+      "vending_total": 6,
+      "quarantine": 37,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "lt-all",
+      "name": "Литва",
+      "country": "LT",
+      "bbox": [
+        53.89,
+        20.93,
+        56.45,
+        26.84
+      ],
+      "active": 20,
+      "farm_shop": 10,
+      "producer": 11,
+      "vending_247": 0,
+      "vending_total": 0,
+      "quarantine": 26,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "rs-all",
+      "name": "Сербия",
+      "country": "RS",
+      "bbox": [
+        42.23,
+        18.81,
+        46.19,
+        23.01
+      ],
+      "active": 55,
+      "farm_shop": 13,
+      "producer": 38,
+      "vending_247": 2,
+      "vending_total": 4,
+      "quarantine": 74,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "ba-all",
+      "name": "Босния и Герцеговина",
+      "country": "BA",
+      "bbox": [
+        42.55,
+        15.72,
+        45.28,
+        19.63
+      ],
+      "active": 18,
+      "farm_shop": 7,
+      "producer": 11,
+      "vending_247": 0,
+      "vending_total": 0,
+      "quarantine": 30,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "me-all",
+      "name": "Черногория",
+      "country": "ME",
+      "bbox": [
+        41.84,
+        18.43,
+        43.56,
+        20.36
+      ],
+      "active": 15,
+      "farm_shop": 5,
+      "producer": 9,
+      "vending_247": 1,
+      "vending_total": 1,
+      "quarantine": 17,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "mk-all",
+      "name": "Северная Македония",
+      "country": "MK",
+      "bbox": [
+        40.85,
+        20.45,
+        42.38,
+        23.04
+      ],
+      "active": 10,
+      "farm_shop": 2,
+      "producer": 8,
+      "vending_247": 0,
+      "vending_total": 0,
+      "quarantine": 9,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "al-all",
+      "name": "Албания",
+      "country": "AL",
+      "bbox": [
+        39.64,
+        19.26,
+        42.67,
+        21.06
+      ],
+      "active": 18,
+      "farm_shop": 6,
+      "producer": 12,
+      "vending_247": 0,
+      "vending_total": 0,
+      "quarantine": 36,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "md-all",
+      "name": "Молдова",
+      "country": "MD",
+      "bbox": [
+        45.46,
+        26.61,
+        48.5,
+        30.17
+      ],
+      "active": 66,
+      "farm_shop": 47,
+      "producer": 19,
+      "vending_247": 1,
+      "vending_total": 0,
+      "quarantine": 52,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "is-all",
+      "name": "Исландия",
+      "country": "IS",
+      "bbox": [
+        63.3,
+        -24.55,
+        66.57,
+        -13.48
+      ],
+      "active": 8,
+      "farm_shop": 4,
+      "producer": 4,
+      "vending_247": 1,
+      "vending_total": 0,
+      "quarantine": 11,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "cy-all",
+      "name": "Кипр",
+      "country": "CY",
+      "bbox": [
+        34.56,
+        32.25,
+        35.72,
+        34.61
+      ],
+      "active": 29,
+      "farm_shop": 8,
+      "producer": 21,
+      "vending_247": 0,
+      "vending_total": 0,
+      "quarantine": 50,
+      "quarantine_known": true,
+      "excluded": 0
+    },
+    {
+      "id": "mt-all",
+      "name": "Мальта",
+      "country": "MT",
+      "bbox": [
+        35.78,
+        14.18,
+        36.09,
+        14.58
+      ],
+      "active": 5,
+      "farm_shop": 3,
+      "producer": 2,
+      "vending_247": 0,
+      "vending_total": 0,
+      "quarantine": 4,
+      "quarantine_known": true,
+      "excluded": 0
     }
+  ],
+  "failed_regions": [
+    "ua-all"
   ]
 }
