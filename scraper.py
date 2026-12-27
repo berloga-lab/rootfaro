@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v3.4 — Full Europe (38 Countries) + Geofabrik + Osmium)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.5 — Full Europe (38 Countries) + Fast Streaming Osmium & Prefetch)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -11,13 +11,16 @@ RootFaro OSM Data Scraper & Quality Pipeline (v3.4 — Full Europe (38 Countries
 - Clean European address formatting (no bare-postcode-only formatted addresses, Italian `snc`, postcode normalization)
 - Soft hospitality check: flags brewpubs/Brauhaus for takeaway check, quarantines those with no contacts
 - Spatial-hash O(N) deduplication & careful manual merge (stable MD5 IDs, non-empty updates)
-- Sharded per-country JSON output (data/countries/<cc>.json) + --dry-run / --max-regions CLI flags
+- High-speed Geofabrik pipeline: background next-PBF prefetch (with disk-space guard) + streaming `osmium export` via stdout
+- Partial-run safe sharding: untouched countries keep their enriched data/countries/<cc>.json shards intact
+- Sharded per-country JSON output (data/countries/<cc>.json) + --dry-run / --max-regions / --no-prefetch CLI flags
 """
 
 from __future__ import annotations
 
 import argparse
 import calendar
+import concurrent.futures
 import hashlib
 import json
 import math
@@ -34,7 +37,7 @@ from collections import Counter, defaultdict
 from datetime import date as _date
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 ROOT_DIR = Path(__file__).resolve().parent
 REGIONS_FILE = ROOT_DIR / "regions.json"
@@ -56,10 +59,11 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.4 (+https://github.com/berloga-lab/rootfaro)"
-OVERPASS_QUERY_TIMEOUT = 45
-HTTP_TIMEOUT = 55
-REGION_DEADLINE_SEC = 120
+USER_AGENT = "RootFaro-Scraper/3.5 (+https://github.com/berloga-lab/rootfaro)"
+OVERPASS_QUERY_TIMEOUT = 35
+HTTP_TIMEOUT = 45
+REGION_DEADLINE_SEC = 90
+PREFETCH_MIN_FREE_BYTES = 6 * 1024 * 1024 * 1024  # Require >=6 GB free disk before prefetching next PBF
 DEAD_MIRROR_COOLDOWN_SEC = 300
 
 # Runtime mirror health tracking (shared across regions in a single run)
@@ -688,52 +692,57 @@ def _geometry_center(geom: dict[str, Any] | None) -> tuple[float, float] | None:
     return (min_lat + max_lat) / 2.0, (min_lon + max_lon) / 2.0
 
 
-def parse_osmium_geojsonseq(path: Path) -> list[dict[str, Any]]:
-    """Parse RFC 7464 GeoJSONSeq exported by `osmium export -a type,id -f geojsonseq` into Overpass-like elements."""
+def parse_osmium_geojsonseq_stream(lines: Iterable[str]) -> list[dict[str, Any]]:
+    """Stream-parse RFC 7464 GeoJSONSeq lines from `osmium export -a type,id -f geojsonseq` into Overpass-like elements."""
     elements: list[dict[str, Any]] = []
     seen_keys: set[tuple[str, Any]] = set()
-    with path.open("r", encoding="utf-8", errors="replace") as fh:
-        for raw_line in fh:
-            line = raw_line.lstrip("\x1e").strip()
-            if not line:
-                continue
-            try:
-                feat = json.loads(line)
-            except Exception:
-                continue
-            props = feat.get("properties")
-            if not isinstance(props, dict):
-                continue
-            el_type = str(props.get("@type") or "").strip().lower()
-            el_id = props.get("@id")
-            if el_type not in ("node", "way") or el_id is None:
-                continue
-            key = (el_type, el_id)
-            if key in seen_keys:
-                continue
-            tags = {
-                str(k): str(v)
-                for k, v in props.items()
-                if not str(k).startswith("@") and v is not None
-            }
-            if not _matches_rootfaro_osm_filter(el_type, tags):
-                continue
-            center = _geometry_center(feat.get("geometry"))
-            if center is None:
-                continue
-            lat, lon = center
-            seen_keys.add(key)
-            elements.append({
-                "type": el_type,
-                "id": el_id,
-                "lat": lat,
-                "lon": lon,
-                "tags": tags,
-            })
+    for raw_line in lines:
+        line = raw_line.lstrip("\x1e").strip()
+        if not line:
+            continue
+        try:
+            feat = json.loads(line)
+        except Exception:
+            continue
+        props = feat.get("properties")
+        if not isinstance(props, dict):
+            continue
+        el_type = str(props.get("@type") or "").strip().lower()
+        el_id = props.get("@id")
+        if el_type not in ("node", "way") or el_id is None:
+            continue
+        key = (el_type, el_id)
+        if key in seen_keys:
+            continue
+        tags = {
+            str(k): str(v)
+            for k, v in props.items()
+            if not str(k).startswith("@") and v is not None
+        }
+        if not _matches_rootfaro_osm_filter(el_type, tags):
+            continue
+        center = _geometry_center(feat.get("geometry"))
+        if center is None:
+            continue
+        lat, lon = center
+        seen_keys.add(key)
+        elements.append({
+            "type": el_type,
+            "id": el_id,
+            "lat": lat,
+            "lon": lon,
+            "tags": tags,
+        })
     return elements
 
 
-def download_geofabrik_pbf(slug: str, dest: Path, timeout_sec: int = 180) -> None:
+def parse_osmium_geojsonseq(path: Path) -> list[dict[str, Any]]:
+    """Parse RFC 7464 GeoJSONSeq file into Overpass-like elements."""
+    with path.open("r", encoding="utf-8", errors="replace") as fh:
+        return parse_osmium_geojsonseq_stream(fh)
+
+
+def download_geofabrik_pbf(slug: str, dest: Path, timeout_sec: int = 180) -> Path:
     url = f"{GEOFABRIK_BASE_URL}/{slug}-latest.osm.pbf"
     last_err: Exception | None = None
     for attempt in range(1, 3):
@@ -743,7 +752,7 @@ def download_geofabrik_pbf(slug: str, dest: Path, timeout_sec: int = 180) -> Non
             with urllib.request.urlopen(req, timeout=timeout_sec) as resp, dest.open("wb") as out:
                 total_bytes = 0
                 while True:
-                    chunk = resp.read(1024 * 1024)
+                    chunk = resp.read(2 * 1024 * 1024)
                     if not chunk:
                         break
                     out.write(chunk)
@@ -752,7 +761,7 @@ def download_geofabrik_pbf(slug: str, dest: Path, timeout_sec: int = 180) -> Non
                 raise RuntimeError(f"Подозрительно маленький PBF-файл ({total_bytes} байт): {url}")
             mb = total_bytes / (1024 * 1024)
             print(f"  [geofabrik] Скачано {slug} ({mb:.1f} МБ) за {time.monotonic() - t0:.1f}с", flush=True)
-            return
+            return dest
         except Exception as exc:
             last_err = exc
             dest.unlink(missing_ok=True)
@@ -762,15 +771,12 @@ def download_geofabrik_pbf(slug: str, dest: Path, timeout_sec: int = 180) -> Non
     raise RuntimeError(f"Не удалось скачать Geofabrik {url}: {last_err}")
 
 
-def fetch_geofabrik_elements(slug: str) -> list[dict[str, Any]]:
-    """Download a Geofabrik PBF, filter with osmium tags-filter, export geojsonseq, and clean up immediately."""
-    with tempfile.TemporaryDirectory(prefix="rootfaro_pbf_") as tmpdir:
+def extract_elements_from_pbf(raw_pbf: Path, slug: str, unlink_input: bool = True) -> list[dict[str, Any]]:
+    """Filter a local .osm.pbf with `osmium tags-filter` and stream `osmium export` directly via stdout."""
+    with tempfile.TemporaryDirectory(prefix="rootfaro_osm_") as tmpdir:
         tmp = Path(tmpdir)
-        raw_pbf = tmp / "input.osm.pbf"
         filtered_pbf = tmp / "filtered.osm.pbf"
-        geojson_path = tmp / "export.geojsonseq"
-
-        download_geofabrik_pbf(slug, raw_pbf)
+        export_err = tmp / "export.err"
 
         t1 = time.monotonic()
         cmd_filter = [
@@ -784,30 +790,64 @@ def fetch_geofabrik_elements(slug: str) -> list[dict[str, Any]]:
             "nw/amenity=vending_machine",
             "n/place=farm",
         ]
-        res_f = subprocess.run(cmd_filter, capture_output=True, text=True)
-        raw_pbf.unlink(missing_ok=True)
+        try:
+            res_f = subprocess.run(cmd_filter, capture_output=True, text=True)
+        finally:
+            if unlink_input:
+                raw_pbf.unlink(missing_ok=True)
         if res_f.returncode != 0:
             raise RuntimeError(f"osmium tags-filter failed ({res_f.returncode}): {res_f.stderr.strip()}")
 
+        # Stream `osmium export` directly to stdout (avoids writing large geojsonseq file to disk)
         cmd_export = [
             "osmium", "export",
             "-a", "type,id",
             "-f", "geojsonseq",
-            "--overwrite",
-            "-o", str(geojson_path),
             str(filtered_pbf),
         ]
-        res_e = subprocess.run(cmd_export, capture_output=True, text=True)
-        filtered_pbf.unlink(missing_ok=True)
-        if res_e.returncode != 0:
-            raise RuntimeError(f"osmium export failed ({res_e.returncode}): {res_e.stderr.strip()}")
+        with export_err.open("w", encoding="utf-8") as err_fh:
+            proc = subprocess.Popen(
+                cmd_export,
+                stdout=subprocess.PIPE,
+                stderr=err_fh,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                bufsize=1024 * 1024,
+            )
+            try:
+                assert proc.stdout is not None
+                elements = parse_osmium_geojsonseq_stream(proc.stdout)
+            finally:
+                if proc.stdout is not None:
+                    proc.stdout.close()
+                rc = proc.wait()
+                filtered_pbf.unlink(missing_ok=True)
 
-        elements = parse_osmium_geojsonseq(geojson_path)
+        if rc != 0:
+            err_msg = export_err.read_text(encoding="utf-8", errors="replace").strip() if export_err.exists() else ""
+            raise RuntimeError(f"osmium export failed ({rc}): {err_msg}")
+
         print(
             f"  [osmium] Извлечено {len(elements)} релевантных объектов из {slug} за {time.monotonic() - t1:.1f}с",
             flush=True,
         )
         return elements
+
+
+def fetch_geofabrik_elements(slug: str) -> list[dict[str, Any]]:
+    """Download a Geofabrik PBF, filter with osmium tags-filter, stream-export geojsonseq, and clean up immediately."""
+    with tempfile.TemporaryDirectory(prefix="rootfaro_pbf_") as tmpdir:
+        raw_pbf = Path(tmpdir) / "input.osm.pbf"
+        download_geofabrik_pbf(slug, raw_pbf)
+        return extract_elements_from_pbf(raw_pbf, slug, unlink_input=True)
+
+
+def _has_enough_prefetch_space(target_dir: Path) -> bool:
+    try:
+        return shutil.disk_usage(target_dir).free >= PREFETCH_MIN_FREE_BYTES
+    except Exception:
+        return False
 
 
 def assign_elements_to_regions(
@@ -2043,95 +2083,180 @@ def rebuild_global_outputs(
     excluded_counts_by_region: dict[str, int],
     partial_run: bool = False,
     failed_regions: set[str] | None = None,
-) -> int:
+    touched_countries: set[str] | None = None,
+) -> tuple[int, int]:
+    """
+    Rebuild per-country shards (data/countries/<cc>.json), index.json, and REPORT.md.
+    - On partial runs (`touched_countries` provided), untouched countries with an existing shard
+      keep their enriched shard intact instead of being overwritten with raw un-enriched OSM data.
+    - Touched countries are written only when their serialized points actually changed.
+    Returns (total_unique_points, written_country_shards).
+    """
     updated_at = utc_now_iso()
     failed_set = set(failed_regions or ())
-    all_merged_points: list[dict[str, Any]] = []
+    touched_set = {c.upper() for c in touched_countries} if touched_countries is not None else None
+
+    regions_by_country: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in all_regions:
+        regions_by_country[r["country"]].append(r)
+
+    COUNTRIES_DIR.mkdir(parents=True, exist_ok=True)
     region_summaries: list[dict[str, Any]] = []
     failed_without_data: list[dict[str, Any]] = []
-
-    for r in all_regions:
-        rid = r["id"]
-        is_failed = rid in failed_set
-        merged_file = MERGED_DIR / f"{rid}.json"
-        if not merged_file.exists():
-            if is_failed:
-                failed_without_data.append({"id": rid, "name": r["name"], "country": r["country"]})
-            continue
-        raw = json.loads(merged_file.read_text(encoding="utf-8"))
-        pts = raw if isinstance(raw, list) else raw.get("points", [])
-        all_merged_points.extend(pts)
-
-        q_file = QUARANTINE_DIR / f"{rid}.json"
-        q_has_file = q_file.exists()
-        q_count = 0
-        if q_has_file:
-            q_raw = json.loads(q_file.read_text(encoding="utf-8"))
-            q_list = q_raw if isinstance(q_raw, list) else q_raw.get("items", [])
-            q_count = len(q_list)
-
-        farm_cnt = sum(1 for p in pts if "farm_shop" in (p.get("categories") or []))
-        prod_cnt = sum(1 for p in pts if "producer" in (p.get("categories") or []))
-        v247_cnt = sum(1 for p in pts if p.get("is_24_7"))
-        vending_cnt = sum(1 for p in pts if p.get("is_vending") or "vending" in (p.get("categories") or []))
-
-        rs_entry: dict[str, Any] = {
-            "id": rid,
-            "name": r["name"],
-            "country": r["country"],
-            "bbox": r["bbox"],
-            "active": len(pts),
-            "farm_shop": farm_cnt,
-            "producer": prod_cnt,
-            "vending_247": v247_cnt,
-            "vending_total": vending_cnt,
-            "quarantine": q_count,
-            "quarantine_known": bool(q_has_file and not is_failed),
-            "excluded": excluded_counts_by_region.get(rid, 0),
-        }
-        if is_failed:
-            rs_entry["stale"] = True
-        region_summaries.append(rs_entry)
-
-    unique_all = dedupe_points(all_merged_points)
-    unique_all.sort(key=lambda p: (p.get("country", ""), p.get("region_id", ""), p.get("name", "")))
-
-    if ALL_POINTS_FILE.exists():
-        ALL_POINTS_FILE.unlink(missing_ok=True)
-
-    points_by_country: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for p in unique_all:
-        cc = str(p.get("country") or "").upper()
-        if cc:
-            points_by_country[cc].append(p)
-
-    region_bboxes_by_country: dict[str, list[list[float]]] = defaultdict(list)
-    for rs in region_summaries:
-        cc = str(rs.get("country") or "").upper()
-        if cc and rs.get("bbox"):
-            region_bboxes_by_country[cc].append(rs["bbox"])
-
     country_summaries: list[dict[str, Any]] = []
-    COUNTRIES_DIR.mkdir(parents=True, exist_ok=True)
-    for cc in sorted(points_by_country.keys()):
-        c_pts = points_by_country[cc]
-        cc_low = cc.lower()
-        rel_file = f"data/countries/{cc_low}.json"
-        write_json(
-            COUNTRIES_DIR / f"{cc_low}.json",
-            {
-                "updated_at": updated_at,
-                "country": cc,
-                "count": len(c_pts),
-                "points": c_pts,
-            },
-            compact=True,
-        )
+    total_unique_points = 0
+    written_shards = 0
 
-        s_vals = [b[0] for b in region_bboxes_by_country.get(cc, [])] + [float(p["lat"]) for p in c_pts]
-        w_vals = [b[1] for b in region_bboxes_by_country.get(cc, [])] + [float(p["lon"]) for p in c_pts]
-        n_vals = [b[2] for b in region_bboxes_by_country.get(cc, [])] + [float(p["lat"]) for p in c_pts]
-        e_vals = [b[3] for b in region_bboxes_by_country.get(cc, [])] + [float(p["lon"]) for p in c_pts]
+    for cc in sorted(regions_by_country.keys()):
+        cc_low = cc.lower()
+        shard_path = COUNTRIES_DIR / f"{cc_low}.json"
+        rel_file = f"data/countries/{cc_low}.json"
+        c_regions = regions_by_country[cc]
+
+        is_untouched = (touched_set is not None) and (cc not in touched_set) and shard_path.exists()
+        c_pts: list[dict[str, Any]] = []
+
+        if is_untouched:
+            # Fast path: preserve existing (already enriched!) country shard untouched
+            try:
+                sp = json.loads(shard_path.read_text(encoding="utf-8"))
+                c_pts = sp.get("points", []) if isinstance(sp, dict) else sp
+            except Exception:
+                is_untouched = False
+
+        if is_untouched:
+            pts_by_rid: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            for p in c_pts:
+                pts_by_rid[str(p.get("region_id") or "")].append(p)
+
+            c_bboxes: list[list[float]] = []
+            for r in c_regions:
+                rid = r["id"]
+                is_failed = rid in failed_set
+                r_pts = pts_by_rid.get(rid, [])
+                merged_file = MERGED_DIR / f"{rid}.json"
+                if not r_pts and not merged_file.exists():
+                    if is_failed:
+                        failed_without_data.append({"id": rid, "name": r["name"], "country": cc})
+                    continue
+
+                q_file = QUARANTINE_DIR / f"{rid}.json"
+                q_has_file = q_file.exists()
+                q_count = 0
+                if q_has_file:
+                    try:
+                        q_raw = json.loads(q_file.read_text(encoding="utf-8"))
+                        q_list = q_raw if isinstance(q_raw, list) else q_raw.get("items", [])
+                        q_count = len(q_list)
+                    except Exception:
+                        pass
+
+                farm_cnt = sum(1 for p in r_pts if "farm_shop" in (p.get("categories") or []))
+                prod_cnt = sum(1 for p in r_pts if "producer" in (p.get("categories") or []))
+                v247_cnt = sum(1 for p in r_pts if p.get("is_24_7"))
+                vending_cnt = sum(1 for p in r_pts if p.get("is_vending") or "vending" in (p.get("categories") or []))
+
+                rs_entry: dict[str, Any] = {
+                    "id": rid,
+                    "name": r["name"],
+                    "country": cc,
+                    "bbox": r["bbox"],
+                    "active": len(r_pts),
+                    "farm_shop": farm_cnt,
+                    "producer": prod_cnt,
+                    "vending_247": v247_cnt,
+                    "vending_total": vending_cnt,
+                    "quarantine": q_count,
+                    "quarantine_known": bool(q_has_file and not is_failed),
+                    "excluded": excluded_counts_by_region.get(rid, 0),
+                }
+                if is_failed:
+                    rs_entry["stale"] = True
+                region_summaries.append(rs_entry)
+                if r.get("bbox"):
+                    c_bboxes.append(r["bbox"])
+        else:
+            raw_country_pts: list[dict[str, Any]] = []
+            c_bboxes = []
+            for r in c_regions:
+                rid = r["id"]
+                is_failed = rid in failed_set
+                merged_file = MERGED_DIR / f"{rid}.json"
+                if not merged_file.exists():
+                    if is_failed:
+                        failed_without_data.append({"id": rid, "name": r["name"], "country": cc})
+                    continue
+                raw = json.loads(merged_file.read_text(encoding="utf-8"))
+                pts = raw if isinstance(raw, list) else raw.get("points", [])
+                raw_country_pts.extend(pts)
+
+                q_file = QUARANTINE_DIR / f"{rid}.json"
+                q_has_file = q_file.exists()
+                q_count = 0
+                if q_has_file:
+                    q_raw = json.loads(q_file.read_text(encoding="utf-8"))
+                    q_list = q_raw if isinstance(q_raw, list) else q_raw.get("items", [])
+                    q_count = len(q_list)
+
+                farm_cnt = sum(1 for p in pts if "farm_shop" in (p.get("categories") or []))
+                prod_cnt = sum(1 for p in pts if "producer" in (p.get("categories") or []))
+                v247_cnt = sum(1 for p in pts if p.get("is_24_7"))
+                vending_cnt = sum(1 for p in pts if p.get("is_vending") or "vending" in (p.get("categories") or []))
+
+                rs_entry = {
+                    "id": rid,
+                    "name": r["name"],
+                    "country": cc,
+                    "bbox": r["bbox"],
+                    "active": len(pts),
+                    "farm_shop": farm_cnt,
+                    "producer": prod_cnt,
+                    "vending_247": v247_cnt,
+                    "vending_total": vending_cnt,
+                    "quarantine": q_count,
+                    "quarantine_known": bool(q_has_file and not is_failed),
+                    "excluded": excluded_counts_by_region.get(rid, 0),
+                }
+                if is_failed:
+                    rs_entry["stale"] = True
+                region_summaries.append(rs_entry)
+                if r.get("bbox"):
+                    c_bboxes.append(r["bbox"])
+
+            c_pts = dedupe_points(raw_country_pts)
+            c_pts.sort(key=lambda p: (p.get("country", ""), p.get("region_id", ""), p.get("name", "")))
+
+            if c_pts:
+                should_write = True
+                if shard_path.exists():
+                    try:
+                        prev_sp = json.loads(shard_path.read_text(encoding="utf-8"))
+                        prev_pts = prev_sp.get("points", []) if isinstance(prev_sp, dict) else prev_sp
+                        if json.dumps(prev_pts, ensure_ascii=False, separators=(",", ":")) == json.dumps(c_pts, ensure_ascii=False, separators=(",", ":")):
+                            should_write = False
+                    except Exception:
+                        pass
+                if should_write:
+                    write_json(
+                        shard_path,
+                        {
+                            "updated_at": updated_at,
+                            "country": cc,
+                            "count": len(c_pts),
+                            "points": c_pts,
+                        },
+                        compact=True,
+                    )
+                    written_shards += 1
+
+        if not c_pts:
+            continue
+
+        total_unique_points += len(c_pts)
+        s_vals = [b[0] for b in c_bboxes] + [float(p["lat"]) for p in c_pts]
+        w_vals = [b[1] for b in c_bboxes] + [float(p["lon"]) for p in c_pts]
+        n_vals = [b[2] for b in c_bboxes] + [float(p["lat"]) for p in c_pts]
+        e_vals = [b[3] for b in c_bboxes] + [float(p["lon"]) for p in c_pts]
         c_bbox = [
             round(min(s_vals), 4),
             round(min(w_vals), 4),
@@ -2145,10 +2270,13 @@ def rebuild_global_outputs(
             "bbox": c_bbox,
         })
 
+    if ALL_POINTS_FILE.exists():
+        ALL_POINTS_FILE.unlink(missing_ok=True)
+
     index_payload: dict[str, Any] = {
         "updated_at": updated_at,
         "sharded": True,
-        "total_unique_points": len(unique_all),
+        "total_unique_points": total_unique_points,
         "countries": country_summaries,
         "regions": region_summaries,
     }
@@ -2161,7 +2289,7 @@ def rebuild_global_outputs(
         "# RootFaro Data Report",
         "",
         f"- **Обновлено (UTC):** `{updated_at}`",
-        f"- **Всего уникальных точек в базе:** **{len(unique_all)}**",
+        f"- **Всего уникальных точек в базе:** **{total_unique_points}**",
     ]
     if failed_set:
         lines.append(f"- **⚠️ Не обновились в этом прогоне (оставлены прежние данные, если были):** `{', '.join(sorted(failed_set))}`")
@@ -2200,7 +2328,7 @@ def rebuild_global_outputs(
             lines.append(f"- `{reason}`: {cnt}")
 
     REPORT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return len(unique_all)
+    return total_unique_points, written_shards
 
 
 def _process_region_elements(
@@ -2264,14 +2392,16 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.4")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.5")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
+    parser.add_argument("--no-prefetch", action="store_true", help="Отключить фоновую предзагрузку следующего PBF")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")
     args = parser.parse_args()
 
+    run_started = time.monotonic()
     all_regions = load_regions()
     target_rid = (args.region or "").strip()
     country_filters = {
@@ -2312,7 +2442,7 @@ def main() -> None:
         use_geofabrik = has_osmium_cli()
 
     print(
-        f"Источник OSM: {'Geofabrik (.osm.pbf + osmium)' if use_geofabrik else 'Overpass API'} | "
+        f"Источник OSM: {'Geofabrik (.osm.pbf + streaming osmium)' if use_geofabrik else 'Overpass API'} | "
         f"Регионов к сбору: {len(selected)}",
         flush=True,
     )
@@ -2320,6 +2450,7 @@ def main() -> None:
     quarantine_reasons_by_region: dict[str, Counter] = {}
     excluded_counts_by_region: dict[str, int] = {}
     failed: list[str] = []
+    touched_countries: set[str] = set()
     done = 0
 
     overpass_fallback_regions: list[dict[str, Any]] = []
@@ -2330,6 +2461,7 @@ def main() -> None:
             by_country[r["country"]].append(r)
 
         enabled_count_by_country = Counter(r["country"] for r in all_regions if r["enabled"])
+        geofabrik_tasks: list[tuple[str, str, list[dict[str, Any]]]] = []
 
         for cc, country_regions in by_country.items():
             sub_slugs = {GEOFABRIK_REGION_SLUGS.get(r["id"]) for r in country_regions}
@@ -2342,37 +2474,70 @@ def main() -> None:
                 print(f"  [!] Нет Geofabrik slug для страны {cc} — отправляем в Overpass fallback.", flush=True)
                 overpass_fallback_regions.extend(country_regions)
                 continue
+            geofabrik_tasks.append((cc, slug, country_regions))
 
-            print(
-                f"=== [Geofabrik] Страна {cc} (extract: {slug}, регионов: {len(country_regions)}) ===",
-                flush=True,
-            )
-            try:
-                elements = fetch_geofabrik_elements(slug)
-            except Exception as exc:
-                print(f"  [!] Сбой Geofabrik для {cc} ({slug}): {exc}", flush=True)
-                if args.source == "auto":
-                    print(f"  [fallback] Переключаем регионы {cc} на Overpass...", flush=True)
-                    overpass_fallback_regions.extend(country_regions)
-                else:
-                    failed.extend(r["id"] for r in country_regions)
-                continue
+        enable_prefetch = (not args.no_prefetch) and len(geofabrik_tasks) > 1
+        with tempfile.TemporaryDirectory(prefix="rootfaro_pbf_") as pbf_tmp_str:
+            pbf_tmp = Path(pbf_tmp_str)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as dl_pool:
+                prefetched: dict[int, concurrent.futures.Future[Path]] = {}
 
-            is_full_country = (len(country_regions) >= enabled_count_by_country[cc]) and not target_rid
-            assigned = assign_elements_to_regions(elements, country_regions, allow_edge_fallback=is_full_country)
-            for region in country_regions:
-                reg_els = assigned.get(region["id"], [])
-                _process_region_elements(
-                    region=region,
-                    elements=reg_els,
-                    exclude_ids=exclude_ids,
-                    manual_points=manual_points,
-                    quarantine_reasons_by_region=quarantine_reasons_by_region,
-                    excluded_counts_by_region=excluded_counts_by_region,
-                    dry_run=args.dry_run,
-                    min_ratio_guard=0.5,
-                )
-                done += 1
+                def _start_download(idx: int) -> concurrent.futures.Future[Path]:
+                    _, t_slug, _ = geofabrik_tasks[idx]
+                    dest = pbf_tmp / f"{idx:03d}_{t_slug.replace('/', '_')}.osm.pbf"
+                    return dl_pool.submit(download_geofabrik_pbf, t_slug, dest)
+
+                for idx, (cc, slug, country_regions) in enumerate(geofabrik_tasks):
+                    print(
+                        f"=== [Geofabrik {idx + 1}/{len(geofabrik_tasks)}] Страна {cc} (extract: {slug}, регионов: {len(country_regions)}) ===",
+                        flush=True,
+                    )
+                    dl_fut = prefetched.pop(idx, None) or _start_download(idx)
+                    try:
+                        pbf_path = dl_fut.result()
+                    except Exception as exc:
+                        print(f"  [!] Сбой загрузки Geofabrik для {cc} ({slug}): {exc}", flush=True)
+                        if args.source == "auto":
+                            print(f"  [fallback] Переключаем регионы {cc} на Overpass...", flush=True)
+                            overpass_fallback_regions.extend(country_regions)
+                        else:
+                            failed.extend(r["id"] for r in country_regions)
+                        continue
+
+                    # Overlap network download of next country while osmium processes the current PBF
+                    next_idx = idx + 1
+                    if enable_prefetch and next_idx < len(geofabrik_tasks) and next_idx not in prefetched:
+                        if _has_enough_prefetch_space(pbf_tmp):
+                            prefetched[next_idx] = _start_download(next_idx)
+
+                    try:
+                        elements = extract_elements_from_pbf(pbf_path, slug, unlink_input=True)
+                    except Exception as exc:
+                        pbf_path.unlink(missing_ok=True)
+                        print(f"  [!] Сбой osmium для {cc} ({slug}): {exc}", flush=True)
+                        if args.source == "auto":
+                            print(f"  [fallback] Переключаем регионы {cc} на Overpass...", flush=True)
+                            overpass_fallback_regions.extend(country_regions)
+                        else:
+                            failed.extend(r["id"] for r in country_regions)
+                        continue
+
+                    is_full_country = (len(country_regions) >= enabled_count_by_country[cc]) and not target_rid
+                    assigned = assign_elements_to_regions(elements, country_regions, allow_edge_fallback=is_full_country)
+                    for region in country_regions:
+                        reg_els = assigned.get(region["id"], [])
+                        _process_region_elements(
+                            region=region,
+                            elements=reg_els,
+                            exclude_ids=exclude_ids,
+                            manual_points=manual_points,
+                            quarantine_reasons_by_region=quarantine_reasons_by_region,
+                            excluded_counts_by_region=excluded_counts_by_region,
+                            dry_run=args.dry_run,
+                            min_ratio_guard=0.5,
+                        )
+                        done += 1
+                    touched_countries.add(cc)
     else:
         overpass_fallback_regions = list(selected)
 
@@ -2416,8 +2581,9 @@ def main() -> None:
                 dry_run=args.dry_run,
                 min_ratio_guard=0.5,
             )
+            touched_countries.add(region["country"])
             if queue and queue[0][0]["id"] != rid:
-                time.sleep(2)
+                time.sleep(1)
 
     if failed:
         print(f"::warning::Не собраны регионы (оставлены прежние данные, если были): {', '.join(failed)}", flush=True)
@@ -2425,19 +2591,25 @@ def main() -> None:
         sys.exit("Ни один регион не собран: источник OSM недоступен")
 
     if args.dry_run:
-        print("\nРежим --dry-run завершён успешно (файлы не изменялись).", flush=True)
+        print(f"\nРежим --dry-run завершён успешно за {time.monotonic() - run_started:.1f}с (файлы не изменялись).", flush=True)
         return
 
     enabled_total = sum(1 for r in all_regions if r["enabled"])
     partial = bool(target_rid or country_filters or (args.max_regions and 0 < args.max_regions < enabled_total))
-    total_unique = rebuild_global_outputs(
+    total_unique, written_shards = rebuild_global_outputs(
         all_regions,
         quarantine_reasons_by_region,
         excluded_counts_by_region,
         partial_run=partial,
         failed_regions=set(failed),
+        touched_countries=touched_countries if partial else None,
     )
-    print(f"\nГотово! Всего уникальных точек: {total_unique}. Отчёт сохранён в REPORT.md", flush=True)
+    elapsed = time.monotonic() - run_started
+    print(
+        f"\nГотово за {elapsed:.1f}с! Всего уникальных точек: {total_unique} "
+        f"(обновлено шардов стран: {written_shards}). Отчёт сохранён в REPORT.md",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

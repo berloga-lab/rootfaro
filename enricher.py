@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.15 — Full Europe)
+RootFaro Bot-Enricher (v1.16 — Full Europe, Fast & High-Throughput)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -16,7 +16,8 @@ RootFaro Bot-Enricher (v1.15 — Full Europe)
   including "by appointment" (Etter avtale / efter aftale / nach Vereinbarung), pick-your-own (SJÄLVPLOCK),
   seasonal closures, and protection against online-shop "24/7" & mall management office hours
 - Crawls up to 2 best same-domain subpages (hours/shop + contact/address) when data is missing
-- CLI options: --limit, --workers, --timeout, --country, --region, --force, --dry-run
+- High-throughput networking: shared SSLContext, gzip/deflate compression, smart subpage budget, 90d TTL for complete cards, dirty-only shard writes, and --max-minutes graceful deadline
+- CLI options: --limit, --workers, --timeout, --max-minutes, --country, --region, --force, --dry-run
 """
 
 from __future__ import annotations
@@ -30,7 +31,9 @@ import json
 import re
 import socket
 import ssl
+import threading
 import time
+import zlib
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -48,11 +51,14 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.15 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.16 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 MAX_SUBPAGES = 2
-DEFAULT_TIMEOUT_SEC = 15
+DEFAULT_TIMEOUT_SEC = 8
+SUBPAGE_TIMEOUT_SEC = 5
+SLOW_HOST_THRESHOLD_SEC = 5.0
+COMPLETE_OK_TTL_HOURS = 90 * 24  # 90 days for already-complete healthy cards
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
 EXTRACT_VERSION = 7  # Re-enriches older ok entries with v1.15 EU rules (gambling/wix/non-direct/EU-addr/phone/hours)
@@ -570,7 +576,11 @@ def _is_legacy_social_redirect(entry: dict[str, Any]) -> bool:
     )
 
 
-def is_cache_fresh(entry: dict[str, Any], now: datetime | None = None) -> bool:
+def is_cache_fresh(
+    entry: dict[str, Any],
+    now: datetime | None = None,
+    is_complete: bool = False,
+) -> bool:
     checked_at = entry.get("checked_at")
     if not checked_at:
         return False
@@ -579,7 +589,7 @@ def is_cache_fresh(entry: dict[str, Any], now: datetime | None = None) -> bool:
     status = str(entry.get("status") or "error")
     if status == "ok" and int(entry.get("extract_version") or 1) < EXTRACT_VERSION:
         return False
-    ttl_hours = CACHE_TTL_HOURS.get(status, 12)
+    ttl_hours = COMPLETE_OK_TTL_HOURS if (status == "ok" and is_complete) else CACHE_TTL_HOURS.get(status, 12)
     if status in ("dead", "ssl_error"):
         fc = _entry_fail_count(entry)
         if fc < HIDE_LINK_FAIL_THRESHOLD:
@@ -636,7 +646,7 @@ def is_public_ip(ip_str: str) -> bool:
     return True
 
 
-@functools.lru_cache(maxsize=512)
+@functools.lru_cache(maxsize=2048)
 def _resolve_host_ips(host: str, port: int) -> tuple[str, ...]:
     infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
     return tuple(dict.fromkeys(sockaddr[0] for _, _, _, _, sockaddr in infos))
@@ -1996,12 +2006,63 @@ def _looks_like_html_bytes(raw_bytes: bytes) -> bool:
     return any(marker in head for marker in (b"<!doctype", b"<html", b"<head", b"<body", b"<meta"))
 
 
+_SHARED_SSL_CTX: ssl.SSLContext | None = None
+_SSL_CTX_LOCK = threading.Lock()
+_THREAD_LOCAL = threading.local()
+
+
+def _get_shared_ssl_context() -> ssl.SSLContext:
+    global _SHARED_SSL_CTX
+    if _SHARED_SSL_CTX is None:
+        with _SSL_CTX_LOCK:
+            if _SHARED_SSL_CTX is None:
+                _SHARED_SSL_CTX = ssl.create_default_context()
+    return _SHARED_SSL_CTX
+
+
+def _get_thread_opener() -> urllib.request.OpenerDirector:
+    opener = getattr(_THREAD_LOCAL, "opener", None)
+    if opener is None:
+        opener = urllib.request.build_opener(
+            urllib.request.HTTPSHandler(context=_get_shared_ssl_context()),
+            SafeRedirectHandler(),
+        )
+        _THREAD_LOCAL.opener = opener
+    return opener
+
+
+def _read_response_bytes(resp: Any, max_bytes: int = MAX_HTML_BYTES) -> tuple[bytes, bool]:
+    """Read HTTP body with gzip/deflate decompression and strict memory cap against zip bombs."""
+    enc = (resp.headers.get("Content-Encoding") or "").lower().strip()
+    raw = resp.read(max_bytes + 1)
+    truncated = len(raw) > max_bytes
+    if truncated:
+        raw = raw[:max_bytes]
+    if enc == "gzip":
+        try:
+            decomp = zlib.decompressobj(16 + zlib.MAX_WBITS)
+            out = decomp.decompress(raw, max_bytes)
+            return out, truncated or bool(decomp.unconsumed_tail)
+        except Exception:
+            return raw, truncated
+    if enc == "deflate":
+        for wbits in (zlib.MAX_WBITS, -zlib.MAX_WBITS):
+            try:
+                decomp = zlib.decompressobj(wbits)
+                out = decomp.decompress(raw, max_bytes)
+                return out, truncated or bool(decomp.unconsumed_tail)
+            except Exception:
+                continue
+    return raw, truncated
+
+
 def _make_headers(country: str = "") -> dict[str, str]:
     accept_lang = COUNTRY_ACCEPT_LANG.get((country or "").upper(), "de,nl,en;q=0.8")
     return {
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
         "Accept-Language": accept_lang,
+        "Accept-Encoding": "gzip, deflate",
     }
 
 
@@ -2030,31 +2091,19 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
             "extracted": {},
         }
     except socket.gaierror as exc:
-        confirmed_nx = False
-        try:
-            _resolve_host_ips.cache_clear()
-            time.sleep(1.5)
-            validate_public_url(url, resolve_dns=True)
-        except socket.gaierror:
-            confirmed_nx = True
-        except Exception:
-            pass
+        # Fast fail without sleeping or flushing shared DNS cache; HIDE_LINK_FAIL_THRESHOLD handles retries safely
         return {
             "status": "dead",
             "error": str(exc),
-            "confirmed_fail": confirmed_nx,
+            "confirmed_fail": False,
             "checked_at": utc_now_iso(),
             "extracted": {},
         }
 
-    ctx = ssl.create_default_context()
-    opener = urllib.request.build_opener(
-        urllib.request.HTTPSHandler(context=ctx),
-        SafeRedirectHandler(),
-    )
-
+    opener = _get_thread_opener()
     headers = _make_headers(country)
     req = urllib.request.Request(url, headers=headers, method="GET")
+    t_start = time.monotonic()
     try:
         with opener.open(req, timeout=timeout_sec) as resp:
             ctype = (resp.headers.get("Content-Type") or "").lower()
@@ -2066,7 +2115,7 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                     "extract_version": EXTRACT_VERSION,
                     "extracted": {},
                 }
-            raw_bytes = resp.read(MAX_HTML_BYTES)
+            raw_bytes, truncated = _read_response_bytes(resp, MAX_HTML_BYTES)
             if not ctype and not _looks_like_html_bytes(raw_bytes):
                 return {
                     "status": "ok",
@@ -2076,7 +2125,6 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                     "extracted": {},
                 }
 
-            truncated = len(raw_bytes) == MAX_HTML_BYTES
             charset = resp.headers.get_content_charset() or "utf-8"
             try:
                 raw_html = raw_bytes.decode(charset, errors="replace")
@@ -2127,21 +2175,28 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
             extracted = extract_from_text(text, raw_html, country=country)
             combined_text = text
             combined_html = raw_html
+            main_elapsed = time.monotonic() - t_start
 
-            # Follow up to MAX_SUBPAGES same-domain shop/hours/contact subpages if hours, phone, or address are missing
+            # Smart subpage budget: skip subpages on slow hosts; use 2nd subpage only if hours or address are still missing
             subpages_used: list[str] = []
-            if not extracted.get("opening_hours") or not extracted.get("phone") or not extracted.get("address"):
+            need_subpage = not extracted.get("opening_hours") or not extracted.get("address") or not extracted.get("phone")
+            if need_subpage and main_elapsed <= SLOW_HOST_THRESHOLD_SEC:
                 sub_urls = find_contact_subpage_urls(final_url, raw_html, max_urls=MAX_SUBPAGES)
-                for sub_url in sub_urls:
-                    if extracted.get("opening_hours") and extracted.get("phone") and extracted.get("address"):
+                sub_timeout = min(timeout_sec, SUBPAGE_TIMEOUT_SEC)
+                url_budget_sec = max(timeout_sec * 1.8, 12.0)
+                for idx, sub_url in enumerate(sub_urls):
+                    if extracted.get("opening_hours") and extracted.get("address"):
+                        if idx >= 1 or extracted.get("phone"):
+                            break
+                    if (time.monotonic() - t_start) >= url_budget_sec:
                         break
                     try:
                         validate_public_url(sub_url, resolve_dns=True)
                         sub_req = urllib.request.Request(sub_url, headers=headers, method="GET")
-                        with opener.open(sub_req, timeout=min(timeout_sec, 10)) as sresp:
+                        with opener.open(sub_req, timeout=sub_timeout) as sresp:
                             sctype = (sresp.headers.get("Content-Type") or "").lower()
                             if not sctype or "text/html" in sctype or "application/xhtml" in sctype:
-                                sbytes = sresp.read(MAX_HTML_BYTES)
+                                sbytes, _ = _read_response_bytes(sresp, MAX_HTML_BYTES)
                                 if sctype or _looks_like_html_bytes(sbytes):
                                     scharset = sresp.headers.get_content_charset() or "utf-8"
                                     try:
@@ -2631,28 +2686,67 @@ def save_json(path: Path, data: Any, compact: bool = False) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+def _point_missing_priority(p: dict[str, Any]) -> tuple[int, bool]:
+    """Compute enrichment urgency score and whether the point is already complete."""
+    hours_obj = p.get("hours") or {}
+    addr_obj = p.get("address") or {}
+    contacts_obj = p.get("contacts") or {}
+    has_products = bool(p.get("products_l2"))
+    has_hours = bool(
+        hours_obj.get("raw")
+        or hours_obj.get("shop")
+        or hours_obj.get("self_service")
+        or hours_obj.get("from_site")
+    )
+    has_address = bool(addr_obj.get("formatted")) and not _is_bare_postcode_or_city(addr_obj)
+    has_payments = bool(p.get("payments"))
+    has_phone = bool(contacts_obj.get("phone"))
+
+    prio = 0
+    if not has_products:
+        prio += 12
+    if not has_hours:
+        prio += 10
+    if not has_address:
+        prio += 10
+    if not has_phone:
+        prio += 6
+    if not has_payments:
+        prio += 4
+    is_complete = has_products and has_hours and has_address and has_phone and has_payments
+    return prio, is_complete
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.15")
-    parser.add_argument("--limit", type=int, default=120, help="Максимум новых сайтов за один запуск")
-    parser.add_argument("--workers", type=int, default=12, help="Количество потоков")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.16")
+    parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
+    parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
+    parser.add_argument("--max-minutes", type=float, default=0.0, help="Мягкий лимит времени работы в минутах (0 = без лимита)")
     parser.add_argument("--country", default="", help="Фильтр по ISO-коду страны (например, DE)")
     parser.add_argument("--region", default="", help="Фильтр по region_id")
     parser.add_argument("--force", action="store_true", help="Игнорировать TTL кэша для выбранных сайтов")
     parser.add_argument("--dry-run", action="store_true", help="Проверить сайты без записи файлов на диск")
     args = parser.parse_args()
 
+    run_started = time.monotonic()
     points: list[dict[str, Any]] = []
+    orig_country_snapshots: dict[str, str] = {}
+    country_updated_at: dict[str, str] = {}
     updated_at_val = utc_now_iso()
     shard_files = sorted(COUNTRIES_DIR.glob("*.json")) if COUNTRIES_DIR.exists() else []
     if shard_files:
         for sf in shard_files:
             try:
-                sp = json.loads(sf.read_text(encoding="utf-8"))
+                raw_txt = sf.read_text(encoding="utf-8")
+                sp = json.loads(raw_txt)
                 pts = sp.get("points", []) if isinstance(sp, dict) else sp
-                points.extend(pts)
+                cc_key = str((sp.get("country") if isinstance(sp, dict) else "") or sf.stem).upper()
+                orig_country_snapshots[cc_key] = json.dumps(pts, ensure_ascii=False, separators=(",", ":"))
                 if isinstance(sp, dict) and sp.get("updated_at"):
+                    country_updated_at[cc_key] = sp["updated_at"]
                     updated_at_val = sp["updated_at"]
+                points.extend(pts)
             except Exception as exc:
                 print(f"  [!] Не удалось прочитать шард {sf.name}: {exc}", flush=True)
     elif ALL_POINTS_FILE.exists():
@@ -2665,6 +2759,7 @@ def main() -> None:
         return
 
     cache = load_cache()
+    ref_now = utc_now()
 
     filter_countries = {
         c.strip().upper()
@@ -2673,8 +2768,7 @@ def main() -> None:
     }
     filter_region = args.region.strip()
     active_urls: set[str] = set()
-    url_priority: dict[str, int] = {}
-    url_country: dict[str, str] = {}
+    url_candidates: dict[str, dict[str, Any]] = {}
 
     for p in points:
         normalize_point_hygiene(p)
@@ -2687,26 +2781,52 @@ def main() -> None:
             continue
         if filter_region and str(p.get("region_id") or "") != filter_region:
             continue
-        if not args.force and url in cache and is_cache_fresh(cache[url]):
+
+        miss_prio, pt_complete = _point_missing_priority(p)
+        if str(p.get("source") or "").startswith("manual"):
+            miss_prio += 20
+        info = url_candidates.get(url)
+        if info is None:
+            url_candidates[url] = {
+                "prio": miss_prio,
+                "complete": pt_complete,
+                "country": str(p.get("country") or "").upper(),
+            }
+        else:
+            if miss_prio > info["prio"]:
+                info["prio"] = miss_prio
+            if not pt_complete:
+                info["complete"] = False
+            if not info["country"] and p.get("country"):
+                info["country"] = str(p.get("country") or "").upper()
+
+    url_priority: dict[str, int] = {}
+    url_country: dict[str, str] = {}
+    skipped_complete_fresh = 0
+
+    for url, info in url_candidates.items():
+        in_cache = url in cache
+        if not args.force and in_cache and is_cache_fresh(cache[url], now=ref_now, is_complete=info["complete"]):
+            if info["complete"] and cache[url].get("status") == "ok":
+                skipped_complete_fresh += 1
             continue
 
-        prio = 0
-        if str(p.get("source") or "").startswith("manual"):
-            prio += 20
-        if not p.get("products_l2"):
-            prio += 10
-        if not (p.get("hours") or {}).get("raw"):
-            prio += 6
-        if not p.get("payments"):
-            prio += 5
-        prev_dead = int((cache.get(url) or {}).get("dead_count") or 0)
-        if prev_dead >= DEAD_BACKOFF_THRESHOLD:
-            prio -= 10
+        prio = int(info["prio"])
+        if not in_cache:
+            # Never-checked sites go first to clear empty cards and catch dead/hijacked/non-direct domains fast
+            prio += 25
+        else:
+            prev_entry = cache[url] or {}
+            prev_st = prev_entry.get("status")
+            prev_dead = int(prev_entry.get("dead_count") or 0)
+            if prev_st in ("dead", "ssl_error") and _entry_fail_count(prev_entry) < HIDE_LINK_FAIL_THRESHOLD:
+                prio += 15  # Quickly confirm 1st-time failures so broken links are hidden
+            elif prev_dead >= DEAD_BACKOFF_THRESHOLD:
+                prio -= 15
 
-        if url not in url_priority or prio > url_priority[url]:
-            url_priority[url] = prio
-        if url not in url_country and p.get("country"):
-            url_country[url] = str(p.get("country") or "").upper()
+        url_priority[url] = prio
+        if info["country"]:
+            url_country[url] = info["country"]
 
     total_queue = len(url_priority)
     to_fetch = [
@@ -2715,8 +2835,8 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.15: в очереди {total_queue}, берём {len(to_fetch)}, "
-        f"останется {remaining_queue} (всего в кэше: {len(cache)}) ===",
+        f"=== RootFaro Bot-Enricher v1.16: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
     if args.dry_run:
@@ -2732,87 +2852,117 @@ def main() -> None:
     ssl_now = 0
     blocked_now = 0
     error_now = 0
+    stopped_by_deadline = False
 
     if to_fetch:
+        fetch_started = time.monotonic()
+        deadline = (run_started + args.max_minutes * 60.0) if args.max_minutes and args.max_minutes > 0 else None
+        # Warm shared SSLContext once on main thread before spawning workers
+        _get_shared_ssl_context()
+
+        url_iter = iter(to_fetch)
+        max_in_flight = max(args.workers * 2, args.workers)
+        in_flight: dict[concurrent.futures.Future[dict[str, Any]], str] = {}
+
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            future_map = {
-                pool.submit(fetch_and_analyze, url, args.timeout, url_country.get(url, "")): url
-                for url in to_fetch
-            }
-            for fut in concurrent.futures.as_completed(future_map):
-                url = future_map[fut]
-                try:
-                    res = fut.result()
-                except Exception as exc:
-                    res = {
-                        "status": "error",
-                        "error": str(exc),
-                        "checked_at": utc_now_iso(),
-                        "extracted": {},
-                    }
+            def _fill_pool() -> None:
+                nonlocal stopped_by_deadline
+                while len(in_flight) < max_in_flight:
+                    if deadline is not None and time.monotonic() >= deadline:
+                        stopped_by_deadline = True
+                        break
+                    try:
+                        nxt_url = next(url_iter)
+                    except StopIteration:
+                        break
+                    fut = pool.submit(fetch_and_analyze, nxt_url, args.timeout, url_country.get(nxt_url, ""))
+                    in_flight[fut] = nxt_url
 
-                prev_entry = cache.get(url) or {}
-                prev_ext = prev_entry.get("extracted") or {}
-                prev_fails = _entry_fail_count(prev_entry)
-                st = res.get("status")
+            _fill_pool()
+            while in_flight:
+                done_futs, _ = concurrent.futures.wait(
+                    in_flight.keys(),
+                    return_when=concurrent.futures.FIRST_COMPLETED,
+                )
+                for fut in done_futs:
+                    url = in_flight.pop(fut)
+                    try:
+                        res = fut.result()
+                    except Exception as exc:
+                        res = {
+                            "status": "error",
+                            "error": str(exc),
+                            "checked_at": utc_now_iso(),
+                            "extracted": {},
+                        }
 
-                if st == "ok":
-                    res["fail_count"] = 0
-                    res["dead_count"] = 0
-                    ok_now += 1
-                elif st == "social_redirect":
-                    res["fail_count"] = 0
-                    res["dead_count"] = 0
-                    if not res.get("extracted") and prev_ext:
-                        res["extracted"] = prev_ext
-                    social_now += 1
-                elif st == "directory":
-                    res["fail_count"] = 0
-                    directory_now += 1
-                elif st == "non_direct":
-                    res["fail_count"] = 0
-                    non_direct_now += 1
-                elif st == "dead":
-                    step = HIDE_LINK_FAIL_THRESHOLD if res.get("confirmed_fail") else 1
-                    new_fails = max(prev_fails + 1, step)
-                    res["fail_count"] = new_fails
-                    res["dead_count"] = int(prev_entry.get("dead_count") or 0) + 1
-                    if new_fails < HIDE_LINK_FAIL_THRESHOLD and prev_ext:
-                        res["extracted"] = prev_ext
-                    dead_now += 1
-                elif st == "ssl_error":
-                    step = HIDE_LINK_FAIL_THRESHOLD if res.get("confirmed_fail") else 1
-                    new_fails = max(prev_fails + 1, step)
-                    res["fail_count"] = new_fails
-                    res["dead_count"] = int(prev_entry.get("dead_count") or 0)
-                    if new_fails < HIDE_LINK_FAIL_THRESHOLD and prev_ext:
-                        res["extracted"] = prev_ext
-                    ssl_now += 1
-                elif st == "parked":
-                    res["fail_count"] = prev_fails + 1
-                    parked_now += 1
-                elif st == "blocked_ssrf":
-                    res["fail_count"] = prev_fails + 1
-                    blocked_now += 1
-                else:
-                    res["fail_count"] = prev_fails
-                    res["dead_count"] = int(prev_entry.get("dead_count") or 0)
-                    if not res.get("extracted") and prev_ext:
-                        res["extracted"] = prev_ext
-                    error_now += 1
+                    prev_entry = cache.get(url) or {}
+                    prev_ext = prev_entry.get("extracted") or {}
+                    prev_fails = _entry_fail_count(prev_entry)
+                    st = res.get("status")
 
-                cache[url] = res
-                checked_now += 1
+                    if st == "ok":
+                        res["fail_count"] = 0
+                        res["dead_count"] = 0
+                        ok_now += 1
+                    elif st == "social_redirect":
+                        res["fail_count"] = 0
+                        res["dead_count"] = 0
+                        if not res.get("extracted") and prev_ext:
+                            res["extracted"] = prev_ext
+                        social_now += 1
+                    elif st == "directory":
+                        res["fail_count"] = 0
+                        directory_now += 1
+                    elif st == "non_direct":
+                        res["fail_count"] = 0
+                        non_direct_now += 1
+                    elif st == "dead":
+                        step = HIDE_LINK_FAIL_THRESHOLD if res.get("confirmed_fail") else 1
+                        new_fails = max(prev_fails + 1, step)
+                        res["fail_count"] = new_fails
+                        res["dead_count"] = int(prev_entry.get("dead_count") or 0) + 1
+                        if new_fails < HIDE_LINK_FAIL_THRESHOLD and prev_ext:
+                            res["extracted"] = prev_ext
+                        dead_now += 1
+                    elif st == "ssl_error":
+                        step = HIDE_LINK_FAIL_THRESHOLD if res.get("confirmed_fail") else 1
+                        new_fails = max(prev_fails + 1, step)
+                        res["fail_count"] = new_fails
+                        res["dead_count"] = int(prev_entry.get("dead_count") or 0) + 1
+                        if new_fails < HIDE_LINK_FAIL_THRESHOLD and prev_ext:
+                            res["extracted"] = prev_ext
+                        ssl_now += 1
+                    elif st == "parked":
+                        res["fail_count"] = prev_fails + 1
+                        parked_now += 1
+                    elif st == "blocked_ssrf":
+                        res["fail_count"] = prev_fails + 1
+                        blocked_now += 1
+                    else:
+                        res["fail_count"] = prev_fails
+                        res["dead_count"] = int(prev_entry.get("dead_count") or 0)
+                        if not res.get("extracted") and prev_ext:
+                            res["extracted"] = prev_ext
+                        error_now += 1
 
+                    cache[url] = res
+                    checked_now += 1
+                _fill_pool()
+
+        remaining_queue = max(0, total_queue - checked_now)
+        fetch_elapsed = max(0.01, time.monotonic() - fetch_started)
+        rate = checked_now / fetch_elapsed
         pruned = prune_cache(cache, active_urls)
         if not args.dry_run:
             save_json(CACHE_FILE, cache, compact=True)
         print(
-            f"  Проверено сейчас: {checked_now} (живых: {ok_now}, соцсети: {social_now}, каталоги: {directory_now}, "
+            f"  Проверено сейчас: {checked_now} за {fetch_elapsed:.1f}с ({rate:.1f} сайтов/с"
+            + (", стоп по --max-minutes" if stopped_by_deadline else "")
+            + f") — живых: {ok_now}, соцсети: {social_now}, каталоги: {directory_now}, "
             f"не прямые: {non_direct_now}, парковка/казино: {parked_now}, не работают: {dead_now}, "
             f"битый SSL: {ssl_now}, заблокировано SSRF: {blocked_now}, временные ошибки: {error_now}"
-            + (f", очищено старых из кэша: {pruned}" if pruned else "")
-            + ")",
+            + (f", очищено старых из кэша: {pruned}" if pruned else ""),
             flush=True,
         )
 
@@ -2935,25 +3085,30 @@ def main() -> None:
         )
         return
 
-    # Save enriched points directly to per-country shards (data/countries/<cc>.json)
+    # Save only changed per-country shards (data/countries/<cc>.json) to keep I/O and git diffs minimal
     by_country: dict[str, list[dict[str, Any]]] = {}
     for p in kept_points:
         cc = str(p.get("country") or "").upper()
         if cc:
             by_country.setdefault(cc, []).append(p)
+    written_shards = 0
     if by_country:
         COUNTRIES_DIR.mkdir(parents=True, exist_ok=True)
         for cc, c_pts in by_country.items():
+            new_snap = json.dumps(c_pts, ensure_ascii=False, separators=(",", ":"))
+            if orig_country_snapshots.get(cc) == new_snap:
+                continue
             save_json(
                 COUNTRIES_DIR / f"{cc.lower()}.json",
                 {
-                    "updated_at": updated_at_val or utc_now_iso(),
+                    "updated_at": country_updated_at.get(cc) or updated_at_val or utc_now_iso(),
                     "country": cc,
                     "count": len(c_pts),
                     "points": c_pts,
                 },
                 compact=True,
             )
+            written_shards += 1
 
     report_data = {
         "updated_at": utc_now_iso(),
@@ -3004,13 +3159,14 @@ def main() -> None:
     ]
     REPORT_FILE.write_text(rep.rstrip() + "\n" + "\n".join(extra) + "\n", encoding="utf-8")
 
+    total_elapsed = time.monotonic() - run_started
     print(
-        f"Готово! Обогащено карточек: {enriched_points_count} (+{newly_added_products} тегов продуктов). "
+        f"Готово за {total_elapsed:.1f}с! Обогащено карточек: {enriched_points_count} (+{newly_added_products} тегов продуктов). "
+        f"Обновлено шардов стран: {written_shards}/{len(by_country)}. "
         f"Отсеяно не прямых: {len(excluded_non_direct_points)}. "
         f"Скрыто ссылок: мёртвых/парковка/казино={len(dead_site_points)}, каталоги={len(directory_site_points)}, SSL/SSRF={len(ssl_site_points)}.",
         flush=True,
     )
-
 
 if __name__ == "__main__":
     main()
