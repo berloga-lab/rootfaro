@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T02:01:15Z",
+  "updated_at": "2026-12-27T05:05:51Z",
   "sharded": true,
   "total_unique_points": 35856,
   "countries": [
@@ -1720,8 +1720,9 @@
       "vending_247": 1,
       "vending_total": 0,
       "quarantine": 11,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "cy-all",
@@ -1763,6 +1764,7 @@
     }
   ],
   "failed_regions": [
+    "is-all",
     "ua-all"
   ]
 }
