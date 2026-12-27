@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v3.6 — Full Europe + UA/Crimea Geo-Exclusion & Boundary-Safe Product Rules)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.7 — Pan-European Dictionaries, Address/Social Hygiene & Agrochem/B2B/Hospitality Parity)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -60,7 +60,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.6 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.7 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 35
 HTTP_TIMEOUT = 45
 REGION_DEADLINE_SEC = 90
@@ -100,6 +100,27 @@ STRIP_WEBSITE_DOMAINS = (
     "parkingcrew.net",
 )
 
+# Social networks & messaging channels: kept clickable if present, but not treated as verified standalone websites
+SOCIAL_OR_MESSENGER_DOMAINS = (
+    "t.me", "telegram.me", "telegram.dog",
+    "facebook.com", "fb.me", "m.facebook.com",
+    "instagram.com", "tiktok.com", "youtube.com", "youtu.be",
+    "twitter.com", "x.com", "vk.com", "ok.ru",
+    "whatsapp.com", "wa.me", "viber.com", "linktr.ee",
+)
+
+
+def is_social_or_messenger_url(url: str | None) -> bool:
+    if not url:
+        return False
+    try:
+        host = (urllib.parse.urlparse(url).hostname or "").lower().rstrip(".")
+    except Exception:
+        return False
+    if not host:
+        return False
+    return any(host == dom or host.endswith("." + dom) for dom in SOCIAL_OR_MESSENGER_DOMAINS)
+
 # Substring stopwords (retail chains, non-food agricultural supply stores, fuel, fastfood)
 CHAIN_STOPWORDS = [
     "rewe", "edeka", "aldi", "lidl", "netto", "penny", "kaufland", "marktkauf",
@@ -130,6 +151,21 @@ CHAIN_STOPWORDS = [
     # Non-food supply / equipment stores (e.g. beekeeping equipment, animal feed, garden centers)
     "imkereibedarf", "bienenbedarf", "imkerbedarf", "landhandel", "futterhandel",
     "gartencenter", "tierbedarf", "reitsport", "baumarkt", "raiffeisen-markt", "raiffeisenmarkt",
+    # Pan-European agrochemistry, fertilizers, plant protection, farm machinery & B2B/industrial suppliers
+    "нафтохім", "нефтехим", "агрохім", "агрохим", "мінеральні добрива", "минеральные удобрения",
+    "засоби захисту рослин", "средства защиты растений", "сільгосптехніка", "сельхозтехника",
+    "комбікорм", "комбикорм", "зоомагазин", "ветпрепарат", "садовий центр", "садовый центр",
+    "оптовий склад", "оптовый склад", "пивоварний завод", "пивоваренный завод", "пивзавод", "спиртзавод",
+    "îngrășăminte", "ingrasaminte", "fitosanitar", "utilaje agricole", "depozit en-gros", "fabrică de bere",
+    "nawozy mineralne", "środki ochrony roślin", "maszyny rolnicze", "hurtownia",
+    "hnojiva", "ochrana rostlin", "zemědělská technika", "velkoobchod", "hnojivá", "veľkoobchod",
+    "műtrágya", "növényvédő", "mezőgazdasági gép", "nagykereskedelem",
+    "poljoprivredna apoteka", "umjetna gnojiva", "zaštita bilja", "veleprodaja", "kmetijska zadruga",
+    "pflanzenschutz", "düngemittel", "landmaschinen", "agrartechnik", "großbrauerei",
+    "landbouwmechanisatie", "gewasbescherming", "produits phytosanitaires", "matériel agricole",
+    "concimi", "fitofarmaci", "macchine agricole", "fitosanitarios", "fertilizantes", "maquinaria agrícola",
+    "växtskydd", "gödsel", "gødning", "lannoitteet", "väetised", "mēslojums", "trąšos", "λιπάσματα", "φυτοφάρμακα",
+    "dedeman", "leroy merlin", "obi markt", "hornbach", "bauhaus", "epicentr", "епіцентр",
 ]
 
 # Short stopwords requiring strict word boundaries (e.g. "spar" must NOT match "spargel")
@@ -260,25 +296,29 @@ EXPLICIT_247_RE = re.compile(
 TEXT_247_RE = re.compile(r"24\s*/\s*7|rund um die uhr|24\s*stunden|24\s*uur|døgnet\s+rundt|dygnet\s+runt", re.I)
 
 PICK_YOUR_OWN_RE = re.compile(
-    r"(?<![a-zäöüßåæøéèêëàâîïôùûçœа-яё])("
+    r"(?<![^\W\d_])("
     r"pluktuin|zelfpluk|zelf\s+plukken|"
     r"selbstpflück\w*|selbstpflueck\w*|selbst\s+pflücken|"
     r"pick[\s\-]+your[\s\-]+own|"
     r"libre[\s\-]+cueillette|auto-?cueillette|cueillette\s+à\s+la\s+ferme|"
     r"autoraccolta|raccolta\s+diretta|samozbiór|samosběr|samozber|"
-    r"självplock(?:ning)?|selvpluk(?:k)?|itsepoiminta|szedd\s+magad|самосбор|самозбір"
-    r")(?![a-zäöüßåæøéèêëàâîïôùûçœа-яё])",
+    r"självplock(?:ning)?|selvpluk(?:k)?|itsepoiminta|szedd\s+magad|"
+    r"culege\s+singur|autocules|samoberba|samoobiranje|isekorjamine|pašlasīšana|savitarna\s+uog|"
+    r"самосбор|самозбір|самостоятелен\s+добив"
+    r")(?![^\W\d_])",
     re.I,
 )
 
 # Multi-lingual organic cues in OSM name/description/label
 OSM_ORGANIC_RE = re.compile(
-    r"(?<![a-zäöüßåæø])("
+    r"(?<![^\W\d_])("
     r"bioland|demeter|naturland|biohof|bio-hof|bio-zertifiziert|biologisch\w*|"
     r"biologico|biologica|agricoltura\s+biologica|agriculture\s+biologique|"
-    r"ekologiczny|ekologiczne|ekologické|biofarma|"
-    r"økologi\w*|ekologisk\w*|ekologi|krav-?märkt|luomu(?:tila|tuote)?|luonnonmukainen"
-    r")(?![a-zäöüßåæø])",
+    r"ekologiczny|ekologiczne|ekologické|biofarma|ecologic[ăa]?|agricultur[ăa]\s+ecologic[ăa]|"
+    r"økologi\w*|ekologisk\w*|ekologi|krav-?märkt|luomu(?:tila|tuote)?|luonnonmukainen|"
+    r"mahe(?:talu|toode)?|bioloģisk\w*|ekologišk\w*|органічн\w*|органическ\w*|биопроизводств\w*|"
+    r"ekološk\w*|ökológiai|βιολογικ\w*"
+    r")(?![^\W\d_])",
     re.I,
 )
 
@@ -289,7 +329,11 @@ BY_APPOINTMENT_OSM_RE = re.compile(
     r"etter\s+avtale|efter\s+aftale|efter\s+överenskommelse|enligt\s+överenskommelse|"
     r"sopimuksen\s+mukaan|nach\s+(?:telefonischer\s+)?(?:vereinbarung|absprache)|"
     r"op\s+afspraak|sur\s+rendez[\-\s]?vous|su\s+appuntamento|"
-    r"po\s+dogovoru|uz\s+najavu|előzetes\s+bejelentkezéssel"
+    r"po\s+dogovoru|uz\s+najavu|előzetes\s+bejelentkezéssel|"
+    r"cu\s+programare|doar\s+cu\s+programare|po\s+wcześniejszym\s+umówieniu|"
+    r"po\s+předchozí\s+domluvě|po\s+dohode|con\s+cita\s+previa|por\s+marcação|"
+    r"за\s+попередньою\s+домовленістю|за\s+записом|по\s+предварительной\s+записи|по\s+договоренности|"
+    r"с\s+предварителна\s+уговорка|kokkuleppel|pēc\s+pieraksta|pagal\s+susitarimą|κατόπιν\s+ραντεβού"
     r")\.?\s*$",
     re.I,
 )
@@ -305,7 +349,10 @@ NON_DIRECT_OSM_RE = re.compile(
     r"nessuna\s+vendita\s+(?:diretta|al\s+dettaglio)|"
     r"ei\s+(?:vähittäismyyntiä|vähittäiskauppaa|suoramyyntiä)|"
     r"ingen\s+(?:gårdbutik|gårdsbutik|detailsalg)|"
-    r"kun\s+(?:engros|webshop)|endast\s+(?:grossist|webbshop)"
+    r"kun\s+(?:engros|webshop)|endast\s+(?:grossist|webbshop)|"
+    r"тільки\s+опт|лише\s+опт|только\s+опт|лише\s+онлайн|только\s+онлайн|без\s+роздрібн\w*|"
+    r"doar\s+en-?gros|numai\s+online|tylko\s+hurt|pouze\s+velkoobchod|len\s+veľkoobchod|"
+    r"csak\s+nagyker|samo\s+veleprodaja|само\s+на\s+едро|μόνο\s+χονδρική"
     r")",
     re.I,
 )
@@ -1096,13 +1143,16 @@ def normalize_osm_hours(raw_oh: str) -> str:
 
 
 FORMER_OR_CLOSED_RE = re.compile(
-    r"(?<![a-zäöüß])("
+    r"(?<![^\W\d_])("
     r"ehem\.?|ehemalig\w*|vormals|stillgelegt|abgerissen|"
     r"dauerhaft\s+geschlossen|geschlossen\s+seit|"
     r"former|permanently\s+closed|closed\s+permanently|"
     r"voormalig\w*|gewezen|definitief\s+gesloten|gesloten\s+sinds|"
-    r"ancien(?:ne)?\s+(?:ferme|brasserie|moulin)|ferm[eé]\s+d[eé]finitivement"
-    r")(?![a-zäöüß])",
+    r"ancien(?:ne)?\s+(?:ferme|brasserie|moulin)|ferm[eé]\s+d[eé]finitivement|"
+    r"зачинено\s+назавжди|закрито\s+назавжди|закрыто\s+навсегда|не\s+працює|не\s+работает|"
+    r"închis\s+definitiv|inchis\s+definitiv|zamknięte\s+na\s+stałe|trvale\s+uzavřeno|"
+    r"végleg\s+bezárt|trajno\s+zatvoreno|затворено\s+завинаги"
+    r")(?![^\W\d_])",
     re.I,
 )
 
@@ -1309,7 +1359,7 @@ _SAFE_KEYWORD_PATTERNS: dict[str, str] = {
     "kohl": r"(?<![a-zäöüß])(?:weiß|weiss|rot|grün|gruen|blumen|spitz|rosen|wirsing|china|früh|spät|dauer)?kohl(?![a-zäöüß])",
     "salat": r"(?<![a-zäöüß])(?:feld|kopf|eisberg|blatt|pflück|endivien|kartoffel|kraut|gemüse|obst)?salat(?:e|en)?(?![a-zäöüß])",
     "obst": r"(?<![a-zäöüß])(?:streu|kern|stein|beeren|frisch|bio-?|hof|tafel)?obst(?![a-zäöüß])",
-    "brot": r"(?<![a-zäöüß])(?:bauern|holzofen|vollkorn|roggen|weizen|dinkel|misch|sauerteig|land|hof|bio-?|frisch|weiß|weiss|schwarz|grau|knäcke|früchte|zwiebel|kartoffel)?brot(?:e|en)?(?![a-zäöüß])",
+    "brot": r"(?<![a-zäöüß])(?<!bienen)(?:bauern|holzofen|vollkorn|roggen|weizen|dinkel|misch|sauerteig|land|hof|bio-?|frisch|weiß|weiss|schwarz|grau|knäcke|früchte|zwiebel|kartoffel)?brot(?:e|en)?(?![a-zäöüß])",
     "torte": r"(?<![a-zäöüß])(?:obst|sahne|käse|apfel|erdbeer|hof|bauern|hochzeits)?torten?(?![a-zäöüß])",
     "taart": r"(?<![a-zäöüß])(?:appel|vruchten|slagroom|boeren)?taart(?:en)?(?![a-zäöüß])",
     "mehl": r"(?<![a-zäöüß])(?:weizen|dinkel|roggen|vollkorn|back|getreide|hof|bio-?|mais|buchweizen|emmer|einkorn)?mehl(?:e)?(?![a-zäöüß])",
@@ -1347,7 +1397,14 @@ _SAFE_KEYWORD_PATTERNS.update({
     "œufs": r"(?<![a-zäöüßéèêëàâîïôùûçœ])œufs(?![a-zäöüßéèêëàâîïôùûçœ])",
     "porc": r"(?<![a-zäöüßéèêëàâîïôùûçœ])porcs?(?![a-zäöüßéèêëàâîïôùûçœ])",
     "oie": r"(?<![a-zäöüßéèêëàâîïôùûçœ])oies?(?![a-zäöüßéèêëàâîïôùûçœ])",
-    "pain": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pains?(?![a-zäöüßéèêëàâîïôùûçœ])",
+    "pain": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pains?(?![a-zäöüßéèêëàâîïôùûçœ])(?!\s+d['’]abeilles?)",
+    "bread": r"(?<!bee\s)(?<!\w)bread(?!\w)",
+    "хліб": r"(?<!бджолиний\s)(?<!бджолиного\s)(?<!бджолиним\s)(?<!\w)хліб(?!\w)",
+    "хлеб": r"(?<!пчелиный\s)(?<!пчелиного\s)(?<!пчелиным\s)(?<!\w)хлеб(?!\w)",
+    "pâine": r"(?<!\w)pâine(?!\w)(?!\s+de\s+albine)",
+    "pane": r"(?<!\w)pane(?!\w)(?!\s+d['’]api)",
+    "chleb": r"(?<!\w)chleb(?!\w)(?!\s+pszczeli)",
+    "chléb": r"(?<!\w)chléb(?!\w)(?!\s+včelí)",
     "pains": r"(?<![a-zäöüßéèêëàâîïôùûçœ])pains(?![a-zäöüßéèêëàâîïôùûçœ])",
     "tarte": r"(?<![a-zäöüßéèêëàâîïôùûçœ])tartes?(?![a-zäöüßéèêëàâîïôùûçœ])",
     "miel": r"(?<![a-zäöüßéèêëàâîïôùûçœ])miels?(?![a-zäöüßéèêëàâîïôùûçœ])",
@@ -1615,27 +1672,33 @@ def build_fallback_name(
         return f"Фермерская лавка{prod_suffix}"
 
     street = (tags.get("addr:street") or tags.get("addr:place") or "").strip()
-    if street:
+    if street and len(re.findall(r"[^\W\d_]", street, re.U)) >= 2:
         return f"Фермерская лавка ({street})"
     return "Фермерская лавка"
 
 
 HOSPITALITY_AMENITIES = {"pub", "bar", "restaurant", "biergarten", "cafe"}
 HOSPITALITY_NAME_RE = re.compile(
-    r"(?<![a-zäöüß])("
+    r"(?<![^\W\d_])("
     r"brauhaus|hausbrauerei|gasthofbrauerei|brauereigasthof|braugaststätte|braugaststaette|"
     r"brauereiausschank|braukeller|schankwirtschaft|gasthaus|gasthof|gaststätte|gaststaette|"
     r"biergarten|brewpub|taproom|proeflokaal|wirtshaus|wirtschaft|kneipe|taverne|"
     r"estaminet|brasserie|schänke|schaenke|schenke|lokal|pub|"
-    r"weinstube|straußwirtschaft|strausswirtschaft|buschenschank|besenwirtschaft|heuriger"
-    r")(?![a-zäöüß])",
+    r"weinstube|straußwirtschaft|strausswirtschaft|buschenschank|besenwirtschaft|heuriger|"
+    r"hotel|hotell|resort|spa|wellness|pensiune|restauracja|karczma|hospoda|penzion|"
+    r"csárda|étterem|konoba|restoran|gostilna|kafana|taverna|ravintola|"
+    r"готель|отель|ресторан|паб|корчма|колиба|садиба|база\s+відпочинку|база\s+отдыха|ταβέρνα|ξενοδοχείο"
+    r")(?![^\W\d_])",
     re.I,
 )
 RETAIL_CUE_RE = re.compile(
     r"(hofladen|ab\s+hof|direktverkauf|flaschenverkauf|rampenverkauf|"
     r"werksverkauf|getränkeverkauf|verkauf\s+ab|winkel|takeaway|to\s*go|bottle\s*shop|"
     r"gårdbutik|gårdsbutik|gårdsbutikk|gårdbod|tilamyymälä|tilapuoti|"
-    r"vendita\s+diretta|spaccio|wine\s+shop|wine\s+store|caveau|boutique\s+à\s+la\s+ferme|cellar\s+door|farm\s+shop)",
+    r"vendita\s+diretta|spaccio|wine\s+shop|wine\s+store|caveau|boutique\s+à\s+la\s+ferme|cellar\s+door|farm\s+shop|"
+    r"фірмовий\s+магазин|фермерська\s+лавка|продаж\s+на\s+місці|фирменный\s+магазин|"
+    r"magazin\s+propriu|vânzare\s+directă|vanzare\s+directa|sklep\s+firmowy|prodejna|predajňa|"
+    r"mintabolt|pincebolt|prodaja\s+na\s+kućnom\s+pragu|prodajalna|tienda\s+propia|loja\s+da\s+quinta)",
     re.I,
 )
 TIME_START_RE = re.compile(r"(\d{1,2}):(\d{2})\s*-\s*\d{1,2}:\d{2}")
@@ -1684,7 +1747,7 @@ def is_uncertain_takeaway_venue(
     amenity = tags.get("amenity", "").strip().lower()
     if amenity in HOSPITALITY_AMENITIES:
         return True
-    if tags.get("tourism", "").strip().lower() in ("hotel", "guest_house"):
+    if tags.get("tourism", "").strip().lower() in ("hotel", "guest_house", "resort", "motel", "chalet"):
         return True
     if HOSPITALITY_NAME_RE.search(tags.get("name", "")):
         return True
@@ -1837,7 +1900,7 @@ def normalize_osm_element(
     takeaway_uncertain = is_uncertain_takeaway_venue(tags, categories, is_vending, oh_raw)
 
     if "producer" in categories and "farm_shop" not in categories and not is_24_7:
-        if takeaway_uncertain and not website and not phone and not email:
+        if takeaway_uncertain and not (website and not is_social_or_messenger_url(website)) and not phone and not email:
             return {
                 "id": point_id,
                 "name": tags.get("name") or point_id,
@@ -1875,13 +1938,16 @@ def normalize_osm_element(
         or ""
     )
 
-    if street and housenumber and re.fullmatch(r"s\.?n\.?c\.?", housenumber, re.I):
+    street_has_letters = len(re.findall(r"[^\W\d_]", street, re.U)) >= 2
+    if street_has_letters and housenumber and re.fullmatch(r"s\.?n\.?c\.?", housenumber, re.I):
         street_part = f"{street}, snc"
-    else:
+    elif street_has_letters:
         street_part = " ".join(x for x in (street, housenumber) if x)
+    else:
+        street_part = ""
     city_part = " ".join(x for x in (postcode, city) if x)
 
-    # Avoid emitting a bare postcode (e.g. "09088") as a formatted address so enricher can fill street+city cleanly
+    # Avoid emitting a bare postcode (e.g. "09088") or bare house number (e.g. "4, 31500") as a formatted address
     if street_part:
         formatted_addr = ", ".join(x for x in (street_part, city_part) if x) or None
     elif city:
@@ -1953,7 +2019,7 @@ def normalize_osm_element(
 
     has_address = bool(formatted_addr)
     has_hours = bool(oh_raw or oh_self)
-    has_contact = bool(website or phone)
+    has_contact = bool(phone or (website and not is_social_or_messenger_url(website)))
     has_confirmed_products = bool(confirmed_l2)
     quality_score = (
         (25 if has_address else 0)
@@ -2554,7 +2620,7 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.6")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.7")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")
