@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.16 — Full Europe, Fast & High-Throughput)
+RootFaro Bot-Enricher (v1.17 — Full Europe, Context-Aware Product Filtering & Preorder Schedules)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -51,7 +51,7 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.16 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.17 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 MAX_SUBPAGES = 2
@@ -61,7 +61,7 @@ SLOW_HOST_THRESHOLD_SEC = 5.0
 COMPLETE_OK_TTL_HOURS = 90 * 24  # 90 days for already-complete healthy cards
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
-EXTRACT_VERSION = 7  # Re-enriches older ok entries with v1.15 EU rules (gambling/wix/non-direct/EU-addr/phone/hours)
+EXTRACT_VERSION = 8  # Re-enriches ok entries with v1.17 recipe/press noise guards, delivery & preorder schedules
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -451,6 +451,48 @@ RESOLD_THIRD_PARTY_CONTEXT_RE = re.compile(
     re.I,
 )
 THIRD_PARTY_SENSITIVE_L2 = {"beer", "craft_beer", "wine", "spirits"}
+
+# Recipe, baking pairing & newspaper/press quote noise cues (e.g. Walnuss-Manufaktur / Hof Wahlkamp)
+RECIPE_OR_PRESS_NOISE_RE = re.compile(
+    r"(?:"
+    r"rezept\w*|zutaten|zubereitung|backanleitung|backtipps?|backen\s+mit|"
+    r"schmeckt\s+(?:besonders\s+)?(?:gut\s+)?zu|passt\s+(?:hervorragend\s+)?zu|"
+    r"verbesser\w*\s+(?:den\s+)?geschmack\s+von|verfeiner\w*\s+[^.\n]{0,30}(?:brot|kuchen|gericht)|"
+    r"zeitungsartikel|aus\s+der\s+zeitung|wn\s+ascheberg|leserbrief|pressemitteilung|"
+    r"recipe\w*|ingredients?|baking\s+tips?|pairs?\s+with|goes?\s+well\s+with|newspaper\s+article|"
+    r"recept\w*|składniki|przepis\w*|wypieki|artykuł\s+prasowy|"
+    r"recept\w*|ingredience|pečení|novinový\s+článek|"
+    r"рецепт\w*|ингредиент\w*|газет\w*\s+стат\w*|заголовок\s+стать\w*|рецепт\w*\s+випічк\w*"
+    r")",
+    re.I,
+)
+
+# Products that are frequently mentioned incidentally or as recipe ingredients rather than standalone farm items
+NOISE_SENSITIVE_L2 = {
+    "eggs", "bread", "flour", "beer", "craft_beer", "wine", "spirits",
+    "poultry", "vegetables", "fish", "apples", "fruit",
+}
+
+# Preorder / slaughter / sale-date schedule & local delivery cues (e.g. Hof Wahlkamp TERMINE / Bestellung / Verkaufstermin)
+PREORDER_SCHEDULE_RE = re.compile(
+    r"(?:"
+    r"bestellung\s+bis(?:\s+zum)?|verkaufstermin\w*|schlachttermine?\w*|abholtermine?\w*|"
+    r"vorbestellung\w*|auf\s+vorbestellung|termine\s+20\d\d|"
+    r"pre[\-\s]?order\w*|order\s+by|collection\s+date\w*|slaughter\s+date\w*|"
+    r"zamówienia\s+do|termin\s+odbioru|ubój|objednávky\s+do|termín\s+prodeje|"
+    r"предзаказ\w*|заказ\s+до|сроки\s+убо\w*|дата\s+продаж\w*|передзамовлен\w*"
+    r")",
+    re.I,
+)
+
+LOCAL_DELIVERY_RE = re.compile(
+    r"(?:"
+    r"wir\s+liefern\b|lieferservice\b|heimatlieferung\b|lieferung\s+nach\b|gegen\s+(?:einen\s+)?(?:kleinen\s+)?aufpreis\s+liefer\w*|"
+    r"we\s+deliver\b|home\s+delivery\b|local\s+delivery\b|dostawa\s+do\b|rozwozimy\b|rozvážíme\b|rozvážame\b|"
+    r"доставка\s+в\b|доставляем\s+в\b|доставка\s+у\b"
+    r")",
+    re.I,
+)
 
 
 def _compile_bounded_keywords(keywords: tuple[str, ...] | list[str]) -> re.Pattern[str]:
@@ -1845,17 +1887,32 @@ def _has_affirmative_match(
     return False
 
 
+def _sentence_around_match(blob: str, start: int, end: int, matched_text: str, radius: int = 120) -> str:
+    sent_start = max(0, start - radius)
+    sent_end = min(len(blob), end + radius)
+    left = re.split(r"[.!?\n]", blob[sent_start:start])[-1]
+    right = re.split(r"[.!?\n]", blob[end:sent_end])[0]
+    return f"{left} {matched_text} {right}"
+
+
 def _product_match_is_third_party_only(regex: re.Pattern[str], blob: str) -> bool:
     """Return True if every match of `regex` sits inside a 'from local suppliers' sentence."""
     found_any = False
     for m in regex.finditer(blob):
         found_any = True
-        sent_start = max(0, m.start() - 120)
-        sent_end = min(len(blob), m.end() + 120)
-        left = re.split(r"[.!?\n]", blob[sent_start:m.start()])[-1]
-        right = re.split(r"[.!?\n]", blob[m.end():sent_end])[0]
-        sentence = f"{left} {m.group(0)} {right}"
+        sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0))
         if not RESOLD_THIRD_PARTY_CONTEXT_RE.search(sentence):
+            return False
+    return found_any
+
+
+def _product_match_is_recipe_or_press_noise(regex: re.Pattern[str], blob: str) -> bool:
+    """Return True if every match of `regex` appears only inside recipe, baking-pairing, or press quote context."""
+    found_any = False
+    for m in regex.finditer(blob):
+        found_any = True
+        sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0), radius=160)
+        if not RECIPE_OR_PRESS_NOISE_RE.search(sentence):
             return False
     return found_any
 
@@ -1870,6 +1927,8 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
     for regex, l1, l2 in COMPILED_PRODUCT_RULES:
         if regex.search(blob):
             if l2 in THIRD_PARTY_SENSITIVE_L2 and _product_match_is_third_party_only(regex, blob):
+                continue
+            if l2 in NOISE_SENSITIVE_L2 and _product_match_is_recipe_or_press_noise(regex, blob):
                 continue
             if l1 not in l1_found:
                 l1_found.append(l1)
@@ -1896,7 +1955,11 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
     gmo_free = bool(GMO_FREE_RE.search(blob) or (raw_html and HTML_GMO_FREE_RE.search(raw_html)))
     self_service = bool(COMPILED_SELF_SERVICE_RE.search(blob))
     pick_your_own = bool(PICK_YOUR_OWN_RE.search(blob) or EXTRA_PICK_YOUR_OWN_RE.search(blob))
-    preorder = bool(COMPILED_PREORDER_RE.search(blob))
+    preorder = bool(
+        COMPILED_PREORDER_RE.search(blob)
+        or PREORDER_SCHEDULE_RE.search(blob)
+        or LOCAL_DELIVERY_RE.search(blob)
+    )
     tasting = bool(SITE_TASTING_RE.search(blob))
     tours = bool(SITE_TOURS_RE.search(blob))
     workshops = bool(SITE_WORKSHOPS_RE.search(blob))
