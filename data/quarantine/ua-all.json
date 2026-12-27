@@ -1786,6 +1786,13 @@
     "quarantine_reason": "hospitality_no_contacts_or_takeaway"
   },
   {
+    "id": "osm-node-6153386712",
+    "name": "Фермерская лавка",
+    "region_id": "ua-all",
+    "osm_url": "https://www.openstreetmap.org/node/6153386712",
+    "quarantine_reason": "empty_card_no_data"
+  },
+  {
     "id": "osm-node-6190317872",
     "name": "osm-node-6190317872",
     "region_id": "ua-all",
@@ -3887,7 +3894,7 @@
       "craft": "winery",
       "name": "Садиба сім'ї Онищуків"
     },
-    "quarantine_reason": "producer_no_contacts_or_hours"
+    "quarantine_reason": "hospitality_no_contacts_or_takeaway"
   },
   {
     "id": "osm-node-12108176622",
@@ -4390,6 +4397,13 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
+    "id": "osm-way-45544193",
+    "name": "Пересопниця",
+    "region_id": "ua-all",
+    "osm_url": "https://www.openstreetmap.org/way/45544193",
+    "quarantine_reason": "empty_card_no_data"
+  },
+  {
     "id": "osm-way-85694735",
     "name": "Пивобезалкогольный комбинат \"Крым\"",
     "lat": 44.93566,
@@ -4874,6 +4888,13 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
+    "id": "osm-way-281676622",
+    "name": "Фермерская лавка",
+    "region_id": "ua-all",
+    "osm_url": "https://www.openstreetmap.org/way/281676622",
+    "quarantine_reason": "empty_card_no_data"
+  },
+  {
     "id": "osm-way-284233381",
     "name": "Магазин",
     "lat": 49.744033,
@@ -4932,14 +4953,7 @@
     "name": "Пивзавод",
     "region_id": "ua-all",
     "osm_url": "https://www.openstreetmap.org/way/305178501",
-    "tags": {
-      "addr:housenumber": "36",
-      "addr:street": "вулиця Миру",
-      "craft": "brewery",
-      "name": "Пивзавод",
-      "name:uk": "Пивзавод"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
+    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-308302081",
@@ -5029,6 +5043,13 @@
       "craft": "beekeeper"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-way-321521345",
+    "name": "Галнафтохім",
+    "region_id": "ua-all",
+    "osm_url": "https://www.openstreetmap.org/way/321521345",
+    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-330551368",
@@ -5384,6 +5405,13 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
+    "id": "osm-way-364450960",
+    "name": "Прогонянський",
+    "region_id": "ua-all",
+    "osm_url": "https://www.openstreetmap.org/way/364450960",
+    "quarantine_reason": "empty_card_no_data"
+  },
+  {
     "id": "osm-way-365816676",
     "name": "osm-way-365816676",
     "lat": 51.383427,
@@ -5488,6 +5516,13 @@
     "name": "Фермерская лавка",
     "region_id": "ua-all",
     "osm_url": "https://www.openstreetmap.org/way/381434504",
+    "quarantine_reason": "empty_card_no_data"
+  },
+  {
+    "id": "osm-way-381718254",
+    "name": "Сільський магазин",
+    "region_id": "ua-all",
+    "osm_url": "https://www.openstreetmap.org/way/381718254",
     "quarantine_reason": "empty_card_no_data"
   },
   {
@@ -7814,6 +7849,13 @@
     "quarantine_reason": "excluded_zone_ua"
   },
   {
+    "id": "osm-way-690868006",
+    "name": "Смерека",
+    "region_id": "ua-all",
+    "osm_url": "https://www.openstreetmap.org/way/690868006",
+    "quarantine_reason": "empty_card_no_data"
+  },
+  {
     "id": "osm-way-691018939",
     "name": "Магазин",
     "lat": 50.037906,
@@ -8235,14 +8277,7 @@
     "name": "Бердичівський пивзавод",
     "region_id": "ua-all",
     "osm_url": "https://www.openstreetmap.org/way/824491597",
-    "tags": {
-      "craft": "brewery",
-      "factory": "yes",
-      "landuse": "industrial",
-      "name": "Бердичівський пивзавод",
-      "name:uk": "Бердичівський пивзавод"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
+    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-829834081",
