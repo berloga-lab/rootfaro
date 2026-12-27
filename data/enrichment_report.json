@@ -1,196 +1,53 @@
 {
-  "updated_at": "2026-12-27T07:57:55Z",
-  "queue_total": 2104,
+  "updated_at": "2026-12-27T14:01:20Z",
+  "queue_total": 20,
   "queue_remaining": 0,
-  "checked_this_run": 2104,
-  "ok_this_run": 1898,
+  "checked_this_run": 20,
+  "ok_this_run": 20,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
-  "non_direct_this_run": 6,
-  "parked_this_run": 7,
-  "dead_this_run": 25,
-  "ssl_error_this_run": 6,
+  "non_direct_this_run": 0,
+  "parked_this_run": 0,
+  "dead_this_run": 0,
+  "ssl_error_this_run": 0,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 162,
-  "total_cached_sites": 11534,
-  "enriched_points": 1164,
-  "added_product_tags": 996,
-  "excluded_non_direct_total": 6,
+  "error_this_run": 0,
+  "total_cached_sites": 11535,
+  "enriched_points": 22,
+  "added_product_tags": 37,
+  "excluded_non_direct_total": 0,
   "directory_sites_total": 0,
-  "dead_sites_total": 23,
-  "ssl_sites_total": 6,
+  "dead_sites_total": 5,
+  "ssl_sites_total": 0,
   "pending_recheck_total": 939,
-  "excluded_non_direct_sample": [
-    {
-      "id": "osm-node-14443966601",
-      "name": "Imkerei SaNi’s Honeybees",
-      "url": "https://sanis-honeybees.de/",
-      "reason": "b2b_private_label"
-    },
-    {
-      "id": "osm-node-14480976208",
-      "name": "Organic Distillery",
-      "url": "https://www.organic-distillery.com/",
-      "reason": "no_retail_b2b_or_online_only"
-    },
-    {
-      "id": "osm-way-38755953",
-      "name": "Kelterei Stenger",
-      "url": "https://stengersfruchterlebnis.de/",
-      "reason": "b2b_private_label"
-    },
-    {
-      "id": "osm-node-1908097395",
-      "name": "Brennerei Nordhoff - Werksverkauf",
-      "url": "https://www.feinbrennerei-northoff.de/",
-      "reason": "b2b_private_label"
-    },
-    {
-      "id": "osm-node-13271782801",
-      "name": "Finne Brauerei",
-      "url": "https://finne-brauerei.de/pages/hafenbrauerei",
-      "reason": "b2b_private_label"
-    },
-    {
-      "id": "osm-node-4370860402",
-      "name": "Münsteraner Finne GmbH",
-      "url": "https://www.finne-brauerei.de/",
-      "reason": "b2b_private_label"
-    }
-  ],
+  "excluded_non_direct_sample": [],
   "directory_sites_sample": [],
   "dead_sites_sample": [
     {
-      "id": "osm-node-7437879947",
-      "name": "Familie Alt",
-      "url": "https://www.fsvf.de/de/branchenbuch/detail/5d5119a66e386757f454f028"
+      "id": "osm-node-9906912885",
+      "name": "Castlehill",
+      "url": "https://www.castlehill.beer/"
     },
     {
-      "id": "osm-node-8569006107",
-      "name": "Karin und Herbert Rupp Landwirtschaft",
-      "url": "https://direktvermarktung.nuernberger-land.de/direktvermarkter/herbert-rupp-offenhausen/"
+      "id": "osm-node-5158471206",
+      "name": "Велике Пузо",
+      "url": "https://puzo.biz.ua/"
     },
     {
-      "id": "osm-node-8684480978",
-      "name": "Schönberger",
-      "url": "https://hofladen-schoenberger.de"
+      "id": "osm-node-3920649052",
+      "name": "Кельтський Двір",
+      "url": "http://keltic-yard.com"
     },
     {
-      "id": "osm-node-7437766673",
-      "name": "Автомат • Angushof dittrich",
-      "url": "http://www.angushof-dittrich.com/"
+      "id": "osm-node-6600848409",
+      "name": "Одеська приватна пивоварня",
+      "url": "https://pivoodessa.od.ua/"
     },
     {
-      "id": "osm-node-254306464",
-      "name": "Hofladen Thum",
-      "url": "http://www.hofladen-thum.de/"
-    },
-    {
-      "id": "osm-way-189804335",
-      "name": "Biolandhof Scheer-Gmach GbR",
-      "url": "https://www.biolandhof-scheer-gmach.de"
-    },
-    {
-      "id": "osm-way-322320429",
-      "name": "Gärtnerei Michelfelder",
-      "url": "https://www.michelfelder-gartenbau.de/"
-    },
-    {
-      "id": "osm-node-5633438495",
-      "name": "Hofladen Gehrer",
-      "url": "http://www.verkauf.spargelwelt.de/"
-    },
-    {
-      "id": "osm-node-12682198342",
-      "name": "Hofladen der Landwirtschaftlichen Außenstelle Kislau",
-      "url": "https://jva-bruchsal.justiz-bw.de/pb/,Lde/Startseite/VAW/Verkaufsraum+Bruchsal"
-    },
-    {
-      "id": "osm-node-6681561573",
-      "name": "Völkleswaldhof",
-      "url": "https://www.voelkleswaldhof.de"
-    },
-    {
-      "id": "osm-node-7999115303",
-      "name": "Demeterhof Wilhelm",
-      "url": "https://www.demeter.de/users/20950"
-    },
-    {
-      "id": "osm-node-5827876243",
-      "name": "Hirschbrauerei Schilling",
-      "url": "https://www.boehringer-biere.de"
-    },
-    {
-      "id": "osm-node-4141866023",
-      "name": "Marschall-Heine-Hof",
-      "url": "http://www.marschall-heine-hof.de/"
-    },
-    {
-      "id": "osm-node-14144947092",
-      "name": "Schmauder's Hof",
-      "url": "https://www.schmauder"
-    },
-    {
-      "id": "osm-way-764062814",
-      "name": "Schweine- und Geflügelhof Maier",
-      "url": "https://www.maier-gefluegelhof.de/hofladen"
-    },
-    {
-      "id": "osm-way-198843512",
-      "name": "Weingut Pracht",
-      "url": "https://www.weingut-pracht.de/"
-    },
-    {
-      "id": "osm-node-10922289033",
-      "name": "Автомат • Hofliebe UG",
-      "url": "https://www.hofliebe.eu/bestand-markelfingen"
-    },
-    {
-      "id": "osm-node-11830232176",
-      "name": "Bauernhof und Erlebnishof Derschen",
-      "url": "https://www.bauernhof-und-erlebnishof.de/"
-    },
-    {
-      "id": "osm-node-3698866501",
-      "name": "Bioland Marienhof",
-      "url": "https://www.bioland-marienhof.de/"
-    },
-    {
-      "id": "osm-node-630431805",
-      "name": "Altes Feuerwehrhaus",
-      "url": "https://altes-feuerwehrhaus.de/"
+      "id": "osm-node-9211954295",
+      "name": "Черкаська Баварія",
+      "url": "http://bavaria.ck.ua/"
     }
   ],
-  "ssl_sites_sample": [
-    {
-      "id": "osm-node-10033208923",
-      "name": "Biohof Betz",
-      "url": "https://biohof-betz.de/"
-    },
-    {
-      "id": "osm-node-4031827138",
-      "name": "Geilersdörfer Direktvermarktung GbR",
-      "url": "https://www.geilersdoerfer.de/"
-    },
-    {
-      "id": "osm-node-10777426522",
-      "name": "Heindl Hofladen",
-      "url": "https://heindlhof-gerolfing.de"
-    },
-    {
-      "id": "osm-node-10119406194",
-      "name": "Kasparhof Biopilze GbR",
-      "url": "https://www.kasparhof.bayern"
-    },
-    {
-      "id": "osm-node-6327145866",
-      "name": "Spanferkelbraterei Hemmingen",
-      "url": "https://spanferkel-hemmingen.jimdo.com/"
-    },
-    {
-      "id": "osm-node-2300491448",
-      "name": "Автомат • Familie Schulte-Bockholt",
-      "url": "https://www.schultebockholt.de/"
-    }
-  ]
+  "ssl_sites_sample": []
 }
