@@ -5135,7 +5135,7 @@
         loadAllPoints(true);
       });
 
-      resetAllBtn.addEventListener("click", function () { resetAllFilters(true); });
+      resetAllBtn.addEventListener("click", function () { resetAllFilters(false); });
       btnToggleMapList.addEventListener("click", toggleMapListSubView);
       gpsBtn.addEventListener("click", locateUser);
       fitAllBtn.addEventListener("click", function () {
@@ -5170,7 +5170,7 @@
             return;
           }
         }
-        applyFilters(true);
+        applyFilters(regId !== "all");
       });
 
       sheetProdL1Grid.addEventListener("click", function (e) {
@@ -5202,10 +5202,6 @@
 
       applyProductsSheetBtn.addEventListener("click", function () {
         closeAllSheets();
-        if (filteredPoints.length > 0) {
-          const b = getCombinedMarkerBounds();
-          if (b.isValid()) map.fitBounds(b.pad(0.08), { maxZoom: 13 });
-        }
       });
 
       filterTypeGroup.addEventListener("click", function (e) {
@@ -5269,7 +5265,7 @@
 
         mapSubView = "map";
         setMainTab("map");
-        applyFilters(true);
+        applyFilters(false);
         showToast(t("toast_showing_card", { title: getCatalogText(card.id).title }));
       });
 
@@ -5291,7 +5287,7 @@
 
         mapSubView = "map";
         setMainTab("map");
-        applyFilters(true);
+        applyFilters(false);
       });
 
       showFavsOnMapBtn.addEventListener("click", function () {
