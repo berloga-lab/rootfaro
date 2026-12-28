@@ -68,7 +68,7 @@ SLOW_HOST_THRESHOLD_SEC = 5.0
 COMPLETE_OK_TTL_HOURS = 90 * 24  # 90 days for already-complete healthy cards
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
-EXTRACT_VERSION = 13  # Re-enriches ok entries with v1.22 beekeeping-supply, corporate-factory & multi-branch filters, milk-stout & apitherapy hygiene
+EXTRACT_VERSION = 14  # Re-enriches ok entries with v1.23 Namecheap parking drop, dead/parked point exclusion & subpage product crawling
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -176,7 +176,11 @@ PARKED_CONTENT_RE = re.compile(
     r"(?:a\s+new\s+)?website\s+(?:will\s+be\s+|is\s+)?coming\s+soon|"
     r"apache2?\s+(?:ubuntu|debian)\s+default\s+page|welcome\s+to\s+nginx!|"
     r"account\s+(?:has\s+been\s+)?suspended|"
-    r"profile\s+type\s*[-–]\s*businesses|\d+\s+\.eco\s+profiles?"
+    r"profile\s+type\s*[-–]\s*businesses|\d+\s+\.eco\s+profiles?|"
+    r"(?:has\s+)?recently\s+(?:been\s+)?registered\s+(?:at|on|with)\s+namecheap|"
+    r"недавно\s+был\s+зарегистрирован\s+на\s+namecheap|"
+    r"want\s+a\s+domain\s+name\s+like\s+this|find\s+domains\s+up\s+for\s+auction|"
+    r"domain\s+has\s+expired|this\s+domain\s+name\s+has\s+expired"
     r")",
     re.I,
 )
@@ -186,7 +190,8 @@ PARKED_HTML_RE = re.compile(
     r"a\s+new\s+website\s+will\s+be\s+coming\s+soon|"
     r"reconnect\s+your\s+domain\s*\|\s*wix\.com|"
     r"domain\s+not\s+connected.*wix|"
-    r"strato[\-_]?(?:park|placeholder|coming)|sedoparking|parkingcrew)",
+    r"strato[\-_]?(?:park|placeholder|coming)|sedoparking|parkingcrew|"
+    r"namecheap\.com|registrar-servers\.com|parkingpage|lander\.namecheap)",
     re.I,
 )
 
@@ -2252,7 +2257,7 @@ SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
     (100, "hours", re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires|åbningstider|öppettider|åpningstider|aukioloajat|orari|nyitvatart|schlachttermin|verkaufstermin|termine|графік|график|час[\s\-_]*робот|режим[\s\-_]*робот|program|orar|godziny|oteviraci|otvaracie|radno[\s\-_]*vr|работно[\s\-_]*време|lahtioleku|darba[\s\-_]*laik|darbo[\s\-_]*laik|horario|horário|ωραριο)", re.I)),
     (90, "shop", re.compile(r"(hofladen|bauernladen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta|крамниц|лавк|магазин|продаж|замовлен|доставк|magazin|vanzar|vânzar|sklep|prodej|predaj|mintabolt|pincebolt|trgovin|tienda|loja|pood|veikals|parduotuv)", re.I)),
     (80, "contact", re.compile(r"(kontakt|contact|contatti|contacte|contacto|dove[\s\-_]*siamo|ota[\s\-_]*yhteyttä|yhteystiedot|hitta[\s\-_]*hit|find[\s\-_]*os|anfahrt|standort|adresse|adres|adresa|kapcsolat|контакт|адрес|як[\s\-_]*знайти|как[\s\-_]*найти|unde[\s\-_]*ne|kontaktai|kontakti|επικοινων)", re.I)),
-    (60, "products", re.compile(r"(tuotteet|produits|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|preise|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
+    (75, "products", re.compile(r"(tuotteet|produits|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|waren|angebot|unsere[\s\-_]*produkt|preise|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
     (40, "about", re.compile(r"(impressum|over[\s\-_]*ons|über[\s\-_]*uns|ueber[\s\-_]*uns|om[\s\-_]*os|про[\s\-_]*нас|о[\s\-_]*нас|despre|o[\s\-_]*nas|o[\s\-_]*nás|rólunk|o[\s\-_]*nama|за[\s\-_]*нас|meist|par[\s\-_]*mums|apie[\s\-_]*mus|sobre[\s\-_]*nos|about)", re.I)),
 ]
 
@@ -3028,7 +3033,8 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
             # Smart subpage budget: skip subpages on slow hosts; use 2nd subpage only if hours or address are still missing
             subpages_used: list[str] = []
             need_subpage = (
-                not extracted.get("opening_hours")
+                not extracted.get("products_l2")
+                or not extracted.get("opening_hours")
                 or not extracted.get("address")
                 or not extracted.get("phone")
                 or (extracted.get("preorder") and not extracted.get("preorder_schedule"))
@@ -3038,7 +3044,7 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                 sub_timeout = min(timeout_sec, SUBPAGE_TIMEOUT_SEC)
                 url_budget_sec = max(timeout_sec * 1.8, 12.0)
                 for idx, sub_url in enumerate(sub_urls):
-                    if extracted.get("opening_hours") and extracted.get("address"):
+                    if extracted.get("products_l2") and extracted.get("opening_hours") and extracted.get("address"):
                         if idx >= 1 or extracted.get("phone"):
                             break
                     if (time.monotonic() - t_start) >= url_budget_sec:
@@ -4104,14 +4110,15 @@ def main() -> None:
             kept_points.append(p)
             continue
 
-        # Parked / domain-broker / Wix placeholder / gambling hijack / off-topic mismatch: hide link & strip stale site tags
+        # Parked / domain-broker / Namecheap / Wix placeholder / gambling hijack: drop non-manual point completely
         if st == "parked":
             dead_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
-            contacts["website"] = None
-            p["contacts"] = contacts
-            strip_site_enrichment_from_point(p)
-            recompute_data_quality(p)
-            kept_points.append(p)
+            if str(p.get("source") or "").startswith("manual"):
+                contacts["website"] = None
+                p["contacts"] = contacts
+                strip_site_enrichment_from_point(p)
+                recompute_data_quality(p)
+                kept_points.append(p)
             continue
 
         # True SSRF (internal IP / forbidden port / scheme): hide immediately & strip stale site tags
@@ -4130,6 +4137,8 @@ def main() -> None:
             if fc >= HIDE_LINK_FAIL_THRESHOLD:
                 if st == "dead":
                     dead_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
+                    if not str(p.get("source") or "").startswith("manual"):
+                        continue
                 else:
                     ssl_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
                 contacts["website"] = None
