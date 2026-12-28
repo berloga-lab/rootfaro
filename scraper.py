@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v3.9 — Smart Quarantine-Aware Ratio Guard, 10% Inferred-Only Quarantine, Bread Factories/Distributors & Slavic Poultry Rules)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.10 — Beekeeping Equipment & Industrial Factory Stopwords, Milk-Stout & Apitherapy Tincture Hygiene)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -60,7 +60,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.9 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.10 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 35
 HTTP_TIMEOUT = 45
 REGION_DEADLINE_SEC = 90
@@ -151,12 +151,18 @@ CHAIN_STOPWORDS = [
     "атб-маркет", "сільпо", "сильпо", "фора", "varus", "варус", "novus", "новус", "ашан", "linella", "krónan",
     # Non-food supply / equipment stores (e.g. beekeeping equipment, animal feed, garden centers)
     "imkereibedarf", "bienenbedarf", "imkerbedarf", "landhandel", "futterhandel",
+    "інвентар для бджолярів", "товари для бджолярів", "інвентар для пасіки", "бджолоінвентар",
+    "инвентарь для пчеловодов", "товары для пчеловодов", "пчелоинвентарь", "все для пасіки", "всё для пасеки",
+    "beekeeping supplies", "beekeeping equipment", "sprzęt pszczelarski", "včelařské potřeby", "včelárske potreby",
+    "matériel d'apiculture", "echipament apicol", "attrezzature apicoltura", "méhészeti eszközök", "imkerartikelen", "bijenteeltbenodigdheden",
     "gartencenter", "tierbedarf", "reitsport", "baumarkt", "raiffeisen-markt", "raiffeisenmarkt",
     # Pan-European agrochemistry, fertilizers, plant protection, farm machinery & B2B/industrial suppliers
     "нафтохім", "нефтехим", "агрохім", "агрохим", "мінеральні добрива", "минеральные удобрения",
     "засоби захисту рослин", "средства защиты растений", "сільгосптехніка", "сельхозтехника",
     "комбікорм", "комбикорм", "зоомагазин", "ветпрепарат", "садовий центр", "садовый центр",
-    "оптовий склад", "оптовый склад", "пивоварний завод", "пивоваренный завод", "пивзавод", "спиртзавод",
+    "оптовий склад", "оптовый склад", "пивоварний завод", "пивоваренный завод", "пивзавод", "пивкомбінат", "пивкомбинат", "спиртзавод",
+    "оболонь", "obolon", "зіберт", "зиберт", "zibert", "beermaster", "чернігівське", "черниговское", "славутич", "carlsberg", "heineken", "ab inbev",
+    "молзавод", "молокозавод", "м'ясокомбінат", "мясокомбинат", "сирзавод", "сырзавод", "маслозавод", "консервний завод", "консервный завод", "вінзавод", "винзавод",
     "хлібозавод", "хлебозавод", "хлібокомбінат", "хлебокомбинат", "бердичівський хліб", "бердичевский хлеб",
     "кулиничі", "кулиничи", "київхліб", "киевхлеб", "хлібпром", "хлебпром", "цар хліб", "царь хлеб",
     "großbäckerei", "grossbäckerei", "grossbaeckerei", "broodfabriek", "fabrică de pâine", "fabrica de paine",
@@ -1439,6 +1445,8 @@ _SAFE_KEYWORD_PATTERNS.update({
     "pâtes": r"(?<![^\W\d_])pâtes(?![^\W\d_])",
     "vin": r"(?<![^\W\d_])vins?(?![^\W\d_])",
     "vins": r"(?<![^\W\d_])vins(?![^\W\d_])",
+    "milk": r"(?<![^\W\d_])milk(?![^\W\d_])(?!\s+(?:stout|shake|ipa))",
+    "настоянки": r"(?<![^\W\d_])настоянк[аиу](?![^\W\d_])(?!\s+(?:прополіс|прополис|бджол|пчел|восков|підмор|подмор|трав|лікувальн|лечебн))",
 })
 
 _STRICT_WORD_KEYWORDS = {
@@ -1843,6 +1851,20 @@ def normalize_osm_element(
             "osm_url": osm_url,
             "quarantine_reason": "disused_or_closed",
         }, "disused_or_closed"
+
+    if (
+        tags.get("craft", "").strip().lower() == "brewery"
+        and tags.get("shop", "").strip().lower() != "farm"
+        and tags.get("farm_shop", "").strip().lower() != "yes"
+        and re.search(r"(?<![^\W\d_])(?:прат|пат|оао|зао|ват|зат)(?![^\W\d_])", tags.get("name", ""), re.I)
+    ):
+        return {
+            "id": point_id,
+            "name": tags.get("name") or point_id,
+            "region_id": region["id"],
+            "osm_url": osm_url,
+            "quarantine_reason": "industrial_corporate_brewery",
+        }, "industrial_corporate_brewery"
 
     if matches_chain_stopword(tags):
         return {
@@ -2809,7 +2831,7 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.9")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.10")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")

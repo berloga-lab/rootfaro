@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.21 — Kvass/Tasting-Note/Distributor Filters, Empty WP Archive Soft-404, 10% Stub Drop & Index Sync)
+RootFaro Bot-Enricher (v1.22 — Beekeeping Supply, Corporate Factory & Multi-Branch Chain Filters, Milk-Stout & Apitherapy Hygiene, Location Heading)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -58,7 +58,7 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.21 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.22 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 MAX_SUBPAGES = 3
@@ -68,7 +68,7 @@ SLOW_HOST_THRESHOLD_SEC = 5.0
 COMPLETE_OK_TTL_HOURS = 90 * 24  # 90 days for already-complete healthy cards
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
-EXTRACT_VERSION = 12  # Re-enriches ok entries with v1.21 kvass/tasting-note/fruit hygiene, distributor-network filter & empty WP archive detection
+EXTRACT_VERSION = 13  # Re-enriches ok entries with v1.22 beekeeping-supply, corporate-factory & multi-branch filters, milk-stout & apitherapy hygiene
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -411,8 +411,50 @@ RETAIL_CHAIN_RE = re.compile(
     r"(?:"
     r"мережа\s+(?:магазинів|крамниць|пивних|маркетів|фірмових)|сеть\s+(?:магазинов|пивных|маркетов|фирменных)|"
     r"фірмова\s+мережа|фирменная\s+сеть|наші\s+магазини|наши\s+магазины|карта\s+магазинів|карта\s+магазинов|"
-    r"франшиза|franchise|filialnetz|unsere\s+filialen"
+    r"франшиза|franchise|filialnetz|unsere\s+filialen|our\s+stores|our\s+shops|nos\s+magasins|onze\s+winkels|i\s+nostri\s+negozi"
     r")",
+    re.I,
+)
+
+# Beekeeping equipment / supply retailers (e.g. Medok, Imkereibedarf)
+BEEKEEPING_EQUIPMENT_RE = re.compile(
+    r"(?:"
+    r"інвентар\s+для\s+бджоляр\w*|товари\s+для\s+бджоляр\w*|інвентар\s+для\s+пасік\w*|бджолоінвентар\w*|"
+    r"инвентарь\s+для\s+пчеловод\w*|товары\s+для\s+пчеловод\w*|пчелоинвентар\w*|вс[её]\s+для\s+пасік\w*|вс[её]\s+для\s+пасек\w*|"
+    r"imkereibedarf|bienenbedarf|imkerbedarf|beekeeping\s+(?:equipment|supplies)|"
+    r"sprzęt\s+pszczelarski|včelařské\s+potřeby|včelárske\s+potreby|"
+    r"matériel\s+d['’]apiculture|echipament\s+apicol|attrezzature\s+apicoltura|méhészeti\s+eszközök|imkerartikelen"
+    r")",
+    re.I,
+)
+
+# Corporate industrial factory cues (e.g. Zibert / Obolon: HR dept, foreign trade dept, producer hotline, ISO 22000)
+CORPORATE_FACTORY_CUE_RE = re.compile(
+    r"(?:"
+    r"відділ\s+кадрів|отдел\s+кадров|personalabteilung|hr\s+department|human\s+resources\s+department|"
+    r"відділ\s+зовнішньо[\-\s]?економічн\w*|отдел\s+внешнеэкономическ\w*|export\s+department|foreign\s+trade\s+department|"
+    r"гаряча\s+лінія\s*\(телефон\s+виробників\)|гаряча\s+лінія|горячая\s+линия|consumer\s+hotline|"
+    r"інформація\s+для\s+акціонерів|информация\s+для\s+акционеров|investor\s+relations|"
+    r"iso\s*22000(?::\d{4})?|fssc\s*22000|iso\s*9001(?::\d{4})?"
+    r")",
+    re.I,
+)
+CORPORATE_HOLDING_EMAIL_RE = re.compile(
+    r"@(?:obolon\.ua|carlsberg\.[a-z]{2,}|heineken\.[a-z]{2,}|ab-?inbev\.[a-z]{2,}|efes[a-z]*\.[a-z]{2,})",
+    re.I,
+)
+MULTI_CITY_STORE_RE = re.compile(
+    r"(?:магазин(?:и)?\s+(?:«[^»]{1,30}»\s+)?(?:у|в)\s+[А-ЯЁІЇЄҐ][а-яёіїєґ\-']{2,24}|"
+    r"store\s+in\s+[A-Z][a-z\-']{2,24}|filiale\s+in\s+[A-ZÄÖÜ][a-zäöüß\-']{2,24})",
+    re.U | re.I,
+)
+MULTI_VENUE_TAPROOM_RE = re.compile(
+    r"(?<![^\W\d_])(?:taproom|craft\s+mission|beer\s+theatre|театр\s+пива|тапрум|фірмов\w*\s+бар\w*)(?![^\W\d_])",
+    re.I,
+)
+CHAIN_ECOMM_CUES_RE = re.compile(
+    r"(?:доставка\s+та\s+оплата|доставка\s+и\s+оплата|гарантії\s+та\s+повернення|гарантия\s+и\s+возврат|"
+    r"співпраця|сотрудничество|лікувальна\s+косметика|лечебная\s+косметика)",
     re.I,
 )
 
@@ -1166,7 +1208,32 @@ def detect_non_direct_site(text: str, raw_html: str = "", extracted: dict[str, A
         ):
             return "industrial_distributor_network"
 
-    # 8. Wide distribution stockist map with no on-site shop or hours
+    # 8. Beekeeping equipment / supply retailers (e.g. Medok, Imkereibedarf)
+    if BEEKEEPING_EQUIPMENT_RE.search(sample):
+        if not has_onsite or SITE_SHOP_OR_CART_RE.search(sample) or CHAIN_ECOMM_CUES_RE.search(sample) or CORPORATE_FACTORY_CUE_RE.search(sample):
+            return "beekeeping_equipment_retail"
+
+    # 9. Corporate industrial factories (HR dept, foreign trade dept, producer hotline, ISO 22000, holding email)
+    if not has_onsite:
+        if CORPORATE_HOLDING_EMAIL_RE.search(sample):
+            return "corporate_industrial_factory"
+        corp_hits = {m.group(0).lower() for m in CORPORATE_FACTORY_CUE_RE.finditer(sample)}
+        if len(corp_hits) >= 2:
+            return "corporate_industrial_factory"
+
+    # 10. Multi-branch retail / taproom chains (e.g. Pravda multi-venue taprooms, multi-city retail stores)
+    if not has_onsite:
+        city_stores = {m.group(0).lower() for m in MULTI_CITY_STORE_RE.finditer(sample)}
+        if len(city_stores) >= 2:
+            return "multi_branch_chain"
+        if RETAIL_CHAIN_RE.search(sample) and (SITE_SHOP_OR_CART_RE.search(sample) or CHAIN_ECOMM_CUES_RE.search(sample)):
+            return "multi_branch_chain"
+        if MULTI_VENUE_TAPROOM_RE.search(sample) and CHAIN_ECOMM_CUES_RE.search(sample):
+            venue_hours_blocks = re.findall(r"\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}", sample)
+            if len(venue_hours_blocks) >= 3:
+                return "multi_branch_chain"
+
+    # 11. Wide distribution stockist map with no on-site shop or hours
     if DISTRIBUTION_LOCATOR_RE.search(sample) and not has_onsite and not has_hours:
         if DISTRIBUTION_MAP_HTML_RE.search(raw_html) or re.search(r"<select\b", raw_html, re.I):
             return "wide_retail_distribution"
@@ -1652,8 +1719,8 @@ PHONE_OFFICE_CUE_RE = re.compile(
 ADDRESS_HEADING_RE = re.compile(
     r"(?<![^\W\d_])(adresse|anschrift|standort|so\s+finden\s+sie\s+uns|kontakt|kontaktinformasjon|contact|contacte|date\s+de\s+contact|"
     r"contatti|dove\s+siamo|yhteystiedot|ota\s+yhteyttä|adresa|hofladen|anfahrt|adres|bezoekadres|kapcsolat|"
-    r"sede\s+frantoio|wine\s+shop|wine\s+store|stabilimento|address|locație|locatie|"
-    r"контактна\s+інформація|контакти|контакты|адреса|адрес|місцезнаходження|як\s+нас\s+знайти|бронирование|бронювання|rezervare|rezervări|επικοινωνία)(?![^\W\d_])",
+    r"sede\s+frantoio|wine\s+shop|wine\s+store|stabilimento|address|location|locations|locație|locatie|"
+    r"локація|локация|контактна\s+інформація|контакти|контакты|адреса|адрес|місцезнаходження|як\s+нас\s+знайти|бронирование|бронювання|rezervare|rezervări|επικοινωνία)(?![^\W\d_])",
     re.I,
 )
 AGENCY_OR_LEGAL_BEFORE_RE = re.compile(
@@ -2116,7 +2183,7 @@ def _collect_address_candidates(text: str, raw_html: str = "", country: str = ""
         cyr_city_pre = r"(?i:м\.|г\.|с\.|смт\.?|місто|город|село)"
         cyr_addr_1 = re.compile(
             rf"(?P<street>{cyr_st_pre}[ \t]+[А-ЯЁІЇЄҐ][а-яёіїєґА-ЯЁІЇЄҐ\-'\.]{{1,32}}(?:[ \t]+[а-яёіїєґА-ЯЁІЇЄҐ\-'\.]{{1,24}}){{0,2}}[ \t]*,?[ \t]*\d{{1,4}}(?:[-/]\d{{1,4}})?(?:[\-]?[А-Яа-яІіЇїЄєA-Za-z])?)"
-            rf"[ \t]*,?[ \t]*(?:(?P<pc>\d{{4,5}})[ \t]*,?[ \t]*)?(?:{cyr_city_pre}[ \t]*)?(?P<city>[А-ЯЁІЇЄҐ][а-яёіїєґ\-']{{2,28}})",
+            rf"(?:[ \t]*,?[ \t]*|[ \t]*,?\n[ \t]*)(?:(?P<pc>\d{{4,5}})[ \t]*,?[ \t]*)?(?:{cyr_city_pre}[ \t]*)?(?P<city>[А-ЯЁІЇЄҐ][а-яёіїєґ\-']{{2,28}})",
             re.U,
         )
         cyr_addr_2 = re.compile(
@@ -2357,6 +2424,47 @@ def _bread_match_is_kvass_only(regex: re.Pattern[str], blob: str) -> bool:
     return found_any
 
 
+_MILK_STOUT_NOISE_RE = re.compile(
+    r"(?:milk\s+stout|молочн\w*\s+стаут|milkshake\s+ipa|лактоз\w*|lactose|stout|стаут|ipa\b|пиво|beer)",
+    re.I,
+)
+_DAIRY_CONFIRM_RE = re.compile(
+    r"(?<![^\W\d_])(?:ферм\w*|молок\w*\s+від\s+кор|коров['’]?яч\w*|коровь\w*|коз['’]?яч\w*|козь\w*|сироварн\w*|сыроварн\w*|молокомат|milchtankstelle|melktap|hofladen|dairy)(?![^\W\d_])",
+    re.I,
+)
+_APITHERAPY_TINCTURE_RE = re.compile(
+    r"(?:прополіс\w*|прополис\w*|восков\w*\s+мол\w*|підмор\w*|подмор\w*|бджол\w*|пчел\w*|"
+    r"лікувальн\w*|лечебн\w*|апітерап\w*|апитерап\w*|маточн\w*\s+молочк\w*|перг\w*|пилок|пыльц\w*|крапл\w*|капл\w*|екстракт\w*|экстракт\w*)",
+    re.I,
+)
+_DISTILLERY_CONFIRM_RE = re.compile(
+    r"(?<![^\W\d_])(?:винокурн\w*|дистилер\w*|дистил\w*|самогон|горілк\w*|водк\w*|коньяк|бренди|бренді|віскі|виски|джин|ром|граппа|ракия|шн?апс|distillery|brennerei|destillerie)(?![^\W\d_])",
+    re.I,
+)
+
+
+def _milk_match_is_beer_style_only(regex: re.Pattern[str], blob: str) -> bool:
+    """Return True if every 'milk' match appears only in beer/stout/lactose context without dairy cues."""
+    found_any = False
+    for m in regex.finditer(blob):
+        found_any = True
+        sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0), radius=140)
+        if _DAIRY_CONFIRM_RE.search(sentence) or not _MILK_STOUT_NOISE_RE.search(sentence):
+            return False
+    return found_any
+
+
+def _spirits_match_is_apitherapy_only(regex: re.Pattern[str], blob: str) -> bool:
+    """Return True if every 'spirits' match (e.g. 'настоянки') refers only to propolis/apitherapy tinctures."""
+    found_any = False
+    for m in regex.finditer(blob):
+        found_any = True
+        sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0), radius=150)
+        if _DISTILLERY_CONFIRM_RE.search(sentence) or not _APITHERAPY_TINCTURE_RE.search(sentence):
+            return False
+    return found_any
+
+
 def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[str, Any]:
     head_text = extract_html_head_text(raw_html)
     product_text = _ARCHIVE_LINE_RE.sub(" ", text)
@@ -2374,6 +2482,10 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
             if l2 == "wine" and _wine_match_is_distillate_only(regex, blob):
                 continue
             if l2 == "bread" and _bread_match_is_kvass_only(regex, blob):
+                continue
+            if l2 == "milk" and _milk_match_is_beer_style_only(regex, blob):
+                continue
+            if l2 == "spirits" and _spirits_match_is_apitherapy_only(regex, blob):
                 continue
             if l1 not in l1_found:
                 l1_found.append(l1)
@@ -3147,6 +3259,7 @@ def apply_enrichment_to_point(
         pairing_and_notes_noise = {
             "poultry", "game", "beef", "pork", "fish", "meat_general",
             "fruit", "apples", "berries", "strawberries",
+            "milk", "raw_milk", "dairy_general", "cheese", "butter", "yogurt",
         }
         ext_l2 = [k for k in ext_l2 if k not in pairing_and_notes_noise]
         if p_craft == "distillery" and "wine" in ext_l2 and "spirits" in (confirmed_set | set(ext_l2)):
@@ -3155,6 +3268,8 @@ def apply_enrichment_to_point(
             ext_l1 = [k for k in ext_l1 if k != "meat"]
         if not any(k in ext_l2 for k in ("potatoes", "asparagus", "strawberries", "berries", "apples", "vegetables", "herbs", "mushrooms", "fruit")):
             ext_l1 = [k for k in ext_l1 if k != "produce"]
+        if not any(k in ext_l2 for k in ("raw_milk", "milk", "cheese", "butter", "yogurt", "eggs", "ice_cream", "dairy_general")):
+            ext_l1 = [k for k in ext_l1 if k != "dairy_eggs"]
 
     if replace_site_data:
         old_l1_site_set = set(old_l1_from_site)
@@ -3665,7 +3780,7 @@ def _point_missing_priority(p: dict[str, Any]) -> tuple[int, bool]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.21")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.22")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -3807,7 +3922,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.21: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.22: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
