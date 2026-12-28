@@ -44,6 +44,13 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
+    "id": "osm-node-6550170489",
+    "name": "Kiaušiniai",
+    "region_id": "lt-all",
+    "osm_url": "https://www.openstreetmap.org/node/6550170489",
+    "quarantine_reason": "empty_inferred_only_card"
+  },
+  {
     "id": "osm-node-7750222851",
     "name": "osm-node-7750222851",
     "region_id": "lt-all",
@@ -70,6 +77,20 @@
     "region_id": "lt-all",
     "osm_url": "https://www.openstreetmap.org/node/9050457482",
     "quarantine_reason": "non_farm_vending"
+  },
+  {
+    "id": "osm-node-9370186782",
+    "name": "Ūkininkų krautuvėlė",
+    "region_id": "lt-all",
+    "osm_url": "https://www.openstreetmap.org/node/9370186782",
+    "quarantine_reason": "empty_products_incomplete"
+  },
+  {
+    "id": "osm-node-10242582952",
+    "name": "Apis LT",
+    "region_id": "lt-all",
+    "osm_url": "https://www.openstreetmap.org/node/10242582952",
+    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-10589471199",
@@ -146,6 +167,13 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
+    "id": "osm-node-13734458401",
+    "name": "Agro",
+    "region_id": "lt-all",
+    "osm_url": "https://www.openstreetmap.org/node/13734458401",
+    "quarantine_reason": "empty_products_incomplete"
+  },
+  {
     "id": "osm-node-13811224663",
     "name": "osm-node-13811224663",
     "region_id": "lt-all",
@@ -171,18 +199,7 @@
     "name": "„Švyturio“ alaus darykla",
     "region_id": "lt-all",
     "osm_url": "https://www.openstreetmap.org/way/98497889",
-    "tags": {
-      "addr:city": "Klaipėda",
-      "addr:housenumber": "2",
-      "addr:postcode": "91251",
-      "addr:street": "Bangų g.",
-      "building": "yes",
-      "check_date": "2025-07-16",
-      "craft": "brewery",
-      "name": "„Švyturio“ alaus darykla",
-      "operator": "Carlsberg Group"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
+    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-132260436",
@@ -215,6 +232,13 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
+    "id": "osm-way-836022765",
+    "name": "Ažuožerių sultys",
+    "region_id": "lt-all",
+    "osm_url": "https://www.openstreetmap.org/way/836022765",
+    "quarantine_reason": "empty_inferred_only_card"
+  },
+  {
     "id": "osm-way-886696656",
     "name": "osm-way-886696656",
     "region_id": "lt-all",
@@ -243,5 +267,12 @@
       "ref:lt:kpd": "23304"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-way-1478660190",
+    "name": "Фермерская лавка (Nemenčinės pl.)",
+    "region_id": "lt-all",
+    "osm_url": "https://www.openstreetmap.org/way/1478660190",
+    "quarantine_reason": "empty_products_incomplete"
   }
 ]

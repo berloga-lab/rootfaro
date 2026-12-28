@@ -42,7 +42,7 @@
     },
     "contacts": {
       "website": "https://ekokmetija-vogelnik.si",
-      "phone": "+386 41 364 964;+ 386 41 769 734"
+      "phone": "+386 41 364 964"
     },
     "amenities": {
       "tasting": false,
@@ -174,7 +174,7 @@
     },
     "contacts": {
       "website": "https://www.planota.si/index.php/sl/izletnistvo-in-posebna-dozivetja/bate/kmetija-hubjani",
-      "phone": "+386 5 307 55 77;+386 31 863 672;+386 41 696 077"
+      "phone": "+386 5 307 55 77"
     },
     "amenities": {
       "tasting": false,
@@ -269,6 +269,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1152480975"
+  },
+  {
+    "id": "osm-node-3620808971",
+    "name": "Apicoltura - Čebelarstvo Abrami Carboni",
+    "name_is_fallback": false,
+    "lat": 45.63578,
+    "lon": 13.910728,
+    "region_id": "si-all",
+    "country": "SI",
+    "categories": [
+      "producer"
+    ],
+    "craft": "beekeeper",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "products_confirmed": [
+      "honey"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "09:00-19:00; Tu,PH off",
+      "self_service": null,
+      "raw": "09:00-19:00; Tu,PH off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Grozzana / Gročana 21",
+      "postcode": "34018",
+      "city": "San Dorligo della Valle / Dolina",
+      "formatted": "Grozzana / Gročana 21, 34018 San Dorligo della Valle / Dolina"
+    },
+    "contacts": {
+      "website": "http://www.mieleabramicarboni.com/",
+      "phone": "+39 040 226403"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3620808971"
   },
   {
     "id": "osm-node-12676672548",
@@ -775,7 +841,7 @@
     },
     "contacts": {
       "website": "https://herbersteinova-klet.si/",
-      "phone": "+386 (0) 31 614 802"
+      "phone": "+386 31 614 802"
     },
     "amenities": {
       "tasting": false,
@@ -821,12 +887,15 @@
       "drinks"
     ],
     "products_l2": [
-      "wine"
+      "wine",
+      "spirits"
     ],
     "products_confirmed": [
       "wine"
     ],
-    "products_inferred": [],
+    "products_inferred": [
+      "spirits"
+    ],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -907,7 +976,7 @@
     },
     "contacts": {
       "website": "https://kralov-med.si",
-      "phone": "+386 41 227 407;+386 41 657 120"
+      "phone": "+386 41 227 407"
     },
     "amenities": {
       "tasting": false,
@@ -1048,7 +1117,7 @@
       "workshops": false
     },
     "notes": null,
-    "organic": false,
+    "organic": true,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -1501,7 +1570,7 @@
     },
     "contacts": {
       "website": "https://kralov-med.si",
-      "phone": "+386 41 227 407;+386 41 657 120"
+      "phone": "+386 41 227 407"
     },
     "amenities": {
       "tasting": false,
@@ -1775,7 +1844,7 @@
       "workshops": false
     },
     "notes": null,
-    "organic": false,
+    "organic": true,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -1913,66 +1982,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9830098042"
-  },
-  {
-    "id": "osm-node-9830186436",
-    "name": "EURO-VRT PTUJ proizvodnja, predelava, trgovina in druge storitve d.o.o.",
-    "name_is_fallback": false,
-    "lat": 46.436445,
-    "lon": 15.920779,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Podvinci 79",
-      "postcode": "2250",
-      "city": "Ptuj",
-      "formatted": "Podvinci 79, 2250 Ptuj"
-    },
-    "contacts": {
-      "website": "https://www.facebook.com/eurovrtptuj.si/",
-      "phone": "+3862 780 11 90"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9830186436"
   },
   {
     "id": "osm-node-12302070731",
@@ -2262,7 +2271,7 @@
     },
     "contacts": {
       "website": "https://www.kmetija-jamsek.si/mlekomati/",
-      "phone": "+386 41 895 643;+386 31 237 739"
+      "phone": "+386 41 895 643"
     },
     "amenities": {
       "tasting": false,
@@ -2330,7 +2339,7 @@
     },
     "contacts": {
       "website": "https://www.kmetija-jamsek.si/mlekomati/",
-      "phone": "+386 41 895 643;+386 31 237 739"
+      "phone": "+386 41 895 643"
     },
     "amenities": {
       "tasting": false,
@@ -2357,6 +2366,270 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4130184052"
+  },
+  {
+    "id": "osm-node-322852765",
+    "name": "Azienda Agricola Blazic",
+    "name_is_fallback": false,
+    "lat": 45.978895,
+    "lon": 13.501793,
+    "region_id": "si-all",
+    "country": "SI",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Zegla / Ceglo 16",
+      "postcode": "34071",
+      "city": "Cormons",
+      "formatted": "Zegla / Ceglo 16, 34071 Cormons"
+    },
+    "contacts": {
+      "website": "https://www.blazic.it/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/322852765"
+  },
+  {
+    "id": "osm-node-322852773",
+    "name": "Azienda Agricola Renato Keber",
+    "name_is_fallback": false,
+    "lat": 45.976666,
+    "lon": 13.503006,
+    "region_id": "si-all",
+    "country": "SI",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Zegla / Ceglo 15",
+      "postcode": "34071",
+      "city": "Cormons",
+      "formatted": "Zegla / Ceglo 15, 34071 Cormons"
+    },
+    "contacts": {
+      "website": "https://www.renatokeber.com/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/322852773"
+  },
+  {
+    "id": "osm-node-322852777",
+    "name": "Azienda Agricola Gaspare Buscemi",
+    "name_is_fallback": false,
+    "lat": 45.974198,
+    "lon": 13.511128,
+    "region_id": "si-all",
+    "country": "SI",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Zegla / Ceglo 1 bis",
+      "postcode": "34071",
+      "city": "Cormons",
+      "formatted": "Zegla / Ceglo 1 bis, 34071 Cormons"
+    },
+    "contacts": {
+      "website": "https://www.gasparebuscemi.com/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/322852777"
+  },
+  {
+    "id": "osm-node-322852778",
+    "name": "Azienda Agricola Colle Duga",
+    "name_is_fallback": false,
+    "lat": 45.979638,
+    "lon": 13.510499,
+    "region_id": "si-all",
+    "country": "SI",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Zegla / Ceglo 10",
+      "postcode": "34071",
+      "city": "Cormons",
+      "formatted": "Zegla / Ceglo 10, 34071 Cormons"
+    },
+    "contacts": {
+      "website": "http://www.colleduga.com/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/322852778"
   },
   {
     "id": "osm-node-3439236491",
@@ -2706,12 +2979,15 @@
       "drinks"
     ],
     "products_l2": [
-      "wine"
+      "wine",
+      "spirits"
     ],
     "products_confirmed": [
       "wine"
     ],
-    "products_inferred": [],
+    "products_inferred": [
+      "spirits"
+    ],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3163,11 +3439,11 @@
     "osm_url": "https://www.openstreetmap.org/way/462640466"
   },
   {
-    "id": "osm-way-493390106",
-    "name": "Vinarstvo in vinotoč Mak",
+    "id": "osm-way-466381357",
+    "name": "Vinarija Novak",
     "name_is_fallback": false,
-    "lat": 46.568334,
-    "lon": 15.692957,
+    "lat": 46.503373,
+    "lon": 16.265972,
     "region_id": "si-all",
     "country": "SI",
     "categories": [
@@ -3186,6 +3462,75 @@
       "wine"
     ],
     "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Banfi 204",
+      "postcode": null,
+      "city": "Štrigova",
+      "formatted": "Banfi 204, Štrigova"
+    },
+    "contacts": {
+      "website": "https://www.vina-novak.hr/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/466381357"
+  },
+  {
+    "id": "osm-way-493390106",
+    "name": "Vinarstvo in vinotoč Mak",
+    "name_is_fallback": false,
+    "lat": 46.568334,
+    "lon": 15.692957,
+    "region_id": "si-all",
+    "country": "SI",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine",
+      "spirits"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [
+      "spirits"
+    ],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -3662,7 +4007,7 @@
     },
     "contacts": {
       "website": "https://www.cebeljematice.si/",
-      "phone": "+386 01 361 2428;+386 041 656 441"
+      "phone": "+386 01 361 2428"
     },
     "amenities": {
       "tasting": false,
@@ -4081,6 +4426,76 @@
     "osm_url": "https://www.openstreetmap.org/node/5902884416"
   },
   {
+    "id": "osm-node-6458282558",
+    "name": "Mlekomat",
+    "name_is_fallback": false,
+    "lat": 46.044714,
+    "lon": 13.676716,
+    "region_id": "si-all",
+    "country": "SI",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6458282558"
+  },
+  {
     "id": "osm-node-12062755046",
     "name": "Farm Pr' Fatu",
     "name_is_fallback": false,
@@ -4261,135 +4676,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6163743517"
   },
   {
-    "id": "osm-node-6855341553",
-    "name": "Kmetija Pr Kendu",
-    "name_is_fallback": false,
-    "lat": 46.048049,
-    "lon": 13.950943,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.facebook.com/Kmetija-pr-Kendu-405773999486738/?fref=nf",
-      "phone": "+386 (0)41 205 903"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6855341553"
-  },
-  {
-    "id": "osm-node-11067073905",
-    "name": "Berryshka destilarna gina in čokoladnica",
-    "name_is_fallback": false,
-    "lat": 45.749327,
-    "lon": 15.036207,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "producer"
-    ],
-    "craft": "distillery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "spirits"
-    ],
-    "products_confirmed": [
-      "spirits"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su,PH 12:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Su,PH 12:00-21:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11067073905"
-  },
-  {
     "id": "osm-node-12425573294",
     "name": "Medomat",
     "name_is_fallback": false,
@@ -4456,6 +4742,66 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12425573294"
+  },
+  {
+    "id": "osm-node-13612842102",
+    "name": "SteirerREIS",
+    "name_is_fallback": false,
+    "lat": 46.743202,
+    "lon": 15.981843,
+    "region_id": "si-all",
+    "country": "SI",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://steirischerreis.at/",
+      "phone": "+43 664 9606390"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13612842102"
   },
   {
     "id": "osm-node-4594153571",
@@ -4654,72 +5000,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11673281711"
-  },
-  {
-    "id": "osm-node-12450646001",
-    "name": "Stara klet Lilek",
-    "name_is_fallback": false,
-    "lat": 46.675231,
-    "lon": 15.660469,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "2212",
-      "city": null,
-      "formatted": "2212"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+386 40 810 173"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12450646001"
   },
   {
     "id": "osm-way-296998837",
@@ -6112,77 +6392,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6458209042"
   },
   {
-    "id": "osm-node-6458282558",
-    "name": "Mlekomat",
-    "name_is_fallback": false,
-    "lat": 46.044714,
-    "lon": 13.676716,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_confirmed": [
-      "raw_milk"
-    ],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6458282558"
-  },
-  {
     "id": "osm-node-13193544522",
     "name": "Автомат • Kmetija Jamšek",
     "name_is_fallback": true,
@@ -6317,72 +6526,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1227669856"
   },
   {
-    "id": "osm-node-7196724524",
-    "name": "Hiša vina Kamenško",
-    "name_is_fallback": false,
-    "lat": 46.00122,
-    "lon": 15.196658,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "on call only",
-      "self_service": null,
-      "raw": "on call only"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7196724524"
-  },
-  {
     "id": "osm-node-11908520087",
     "name": "Mlekomat",
     "name_is_fallback": false,
@@ -6447,192 +6590,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11908520087"
-  },
-  {
-    "id": "osm-node-12588126539",
-    "name": "Vinarstvo ŠUC",
-    "name_is_fallback": false,
-    "lat": 45.755344,
-    "lon": 13.82924,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 08:30-19:30",
-      "self_service": null,
-      "raw": "Mo-Su 08:30-19:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12588126539"
-  },
-  {
-    "id": "osm-node-13092288281",
-    "name": "Kmetija pr Jurk",
-    "name_is_fallback": false,
-    "lat": 46.233149,
-    "lon": 14.181422,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kališe 6",
-      "postcode": "4228",
-      "city": "Železniki",
-      "formatted": "Kališe 6, 4228 Železniki"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+386 31 432 213"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Bogat izbor sadnih in mlečnih izdelkov.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13092288281"
-  },
-  {
-    "id": "osm-way-585444859",
-    "name": "Vrtnarstvo Čebron",
-    "name_is_fallback": false,
-    "lat": 45.930509,
-    "lon": 13.640029,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Trg Ivana Roba 3",
-      "postcode": "5290",
-      "city": "Šempeter pri Gorici",
-      "formatted": "Trg Ivana Roba 3, 5290 Šempeter pri Gorici"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+386 5 393 62 17"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/585444859"
   },
   {
     "id": "osm-node-4225729741",
@@ -6701,6 +6658,66 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4225729741"
+  },
+  {
+    "id": "osm-node-6537190638",
+    "name": "Автомат • Schäferei Kurihof, www.kurihof.at",
+    "name_is_fallback": true,
+    "lat": 46.624641,
+    "lon": 15.462675,
+    "region_id": "si-all",
+    "country": "SI",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.kurihof.at/hof/kuriosk/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6537190638"
   },
   {
     "id": "osm-node-7475844274",
@@ -6973,72 +6990,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11378062394"
-  },
-  {
-    "id": "osm-node-11501032016",
-    "name": "Trgovina in posredništvo s sadjem in zelenjavo, Andrej Toš s.p.",
-    "name_is_fallback": false,
-    "lat": 46.527299,
-    "lon": 15.932778,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Vitomarci 72",
-      "postcode": "2255",
-      "city": "Vitomarci",
-      "formatted": "Vitomarci 72, 2255 Vitomarci"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11501032016"
   },
   {
     "id": "osm-node-11515783714",
@@ -7446,7 +7397,7 @@
     "name": "Hiša Somian",
     "name_is_fallback": false,
     "lat": 46.548659,
-    "lon": 15.588669,
+    "lon": 15.58867,
     "region_id": "si-all",
     "country": "SI",
     "categories": [
@@ -7620,7 +7571,7 @@
       "workshops": false
     },
     "notes": null,
-    "organic": false,
+    "organic": true,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -7772,66 +7723,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1355831508"
   },
   {
-    "id": "osm-node-9624321892",
-    "name": "Tržnica lokalnik pridelkov",
-    "name_is_fallback": false,
-    "lat": 45.793094,
-    "lon": 14.363407,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We,Sa 08:00-12:00",
-      "self_service": null,
-      "raw": "We,Sa 08:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9624321892"
-  },
-  {
     "id": "osm-node-9865424819",
     "name": "Фермерский автомат • Сыр, Колбасы",
     "name_is_fallback": true,
@@ -7901,66 +7792,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9865424819"
-  },
-  {
-    "id": "osm-node-9895666822",
-    "name": "Hiša Dobrot",
-    "name_is_fallback": false,
-    "lat": 45.650282,
-    "lon": 15.317181,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-16:00; Sa 09:00-13:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-16:00; Sa 09:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9895666822"
   },
   {
     "id": "osm-node-10110723093",
@@ -8172,12 +8003,15 @@
       "drinks"
     ],
     "products_l2": [
-      "wine"
+      "wine",
+      "spirits"
     ],
     "products_confirmed": [
       "wine"
     ],
-    "products_inferred": [],
+    "products_inferred": [
+      "spirits"
+    ],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -8281,40 +8115,44 @@
     "osm_url": "https://www.openstreetmap.org/node/12240729395"
   },
   {
-    "id": "osm-node-13524002960",
-    "name": "Kmetija KOBAL",
+    "id": "osm-node-12450646001",
+    "name": "Stara klet Lilek",
     "name_is_fallback": false,
-    "lat": 45.864009,
-    "lon": 13.961123,
+    "lat": 46.675231,
+    "lon": 15.660469,
     "region_id": "si-all",
     "country": "SI",
     "categories": [
-      "farm_shop"
+      "producer"
     ],
-    "craft": null,
+    "craft": "winery",
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
     "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
       "raw": null
     },
-    "payments": [
-      "cash"
-    ],
+    "payments": [],
     "address": {
-      "street": "Vrhpolje 40",
-      "postcode": "5271",
-      "city": "Vipava",
-      "formatted": "Vrhpolje 40, 5271 Vipava"
+      "street": null,
+      "postcode": "2212",
+      "city": null,
+      "formatted": null
     },
     "contacts": {
       "website": null,
-      "phone": null
+      "phone": "+386 40 810 173"
     },
     "amenities": {
       "tasting": false,
@@ -8327,20 +8165,20 @@
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
-    "own_production": false,
+    "own_production": true,
     "pick_your_own": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 25,
-      "has_address": true,
+      "score": 50,
+      "has_address": false,
       "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
+      "has_contact": true,
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13524002960"
+    "osm_url": "https://www.openstreetmap.org/node/12450646001"
   },
   {
     "id": "osm-node-13610254888",
@@ -8475,128 +8313,6 @@
     "osm_url": "https://www.openstreetmap.org/way/448106239"
   },
   {
-    "id": "osm-way-1249165302",
-    "name": "Tržnica",
-    "name_is_fallback": false,
-    "lat": 45.954898,
-    "lon": 13.645718,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"Monday - Saturday: until noon\"",
-      "self_service": null,
-      "raw": "\"Monday - Saturday: until noon\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1249165302"
-  },
-  {
-    "id": "osm-node-13919694709",
-    "name": "Samopostrežna stojnica kmetije Zajmen",
-    "name_is_fallback": false,
-    "lat": 46.414933,
-    "lon": 14.304258,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "031 866 687"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13919694709"
-  },
-  {
     "id": "osm-node-14160415365",
     "name": "Автомат • Kmetija Jeraj",
     "name_is_fallback": true,
@@ -8666,66 +8382,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14160415365"
   },
   {
-    "id": "osm-node-3395242208",
-    "name": "Tikva, ekološka in izletniška kmetija",
-    "name_is_fallback": false,
-    "lat": 46.553733,
-    "lon": 15.582051,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lackova cesta 267",
-      "postcode": null,
-      "city": null,
-      "formatted": "Lackova cesta 267"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3395242208"
-  },
-  {
     "id": "osm-node-4765196521",
     "name": "Milkmachine",
     "name_is_fallback": false,
@@ -8792,186 +8448,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4765196521"
-  },
-  {
-    "id": "osm-node-6272041934",
-    "name": "EKOLOŠKO UGLAŠENA KMETIJA ZVONIK",
-    "name_is_fallback": false,
-    "lat": 46.589506,
-    "lon": 14.866662,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Jamnica 2",
-      "postcode": "2391",
-      "city": "Jamnica",
-      "formatted": "Jamnica 2, 2391 Jamnica"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6272041934"
-  },
-  {
-    "id": "osm-node-7915785221",
-    "name": "Kmetija Grokič",
-    "name_is_fallback": true,
-    "lat": 45.912867,
-    "lon": 13.630076,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Krožna cesta 42a",
-      "postcode": "5290",
-      "city": "Vrtojba",
-      "formatted": "Krožna cesta 42a, 5290 Vrtojba"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7915785221"
-  },
-  {
-    "id": "osm-node-8418908017",
-    "name": "Ekološka kmetija Jasa",
-    "name_is_fallback": false,
-    "lat": 45.488406,
-    "lon": 13.80371,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Boršt 60d",
-      "postcode": "6273",
-      "city": "Marezige",
-      "formatted": "Boršt 60d, 6273 Marezige"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8418908017"
   },
   {
     "id": "osm-node-9084672244",
@@ -9110,126 +8586,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9460478732"
   },
   {
-    "id": "osm-node-11051866572",
-    "name": "Kmetija Dolinar",
-    "name_is_fallback": false,
-    "lat": 46.050924,
-    "lon": 14.423504,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Razori 1",
-      "postcode": "1356",
-      "city": "Dobrova",
-      "formatted": "Razori 1, 1356 Dobrova"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11051866572"
-  },
-  {
-    "id": "osm-node-11918318069",
-    "name": "AGROMARKET, KMETIJSKA ZADRUGA VIPAVA z.o.o.",
-    "name_is_fallback": false,
-    "lat": 45.840067,
-    "lon": 13.958476,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Goriška cesta 13",
-      "postcode": null,
-      "city": null,
-      "formatted": "Goriška cesta 13"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11918318069"
-  },
-  {
     "id": "osm-node-14075079538",
     "name": "Автомат • Kmetija Zaverl",
     "name_is_fallback": true,
@@ -9296,126 +8652,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14075079538"
-  },
-  {
-    "id": "osm-way-436359603",
-    "name": "Emilija Jeneš",
-    "name_is_fallback": false,
-    "lat": 46.628609,
-    "lon": 16.219494,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lipovci 81",
-      "postcode": "9231",
-      "city": "Beltinci",
-      "formatted": "Lipovci 81, 9231 Beltinci"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/436359603"
-  },
-  {
-    "id": "osm-way-1082051883",
-    "name": "Фермерская лавка (Dobračevska ulica)",
-    "name_is_fallback": true,
-    "lat": 46.054627,
-    "lon": 14.113905,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dobračevska ulica 23",
-      "postcode": "4226",
-      "city": "Žiri",
-      "formatted": "Dobračevska ulica 23, 4226 Žiri"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1082051883"
   },
   {
     "id": "osm-node-4089654396",
@@ -12340,72 +11576,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10821857469"
-  },
-  {
-    "id": "osm-node-11263149674",
-    "name": "Автомат • kmetijska zadruga Laško",
-    "name_is_fallback": true,
-    "lat": 46.153831,
-    "lon": 15.232256,
-    "region_id": "si-all",
-    "country": "SI",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [
-      "eggs"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11263149674"
   },
   {
     "id": "osm-node-11816460428",

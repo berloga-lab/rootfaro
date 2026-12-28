@@ -49,7 +49,7 @@
     "name": "Poljoprivredna apoteka Graficom",
     "region_id": "ba-all",
     "osm_url": "https://www.openstreetmap.org/node/8551836344",
-    "quarantine_reason": "empty_card_no_data"
+    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-10536632354",
@@ -61,6 +61,20 @@
       "name": "Stole"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-node-10802176804",
+    "name": "P.Z. Mladeškovci",
+    "region_id": "ba-all",
+    "osm_url": "https://www.openstreetmap.org/node/10802176804",
+    "quarantine_reason": "empty_products_incomplete"
+  },
+  {
+    "id": "osm-node-10839693690",
+    "name": "S.Velkompani",
+    "region_id": "ba-all",
+    "osm_url": "https://www.openstreetmap.org/node/10839693690",
+    "quarantine_reason": "empty_products_incomplete"
   },
   {
     "id": "osm-node-11602557533",
@@ -145,6 +159,25 @@
     "tags": {
       "craft": "winery",
       "name": "Knebu Winery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-node-13439448195",
+    "name": "Destilerija \"Kristal\"",
+    "region_id": "ba-all",
+    "osm_url": "https://www.openstreetmap.org/node/13439448195",
+    "tags": {
+      "addr:city": "Ugljevička Obrijež",
+      "addr:housenumber": "348",
+      "addr:place": "Угљевичка Обријеж",
+      "addr:postcode": "76330",
+      "craft": "distillery",
+      "name": "Destilerija \"Kristal\"",
+      "name:sr": "Дестилерија \"Кристал\"",
+      "operator": "Nenad Todorović, samostalni preduzetnik",
+      "product": "brandy",
+      "website": "https://www.instagram.com/destilerija.kristal/"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
   },

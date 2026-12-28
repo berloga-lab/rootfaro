@@ -318,69 +318,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13266419780"
   },
   {
-    "id": "osm-node-5714977239",
-    "name": "Castrum HIve",
-    "name_is_fallback": false,
-    "lat": 46.616309,
-    "lon": 23.453743,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "152b",
-      "postcode": null,
-      "city": null,
-      "formatted": "152b"
-    },
-    "contacts": {
-      "website": "https://castrumhive.ro/",
-      "phone": "+40763667035"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5714977239"
-  },
-  {
     "id": "osm-node-3221785014",
     "name": "Vinuri de Măcin Crama Dobrogeană",
     "name_is_fallback": false,
@@ -835,6 +772,69 @@
     "osm_url": "https://www.openstreetmap.org/node/5522647672"
   },
   {
+    "id": "osm-node-5714977239",
+    "name": "Castrum HIve",
+    "name_is_fallback": false,
+    "lat": 46.616309,
+    "lon": 23.453743,
+    "region_id": "ro-all",
+    "country": "RO",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://castrumhive.ro/",
+      "phone": "+40763667035"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5714977239"
+  },
+  {
     "id": "osm-node-6054062588",
     "name": "Biocoop Sibiu",
     "name_is_fallback": false,
@@ -985,10 +985,10 @@
     },
     "payments": [],
     "address": {
-      "street": "434",
+      "street": null,
       "postcode": null,
       "city": "Fințești",
-      "formatted": "434, Fințești"
+      "formatted": "Fințești"
     },
     "contacts": {
       "website": "https://www.lacertawinery.ro/",
@@ -1117,10 +1117,10 @@
     },
     "payments": [],
     "address": {
-      "street": "472",
+      "street": null,
       "postcode": null,
       "city": "Gura Vadului",
-      "formatted": "472, Gura Vadului"
+      "formatted": "Gura Vadului"
     },
     "contacts": {
       "website": "https://budureasca.ro/",
@@ -1553,7 +1553,7 @@
     "name": "Crama Trantu",
     "name_is_fallback": false,
     "lat": 44.311731,
-    "lon": 28.032957,
+    "lon": 28.032958,
     "region_id": "ro-all",
     "country": "RO",
     "categories": [
@@ -1698,12 +1698,15 @@
       "drinks"
     ],
     "products_l2": [
-      "wine"
+      "wine",
+      "spirits"
     ],
     "products_confirmed": [
       "wine"
     ],
-    "products_inferred": [],
+    "products_inferred": [
+      "spirits"
+    ],
     "hours": {
       "shop": "12:00-24:00",
       "self_service": null,
@@ -2001,75 +2004,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5212707451"
   },
   {
-    "id": "osm-node-13198124270",
-    "name": "Partener Cramele Recaș",
-    "name_is_fallback": false,
-    "lat": 45.11128,
-    "lon": 24.363113,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-19:00; Sa 09:00-16:00; Su off",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-19:00; Sa 09:00-16:00; Su off"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13198124270"
-  },
-  {
     "id": "osm-node-12246608223",
     "name": "Crama Copaci",
     "name_is_fallback": false,
@@ -2270,132 +2204,6 @@
     "osm_url": "https://www.openstreetmap.org/way/786937687"
   },
   {
-    "id": "osm-node-5591051835",
-    "name": "BIO FARM Recea Cristur",
-    "name_is_fallback": false,
-    "lat": 47.078271,
-    "lon": 23.509885,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "132",
-      "postcode": null,
-      "city": "Recea-Cristur",
-      "formatted": "132, Recea-Cristur"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+4 0786 716 013"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5591051835"
-  },
-  {
-    "id": "osm-node-13171762485",
-    "name": "Crama Liuta, Podgoria Babadag",
-    "name_is_fallback": false,
-    "lat": 45.178358,
-    "lon": 28.804353,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Sa 09:00-17:00",
-      "self_service": null,
-      "raw": "Tu-Sa 09:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13171762485"
-  },
-  {
     "id": "osm-node-13188738547",
     "name": "Apicola",
     "name_is_fallback": false,
@@ -2526,72 +2334,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13427923384"
-  },
-  {
-    "id": "osm-node-13556427034",
-    "name": "Crama Hanul Domnesc Panciu",
-    "name_is_fallback": false,
-    "lat": 45.095917,
-    "lon": 24.373717,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-13:00,16:00-20:00; Sa 09:00-12:00; Su off",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-13:00,16:00-20:00; Sa 09:00-12:00; Su off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13556427034"
   },
   {
     "id": "osm-node-5469547490",
@@ -2906,66 +2648,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13440086025"
-  },
-  {
-    "id": "osm-node-4964375121",
-    "name": "Bertis, Benedek, Bonas",
-    "name_is_fallback": false,
-    "lat": 46.770377,
-    "lon": 23.596561,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 07:00-20:00; Sa 07:00-14:00",
-      "self_service": null,
-      "raw": "Mo-Fr 07:00-20:00; Sa 07:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4964375121"
   },
   {
     "id": "osm-node-5152363611",
@@ -3384,66 +3066,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9029320841"
   },
   {
-    "id": "osm-node-11054137285",
-    "name": "MĂMĂLIGA",
-    "name_is_fallback": false,
-    "lat": 45.432578,
-    "lon": 28.051014,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:20-19:00; Sa 08:00-14:00; Su 08:00-13:30",
-      "self_service": null,
-      "raw": "Mo-Fr 08:20-19:00; Sa 08:00-14:00; Su 08:00-13:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11054137285"
-  },
-  {
     "id": "osm-node-11540015771",
     "name": "Plebanos - Pivnitele Logos",
     "name_is_fallback": false,
@@ -3576,306 +3198,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14131215316"
   },
   {
-    "id": "osm-way-221198177",
-    "name": "Agroland",
-    "name_is_fallback": false,
-    "lat": 44.655939,
-    "lon": 24.264505,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:00-13:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/221198177"
-  },
-  {
-    "id": "osm-node-4062102616",
-    "name": "Casa agricultorului",
-    "name_is_fallback": false,
-    "lat": 45.842844,
-    "lon": 24.960747,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": "Făgăraș",
-      "formatted": "Făgăraș"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4062102616"
-  },
-  {
-    "id": "osm-node-9924859439",
-    "name": "Grădina Nouă SRL",
-    "name_is_fallback": false,
-    "lat": 44.697982,
-    "lon": 25.831666,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "DC 159 471",
-      "postcode": "137075",
-      "city": "Butimanu",
-      "formatted": "DC 159 471, 137075 Butimanu"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9924859439"
-  },
-  {
-    "id": "osm-node-10728177854",
-    "name": "La Negrilă",
-    "name_is_fallback": false,
-    "lat": 44.689378,
-    "lon": 26.142272,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Șoseaua Ghermănești",
-      "postcode": null,
-      "city": "Ghermănești",
-      "formatted": "Șoseaua Ghermănești, Ghermănești"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10728177854"
-  },
-  {
-    "id": "osm-node-12055544934",
-    "name": "Aprozar",
-    "name_is_fallback": false,
-    "lat": 44.439351,
-    "lon": 26.027666,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": "București",
-      "formatted": "București"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12055544934"
-  },
-  {
     "id": "osm-node-12143488555",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -3944,37 +3266,37 @@
     "osm_url": "https://www.openstreetmap.org/node/12143488555"
   },
   {
-    "id": "osm-node-12323334828",
-    "name": "Aprozar fructe si legume",
+    "id": "osm-node-2074485919",
+    "name": "Căminul Felix",
     "name_is_fallback": false,
-    "lat": 44.37458,
-    "lon": 26.150615,
+    "lat": 47.043472,
+    "lon": 21.869953,
     "region_id": "ro-all",
     "country": "RO",
     "categories": [
-      "farm_shop"
+      "vending"
     ],
     "craft": null,
     "is_24_7": false,
-    "is_vending": false,
+    "is_vending": true,
     "products_l1": [
-      "produce"
+      "dairy_eggs"
     ],
     "products_l2": [
-      "vegetables",
-      "fruit"
+      "milk"
     ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables",
-      "fruit"
+    "products_confirmed": [
+      "milk"
     ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
       "raw": null
     },
-    "payments": [],
+    "payments": [
+      "cash"
+    ],
     "address": {
       "street": null,
       "postcode": null,
@@ -3995,67 +3317,7 @@
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12323334828"
-  },
-  {
-    "id": "osm-way-1287406618",
-    "name": "La Magda",
-    "name_is_fallback": false,
-    "lat": 44.910989,
-    "lon": 25.449668,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Șoseaua Gaiești",
-      "postcode": null,
-      "city": "Târgoviște",
-      "formatted": "Șoseaua Gaiești, Târgoviște"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
+    "self_service": true,
     "own_production": false,
     "pick_your_own": false,
     "preorder": false,
@@ -4063,13 +3325,13 @@
     "photos": [],
     "data_quality": {
       "score": 25,
-      "has_address": true,
+      "has_address": false,
       "has_hours": false,
       "has_contact": false,
-      "has_confirmed_products": false
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1287406618"
+    "osm_url": "https://www.openstreetmap.org/node/2074485919"
   },
   {
     "id": "osm-node-5212702801",
@@ -4342,66 +3604,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11188810087"
-  },
-  {
-    "id": "osm-node-12080267291",
-    "name": "Micul Fermier",
-    "name_is_fallback": false,
-    "lat": 45.200933,
-    "lon": 28.222213,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "0753831592"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12080267291"
   },
   {
     "id": "osm-node-12125431644",
@@ -5139,72 +4341,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9527706799"
-  },
-  {
-    "id": "osm-node-9816661784",
-    "name": "tejautomata",
-    "name_is_fallback": false,
-    "lat": 45.853918,
-    "lon": 25.68392,
-    "region_id": "ro-all",
-    "country": "RO",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9816661784"
   },
   {
     "id": "osm-node-9951030540",
@@ -6263,11 +5399,11 @@
     "osm_url": "https://www.openstreetmap.org/node/14380101704"
   },
   {
-    "id": "osm-way-1210957201",
-    "name": "Produse Lactate Taranesti",
-    "name_is_fallback": false,
-    "lat": 45.162886,
-    "lon": 26.815718,
+    "id": "osm-way-1187344684",
+    "name": "Пасека • Мёд",
+    "name_is_fallback": true,
+    "lat": 47.997405,
+    "lon": 23.698513,
     "region_id": "ro-all",
     "country": "RO",
     "categories": [
@@ -6277,15 +5413,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "dairy_eggs"
+      "honey_pantry"
     ],
     "products_l2": [
-      "dairy_general"
+      "honey"
     ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "dairy_general"
+    "products_confirmed": [
+      "honey"
     ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -6319,13 +5455,79 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 10,
+      "score": 25,
       "has_address": false,
       "has_hours": false,
       "has_contact": false,
-      "has_confirmed_products": false
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1210957201"
+    "osm_url": "https://www.openstreetmap.org/way/1187344684"
+  },
+  {
+    "id": "osm-way-1187344695",
+    "name": "Пасека • Мёд",
+    "name_is_fallback": true,
+    "lat": 47.998564,
+    "lon": 23.698616,
+    "region_id": "ro-all",
+    "country": "RO",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "products_confirmed": [
+      "honey"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/1187344695"
   }
 ]

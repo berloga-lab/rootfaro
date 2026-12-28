@@ -377,7 +377,7 @@
     },
     "contacts": {
       "website": "https://www.fotisorfozde.hu/",
-      "phone": "+36307218677;+36309443421"
+      "phone": "+36307218677"
     },
     "amenities": {
       "tasting": false,
@@ -773,7 +773,7 @@
     },
     "contacts": {
       "website": "http://ottopince.hu/",
-      "phone": "+36 20 470 9086;+36 99 324 441"
+      "phone": "+36 20 470 9086"
     },
     "amenities": {
       "tasting": false,
@@ -1235,7 +1235,7 @@
     },
     "contacts": {
       "website": "https://www.gyorilikor.hu/",
-      "phone": "+36 96 312 535;+36 96 322 134;+36 96 312 398"
+      "phone": "+36 96 312 535"
     },
     "amenities": {
       "tasting": false,
@@ -1400,7 +1400,7 @@
     "name": "Dörgicsélő",
     "name_is_fallback": false,
     "lat": 46.908921,
-    "lon": 17.731562,
+    "lon": 17.731561,
     "region_id": "hu-all",
     "country": "HU",
     "categories": [
@@ -1859,75 +1859,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12107754928"
   },
   {
-    "id": "osm-node-14173231916",
-    "name": "Gombai Chili",
-    "name_is_fallback": false,
-    "lat": 47.367655,
-    "lon": 19.521309,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "mushrooms"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "mushrooms"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Nefelejcs utca 28",
-      "postcode": "2217",
-      "city": "Gomba",
-      "formatted": "Nefelejcs utca 28, 2217 Gomba"
-    },
-    "contacts": {
-      "website": "https://gombaichili.hu",
-      "phone": "+36 20 969 2823"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14173231916"
-  },
-  {
     "id": "osm-node-3469930479",
     "name": "Hímesudvar pincészet",
     "name_is_fallback": false,
@@ -2264,7 +2195,7 @@
     "id": "osm-way-506526749",
     "name": "Blasinszky Méhészet",
     "name_is_fallback": false,
-    "lat": 46.261598,
+    "lat": 46.261599,
     "lon": 20.149871,
     "region_id": "hu-all",
     "country": "HU",
@@ -2921,44 +2852,41 @@
     "osm_url": "https://www.openstreetmap.org/way/1236009108"
   },
   {
-    "id": "osm-node-2157366180",
-    "name": "Szent Antal Pince",
+    "id": "osm-node-14173231916",
+    "name": "Gombai Chili",
     "name_is_fallback": false,
-    "lat": 46.801247,
-    "lon": 17.452792,
+    "lat": 47.367655,
+    "lon": 19.521309,
     "region_id": "hu-all",
     "country": "HU",
     "categories": [
-      "producer"
+      "farm_shop"
     ],
-    "craft": "winery",
+    "craft": null,
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
     "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
       "raw": null
     },
-    "payments": [],
+    "payments": [
+      "cash",
+      "card"
+    ],
     "address": {
-      "street": null,
-      "postcode": "8264",
-      "city": null,
-      "formatted": "8264"
+      "street": "Nefelejcs utca 28",
+      "postcode": "2217",
+      "city": "Gomba",
+      "formatted": "Nefelejcs utca 28, 2217 Gomba"
     },
     "contacts": {
-      "website": "http://szentantalpince.hu",
-      "phone": "+36 30 204 2590"
+      "website": "https://gombaichili.hu",
+      "phone": "+36 20 969 2823"
     },
     "amenities": {
       "tasting": false,
@@ -2977,14 +2905,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 75,
+      "score": 50,
       "has_address": true,
       "has_hours": false,
       "has_contact": true,
-      "has_confirmed_products": true
+      "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2157366180"
+    "osm_url": "https://www.openstreetmap.org/node/14173231916"
   },
   {
     "id": "osm-node-3351742634",
@@ -3420,7 +3348,7 @@
     },
     "contacts": {
       "website": "https://www.homokypinceszet.hu/",
-      "phone": "+36 47 398 028;+36 30 249 1888"
+      "phone": "+36 47 398 028"
     },
     "amenities": {
       "tasting": false,
@@ -4344,7 +4272,7 @@
     },
     "contacts": {
       "website": "https://mikloscsabi.com/",
-      "phone": "+36 20 315 2003;+36 30 690 3380"
+      "phone": "+36 20 315 2003"
     },
     "amenities": {
       "tasting": false,
@@ -4476,7 +4404,7 @@
     },
     "contacts": {
       "website": "https://mezesem.hu",
-      "phone": "+36 20 326 2238;+36 20 566 8512"
+      "phone": "+36 20 326 2238"
     },
     "amenities": {
       "tasting": false,
@@ -4542,7 +4470,7 @@
     },
     "contacts": {
       "website": "https://garaipince.hu/",
-      "phone": "+36 20 264 4640;+36 20 915 9671;+36 20 945 4377;+36 20 951 8843;+36 30 216 7307;+36 30 444 8594;+36 30 510 6363;+36 70 385 0138;+36 70 612 8101"
+      "phone": "+36 20 264 4640"
     },
     "amenities": {
       "tasting": false,
@@ -4866,7 +4794,7 @@
     },
     "contacts": {
       "website": "http://www.naphegypinceszet.hu",
-      "phone": "+36 79 361 006;+36 30 466 2280"
+      "phone": "+36 79 361 006"
     },
     "amenities": {
       "tasting": false,
@@ -4998,7 +4926,7 @@
     },
     "contacts": {
       "website": "http://rezkatlanpalinka.hu/",
-      "phone": "+36-20-443-4445;+36-20-409-8282"
+      "phone": "+36-20-443-4445"
     },
     "amenities": {
       "tasting": false,
@@ -5526,7 +5454,7 @@
     },
     "contacts": {
       "website": null,
-      "phone": "+36 70 361 8421;+36 70 230 4713"
+      "phone": "+36 70 361 8421"
     },
     "amenities": {
       "tasting": false,
@@ -8504,7 +8432,7 @@
     "name": "Gemenc Distillery",
     "name_is_fallback": false,
     "lat": 46.204771,
-    "lon": 18.806974,
+    "lon": 18.806973,
     "region_id": "hu-all",
     "country": "HU",
     "categories": [
@@ -8828,6 +8756,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/1547366544"
+  },
+  {
+    "id": "osm-node-2157366180",
+    "name": "Szent Antal Pince",
+    "name_is_fallback": false,
+    "lat": 46.801247,
+    "lon": 17.452792,
+    "region_id": "hu-all",
+    "country": "HU",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "8264",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://szentantalpince.hu",
+      "phone": "+36 30 204 2590"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2157366180"
   },
   {
     "id": "osm-node-3010712386",
@@ -9556,72 +9550,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9722540862"
   },
   {
-    "id": "osm-node-10212120233",
-    "name": "Gombalaton",
-    "name_is_fallback": false,
-    "lat": 47.044536,
-    "lon": 18.000279,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "mushrooms"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "mushrooms"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "http://gombalaton.hu/",
-      "phone": "+36 70 313 4963"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10212120233"
-  },
-  {
     "id": "osm-node-10976328426",
     "name": "Pelle Pince",
     "name_is_fallback": false,
@@ -10276,68 +10204,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5281695253"
   },
   {
-    "id": "osm-node-6820840719",
-    "name": "Jász-Felafa Faipari Kft.",
-    "name_is_fallback": false,
-    "lat": 47.638461,
-    "lon": 19.988019,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:00-12:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Dobó István utca 14",
-      "postcode": "5123",
-      "city": "Jászárokszállás",
-      "formatted": "Dobó István utca 14, 5123 Jászárokszállás"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6820840719"
-  },
-  {
     "id": "osm-node-7142789043",
     "name": "Tojás",
     "name_is_fallback": false,
@@ -10784,11 +10650,11 @@
     "osm_url": "https://www.openstreetmap.org/node/7566791382"
   },
   {
-    "id": "osm-way-319801403",
-    "name": "Fészer Kertészkedők boltja",
+    "id": "osm-node-10212120233",
+    "name": "Gombalaton",
     "name_is_fallback": false,
-    "lat": 47.869758,
-    "lon": 21.113522,
+    "lat": 47.044536,
+    "lon": 18.000279,
     "region_id": "hu-all",
     "country": "HU",
     "categories": [
@@ -10806,19 +10672,16 @@
       "self_service": null,
       "raw": null
     },
-    "payments": [
-      "cash",
-      "card"
-    ],
+    "payments": [],
     "address": {
-      "street": "Petőfi utca 1",
-      "postcode": "4090",
-      "city": "Polgár",
-      "formatted": "Petőfi utca 1, 4090 Polgár"
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
     },
     "contacts": {
-      "website": null,
-      "phone": "+36 52 950 503"
+      "website": "http://gombalaton.hu/",
+      "phone": "+36 70 313 4963"
     },
     "amenities": {
       "tasting": false,
@@ -10837,14 +10700,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 50,
-      "has_address": true,
+      "score": 25,
+      "has_address": false,
       "has_hours": false,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/319801403"
+    "osm_url": "https://www.openstreetmap.org/node/10212120233"
   },
   {
     "id": "osm-node-3536502735",
@@ -11016,7 +10879,7 @@
     },
     "contacts": {
       "website": null,
-      "phone": "+36 20 886 1713;+36 20 886 2329"
+      "phone": "+36 20 886 1713"
     },
     "amenities": {
       "tasting": false,
@@ -11478,7 +11341,7 @@
     },
     "contacts": {
       "website": null,
-      "phone": "+36 20 482 9020;+36 70 364 4268"
+      "phone": "+36 20 482 9020"
     },
     "amenities": {
       "tasting": false,
@@ -11707,66 +11570,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12125397887"
   },
   {
-    "id": "osm-node-12361267444",
-    "name": "Bábolna Takarmány bolt",
-    "name_is_fallback": false,
-    "lat": 47.665632,
-    "lon": 18.329172,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-16:00; Sa 08:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-16:00; Sa 08:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Tavasz utca 77",
-      "postcode": "2890",
-      "city": "Tata",
-      "formatted": "Tavasz utca 77, 2890 Tata"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12361267444"
-  },
-  {
     "id": "osm-node-12507392171",
     "name": "Termelői Méz",
     "name_is_fallback": false,
@@ -11963,66 +11766,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13071119006"
-  },
-  {
-    "id": "osm-node-14306170901",
-    "name": "Savanyúságos",
-    "name_is_fallback": false,
-    "lat": 46.894801,
-    "lon": 18.614501,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Th 08:00-15:30; Fr 08:00-18:00; Sa 08:00-14:00",
-      "self_service": null,
-      "raw": "Mo-Th 08:00-15:30; Fr 08:00-18:00; Sa 08:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Ady Endre út 19",
-      "postcode": "7000",
-      "city": "Sárbogárd",
-      "formatted": "Ady Endre út 19, 7000 Sárbogárd"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14306170901"
   },
   {
     "id": "osm-way-289558064",
@@ -12355,72 +12098,6 @@
     "osm_url": "https://www.openstreetmap.org/way/629155176"
   },
   {
-    "id": "osm-way-975608906",
-    "name": "Szeszfőzde",
-    "name_is_fallback": false,
-    "lat": 48.077126,
-    "lon": 19.693877,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "producer"
-    ],
-    "craft": "distillery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "spirits"
-    ],
-    "products_confirmed": [
-      "spirits"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Külterület",
-      "postcode": "3131",
-      "city": "Sóshartyán",
-      "formatted": "Külterület, 3131 Sóshartyán"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+36-70-772-8200, +36-70-772-8199"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/975608906"
-  },
-  {
     "id": "osm-way-1021421299",
     "name": "Nágl - Szelle Pince ( Weinkeller / Traditional Winecellar / borospince )",
     "name_is_fallback": false,
@@ -12524,7 +12201,7 @@
     },
     "contacts": {
       "website": null,
-      "phone": "+36 20 419 3478; +36 60 342 4238"
+      "phone": "+36 20 419 3478"
     },
     "amenities": {
       "tasting": false,
@@ -13941,74 +13618,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5912358619"
   },
   {
-    "id": "osm-node-6912068934",
-    "name": "Zsiborgó",
-    "name_is_fallback": false,
-    "lat": 47.457749,
-    "lon": 18.940324,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 07:00-18:00; Sa 08:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 07:00-18:00; Sa 08:00-12:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6912068934"
-  },
-  {
     "id": "osm-node-8374845523",
     "name": "Kovács Borház",
     "name_is_fallback": false,
@@ -15333,267 +14942,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1452184982"
   },
   {
-    "id": "osm-node-13732252182",
-    "name": "Tarjáni Savanyúság",
-    "name_is_fallback": false,
-    "lat": 48.078429,
-    "lon": 19.789588,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:00-19:00; Su 08:00-17:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:00-19:00; Su 08:00-17:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13732252182"
-  },
-  {
-    "id": "osm-way-1202075465",
-    "name": "Dabas Dinnye",
-    "name_is_fallback": false,
-    "lat": 47.192227,
-    "lon": 19.330108,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Jul 01-Aug 08",
-      "self_service": null,
-      "raw": "Jul 01-Aug 08"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1202075465"
-  },
-  {
-    "id": "osm-node-2509911851",
-    "name": "Bor, pálinka, lakáskultura",
-    "name_is_fallback": false,
-    "lat": 47.642845,
-    "lon": 18.313562,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine",
-      "spirits"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [
-      "spirits"
-    ],
-    "hours": {
-      "shop": "Mo-Fr 09:30-17:00; Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:30-17:00; Sa 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Magyar Pálinka- és Borház, Lakásfelszerelés Ajándék Üzlet TATA",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2509911851"
-  },
-  {
-    "id": "osm-node-4096715252",
-    "name": "Винодельня",
-    "name_is_fallback": true,
-    "lat": 47.851579,
-    "lon": 20.412469,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 07:30-14:00",
-      "self_service": null,
-      "raw": "Mo-Fr 07:30-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4096715252"
-  },
-  {
     "id": "osm-node-4952308598",
     "name": "Молокомат 24/7",
     "name_is_fallback": true,
@@ -15658,138 +15006,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4952308598"
-  },
-  {
-    "id": "osm-node-7752026317",
-    "name": "Nyári pince",
-    "name_is_fallback": false,
-    "lat": 46.83757,
-    "lon": 17.450948,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 14:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Su 14:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7752026317"
-  },
-  {
-    "id": "osm-node-8919794584",
-    "name": "Vollain Pincészet",
-    "name_is_fallback": false,
-    "lat": 47.04812,
-    "lon": 18.012168,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-12:00, 13:00-17:00; Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-12:00, 13:00-17:00; Sa 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8919794584"
   },
   {
     "id": "osm-node-9509320549",
@@ -15924,132 +15140,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9730870049"
   },
   {
-    "id": "osm-node-9934682902",
-    "name": "Földi Jó",
-    "name_is_fallback": false,
-    "lat": 47.549288,
-    "lon": 19.221412,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Vágóhíd utca 1",
-      "postcode": "2141",
-      "city": "Csömör",
-      "formatted": "Vágóhíd utca 1, 2141 Csömör"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+36 70 771 7870"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9934682902"
-  },
-  {
-    "id": "osm-node-10981950921",
-    "name": "rejiji wines",
-    "name_is_fallback": false,
-    "lat": 45.868354,
-    "lon": 18.453788,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr,Sa 15:00-21:00",
-      "self_service": null,
-      "raw": "Fr,Sa 15:00-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10981950921"
-  },
-  {
     "id": "osm-node-13722695351",
     "name": "Baromfi mintabolt",
     "name_is_fallback": false,
@@ -16114,204 +15204,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13722695351"
-  },
-  {
-    "id": "osm-way-137086920",
-    "name": "Fodróczy Pince",
-    "name_is_fallback": false,
-    "lat": 47.475332,
-    "lon": 18.829908,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 17:00-19:00; Sa 10:00-14:00",
-      "self_service": null,
-      "raw": "Mo-Fr 17:00-19:00; Sa 10:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/137086920"
-  },
-  {
-    "id": "osm-way-381014554",
-    "name": "Pincesor",
-    "name_is_fallback": false,
-    "lat": 47.334879,
-    "lon": 18.943322,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Sa-Su",
-      "self_service": null,
-      "raw": "Sa-Su"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/381014554"
-  },
-  {
-    "id": "osm-way-1105297571",
-    "name": "Bánki Pálinkaház",
-    "name_is_fallback": false,
-    "lat": 47.935218,
-    "lon": 19.170596,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "producer"
-    ],
-    "craft": "distillery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "spirits"
-    ],
-    "products_confirmed": [
-      "spirits"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 07:00-17:00; Sa 07:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 07:00-17:00; Sa 07:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1105297571"
   },
   {
     "id": "osm-node-10629996825",
@@ -17098,66 +15990,6 @@
     "osm_url": "https://www.openstreetmap.org/way/993411760"
   },
   {
-    "id": "osm-node-3010052596",
-    "name": "Olajütő műhely és bolt",
-    "name_is_fallback": false,
-    "lat": 46.870077,
-    "lon": 16.344809,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 10:00-19:00",
-      "self_service": null,
-      "raw": "Mo-Su 10:00-19:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3010052596"
-  },
-  {
     "id": "osm-node-3010712387",
     "name": "Gyalog Pince",
     "name_is_fallback": false,
@@ -17555,66 +16387,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11711945647"
-  },
-  {
-    "id": "osm-node-11763812043",
-    "name": "Falusi vendég asztal",
-    "name_is_fallback": false,
-    "lat": 46.599467,
-    "lon": 17.175752,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "10:00-18:00",
-      "self_service": null,
-      "raw": "10:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11763812043"
   },
   {
     "id": "osm-node-11811048746",
@@ -18680,306 +17452,6 @@
     "osm_url": "https://www.openstreetmap.org/node/1276307471"
   },
   {
-    "id": "osm-node-3480656693",
-    "name": "Fodormenta gyógyászda",
-    "name_is_fallback": false,
-    "lat": 47.494846,
-    "lon": 19.107215,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Százados út 40",
-      "postcode": "1087",
-      "city": "Budapest",
-      "formatted": "Százados út 40, 1087 Budapest"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3480656693"
-  },
-  {
-    "id": "osm-node-5962960648",
-    "name": "Nagypapa Kertje",
-    "name_is_fallback": false,
-    "lat": 46.874902,
-    "lon": 19.974999,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Bíbicháti dűlő",
-      "postcode": null,
-      "city": "Lakitelek",
-      "formatted": "Bíbicháti dűlő, Lakitelek"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5962960648"
-  },
-  {
-    "id": "osm-node-11001511553",
-    "name": "Bernecebaráti, Börzsöny Tsz.-major.",
-    "name_is_fallback": false,
-    "lat": 48.035128,
-    "lon": 18.904907,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "2639",
-      "city": "Bernecebaráti",
-      "formatted": "2639 Bernecebaráti"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11001511553"
-  },
-  {
-    "id": "osm-node-14094008529",
-    "name": "Gereben Tanya",
-    "name_is_fallback": false,
-    "lat": 47.455976,
-    "lon": 19.756913,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Felsőegreskáta 7",
-      "postcode": "2760",
-      "city": "Nagykáta",
-      "formatted": "Felsőegreskáta 7, 2760 Nagykáta"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14094008529"
-  },
-  {
-    "id": "osm-way-176542699",
-    "name": "Gazdabolt",
-    "name_is_fallback": false,
-    "lat": 47.021745,
-    "lon": 17.185907,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Arany János utca 3",
-      "postcode": "8346",
-      "city": "Gógánfa",
-      "formatted": "Arany János utca 3, 8346 Gógánfa"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/176542699"
-  },
-  {
     "id": "osm-node-3172127428",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -19046,66 +17518,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3172127428"
-  },
-  {
-    "id": "osm-node-4227212042",
-    "name": "Kochnyák János",
-    "name_is_fallback": true,
-    "lat": 47.712793,
-    "lon": 18.783487,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+36 33 484 665"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4227212042"
   },
   {
     "id": "osm-node-4408341082",
@@ -19380,66 +17792,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10123908930"
   },
   {
-    "id": "osm-node-10700099123",
-    "name": "Mosolyfalva",
-    "name_is_fallback": false,
-    "lat": 47.183942,
-    "lon": 17.817972,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+36204805015"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10700099123"
-  },
-  {
     "id": "osm-node-12125424055",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -19644,66 +17996,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13853222014"
   },
   {
-    "id": "osm-way-1090923243",
-    "name": "Kecskédpuszta",
-    "name_is_fallback": false,
-    "lat": 47.982988,
-    "lon": 19.613117,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+36-30-589-7112"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1090923243"
-  },
-  {
     "id": "osm-node-1648906133",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -19768,72 +18060,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1648906133"
-  },
-  {
-    "id": "osm-node-2384509442",
-    "name": "Termelői méz",
-    "name_is_fallback": false,
-    "lat": 46.391798,
-    "lon": 17.828661,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2384509442"
   },
   {
     "id": "osm-node-3047375873",
@@ -20300,72 +18526,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7836461735"
   },
   {
-    "id": "osm-node-8988565605",
-    "name": "Szárított gomba",
-    "name_is_fallback": false,
-    "lat": 46.870844,
-    "lon": 16.353568,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "mushrooms"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "mushrooms"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8988565605"
-  },
-  {
     "id": "osm-node-9687563540",
     "name": "Gyulai Mézes Kuckó",
     "name_is_fallback": false,
@@ -20499,204 +18659,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9708962137"
   },
   {
-    "id": "osm-node-9868122984",
-    "name": "Időszakos gyümölcs árus",
-    "name_is_fallback": false,
-    "lat": 45.852879,
-    "lon": 18.254888,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9868122984"
-  },
-  {
-    "id": "osm-node-10124826651",
-    "name": "Lekvárda",
-    "name_is_fallback": false,
-    "lat": 47.999055,
-    "lon": 22.56843,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "jam"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "jam"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10124826651"
-  },
-  {
-    "id": "osm-node-10695265135",
-    "name": "Juice Bar",
-    "name_is_fallback": false,
-    "lat": 47.690695,
-    "lon": 17.643825,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "juice"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "juice"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10695265135"
-  },
-  {
     "id": "osm-node-10737165465",
     "name": "Tejárusító automata",
     "name_is_fallback": false,
@@ -20761,72 +18723,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10737165465"
-  },
-  {
-    "id": "osm-node-11305651087",
-    "name": "Földesi Tojás",
-    "name_is_fallback": false,
-    "lat": 47.958675,
-    "lon": 21.709692,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11305651087"
   },
   {
     "id": "osm-node-11850616168",
@@ -20961,72 +18857,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11871443597"
   },
   {
-    "id": "osm-node-12294804616",
-    "name": "Termelői gyümölcsvásár",
-    "name_is_fallback": false,
-    "lat": 47.472136,
-    "lon": 19.077456,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12294804616"
-  },
-  {
     "id": "osm-node-13762146529",
     "name": "Пасека • Мёд",
     "name_is_fallback": true,
@@ -21159,72 +18989,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13992721754"
   },
   {
-    "id": "osm-node-13992721755",
-    "name": "Kánaán zöldség-gyümolcs",
-    "name_is_fallback": false,
-    "lat": 47.518656,
-    "lon": 19.061309,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13992721755"
-  },
-  {
     "id": "osm-node-14213082699",
     "name": "Mézes Kuckó",
     "name_is_fallback": false,
@@ -21289,138 +19053,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14213082699"
-  },
-  {
-    "id": "osm-way-567879806",
-    "name": "Zöldségbolt",
-    "name_is_fallback": false,
-    "lat": 46.363167,
-    "lon": 20.099615,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/567879806"
-  },
-  {
-    "id": "osm-way-1269186337",
-    "name": "Zöldséges",
-    "name_is_fallback": false,
-    "lat": 48.072728,
-    "lon": 19.680607,
-    "region_id": "hu-all",
-    "country": "HU",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1269186337"
   },
   {
     "id": "osm-way-1270609891",

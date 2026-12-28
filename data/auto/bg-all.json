@@ -98,10 +98,10 @@
     },
     "payments": [],
     "address": {
-      "street": "44 17",
+      "street": null,
       "postcode": "4272",
       "city": null,
-      "formatted": "44 17, 4272"
+      "formatted": null
     },
     "contacts": {
       "website": "https://jagerhof.bg/",
@@ -124,8 +124,8 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 100,
-      "has_address": true,
+      "score": 75,
+      "has_address": false,
       "has_hours": true,
       "has_contact": true,
       "has_confirmed_products": true
@@ -264,72 +264,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5561989788"
-  },
-  {
-    "id": "osm-node-6734843452",
-    "name": "Винарска Изба Ничев",
-    "name_is_fallback": false,
-    "lat": 42.012199,
-    "lon": 25.0055,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Речна 9",
-      "postcode": null,
-      "city": "Златовръх",
-      "formatted": "Речна 9, Златовръх"
-    },
-    "contacts": {
-      "website": "https://vinarna-nitchev.business.site/",
-      "phone": "+359 89 345 9796"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Винарска изба Ничев е създадена през 2014 година и е разположена в сърцето на маврудовия регион - с. Златовръх на 10 км от Асеновград.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6734843452"
   },
   {
     "id": "osm-node-6959400947",
@@ -831,7 +765,7 @@
     },
     "contacts": {
       "website": "https://farmhopping.com/",
-      "phone": "+35970020080;+359882472009"
+      "phone": "+35970020080"
     },
     "amenities": {
       "tasting": false,
@@ -1590,6 +1524,72 @@
     "osm_url": "https://www.openstreetmap.org/node/5439207085"
   },
   {
+    "id": "osm-node-6734843452",
+    "name": "Винарска Изба Ничев",
+    "name_is_fallback": false,
+    "lat": 42.012199,
+    "lon": 25.0055,
+    "region_id": "bg-all",
+    "country": "BG",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Речна 9",
+      "postcode": null,
+      "city": "Златовръх",
+      "formatted": "Речна 9, Златовръх"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+359 89 345 9796"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Винарска изба Ничев е създадена през 2014 година и е разположена в сърцето на маврудовия регион - с. Златовръх на 10 км от Асеновград.",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6734843452"
+  },
+  {
     "id": "osm-node-11068804365",
     "name": "Пчелин, /2345-0062/",
     "name_is_fallback": false,
@@ -1654,66 +1654,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11068804365"
-  },
-  {
-    "id": "osm-node-12814006601",
-    "name": "Усмивка",
-    "name_is_fallback": false,
-    "lat": 42.7142,
-    "lon": 23.26259,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 10:30-19:30; Sa 10:30-18:00",
-      "self_service": null,
-      "raw": "Mo-Fr 10:30-19:30; Sa 10:30-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "бул. Джавахарлал Неру 711",
-      "postcode": "1324",
-      "city": null,
-      "formatted": "бул. Джавахарлал Неру 711, 1324"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12814006601"
   },
   {
     "id": "osm-node-4934047231",
@@ -2442,68 +2382,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13057593871"
   },
   {
-    "id": "osm-node-6988059915",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 43.196428,
-    "lon": 23.569658,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 08:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Su 08:00-20:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6988059915"
-  },
-  {
     "id": "osm-node-4314957997",
     "name": "Аграрика Странджа",
     "name_is_fallback": false,
@@ -2710,249 +2588,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13308200656"
   },
   {
-    "id": "osm-node-13746245443",
-    "name": "Автомат • Соник 96 ООД",
-    "name_is_fallback": true,
-    "lat": 42.67079,
-    "lon": 23.273205,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+359 88 877 7434"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13746245443"
-  },
-  {
-    "id": "osm-node-8611100100",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 42.677773,
-    "lon": 23.297099,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 10:00-18:00 \"Работи при добри метерологични условия, предимно през топлите месеци\"",
-      "self_service": null,
-      "raw": "Mo-Sa 10:00-18:00 \"Работи при добри метерологични условия, предимно през топлите месеци\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Зимата продава зелки (за кисело зеле) от паркиран ван пред сергията.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8611100100"
-  },
-  {
-    "id": "osm-node-11250605308",
-    "name": "Chilli Hills",
-    "name_is_fallback": false,
-    "lat": 42.148545,
-    "lon": 24.749774,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu,Th-Sa 11:00-20:00; Su 12:00-19:00; Mo,We off",
-      "self_service": null,
-      "raw": "Tu,Th-Sa 11:00-20:00; Su 12:00-19:00; Mo,We off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11250605308"
-  },
-  {
-    "id": "osm-node-11863178322",
-    "name": "Хора от народа",
-    "name_is_fallback": false,
-    "lat": 42.669504,
-    "lon": 23.256287,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "10:30-19:30",
-      "self_service": null,
-      "raw": "10:30-19:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11863178322"
-  },
-  {
     "id": "osm-node-11868575948",
     "name": "Пчелина на Ангел Димитров",
     "name_is_fallback": false,
@@ -3017,374 +2652,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11868575948"
-  },
-  {
-    "id": "osm-node-12400814490",
-    "name": "Магазинът на фермера",
-    "name_is_fallback": false,
-    "lat": 42.702387,
-    "lon": 23.319482,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 09:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Su 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12400814490"
-  },
-  {
-    "id": "osm-node-12741635419",
-    "name": "Лещен",
-    "name_is_fallback": false,
-    "lat": 42.698211,
-    "lon": 23.312954,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12741635419"
-  },
-  {
-    "id": "osm-node-13995785902",
-    "name": "Боженци",
-    "name_is_fallback": false,
-    "lat": 43.227862,
-    "lon": 27.884668,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:30-20:00; Su 08:30-19:30",
-      "self_service": null,
-      "raw": "Mo-Sa 08:30-20:00; Su 08:30-19:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13995785902"
-  },
-  {
-    "id": "osm-node-11162458505",
-    "name": "Плодове и Зеленчуци",
-    "name_is_fallback": false,
-    "lat": 42.671465,
-    "lon": 27.461709,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables",
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11162458505"
-  },
-  {
-    "id": "osm-node-11446229159",
-    "name": "Фермерская лавка (Павел Красов)",
-    "name_is_fallback": true,
-    "lat": 42.63752,
-    "lon": 23.411034,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Павел Красов 12",
-      "postcode": "1138",
-      "city": "София",
-      "formatted": "Павел Красов 12, 1138 София"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11446229159"
-  },
-  {
-    "id": "osm-node-13874002101",
-    "name": "Плод и зеленчук \"Петричкият\"",
-    "name_is_fallback": false,
-    "lat": 41.887195,
-    "lon": 23.464688,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "2760",
-      "city": null,
-      "formatted": "2760"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13874002101"
   },
   {
     "id": "osm-node-6916437696",
@@ -3657,138 +2924,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14283985608"
-  },
-  {
-    "id": "osm-node-4792796655",
-    "name": "Мед",
-    "name_is_fallback": false,
-    "lat": 42.609319,
-    "lon": 25.023975,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4792796655"
-  },
-  {
-    "id": "osm-node-5335916586",
-    "name": "Пчелен мед",
-    "name_is_fallback": false,
-    "lat": 42.494204,
-    "lon": 27.465264,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5335916586"
   },
   {
     "id": "osm-node-5540876309",
@@ -4185,72 +3320,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12229350643"
-  },
-  {
-    "id": "osm-node-12573531107",
-    "name": "Пчелен Мед Йорданов",
-    "name_is_fallback": false,
-    "lat": 42.494859,
-    "lon": 27.464826,
-    "region_id": "bg-all",
-    "country": "BG",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12573531107"
   },
   {
     "id": "osm-node-12666756985",
