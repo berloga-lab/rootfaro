@@ -3376,13 +3376,18 @@
       function isEmptyLowValueCard(p) {
         if (!p || favorites.has(p.id)) return false;
         if (p.source && p.source.indexOf("manual") === 0) return false;
-        const dq = p.data_quality;
-        if (dq && typeof dq.score === "number" && dq.score > 0) return false;
-        const hasProd = (p.products_l1 && p.products_l1.length > 0) || (p.products_l2 && p.products_l2.length > 0);
-        const hasHours = Boolean(p.hours && (p.hours.raw || p.hours.shop || p.hours.self_service || p.hours.from_site)) || isPoint247(p);
-        const hasContact = Boolean(p.contacts && (p.contacts.website || p.contacts.phone));
+        if (isPoint247(p)) return false;
+        const hasHours = Boolean(p.hours && (p.hours.raw || p.hours.shop || p.hours.self_service || p.hours.from_site)) || Boolean(p.preorder_schedule);
+        const hasContact = Boolean(p.contacts && (isSafeHttpUrl(p.contacts.website) || p.contacts.phone));
         const hasAddr = Boolean(p.address && p.address.formatted);
-        return !hasProd && !hasHours && !hasContact && !hasAddr;
+        if (hasHours || hasContact || hasAddr) return false;
+        const hasConfirmedProd = Boolean(
+          (p.products_confirmed && p.products_confirmed.length > 0) ||
+          (p.products_from_site && p.products_from_site.length > 0)
+        );
+        const dq = p.data_quality;
+        if (dq && typeof dq.score === "number" && dq.score <= 10) return true;
+        return !hasConfirmedProd;
       }
 
       function getPrimaryPinType(p) {
@@ -3831,6 +3836,7 @@
         let count = 0;
         for (let i = 0; i < allPoints.length; i++) {
           const p = allPoints[i];
+          if (isEmptyLowValueCard(p)) continue;
           const pL1 = p.products_l1 || [];
           const pL2 = p.products_l2 || [];
           let ok = false;
@@ -3873,11 +3879,11 @@
         seasonalQuickPills.innerHTML = SEASONAL_QUICK.map(function (sq, idx) {
           let cnt = 0;
           if (sq.action === "247") {
-            cnt = allPoints.filter(function (p) { return isPoint247(p); }).length;
+            cnt = allPoints.filter(function (p) { return !isEmptyLowValueCard(p) && isPoint247(p); }).length;
           } else if (sq.action === "pay") {
-            cnt = allPoints.filter(function (p) { return p.payments && p.payments.indexOf(sq.val) !== -1; }).length;
+            cnt = allPoints.filter(function (p) { return !isEmptyLowValueCard(p) && p.payments && p.payments.indexOf(sq.val) !== -1; }).length;
           } else if (sq.action === "l2") {
-            cnt = allPoints.filter(function (p) { return p.products_l2 && p.products_l2.indexOf(sq.val) !== -1; }).length;
+            cnt = allPoints.filter(function (p) { return !isEmptyLowValueCard(p) && p.products_l2 && p.products_l2.indexOf(sq.val) !== -1; }).length;
           }
           return '<button class="quick-pill" data-sq-idx="' + idx + '" type="button"><span>' + escapeHtml(getSeasonalLabel(sq.key)) + '</span><span class="qp-cnt">' + cnt + "</span></button>";
         }).join("");
@@ -4060,6 +4066,7 @@
         sheetProdL1Grid.innerHTML = PRODUCT_L1_META.map(function (item) {
           const isSel = activeProdL1.has(item.key);
           const cnt = allPoints.filter(function (p) {
+            if (isEmptyLowValueCard(p)) return false;
             if (activeRegion !== "all" && p.region_id !== activeRegion) return false;
             return p.products_l1 && p.products_l1.indexOf(item.key) !== -1;
           }).length;
@@ -4074,6 +4081,7 @@
         sheetProdL2Pills.innerHTML = POPULAR_L2_KEYS.map(function (item) {
           const isSel = activeProdL2.has(item.key);
           const cnt = allPoints.filter(function (p) {
+            if (isEmptyLowValueCard(p)) return false;
             if (activeRegion !== "all" && p.region_id !== activeRegion) return false;
             return p.products_l2 && p.products_l2.indexOf(item.key) !== -1;
           }).length;
