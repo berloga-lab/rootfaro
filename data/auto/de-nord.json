@@ -10165,6 +10165,74 @@
     "osm_url": "https://www.openstreetmap.org/node/590379055"
   },
   {
+    "id": "osm-node-601666171",
+    "name": "Erdmannshof",
+    "name_is_fallback": false,
+    "lat": 53.41818,
+    "lon": 10.477985,
+    "region_id": "de-nord",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Hauptstraße 21",
+      "postcode": "21483",
+      "city": "Krukow",
+      "formatted": "Hauptstraße 21, 21483 Krukow"
+    },
+    "contacts": {
+      "website": "https://www.erdmannshof.de/",
+      "phone": "+49 4153 55420"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Auf dem Hof direkt gibt es keinen Verkauf, ausser Rohmilch. Wochenmärkte siehe Internetseite.",
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/601666171"
+  },
+  {
     "id": "osm-node-4092972812",
     "name": "Geflügelhof Stoltenberg",
     "name_is_fallback": false,
@@ -11907,75 +11975,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/601408635"
-  },
-  {
-    "id": "osm-node-601666171",
-    "name": "Erdmannshof",
-    "name_is_fallback": false,
-    "lat": 53.41818,
-    "lon": 10.477985,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_confirmed": [
-      "raw_milk"
-    ],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hauptstraße 21",
-      "postcode": "21483",
-      "city": "Krukow",
-      "formatted": "Hauptstraße 21, 21483 Krukow"
-    },
-    "contacts": {
-      "website": "https://www.erdmannshof.de/",
-      "phone": "+49 4153 55420"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Auf dem Hof direkt gibt es keinen Verkauf, ausser Rohmilch. Wochenmärkte siehe Internetseite.",
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/601666171"
   },
   {
     "id": "osm-node-679008875",
@@ -27009,80 +27008,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8245569750"
   },
   {
-    "id": "osm-node-9033479247",
-    "name": "Фермерский автомат • Овощи, Мёд",
-    "name_is_fallback": true,
-    "lat": 54.076663,
-    "lon": 10.385514,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "vegetables",
-      "honey",
-      "jam"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables",
-      "honey",
-      "jam"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "honesty_box"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Honig, Gemüse und Marmeladen gegen Kasse des Vertrauens",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9033479247"
-  },
-  {
     "id": "osm-node-9655818710",
     "name": "Gut Ravensmühle",
     "name_is_fallback": false,
@@ -27978,72 +27903,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14218963112"
-  },
-  {
-    "id": "osm-way-35065305",
-    "name": "Mecklenburgische Brauerei Lübz GmbH",
-    "name_is_fallback": false,
-    "lat": 53.459608,
-    "lon": 12.019109,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.luebzer.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/35065305"
   },
   {
     "id": "osm-way-202123248",
@@ -31716,78 +31575,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5795617881"
   },
   {
-    "id": "osm-node-6579469630",
-    "name": "Фермерская лавка • Яйца, Картофель",
-    "name_is_fallback": true,
-    "lat": 54.391316,
-    "lon": 10.041635,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes",
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "potatoes",
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6579469630"
-  },
-  {
     "id": "osm-node-6793159905",
     "name": "Фермерская лавка • Яйца",
     "name_is_fallback": true,
@@ -33708,11 +33495,11 @@
     "osm_url": "https://www.openstreetmap.org/node/13965375806"
   },
   {
-    "id": "osm-node-3095332181",
-    "name": "Günther Kloodt Obst- und Gemüsebau",
+    "id": "osm-node-4258220654",
+    "name": "Wöhl",
     "name_is_fallback": false,
-    "lat": 53.421739,
-    "lon": 10.297976,
+    "lat": 53.453086,
+    "lon": 10.42215,
     "region_id": "de-nord",
     "country": "DE",
     "categories": [
@@ -33722,17 +33509,17 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce"
+      "dairy_eggs"
     ],
     "products_l2": [
-      "vegetables",
-      "fruit"
+      "raw_milk",
+      "milk"
     ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables",
-      "fruit"
+    "products_confirmed": [
+      "raw_milk",
+      "milk"
     ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -33766,14 +33553,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 10,
+      "score": 25,
       "has_address": false,
       "has_hours": false,
       "has_contact": false,
-      "has_confirmed_products": false
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3095332181"
+    "osm_url": "https://www.openstreetmap.org/node/4258220654"
   },
   {
     "id": "osm-node-6793552443",
@@ -33845,75 +33632,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6793552443"
   },
   {
-    "id": "osm-node-9964722407",
-    "name": "Автомат • Lütte Meierie",
-    "name_is_fallback": true,
-    "lat": 53.429504,
-    "lon": 12.946067,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "milk",
-      "sausages"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "sausages"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Automat mit Milchprodukten, Wurst, Limonade, Bonbons u.a.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9964722407"
-  },
-  {
     "id": "osm-node-11580447750",
     "name": "Фермерский автомат • Яйца, Мёд",
     "name_is_fallback": true,
@@ -33983,74 +33701,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11580447750"
   },
   {
-    "id": "osm-node-13004327344",
-    "name": "Karlsruhe Erdbeeren",
-    "name_is_fallback": false,
-    "lat": 53.918018,
-    "lon": 10.693812,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries",
-      "berries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries",
-      "berries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13004327344"
-  },
-  {
     "id": "osm-node-13183549881",
     "name": "Автомат • Hof Dedler",
     "name_is_fallback": true,
@@ -34118,75 +33768,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13183549881"
-  },
-  {
-    "id": "osm-node-13270097277",
-    "name": "Eier und Kartoffeln",
-    "name_is_fallback": false,
-    "lat": 53.755855,
-    "lon": 9.98546,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13270097277"
   },
   {
     "id": "osm-node-13411630191",
@@ -34325,74 +33906,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14102531155"
-  },
-  {
-    "id": "osm-way-215236388",
-    "name": "Kartoffeln&Gemüse",
-    "name_is_fallback": false,
-    "lat": 54.097146,
-    "lon": 9.05966,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes",
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes",
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/215236388"
   },
   {
     "id": "osm-node-5594980464",
@@ -36292,336 +35805,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3376139460"
   },
   {
-    "id": "osm-node-3428564650",
-    "name": "Spargelhof Schäfer",
-    "name_is_fallback": false,
-    "lat": 53.954185,
-    "lon": 9.945673,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "asparagus"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "asparagus"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3428564650"
-  },
-  {
-    "id": "osm-node-3565448620",
-    "name": "Karls Erdbeerhof",
-    "name_is_fallback": false,
-    "lat": 53.845897,
-    "lon": 10.705742,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3565448620"
-  },
-  {
-    "id": "osm-node-3596311405",
-    "name": "Karls Erdbeerhof",
-    "name_is_fallback": false,
-    "lat": 53.840794,
-    "lon": 10.708559,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3596311405"
-  },
-  {
-    "id": "osm-node-3610202374",
-    "name": "Erdbeerhof-Warnsdorf",
-    "name_is_fallback": false,
-    "lat": 53.995253,
-    "lon": 10.781109,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3610202374"
-  },
-  {
-    "id": "osm-node-3696476915",
-    "name": "Karls Erdbeer-Hof",
-    "name_is_fallback": false,
-    "lat": 53.864515,
-    "lon": 10.719174,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3696476915"
-  },
-  {
     "id": "osm-node-3848587575",
     "name": "Автомат • Erdbeer- Kartoffelhof Herbert Weerts",
     "name_is_fallback": true,
@@ -36886,72 +36069,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4229114258"
   },
   {
-    "id": "osm-node-4258220654",
-    "name": "Wöhl",
-    "name_is_fallback": false,
-    "lat": 53.453086,
-    "lon": 10.42215,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk"
-    ],
-    "products_confirmed": [
-      "raw_milk"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4258220654"
-  },
-  {
     "id": "osm-node-4353915938",
     "name": "Автомат • Erdbeer- Kartoffelhof Herbert Weerts",
     "name_is_fallback": true,
@@ -37016,270 +36133,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4353915938"
-  },
-  {
-    "id": "osm-node-4784792911",
-    "name": "Landfleischerei Wiechmann",
-    "name_is_fallback": false,
-    "lat": 54.018191,
-    "lon": 12.260148,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "meat_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4784792911"
-  },
-  {
-    "id": "osm-node-4876517839",
-    "name": "Karl's Erdbeer-Hof",
-    "name_is_fallback": false,
-    "lat": 53.918609,
-    "lon": 10.697529,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4876517839"
-  },
-  {
-    "id": "osm-node-4892633523",
-    "name": "Karls Erdbeerhof",
-    "name_is_fallback": false,
-    "lat": 53.958099,
-    "lon": 10.871412,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4892633523"
-  },
-  {
-    "id": "osm-node-4908691126",
-    "name": "Spargelhof Beeck",
-    "name_is_fallback": false,
-    "lat": 54.02418,
-    "lon": 10.747697,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "asparagus"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "asparagus"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4908691126"
   },
   {
     "id": "osm-node-5116840118",
@@ -37412,72 +36265,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5827837990"
-  },
-  {
-    "id": "osm-node-5901291533",
-    "name": "Geflügelhof Raden",
-    "name_is_fallback": false,
-    "lat": 53.761248,
-    "lon": 12.410226,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5901291533"
   },
   {
     "id": "osm-node-5908088607",
@@ -37742,72 +36529,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6376821049"
-  },
-  {
-    "id": "osm-node-6533140359",
-    "name": "Spargelhof Pehmöller",
-    "name_is_fallback": false,
-    "lat": 53.415597,
-    "lon": 10.583442,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "asparagus"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "asparagus"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6533140359"
   },
   {
     "id": "osm-node-6956101977",
@@ -39792,72 +38513,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11307394752"
   },
   {
-    "id": "osm-node-11453149205",
-    "name": "Hoffleisch Wriggers",
-    "name_is_fallback": false,
-    "lat": 53.643536,
-    "lon": 10.250909,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "meat_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11453149205"
-  },
-  {
     "id": "osm-node-11860649828",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -41051,72 +39706,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13763854027"
   },
   {
-    "id": "osm-node-13890651722",
-    "name": "Фермерская лавка • Яйца",
-    "name_is_fallback": true,
-    "lat": 53.922508,
-    "lon": 10.375568,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13890651722"
-  },
-  {
     "id": "osm-node-14013950966",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -41643,72 +40232,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14134639370"
-  },
-  {
-    "id": "osm-node-14157491444",
-    "name": "Honigautomat",
-    "name_is_fallback": false,
-    "lat": 54.499682,
-    "lon": 9.548554,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14157491444"
   },
   {
     "id": "osm-node-14511763595",

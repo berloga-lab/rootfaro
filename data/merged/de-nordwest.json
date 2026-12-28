@@ -1990,6 +1990,86 @@
     "osm_url": "https://www.openstreetmap.org/node/5658400828"
   },
   {
+    "id": "osm-node-5821670696",
+    "name": "Автомат • Familie Benecke",
+    "name_is_fallback": true,
+    "lat": 53.34034,
+    "lon": 10.150953,
+    "region_id": "de-nordwest",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk",
+      "eggs",
+      "cheese",
+      "potatoes",
+      "honey"
+    ],
+    "products_confirmed": [
+      "raw_milk",
+      "milk",
+      "eggs",
+      "cheese",
+      "potatoes",
+      "honey"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.bloeder-bauer.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5821670696"
+  },
+  {
     "id": "osm-node-6708491808",
     "name": "Biohof Wildung",
     "name_is_fallback": false,
@@ -3133,84 +3213,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5297388155"
-  },
-  {
-    "id": "osm-node-5821670696",
-    "name": "Автомат • Familie Benecke",
-    "name_is_fallback": true,
-    "lat": 53.34034,
-    "lon": 10.150953,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "eggs",
-      "cheese",
-      "potatoes",
-      "honey"
-    ],
-    "products_confirmed": [
-      "raw_milk",
-      "eggs",
-      "cheese",
-      "potatoes",
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.bloeder-bauer.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5821670696"
   },
   {
     "id": "osm-node-6610343957",
@@ -24990,87 +24992,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3047525742"
   },
   {
-    "id": "osm-node-3076735245",
-    "name": "Hofladen Hof Freytag",
-    "name_is_fallback": false,
-    "lat": 53.033543,
-    "lon": 9.703329,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "cheese",
-      "sausages",
-      "potatoes",
-      "vegetables",
-      "honey",
-      "jam"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "cheese",
-      "sausages",
-      "potatoes",
-      "vegetables",
-      "honey",
-      "jam"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3076735245"
-  },
-  {
     "id": "osm-node-3236261613",
     "name": "B.E.N. Hofladen",
     "name_is_fallback": false,
@@ -30124,80 +30045,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10800228149"
   },
   {
-    "id": "osm-node-10879161754",
-    "name": "Фермерский автомат • Яйца, Картофель",
-    "name_is_fallback": true,
-    "lat": 53.48088,
-    "lon": 7.972597,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes",
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "potatoes",
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Eier, Kartoffeln und Honig",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [
-      "https://osm.z3h.de/M17D3.jpg"
-    ],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10879161754"
-  },
-  {
     "id": "osm-node-11186708992",
     "name": "Königs-Bienen.de",
     "name_is_fallback": false,
@@ -30653,86 +30500,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13074055540"
-  },
-  {
-    "id": "osm-node-13076130620",
-    "name": "Автомат • Sören Stolte",
-    "name_is_fallback": true,
-    "lat": 52.345752,
-    "lon": 10.241573,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "sausages",
-      "potatoes",
-      "pasta",
-      "preserves"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "sausages",
-      "potatoes",
-      "pasta",
-      "preserves"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Eier, Nudeln, Fleisch, Bratwurst, Curry Ketchup, Biersenf, Bolognesesauce und Kartoffeln",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13076130620"
   },
   {
     "id": "osm-node-13273826231",
@@ -39747,74 +39514,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10004767683"
   },
   {
-    "id": "osm-node-10608256895",
-    "name": "Фермерский автомат • Картофель",
-    "name_is_fallback": true,
-    "lat": 53.504698,
-    "lon": 7.577786,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Kartoffeln: Belana, Linda, Rote Laura und Friesländer. 2,5 KG: 3€; 5 KG: 6€",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [
-      "https://osm.z3h.de/e0P17.jpg"
-    ],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10608256895"
-  },
-  {
     "id": "osm-node-10608277920",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -41409,80 +41108,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8687825529"
   },
   {
-    "id": "osm-node-9904165100",
-    "name": "Фермерский автомат • Яйца, Картофель",
-    "name_is_fallback": true,
-    "lat": 53.015797,
-    "lon": 8.614437,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes",
-      "vegetables",
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "potatoes",
-      "vegetables",
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Eier, Honig, Kartoffeln, Gemüse",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9904165100"
-  },
-  {
     "id": "osm-node-11266328684",
     "name": "Фермерский автомат",
     "name_is_fallback": true,
@@ -42253,80 +41878,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4654608016"
-  },
-  {
-    "id": "osm-node-7084005940",
-    "name": "Hof Beckmann",
-    "name_is_fallback": false,
-    "lat": 52.943627,
-    "lon": 8.573268,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes",
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "potatoes",
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Verkauf von Kartoffeln, Eiern, Honig",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7084005940"
   },
   {
     "id": "osm-node-7306640405",
@@ -45641,78 +45192,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9421636664"
   },
   {
-    "id": "osm-node-9691115976",
-    "name": "Tom-Cedric Brands",
-    "name_is_fallback": true,
-    "lat": 53.17767,
-    "lon": 7.823435,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes",
-      "pasta"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "potatoes",
-      "pasta"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Eier, Nudeln, Pesto, Deko, Feuerholz, Kartoffeln, Getränke, Süßigkeiten",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9691115976"
-  },
-  {
     "id": "osm-node-9918937082",
     "name": "Früchte-Box",
     "name_is_fallback": false,
@@ -45918,77 +45397,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10057963582"
-  },
-  {
-    "id": "osm-node-11909916047",
-    "name": "Фермерская лавка • Молоко, Яйца",
-    "name_is_fallback": true,
-    "lat": 53.010017,
-    "lon": 7.764339,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "eggs",
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Milch, Eier, Kartoffeln",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11909916047"
   },
   {
     "id": "osm-node-12097593014",
@@ -48950,74 +48358,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2956430467"
   },
   {
-    "id": "osm-node-3093580071",
-    "name": "Zier- und Speisekürbisse, Blumen, Holzsterne, Holzpilze und Brennholz",
-    "name_is_fallback": false,
-    "lat": 52.468331,
-    "lon": 10.584473,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables",
-      "mushrooms"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables",
-      "mushrooms"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3093580071"
-  },
-  {
     "id": "osm-node-3257540676",
     "name": "Фермерский автомат • Яйца, Картофель",
     "name_is_fallback": true,
@@ -49636,75 +48976,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4310122347"
-  },
-  {
-    "id": "osm-node-5230447350",
-    "name": "Wurst und Obst Automat Deeke",
-    "name_is_fallback": false,
-    "lat": 52.620919,
-    "lon": 10.245986,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "sausages",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "sausages",
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5230447350"
   },
   {
     "id": "osm-node-5816692030",
@@ -50399,75 +49670,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9555935669"
   },
   {
-    "id": "osm-node-9934257539",
-    "name": "Фермерский автомат • Яйца, Картофель",
-    "name_is_fallback": true,
-    "lat": 52.688534,
-    "lon": 9.699899,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Verkaufsstelle für Eier und Kartoffeln",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9934257539"
-  },
-  {
     "id": "osm-node-10139403739",
     "name": "Hof Gerns",
     "name_is_fallback": false,
@@ -50948,75 +50150,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10937258657"
-  },
-  {
-    "id": "osm-node-11086833455",
-    "name": "Фермерская лавка • Яйца, Варенье",
-    "name_is_fallback": true,
-    "lat": 53.610416,
-    "lon": 9.201802,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "jam"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "jam"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Marmelade und Eier",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11086833455"
   },
   {
     "id": "osm-node-11324184220",
@@ -52048,75 +51181,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14475628483"
   },
   {
-    "id": "osm-way-1498592069",
-    "name": "Verkaufshaus Hof Holtermann",
-    "name_is_fallback": false,
-    "lat": 53.438829,
-    "lon": 9.524314,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "drinks"
-    ],
-    "products_l2": [
-      "eggs",
-      "spirits"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "spirits"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Verkauft Eier, Eierlikör, Eis, Wasser, und andere Produkte",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1498592069"
-  },
-  {
     "id": "osm-node-427552909",
     "name": "Фермерский автомат • Картофель",
     "name_is_fallback": true,
@@ -52528,74 +51592,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4099177919"
   },
   {
-    "id": "osm-node-4590504223",
-    "name": "Автомат • Petra und Jörg Fischer",
-    "name_is_fallback": true,
-    "lat": 53.274455,
-    "lon": 8.986601,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Frische Eier zum Mitnehmen",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4590504223"
-  },
-  {
     "id": "osm-node-5783910537",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -52798,142 +51794,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5813556981"
-  },
-  {
-    "id": "osm-node-5976094116",
-    "name": "Eierautomat",
-    "name_is_fallback": false,
-    "lat": 52.999417,
-    "lon": 7.402893,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5976094116"
-  },
-  {
-    "id": "osm-node-6344527623",
-    "name": "Фермерский автомат • Картофель",
-    "name_is_fallback": true,
-    "lat": 52.313664,
-    "lon": 10.234881,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Kartoffelverkaufsautomat\nBeutel(2,5kg) kostet 3€",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6344527623"
   },
   {
     "id": "osm-node-7122349635",
@@ -55522,138 +54382,6 @@
     "osm_url": "https://www.openstreetmap.org/node/394716547"
   },
   {
-    "id": "osm-node-923966740",
-    "name": "Gemüsehof Haack",
-    "name_is_fallback": false,
-    "lat": 53.814823,
-    "lon": 8.923928,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/923966740"
-  },
-  {
-    "id": "osm-node-939455351",
-    "name": "Hofkäserei Bohlen",
-    "name_is_fallback": false,
-    "lat": 53.239229,
-    "lon": 7.660708,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/939455351"
-  },
-  {
     "id": "osm-node-1403146862",
     "name": "Фермерская лавка • Картофель",
     "name_is_fallback": true,
@@ -55720,72 +54448,6 @@
     "osm_url": "https://www.openstreetmap.org/node/1403146862"
   },
   {
-    "id": "osm-node-1469636414",
-    "name": "Bio Eier Schmidt",
-    "name_is_fallback": false,
-    "lat": 53.413083,
-    "lon": 7.462479,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1469636414"
-  },
-  {
     "id": "osm-node-1708521025",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -55850,72 +54512,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1708521025"
-  },
-  {
-    "id": "osm-node-2315841045",
-    "name": "Frische Eier aus Freilandhaltung",
-    "name_is_fallback": false,
-    "lat": 52.467916,
-    "lon": 10.584922,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2315841045"
   },
   {
     "id": "osm-node-2328642972",
@@ -56446,72 +55042,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2649586756"
   },
   {
-    "id": "osm-node-2705955645",
-    "name": "Kartoffelkiste",
-    "name_is_fallback": false,
-    "lat": 52.320943,
-    "lon": 9.552838,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2705955645"
-  },
-  {
     "id": "osm-node-2836160787",
     "name": "Kartoffeln vom Bauernhof",
     "name_is_fallback": false,
@@ -56906,138 +55436,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3225457537"
-  },
-  {
-    "id": "osm-node-3242882546",
-    "name": "Heidelbeeren",
-    "name_is_fallback": false,
-    "lat": 52.442695,
-    "lon": 10.538835,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "berries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3242882546"
-  },
-  {
-    "id": "osm-node-3290571455",
-    "name": "Фермерская лавка • Говядина",
-    "name_is_fallback": true,
-    "lat": 52.996851,
-    "lon": 9.884643,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "beef"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "beef"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Hoflladen: Verkauf von Fleisch von Bio-Rinder",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3290571455"
   },
   {
     "id": "osm-node-3368249205",
@@ -57898,72 +56296,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3749913836"
   },
   {
-    "id": "osm-node-4057341521",
-    "name": "Wurst- und Hausschlachterei",
-    "name_is_fallback": false,
-    "lat": 53.116905,
-    "lon": 9.80789,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "sausages"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "sausages"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4057341521"
-  },
-  {
     "id": "osm-node-4122149669",
     "name": "Karoffeln und Stroh",
     "name_is_fallback": false,
@@ -58426,72 +56758,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4610517906"
   },
   {
-    "id": "osm-node-5178123278",
-    "name": "Geflügelhof Böse Brummershop",
-    "name_is_fallback": false,
-    "lat": 52.30616,
-    "lon": 9.087206,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5178123278"
-  },
-  {
     "id": "osm-node-5341574357",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -58556,138 +56822,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5341574357"
-  },
-  {
-    "id": "osm-node-5669546816",
-    "name": "Bioeier",
-    "name_is_fallback": false,
-    "lat": 53.55971,
-    "lon": 8.04882,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5669546816"
-  },
-  {
-    "id": "osm-node-5690259272",
-    "name": "Sveas kleine Eierkiste",
-    "name_is_fallback": false,
-    "lat": 53.009338,
-    "lon": 8.948791,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5690259272"
   },
   {
     "id": "osm-node-5806635840",
@@ -59218,72 +57352,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6034973802"
   },
   {
-    "id": "osm-node-6306179317",
-    "name": "Eierautomat",
-    "name_is_fallback": false,
-    "lat": 52.357857,
-    "lon": 10.556933,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6306179317"
-  },
-  {
     "id": "osm-node-6326213809",
     "name": "Eier vom Bauernhof",
     "name_is_fallback": false,
@@ -59614,72 +57682,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7829773988"
   },
   {
-    "id": "osm-node-7906685484",
-    "name": "Hofverkauf. Milchautomat",
-    "name_is_fallback": false,
-    "lat": 53.662784,
-    "lon": 7.298532,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7906685484"
-  },
-  {
     "id": "osm-node-8248645488",
     "name": "Kartoffelscheune",
     "name_is_fallback": false,
@@ -59810,270 +57812,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8248758678"
-  },
-  {
-    "id": "osm-node-8268146015",
-    "name": "Автомат • Fleischerei Többen",
-    "name_is_fallback": true,
-    "lat": 52.924393,
-    "lon": 7.646692,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "bbq_meat"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "bbq_meat"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Automat mit Grillfleisch",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8268146015"
-  },
-  {
-    "id": "osm-node-8285365937",
-    "name": "Автомат с яйцами",
-    "name_is_fallback": true,
-    "lat": 53.310817,
-    "lon": 9.765388,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Eier von Hof Meinke",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8285365937"
-  },
-  {
-    "id": "osm-node-8285365938",
-    "name": "Фермерский автомат • Картофель",
-    "name_is_fallback": true,
-    "lat": 53.310839,
-    "lon": 9.765372,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Kartoffeln von Brumbers Hof",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8285365938"
-  },
-  {
-    "id": "osm-node-8285365939",
-    "name": "Фермерский автомат • Мясо",
-    "name_is_fallback": true,
-    "lat": 53.310857,
-    "lon": 9.765359,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "meat_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Fleisch von Krögers Hof",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8285365939"
   },
   {
     "id": "osm-node-8474444819",
@@ -60340,138 +58078,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8531617247"
   },
   {
-    "id": "osm-node-8750768485",
-    "name": "Erdbeerhof Nüstedt",
-    "name_is_fallback": false,
-    "lat": 52.999532,
-    "lon": 8.811487,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8750768485"
-  },
-  {
-    "id": "osm-node-8806532935",
-    "name": "Автомат с яйцами",
-    "name_is_fallback": true,
-    "lat": 53.454533,
-    "lon": 7.925344,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Eier SB-Verkauf",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8806532935"
-  },
-  {
     "id": "osm-node-9025835292",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -60602,72 +58208,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9044077617"
-  },
-  {
-    "id": "osm-node-9180855842",
-    "name": "Milch-Hof",
-    "name_is_fallback": false,
-    "lat": 53.273019,
-    "lon": 8.594551,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9180855842"
   },
   {
     "id": "osm-node-9270151010",
@@ -61196,72 +58736,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9641400895"
-  },
-  {
-    "id": "osm-node-9689555077",
-    "name": "Fabry Kartoffelkiste",
-    "name_is_fallback": false,
-    "lat": 52.339238,
-    "lon": 8.95061,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9689555077"
   },
   {
     "id": "osm-node-9899015492",
@@ -62324,72 +59798,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10970796942"
   },
   {
-    "id": "osm-node-10971292756",
-    "name": "Marmelade vom Bauernhof",
-    "name_is_fallback": false,
-    "lat": 53.163879,
-    "lon": 9.407057,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "jam"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "jam"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10971292756"
-  },
-  {
     "id": "osm-node-10971292757",
     "name": "Eier vom Bauernhof",
     "name_is_fallback": false,
@@ -62652,72 +60060,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11255222237"
-  },
-  {
-    "id": "osm-node-11459912929",
-    "name": "Automatenland",
-    "name_is_fallback": false,
-    "lat": 53.187103,
-    "lon": 8.552423,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11459912929"
   },
   {
     "id": "osm-node-11465388602",
@@ -65228,72 +62570,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13955702925"
   },
   {
-    "id": "osm-node-14181642301",
-    "name": "Kartoffeln",
-    "name_is_fallback": false,
-    "lat": 52.635172,
-    "lon": 10.062048,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14181642301"
-  },
-  {
     "id": "osm-node-14227426661",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -65688,72 +62964,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/806791519"
-  },
-  {
-    "id": "osm-way-889213320",
-    "name": "Eierautomat",
-    "name_is_fallback": false,
-    "lat": 52.755539,
-    "lon": 7.146386,
-    "region_id": "de-nordwest",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/889213320"
   },
   {
     "id": "osm-way-1443416846",

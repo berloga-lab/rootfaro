@@ -52651,83 +52651,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11062057835"
   },
   {
-    "id": "osm-node-11944942702",
-    "name": "Marché à la ferme/Hoflädeli",
-    "name_is_fallback": false,
-    "lat": 46.954846,
-    "lon": 7.084045,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes",
-      "apples",
-      "honey",
-      "juice"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "potatoes",
-      "apples",
-      "honey",
-      "juice"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Pommes de terre, oeufs, miel, jus de pommes, bois/Kartoffeln, Eier, Honig, Apfelsaft, Holz",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11944942702"
-  },
-  {
     "id": "osm-node-13083871439",
     "name": "Thierry Thévoz",
     "name_is_fallback": true,
@@ -53782,82 +53705,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11641240686"
   },
   {
-    "id": "osm-node-13092360548",
-    "name": "Фермерская лавка • Яйца, Овощи",
-    "name_is_fallback": true,
-    "lat": 47.591253,
-    "lon": 7.638685,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "vegetables",
-      "fruit",
-      "jam"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "vegetables",
-      "fruit",
-      "jam"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Zwetschgen, Tomaten, Marmelade, Bohnen, Eier, Zucchini (23.8.2025)",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13092360548"
-  },
-  {
     "id": "osm-node-13123320328",
     "name": "kramer.beer",
     "name_is_fallback": false,
@@ -53922,6 +53769,74 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13123320328"
+  },
+  {
+    "id": "osm-node-13395108305",
+    "name": "Молокомат",
+    "name_is_fallback": true,
+    "lat": 47.098755,
+    "lon": 7.33001,
+    "region_id": "ch-west",
+    "country": "CH",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "Mo-Su 06:00-21:00",
+      "raw": "Mo-Su 06:00-21:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13395108305"
   },
   {
     "id": "osm-node-13646915201",
@@ -56292,81 +56207,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12015077548"
-  },
-  {
-    "id": "osm-node-12257802514",
-    "name": "L’Oasis du Fromage",
-    "name_is_fallback": false,
-    "lat": 46.513139,
-    "lon": 6.848724,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "cheese",
-      "sausages",
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese",
-      "sausages",
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "card",
-      "mobile"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12257802514"
   },
   {
     "id": "osm-node-12311704056",
@@ -58944,72 +58784,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12647194616"
   },
   {
-    "id": "osm-node-13395108305",
-    "name": "Молокомат",
-    "name_is_fallback": true,
-    "lat": 47.098755,
-    "lon": 7.33001,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk"
-    ],
-    "products_confirmed": [
-      "raw_milk"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Su 06:00-21:00",
-      "raw": "Mo-Su 06:00-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13395108305"
-  },
-  {
     "id": "osm-node-14265577761",
     "name": "Boulangerie - Self",
     "name_is_fallback": false,
@@ -61242,77 +61016,6 @@
     "osm_url": "https://www.openstreetmap.org/node/1448496573"
   },
   {
-    "id": "osm-node-4956825122",
-    "name": "Фермерская лавка • Яйца, Сыр",
-    "name_is_fallback": true,
-    "lat": 46.048509,
-    "lon": 6.995285,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "eggs",
-      "cheese",
-      "sausages"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "cheese",
-      "sausages"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "produits : fromage, saucisson, oeufs, savon",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4956825122"
-  },
-  {
     "id": "osm-node-6908972978",
     "name": "Фермерский автомат • Яйца, Сыр",
     "name_is_fallback": true,
@@ -62323,77 +62026,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9727608074"
-  },
-  {
-    "id": "osm-node-9786774749",
-    "name": "Aeberhard's Schüpberghof",
-    "name_is_fallback": true,
-    "lat": 47.026371,
-    "lon": 7.393899,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "meat_general",
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "meat_general",
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Verkauf von Fleisch und Honig",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9786774749"
   },
   {
     "id": "osm-node-10759250593",
@@ -63578,75 +63210,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8818409242"
   },
   {
-    "id": "osm-node-9253768085",
-    "name": "Фермерская лавка • Яйца",
-    "name_is_fallback": true,
-    "lat": 47.008851,
-    "lon": 7.41499,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "mobile"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Eier",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9253768085"
-  },
-  {
     "id": "osm-node-9883206350",
     "name": "Фермерский автомат • Сыр",
     "name_is_fallback": true,
@@ -63923,75 +63486,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12311704057"
   },
   {
-    "id": "osm-node-12590442715",
-    "name": "Автомат • Fromagerie de Prayoud",
-    "name_is_fallback": true,
-    "lat": 46.541964,
-    "lon": 6.912604,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "butter"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "butter"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "card",
-      "mobile"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12590442715"
-  },
-  {
     "id": "osm-node-12631637396",
     "name": "Фермерский автомат • Сыр",
     "name_is_fallback": true,
@@ -64197,75 +63691,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13929757802"
-  },
-  {
-    "id": "osm-node-14059052409",
-    "name": "Hofladen Änzihüsli",
-    "name_is_fallback": false,
-    "lat": 47.005796,
-    "lon": 7.971912,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "ice_cream"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "ice_cream"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "mobile"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Among other products, they offer 6+ kinds of vegan ice cream.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14059052409"
   },
   {
     "id": "osm-node-14490873434",
@@ -65090,75 +64515,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12386811900"
   },
   {
-    "id": "osm-node-12596537744",
-    "name": "Belmont Oeufs + Fruits",
-    "name_is_fallback": false,
-    "lat": 46.832219,
-    "lon": 6.994023,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12596537744"
-  },
-  {
     "id": "osm-node-12669464469",
     "name": "Automate fromage",
     "name_is_fallback": false,
@@ -65293,75 +64649,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12669647993"
-  },
-  {
-    "id": "osm-node-13738234001",
-    "name": "Glace Artisanales, Bio Fleisch",
-    "name_is_fallback": false,
-    "lat": 47.311406,
-    "lon": 7.066099,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "ice_cream",
-      "meat_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "ice_cream",
-      "meat_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13738234001"
   },
   {
     "id": "osm-node-13871338211",
@@ -65703,74 +64990,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7098081785"
-  },
-  {
-    "id": "osm-node-7547935528",
-    "name": "Milchautomat",
-    "name_is_fallback": false,
-    "lat": 47.246208,
-    "lon": 7.647026,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7547935528"
   },
   {
     "id": "osm-node-9081725816",
@@ -66383,72 +65602,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14079203364"
-  },
-  {
-    "id": "osm-node-2411141570",
-    "name": "Familie Odermatt",
-    "name_is_fallback": false,
-    "lat": 47.185376,
-    "lon": 8.005687,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "saisonales Gemüse",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2411141570"
   },
   {
     "id": "osm-node-2627112121",
@@ -67243,138 +66396,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7481753798"
   },
   {
-    "id": "osm-node-7773272428",
-    "name": "Ferme du Moulin d'Amour",
-    "name_is_fallback": false,
-    "lat": 46.58371,
-    "lon": 6.525037,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "bakery"
-    ],
-    "products_l2": [
-      "flour"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "flour"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7773272428"
-  },
-  {
-    "id": "osm-node-8009305567",
-    "name": "Biohof Honig",
-    "name_is_fallback": false,
-    "lat": 47.205469,
-    "lon": 7.889828,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8009305567"
-  },
-  {
     "id": "osm-node-8464227932",
     "name": "Пасека • Мёд",
     "name_is_fallback": true,
@@ -67837,72 +66858,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9095263045"
-  },
-  {
-    "id": "osm-node-9688773466",
-    "name": "Frischmilchautomat",
-    "name_is_fallback": false,
-    "lat": 47.242057,
-    "lon": 7.739367,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9688773466"
   },
   {
     "id": "osm-node-9794596672",
@@ -68631,72 +67586,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11248898555"
   },
   {
-    "id": "osm-node-12105864358",
-    "name": "Chnubumilchbeizli",
-    "name_is_fallback": false,
-    "lat": 47.115151,
-    "lon": 7.702774,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12105864358"
-  },
-  {
     "id": "osm-node-12153089659",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -68959,204 +67848,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12386811899"
-  },
-  {
-    "id": "osm-node-12603392288",
-    "name": "Alpkäserei Grön - Seeberg",
-    "name_is_fallback": false,
-    "lat": 46.73927,
-    "lon": 7.541166,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12603392288"
-  },
-  {
-    "id": "osm-node-12946664327",
-    "name": "Hofkäserei am Eiger",
-    "name_is_fallback": false,
-    "lat": 46.616938,
-    "lon": 8.026597,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12946664327"
-  },
-  {
-    "id": "osm-node-12978547801",
-    "name": "Zauggs Gemüsewagen",
-    "name_is_fallback": false,
-    "lat": 46.871478,
-    "lon": 7.62264,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12978547801"
   },
   {
     "id": "osm-node-12983055487",
@@ -69487,72 +68178,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13426193456"
-  },
-  {
-    "id": "osm-node-13742616467",
-    "name": "Honig vom Siegelimker",
-    "name_is_fallback": false,
-    "lat": 46.829341,
-    "lon": 7.704604,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13742616467"
   },
   {
     "id": "osm-node-13763247612",
@@ -70345,72 +68970,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14337053561"
-  },
-  {
-    "id": "osm-node-14522088707",
-    "name": "Honig",
-    "name_is_fallback": false,
-    "lat": 46.693628,
-    "lon": 7.665719,
-    "region_id": "ch-west",
-    "country": "CH",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14522088707"
   },
   {
     "id": "osm-way-1051310938",

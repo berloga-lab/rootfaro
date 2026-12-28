@@ -66502,6 +66502,76 @@
     "osm_url": "https://www.openstreetmap.org/way/993980418"
   },
   {
+    "id": "osm-node-1478087843",
+    "name": "Молокомат",
+    "name_is_fallback": true,
+    "lat": 49.449828,
+    "lon": 6.889022,
+    "region_id": "de-rlp-saar",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "07:00-21:00",
+      "raw": "07:00-21:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1478087843"
+  },
+  {
     "id": "osm-node-2642589874",
     "name": "Bisonzucht",
     "name_is_fallback": false,
@@ -73873,77 +73943,6 @@
     "osm_url": "https://www.openstreetmap.org/node/1429152963"
   },
   {
-    "id": "osm-node-1478087843",
-    "name": "Молокомат",
-    "name_is_fallback": true,
-    "lat": 49.449828,
-    "lon": 6.889022,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_confirmed": [
-      "raw_milk"
-    ],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": "07:00-21:00",
-      "raw": "07:00-21:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1478087843"
-  },
-  {
     "id": "osm-node-1514367098",
     "name": "Milchhof Soonwald",
     "name_is_fallback": false,
@@ -79781,76 +79780,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8719784093"
   },
   {
-    "id": "osm-node-9073698362",
-    "name": "Автомат • Bornwiesenhof",
-    "name_is_fallback": true,
-    "lat": 49.701521,
-    "lon": 7.228243,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk",
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "cheese, milk",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9073698362"
-  },
-  {
     "id": "osm-node-9229553940",
     "name": "Geflügelhof Heckmann",
     "name_is_fallback": false,
@@ -81336,211 +81265,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14362436153"
   },
   {
-    "id": "osm-node-1308008950",
-    "name": "Bauer Ehl",
-    "name_is_fallback": false,
-    "lat": 49.493317,
-    "lon": 6.431039,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries",
-      "berries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries",
-      "berries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Erdbeeren zum selber pflücken",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1308008950"
-  },
-  {
-    "id": "osm-node-3535537598",
-    "name": "Фермерская лавка • Овощи, Фрукты",
-    "name_is_fallback": true,
-    "lat": 49.990213,
-    "lon": 8.024529,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables",
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Verkaufsstand für Obst und Gemüse",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3535537598"
-  },
-  {
-    "id": "osm-node-4457734266",
-    "name": "Käse, Kartoffeln",
-    "name_is_fallback": false,
-    "lat": 49.339883,
-    "lon": 6.897664,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "cheese",
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese",
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4457734266"
-  },
-  {
     "id": "osm-node-7885090481",
     "name": "Фермерский автомат • Молоко, Яйца",
     "name_is_fallback": true,
@@ -81675,74 +81399,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8541040569"
-  },
-  {
-    "id": "osm-node-10298690657",
-    "name": "Freiteiler",
-    "name_is_fallback": false,
-    "lat": 49.223303,
-    "lon": 7.517721,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables",
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables",
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Freiteiler/Pflanzentauschbörse für Obst, Gemüse, Ableger, Setzlinge etc. kostenlos/saisonal/nur kompostierbares",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10298690657"
   },
   {
     "id": "osm-node-13115874720",
@@ -82423,74 +82079,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10982670410"
-  },
-  {
-    "id": "osm-node-11581889228",
-    "name": "Altwieder Honig",
-    "name_is_fallback": false,
-    "lat": 50.482874,
-    "lon": 7.467494,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11581889228"
   },
   {
     "id": "osm-node-11884815452",
@@ -83299,72 +82887,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5999886955"
   },
   {
-    "id": "osm-node-6588659502",
-    "name": "Erdbeerland Funck",
-    "name_is_fallback": false,
-    "lat": 49.246038,
-    "lon": 7.021123,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6588659502"
-  },
-  {
     "id": "osm-node-7095815406",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -83894,72 +83416,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8632971706"
   },
   {
-    "id": "osm-node-8693264055",
-    "name": "Erdbeerland Ernst & Funck",
-    "name_is_fallback": false,
-    "lat": 49.226005,
-    "lon": 7.035198,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8693264055"
-  },
-  {
     "id": "osm-node-8696271947",
     "name": "Brasselmilch",
     "name_is_fallback": false,
@@ -84156,72 +83612,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9044824493"
-  },
-  {
-    "id": "osm-node-9322059687",
-    "name": "Isemann",
-    "name_is_fallback": false,
-    "lat": 49.243883,
-    "lon": 7.506091,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "bakery"
-    ],
-    "products_l2": [
-      "flour"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "flour"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Getreideprodukte, Mehl",
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9322059687"
   },
   {
     "id": "osm-node-9422303955",
@@ -84489,138 +83879,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9927711765"
-  },
-  {
-    "id": "osm-node-11035343732",
-    "name": "Getreide- und Hofladen",
-    "name_is_fallback": false,
-    "lat": 49.75343,
-    "lon": 7.051344,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "bakery"
-    ],
-    "products_l2": [
-      "flour"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "flour"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11035343732"
-  },
-  {
-    "id": "osm-node-11049607321",
-    "name": "Honighandel Doll",
-    "name_is_fallback": false,
-    "lat": 50.212535,
-    "lon": 7.019169,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Honighandel",
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11049607321"
   },
   {
     "id": "osm-node-11063746006",
@@ -85155,72 +84413,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13076709468"
   },
   {
-    "id": "osm-node-13725765916",
-    "name": "Wurstautomat \"Regina\"",
-    "name_is_fallback": false,
-    "lat": 49.258659,
-    "lon": 6.811646,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "sausages"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "sausages"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13725765916"
-  },
-  {
     "id": "osm-node-13735720743",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -85285,72 +84477,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13735720743"
-  },
-  {
-    "id": "osm-node-13938784904",
-    "name": "Daniels Hühnerhof",
-    "name_is_fallback": false,
-    "lat": 49.959198,
-    "lon": 7.718917,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13938784904"
   },
   {
     "id": "osm-node-14157529224",
@@ -85617,138 +84743,6 @@
     "osm_url": "https://www.openstreetmap.org/way/216821473"
   },
   {
-    "id": "osm-way-316757854",
-    "name": "Kastanienhof, Wein- und Obstgut",
-    "name_is_fallback": false,
-    "lat": 49.886654,
-    "lon": 8.227217,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "wine"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/316757854"
-  },
-  {
-    "id": "osm-way-361264167",
-    "name": "Пасека • Мёд",
-    "name_is_fallback": true,
-    "lat": 50.033617,
-    "lon": 8.280203,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Verkauf von Bienenhonig des Tiergartens",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/361264167"
-  },
-  {
     "id": "osm-way-570383357",
     "name": "Weingut Ralph Wiehl",
     "name_is_fallback": false,
@@ -85813,137 +84807,5 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/570383357"
-  },
-  {
-    "id": "osm-way-1051379608",
-    "name": "Erdbeerland Ernst & Funck",
-    "name_is_fallback": false,
-    "lat": 49.225681,
-    "lon": 6.977089,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1051379608"
-  },
-  {
-    "id": "osm-way-1481654047",
-    "name": "Fröhnwaldhof Bio-Eier",
-    "name_is_fallback": false,
-    "lat": 49.321831,
-    "lon": 6.938926,
-    "region_id": "de-rlp-saar",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1481654047"
   }
 ]

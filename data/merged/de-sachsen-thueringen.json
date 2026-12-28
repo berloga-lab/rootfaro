@@ -16773,85 +16773,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8997716247"
   },
   {
-    "id": "osm-node-9007926873",
-    "name": "Автомат • Bauernhof Steffen Kühne",
-    "name_is_fallback": true,
-    "lat": 51.05788,
-    "lon": 13.661289,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "sausages",
-      "vegetables",
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "sausages",
-      "vegetables",
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "- Enthält frische Eier, Wurst, Honig, verschiedene Salate (Fleischsalat, Käsesalat, usw.)\n- auch Sonntags verfügbar",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [
-      "https://i.imgur.com/q2tR0GR.jpeg"
-    ],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9007926873"
-  },
-  {
     "id": "osm-node-9123528233",
     "name": "Weingut Deckert",
     "name_is_fallback": false,
@@ -21177,6 +21098,76 @@
     "osm_url": "https://www.openstreetmap.org/node/4282072248"
   },
   {
+    "id": "osm-node-4457883135",
+    "name": "Roder GbR",
+    "name_is_fallback": true,
+    "lat": 50.687394,
+    "lon": 12.606311,
+    "region_id": "de-sachsen-thueringen",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "07:00-20:00",
+      "self_service": null,
+      "raw": "07:00-20:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Karl-Marx-Straße 82",
+      "postcode": "08134",
+      "city": "Wildenfels",
+      "formatted": "Karl-Marx-Straße 82, 08134 Wildenfels"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Milchzapfstelle Roder",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4457883135"
+  },
+  {
     "id": "osm-node-4584270893",
     "name": "Verkaufsautomat für Eier und Nudeln",
     "name_is_fallback": false,
@@ -24320,77 +24311,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4223717320"
-  },
-  {
-    "id": "osm-node-4457883135",
-    "name": "Roder GbR",
-    "name_is_fallback": true,
-    "lat": 50.687394,
-    "lon": 12.606311,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_confirmed": [
-      "raw_milk"
-    ],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": "07:00-20:00",
-      "self_service": null,
-      "raw": "07:00-20:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Karl-Marx-Straße 82",
-      "postcode": "08134",
-      "city": "Wildenfels",
-      "formatted": "Karl-Marx-Straße 82, 08134 Wildenfels"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Milchzapfstelle Roder",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4457883135"
   },
   {
     "id": "osm-node-4622747220",
@@ -41417,75 +41337,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14264518439"
   },
   {
-    "id": "osm-node-12919589894",
-    "name": "Gönnataler Wurstautomat + Eierautomat",
-    "name_is_fallback": false,
-    "lat": 50.977239,
-    "lon": 11.645514,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "eggs",
-      "sausages"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "sausages"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12919589894"
-  },
-  {
     "id": "osm-node-13708184513",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -41552,142 +41403,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13708184513"
-  },
-  {
-    "id": "osm-way-338411636",
-    "name": "Фермерская лавка • Клубника, Ягоды",
-    "name_is_fallback": true,
-    "lat": 51.206416,
-    "lon": 14.180805,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries",
-      "berries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries",
-      "berries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Erdbeeren",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/338411636"
-  },
-  {
-    "id": "osm-way-338414306",
-    "name": "Фермерская лавка • Клубника, Ягоды",
-    "name_is_fallback": true,
-    "lat": 51.205954,
-    "lon": 14.181456,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries",
-      "berries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries",
-      "berries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/338414306"
   },
   {
     "id": "osm-node-5306206991",
@@ -41892,74 +41607,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5712804694"
-  },
-  {
-    "id": "osm-node-7275474411",
-    "name": "Eierautomat Nonnewitz",
-    "name_is_fallback": false,
-    "lat": 51.093617,
-    "lon": 12.124409,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7275474411"
   },
   {
     "id": "osm-node-8038824732",
@@ -42844,72 +42491,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13695986853"
-  },
-  {
-    "id": "osm-node-847527620",
-    "name": "Фермерская лавка • Ягоды",
-    "name_is_fallback": true,
-    "lat": 50.822448,
-    "lon": 12.085798,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "berries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/847527620"
   },
   {
     "id": "osm-node-1739575023",
@@ -44440,72 +44021,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8062314522"
   },
   {
-    "id": "osm-node-8187772261",
-    "name": "Weingut Wolfram Proppe",
-    "name_is_fallback": false,
-    "lat": 50.965138,
-    "lon": 11.70051,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "wine"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8187772261"
-  },
-  {
     "id": "osm-node-8195173988",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -44572,72 +44087,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8195173988"
   },
   {
-    "id": "osm-node-9062829175",
-    "name": "Frisches Gemüse",
-    "name_is_fallback": false,
-    "lat": 51.115453,
-    "lon": 13.569683,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9062829175"
-  },
-  {
     "id": "osm-node-9514005207",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -44702,72 +44151,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9514005207"
-  },
-  {
-    "id": "osm-node-9952416376",
-    "name": "Hofladen Fattigsmühle",
-    "name_is_fallback": false,
-    "lat": 50.36605,
-    "lon": 11.856041,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "bakery"
-    ],
-    "products_l2": [
-      "flour"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "flour"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9952416376"
   },
   {
     "id": "osm-node-10674495370",
@@ -45369,72 +44752,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12385842334"
   },
   {
-    "id": "osm-node-12445553980",
-    "name": "Apfeloase/Obsthof Bosse",
-    "name_is_fallback": false,
-    "lat": 50.917901,
-    "lon": 10.549067,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "apples"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "apples"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12445553980"
-  },
-  {
     "id": "osm-node-12542629817",
     "name": "Автомат • Fleischerei G. Schmidt",
     "name_is_fallback": true,
@@ -45499,72 +44816,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12542629817"
-  },
-  {
-    "id": "osm-node-12739252714",
-    "name": "Lebensmittelautomaten",
-    "name_is_fallback": false,
-    "lat": 50.495158,
-    "lon": 12.136692,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12739252714"
   },
   {
     "id": "osm-node-13275874382",
