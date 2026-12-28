@@ -872,6 +872,7 @@
     .badge-closed { background: #F3F4F6; color: #6B7280; }
     .badge-bio { background: #ECFCCB; color: #3F6212; }
     .badge-warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .badge-xbox { background: #F3E8FF; color: #6B21A8; border: 1px solid #D8B4FE; }
     .warn-block { background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 14px; padding: 11px 13px; }
 
     .fav-icon-btn {
@@ -1571,6 +1572,12 @@
       border-color: #B45309;
     }
 
+    .pill-opt.selected-xbox {
+      background: #7C3AED;
+      color: #FFFFFF;
+      border-color: #5B21B6;
+    }
+
     /* Detail Sheet Blocks */
     .photo-strip {
       display: flex;
@@ -2093,6 +2100,16 @@
     </div>
     <div class="sheet-body">
       <div>
+        <div class="filter-group-title">
+          <span>X-boks</span>
+          <span id="xboxStatsHint" style="font-weight:600;text-transform:none;letter-spacing:0;"></span>
+        </div>
+        <div class="pill-group">
+          <button id="filterXboxBtn" class="pill-opt" type="button">🎁 X-boks</button>
+        </div>
+      </div>
+
+      <div>
         <div class="filter-group-title"><span data-i18n="filter_seller_type">Seller type</span></div>
         <div id="filterTypeGroup" class="pill-group">
           <button class="pill-opt" data-type="all" type="button" data-i18n="filter_all">All</button>
@@ -2612,6 +2629,7 @@
       let activeHoursMode = "all";
       let activePayments = new Set();
       let activeRadiusKm = 0;
+      let activeXboxOnly = false;
       let searchQuery = "";
 
       let userLocation = null;
@@ -2693,6 +2711,8 @@
       const filterHoursGroup = document.getElementById("filterHoursGroup");
       const filterPayGroup = document.getElementById("filterPayGroup");
       const filterRadiusGroup = document.getElementById("filterRadiusGroup");
+      const filterXboxBtn = document.getElementById("filterXboxBtn");
+      const xboxStatsHint = document.getElementById("xboxStatsHint");
       const openNowStatsHint = document.getElementById("openNowStatsHint");
       const radiusRefHint = document.getElementById("radiusRefHint");
       const clearMoreFiltersBtn = document.getElementById("clearMoreFiltersBtn");
@@ -3379,6 +3399,19 @@
         return HONEY_NAME_RE.test(String(p.name || ""));
       }
 
+      function isXboxPoint(p) {
+        if (!p) return false;
+        const hasProducts = Boolean(
+          (p.products_l1 && p.products_l1.length > 0) ||
+          (p.products_l2 && p.products_l2.length > 0) ||
+          (p.products_confirmed && p.products_confirmed.length > 0) ||
+          (p.products_from_site && p.products_from_site.length > 0) ||
+          (p.products_inferred && p.products_inferred.length > 0) ||
+          (p.price_list && p.price_list.length > 0)
+        );
+        return !hasProducts;
+      }
+
       function isEmptyLowValueCard(p) {
         if (!p || favorites.has(p.id)) return false;
         if (p.source && p.source.indexOf("manual") === 0) return false;
@@ -3479,10 +3512,17 @@
         const payments = o.payments !== undefined ? o.payments : activePayments;
         const radiusKm = o.radiusKm !== undefined ? o.radiusKm : activeRadiusKm;
         const favOnly = o.favOnly !== undefined ? o.favOnly : onlyFavoritesOnMap;
+        const xboxOnly = o.xboxOnly !== undefined ? o.xboxOnly : activeXboxOnly;
         const q = (o.query !== undefined ? o.query : searchQuery).trim().toLowerCase();
 
         if (isEmptyLowValueCard(p)) return false;
-        if (favOnly && !favorites.has(p.id)) return false;
+        if (favOnly) {
+          if (!favorites.has(p.id)) return false;
+        } else if (xboxOnly) {
+          if (!isXboxPoint(p)) return false;
+        } else {
+          if (isXboxPoint(p)) return false;
+        }
         if (region !== "all" && p.region_id !== region) return false;
 
         const cats = p.categories || [];
@@ -3573,6 +3613,7 @@
         if (activeHoursMode !== "all") extraCount++;
         if (activePayments.size > 0) extraCount += activePayments.size;
         if (activeRadiusKm > 0) extraCount++;
+        if (activeXboxOnly) extraCount++;
 
         btnMoreFilters.classList.toggle("active", extraCount > 0);
         if (extraCount > 0) {
@@ -3589,6 +3630,7 @@
           activeHoursMode !== "all" ||
           activePayments.size > 0 ||
           activeRadiusKm > 0 ||
+          activeXboxOnly ||
           Boolean(searchPlaceAnchor) ||
           searchQuery.trim().length > 0;
 
@@ -3607,6 +3649,8 @@
           const summaryParts = [];
           if (onlyFavoritesOnMap) {
             summaryParts.push(t("banner_only_favs", { n: filteredPoints.length }));
+          } else if (activeXboxOnly) {
+            summaryParts.push("🎁 X-boks (" + filteredPoints.length + ")");
           } else if (searchPlaceAnchor) {
             summaryParts.push(t("banner_near_place", { place: searchPlaceAnchor.name }));
           } else if (favFocusBanner && !hasStandardFilter) {
@@ -3659,6 +3703,7 @@
         activeHoursMode = "all";
         activePayments.clear();
         activeRadiusKm = 0;
+        activeXboxOnly = false;
         onlyFavoritesOnMap = false;
         favFocusBanner = false;
         clearSearchPlaceAnchor();
@@ -3760,6 +3805,9 @@
         }
         if (p.payments && p.payments.indexOf("honesty_box") !== -1) {
           badges.push('<span class="mini-badge badge-seasonal">' + escapeHtml(t("badge_honesty")) + "</span>");
+        }
+        if (isXboxPoint(p)) {
+          badges.push('<span class="mini-badge badge-xbox">🎁 X-boks</span>');
         }
         if (isTakeawayUncertain(p)) {
           badges.push('<span class="mini-badge badge-warn">' + escapeHtml(t("badge_takeaway_check")) + "</span>");
@@ -3885,9 +3933,9 @@
         seasonalQuickPills.innerHTML = SEASONAL_QUICK.map(function (sq, idx) {
           let cnt = 0;
           if (sq.action === "247") {
-            cnt = allPoints.filter(function (p) { return !isEmptyLowValueCard(p) && isPoint247(p); }).length;
+            cnt = allPoints.filter(function (p) { return !isEmptyLowValueCard(p) && !isXboxPoint(p) && isPoint247(p); }).length;
           } else if (sq.action === "pay") {
-            cnt = allPoints.filter(function (p) { return !isEmptyLowValueCard(p) && p.payments && p.payments.indexOf(sq.val) !== -1; }).length;
+            cnt = allPoints.filter(function (p) { return !isEmptyLowValueCard(p) && !isXboxPoint(p) && p.payments && p.payments.indexOf(sq.val) !== -1; }).length;
           } else if (sq.action === "l2") {
             cnt = allPoints.filter(function (p) { return !isEmptyLowValueCard(p) && p.products_l2 && p.products_l2.indexOf(sq.val) !== -1; }).length;
           }
@@ -4129,6 +4177,17 @@
           btn.classList.toggle("selected", Number(btn.getAttribute("data-radius")) === activeRadiusKm);
         });
 
+        const xboxCount = allPoints.filter(function (p) {
+          return pointMatchesFilters(p, { xboxOnly: true, prodL1: new Set(), prodL2: new Set(), favOnly: false });
+        }).length;
+        if (filterXboxBtn) {
+          filterXboxBtn.classList.toggle("selected-xbox", activeXboxOnly);
+          filterXboxBtn.textContent = "🎁 X-boks (" + xboxCount + ")";
+        }
+        if (xboxStatsHint) {
+          xboxStatsHint.textContent = activeXboxOnly ? "ON" : "";
+        }
+
         const openCount = allPoints.filter(function (p) {
           return pointMatchesFilters(p, { hoursMode: "open_now" });
         }).length;
@@ -4193,6 +4252,7 @@
         if (p.preorder) badges.push('<span class="mini-badge badge-seasonal">' + escapeHtml(t("badge_preorder")) + "</span>");
         if (p.seasonal) badges.push('<span class="mini-badge badge-seasonal">' + escapeHtml(t("badge_seasonal")) + "</span>");
         if (p.source && p.source.indexOf("manual") === 0) badges.push('<span class="mini-badge badge-verified">' + escapeHtml(t("badge_verified")) + "</span>");
+        if (isXboxPoint(p)) badges.push('<span class="mini-badge badge-xbox">🎁 X-boks</span>');
         if (isTakeawayUncertain(p)) badges.push('<span class="mini-badge badge-warn">' + escapeHtml(t("badge_takeaway_check")) + "</span>");
 
         let photosHtml = "";
@@ -5062,6 +5122,9 @@
       searchInput.addEventListener("input", function () {
         if (searchPlaceAnchor) clearSearchPlaceAnchor();
         searchQuery = searchInput.value;
+        if (activeXboxOnly && isProductSearchQuery(searchQuery)) {
+          activeXboxOnly = false;
+        }
         searchClear.classList.toggle("visible", searchQuery.trim().length > 0);
         clearTimeout(searchDebounce);
         clearTimeout(photonDebounce);
@@ -5192,6 +5255,7 @@
         const btn = e.target.closest("[data-sheet-l1]");
         if (!btn) return;
         const k = btn.getAttribute("data-sheet-l1");
+        activeXboxOnly = false;
         if (activeProdL1.has(k)) activeProdL1.delete(k);
         else activeProdL1.add(k);
         renderProductsSheetContent();
@@ -5202,6 +5266,7 @@
         const btn = e.target.closest("[data-sheet-l2]");
         if (!btn) return;
         const k = btn.getAttribute("data-sheet-l2");
+        activeXboxOnly = false;
         if (activeProdL2.has(k)) activeProdL2.delete(k);
         else activeProdL2.add(k);
         renderProductsSheetContent();
@@ -5253,11 +5318,31 @@
         applyFilters(false);
       });
 
+      if (filterXboxBtn) {
+        filterXboxBtn.addEventListener("click", function () {
+          activeXboxOnly = !activeXboxOnly;
+          if (activeXboxOnly) {
+            activeProdL1.clear();
+            activeProdL2.clear();
+            if (isProductSearchQuery(searchQuery)) {
+              searchQuery = "";
+              searchInput.value = "";
+              searchClear.classList.remove("visible");
+            }
+            onlyFavoritesOnMap = false;
+            favFocusBanner = false;
+          }
+          renderMoreFiltersSheetContent();
+          applyFilters(false);
+        });
+      }
+
       clearMoreFiltersBtn.addEventListener("click", function () {
         activeSellerType = "all";
         activeHoursMode = "all";
         activePayments.clear();
         activeRadiusKm = 0;
+        activeXboxOnly = false;
         renderMoreFiltersSheetContent();
         applyFilters(false);
       });
@@ -5273,6 +5358,7 @@
 
         activeProdL1.clear();
         activeProdL2.clear();
+        activeXboxOnly = false;
         onlyFavoritesOnMap = false;
         favFocusBanner = false;
         if (card.l1) card.l1.forEach(function (k) { activeProdL1.add(k); });
@@ -5293,6 +5379,7 @@
         activeProdL1.clear();
         activeProdL2.clear();
         activePayments.clear();
+        activeXboxOnly = false;
         onlyFavoritesOnMap = false;
         favFocusBanner = false;
 
@@ -5316,6 +5403,7 @@
         activeHoursMode = "all";
         activePayments.clear();
         activeRadiusKm = 0;
+        activeXboxOnly = false;
         clearSearchPlaceAnchor();
         searchQuery = "";
         searchInput.value = "";
