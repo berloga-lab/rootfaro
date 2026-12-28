@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.20 — Stronger Soft-404, Multiline Archive/Pairing Hygiene, Glovo/Sauna/Off-topic Filtering, Winery Shop Detection & Dead-Site Tag Cleanup)
+RootFaro Bot-Enricher (v1.21 — Kvass/Tasting-Note/Distributor Filters, Empty WP Archive Soft-404, 10% Stub Drop & Index Sync)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -58,7 +58,7 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.20 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.21 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 MAX_SUBPAGES = 3
@@ -68,7 +68,7 @@ SLOW_HOST_THRESHOLD_SEC = 5.0
 COMPLETE_OK_TTL_HOURS = 90 * 24  # 90 days for already-complete healthy cards
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
-EXTRACT_VERSION = 11  # Re-enriches ok entries with v1.20 soft-404, archive/pairing hygiene, Glovo/sauna/off-topic filters & winery shop detection
+EXTRACT_VERSION = 12  # Re-enriches ok entries with v1.21 kvass/tasting-note/fruit hygiene, distributor-network filter & empty WP archive detection
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -466,6 +466,28 @@ NATIONWIDE_DELIVERY_RE = re.compile(
     re.I,
 )
 
+_LARGE_DISTRIBUTOR_COUNT_RE = re.compile(
+    r"(?<!\d)(\d{2,4})\s*\+?\s*(?:\n\s*)?"
+    r"(?:партнер\w*|партн[её]р\w*|дистриб['’]?ютор\w*|дистрибутор\w*|"
+    r"parteneri(?:\s+[șs]i\s+distribuitori)?|distribuitori|"
+    r"distributors?|partners?(?:\s+and\s+distributors?)?|"
+    r"handelspartner|vertriebspartner|dystrybutor\w*|stockists?|retailers?)",
+    re.I,
+)
+_PARTNERS_AND_DISTRIBUTORS_RE = re.compile(
+    r"(?:партн[её]р\w*\s+(?:и|та|і)\s+дистриб['’]?ют\w*|"
+    r"партнер\w*\s+(?:и|та|і)\s+дистрибутор\w*|"
+    r"parteneri\s+[șs]i\s+distribuitori|partners?\s+and\s+distributors?|"
+    r"partner\s+und\s+distributoren|partnerzy\s+i\s+dystrybutorzy)",
+    re.I,
+)
+_EXPORT_BEYOND_BORDERS_RE = re.compile(
+    r"(?:виходить\s+за\s+межі\s+країни|выходит\s+за\s+пределы\s+страны|"
+    r"depășește\s+granițele\s+țării|depaseste\s+granitele\s+tarii|"
+    r"export\s+(?:to|in)\s+\d+\+?\s+countr|worldwide\s+export)",
+    re.I,
+)
+
 MASS_ALCOHOL_BRAND_RE = re.compile(
     r"(?:"
     r"пивна\s+компанія|пивная\s+компания|пивзавод|пивоварний\s+завод|пивоваренный\s+завод|"
@@ -676,8 +698,27 @@ RECIPE_OR_PRESS_NOISE_RE = re.compile(
     r"чудово\s+(?:до|з)|рекоменд\w*\s+(?:к|с|до|з)|закуск\w*|бел\w*\s+мяс\w*|красн\w*\s+мяс\w*|"
     r"se\s+servește\s+cu|se\s+serveste\s+cu|se\s+asociază\s+cu|asociere\s+culinar\w*|preparate\s+din|"
     r"served\s+with|ideal\s+with|perfect\s+with|great\s+with|accompan\w*|passt\s+zu|servieren\s+zu|begleiter\s+zu|"
-    r"accord\s+mets|abbinament\w*|pasuje\s+do|podawać\s+do"
+    r"accord\s+mets|abbinament\w*|pasuje\s+do|podawać\s+do|"
+    r"нотк\w*|ноти\b|ноты\b|відтінк\w*|оттенк\w*|присмак\w*|привкус\w*|післясмак\w*|послевкуси\w*|"
+    r"аромат\w*|букет\w*|note\s+de\b|arome?\s+de\b|gust\s+de\b|notes?\s+of\b|hints?\s+of\b|"
+    r"noten\s+von\b|aromen\s+von\b|geschmack\s+nach\b|tonen\s+van\b|nuty\b|tóny\b|flavo[u]?r\w*"
     r")",
+    re.I,
+)
+
+# Kvass / fermented bread-drink cues so "cvas de pâine" / "хлебный квас" never triggers bakery/bread
+KVASS_BREAD_NOISE_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"cvas\w*|kvass?|квас\w*|brottrunk|brotkwas|kwas\s+chlebowy|chlebový\s+kvas|"
+    r"băutur[ăa]\s+fermentat[ăa]|bautura\s+fermentata|ферментован\w*\s+нап\w*|ферментирован\w*\s+напит\w*"
+    r")(?![^\W\d_])",
+    re.I,
+)
+BAKERY_CONFIRM_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"пекарн\w*|булочн\w*|випічк\w*|выпечк\w*|brut[ăa]ri\w*|patiseri\w*|"
+    r"bäckerei|baeckerei|hofbäckerei|bakkerij|boulangerie|bakery|panificio|piekarnia|pekárna|pekáreň"
+    r")(?![^\W\d_])",
     re.I,
 )
 
@@ -1025,17 +1066,23 @@ def is_directory_page(url: str, text: str, raw_html: str = "") -> bool:
 
 
 _HEADING_TAG_RE = re.compile(r"<h[12]\b[^>]*>(.*?)</h[12]>", re.I | re.S)
+_WP_ERROR404_BODY_RE = re.compile(r"<body\b[^>]*\berror404\b", re.I)
+_EMPTY_ARCHIVE_HEADING_RE = re.compile(r"^\s*(?:архів(?:и)?|архив(?:ы)?|archives?)\s*$", re.I)
 
 
 def is_soft_404(text: str, raw_html: str = "") -> bool:
-    """Detect HTTP 200 soft-404 error pages across European languages (e.g. 'Сторінку не знайдено')."""
+    """Detect HTTP 200 soft-404 error pages & broken empty WordPress archive stubs across European languages."""
     head = extract_html_head_text(raw_html)
     if head and SOFT_404_TITLE_RE.search(head):
         return True
     if raw_html:
+        if _WP_ERROR404_BODY_RE.search(raw_html[:35000]):
+            return True
         for hm in _HEADING_TAG_RE.finditer(raw_html[:60000]):
-            h_txt = html_lib.unescape(re.sub(r"<[^>]+>", " ", hm.group(1)))
+            h_txt = html_lib.unescape(re.sub(r"<[^>]+>", " ", hm.group(1))).strip()
             if SOFT_404_BODY_RE.search(h_txt) or SOFT_404_TITLE_RE.search(h_txt):
+                return True
+            if len(text) < 500 and _EMPTY_ARCHIVE_HEADING_RE.match(h_txt):
                 return True
     if len(text) < 10000 and SOFT_404_BODY_RE.search(text):
         return True
@@ -1109,7 +1156,17 @@ def detect_non_direct_site(text: str, raw_html: str = "", extracted: dict[str, A
     if not has_onsite and NATIONWIDE_DELIVERY_RE.search(sample) and MASS_ALCOHOL_BRAND_RE.search(sample):
         return "mass_market_alcohol_ecommerce"
 
-    # 6. Wide distribution stockist map with no on-site shop or hours
+    # 7. Industrial producer with large partner/distributor network & no on-site farm shop (e.g. 350+ distributors)
+    if not has_onsite:
+        dist_num_m = _LARGE_DISTRIBUTOR_COUNT_RE.search(sample)
+        if dist_num_m and int(dist_num_m.group(1)) >= 50:
+            return "industrial_distributor_network"
+        if _PARTNERS_AND_DISTRIBUTORS_RE.search(sample) and (
+            not has_hours or _EXPORT_BEYOND_BORDERS_RE.search(sample) or MASS_ALCOHOL_BRAND_RE.search(sample)
+        ):
+            return "industrial_distributor_network"
+
+    # 8. Wide distribution stockist map with no on-site shop or hours
     if DISTRIBUTION_LOCATOR_RE.search(sample) and not has_onsite and not has_hours:
         if DISTRIBUTION_MAP_HTML_RE.search(raw_html) or re.search(r"<select\b", raw_html, re.I):
             return "wide_retail_distribution"
@@ -2289,6 +2346,17 @@ def _wine_match_is_distillate_only(regex: re.Pattern[str], blob: str) -> bool:
     return found_any
 
 
+def _bread_match_is_kvass_only(regex: re.Pattern[str], blob: str) -> bool:
+    """Return True if every 'bread' match appears only in kvass/fermented-drink context without bakery cues."""
+    found_any = False
+    for m in regex.finditer(blob):
+        found_any = True
+        sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0), radius=140)
+        if BAKERY_CONFIRM_RE.search(sentence) or not KVASS_BREAD_NOISE_RE.search(sentence):
+            return False
+    return found_any
+
+
 def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[str, Any]:
     head_text = extract_html_head_text(raw_html)
     product_text = _ARCHIVE_LINE_RE.sub(" ", text)
@@ -2304,6 +2372,8 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
             if l2 in NOISE_SENSITIVE_L2 and _product_match_is_recipe_or_press_noise(regex, blob):
                 continue
             if l2 == "wine" and _wine_match_is_distillate_only(regex, blob):
+                continue
+            if l2 == "bread" and _bread_match_is_kvass_only(regex, blob):
                 continue
             if l1 not in l1_found:
                 l1_found.append(l1)
@@ -3061,16 +3131,30 @@ def apply_enrichment_to_point(
     ext_l2 = list(ext.get("products_l2") or [])
 
     # Pure alcohol producers (winery/distillery/brewery without farm_shop) should not pick up
-    # food-pairing meat/game/poultry/fish tags from wine descriptions or animal brand logos.
+    # food-pairing meat/game/poultry/fish or flavor/tasting-note fruit/apple/berry tags from drink descriptions.
     p_cats = set(p.get("categories") or [])
     p_craft = str(p.get("craft") or "").lower()
-    if p_craft in ("winery", "distillery", "brewery") and "farm_shop" not in p_cats:
-        pairing_noise = {"poultry", "game", "beef", "pork", "fish", "meat_general"}
-        ext_l2 = [k for k in ext_l2 if k not in pairing_noise]
-        if p_craft == "distillery" and "wine" in ext_l2 and "spirits" in (set(p.get("products_confirmed") or []) | set(ext_l2)):
+    is_pure_alcohol_producer = "farm_shop" not in p_cats and (
+        p_craft in ("winery", "distillery", "brewery")
+        or (
+            "producer" in p_cats
+            and not p_craft
+            and bool({"beer", "wine", "spirits"} & (confirmed_set | set(old_l2)))
+            and not bool({"beef", "pork", "poultry", "vegetables", "fruit", "apples", "cheese", "milk", "eggs", "honey"} & confirmed_set)
+        )
+    )
+    if is_pure_alcohol_producer:
+        pairing_and_notes_noise = {
+            "poultry", "game", "beef", "pork", "fish", "meat_general",
+            "fruit", "apples", "berries", "strawberries",
+        }
+        ext_l2 = [k for k in ext_l2 if k not in pairing_and_notes_noise]
+        if p_craft == "distillery" and "wine" in ext_l2 and "spirits" in (confirmed_set | set(ext_l2)):
             ext_l2 = [k for k in ext_l2 if k != "wine"]
         if not any(k in ext_l2 for k in ("beef", "pork", "poultry", "game", "sausages", "bbq_meat", "meat_general", "fish")):
             ext_l1 = [k for k in ext_l1 if k != "meat"]
+        if not any(k in ext_l2 for k in ("potatoes", "asparagus", "strawberries", "berries", "apples", "vegetables", "herbs", "mushrooms", "fruit")):
+            ext_l1 = [k for k in ext_l1 if k != "produce"]
 
     if replace_site_data:
         old_l1_site_set = set(old_l1_from_site)
@@ -3581,7 +3665,7 @@ def _point_missing_priority(p: dict[str, Any]) -> tuple[int, bool]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.20")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.21")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -3723,7 +3807,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.20: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.21: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -3997,27 +4081,34 @@ def main() -> None:
         )
         return
 
-    # Post-enrichment hygiene: drop non-manual incomplete cards that still have zero products and no live site left
+    # Post-enrichment hygiene: drop non-manual incomplete cards (0 products without contact+hours, OR <=10% inferred-only stubs)
     final_kept_points: list[dict[str, Any]] = []
     dropped_empty_stubs = 0
+    dropped_inferred_only = 0
     for p in kept_points:
         is_manual = str(p.get("source") or "").startswith("manual")
         has_prods = bool(p.get("products_l2") or p.get("products_l1"))
         site_u = (p.get("contacts") or {}).get("website")
         has_live_site = bool(site_u and not is_social_or_messenger_url(site_u))
         dq = p.get("data_quality") or {}
-        if (
-            not is_manual
-            and not p.get("is_24_7")
-            and not has_prods
-            and not has_live_site
-            and (not dq.get("has_contact") or not dq.get("has_hours"))
-        ):
-            dropped_empty_stubs += 1
-            continue
+        if not is_manual and not p.get("is_24_7") and not has_live_site:
+            if not has_prods and (not dq.get("has_contact") or not dq.get("has_hours")):
+                dropped_empty_stubs += 1
+                continue
+            if (
+                not dq.get("has_address")
+                and not dq.get("has_hours")
+                and not dq.get("has_contact")
+                and not dq.get("has_confirmed_products")
+            ):
+                dropped_inferred_only += 1
+                continue
         final_kept_points.append(p)
-    if dropped_empty_stubs:
-        print(f"  Отсеяно неполных карточек без списка товаров: {dropped_empty_stubs}", flush=True)
+    if dropped_empty_stubs or dropped_inferred_only:
+        print(
+            f"  Отсеяно неполных карточек: без товаров={dropped_empty_stubs}, 10% только по названию={dropped_inferred_only}",
+            flush=True,
+        )
     kept_points = final_kept_points
 
     # Save only changed per-country shards (data/countries/<cc>.json) to keep I/O and git diffs minimal
@@ -4044,6 +4135,31 @@ def main() -> None:
                 compact=True,
             )
             written_shards += 1
+
+        index_file = DATA_DIR / "index.json"
+        if written_shards > 0 and index_file.exists():
+            try:
+                idx_data = json.loads(index_file.read_text(encoding="utf-8"))
+                if isinstance(idx_data, dict) and isinstance(idx_data.get("countries"), list):
+                    for c_entry in idx_data["countries"]:
+                        c_code = str(c_entry.get("code") or "").upper()
+                        if c_code in by_country:
+                            c_entry["count"] = len(by_country[c_code])
+                    reg_counts: dict[str, int] = {}
+                    for pt in kept_points:
+                        rid = str(pt.get("region_id") or "")
+                        if rid:
+                            reg_counts[rid] = reg_counts.get(rid, 0) + 1
+                    if isinstance(idx_data.get("regions"), list):
+                        for r_entry in idx_data["regions"]:
+                            rid = str(r_entry.get("id") or "")
+                            if rid in reg_counts:
+                                r_entry["active"] = reg_counts[rid]
+                    idx_data["total_unique_points"] = sum(int(c.get("count") or 0) for c in idx_data["countries"])
+                    idx_data["updated_at"] = utc_now_iso()
+                    save_json(index_file, idx_data, compact=False)
+            except Exception as exc:
+                print(f"  [!] Не удалось синхронизировать index.json: {exc}", flush=True)
 
     if filter_url:
         total_elapsed = time.monotonic() - run_started

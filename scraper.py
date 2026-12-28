@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v3.8 — Generic Grocery/Sauna Filtering, Empty-Products Quarantine, Diacritic-Safe Regex & Manual Point Normalization)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.9 — Smart Quarantine-Aware Ratio Guard, 10% Inferred-Only Quarantine, Bread Factories/Distributors & Slavic Poultry Rules)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -60,7 +60,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.8 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.9 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 35
 HTTP_TIMEOUT = 45
 REGION_DEADLINE_SEC = 90
@@ -157,7 +157,12 @@ CHAIN_STOPWORDS = [
     "засоби захисту рослин", "средства защиты растений", "сільгосптехніка", "сельхозтехника",
     "комбікорм", "комбикорм", "зоомагазин", "ветпрепарат", "садовий центр", "садовый центр",
     "оптовий склад", "оптовый склад", "пивоварний завод", "пивоваренный завод", "пивзавод", "спиртзавод",
-    "îngrășăminte", "ingrasaminte", "fitosanitar", "utilaje agricole", "depozit en-gros", "fabrică de bere",
+    "хлібозавод", "хлебозавод", "хлібокомбінат", "хлебокомбинат", "бердичівський хліб", "бердичевский хлеб",
+    "кулиничі", "кулиничи", "київхліб", "киевхлеб", "хлібпром", "хлебпром", "цар хліб", "царь хлеб",
+    "großbäckerei", "grossbäckerei", "grossbaeckerei", "broodfabriek", "fabrică de pâine", "fabrica de paine",
+    "piekarnia przemysłowa", "průmyslová pekárna", "industrial bakery", "boulangerie industrielle",
+    "panificio industriale", "panificadora industrial", "brödfabrik", "brødfabrik",
+    "îngrășăminte", "ingrasaminte", "fitosanitar", "utilaje agricole", "depozit en-gros", "fabrică de bere", "fabrica de bere",
     "nawozy mineralne", "środki ochrony roślin", "maszyny rolnicze", "hurtownia",
     "hnojiva", "ochrana rostlin", "zemědělská technika", "velkoobchod", "hnojivá", "veľkoobchod",
     "műtrágya", "növényvédő", "mezőgazdasági gép", "nagykereskedelem",
@@ -227,7 +232,7 @@ PRODUCT_RULES: list[tuple[list[str], str, str]] = [
     # Meat & Poultry
     (["rindfleisch", "rind", "beef", "rundvlees", "boeuf", "bœuf", "viande de boeuf", "viande de bœuf", "viande bovine", "angus", "galloway", "limousin", "highland", "manzo", "carne bovina", "wołowina", "hovězí", "hovädzie", "ternera", "novilho", "oksekød", "nötkött", "storfekjøtt", "naudanliha", "naudanlihaa", "marhahús", "govedina", "яловичина", "говядина"], "meat", "beef"),
     (["schweinefleisch", "schwein", "pork", "varkensvlees", "porc", "viande de porc", "porc fermier", "maiale", "suino", "wieprzowina", "vepřové", "bravčové", "cerdo", "porco", "svinekød", "fläskkött", "sianliha", "sertéshús", "svinjetina", "свинина"], "meat", "pork"),
-    (["geflügel", "gefluegel", "hähnchen", "hühner", "pute", "ente", "gans", "poultry", "kip", "pluimvee", "volaille", "volailles", "poulet", "poulets", "canard", "dinde", "oie", "pollame", "pollo", "drób", "drůbež", "hydina", "aves", "frango", "fjerkræ", "fågel", "kyckling", "siipikarja", "baromfi", "perad", "perutnina", "птиця", "птица", "курятина"], "meat", "poultry"),
+    (["geflügel", "gefluegel", "hähnchen", "hühner", "pute", "ente", "gans", "poultry", "kip", "pluimvee", "volaille", "volailles", "poulet", "poulets", "canard", "dinde", "oie", "pollame", "pollo", "drób", "drůbež", "hydina", "aves", "frango", "fjerkræ", "fågel", "kyckling", "siipikarja", "baromfi", "perad", "perutnina", "птиця", "птица", "курятина", "качка", "утка", "гуска", "гусь", "індик", "індичка", "индейка", "курка", "курица", "кури", "куры", "kaczka", "indyk", "gęś", "kachna", "krůta", "husa", "rață", "curcan", "gâscă"], "meat", "poultry"),
     (["wildfleisch", "wildbret", "hirsch", "reh", "wildschwein", "game", "venison", "gibier", "chevreuil", "sanglier", "selvaggina", "dziczyzna", "zvěřina", "zverina", "vildtkød", "viltkött", "vildt", "vilt", "riista", "vadhús", "divljač", "divjad", "дичина", "дичь"], "meat", "game"),
     (["wurst", "würstchen", "schinken", "speck", "selcher", "geselchtes", "leberkäse", "salami", "mettwurst", "bratwurst", "sausage", "sausages", "worst", "charcuterie", "saucisse", "saucisses", "saucisson", "jambon", "salumi", "salumificio", "prosciutto", "salsiccia", "wędliny", "kiełbasa", "uzeniny", "klobása", "klobásy", "embutidos", "jamón", "enchidos", "chouriço", "presunto", "pølser", "korv", "makkara", "kolbász", "szalámi", "kulen", "pršut", "kobasice", "klobase", "cârnați", "ковбаса", "колбаса", "сало", "луканка"], "meat", "sausages"),
     (["grillfleisch", "grillgut", "grillautomat", "bbq", "steak"], "meat", "bbq_meat"),
@@ -1420,10 +1425,10 @@ _SAFE_KEYWORD_PATTERNS.update({
     "porc": r"(?<![^\W\d_])porcs?(?![^\W\d_])",
     "oie": r"(?<![^\W\d_])oies?(?![^\W\d_])",
     "pain": r"(?<![^\W\d_])pains?(?![^\W\d_])(?!\s+d['’]abeilles?)",
-    "bread": r"(?<!bee\s)(?<!\w)bread(?!\w)",
-    "хліб": r"(?<!бджолиний\s)(?<!бджолиного\s)(?<!бджолиним\s)(?<!\w)хліб(?!\w)",
-    "хлеб": r"(?<!пчелиный\s)(?<!пчелиного\s)(?<!пчелиным\s)(?<!\w)хлеб(?!\w)",
-    "pâine": r"(?<!\w)pâine(?!\w)(?!\s+de\s+albine)",
+    "bread": r"(?<!bee\s)(?<!\w)bread(?!\w)(?!\s+kvass?)",
+    "хліб": r"(?<!бджолиний\s)(?<!бджолиного\s)(?<!бджолиним\s)(?<!квас\sз\s)(?<!\w)хліб(?!\w)",
+    "хлеб": r"(?<!пчелиный\s)(?<!пчелиного\s)(?<!пчелиным\s)(?<!квас\sиз\s)(?<!\w)хлеб(?!\w)",
+    "pâine": r"(?<!cvas\sde\s)(?<!cvas\sdin\s)(?<!\w)pâine(?!\w)(?!\s+de\s+albine)",
     "pane": r"(?<!\w)pane(?!\w)(?!\s+d['’]api)",
     "chleb": r"(?<!\w)chleb(?!\w)(?!\s+pszczeli)",
     "chléb": r"(?<!\w)chléb(?!\w)(?!\s+včelí)",
@@ -1449,6 +1454,8 @@ _STRICT_WORD_KEYWORDS = {
     "mehu", "mehut", "ovos", "sumo", "vilt", "vildt", "korv", "ärtor", "ærter",
     "sajt", "alma", "eper", "méz", "mesi", "gem", "mere", "piim", "leib", "mahl", "või", "olas", "moos",
     "сало", "сир", "сыр", "мед", "мёд", "сік", "сок", "пиво", "хліб", "хлеб", "риба", "рыба", "олія", "млин",
+    "качка", "утка", "гуска", "гусь", "індик", "індичка", "индейка", "курка", "курица", "кури", "куры",
+    "kaczka", "indyk", "gęś", "kachna", "krůta", "husa", "rață", "curcan", "gâscă",
     "paling", "trota", "pesce", "trout", "salmon", "pollo", "maiale", "suino", "cerdo", "porco",
     "forno", "burro", "maize", "lagar", "hentes", "talho", "sidro", "sidra", "succo", "succhi",
     "svamp", "svampe", "parsa", "peruna", "patate", "frutta", "dolci", "ciasta", "farina", "moulin",
@@ -2061,6 +2068,21 @@ def normalize_osm_element(
             "osm_url": osm_url,
             "quarantine_reason": "empty_card_no_data",
         }, "empty_card_no_data"
+
+    if (
+        not is_24_7
+        and not has_address
+        and not has_hours
+        and not has_contact
+        and not has_confirmed_products
+    ):
+        return {
+            "id": point_id,
+            "name": name,
+            "region_id": region["id"],
+            "osm_url": osm_url,
+            "quarantine_reason": "empty_inferred_only_card",
+        }, "empty_inferred_only_card"
 
     if (
         "producer" in categories
@@ -2721,6 +2743,7 @@ def _process_region_elements(
     excluded_counts_by_region: dict[str, int],
     dry_run: bool,
     min_ratio_guard: float,
+    force_save: bool = False,
 ) -> None:
     rid = region["id"]
     auto_points: list[dict[str, Any]] = []
@@ -2740,17 +2763,30 @@ def _process_region_elements(
     merged_points = merge_manual_for_region(auto_points, manual_points, region)
 
     old_file = AUTO_DIR / f"{rid}.json"
-    if old_file.exists():
+    if old_file.exists() and not force_save:
         old_raw = json.loads(old_file.read_text(encoding="utf-8"))
         old_pts = old_raw if isinstance(old_raw, list) else old_raw.get("points", [])
         if old_pts and len(auto_points) < len(old_pts) * min_ratio_guard:
-            quarantine_reasons_by_region[rid] = reasons
-            excluded_counts_by_region[rid] = reasons.get("manual_blacklist", 0)
-            print(
-                f"::warning::{rid}: получено {len(auto_points)} точек вместо {len(old_pts)}, оставлены прежние данные (карантин: {dict(reasons)})",
-                flush=True,
+            raw_feed_healthy = (
+                len(auto_points) > 0
+                and len(elements) >= len(old_pts) * 0.8
+                and sum(reasons.values()) > 0
             )
-            return
+            if raw_feed_healthy:
+                print(
+                    f"  [{rid}] Активных стало {len(auto_points)} вместо {len(old_pts)} из-за фильтров карантина "
+                    f"(сырых объектов OSM: {len(elements)}) — принимаем обновлённую очищенную базу.",
+                    flush=True,
+                )
+            else:
+                quarantine_reasons_by_region[rid] = reasons
+                excluded_counts_by_region[rid] = reasons.get("manual_blacklist", 0)
+                print(
+                    f"::warning::{rid}: получено {len(auto_points)} точек вместо {len(old_pts)} (сырых: {len(elements)}), "
+                    f"оставлены прежние данные (карантин: {dict(reasons)})",
+                    flush=True,
+                )
+                return
 
     if not dry_run:
         write_json(AUTO_DIR / f"{rid}.json", auto_points)
@@ -2773,13 +2809,14 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.8")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.9")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")
     parser.add_argument("--max-regions", type=int, default=0, help="Ограничить прогон первыми N регионами (для отладки)")
     parser.add_argument("--no-prefetch", action="store_true", help="Отключить фоновую предзагрузку следующего PBF")
     parser.add_argument("--dry-run", action="store_true", help="Собрать и проверить без записи файлов на диск")
+    parser.add_argument("--force-save", action="store_true", help="Сохранять регион даже при сильном сокращении числа точек")
     args = parser.parse_args()
 
     run_started = time.monotonic()
@@ -2916,6 +2953,7 @@ def main() -> None:
                             excluded_counts_by_region=excluded_counts_by_region,
                             dry_run=args.dry_run,
                             min_ratio_guard=0.5,
+                            force_save=args.force_save,
                         )
                         done += 1
                     touched_countries.add(cc)
@@ -2961,6 +2999,7 @@ def main() -> None:
                 excluded_counts_by_region=excluded_counts_by_region,
                 dry_run=args.dry_run,
                 min_ratio_guard=0.5,
+                force_save=args.force_save,
             )
             touched_countries.add(region["country"])
             if queue and queue[0][0]["id"] != rid:
