@@ -1073,72 +1073,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13111056144"
   },
   {
-    "id": "osm-node-13207236604",
-    "name": "Tenuta Teo D'Oro",
-    "name_is_fallback": false,
-    "lat": 40.808447,
-    "lon": 9.653381,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 12:00-00:00",
-      "self_service": null,
-      "raw": "Mo-Su 12:00-00:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "07052",
-      "city": null,
-      "formatted": "07052"
-    },
-    "contacts": {
-      "website": "https://www.tenutateodoro.it",
-      "phone": "+393356650552"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13207236604"
-  },
-  {
     "id": "osm-node-13891613649",
     "name": "Birrificio 'Mbedicoast",
     "name_is_fallback": false,
@@ -2045,6 +1979,72 @@
     "osm_url": "https://www.openstreetmap.org/node/12734486857"
   },
   {
+    "id": "osm-node-13207236604",
+    "name": "Tenuta Teo D'Oro",
+    "name_is_fallback": false,
+    "lat": 40.808447,
+    "lon": 9.653381,
+    "region_id": "it-sud",
+    "country": "IT",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Su 12:00-00:00",
+      "self_service": null,
+      "raw": "Mo-Su 12:00-00:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "07052",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.tenutateodoro.it",
+      "phone": "+393356650552"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13207236604"
+  },
+  {
     "id": "osm-way-72444233",
     "name": "Cantina della Vernaccia",
     "name_is_fallback": false,
@@ -2157,7 +2157,7 @@
       "workshops": false
     },
     "notes": null,
-    "organic": true,
+    "organic": false,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -2175,72 +2175,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1963190337"
-  },
-  {
-    "id": "osm-node-4351108099",
-    "name": "Arbarèe Azienda Agricola - Honey Farm",
-    "name_is_fallback": false,
-    "lat": 39.934014,
-    "lon": 8.700973,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "09088",
-      "city": null,
-      "formatted": "09088"
-    },
-    "contacts": {
-      "website": "https://www.arbaree.com/",
-      "phone": "+39 329 3341551"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4351108099"
   },
   {
     "id": "osm-node-5603342023",
@@ -2808,7 +2742,7 @@
     },
     "contacts": {
       "website": "https://www.birfoot.com/",
-      "phone": "+39 0835 381886; +39 328 337 4997"
+      "phone": "+39 0835 381886"
     },
     "amenities": {
       "tasting": false,
@@ -3930,7 +3864,7 @@
     },
     "contacts": {
       "website": "https://www.lunalughente.eu/",
-      "phone": "+39 328 915 2717; +39 331 667 1790"
+      "phone": "+39 328 915 2717"
     },
     "amenities": {
       "tasting": false,
@@ -5104,7 +5038,7 @@
     },
     "contacts": {
       "website": "https://oasigt.oneminutesite.it/",
-      "phone": "+39 348 544 1738;+39 327 205 0384;+39 368 390 0787"
+      "phone": "+39 348 544 1738"
     },
     "amenities": {
       "tasting": false,
@@ -5509,72 +5443,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1853388571"
-  },
-  {
-    "id": "osm-node-8254367399",
-    "name": "Azienda Apistica Cau",
-    "name_is_fallback": false,
-    "lat": 39.674555,
-    "lon": 8.887771,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Via San Sebastiano 4",
-      "postcode": "09020",
-      "city": "Siddi",
-      "formatted": "Via San Sebastiano 4, 09020 Siddi"
-    },
-    "contacts": {
-      "website": "https://www.facebook.com/Azienda-Apistica-J%C3%B2J%C3%B2-Lele-Cau-115935228447767/?ref=page_internal",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8254367399"
   },
   {
     "id": "osm-node-8400616010",
@@ -7554,6 +7422,72 @@
     "osm_url": "https://www.openstreetmap.org/way/1184083109"
   },
   {
+    "id": "osm-node-4351108099",
+    "name": "Arbarèe Azienda Agricola - Honey Farm",
+    "name_is_fallback": false,
+    "lat": 39.934014,
+    "lon": 8.700973,
+    "region_id": "it-sud",
+    "country": "IT",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "honey"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "09088",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.arbaree.com/",
+      "phone": "+39 329 3341551"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4351108099"
+  },
+  {
     "id": "osm-node-8289306918",
     "name": "Fattoria La Rivolta",
     "name_is_fallback": false,
@@ -8528,7 +8462,7 @@
     "own_production": true,
     "pick_your_own": false,
     "preorder": false,
-    "takeaway_uncertain": false,
+    "takeaway_uncertain": true,
     "photos": [],
     "data_quality": {
       "score": 50,
@@ -8877,66 +8811,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3336553807"
   },
   {
-    "id": "osm-node-4178744484",
-    "name": "La Zappa e il Lombrico",
-    "name_is_fallback": false,
-    "lat": 38.138528,
-    "lon": 15.178726,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "25",
-      "postcode": null,
-      "city": null,
-      "formatted": "25"
-    },
-    "contacts": {
-      "website": "https://www.zappalombrico.it/index.php",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Fattoria che vende prodotti biologigi",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4178744484"
-  },
-  {
     "id": "osm-node-13839148111",
     "name": "Автомат • Break House",
     "name_is_fallback": true,
@@ -8997,68 +8871,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13839148111"
-  },
-  {
-    "id": "osm-node-14141204092",
-    "name": "Salento Caffè",
-    "name_is_fallback": false,
-    "lat": 39.97752,
-    "lon": 18.0882,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": "73057",
-      "city": null,
-      "formatted": "73057"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14141204092"
   },
   {
     "id": "osm-node-8372652309",
@@ -9299,66 +9111,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11931735325"
-  },
-  {
-    "id": "osm-node-13204582659",
-    "name": "Demetra Azienda Agricola",
-    "name_is_fallback": false,
-    "lat": 40.333309,
-    "lon": 15.653619,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.facebook.com/pg/demetra.azienda.agricola",
-      "phone": "+39 320 796 3499"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13204582659"
   },
   {
     "id": "osm-node-13836620642",
@@ -11058,68 +10810,6 @@
     "osm_url": "https://www.openstreetmap.org/way/918387170"
   },
   {
-    "id": "osm-node-9871943391",
-    "name": "Фермерский автомат",
-    "name_is_fallback": true,
-    "lat": 41.320792,
-    "lon": 16.285398,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Via del Duomo 27",
-      "postcode": "76121",
-      "city": "Barletta",
-      "formatted": "Via del Duomo 27, 76121 Barletta"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+39 348 710 4374"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9871943391"
-  },
-  {
     "id": "osm-node-10845780598",
     "name": "Vigne Guadagno",
     "name_is_fallback": false,
@@ -11316,68 +11006,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11778917763"
-  },
-  {
-    "id": "osm-node-12088534072",
-    "name": "il Giardino di Mandanici da Aurelia e Fabrizio",
-    "name_is_fallback": false,
-    "lat": 38.01281,
-    "lon": 15.305666,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Strada Provinciale 25 di Mandanici",
-      "postcode": null,
-      "city": "Mandanici",
-      "formatted": "Strada Provinciale 25 di Mandanici, Mandanici"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+39 333 928 2972"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12088534072"
   },
   {
     "id": "osm-node-12163803801",
@@ -12502,11 +12130,11 @@
     "osm_url": "https://www.openstreetmap.org/way/1559114615"
   },
   {
-    "id": "osm-node-13680740765",
-    "name": "Famiglia Testa",
+    "id": "osm-node-4178744484",
+    "name": "La Zappa e il Lombrico",
     "name_is_fallback": false,
-    "lat": 37.987268,
-    "lon": 13.885377,
+    "lat": 38.138528,
+    "lon": 15.178726,
     "region_id": "it-sud",
     "country": "IT",
     "categories": [
@@ -12520,14 +12148,11 @@
     "products_confirmed": [],
     "products_inferred": [],
     "hours": {
-      "shop": "Mo-Sa 08:00-18:00",
+      "shop": null,
       "self_service": null,
-      "raw": "Mo-Sa 08:00-18:00"
+      "raw": null
     },
-    "payments": [
-      "cash",
-      "card"
-    ],
+    "payments": [],
     "address": {
       "street": null,
       "postcode": null,
@@ -12535,7 +12160,7 @@
       "formatted": null
     },
     "contacts": {
-      "website": null,
+      "website": "https://www.zappalombrico.it/index.php",
       "phone": null
     },
     "amenities": {
@@ -12544,8 +12169,8 @@
       "parking": false,
       "workshops": false
     },
-    "notes": null,
-    "organic": true,
+    "notes": "Fattoria che vende prodotti biologigi",
+    "organic": false,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -12557,378 +12182,12 @@
     "data_quality": {
       "score": 25,
       "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13680740765"
-  },
-  {
-    "id": "osm-node-3789064057",
-    "name": "Grisolio - Azienda Agricola Foresta",
-    "name_is_fallback": false,
-    "lat": 40.89439,
-    "lon": 16.766761,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Via Bitetto",
-      "postcode": "70020",
-      "city": "Cassano delle Murge",
-      "formatted": "Via Bitetto, 70020 Cassano delle Murge"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+39 3487121054"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "L'azienda nasce nel 2007 a Cassano delle Murge, già nota come \"Città dell'Olio\" e sita nel cuore del Parco Nazionale dell'Alta Murgia, provincia di Bari.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
       "has_hours": false,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3789064057"
-  },
-  {
-    "id": "osm-node-4656697616",
-    "name": "Cantina sociale \"Pietro De Laurentis\"",
-    "name_is_fallback": false,
-    "lat": 40.72436,
-    "lon": 17.585515,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:30-13:00; Mo-We, Fr, Sa 16:30-20:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:30-13:00; Mo-We, Fr, Sa 16:30-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4656697616"
-  },
-  {
-    "id": "osm-node-5056073855",
-    "name": "G. Puro Prodotti Artigianali del Gargano",
-    "name_is_fallback": false,
-    "lat": 41.894276,
-    "lon": 15.9596,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Via Funno del Medico 17",
-      "postcode": "71018",
-      "city": "Vico del Gargano",
-      "formatted": "Via Funno del Medico 17, 71018 Vico del Gargano"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+393477132275"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5056073855"
-  },
-  {
-    "id": "osm-node-7391726085",
-    "name": "Le api in volo",
-    "name_is_fallback": false,
-    "lat": 40.515125,
-    "lon": 16.064049,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Contrada Paschiere",
-      "postcode": "85010",
-      "city": "Pietrapertosa",
-      "formatted": "Contrada Paschiere, 85010 Pietrapertosa"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+39 348 7536171"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7391726085"
-  },
-  {
-    "id": "osm-node-7554820330",
-    "name": "Cooperativa Nuova Contadina",
-    "name_is_fallback": false,
-    "lat": 39.987903,
-    "lon": 18.357883,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Strada Provinciale Andrano - Castiglione - Montesano",
-      "postcode": "73032",
-      "city": "Andrano",
-      "formatted": "Strada Provinciale Andrano - Castiglione - Montesano, 73032 Andrano"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+39 0836 929249"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7554820330"
-  },
-  {
-    "id": "osm-node-9208336816",
-    "name": "Azienda agricola Terra e Sole",
-    "name_is_fallback": false,
-    "lat": 39.42779,
-    "lon": 9.560381,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Strada Bau Gruxis",
-      "postcode": null,
-      "city": "Santu Idu/San Vito",
-      "formatted": "Strada Bau Gruxis, Santu Idu/San Vito"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+39 342 776 7499"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9208336816"
+    "osm_url": "https://www.openstreetmap.org/node/4178744484"
   },
   {
     "id": "osm-node-5153909375",
@@ -12989,68 +12248,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5153909375"
-  },
-  {
-    "id": "osm-node-7235469448",
-    "name": "Fattoria Posta La Via",
-    "name_is_fallback": false,
-    "lat": 41.708246,
-    "lon": 15.709697,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:00-20:30",
-      "self_service": null,
-      "raw": "Mo-Sa 08:00-20:30"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7235469448"
   },
   {
     "id": "osm-node-8911237656",
@@ -13423,68 +12620,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12585799126"
   },
   {
-    "id": "osm-node-12660551565",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 41.132351,
-    "lon": 14.304751,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:00-13:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-13:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12660551565"
-  },
-  {
     "id": "osm-node-13179066878",
     "name": "Scarnera Caffè h24",
     "name_is_fallback": false,
@@ -13729,18 +12864,18 @@
     "osm_url": "https://www.openstreetmap.org/node/13799790302"
   },
   {
-    "id": "osm-node-13988317882",
-    "name": "Manga Zone",
+    "id": "osm-node-14141204092",
+    "name": "Salento Caffè",
     "name_is_fallback": false,
-    "lat": 38.022045,
-    "lon": 12.5265,
+    "lat": 39.97752,
+    "lon": 18.0882,
     "region_id": "it-sud",
     "country": "IT",
     "categories": [
       "vending"
     ],
     "craft": null,
-    "is_24_7": false,
+    "is_24_7": true,
     "is_vending": true,
     "products_l1": [],
     "products_l2": [],
@@ -13748,18 +12883,17 @@
     "products_inferred": [],
     "hours": {
       "shop": null,
-      "self_service": null,
-      "raw": null
+      "self_service": "24/7",
+      "raw": "24/7"
     },
     "payments": [
-      "cash",
-      "card"
+      "cash"
     ],
     "address": {
-      "street": "Via Archi 6",
-      "postcode": null,
-      "city": "Trapani",
-      "formatted": "Via Archi 6, Trapani"
+      "street": null,
+      "postcode": "73057",
+      "city": null,
+      "formatted": null
     },
     "contacts": {
       "website": null,
@@ -13783,13 +12917,13 @@
     "photos": [],
     "data_quality": {
       "score": 25,
-      "has_address": true,
-      "has_hours": false,
+      "has_address": false,
+      "has_hours": true,
       "has_contact": false,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13988317882"
+    "osm_url": "https://www.openstreetmap.org/node/14141204092"
   },
   {
     "id": "osm-node-14157643700",
@@ -14160,129 +13294,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14519679123"
-  },
-  {
-    "id": "osm-way-369540459",
-    "name": "Azienda Agricola Primaluce",
-    "name_is_fallback": false,
-    "lat": 40.612014,
-    "lon": 14.395322,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://it-it.facebook.com/Aziendaagricolaprimaluce",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/369540459"
-  },
-  {
-    "id": "osm-way-1534945788",
-    "name": "Il Frutteto",
-    "name_is_fallback": false,
-    "lat": 40.333008,
-    "lon": 15.625131,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Via Nazionale",
-      "postcode": "84034",
-      "city": "Padula",
-      "formatted": "Via Nazionale, 84034 Padula"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1534945788"
   },
   {
     "id": "osm-node-2977504809",
@@ -14681,68 +13692,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5316741467"
   },
   {
-    "id": "osm-node-1110230995",
-    "name": "Happy24",
-    "name_is_fallback": false,
-    "lat": 41.319467,
-    "lon": 16.280707,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Corso Vittorio Emanuele Secondo 19",
-      "postcode": "76121",
-      "city": "Barletta",
-      "formatted": "Corso Vittorio Emanuele Secondo 19, 76121 Barletta"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1110230995"
-  },
-  {
     "id": "osm-node-5430780636",
     "name": "Vigna di Pettineo",
     "name_is_fallback": false,
@@ -14875,66 +13824,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7965905981"
   },
   {
-    "id": "osm-node-10262026308",
-    "name": "Azienda Agricola Sa Croccoriga",
-    "name_is_fallback": false,
-    "lat": 39.446525,
-    "lon": 9.616391,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu; Sa; Su 09:00-12:00",
-      "self_service": null,
-      "raw": "Tu; Sa; Su 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10262026308"
-  },
-  {
     "id": "osm-node-10733818034",
     "name": "Antica Natura",
     "name_is_fallback": false,
@@ -15001,68 +13890,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10733818034"
   },
   {
-    "id": "osm-node-10802573674",
-    "name": "Фермерский автомат",
-    "name_is_fallback": true,
-    "lat": 41.317885,
-    "lon": 16.279783,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Corso Giuseppe Garibaldi 14",
-      "postcode": "76121",
-      "city": "Barletta",
-      "formatted": "Corso Giuseppe Garibaldi 14, 76121 Barletta"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10802573674"
-  },
-  {
     "id": "osm-node-11697244515",
     "name": "Makaco",
     "name_is_fallback": false,
@@ -15121,66 +13948,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11697244515"
-  },
-  {
-    "id": "osm-node-11944444569",
-    "name": "Azienda Fragiacomo Biologico",
-    "name_is_fallback": false,
-    "lat": 38.971026,
-    "lon": 16.30415,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-13:00, 16:00-19:00; Sa 09:00-13:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-13:00, 16:00-19:00; Sa 09:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11944444569"
   },
   {
     "id": "osm-node-12844674254",
@@ -15247,66 +14014,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12844674254"
-  },
-  {
-    "id": "osm-node-13807762448",
-    "name": "Farmagricola Zingarelli Nicola",
-    "name_is_fallback": false,
-    "lat": 41.284705,
-    "lon": 15.766478,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 07:30-13:00, Mo-Fr 04:00-19:30",
-      "self_service": null,
-      "raw": "Mo-Fr 07:30-13:00, Mo-Fr 04:00-19:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13807762448"
   },
   {
     "id": "osm-node-14156484659",
@@ -15825,246 +14532,6 @@
     "osm_url": "https://www.openstreetmap.org/way/736688842"
   },
   {
-    "id": "osm-node-3774647707",
-    "name": "Estya",
-    "name_is_fallback": false,
-    "lat": 38.943792,
-    "lon": 16.295997,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Via dei Bizantini 244/a",
-      "postcode": "88046",
-      "city": "Lamezia Terme",
-      "formatted": "Via dei Bizantini 244/a, 88046 Lamezia Terme"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3774647707"
-  },
-  {
-    "id": "osm-node-4310595633",
-    "name": "Salumeria Jolly Market",
-    "name_is_fallback": false,
-    "lat": 39.81477,
-    "lon": 16.20685,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Via Roma 165",
-      "postcode": "87012",
-      "city": "Castrovillari",
-      "formatted": "Via Roma 165, 87012 Castrovillari"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4310595633"
-  },
-  {
-    "id": "osm-node-4479824964",
-    "name": "Terra Mater",
-    "name_is_fallback": false,
-    "lat": 39.269726,
-    "lon": 9.049076,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Via del Pino Solitario 31",
-      "postcode": "09030",
-      "city": "Elmas",
-      "formatted": "Via del Pino Solitario 31, 09030 Elmas"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4479824964"
-  },
-  {
-    "id": "osm-node-5340680471",
-    "name": "Фермерский автомат",
-    "name_is_fallback": true,
-    "lat": 41.460425,
-    "lon": 15.553045,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Via Maggiore Vincenzo Della Rocca 17",
-      "postcode": null,
-      "city": null,
-      "formatted": "Via Maggiore Vincenzo Della Rocca 17"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5340680471"
-  },
-  {
     "id": "osm-node-7139839969",
     "name": "Azienda Agricola c/d4 Farra",
     "name_is_fallback": false,
@@ -16132,546 +14599,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7139839969"
-  },
-  {
-    "id": "osm-node-10221716427",
-    "name": "Pezzaviva",
-    "name_is_fallback": false,
-    "lat": 40.633046,
-    "lon": 17.931839,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Via Appia 178",
-      "postcode": null,
-      "city": null,
-      "formatted": "Via Appia 178"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10221716427"
-  },
-  {
-    "id": "osm-node-10287846428",
-    "name": "Nick24",
-    "name_is_fallback": false,
-    "lat": 41.163806,
-    "lon": 16.748812,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lungomare Cristoforo Colombo 162",
-      "postcode": "70127",
-      "city": "Bari",
-      "formatted": "Lungomare Cristoforo Colombo 162, 70127 Bari"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10287846428"
-  },
-  {
-    "id": "osm-node-12894357607",
-    "name": "Gitto",
-    "name_is_fallback": false,
-    "lat": 38.198335,
-    "lon": 15.236239,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Via Due Bagli 46",
-      "postcode": "98057",
-      "city": "Milazzo",
-      "formatted": "Via Due Bagli 46, 98057 Milazzo"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12894357607"
-  },
-  {
-    "id": "osm-node-13038169671",
-    "name": "Carpe Diem",
-    "name_is_fallback": false,
-    "lat": 41.130883,
-    "lon": 16.551095,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Viale dei Garofani",
-      "postcode": "70038",
-      "city": "Terlizzi",
-      "formatted": "Viale dei Garofani, 70038 Terlizzi"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13038169671"
-  },
-  {
-    "id": "osm-node-13341363949",
-    "name": "Alla centrale",
-    "name_is_fallback": false,
-    "lat": 41.130161,
-    "lon": 16.541138,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Via Don Tonino Bello 16",
-      "postcode": "70038",
-      "city": "Terlizzi",
-      "formatted": "Via Don Tonino Bello 16, 70038 Terlizzi"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13341363949"
-  },
-  {
-    "id": "osm-node-13662578835",
-    "name": "Фермерская лавка (Via Gorizia)",
-    "name_is_fallback": true,
-    "lat": 41.131896,
-    "lon": 16.544206,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Via Gorizia 38",
-      "postcode": "70038",
-      "city": "Terlizzi",
-      "formatted": "Via Gorizia 38, 70038 Terlizzi"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13662578835"
-  },
-  {
-    "id": "osm-node-14040327982",
-    "name": "Quick Snack H24",
-    "name_is_fallback": false,
-    "lat": 40.884569,
-    "lon": 17.167216,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Piazza Giuseppe Garibaldi 30/B",
-      "postcode": "70013",
-      "city": "Castellana Grotte",
-      "formatted": "Piazza Giuseppe Garibaldi 30/B, 70013 Castellana Grotte"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14040327982"
-  },
-  {
-    "id": "osm-node-14069365506",
-    "name": "Robabella la Polla",
-    "name_is_fallback": false,
-    "lat": 38.718478,
-    "lon": 16.288734,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "via del Milite ignoto",
-      "postcode": null,
-      "city": "Monterosso Calabro",
-      "formatted": "via del Milite ignoto, Monterosso Calabro"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14069365506"
-  },
-  {
-    "id": "osm-way-1040214375",
-    "name": "Agriturismo San Mauro",
-    "name_is_fallback": false,
-    "lat": 40.003311,
-    "lon": 9.045357,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "SS388 Km 58+700",
-      "postcode": "08038",
-      "city": "Sorgono",
-      "formatted": "SS388 Km 58+700, 08038 Sorgono"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1040214375"
   },
   {
     "id": "osm-node-7008813976",
@@ -16742,66 +14669,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7008813976"
   },
   {
-    "id": "osm-node-9904812377",
-    "name": "Cooperativa Agricola \"Le Matine SRL\"",
-    "name_is_fallback": false,
-    "lat": 40.690743,
-    "lon": 16.673124,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+39 0835 339194"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9904812377"
-  },
-  {
     "id": "osm-node-9985343668",
     "name": "Patadrink",
     "name_is_fallback": false,
@@ -16868,398 +14735,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9985343668"
-  },
-  {
-    "id": "osm-node-13719076598",
-    "name": "Azienda agricola Napoleone",
-    "name_is_fallback": false,
-    "lat": 36.77165,
-    "lon": 14.738027,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+39 340 5126171"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13719076598"
-  },
-  {
-    "id": "osm-node-13898766723",
-    "name": "Super Fruit",
-    "name_is_fallback": false,
-    "lat": 37.629269,
-    "lon": 15.117321,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13898766723"
-  },
-  {
-    "id": "osm-node-313373502",
-    "name": "Frantoio Festino",
-    "name_is_fallback": false,
-    "lat": 40.875135,
-    "lon": 17.165446,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "oil"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "oil"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/313373502"
-  },
-  {
-    "id": "osm-node-2571713181",
-    "name": "Frantoio Oleario F.sco Grande di A.B. Grande & C. S.A.S.",
-    "name_is_fallback": false,
-    "lat": 40.673387,
-    "lon": 16.555105,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "oil"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "oil"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2571713181"
-  },
-  {
-    "id": "osm-node-2702291880",
-    "name": "Caseificio B&M",
-    "name_is_fallback": false,
-    "lat": 40.573608,
-    "lon": 15.786011,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2702291880"
-  },
-  {
-    "id": "osm-node-2790766292",
-    "name": "Cam Conserve",
-    "name_is_fallback": false,
-    "lat": 38.196847,
-    "lon": 15.232159,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "preserves"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "preserves"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2790766292"
   },
   {
     "id": "osm-node-3346237713",
@@ -17460,204 +14935,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6018630356"
   },
   {
-    "id": "osm-node-6977451077",
-    "name": "L'oasi della frutta",
-    "name_is_fallback": false,
-    "lat": 37.646602,
-    "lon": 13.110103,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6977451077"
-  },
-  {
-    "id": "osm-node-8564270555",
-    "name": "Le meraviglie della frutta",
-    "name_is_fallback": false,
-    "lat": 38.087323,
-    "lon": 13.432916,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8564270555"
-  },
-  {
-    "id": "osm-node-9643542929",
-    "name": "Eurofrutta",
-    "name_is_fallback": false,
-    "lat": 40.724422,
-    "lon": 15.294354,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9643542929"
-  },
-  {
     "id": "osm-node-9677127307",
     "name": "Пасека • Мёд",
     "name_is_fallback": true,
@@ -17788,72 +15065,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10769332674"
-  },
-  {
-    "id": "osm-node-11519004113",
-    "name": "Caseificio Prime Querce",
-    "name_is_fallback": false,
-    "lat": 40.438803,
-    "lon": 15.049903,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11519004113"
   },
   {
     "id": "osm-node-12186743257",
@@ -17988,72 +15199,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12327014692"
   },
   {
-    "id": "osm-node-14015049818",
-    "name": "Azienda agricola San Michele - Frantoio",
-    "name_is_fallback": false,
-    "lat": 40.777419,
-    "lon": 14.818057,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "oil"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "oil"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14015049818"
-  },
-  {
     "id": "osm-node-14042402643",
     "name": "Azienda agricola Casale del Cisto",
     "name_is_fallback": false,
@@ -18118,137 +15263,5 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14042402643"
-  },
-  {
-    "id": "osm-node-14143913101",
-    "name": "Caseifitziu Agriculu Mandrolisai - Formaggio Sardo",
-    "name_is_fallback": false,
-    "lat": 39.95667,
-    "lon": 8.947849,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14143913101"
-  },
-  {
-    "id": "osm-way-1392574718",
-    "name": "Frantoio Maresa",
-    "name_is_fallback": false,
-    "lat": 41.814687,
-    "lon": 15.028667,
-    "region_id": "it-sud",
-    "country": "IT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "oil"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "oil"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1392574718"
   }
 ]

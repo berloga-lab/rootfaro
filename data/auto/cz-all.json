@@ -900,6 +900,74 @@
     "osm_url": "https://www.openstreetmap.org/node/12108406129"
   },
   {
+    "id": "osm-node-14524910900",
+    "name": "Komonec",
+    "name_is_fallback": false,
+    "lat": 49.130315,
+    "lon": 17.770944,
+    "region_id": "cz-all",
+    "country": "CZ",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "K Přehradě 334",
+      "postcode": "763 26",
+      "city": "Pozlovice",
+      "formatted": "K Přehradě 334, 763 26 Pozlovice"
+    },
+    "contacts": {
+      "website": "https://komonec.cz",
+      "phone": "+420 704 763 808"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [
+      "https://komonec.cz/wp-content/uploads/2026/10/IMG_20260514_155358-scaled.jpg"
+    ],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14524910900"
+  },
+  {
     "id": "osm-way-180701550",
     "name": "Kyjovský pivovar",
     "name_is_fallback": false,
@@ -1117,12 +1185,15 @@
       "drinks"
     ],
     "products_l2": [
-      "wine"
+      "wine",
+      "spirits"
     ],
     "products_confirmed": [
       "wine"
     ],
-    "products_inferred": [],
+    "products_inferred": [
+      "spirits"
+    ],
     "hours": {
       "shop": "Mo-Sa 08:00-18:00",
       "self_service": null,
@@ -1269,7 +1340,7 @@
     },
     "contacts": {
       "website": "http://www.bezdekovsky-pivovar.cz/",
-      "phone": "+420 776 599 050; +420 702 011 040"
+      "phone": "+420 776 599 050"
     },
     "amenities": {
       "tasting": false,
@@ -2391,7 +2462,7 @@
     },
     "contacts": {
       "website": "https://pivovar-lipan.cz/",
-      "phone": "+420 605 871 136;+420 607 154 299"
+      "phone": "+420 605 871 136"
     },
     "amenities": {
       "tasting": false,
@@ -2550,72 +2621,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11190413737"
-  },
-  {
-    "id": "osm-node-11976466183",
-    "name": "VšeProVčelařství.cz",
-    "name_is_fallback": false,
-    "lat": 49.970584,
-    "lon": 16.395183,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 07:30-11:00, 11:30-15:30",
-      "self_service": null,
-      "raw": "Mo-Fr 07:30-11:00, 11:30-15:30"
-    },
-    "payments": [],
-    "address": {
-      "street": "Jilemnického 437",
-      "postcode": null,
-      "city": null,
-      "formatted": "Jilemnického 437"
-    },
-    "contacts": {
-      "website": "https://www.vseprovcelarstvi.cz/",
-      "phone": "+420602640196"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Specialista na včelařské potřeby - kamenná prodejna a e-shop.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11976466183"
   },
   {
     "id": "osm-node-12089399799",
@@ -2948,270 +2953,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13423839001"
   },
   {
-    "id": "osm-node-13943379001",
-    "name": "Včela Hataj",
-    "name_is_fallback": false,
-    "lat": 49.518791,
-    "lon": 13.532741,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Tu, Fr 17:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Tu, Fr 17:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "78",
-      "postcode": "33551",
-      "city": null,
-      "formatted": "78, 33551"
-    },
-    "contacts": {
-      "website": "https://www.vcelahataj.cz/",
-      "phone": "+420 723 915 956"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13943379001"
-  },
-  {
-    "id": "osm-node-13955962301",
-    "name": "STADIONER PIVOVAR KOUT NA ŠUMAVĚ s.r.o.",
-    "name_is_fallback": false,
-    "lat": 49.402496,
-    "lon": 13.001668,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Th 14:00-17:00; Fr 09:00-11:30, 12:30-17:00; Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "Tu-Th 14:00-17:00; Fr 09:00-11:30, 12:30-17:00; Sa 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "2",
-      "postcode": "34502",
-      "city": null,
-      "formatted": "2, 34502"
-    },
-    "contacts": {
-      "website": "https://www.stadioner.cz/",
-      "phone": "+420721980257"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13955962301"
-  },
-  {
-    "id": "osm-node-13963057302",
-    "name": "Pivovar Čejetice",
-    "name_is_fallback": false,
-    "lat": 49.254371,
-    "lon": 14.020786,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo, We, Fr 15:00-21:00",
-      "self_service": null,
-      "raw": "Mo, We, Fr 15:00-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "13",
-      "postcode": "38601",
-      "city": null,
-      "formatted": "13, 38601"
-    },
-    "contacts": {
-      "website": "https://www.pivovarcejetice.cz/",
-      "phone": "+420774412450"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13963057302"
-  },
-  {
-    "id": "osm-node-14225060791",
-    "name": "Medumil",
-    "name_is_fallback": false,
-    "lat": 49.448599,
-    "lon": 17.450384,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-16:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Havlíčkova 1289/24",
-      "postcode": "75002",
-      "city": "Přerov",
-      "formatted": "Havlíčkova 1289/24, 75002 Přerov"
-    },
-    "contacts": {
-      "website": "https://www.medumil.cz/",
-      "phone": "+420 605 145 819"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Nabídka sezónního medu od regionálních včelařů z Hané, Valašska a horských Jeseníků. Dále je v nabídce kosmetika s propolisem, sladká medovina a včelařské potřeby pro vášnivé včelaře.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14225060791"
-  },
-  {
     "id": "osm-node-14300374280",
     "name": "Palírna Blížňovice",
     "name_is_fallback": false,
@@ -3381,7 +3122,7 @@
     },
     "contacts": {
       "website": "https://www.pivovar-strakonice.cz/",
-      "phone": "+420 383 312 407;+420 383 312 418"
+      "phone": "+420 383 312 407"
     },
     "amenities": {
       "tasting": false,
@@ -4126,75 +3867,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11407719035"
   },
   {
-    "id": "osm-node-13227274158",
-    "name": "Chlebovické brambory",
-    "name_is_fallback": false,
-    "lat": 49.659292,
-    "lon": 18.275698,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "bakery"
-    ],
-    "products_l2": [
-      "potatoes",
-      "bread"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes",
-      "bread"
-    ],
-    "hours": {
-      "shop": "Mo-Fr 07:00-12:00,13:00-16:00; Sa 07:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 07:00-12:00,13:00-16:00; Sa 07:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://chlebovickebrambory.cz/",
-      "phone": "+420608612763"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13227274158"
-  },
-  {
     "id": "osm-node-14094473803",
     "name": "Prodej farmářských produktů",
     "name_is_fallback": false,
@@ -4219,10 +3891,10 @@
     },
     "payments": [],
     "address": {
-      "street": "120",
+      "street": null,
       "postcode": null,
       "city": "Nižní Lhoty",
-      "formatted": "120, Nižní Lhoty"
+      "formatted": "Nižní Lhoty"
     },
     "contacts": {
       "website": "https://www.zdvnosovice.cz/",
@@ -4921,72 +4593,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11056529802"
-  },
-  {
-    "id": "osm-node-11202515837",
-    "name": "Vinohradský pivovar",
-    "name_is_fallback": false,
-    "lat": 50.176858,
-    "lon": 14.733873,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Th 15:00-20:00; Fr 15:00-21:00; Sa 11:00-21:00; Su 11:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Th 15:00-20:00; Fr 15:00-21:00; Sa 11:00-21:00; Su 11:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "250 75",
-      "city": null,
-      "formatted": "250 75"
-    },
-    "contacts": {
-      "website": "https://www.vinohradskypivovar.cz/cs/karany/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11202515837"
   },
   {
     "id": "osm-node-11293184606",
@@ -5690,7 +5296,7 @@
     },
     "contacts": {
       "website": "https://www.minipivovarhorazdovice.cz/",
-      "phone": "+420 603 901 088; +420 602 415 399"
+      "phone": "+420 603 901 088"
     },
     "amenities": {
       "tasting": false,
@@ -5851,72 +5457,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11522908441"
   },
   {
-    "id": "osm-node-11942974824",
-    "name": "Chlebovjanka",
-    "name_is_fallback": false,
-    "lat": 49.659673,
-    "lon": 18.275428,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "bakery"
-    ],
-    "products_l2": [
-      "bread"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "bread"
-    ],
-    "hours": {
-      "shop": "Mo-Sa 07:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Sa 07:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://chlebovjanka.cz/",
-      "phone": "+420 720 188 155"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11942974824"
-  },
-  {
     "id": "osm-node-12108360265",
     "name": "Автомат • Rodinné včelařství Medulík",
     "name_is_fallback": true,
@@ -6049,6 +5589,270 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12847551204"
+  },
+  {
+    "id": "osm-node-13227274158",
+    "name": "Chlebovické brambory",
+    "name_is_fallback": false,
+    "lat": 49.659292,
+    "lon": 18.275698,
+    "region_id": "cz-all",
+    "country": "CZ",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "potatoes"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "potatoes"
+    ],
+    "hours": {
+      "shop": "Mo-Fr 07:00-12:00,13:00-16:00; Sa 07:00-12:00",
+      "self_service": null,
+      "raw": "Mo-Fr 07:00-12:00,13:00-16:00; Sa 07:00-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://chlebovickebrambory.cz/",
+      "phone": "+420608612763"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13227274158"
+  },
+  {
+    "id": "osm-node-13943379001",
+    "name": "Včela Hataj",
+    "name_is_fallback": false,
+    "lat": 49.518791,
+    "lon": 13.532741,
+    "region_id": "cz-all",
+    "country": "CZ",
+    "categories": [
+      "producer"
+    ],
+    "craft": "beekeeper",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "products_confirmed": [
+      "honey"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Tu, Fr 17:00-20:00",
+      "self_service": null,
+      "raw": "Mo-Tu, Fr 17:00-20:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "33551",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.vcelahataj.cz/",
+      "phone": "+420 723 915 956"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13943379001"
+  },
+  {
+    "id": "osm-node-13955962301",
+    "name": "STADIONER PIVOVAR KOUT NA ŠUMAVĚ s.r.o.",
+    "name_is_fallback": false,
+    "lat": 49.402496,
+    "lon": 13.001668,
+    "region_id": "cz-all",
+    "country": "CZ",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Tu-Th 14:00-17:00; Fr 09:00-11:30, 12:30-17:00; Sa 09:00-12:00",
+      "self_service": null,
+      "raw": "Tu-Th 14:00-17:00; Fr 09:00-11:30, 12:30-17:00; Sa 09:00-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "34502",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.stadioner.cz/",
+      "phone": "+420721980257"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13955962301"
+  },
+  {
+    "id": "osm-node-13963057302",
+    "name": "Pivovar Čejetice",
+    "name_is_fallback": false,
+    "lat": 49.254371,
+    "lon": 14.020786,
+    "region_id": "cz-all",
+    "country": "CZ",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo, We, Fr 15:00-21:00",
+      "self_service": null,
+      "raw": "Mo, We, Fr 15:00-21:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "38601",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.pivovarcejetice.cz/",
+      "phone": "+420774412450"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13963057302"
   },
   {
     "id": "osm-node-13970695866",
@@ -6710,66 +6514,6 @@
     "osm_url": "https://www.openstreetmap.org/node/1172394325"
   },
   {
-    "id": "osm-node-2384149089",
-    "name": "Kozí Farma Žofín",
-    "name_is_fallback": false,
-    "lat": 50.884511,
-    "lon": 14.557786,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Apr 15-Oct 31 10:00-18:00",
-      "self_service": null,
-      "raw": "Apr 15-Oct 31 10:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "40757",
-      "city": null,
-      "formatted": "40757"
-    },
-    "contacts": {
-      "website": "https://www.kozifarma-zofin.cz/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2384149089"
-  },
-  {
     "id": "osm-node-2962212381",
     "name": "Pivovar Ruprenz",
     "name_is_fallback": false,
@@ -7081,7 +6825,7 @@
     "own_production": true,
     "pick_your_own": false,
     "preorder": false,
-    "takeaway_uncertain": false,
+    "takeaway_uncertain": true,
     "photos": [],
     "data_quality": {
       "score": 75,
@@ -10557,10 +10301,10 @@
     },
     "payments": [],
     "address": {
-      "street": "82",
+      "street": null,
       "postcode": "33501",
       "city": "Prádlo",
-      "formatted": "82, 33501 Prádlo"
+      "formatted": "33501 Prádlo"
     },
     "contacts": {
       "website": "http://www.absint.cz",
@@ -10989,72 +10733,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13962603202"
   },
   {
-    "id": "osm-node-13962684001",
-    "name": "Pivovar LOUŽEK",
-    "name_is_fallback": false,
-    "lat": 49.7266,
-    "lon": 13.618305,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "268",
-      "postcode": "33701",
-      "city": null,
-      "formatted": "268, 33701"
-    },
-    "contacts": {
-      "website": "https://www.louzek.cz/",
-      "phone": "+420602183615"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13962684001"
-  },
-  {
     "id": "osm-node-13982934301",
     "name": "Minipivovar Dráteník",
     "name_is_fallback": false,
@@ -11217,10 +10895,10 @@
     },
     "payments": [],
     "address": {
-      "street": "406",
+      "street": null,
       "postcode": "69633",
       "city": "Archlebov",
-      "formatted": "406, 69633 Archlebov"
+      "formatted": "69633 Archlebov"
     },
     "contacts": {
       "website": "https://www.spielberg.cz/",
@@ -11277,10 +10955,10 @@
     },
     "payments": [],
     "address": {
-      "street": "71",
+      "street": null,
       "postcode": "50706",
       "city": "Lužany",
-      "formatted": "71, 50706 Lužany"
+      "formatted": "50706 Lužany"
     },
     "contacts": {
       "website": "https://www.farmaluzany.cz/",
@@ -11350,7 +11028,7 @@
     },
     "contacts": {
       "website": "https://www.pivovarproud.cz/",
-      "phone": "+420 605 885 414;+420 724 617 186;+420 735 189 217"
+      "phone": "+420 605 885 414"
     },
     "amenities": {
       "tasting": false,
@@ -12493,6 +12171,66 @@
     "osm_url": "https://www.openstreetmap.org/node/10969523813"
   },
   {
+    "id": "osm-node-11942974824",
+    "name": "Chlebovjanka",
+    "name_is_fallback": false,
+    "lat": 49.659673,
+    "lon": 18.275428,
+    "region_id": "cz-all",
+    "country": "CZ",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Sa 07:00-18:00",
+      "self_service": null,
+      "raw": "Mo-Sa 07:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://chlebovjanka.cz/",
+      "phone": "+420 720 188 155"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11942974824"
+  },
+  {
     "id": "osm-node-12947169589",
     "name": "Vejcomat",
     "name_is_fallback": false,
@@ -12559,68 +12297,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12947169589"
-  },
-  {
-    "id": "osm-way-1291033237",
-    "name": "Valaška",
-    "name_is_fallback": false,
-    "lat": 49.640931,
-    "lon": 18.355319,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Kunčičky u Bašky 490",
-      "postcode": "73901",
-      "city": "Baška",
-      "formatted": "Kunčičky u Bašky 490, 73901 Baška"
-    },
-    "contacts": {
-      "website": "https://www.facebook.com/medovydvur.cz",
-      "phone": "+420724838791"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1291033237"
   },
   {
     "id": "osm-node-8071619515",
@@ -12855,7 +12531,7 @@
     },
     "contacts": {
       "website": null,
-      "phone": "+420 774 386 956;+420 739 037 573"
+      "phone": "+420 774 386 956"
     },
     "amenities": {
       "tasting": false,
@@ -13608,6 +13284,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7255699832"
+  },
+  {
+    "id": "osm-node-11202515837",
+    "name": "Vinohradský pivovar",
+    "name_is_fallback": false,
+    "lat": 50.176858,
+    "lon": 14.733873,
+    "region_id": "cz-all",
+    "country": "CZ",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Th 15:00-20:00; Fr 15:00-21:00; Sa 11:00-21:00; Su 11:00-20:00",
+      "self_service": null,
+      "raw": "Mo-Th 15:00-20:00; Fr 15:00-21:00; Sa 11:00-21:00; Su 11:00-20:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "250 75",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.vinohradskypivovar.cz/cs/karany/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11202515837"
   },
   {
     "id": "osm-node-11425741365",
@@ -15478,10 +15220,10 @@
     },
     "payments": [],
     "address": {
-      "street": "600",
+      "street": null,
       "postcode": "69108",
       "city": "Bořetice",
-      "formatted": "600, 69108 Bořetice"
+      "formatted": "69108 Bořetice"
     },
     "contacts": {
       "website": "https://www.vinarstvikravihora.cz/",
@@ -16546,6 +16288,66 @@
     "osm_url": "https://www.openstreetmap.org/node/2173906083"
   },
   {
+    "id": "osm-node-2384149089",
+    "name": "Kozí Farma Žofín",
+    "name_is_fallback": false,
+    "lat": 50.884511,
+    "lon": 14.557786,
+    "region_id": "cz-all",
+    "country": "CZ",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Apr 15-Oct 31 10:00-18:00",
+      "self_service": null,
+      "raw": "Apr 15-Oct 31 10:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "40757",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.kozifarma-zofin.cz/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2384149089"
+  },
+  {
     "id": "osm-node-2737126880",
     "name": "Pivovar Eggenberg",
     "name_is_fallback": false,
@@ -17099,7 +16901,7 @@
     },
     "contacts": {
       "website": "http://www.pivovarbobr.cz/",
-      "phone": "+420 604 911 033;+420 723 905 250"
+      "phone": "+420 604 911 033"
     },
     "amenities": {
       "tasting": false,
@@ -17943,7 +17745,7 @@
     },
     "contacts": {
       "website": "https://www.malahluboka.cz/pivovar-grasel/",
-      "phone": "+420 774 752 424; +420 777 752 400"
+      "phone": "+420 774 752 424"
     },
     "amenities": {
       "tasting": false,
@@ -18554,72 +18356,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12517821170"
   },
   {
-    "id": "osm-node-12768814089",
-    "name": "Včelařské potřeby Škarecký",
-    "name_is_fallback": false,
-    "lat": 48.976379,
-    "lon": 17.206394,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "http://www.vcelarstvivracov.cz/",
-      "phone": "+420 736 649 952"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12768814089"
-  },
-  {
     "id": "osm-node-12769023004",
     "name": "Víno Lungovi",
     "name_is_fallback": false,
@@ -18915,7 +18651,7 @@
     },
     "contacts": {
       "website": "http://ratajsky.cz/",
-      "phone": "+420 602 562 437;+420 605 533 107"
+      "phone": "+420 602 562 437"
     },
     "amenities": {
       "tasting": false,
@@ -18981,7 +18717,7 @@
     },
     "contacts": {
       "website": "https://www.vino-hudecek.cz/",
-      "phone": "+420 732 170 484;+420 732 920 518"
+      "phone": "+420 732 170 484"
     },
     "amenities": {
       "tasting": false,
@@ -19008,6 +18744,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13954168513"
+  },
+  {
+    "id": "osm-node-13962684001",
+    "name": "Pivovar LOUŽEK",
+    "name_is_fallback": false,
+    "lat": 49.7266,
+    "lon": 13.618305,
+    "region_id": "cz-all",
+    "country": "CZ",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "33701",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.louzek.cz/",
+      "phone": "+420602183615"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13962684001"
   },
   {
     "id": "osm-node-14300872632",
@@ -19160,15 +18962,13 @@
     ],
     "products_l2": [
       "spirits",
-      "cider",
-      "juice"
+      "cider"
     ],
     "products_confirmed": [
       "spirits"
     ],
     "products_inferred": [
-      "cider",
-      "juice"
+      "cider"
     ],
     "hours": {
       "shop": null,
@@ -19865,72 +19665,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7274015493"
-  },
-  {
-    "id": "osm-node-10963970771",
-    "name": "Imkerei Meindl",
-    "name_is_fallback": false,
-    "lat": 50.358889,
-    "lon": 12.469663,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 14:00-18:00; Sa 10:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 14:00-18:00; Sa 10:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "27",
-      "postcode": null,
-      "city": null,
-      "formatted": "27"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10963970771"
   },
   {
     "id": "osm-node-12842849910",
@@ -21412,10 +21146,10 @@
     },
     "payments": [],
     "address": {
-      "street": "6",
+      "street": null,
       "postcode": "33501",
       "city": "Prádlo",
-      "formatted": "6, 33501 Prádlo"
+      "formatted": "33501 Prádlo"
     },
     "contacts": {
       "website": null,
@@ -21580,138 +21314,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13531471183"
   },
   {
-    "id": "osm-node-13917367801",
-    "name": "Med na prodej",
-    "name_is_fallback": false,
-    "lat": 49.551589,
-    "lon": 13.515934,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "85",
-      "postcode": "33601",
-      "city": null,
-      "formatted": "85, 33601"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+420 728 748 275"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13917367801"
-  },
-  {
-    "id": "osm-node-14026402401",
-    "name": "Čepický minipivovar, s.r.o.",
-    "name_is_fallback": false,
-    "lat": 49.266893,
-    "lon": 13.595688,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "4",
-      "postcode": "34201",
-      "city": null,
-      "formatted": "4, 34201"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+420736622878"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14026402401"
-  },
-  {
     "id": "osm-way-217872302",
     "name": "Pěstitelská pálenice",
     "name_is_fallback": false,
@@ -21874,10 +21476,10 @@
     },
     "payments": [],
     "address": {
-      "street": "23",
+      "street": null,
       "postcode": "56944",
       "city": "Jaroměřice",
-      "formatted": "23, 56944 Jaroměřice"
+      "formatted": "56944 Jaroměřice"
     },
     "contacts": {
       "website": null,
@@ -23890,74 +23492,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11907882651"
   },
   {
-    "id": "osm-node-12146639270",
-    "name": "Vinotéka Ševčík",
-    "name_is_fallback": false,
-    "lat": 50.050011,
-    "lon": 15.757816,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Su-Th 09:00-21:00; Fr,Sa 08:00-21:00",
-      "self_service": null,
-      "raw": "Su-Th 09:00-21:00; Fr,Sa 08:00-21:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12146639270"
-  },
-  {
     "id": "osm-node-12401080275",
     "name": "Sklep Blučina",
     "name_is_fallback": false,
@@ -25033,15 +24567,13 @@
     ],
     "products_l2": [
       "oil",
-      "cider",
-      "juice"
+      "cider"
     ],
     "products_confirmed": [
       "oil"
     ],
     "products_inferred": [
-      "cider",
-      "juice"
+      "cider"
     ],
     "hours": {
       "shop": null,
@@ -27264,72 +26796,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1375187822"
   },
   {
-    "id": "osm-node-3231023147",
-    "name": "Výčep Jihomoravských Vín",
-    "name_is_fallback": false,
-    "lat": 50.073291,
-    "lon": 14.490686,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 12:00-20:00; Sa,Su 15:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Fr 12:00-20:00; Sa,Su 15:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3231023147"
-  },
-  {
     "id": "osm-node-4971828631",
     "name": "Пасека • Мёд",
     "name_is_fallback": true,
@@ -27396,33 +26862,33 @@
     "osm_url": "https://www.openstreetmap.org/node/4971828631"
   },
   {
-    "id": "osm-node-4999295856",
-    "name": "správná adresa",
+    "id": "osm-node-10963970771",
+    "name": "Imkerei Meindl",
     "name_is_fallback": false,
-    "lat": 50.094436,
-    "lon": 14.452536,
+    "lat": 50.358889,
+    "lon": 12.469663,
     "region_id": "cz-all",
     "country": "CZ",
     "categories": [
-      "producer"
+      "farm_shop"
     ],
-    "craft": "winery",
+    "craft": null,
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks"
+      "honey_pantry"
     ],
     "products_l2": [
-      "wine"
+      "honey"
     ],
     "products_confirmed": [
-      "wine"
+      "honey"
     ],
     "products_inferred": [],
     "hours": {
-      "shop": "Mo-Fr 11:00-23:00; Sa 16:00-22:00; Su Off",
+      "shop": "Mo-Fr 14:00-18:00; Sa 10:00-12:00",
       "self_service": null,
-      "raw": "Mo-Fr 11:00-23:00; Sa 16:00-22:00; Su Off"
+      "raw": "Mo-Fr 14:00-18:00; Sa 10:00-12:00"
     },
     "payments": [],
     "address": {
@@ -27446,7 +26912,7 @@
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
-    "own_production": true,
+    "own_production": false,
     "pick_your_own": false,
     "preorder": false,
     "takeaway_uncertain": false,
@@ -27459,271 +26925,7 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4999295856"
-  },
-  {
-    "id": "osm-node-6273669266",
-    "name": "Čtyři lípy",
-    "name_is_fallback": false,
-    "lat": 50.376147,
-    "lon": 15.220438,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We-Th 11:00-17:00, Fr 11:00-18:00, Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "We-Th 11:00-17:00, Fr 11:00-18:00, Sa 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6273669266"
-  },
-  {
-    "id": "osm-node-7565571533",
-    "name": "Heřman",
-    "name_is_fallback": false,
-    "lat": 49.209689,
-    "lon": 15.989281,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-15:30",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-15:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7565571533"
-  },
-  {
-    "id": "osm-node-7837902239",
-    "name": "Vinný sklípek U Madony",
-    "name_is_fallback": false,
-    "lat": 50.062889,
-    "lon": 14.385374,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 14:00-22:30;Su 14:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Sa 14:00-22:30;Su 14:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7837902239"
-  },
-  {
-    "id": "osm-node-9642987134",
-    "name": "Vinotéka",
-    "name_is_fallback": false,
-    "lat": 50.730907,
-    "lon": 15.255773,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Th,Su 10:00-19:00; Fr-Sa 10:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Th,Su 10:00-19:00; Fr-Sa 10:00-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9642987134"
+    "osm_url": "https://www.openstreetmap.org/node/10963970771"
   },
   {
     "id": "osm-node-11244272441",
@@ -28262,72 +27464,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13622259347"
   },
   {
-    "id": "osm-node-13725941321",
-    "name": "CenFis wines",
-    "name_is_fallback": false,
-    "lat": 50.561669,
-    "lon": 15.915045,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 10:00-12:00, 12:30-16:00",
-      "self_service": null,
-      "raw": "Mo-Su 10:00-12:00, 12:30-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13725941321"
-  },
-  {
     "id": "osm-node-13824069000",
     "name": "Молокомат 24/7",
     "name_is_fallback": true,
@@ -28580,128 +27716,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7142564320"
   },
   {
-    "id": "osm-node-12734247914",
-    "name": "Náš grunt",
-    "name_is_fallback": false,
-    "lat": 50.734407,
-    "lon": 15.249177,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Th 06:00-19:00; Fr 06:00-20:00; Sa 07:00-17:00; Su 08:00-19:00",
-      "self_service": null,
-      "raw": "Mo-Th 06:00-19:00; Fr 06:00-20:00; Sa 07:00-17:00; Su 08:00-19:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12734247914"
-  },
-  {
-    "id": "osm-node-14040270493",
-    "name": "Moraváček",
-    "name_is_fallback": false,
-    "lat": 49.216034,
-    "lon": 16.496125,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.facebook.com/moravacek",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14040270493"
-  },
-  {
     "id": "osm-node-14103871785",
     "name": "Фермерская лавка",
     "name_is_fallback": true,
@@ -28914,10 +27928,10 @@
     },
     "payments": [],
     "address": {
-      "street": "114",
+      "street": null,
       "postcode": "503 27",
       "city": "Těchlovice",
-      "formatted": "114, 503 27 Těchlovice"
+      "formatted": "503 27 Těchlovice"
     },
     "contacts": {
       "website": null,
@@ -28980,10 +27994,10 @@
     },
     "payments": [],
     "address": {
-      "street": "31",
+      "street": null,
       "postcode": "503 27",
       "city": "Těchlovice",
-      "formatted": "31, 503 27 Těchlovice"
+      "formatted": "503 27 Těchlovice"
     },
     "contacts": {
       "website": null,
@@ -29214,186 +28228,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13665170603"
   },
   {
-    "id": "osm-node-1397178364",
-    "name": "Náš Grunt",
-    "name_is_fallback": false,
-    "lat": 49.069537,
-    "lon": 17.463001,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Sa 07:30-11:30; Mo-Fr 07:30-17:30",
-      "self_service": null,
-      "raw": "Sa 07:30-11:30; Mo-Fr 07:30-17:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1397178364"
-  },
-  {
-    "id": "osm-node-2892310549",
-    "name": "Mlékárna Čeladenka",
-    "name_is_fallback": false,
-    "lat": 49.542428,
-    "lon": 18.351304,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 11:00-18:00; Sa,Su 09:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Fr 11:00-18:00; Sa,Su 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2892310549"
-  },
-  {
-    "id": "osm-node-3916808330",
-    "name": "Farmářské potraviny Stodola",
-    "name_is_fallback": false,
-    "lat": 50.346178,
-    "lon": 16.150383,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 07:30-17:00; Sa 08:30-11:00",
-      "self_service": null,
-      "raw": "Mo-Fr 07:30-17:00; Sa 08:30-11:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3916808330"
-  },
-  {
     "id": "osm-node-4426722198",
     "name": "U Kaplana",
     "name_is_fallback": false,
@@ -29458,66 +28292,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4426722198"
-  },
-  {
-    "id": "osm-node-5372090016",
-    "name": "Gusto Italia",
-    "name_is_fallback": false,
-    "lat": 49.413297,
-    "lon": 14.662627,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-16:00; Sa 10:00-13:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-16:00; Sa 10:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5372090016"
   },
   {
     "id": "osm-node-6726143753",
@@ -29650,186 +28424,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6726143754"
-  },
-  {
-    "id": "osm-node-7015130450",
-    "name": "Dědova farma",
-    "name_is_fallback": false,
-    "lat": 49.700553,
-    "lon": 13.425373,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 09:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 09:00-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7015130450"
-  },
-  {
-    "id": "osm-node-8309383775",
-    "name": "Rodinná farma Lenka",
-    "name_is_fallback": false,
-    "lat": 50.255095,
-    "lon": 14.498205,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 10:00-17:30",
-      "self_service": null,
-      "raw": "Mo-Su 10:00-17:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8309383775"
-  },
-  {
-    "id": "osm-node-9070048514",
-    "name": "Zemaky",
-    "name_is_fallback": false,
-    "lat": 50.107628,
-    "lon": 12.355372,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-18:00; Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-18:00; Sa 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9070048514"
   },
   {
     "id": "osm-node-9094122798",
@@ -29966,66 +28560,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10300742947"
-  },
-  {
-    "id": "osm-node-11065321389",
-    "name": "Farmářský obchod u Zelených",
-    "name_is_fallback": false,
-    "lat": 49.230577,
-    "lon": 13.518143,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-17:00; Sa 07:00-12:00; Su off",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-17:00; Sa 07:00-12:00; Su off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11065321389"
   },
   {
     "id": "osm-node-11917524419",
@@ -30759,126 +29293,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13100286143"
   },
   {
-    "id": "osm-node-13256066378",
-    "name": "Ovocnářství Polívkovi",
-    "name_is_fallback": false,
-    "lat": 50.079739,
-    "lon": 14.10031,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo,We,Fr 13:00-17:00; Sa 09:00-13:00",
-      "self_service": null,
-      "raw": "Mo,We,Fr 13:00-17:00; Sa 09:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13256066378"
-  },
-  {
-    "id": "osm-node-13421163219",
-    "name": "Prodej brambor",
-    "name_is_fallback": false,
-    "lat": 49.763696,
-    "lon": 15.825431,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 07:00-11:30,12:00-15:00",
-      "self_service": null,
-      "raw": "Mo-Fr 07:00-11:30,12:00-15:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13421163219"
-  },
-  {
     "id": "osm-node-13664703965",
     "name": "Фермерский автомат • Яйца, Мясо",
     "name_is_fallback": true,
@@ -30950,38 +29364,44 @@
     "osm_url": "https://www.openstreetmap.org/node/13664703965"
   },
   {
-    "id": "osm-node-13872025194",
-    "name": "Poctivé potraviny",
+    "id": "osm-node-13917367801",
+    "name": "Med na prodej",
     "name_is_fallback": false,
-    "lat": 49.213966,
-    "lon": 16.573972,
+    "lat": 49.551589,
+    "lon": 13.515934,
     "region_id": "cz-all",
     "country": "CZ",
     "categories": [
-      "farm_shop"
+      "producer"
     ],
-    "craft": null,
+    "craft": "beekeeper",
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "products_confirmed": [
+      "honey"
+    ],
     "products_inferred": [],
     "hours": {
-      "shop": "Mo-Fr 08:30-18:00",
+      "shop": null,
       "self_service": null,
-      "raw": "Mo-Fr 08:30-18:00"
+      "raw": null
     },
     "payments": [],
     "address": {
       "street": null,
-      "postcode": null,
+      "postcode": "33601",
       "city": null,
       "formatted": null
     },
     "contacts": {
       "website": null,
-      "phone": null
+      "phone": "+420 728 748 275"
     },
     "amenities": {
       "tasting": false,
@@ -30994,20 +29414,86 @@
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
-    "own_production": false,
+    "own_production": true,
     "pick_your_own": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 25,
+      "score": 50,
       "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13872025194"
+    "osm_url": "https://www.openstreetmap.org/node/13917367801"
+  },
+  {
+    "id": "osm-node-14026402401",
+    "name": "Čepický minipivovar, s.r.o.",
+    "name_is_fallback": false,
+    "lat": 49.266893,
+    "lon": 13.595688,
+    "region_id": "cz-all",
+    "country": "CZ",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "34201",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+420736622878"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14026402401"
   },
   {
     "id": "osm-node-13459688060",
@@ -31283,186 +29769,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13708184513"
-  },
-  {
-    "id": "osm-node-14219548064",
-    "name": "Farma Pokluda s.r.o.",
-    "name_is_fallback": false,
-    "lat": 50.357624,
-    "lon": 12.672508,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Rudné 284",
-      "postcode": "362 21",
-      "city": "Vysoká Pec - Rudné",
-      "formatted": "Rudné 284, 362 21 Vysoká Pec - Rudné"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14219548064"
-  },
-  {
-    "id": "osm-node-14333920117",
-    "name": "Jaroslav Pekař",
-    "name_is_fallback": false,
-    "lat": 49.932641,
-    "lon": 15.705986,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "12",
-      "postcode": "53802",
-      "city": "Morašice",
-      "formatted": "12, 53802 Morašice"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14333920117"
-  },
-  {
-    "id": "osm-way-1595554588",
-    "name": "Peter's Land",
-    "name_is_fallback": false,
-    "lat": 48.780628,
-    "lon": 14.981115,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Europastraße 1",
-      "postcode": "3950",
-      "city": "Gmünd",
-      "formatted": "Europastraße 1, 3950 Gmünd"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1595554588"
   },
   {
     "id": "osm-node-1334624947",
@@ -32947,72 +31253,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6929877335"
   },
   {
-    "id": "osm-node-7102295403",
-    "name": "Čerstvé Borůvky",
-    "name_is_fallback": false,
-    "lat": 49.687859,
-    "lon": 18.520184,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "berries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7102295403"
-  },
-  {
     "id": "osm-node-7255780941",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -33275,72 +31515,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8998427228"
-  },
-  {
-    "id": "osm-node-9690067045",
-    "name": "Čerstvá vejce",
-    "name_is_fallback": false,
-    "lat": 49.633094,
-    "lon": 17.989465,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9690067045"
   },
   {
     "id": "osm-node-11064305120",
@@ -36313,71 +34487,5 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/98745895"
-  },
-  {
-    "id": "osm-way-1375312940",
-    "name": "Sýrárna a obchod",
-    "name_is_fallback": false,
-    "lat": 49.672229,
-    "lon": 12.670423,
-    "region_id": "cz-all",
-    "country": "CZ",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1375312940"
   }
 ]
