@@ -1584,7 +1584,7 @@
     },
     "contacts": {
       "website": "https://www.eichwerder.de/hofladen",
-      "phone": "+49 4561 9910;+49 4561 9962"
+      "phone": "+49 4561 9910"
     },
     "amenities": {
       "tasting": false,
@@ -1662,7 +1662,7 @@
       "workshops": false
     },
     "notes": null,
-    "organic": true,
+    "organic": false,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -2749,72 +2749,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1768823103"
-  },
-  {
-    "id": "osm-node-2997194266",
-    "name": "hunkelstide",
-    "name_is_fallback": false,
-    "lat": 54.368871,
-    "lon": 10.464569,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [
-      "fruit"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mar-Dec: Fr 16:00-18:00",
-      "self_service": null,
-      "raw": "Mar-Dec: Fr 16:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Schwartbuckerholz 14",
-      "postcode": "24257",
-      "city": "Schwartbuck",
-      "formatted": "Schwartbuckerholz 14, 24257 Schwartbuck"
-    },
-    "contacts": {
-      "website": "https://www.hunkelstide.de/",
-      "phone": "+49 4385 5960847"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2997194266"
   },
   {
     "id": "osm-node-4410169309",
@@ -6753,6 +6687,66 @@
     "osm_url": "https://www.openstreetmap.org/node/2996891982"
   },
   {
+    "id": "osm-node-2997194266",
+    "name": "hunkelstide",
+    "name_is_fallback": false,
+    "lat": 54.368871,
+    "lon": 10.464569,
+    "region_id": "de-nord",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mar-Dec: Fr 16:00-18:00",
+      "self_service": null,
+      "raw": "Mar-Dec: Fr 16:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Schwartbuckerholz 14",
+      "postcode": "24257",
+      "city": "Schwartbuck",
+      "formatted": "Schwartbuckerholz 14, 24257 Schwartbuck"
+    },
+    "contacts": {
+      "website": "https://www.hunkelstide.de/",
+      "phone": "+49 4385 5960847"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2997194266"
+  },
+  {
     "id": "osm-node-3477025947",
     "name": "Geestfrisch",
     "name_is_fallback": false,
@@ -8394,66 +8388,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10087046317"
   },
   {
-    "id": "osm-node-10915750785",
-    "name": "Odins Hofladen",
-    "name_is_fallback": false,
-    "lat": 54.501029,
-    "lon": 9.570094,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-22:00; Sa,Su 07:00-22:00",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-22:00; Sa,Su 07:00-22:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "24866",
-      "city": null,
-      "formatted": "24866"
-    },
-    "contacts": {
-      "website": "https://www.odins-haddeby.de/odins-hofladen/",
-      "phone": "+49 4621 850500"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10915750785"
-  },
-  {
     "id": "osm-node-11236814280",
     "name": "GreenPlantern",
     "name_is_fallback": false,
@@ -8700,10 +8634,10 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 100,
+      "score": 75,
       "has_address": true,
       "has_hours": true,
-      "has_contact": true,
+      "has_contact": false,
       "has_confirmed_products": true
     },
     "source": "osm",
@@ -10231,74 +10165,6 @@
     "osm_url": "https://www.openstreetmap.org/node/590379055"
   },
   {
-    "id": "osm-node-601666171",
-    "name": "Erdmannshof",
-    "name_is_fallback": false,
-    "lat": 53.41818,
-    "lon": 10.477985,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_confirmed": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hauptstraße 21",
-      "postcode": "21483",
-      "city": "Krukow",
-      "formatted": "Hauptstraße 21, 21483 Krukow"
-    },
-    "contacts": {
-      "website": "https://www.erdmannshof.de/",
-      "phone": "+49 4153 55420"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Auf dem Hof direkt gibt es keinen Verkauf, ausser Rohmilch. Wochenmärkte siehe Internetseite.",
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/601666171"
-  },
-  {
     "id": "osm-node-4092972812",
     "name": "Geflügelhof Stoltenberg",
     "name_is_fallback": false,
@@ -10899,6 +10765,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14129053885"
+  },
+  {
+    "id": "osm-way-389359404",
+    "name": "Lütte Meierie",
+    "name_is_fallback": false,
+    "lat": 53.429664,
+    "lon": 12.946396,
+    "region_id": "de-nord",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "dairy_general"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "dairy_general"
+    ],
+    "hours": {
+      "shop": "May-Aug Mo, We-Su 14:00-18:00; 24/7 off",
+      "self_service": null,
+      "raw": "May-Aug Mo, We-Su 14:00-18:00; 24/7 off"
+    },
+    "payments": [],
+    "address": {
+      "street": "Dorfstraße Kratzeburg 5",
+      "postcode": "17237",
+      "city": "Kratzeburg",
+      "formatted": "Dorfstraße Kratzeburg 5, 17237 Kratzeburg"
+    },
+    "contacts": {
+      "website": "https://www.luette-meierie.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Café und Hofladen in einem - ist innen ungetrennt.",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/389359404"
   },
   {
     "id": "osm-node-2621538746",
@@ -11911,72 +11843,6 @@
     "osm_url": "https://www.openstreetmap.org/way/936921583"
   },
   {
-    "id": "osm-node-411315533",
-    "name": "Hof-Laden Zandershagen",
-    "name_is_fallback": false,
-    "lat": 54.19713,
-    "lon": 12.91987,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "fish"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fish"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße 20",
-      "postcode": "18461",
-      "city": "Richtenberg",
-      "formatted": "Dorfstraße 20, 18461 Richtenberg"
-    },
-    "contacts": {
-      "website": "https://www.hofzandershagen.de",
-      "phone": "+49 38322 445"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/411315533"
-  },
-  {
     "id": "osm-node-601408635",
     "name": "Milchschafhof Solterbeck",
     "name_is_fallback": false,
@@ -12041,6 +11907,75 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/601408635"
+  },
+  {
+    "id": "osm-node-601666171",
+    "name": "Erdmannshof",
+    "name_is_fallback": false,
+    "lat": 53.41818,
+    "lon": 10.477985,
+    "region_id": "de-nord",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [
+      "raw_milk"
+    ],
+    "products_inferred": [
+      "milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Hauptstraße 21",
+      "postcode": "21483",
+      "city": "Krukow",
+      "formatted": "Hauptstraße 21, 21483 Krukow"
+    },
+    "contacts": {
+      "website": "https://www.erdmannshof.de/",
+      "phone": "+49 4153 55420"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Auf dem Hof direkt gibt es keinen Verkauf, ausser Rohmilch. Wochenmärkte siehe Internetseite.",
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/601666171"
   },
   {
     "id": "osm-node-679008875",
@@ -14973,66 +14908,6 @@
     "osm_url": "https://www.openstreetmap.org/way/371454129"
   },
   {
-    "id": "osm-way-389359404",
-    "name": "Lütte Meierie",
-    "name_is_fallback": false,
-    "lat": 53.429664,
-    "lon": 12.946396,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "May-Aug Mo, We-Su 14:00-18:00; 24/7 off",
-      "self_service": null,
-      "raw": "May-Aug Mo, We-Su 14:00-18:00; 24/7 off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße Kratzeburg 5",
-      "postcode": "17237",
-      "city": "Kratzeburg",
-      "formatted": "Dorfstraße Kratzeburg 5, 17237 Kratzeburg"
-    },
-    "contacts": {
-      "website": "https://www.luette-meierie.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Café und Hofladen in einem - ist innen ungetrennt.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/389359404"
-  },
-  {
     "id": "osm-way-693369359",
     "name": "Gärtnerei Ueckermünde",
     "name_is_fallback": false,
@@ -16093,6 +15968,66 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10766368108"
+  },
+  {
+    "id": "osm-node-10915750785",
+    "name": "Odins Hofladen",
+    "name_is_fallback": false,
+    "lat": 54.501029,
+    "lon": 9.570094,
+    "region_id": "de-nord",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Fr 08:00-22:00; Sa,Su 07:00-22:00",
+      "self_service": null,
+      "raw": "Mo-Fr 08:00-22:00; Sa,Su 07:00-22:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "24866",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.odins-haddeby.de/odins-hofladen/",
+      "phone": "+49 4621 850500"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10915750785"
   },
   {
     "id": "osm-node-10938938763",
@@ -17216,6 +17151,66 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13706756582"
+  },
+  {
+    "id": "osm-node-411315533",
+    "name": "Hof-Laden Zandershagen",
+    "name_is_fallback": false,
+    "lat": 54.19713,
+    "lon": 12.91987,
+    "region_id": "de-nord",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Dorfstraße 20",
+      "postcode": "18461",
+      "city": "Richtenberg",
+      "formatted": "Dorfstraße 20, 18461 Richtenberg"
+    },
+    "contacts": {
+      "website": "https://www.hofzandershagen.de",
+      "phone": "+49 38322 445"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/411315533"
   },
   {
     "id": "osm-node-601408636",
@@ -19058,7 +19053,7 @@
     },
     "contacts": {
       "website": null,
-      "phone": "+49 39606 20301;+49 39606 291046"
+      "phone": "+49 39606 20301"
     },
     "amenities": {
       "tasting": false,
@@ -22193,69 +22188,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12078497490"
   },
   {
-    "id": "osm-node-12128604901",
-    "name": "Hof Postma",
-    "name_is_fallback": false,
-    "lat": 54.094517,
-    "lon": 12.006923,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th-Fr 11:00-18:00; Sa 10:00-17:00",
-      "self_service": null,
-      "raw": "Th-Fr 11:00-18:00; Sa 10:00-17:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Allershäger Straße 7a",
-      "postcode": "18069",
-      "city": "Lambrechtshagen",
-      "formatted": "Allershäger Straße 7a, 18069 Lambrechtshagen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12128604901"
-  },
-  {
     "id": "osm-node-13361377442",
     "name": "Landwirtschaftsbetrieb Wolfgramm",
     "name_is_fallback": false,
@@ -24610,68 +24542,6 @@
     "osm_url": "https://www.openstreetmap.org/way/225800427"
   },
   {
-    "id": "osm-way-303594517",
-    "name": "Kraut und Rüben",
-    "name_is_fallback": false,
-    "lat": 54.243358,
-    "lon": 8.867708,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th-Mo 10:00-17:00",
-      "self_service": null,
-      "raw": "Th-Mo 10:00-17:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Dammstraße 19a",
-      "postcode": "25764",
-      "city": "Wesselburenerkoog",
-      "formatted": "Dammstraße 19a, 25764 Wesselburenerkoog"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/303594517"
-  },
-  {
     "id": "osm-way-414956555",
     "name": "Wildhof Kröppelshagen",
     "name_is_fallback": false,
@@ -25427,126 +25297,6 @@
     "osm_url": "https://www.openstreetmap.org/way/514886804"
   },
   {
-    "id": "osm-node-446718414",
-    "name": "Hof Steffen",
-    "name_is_fallback": false,
-    "lat": 54.347987,
-    "lon": 10.258803,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th 08:00-13:00; Fr 08:00-18:00",
-      "self_service": null,
-      "raw": "Th 08:00-13:00; Fr 08:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Am Dorfteich 2",
-      "postcode": "24253",
-      "city": "Probsteierhagen",
-      "formatted": "Am Dorfteich 2, 24253 Probsteierhagen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/446718414"
-  },
-  {
-    "id": "osm-node-805624351",
-    "name": "Opa's Bauernhof",
-    "name_is_fallback": false,
-    "lat": 53.947465,
-    "lon": 11.008054,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 10:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Su 10:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Dassower Straße 26",
-      "postcode": "23942",
-      "city": "Kalkhorst",
-      "formatted": "Dassower Straße 26, 23942 Kalkhorst"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/805624351"
-  },
-  {
     "id": "osm-node-818713066",
     "name": "Kurth-Milch",
     "name_is_fallback": false,
@@ -25611,126 +25361,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/818713066"
-  },
-  {
-    "id": "osm-node-873817698",
-    "name": "Obsthof Erp",
-    "name_is_fallback": false,
-    "lat": 54.129797,
-    "lon": 10.576927,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 09:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Sa 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Plöner Landstraße 14",
-      "postcode": "23701",
-      "city": "Eutin",
-      "formatted": "Plöner Landstraße 14, 23701 Eutin"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/873817698"
-  },
-  {
-    "id": "osm-node-915377047",
-    "name": "Kälberstall",
-    "name_is_fallback": false,
-    "lat": 54.397517,
-    "lon": 10.381989,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 10:00-12:00,15:00-17:00; Su 13:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Sa 10:00-12:00,15:00-17:00; Su 13:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Wrömmelsberg 3",
-      "postcode": "24217",
-      "city": "Schönberg (Holstein)",
-      "formatted": "Wrömmelsberg 3, 24217 Schönberg (Holstein)"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/915377047"
   },
   {
     "id": "osm-node-1512781438",
@@ -25933,306 +25563,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2769223771"
   },
   {
-    "id": "osm-node-4457574629",
-    "name": "Hofladen Gottschalk",
-    "name_is_fallback": false,
-    "lat": 53.991553,
-    "lon": 9.2605,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th 09:00-18:00; PH off",
-      "self_service": null,
-      "raw": "Th 09:00-18:00; PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Unterm Cleve 36",
-      "postcode": "25712",
-      "city": "Burg (Dithmarschen)",
-      "formatted": "Unterm Cleve 36, 25712 Burg (Dithmarschen)"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4457574629"
-  },
-  {
-    "id": "osm-node-4590343494",
-    "name": "Biohof Ehlers",
-    "name_is_fallback": false,
-    "lat": 54.131571,
-    "lon": 9.695643,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 10:00-18:30",
-      "self_service": null,
-      "raw": "Fr 10:00-18:30"
-    },
-    "payments": [],
-    "address": {
-      "street": "Door 6",
-      "postcode": "24594",
-      "city": "Nindorf",
-      "formatted": "Door 6, 24594 Nindorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4590343494"
-  },
-  {
-    "id": "osm-node-4594781234",
-    "name": "Hofladen in Sachsenwaldau",
-    "name_is_fallback": false,
-    "lat": 53.544561,
-    "lon": 10.299157,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo,Tu,Th 09:00-11:30,13:00-15:30; Fr 09:00-11:30,13:00-14:00",
-      "self_service": null,
-      "raw": "Mo,Tu,Th 09:00-11:30,13:00-15:30; Fr 09:00-11:30,13:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Sachsenwaldau 8",
-      "postcode": "21465",
-      "city": "Reinbek",
-      "formatted": "Sachsenwaldau 8, 21465 Reinbek"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4594781234"
-  },
-  {
-    "id": "osm-node-5066943422",
-    "name": "Käseklub",
-    "name_is_fallback": false,
-    "lat": 54.891721,
-    "lon": 8.356666,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Sa 09:30-18:30",
-      "self_service": null,
-      "raw": "Tu-Sa 09:30-18:30"
-    },
-    "payments": [],
-    "address": {
-      "street": "Siidik 6",
-      "postcode": "25980",
-      "city": "Sylt",
-      "formatted": "Siidik 6, 25980 Sylt"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5066943422"
-  },
-  {
-    "id": "osm-node-5950026020",
-    "name": "Landhof Buhk",
-    "name_is_fallback": false,
-    "lat": 53.456007,
-    "lon": 10.345357,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 10:00-18:00; Sa 09:00-13:00",
-      "self_service": null,
-      "raw": "Mo-Fr 10:00-18:00; Sa 09:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Besenhorst 34",
-      "postcode": "21502",
-      "city": "Geesthacht",
-      "formatted": "Besenhorst 34, 21502 Geesthacht"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5950026020"
-  },
-  {
     "id": "osm-node-5991402330",
     "name": "Imker Klaus Krüger",
     "name_is_fallback": false,
@@ -26363,66 +25693,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6029086091"
-  },
-  {
-    "id": "osm-node-6051441727",
-    "name": "Hofladen Elise",
-    "name_is_fallback": false,
-    "lat": 54.644228,
-    "lon": 9.517971,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 15:00-18:00",
-      "self_service": null,
-      "raw": "Fr 15:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Pastor-Witt-Straße 6",
-      "postcode": "24873",
-      "city": "Havetoft",
-      "formatted": "Pastor-Witt-Straße 6, 24873 Havetoft"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6051441727"
   },
   {
     "id": "osm-node-6728734538",
@@ -26559,66 +25829,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6793578501"
-  },
-  {
-    "id": "osm-node-7029302213",
-    "name": "Der Schülldorfer Hofladen",
-    "name_is_fallback": false,
-    "lat": 54.299744,
-    "lon": 9.729223,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Fr 08:00-12:00,14:00-18:00, Sa 08:00-13:00",
-      "self_service": null,
-      "raw": "Tu-Fr 08:00-12:00,14:00-18:00, Sa 08:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße 2",
-      "postcode": "24790",
-      "city": "Schülldorf",
-      "formatted": "Dorfstraße 2, 24790 Schülldorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7029302213"
   },
   {
     "id": "osm-node-7282111590",
@@ -26820,186 +26030,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8423024226"
-  },
-  {
-    "id": "osm-node-8556764806",
-    "name": "DHL Paketshop",
-    "name_is_fallback": false,
-    "lat": 54.299741,
-    "lon": 9.729274,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Fr 08:00-12:00,14:00-18:00, Sa 08:00-13:00",
-      "self_service": null,
-      "raw": "Tu-Fr 08:00-12:00,14:00-18:00, Sa 08:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße 2",
-      "postcode": "24790",
-      "city": "Schülldorf",
-      "formatted": "Dorfstraße 2, 24790 Schülldorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8556764806"
-  },
-  {
-    "id": "osm-node-9108540735",
-    "name": "Muh2go",
-    "name_is_fallback": false,
-    "lat": 54.083597,
-    "lon": 9.787239,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 05:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 05:00-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Hauptstraße 10",
-      "postcode": "24613",
-      "city": "Aukrug",
-      "formatted": "Hauptstraße 10, 24613 Aukrug"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9108540735"
-  },
-  {
-    "id": "osm-node-9375347078",
-    "name": "Hof Hasenkrug",
-    "name_is_fallback": false,
-    "lat": 54.253809,
-    "lon": 9.626387,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Su 06:00-22:00",
-      "raw": "Mo-Su 06:00-22:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße 36",
-      "postcode": "24813",
-      "city": "Schülp bei Rendsburg",
-      "formatted": "Dorfstraße 36, 24813 Schülp bei Rendsburg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9375347078"
   },
   {
     "id": "osm-node-9396916445",
@@ -27333,126 +26363,6 @@
     "osm_url": "https://www.openstreetmap.org/way/98041719"
   },
   {
-    "id": "osm-way-131354528",
-    "name": "Gärtnerhof am Stüffel",
-    "name_is_fallback": false,
-    "lat": 53.667246,
-    "lon": 10.136648,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We-Fr 10:00-17:00; Sa 10:00-13:00",
-      "self_service": null,
-      "raw": "We-Fr 10:00-17:00; Sa 10:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Stüffel 12",
-      "postcode": "22395",
-      "city": "Hamburg",
-      "formatted": "Stüffel 12, 22395 Hamburg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/131354528"
-  },
-  {
-    "id": "osm-way-136306278",
-    "name": "Hof Villa Wittschap",
-    "name_is_fallback": false,
-    "lat": 54.303448,
-    "lon": 10.047014,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 15:00-18:00; Sa 10:00-13:00",
-      "self_service": null,
-      "raw": "Fr 15:00-18:00; Sa 10:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Rendsburger Landstraße 510",
-      "postcode": "24111",
-      "city": "Kiel",
-      "formatted": "Rendsburger Landstraße 510, 24111 Kiel"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/136306278"
-  },
-  {
     "id": "osm-way-268590938",
     "name": "Пасека • Мёд",
     "name_is_fallback": true,
@@ -27517,66 +26427,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/268590938"
-  },
-  {
-    "id": "osm-way-907384301",
-    "name": "Bauer Doose",
-    "name_is_fallback": false,
-    "lat": 53.69109,
-    "lon": 10.390631,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-12:00,15:00-18:00; Sa-Su 09:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-12:00,15:00-18:00; Sa-Su 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße 11",
-      "postcode": null,
-      "city": null,
-      "formatted": "Dorfstraße 11"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/907384301"
   },
   {
     "id": "osm-node-870623796",
@@ -29661,69 +28511,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9802369808"
   },
   {
-    "id": "osm-node-12026670859",
-    "name": "Bohnentanke",
-    "name_is_fallback": false,
-    "lat": 54.308299,
-    "lon": 13.382152,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th-Su 10:00-17:00",
-      "self_service": null,
-      "raw": "Th-Su 10:00-17:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12026670859"
-  },
-  {
     "id": "osm-node-12900452286",
     "name": "Автомат • EinStückLand",
     "name_is_fallback": true,
@@ -29918,66 +28705,6 @@
     "osm_url": "https://www.openstreetmap.org/way/114447900"
   },
   {
-    "id": "osm-node-848725850",
-    "name": "Obsthof Knoop",
-    "name_is_fallback": false,
-    "lat": 53.965389,
-    "lon": 10.760408,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Seestraße 32",
-      "postcode": "23669",
-      "city": "Timmendorfer Strand",
-      "formatted": "Seestraße 32, 23669 Timmendorfer Strand"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 4503 87746"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/848725850"
-  },
-  {
     "id": "osm-node-1794814177",
     "name": "Bio-Milch",
     "name_is_fallback": false,
@@ -30042,186 +28769,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1794814177"
-  },
-  {
-    "id": "osm-node-1801032014",
-    "name": "Petersen Schafskäse",
-    "name_is_fallback": false,
-    "lat": 54.69976,
-    "lon": 8.549614,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hardesweg 49",
-      "postcode": "25938",
-      "city": "Wrixum",
-      "formatted": "Hardesweg 49, 25938 Wrixum"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 4681 8452"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1801032014"
-  },
-  {
-    "id": "osm-node-1802695114",
-    "name": "Wattschaukruger Hofladen",
-    "name_is_fallback": false,
-    "lat": 54.76785,
-    "lon": 9.560811,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Flensburger Straße 8",
-      "postcode": "24975",
-      "city": "Hürup",
-      "formatted": "Flensburger Straße 8, 24975 Hürup"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 4634 9799"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1802695114"
-  },
-  {
-    "id": "osm-node-2007409838",
-    "name": "Obsthof Vollmer",
-    "name_is_fallback": false,
-    "lat": 54.193316,
-    "lon": 10.196624,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Bormsdorf 9",
-      "postcode": "24211",
-      "city": "Postfeld",
-      "formatted": "Bormsdorf 9, 24211 Postfeld"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 4302 9194"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2007409838"
   },
   {
     "id": "osm-node-2545133058",
@@ -30488,66 +29035,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3594821307"
   },
   {
-    "id": "osm-node-3610247146",
-    "name": "Hofladen Schoof",
-    "name_is_fallback": false,
-    "lat": 54.018674,
-    "lon": 8.886719,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Andreßenweg 1",
-      "postcode": "25718",
-      "city": "Friedrichskoog",
-      "formatted": "Andreßenweg 1, 25718 Friedrichskoog"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 4854 1597"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3610247146"
-  },
-  {
     "id": "osm-node-3614815405",
     "name": "Föhrer Gemüse",
     "name_is_fallback": false,
@@ -30614,66 +29101,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3614815405"
   },
   {
-    "id": "osm-node-4135558195",
-    "name": "Hofladen Hof Delz",
-    "name_is_fallback": false,
-    "lat": 54.58095,
-    "lon": 9.755034,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kius 19",
-      "postcode": "24897",
-      "city": "Ulsnis",
-      "formatted": "Kius 19, 24897 Ulsnis"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 4641 7206"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4135558195"
-  },
-  {
     "id": "osm-node-5569653393",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -30738,72 +29165,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5569653393"
-  },
-  {
-    "id": "osm-node-6202303679",
-    "name": "Südtondern Brauerei",
-    "name_is_fallback": false,
-    "lat": 54.783438,
-    "lon": 8.845943,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu; Th 10:00-12:00,14:00-16:00; We 10:00-12:00,14:00-20:00",
-      "self_service": null,
-      "raw": "Tu; Th 10:00-12:00,14:00-16:00; We 10:00-12:00,14:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6202303679"
   },
   {
     "id": "osm-node-6290948833",
@@ -30945,126 +29306,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6507893492"
-  },
-  {
-    "id": "osm-node-6728734539",
-    "name": "Hof Beuck",
-    "name_is_fallback": false,
-    "lat": 54.015172,
-    "lon": 10.479281,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Steenkrütz 1",
-      "postcode": "23827",
-      "city": "Travenhorst",
-      "formatted": "Steenkrütz 1, 23827 Travenhorst"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 4556 985 50"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6728734539"
-  },
-  {
-    "id": "osm-node-7206255476",
-    "name": "Warfthof Wollatz",
-    "name_is_fallback": false,
-    "lat": 54.204014,
-    "lon": 8.901384,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hellschener Chaussee 14",
-      "postcode": "25764",
-      "city": "Süderdeich",
-      "formatted": "Hellschener Chaussee 14, 25764 Süderdeich"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 4833 775"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7206255476"
   },
   {
     "id": "osm-node-7340303546",
@@ -31473,72 +29714,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9887928631"
   },
   {
-    "id": "osm-node-12262840758",
-    "name": "Alrich Likörmanufaktur",
-    "name_is_fallback": false,
-    "lat": 53.398906,
-    "lon": 14.126835,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "distillery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "spirits"
-    ],
-    "products_confirmed": [
-      "spirits"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We 10:00-12:00",
-      "self_service": null,
-      "raw": "We 10:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12262840758"
-  },
-  {
     "id": "osm-node-12532204723",
     "name": "Автомат • Landschlachterei Klütz",
     "name_is_fallback": true,
@@ -31801,306 +29976,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13432933637"
-  },
-  {
-    "id": "osm-node-13969213364",
-    "name": "Hoflädchen",
-    "name_is_fallback": false,
-    "lat": 54.584098,
-    "lon": 9.527646,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Osterfeld 2",
-      "postcode": "24879",
-      "city": "Idstedt",
-      "formatted": "Osterfeld 2, 24879 Idstedt"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+4917681309462"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13969213364"
-  },
-  {
-    "id": "osm-way-139384719",
-    "name": "Agrargesellschaft Chemnitz",
-    "name_is_fallback": true,
-    "lat": 53.57976,
-    "lon": 13.16126,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Neubrandenburger Straße 1",
-      "postcode": "17039",
-      "city": "Blankenhof",
-      "formatted": "Neubrandenburger Straße 1, 17039 Blankenhof"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 395 5823167"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/139384719"
-  },
-  {
-    "id": "osm-way-230948728",
-    "name": "Hof Ziegenland",
-    "name_is_fallback": false,
-    "lat": 54.552058,
-    "lon": 9.386743,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Stadionstraße 6",
-      "postcode": "24855",
-      "city": "Jübek",
-      "formatted": "Stadionstraße 6, 24855 Jübek"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 4625 189000"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/230948728"
-  },
-  {
-    "id": "osm-way-238458937",
-    "name": "Obstgut Lübeck",
-    "name_is_fallback": false,
-    "lat": 53.822812,
-    "lon": 10.649715,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kronsforder Landstraße 201",
-      "postcode": "23560",
-      "city": "Lübeck",
-      "formatted": "Kronsforder Landstraße 201, 23560 Lübeck"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 451 57518"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/238458937"
-  },
-  {
-    "id": "osm-way-321367658",
-    "name": "Lammspezialitäten Petersen",
-    "name_is_fallback": false,
-    "lat": 54.330752,
-    "lon": 8.721372,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Osterende 8",
-      "postcode": "25881",
-      "city": "Tating",
-      "formatted": "Osterende 8, 25881 Tating"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 4862 731"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Salzwiesenlämmer aus traditioneller Aufzucht",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/321367658"
   },
   {
     "id": "osm-way-525835257",
@@ -32601,68 +30476,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8001223914"
   },
   {
-    "id": "osm-node-8394248830",
-    "name": "Автомат • Götzberger Eierei",
-    "name_is_fallback": true,
-    "lat": 53.810981,
-    "lon": 10.010902,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Su,PH 06:00-20:00",
-      "raw": "Mo-Su,PH 06:00-20:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8394248830"
-  },
-  {
     "id": "osm-node-8715518126",
     "name": "Фермерская лавка",
     "name_is_fallback": true,
@@ -33143,132 +30956,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12118451782"
-  },
-  {
-    "id": "osm-node-12230080392",
-    "name": "Фермерская лавка (Dorfstraße)",
-    "name_is_fallback": true,
-    "lat": 54.669818,
-    "lon": 13.352309,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "honesty_box"
-    ],
-    "address": {
-      "street": "Dorfstraße 21",
-      "postcode": "18556",
-      "city": "Altenkirchen",
-      "formatted": "Dorfstraße 21, 18556 Altenkirchen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12230080392"
-  },
-  {
-    "id": "osm-node-12230080393",
-    "name": "Фермерская лавка (Dorfstraße)",
-    "name_is_fallback": true,
-    "lat": 54.669735,
-    "lon": 13.350107,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "honesty_box"
-    ],
-    "address": {
-      "street": "Dorfstraße 24",
-      "postcode": "18556",
-      "city": "Altenkirchen",
-      "formatted": "Dorfstraße 24, 18556 Altenkirchen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12230080393"
   },
   {
     "id": "osm-node-12301408577",
@@ -34697,126 +32384,6 @@
     "osm_url": "https://www.openstreetmap.org/way/621540629"
   },
   {
-    "id": "osm-node-290812431",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 53.522661,
-    "lon": 10.067828,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "PH,Mo-Su 09:00-19:00",
-      "self_service": null,
-      "raw": "PH,Mo-Su 09:00-19:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/290812431"
-  },
-  {
-    "id": "osm-node-848837121",
-    "name": "Lindenhof",
-    "name_is_fallback": false,
-    "lat": 53.964031,
-    "lon": 10.719072,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 08:00-10:00,11:00-12:00; Tu,Th 09:00-18:00",
-      "self_service": null,
-      "raw": "Fr 08:00-10:00,11:00-12:00; Tu,Th 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/848837121"
-  },
-  {
     "id": "osm-node-1716403609",
     "name": "Peter Detmers",
     "name_is_fallback": false,
@@ -34881,426 +32448,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1716403609"
-  },
-  {
-    "id": "osm-node-2353136662",
-    "name": "Hofladen Gutshof Bastorf",
-    "name_is_fallback": false,
-    "lat": 54.125546,
-    "lon": 11.700698,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Sa-Su 10:00-17:00",
-      "self_service": null,
-      "raw": "Sa-Su 10:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2353136662"
-  },
-  {
-    "id": "osm-node-3491445084",
-    "name": "Schlossgärtnerei Wiligrad",
-    "name_is_fallback": false,
-    "lat": 53.741124,
-    "lon": 11.432378,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mar-Oct 12:00-18:00; Nov-Dec Fr-Sa 12:00-18:00",
-      "self_service": null,
-      "raw": "Mar-Oct 12:00-18:00; Nov-Dec Fr-Sa 12:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3491445084"
-  },
-  {
-    "id": "osm-node-3564375050",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 54.250234,
-    "lon": 9.995841,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu 15:00-18:30; Fr 09:30-13:00,15:00-18:30; Sa 09:30-13:00",
-      "self_service": null,
-      "raw": "Tu 15:00-18:30; Fr 09:30-13:00,15:00-18:30; Sa 09:30-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3564375050"
-  },
-  {
-    "id": "osm-node-3572624695",
-    "name": "Hof Mougin",
-    "name_is_fallback": true,
-    "lat": 53.8698,
-    "lon": 10.66706,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:30-18:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:30-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3572624695"
-  },
-  {
-    "id": "osm-node-3658496633",
-    "name": "Löding's Land-Bote",
-    "name_is_fallback": false,
-    "lat": 53.996901,
-    "lon": 10.784651,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 09:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Su 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3658496633"
-  },
-  {
-    "id": "osm-node-3689028522",
-    "name": "Karls",
-    "name_is_fallback": false,
-    "lat": 53.813573,
-    "lon": 10.738904,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"nur in den Sommermonaten\"",
-      "self_service": null,
-      "raw": "\"nur in den Sommermonaten\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3689028522"
-  },
-  {
-    "id": "osm-node-4435762697",
-    "name": "Hof Schrödersbek",
-    "name_is_fallback": false,
-    "lat": 54.420454,
-    "lon": 9.906171,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th 17:00-18:00; Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "Th 17:00-18:00; Sa 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4435762697"
   },
   {
     "id": "osm-node-4461075579",
@@ -35369,366 +32516,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4461075579"
   },
   {
-    "id": "osm-node-4603724121",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 53.442836,
-    "lon": 10.49007,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 08:00-20:00;\"Verkauf wenn Kundschaft da\"",
-      "self_service": null,
-      "raw": "Mo-Su 08:00-20:00;\"Verkauf wenn Kundschaft da\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4603724121"
-  },
-  {
-    "id": "osm-node-4853970357",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 54.098954,
-    "lon": 11.833717,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu,Fr 09:00-18:00",
-      "self_service": null,
-      "raw": "Tu,Fr 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4853970357"
-  },
-  {
-    "id": "osm-node-4869063260",
-    "name": "Lödings Bauernhof am See",
-    "name_is_fallback": false,
-    "lat": 53.850192,
-    "lon": 10.698672,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th-Sa 09:00-13:00",
-      "self_service": null,
-      "raw": "Th-Sa 09:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4869063260"
-  },
-  {
-    "id": "osm-node-5743040299",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 54.712457,
-    "lon": 8.53274,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 10:00-13:00,14:00-17:00; Sa 10:00-14:00; Su off",
-      "self_service": null,
-      "raw": "Mo-Fr 10:00-13:00,14:00-17:00; Sa 10:00-14:00; Su off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5743040299"
-  },
-  {
-    "id": "osm-node-6416880481",
-    "name": "Toms Longhorn Ranch",
-    "name_is_fallback": false,
-    "lat": 53.748666,
-    "lon": 10.26616,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 15:30-19:00; Sa 10:00-14:00",
-      "self_service": null,
-      "raw": "Fr 15:30-19:00; Sa 10:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6416880481"
-  },
-  {
-    "id": "osm-node-6982575799",
-    "name": "Jan Hachmann / Voßbarg GbR",
-    "name_is_fallback": false,
-    "lat": 53.889945,
-    "lon": 9.716079,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:00-22:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-22:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6982575799"
-  },
-  {
     "id": "osm-node-7618318259",
     "name": "A. Hellwig u. M. Maul",
     "name_is_fallback": false,
@@ -35793,130 +32580,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7618318259"
-  },
-  {
-    "id": "osm-node-7747144950",
-    "name": "Фермерская лавка (Zur Ostsee)",
-    "name_is_fallback": true,
-    "lat": 54.111751,
-    "lon": 11.734989,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Zur Ostsee 19",
-      "postcode": "18236",
-      "city": "Kröpelin",
-      "formatted": "Zur Ostsee 19, 18236 Kröpelin"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7747144950"
-  },
-  {
-    "id": "osm-node-7881093269",
-    "name": "Minis Minimarkt",
-    "name_is_fallback": false,
-    "lat": 53.428488,
-    "lon": 10.197824,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Norderquerweg 108",
-      "postcode": null,
-      "city": null,
-      "formatted": "Norderquerweg 108"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7881093269"
   },
   {
     "id": "osm-node-7909023613",
@@ -36050,66 +32713,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8712619732"
   },
   {
-    "id": "osm-node-8825252757",
-    "name": "Sylter Lädchen Hansenhof",
-    "name_is_fallback": false,
-    "lat": 54.907781,
-    "lon": 8.305689,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 10:00-18:00; Su 11:00-17:00",
-      "self_service": null,
-      "raw": "Mo-Sa 10:00-18:00; Su 11:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8825252757"
-  },
-  {
     "id": "osm-node-9130550141",
     "name": "Imkerei Rogall",
     "name_is_fallback": false,
@@ -36236,66 +32839,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9292930456"
   },
   {
-    "id": "osm-node-9774563910",
-    "name": "Straußenfarm",
-    "name_is_fallback": false,
-    "lat": 53.66681,
-    "lon": 13.884587,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 16:00-18:00; Sa 10:00-18:00",
-      "self_service": null,
-      "raw": "Fr 16:00-18:00; Sa 10:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9774563910"
-  },
-  {
     "id": "osm-node-9956751710",
     "name": "Автомат • Der Marienhof",
     "name_is_fallback": true,
@@ -36354,66 +32897,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9956751710"
-  },
-  {
-    "id": "osm-node-10917490963",
-    "name": "Café und Hofladen",
-    "name_is_fallback": false,
-    "lat": 53.614525,
-    "lon": 12.252905,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su,PH 10:00-19:00",
-      "self_service": null,
-      "raw": "Mo-Su,PH 10:00-19:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10917490963"
   },
   {
     "id": "osm-node-11018450691",
@@ -36485,66 +32968,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11018450691"
-  },
-  {
-    "id": "osm-node-11074490983",
-    "name": "Biohofladen Schütt",
-    "name_is_fallback": false,
-    "lat": 54.189742,
-    "lon": 8.883585,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr, Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "Fr, Sa 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11074490983"
   },
   {
     "id": "osm-node-11097507605",
@@ -36676,550 +33099,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11455427153"
-  },
-  {
-    "id": "osm-node-11944578413",
-    "name": "Insel Hofladen",
-    "name_is_fallback": false,
-    "lat": 54.53108,
-    "lon": 8.664925,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-17:00; Sa 09:00-13:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-17:00; Sa 09:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11944578413"
-  },
-  {
-    "id": "osm-node-12451515089",
-    "name": "Meierei Hütte",
-    "name_is_fallback": false,
-    "lat": 54.881961,
-    "lon": 8.912667,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "08:00-18:00",
-      "self_service": null,
-      "raw": "08:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12451515089"
-  },
-  {
-    "id": "osm-node-12951689631",
-    "name": "Hofladen Küstenglück",
-    "name_is_fallback": false,
-    "lat": 54.048653,
-    "lon": 13.999894,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su,PH 09:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Su,PH 09:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12951689631"
-  },
-  {
-    "id": "osm-node-13011225114",
-    "name": "Hofladen Lammkontor",
-    "name_is_fallback": false,
-    "lat": 54.47626,
-    "lon": 9.043779,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Su,Mo 10:00-15:00; Tu-Sa 10:00-21:00",
-      "self_service": null,
-      "raw": "Su,Mo 10:00-15:00; Tu-Sa 10:00-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13011225114"
-  },
-  {
-    "id": "osm-node-13156922400",
-    "name": "Heuboy",
-    "name_is_fallback": false,
-    "lat": 54.268752,
-    "lon": 10.331366,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We 16:00-18:00; Sa 10:00-14:00",
-      "self_service": null,
-      "raw": "We 16:00-18:00; Sa 10:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13156922400"
-  },
-  {
-    "id": "osm-node-13338457462",
-    "name": "Obsthof Stubbe",
-    "name_is_fallback": false,
-    "lat": 54.579899,
-    "lon": 9.824403,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr-Su 09:00-17:00; Mo-Th off",
-      "self_service": null,
-      "raw": "Fr-Su 09:00-17:00; Mo-Th off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13338457462"
-  },
-  {
-    "id": "osm-node-13476080996",
-    "name": "Familie Jacobsen",
-    "name_is_fallback": true,
-    "lat": 54.460036,
-    "lon": 9.999599,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Bäderstraße 42",
-      "postcode": "24214",
-      "city": "Noer",
-      "formatted": "Bäderstraße 42, 24214 Noer"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13476080996"
-  },
-  {
-    "id": "osm-node-13818463653",
-    "name": "Regiomat Schwarze 8",
-    "name_is_fallback": false,
-    "lat": 54.522652,
-    "lon": 8.684818,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Rungholtweg 2",
-      "postcode": null,
-      "city": null,
-      "formatted": "Rungholtweg 2"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Alkohol, Softdrinks, Snacks. Barzahlung. Alterskontrolle per Karte.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13818463653"
-  },
-  {
-    "id": "osm-node-14055466261",
-    "name": "Hofladen Drült",
-    "name_is_fallback": false,
-    "lat": 54.686133,
-    "lon": 9.863606,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-12:00; Sa,Su,PH off",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-12:00; Sa,Su,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14055466261"
   },
   {
     "id": "osm-node-14119640626",
@@ -37829,426 +33708,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13965375806"
   },
   {
-    "id": "osm-node-601446409",
-    "name": "Ziegenhof im Wiesengrund",
-    "name_is_fallback": false,
-    "lat": 54.20709,
-    "lon": 10.584104,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße 42",
-      "postcode": "23714",
-      "city": "Malente",
-      "formatted": "Dorfstraße 42, 23714 Malente"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/601446409"
-  },
-  {
-    "id": "osm-node-832413813",
-    "name": "Ahrholz",
-    "name_is_fallback": false,
-    "lat": 53.802294,
-    "lon": 10.750023,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hauptstraße 37",
-      "postcode": "23627",
-      "city": "Groß Grönau",
-      "formatted": "Hauptstraße 37, 23627 Groß Grönau"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/832413813"
-  },
-  {
-    "id": "osm-node-926818172",
-    "name": "Freiberg",
-    "name_is_fallback": false,
-    "lat": 54.334403,
-    "lon": 10.247227,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Schönhorster Straße 16",
-      "postcode": "24232",
-      "city": "Schönkirchen",
-      "formatted": "Schönhorster Straße 16, 24232 Schönkirchen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/926818172"
-  },
-  {
-    "id": "osm-node-1216480668",
-    "name": "Hof Ausackerbrück",
-    "name_is_fallback": false,
-    "lat": 54.707057,
-    "lon": 9.598995,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Ausackerbrück 5",
-      "postcode": "24986",
-      "city": "Mittelangeln",
-      "formatted": "Ausackerbrück 5, 24986 Mittelangeln"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1216480668"
-  },
-  {
-    "id": "osm-node-1445745230",
-    "name": "Hof Bexte",
-    "name_is_fallback": false,
-    "lat": 54.158439,
-    "lon": 9.322539,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Waldstraße 3",
-      "postcode": "25767",
-      "city": "Bunsoh",
-      "formatted": "Waldstraße 3, 25767 Bunsoh"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1445745230"
-  },
-  {
-    "id": "osm-node-1851159868",
-    "name": "Фермерская лавка (Mittelreihe)",
-    "name_is_fallback": true,
-    "lat": 54.557115,
-    "lon": 9.522964,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Mittelreihe 108",
-      "postcode": "24879",
-      "city": "Neuberend",
-      "formatted": "Mittelreihe 108, 24879 Neuberend"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1851159868"
-  },
-  {
-    "id": "osm-node-2278241301",
-    "name": "Hofladen \"Zur Robbe\"",
-    "name_is_fallback": false,
-    "lat": 54.381039,
-    "lon": 12.420759,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hans-Brass-Weg 1",
-      "postcode": "18347",
-      "city": "Ahrenshoop",
-      "formatted": "Hans-Brass-Weg 1, 18347 Ahrenshoop"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2278241301"
-  },
-  {
     "id": "osm-node-3095332181",
     "name": "Günther Kloodt Obst- und Gemüsebau",
     "name_is_fallback": false,
@@ -38315,434 +33774,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3095332181"
-  },
-  {
-    "id": "osm-node-3627484359",
-    "name": "Bauernladen Hof Schlünzen",
-    "name_is_fallback": false,
-    "lat": 54.194805,
-    "lon": 10.871217,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hofweg 7",
-      "postcode": "23738",
-      "city": "Beschendorf",
-      "formatted": "Hofweg 7, 23738 Beschendorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3627484359"
-  },
-  {
-    "id": "osm-node-4061604914",
-    "name": "Meinkes Hofladen",
-    "name_is_fallback": false,
-    "lat": 53.42316,
-    "lon": 10.324901,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Schwinder Straße 55",
-      "postcode": "21423",
-      "city": "Drage",
-      "formatted": "Schwinder Straße 55, 21423 Drage"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4061604914"
-  },
-  {
-    "id": "osm-node-4258220654",
-    "name": "Wöhl",
-    "name_is_fallback": false,
-    "lat": 53.453086,
-    "lon": 10.42215,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_confirmed": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4258220654"
-  },
-  {
-    "id": "osm-node-4959516533",
-    "name": "Bauer Meins hofladen",
-    "name_is_fallback": false,
-    "lat": 53.797983,
-    "lon": 10.621815,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kronsforder Hauptstraße 69",
-      "postcode": "23560",
-      "city": "Lübeck",
-      "formatted": "Kronsforder Hauptstraße 69, 23560 Lübeck"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4959516533"
-  },
-  {
-    "id": "osm-node-5582814674",
-    "name": "Bistofter Hofladen",
-    "name_is_fallback": false,
-    "lat": 54.702472,
-    "lon": 9.538356,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Bistofter Straße 15",
-      "postcode": "24991",
-      "city": "Großsolt",
-      "formatted": "Bistofter Straße 15, 24991 Großsolt"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5582814674"
-  },
-  {
-    "id": "osm-node-6161797947",
-    "name": "Hofladen Griefahn",
-    "name_is_fallback": false,
-    "lat": 54.479817,
-    "lon": 11.066952,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Neustadtstraße 2",
-      "postcode": "23769",
-      "city": "Fehmarn",
-      "formatted": "Neustadtstraße 2, 23769 Fehmarn"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6161797947"
-  },
-  {
-    "id": "osm-node-6784687100",
-    "name": "Das Landei",
-    "name_is_fallback": false,
-    "lat": 54.579697,
-    "lon": 9.752332,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kius 13",
-      "postcode": "24897",
-      "city": "Ulsnis",
-      "formatted": "Kius 13, 24897 Ulsnis"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6784687100"
   },
   {
     "id": "osm-node-6793552443",
@@ -38814,486 +33845,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6793552443"
   },
   {
-    "id": "osm-node-6863615798",
-    "name": "Selliner Höh‘",
-    "name_is_fallback": false,
-    "lat": 53.957396,
-    "lon": 14.095008,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Sellin 26",
-      "postcode": "17429",
-      "city": "Sellin",
-      "formatted": "Sellin 26, 17429 Sellin"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6863615798"
-  },
-  {
-    "id": "osm-node-7133849742",
-    "name": "Hof Bimöhlen",
-    "name_is_fallback": false,
-    "lat": 53.92838,
-    "lon": 9.950902,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hasenmoorer Straße 26",
-      "postcode": "24576",
-      "city": "Bimöhlen",
-      "formatted": "Hasenmoorer Straße 26, 24576 Bimöhlen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7133849742"
-  },
-  {
-    "id": "osm-node-7357878564",
-    "name": "Hofladen Familie Böje",
-    "name_is_fallback": false,
-    "lat": 53.925252,
-    "lon": 9.872298,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Schäferberg 18",
-      "postcode": "24576",
-      "city": "Bad Bramstedt",
-      "formatted": "Schäferberg 18, 24576 Bad Bramstedt"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7357878564"
-  },
-  {
-    "id": "osm-node-8695382414",
-    "name": "Фермерская лавка (Waldhüttener Weg)",
-    "name_is_fallback": true,
-    "lat": 54.051475,
-    "lon": 9.72254,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Waldhüttener Weg 10",
-      "postcode": "24594",
-      "city": "Meezen",
-      "formatted": "Waldhüttener Weg 10, 24594 Meezen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8695382414"
-  },
-  {
-    "id": "osm-node-9133145051",
-    "name": "Фермерская лавка (Zum Sportplatz)",
-    "name_is_fallback": true,
-    "lat": 54.072124,
-    "lon": 9.797336,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Zum Sportplatz 12",
-      "postcode": "24613",
-      "city": "Aukrug",
-      "formatted": "Zum Sportplatz 12, 24613 Aukrug"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9133145051"
-  },
-  {
-    "id": "osm-node-9181209993",
-    "name": "Фермерская лавка (Dorfstraße)",
-    "name_is_fallback": true,
-    "lat": 54.065789,
-    "lon": 9.634527,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße 4",
-      "postcode": "24594",
-      "city": "Jahrsdorf",
-      "formatted": "Dorfstraße 4, 24594 Jahrsdorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9181209993"
-  },
-  {
-    "id": "osm-node-9552304455",
-    "name": "MeckBio",
-    "name_is_fallback": false,
-    "lat": 53.717438,
-    "lon": 12.277031,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kölln 4",
-      "postcode": "18292",
-      "city": "Hoppenrade",
-      "formatted": "Kölln 4, 18292 Hoppenrade"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9552304455"
-  },
-  {
-    "id": "osm-node-9843129004",
-    "name": "Dit&Dat",
-    "name_is_fallback": false,
-    "lat": 54.327521,
-    "lon": 8.776773,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Tatinger Straße 1",
-      "postcode": "25836",
-      "city": "Garding",
-      "formatted": "Tatinger Straße 1, 25836 Garding"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9843129004"
-  },
-  {
     "id": "osm-node-9964722407",
     "name": "Автомат • Lütte Meierie",
     "name_is_fallback": true,
@@ -39363,66 +33914,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9964722407"
   },
   {
-    "id": "osm-node-10298398296",
-    "name": "Hof Dohrendorff Hofladen",
-    "name_is_fallback": false,
-    "lat": 53.73637,
-    "lon": 10.603237,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße 2",
-      "postcode": "23847",
-      "city": "Sierksrade",
-      "formatted": "Dorfstraße 2, 23847 Sierksrade"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10298398296"
-  },
-  {
     "id": "osm-node-11580447750",
     "name": "Фермерский автомат • Яйца, Мёд",
     "name_is_fallback": true,
@@ -39490,66 +33981,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11580447750"
-  },
-  {
-    "id": "osm-node-12828966170",
-    "name": "weeloo - dein Hofladen",
-    "name_is_fallback": false,
-    "lat": 53.737425,
-    "lon": 14.046043,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Markt 5",
-      "postcode": "17373",
-      "city": "Ueckermünde",
-      "formatted": "Markt 5, 17373 Ueckermünde"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "\"Mehr als ein Hofladen - dein Ort für Genuss & Regionalität\"",
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12828966170"
   },
   {
     "id": "osm-node-13004327344",
@@ -39896,186 +34327,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14102531155"
   },
   {
-    "id": "osm-way-55865261",
-    "name": "Фермерская лавка (Lübecker Straße)",
-    "name_is_fallback": true,
-    "lat": 53.699103,
-    "lon": 10.185291,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lübecker Straße 19",
-      "postcode": "22949",
-      "city": "Ammersbek",
-      "formatted": "Lübecker Straße 19, 22949 Ammersbek"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/55865261"
-  },
-  {
-    "id": "osm-way-114469146",
-    "name": "Hof Soltau",
-    "name_is_fallback": false,
-    "lat": 53.571611,
-    "lon": 10.241955,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfring 3",
-      "postcode": "22885",
-      "city": "Barsbüttel",
-      "formatted": "Dorfring 3, 22885 Barsbüttel"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/114469146"
-  },
-  {
-    "id": "osm-way-199844812",
-    "name": "GUTDING GbR",
-    "name_is_fallback": false,
-    "lat": 54.01221,
-    "lon": 10.162689,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße 8",
-      "postcode": null,
-      "city": null,
-      "formatted": "Dorfstraße 8"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/199844812"
-  },
-  {
     "id": "osm-way-215236388",
     "name": "Kartoffeln&Gemüse",
     "name_is_fallback": false,
@@ -40142,306 +34393,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/215236388"
-  },
-  {
-    "id": "osm-way-225959510",
-    "name": "Goldhöfter Hofladen",
-    "name_is_fallback": false,
-    "lat": 54.76534,
-    "lon": 9.916451,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Goldhöft 17",
-      "postcode": "24395",
-      "city": "Gelting",
-      "formatted": "Goldhöft 17, 24395 Gelting"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/225959510"
-  },
-  {
-    "id": "osm-way-380266350",
-    "name": "Hofladen Möller",
-    "name_is_fallback": false,
-    "lat": 53.877269,
-    "lon": 9.883208,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Schmalfelder Straße 25",
-      "postcode": null,
-      "city": null,
-      "formatted": "Schmalfelder Straße 25"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/380266350"
-  },
-  {
-    "id": "osm-way-520026666",
-    "name": "Фермерская лавка (Schwaaner Chaussee)",
-    "name_is_fallback": true,
-    "lat": 53.81057,
-    "lon": 12.171337,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Schwaaner Chaussee 1",
-      "postcode": "18273",
-      "city": "Güstrow",
-      "formatted": "Schwaaner Chaussee 1, 18273 Güstrow"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/520026666"
-  },
-  {
-    "id": "osm-way-1109624465",
-    "name": "Der Cowboy - Hofladen",
-    "name_is_fallback": false,
-    "lat": 54.387777,
-    "lon": 12.949069,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Wiesenweg 1",
-      "postcode": "18445",
-      "city": "Groß Mohrdorf",
-      "formatted": "Wiesenweg 1, 18445 Groß Mohrdorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1109624465"
-  },
-  {
-    "id": "osm-way-1486437045",
-    "name": "Grööntüch vunne Insel",
-    "name_is_fallback": false,
-    "lat": 54.499558,
-    "lon": 8.893272,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Elisabeth-Sophien-Koog 2",
-      "postcode": "25845",
-      "city": "Nordstrand",
-      "formatted": "Elisabeth-Sophien-Koog 2, 25845 Nordstrand"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1486437045"
   },
   {
     "id": "osm-node-5594980464",
@@ -41736,66 +35687,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11211980295"
   },
   {
-    "id": "osm-node-12569755036",
-    "name": "Bauernhof Jung",
-    "name_is_fallback": false,
-    "lat": 53.937242,
-    "lon": 11.103028,
-    "region_id": "de-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 163 4754115"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12569755036"
-  },
-  {
     "id": "osm-node-12783795078",
     "name": "Фермерский автомат • Хлеб",
     "name_is_fallback": true,
@@ -42993,6 +36884,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4229114258"
+  },
+  {
+    "id": "osm-node-4258220654",
+    "name": "Wöhl",
+    "name_is_fallback": false,
+    "lat": 53.453086,
+    "lon": 10.42215,
+    "region_id": "de-nord",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "raw_milk"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4258220654"
   },
   {
     "id": "osm-node-4353915938",

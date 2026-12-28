@@ -1243,78 +1243,6 @@
     "osm_url": "https://www.openstreetmap.org/node/734730597"
   },
   {
-    "id": "osm-node-9074796103",
-    "name": "Hof Stenkamp",
-    "name_is_fallback": false,
-    "lat": 51.763546,
-    "lon": 6.579333,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "milk",
-      "vegetables"
-    ],
-    "products_confirmed": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_inferred": [
-      "vegetables"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": "Beerenhuk 14",
-      "postcode": "46499",
-      "city": "Hamminkeln",
-      "formatted": "Beerenhuk 14, 46499 Hamminkeln"
-    },
-    "contacts": {
-      "website": "https://www.hof-stenkamp.de/",
-      "phone": "+49 2852 725 67"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Frischemilch aus dem Milchautomaten",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9074796103"
-  },
-  {
     "id": "osm-node-9356558265",
     "name": "Biolandhof Bonhoff",
     "name_is_fallback": false,
@@ -2460,6 +2388,78 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9074774119"
+  },
+  {
+    "id": "osm-node-9074796103",
+    "name": "Hof Stenkamp",
+    "name_is_fallback": false,
+    "lat": 51.763546,
+    "lon": 6.579333,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "produce"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk",
+      "vegetables"
+    ],
+    "products_confirmed": [
+      "raw_milk"
+    ],
+    "products_inferred": [
+      "milk",
+      "vegetables"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": "Beerenhuk 14",
+      "postcode": "46499",
+      "city": "Hamminkeln",
+      "formatted": "Beerenhuk 14, 46499 Hamminkeln"
+    },
+    "contacts": {
+      "website": "https://www.hof-stenkamp.de/",
+      "phone": "+49 2852 725 67"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Frischemilch aus dem Milchautomaten",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9074796103"
   },
   {
     "id": "osm-node-9356534960",
@@ -9676,70 +9676,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14356690017"
   },
   {
-    "id": "osm-way-877965803",
-    "name": "Pieper's kleiner Hofladen",
-    "name_is_fallback": false,
-    "lat": 51.754593,
-    "lon": 7.451854,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 08:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Su 08:00-20:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [
-      "https://up.picr.de/40014109zl.jpg"
-    ],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/877965803"
-  },
-  {
     "id": "osm-way-1274848216",
     "name": "Tante Malchen",
     "name_is_fallback": false,
@@ -12498,130 +12434,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5802015211"
   },
   {
-    "id": "osm-node-5972787136",
-    "name": "Bauernladen Buchmann",
-    "name_is_fallback": false,
-    "lat": 51.725773,
-    "lon": 6.714821,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 09:00-19:00",
-      "self_service": null,
-      "raw": "Mo-Su 09:00-19:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Hanßemannsweg 4",
-      "postcode": "46499",
-      "city": "Hamminkeln",
-      "formatted": "Hanßemannsweg 4, 46499 Hamminkeln"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5972787136"
-  },
-  {
-    "id": "osm-node-5972809535",
-    "name": "Bauernladen Marienthal",
-    "name_is_fallback": false,
-    "lat": 51.733582,
-    "lon": 6.729663,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 09:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Sa 09:00-18:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Pastor-Winkelmann-Straße 15",
-      "postcode": "46499",
-      "city": "Hamminkeln",
-      "formatted": "Pastor-Winkelmann-Straße 15, 46499 Hamminkeln"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5972809535"
-  },
-  {
     "id": "osm-node-6002584952",
     "name": "Hof Lagemann",
     "name_is_fallback": true,
@@ -13146,68 +12958,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10244371210"
-  },
-  {
-    "id": "osm-node-10748302397",
-    "name": "Hofladen Brauer",
-    "name_is_fallback": false,
-    "lat": 51.778001,
-    "lon": 6.62797,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Su 08:00-19:00",
-      "raw": "Mo-Su 08:00-19:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Kahlenberg 2",
-      "postcode": "46499",
-      "city": "Hamminkeln",
-      "formatted": "Kahlenberg 2, 46499 Hamminkeln"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Selbstbedienungsladen mit Produkten aus eigenem Anbau und von regionalen Partnern",
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10748302397"
   },
   {
     "id": "osm-way-473941346",
@@ -13875,66 +13625,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14456301879"
   },
   {
-    "id": "osm-node-1064675535",
-    "name": "Hof Löbke",
-    "name_is_fallback": false,
-    "lat": 52.27349,
-    "lon": 8.047937,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su,PH 00:00+",
-      "self_service": null,
-      "raw": "Mo-Su,PH 00:00+"
-    },
-    "payments": [],
-    "address": {
-      "street": "Große Hamkenstraße 30",
-      "postcode": "49074",
-      "city": "Osnabrück",
-      "formatted": "Große Hamkenstraße 30, 49074 Osnabrück"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1064675535"
-  },
-  {
     "id": "osm-node-3190743377",
     "name": "Imkerei Schatz",
     "name_is_fallback": false,
@@ -13999,66 +13689,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3190743377"
-  },
-  {
-    "id": "osm-node-3702012903",
-    "name": "La Lando de Alpaca",
-    "name_is_fallback": false,
-    "lat": 51.709341,
-    "lon": 7.595723,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th 15:00-17:00; \"Sowie nach Vereinbarung\"",
-      "self_service": null,
-      "raw": "Th 15:00-17:00; \"Sowie nach Vereinbarung\""
-    },
-    "payments": [],
-    "address": {
-      "street": "Langenbrock 4",
-      "postcode": "59394",
-      "city": "Nordkirchen",
-      "formatted": "Langenbrock 4, 59394 Nordkirchen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3702012903"
   },
   {
     "id": "osm-node-4001446423",
@@ -14127,186 +13757,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4001446423"
   },
   {
-    "id": "osm-node-4168677789",
-    "name": "Möller's Deele",
-    "name_is_fallback": false,
-    "lat": 51.664743,
-    "lon": 7.277411,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We-Su 09:15-12:30",
-      "self_service": null,
-      "raw": "We-Su 09:15-12:30"
-    },
-    "payments": [],
-    "address": {
-      "street": "Recklinghäuser Straße 170",
-      "postcode": "45711",
-      "city": "Datteln",
-      "formatted": "Recklinghäuser Straße 170, 45711 Datteln"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4168677789"
-  },
-  {
-    "id": "osm-node-7613492331",
-    "name": "Hofladen Hamsen",
-    "name_is_fallback": false,
-    "lat": 51.909157,
-    "lon": 7.711552,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu, Sa 10:00-13:00; Th 14:00-18:00; Fr 10:00-18:00",
-      "self_service": null,
-      "raw": "Tu, Sa 10:00-13:00; Th 14:00-18:00; Fr 10:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Hiltruper Straße 71",
-      "postcode": "48167",
-      "city": "Münster",
-      "formatted": "Hiltruper Straße 71, 48167 Münster"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7613492331"
-  },
-  {
-    "id": "osm-node-7613506831",
-    "name": "Hof Schwermann",
-    "name_is_fallback": false,
-    "lat": 51.96194,
-    "lon": 7.686905,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 10:00-13:00,14:30-18:30; Sa 10:00-18:00; Su 10:00-17:00",
-      "self_service": null,
-      "raw": "Mo-Fr 10:00-13:00,14:30-18:30; Sa 10:00-18:00; Su 10:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Werse 29",
-      "postcode": "48157",
-      "city": "Münster",
-      "formatted": "Werse 29, 48157 Münster"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7613506831"
-  },
-  {
     "id": "osm-node-7956022204",
     "name": "Автомат • Kerkmann",
     "name_is_fallback": true,
@@ -14373,66 +13823,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7956022204"
-  },
-  {
-    "id": "osm-node-9646545768",
-    "name": "Hofladen Mersch",
-    "name_is_fallback": false,
-    "lat": 52.368208,
-    "lon": 7.620973,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 07:00-20:00; Sa-Su 08:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Fr 07:00-20:00; Sa-Su 08:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Schwennenbrügge",
-      "postcode": "48496",
-      "city": "Hopsten",
-      "formatted": "Schwennenbrügge, 48496 Hopsten"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9646545768"
   },
   {
     "id": "osm-node-9864473147",
@@ -14568,126 +13958,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10736483988"
-  },
-  {
-    "id": "osm-node-11093314461",
-    "name": "Doedt's scharrelei",
-    "name_is_fallback": false,
-    "lat": 52.198649,
-    "lon": 7.028331,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:30-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:30-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "An der Eßseite 1",
-      "postcode": "48599",
-      "city": "Gronau",
-      "formatted": "An der Eßseite 1, 48599 Gronau"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11093314461"
-  },
-  {
-    "id": "osm-node-11629990365",
-    "name": "Averstegshof",
-    "name_is_fallback": false,
-    "lat": 51.74885,
-    "lon": 6.444681,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 08:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Su 08:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Doelenweg 3",
-      "postcode": "46459",
-      "city": "Rees",
-      "formatted": "Doelenweg 3, 46459 Rees"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11629990365"
   },
   {
     "id": "osm-node-11629990366",
@@ -14953,186 +14223,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11945753969"
   },
   {
-    "id": "osm-node-13082321301",
-    "name": "Hofladen Stegmann-Wibbelt",
-    "name_is_fallback": false,
-    "lat": 51.987344,
-    "lon": 7.627294,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 09:00-19:00",
-      "self_service": null,
-      "raw": "Mo-Su 09:00-19:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Kanalstraße 258",
-      "postcode": null,
-      "city": null,
-      "formatted": "Kanalstraße 258"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13082321301"
-  },
-  {
-    "id": "osm-node-13615935448",
-    "name": "Frecher Fechner",
-    "name_is_fallback": false,
-    "lat": 52.223648,
-    "lon": 7.747773,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu 15:30-18:00; We 17:00-18:00; Fr 15:00-18:00",
-      "self_service": null,
-      "raw": "Tu 15:30-18:00; We 17:00-18:00; Fr 15:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Am Sportplatz 11",
-      "postcode": "49545",
-      "city": "Tecklenburg",
-      "formatted": "Am Sportplatz 11, 49545 Tecklenburg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13615935448"
-  },
-  {
-    "id": "osm-node-14201149401",
-    "name": "Hofladen Fendesack",
-    "name_is_fallback": false,
-    "lat": 52.23445,
-    "lon": 7.528058,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:00-22:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-22:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Flöddertstraße 58",
-      "postcode": "48432",
-      "city": null,
-      "formatted": "Flöddertstraße 58, 48432"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14201149401"
-  },
-  {
     "id": "osm-node-14397144410",
     "name": "Imkerei Dirks",
     "name_is_fallback": false,
@@ -15265,126 +14355,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14397208534"
-  },
-  {
-    "id": "osm-way-920715517",
-    "name": "Wackumer Landkiste",
-    "name_is_fallback": false,
-    "lat": 52.385654,
-    "lon": 7.944695,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "PH,Mo-Su 00:00-24:00",
-      "self_service": null,
-      "raw": "PH,Mo-Su 00:00-24:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Wackumer Weg 3",
-      "postcode": "49565",
-      "city": "Bramsche",
-      "formatted": "Wackumer Weg 3, 49565 Bramsche"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/920715517"
-  },
-  {
-    "id": "osm-way-1104696632",
-    "name": "Hofladen an der Wabe",
-    "name_is_fallback": false,
-    "lat": 52.321478,
-    "lon": 8.040133,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Th 07:30-16:00, Fr 07:30-12:30",
-      "self_service": null,
-      "raw": "Mo-Th 07:30-16:00, Fr 07:30-12:30"
-    },
-    "payments": [],
-    "address": {
-      "street": "Zum Gruthügel 8",
-      "postcode": "49134",
-      "city": "Wallenhorst",
-      "formatted": "Zum Gruthügel 8, 49134 Wallenhorst"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1104696632"
   },
   {
     "id": "osm-way-1446762333",
@@ -16816,138 +15786,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14135174957"
   },
   {
-    "id": "osm-node-442857453",
-    "name": "Honiglädchen",
-    "name_is_fallback": false,
-    "lat": 52.209357,
-    "lon": 7.321635,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Tu,Th-Fr,Su off; We 16:00-18:00; Sa 10:00-12:30",
-      "self_service": null,
-      "raw": "Mo-Tu,Th-Fr,Su off; We 16:00-18:00; Sa 10:00-12:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/442857453"
-  },
-  {
-    "id": "osm-node-3511040876",
-    "name": "Пасека • Мёд",
-    "name_is_fallback": true,
-    "lat": 51.702601,
-    "lon": 7.325531,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Sa,Su 10:00-17:00",
-      "self_service": null,
-      "raw": "Sa,Su 10:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3511040876"
-  },
-  {
     "id": "osm-node-4921079303",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -17012,66 +15850,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4921079303"
-  },
-  {
-    "id": "osm-node-7218650679",
-    "name": "Stieren",
-    "name_is_fallback": false,
-    "lat": 51.724232,
-    "lon": 7.17394,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Marler Straße 102",
-      "postcode": "45721",
-      "city": "Haltern am See",
-      "formatted": "Marler Straße 102, 45721 Haltern am See"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2364 108586"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7218650679"
   },
   {
     "id": "osm-node-7553296025",
@@ -17337,66 +16115,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11815260072"
-  },
-  {
-    "id": "osm-node-13481602432",
-    "name": "Hofladen Hawighorst",
-    "name_is_fallback": false,
-    "lat": 52.330364,
-    "lon": 7.967555,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Brockhauser Straße 24",
-      "postcode": "49134",
-      "city": "Wallenhorst",
-      "formatted": "Brockhauser Straße 24, 49134 Wallenhorst"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49540732317"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13481602432"
   },
   {
     "id": "osm-node-13777534305",
@@ -19201,7 +17919,7 @@
       "workshops": false
     },
     "notes": null,
-    "organic": true,
+    "organic": false,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -19219,126 +17937,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/470546749"
-  },
-  {
-    "id": "osm-node-2707049682",
-    "name": "Gärtnerei Weßling",
-    "name_is_fallback": false,
-    "lat": 52.241022,
-    "lon": 7.383029,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu,Sa 09:00-12:00; Th 09:00 - 12:00, 15:00 - 18:00; PH off",
-      "self_service": null,
-      "raw": "Tu,Sa 09:00-12:00; Th 09:00 - 12:00, 15:00 - 18:00; PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2707049682"
-  },
-  {
-    "id": "osm-node-2778380246",
-    "name": "Demeterhofladen Langenberg",
-    "name_is_fallback": false,
-    "lat": 52.208325,
-    "lon": 8.151115,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 15:30-18:30,13:30-18:30; Sa 10:00-13:00; PH closed",
-      "self_service": null,
-      "raw": "Fr 15:30-18:30,13:30-18:30; Sa 10:00-13:00; PH closed"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2778380246"
   },
   {
     "id": "osm-node-3900276153",
@@ -19473,66 +18071,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6423174965"
   },
   {
-    "id": "osm-node-6635552420",
-    "name": "Kötters Hofladen",
-    "name_is_fallback": false,
-    "lat": 51.656906,
-    "lon": 7.746833,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We,Sa 09:00-12:00; Fr 09:00-12:00,15:00-18:00",
-      "self_service": null,
-      "raw": "We,Sa 09:00-12:00; Fr 09:00-12:00,15:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6635552420"
-  },
-  {
     "id": "osm-node-8145810701",
     "name": "Ulrich Ingenerf",
     "name_is_fallback": true,
@@ -19599,66 +18137,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8145810701"
   },
   {
-    "id": "osm-node-8593129907",
-    "name": "Hofladen Oskamp",
-    "name_is_fallback": false,
-    "lat": 52.061058,
-    "lon": 7.379338,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We-Fr 09:00-12:30,14:30-18:00; Sa 09:00-13:00; Su,PH off || \"Nach Vereinbarung\"",
-      "self_service": null,
-      "raw": "We-Fr 09:00-12:30,14:30-18:00; Sa 09:00-13:00; Su,PH off || \"Nach Vereinbarung\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8593129907"
-  },
-  {
     "id": "osm-node-8718765632",
     "name": "Hofbox",
     "name_is_fallback": false,
@@ -19717,66 +18195,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8718765632"
-  },
-  {
-    "id": "osm-node-8869935525",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 51.979299,
-    "lon": 7.652507,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 15:00-18:00; PH off",
-      "self_service": null,
-      "raw": "Fr 15:00-18:00; PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8869935525"
   },
   {
     "id": "osm-node-8915855685",
@@ -19920,66 +18338,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9577562468"
   },
   {
-    "id": "osm-node-11295807253",
-    "name": "Feldgenuss Kleine-Dütting",
-    "name_is_fallback": false,
-    "lat": 51.941313,
-    "lon": 8.311922,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th-Sa 10:00-18:00",
-      "self_service": null,
-      "raw": "Th-Sa 10:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11295807253"
-  },
-  {
     "id": "osm-node-12716793423",
     "name": "Biolee",
     "name_is_fallback": false,
@@ -20111,66 +18469,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13191457116"
   },
   {
-    "id": "osm-node-13937804698",
-    "name": "Feldkamp",
-    "name_is_fallback": false,
-    "lat": 52.099653,
-    "lon": 7.147158,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 09:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Su 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13937804698"
-  },
-  {
     "id": "osm-node-14084163792",
     "name": "Dieckmann's Landglück",
     "name_is_fallback": false,
@@ -20229,66 +18527,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14084163792"
-  },
-  {
-    "id": "osm-way-264623514",
-    "name": "Schulze Rötering",
-    "name_is_fallback": false,
-    "lat": 51.797952,
-    "lon": 7.846172,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 08:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Su 08:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/264623514"
   },
   {
     "id": "osm-way-454965099",
@@ -20409,66 +18647,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/799307490"
-  },
-  {
-    "id": "osm-way-946534918",
-    "name": "Laura Regional",
-    "name_is_fallback": false,
-    "lat": 51.72571,
-    "lon": 7.644115,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "07:00-20:00",
-      "self_service": null,
-      "raw": "07:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/946534918"
   },
   {
     "id": "osm-way-981536617",
@@ -20745,366 +18923,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13614571878"
   },
   {
-    "id": "osm-node-599772806",
-    "name": "Hofladen Menzel",
-    "name_is_fallback": false,
-    "lat": 52.124059,
-    "lon": 8.165905,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Osnabrücker Straße 117",
-      "postcode": null,
-      "city": null,
-      "formatted": "Osnabrücker Straße 117"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/599772806"
-  },
-  {
-    "id": "osm-node-1379014036",
-    "name": "Prickings Hof",
-    "name_is_fallback": false,
-    "lat": 51.784694,
-    "lon": 7.227459,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Niehuser Weg 14",
-      "postcode": "45721",
-      "city": "Haltern am See",
-      "formatted": "Niehuser Weg 14, 45721 Haltern am See"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1379014036"
-  },
-  {
-    "id": "osm-node-2092088615",
-    "name": "Hofladen Wilhelm Jeismann",
-    "name_is_fallback": false,
-    "lat": 51.690426,
-    "lon": 6.957043,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Söltener Landweg 105",
-      "postcode": "46284",
-      "city": "Dorsten",
-      "formatted": "Söltener Landweg 105, 46284 Dorsten"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2092088615"
-  },
-  {
-    "id": "osm-node-3721806048",
-    "name": "Hofladen Gut Muesenburg",
-    "name_is_fallback": false,
-    "lat": 52.279975,
-    "lon": 8.022433,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Caprivistraße",
-      "postcode": "49076",
-      "city": "Osnabrück",
-      "formatted": "Caprivistraße, 49076 Osnabrück"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3721806048"
-  },
-  {
-    "id": "osm-node-3775278270",
-    "name": "Linderskamp's Hof",
-    "name_is_fallback": false,
-    "lat": 52.178889,
-    "lon": 7.610643,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Middendorf 24",
-      "postcode": "48369",
-      "city": "Saerbeck",
-      "formatted": "Middendorf 24, 48369 Saerbeck"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3775278270"
-  },
-  {
-    "id": "osm-node-3964816744",
-    "name": "Naturkost Auf dem Dohlhof",
-    "name_is_fallback": false,
-    "lat": 51.658376,
-    "lon": 6.636727,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hauptstege 5a",
-      "postcode": "46485",
-      "city": "Wesel",
-      "formatted": "Hauptstege 5a, 46485 Wesel"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3964816744"
-  },
-  {
     "id": "osm-node-5196467276",
     "name": "Eizelle",
     "name_is_fallback": false,
@@ -21172,246 +18990,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5196467276"
-  },
-  {
-    "id": "osm-node-7043370673",
-    "name": "Bauer Koch",
-    "name_is_fallback": false,
-    "lat": 51.721274,
-    "lon": 7.144558,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Bergbossendorf 43",
-      "postcode": "45721",
-      "city": "Haltern am See",
-      "formatted": "Bergbossendorf 43, 45721 Haltern am See"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7043370673"
-  },
-  {
-    "id": "osm-node-7797700383",
-    "name": "Tigges Scheune",
-    "name_is_fallback": false,
-    "lat": 51.675927,
-    "lon": 8.005588,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dolberger Straße 70",
-      "postcode": "59510",
-      "city": "Lippetal",
-      "formatted": "Dolberger Straße 70, 59510 Lippetal"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7797700383"
-  },
-  {
-    "id": "osm-node-9161054355",
-    "name": "Hofladen Laakenhof",
-    "name_is_fallback": false,
-    "lat": 51.823387,
-    "lon": 7.968172,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Pöling 5",
-      "postcode": "59320",
-      "city": "Ennigerloh",
-      "formatted": "Pöling 5, 59320 Ennigerloh"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9161054355"
-  },
-  {
-    "id": "osm-node-9177729427",
-    "name": "Hofladen Brandkamp",
-    "name_is_fallback": false,
-    "lat": 51.794998,
-    "lon": 8.053564,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Vellerner Straße 193",
-      "postcode": "59269",
-      "city": "Beckum",
-      "formatted": "Vellerner Straße 193, 59269 Beckum"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9177729427"
   },
   {
     "id": "osm-node-9575499728",
@@ -21551,135 +19129,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10080574987"
   },
   {
-    "id": "osm-node-11497878957",
-    "name": "Gellendorfer Büdchen",
-    "name_is_fallback": false,
-    "lat": 52.258885,
-    "lon": 7.471651,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Vogelbeerenstraße 12",
-      "postcode": "48432",
-      "city": "Rheine",
-      "formatted": "Vogelbeerenstraße 12, 48432 Rheine"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11497878957"
-  },
-  {
-    "id": "osm-node-12196964633",
-    "name": "Фермерский автомат • Яйца, Картофель",
-    "name_is_fallback": true,
-    "lat": 51.733498,
-    "lon": 7.402274,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "potatoes"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12196964633"
-  },
-  {
     "id": "osm-node-12397390153",
     "name": "Фермерский автомат • Молоко, Яйца",
     "name_is_fallback": true,
@@ -21746,66 +19195,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12397390153"
-  },
-  {
-    "id": "osm-node-12863127013",
-    "name": "Bauer Kottmann",
-    "name_is_fallback": false,
-    "lat": 52.231398,
-    "lon": 8.023291,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Sankt-Florian-Straße 2",
-      "postcode": null,
-      "city": null,
-      "formatted": "Sankt-Florian-Straße 2"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12863127013"
   },
   {
     "id": "osm-node-14209320216",
@@ -21877,186 +19266,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14209320216"
   },
   {
-    "id": "osm-way-166923716",
-    "name": "Floreana",
-    "name_is_fallback": false,
-    "lat": 51.722847,
-    "lon": 8.310924,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Heideweg 8",
-      "postcode": "59329",
-      "city": "Wadersloh",
-      "formatted": "Heideweg 8, 59329 Wadersloh"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/166923716"
-  },
-  {
-    "id": "osm-way-262233609",
-    "name": "Verkaufsautomat",
-    "name_is_fallback": false,
-    "lat": 52.185826,
-    "lon": 7.514213,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Jan-van-Detten-Straße 46",
-      "postcode": "48282",
-      "city": "Emsdetten",
-      "formatted": "Jan-van-Detten-Straße 46, 48282 Emsdetten"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/262233609"
-  },
-  {
-    "id": "osm-way-308254666",
-    "name": "Hofladen Pavenstädt-Westhoff",
-    "name_is_fallback": false,
-    "lat": 51.904207,
-    "lon": 8.182477,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Letter Straße 28c",
-      "postcode": "33442",
-      "city": "Herzebrock-Clarholz",
-      "formatted": "Letter Straße 28c, 33442 Herzebrock-Clarholz"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/308254666"
-  },
-  {
     "id": "osm-way-710690947",
     "name": "Radler-Pause",
     "name_is_fallback": false,
@@ -22123,66 +19332,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/710690947"
-  },
-  {
-    "id": "osm-way-1306993726",
-    "name": "Hof Rottmann",
-    "name_is_fallback": false,
-    "lat": 51.984823,
-    "lon": 7.605804,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Gasselstiege",
-      "postcode": "48159",
-      "city": "Münster",
-      "formatted": "Gasselstiege, 48159 Münster"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1306993726"
   },
   {
     "id": "osm-node-4071933895",
@@ -25262,72 +22411,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10665310019"
   },
   {
-    "id": "osm-node-10681344523",
-    "name": "Автомат • Hof Vinnemann",
-    "name_is_fallback": true,
-    "lat": 51.735905,
-    "lon": 7.321456,
-    "region_id": "de-nrw-muensterland",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes"
-    ],
-    "products_confirmed": [
-      "potatoes"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10681344523"
-  },
-  {
     "id": "osm-node-10716066238",
     "name": "karroffel eier",
     "name_is_fallback": false,
@@ -25990,6 +23073,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12141715310"
+  },
+  {
+    "id": "osm-node-12196964633",
+    "name": "Автомат с яйцами",
+    "name_is_fallback": true,
+    "lat": 51.733498,
+    "lon": 7.402274,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12196964633"
   },
   {
     "id": "osm-node-12222352254",

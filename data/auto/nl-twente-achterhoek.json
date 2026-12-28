@@ -2338,72 +2338,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1136256592"
   },
   {
-    "id": "osm-node-897242270",
-    "name": "Wijngaard Bi'j de Regge",
-    "name_is_fallback": false,
-    "lat": 52.321839,
-    "lon": 6.567181,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kloosterhoeksweg 15",
-      "postcode": "7642LZ",
-      "city": "Wierden",
-      "formatted": "Kloosterhoeksweg 15, 7642LZ Wierden"
-    },
-    "contacts": {
-      "website": "https://www.facebook.com/events/de-wijnmakers/open-dag-wijngaard-bij-de-regge/447615915720780/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/897242270"
-  },
-  {
     "id": "osm-node-2746172363",
     "name": "Farmshop Endeman",
     "name_is_fallback": false,
@@ -2864,72 +2798,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2812002731"
-  },
-  {
-    "id": "osm-node-2812003041",
-    "name": "Kersentuin De Wendelenhutte",
-    "name_is_fallback": false,
-    "lat": 51.926323,
-    "lon": 6.507483,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Brassendijk 4",
-      "postcode": "7122LW",
-      "city": "Aalten",
-      "formatted": "Brassendijk 4, 7122LW Aalten"
-    },
-    "contacts": {
-      "website": "https://kersentuindewendelenhutte.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2812003041"
   },
   {
     "id": "osm-node-2856244008",
@@ -3958,6 +3826,66 @@
     "osm_url": "https://www.openstreetmap.org/node/2748403922"
   },
   {
+    "id": "osm-node-2812003041",
+    "name": "Kersentuin De Wendelenhutte",
+    "name_is_fallback": false,
+    "lat": 51.926323,
+    "lon": 6.507483,
+    "region_id": "nl-twente-achterhoek",
+    "country": "NL",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Brassendijk 4",
+      "postcode": "7122LW",
+      "city": "Aalten",
+      "formatted": "Brassendijk 4, 7122LW Aalten"
+    },
+    "contacts": {
+      "website": "https://kersentuindewendelenhutte.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2812003041"
+  },
+  {
     "id": "osm-node-2831408682",
     "name": "Streekwinkel Buffalo Farm Twente",
     "name_is_fallback": false,
@@ -4478,7 +4406,7 @@
     },
     "contacts": {
       "website": "https://delangenbrinck-eerlijkheerlijk.nl/",
-      "phone": "+31 6 27011363;+31 6 27163432"
+      "phone": "+31 6 27011363"
     },
     "amenities": {
       "tasting": false,
@@ -4574,66 +4502,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12640160128"
-  },
-  {
-    "id": "osm-node-2829294182",
-    "name": "De Büter",
-    "name_is_fallback": false,
-    "lat": 52.329018,
-    "lon": 6.861781,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th 13:30-18:00; Fr-Sa 10:00-17:00; Su 10:00-15:00",
-      "self_service": null,
-      "raw": "Th 13:30-18:00; Fr-Sa 10:00-17:00; Su 10:00-15:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Lemseloseveldweg 2A",
-      "postcode": "7595NJ",
-      "city": "Weerselo",
-      "formatted": "Lemseloseveldweg 2A, 7595NJ Weerselo"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2829294182"
   },
   {
     "id": "osm-node-10982004857",
@@ -5901,186 +5769,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1161098637"
   },
   {
-    "id": "osm-node-3008909882",
-    "name": "Erve Grutterink",
-    "name_is_fallback": false,
-    "lat": 52.2859,
-    "lon": 6.140101,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Th 08:30-18:00, Fr 08:30-20:00, Sa 08:30-16:00",
-      "self_service": null,
-      "raw": "Mo-Th 08:30-18:00, Fr 08:30-20:00, Sa 08:30-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3008909882"
-  },
-  {
-    "id": "osm-node-10731021537",
-    "name": "Welmers winkeltje",
-    "name_is_fallback": false,
-    "lat": 52.231624,
-    "lon": 6.815859,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 10:00-17:00",
-      "self_service": null,
-      "raw": "Mo-Su 10:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10731021537"
-  },
-  {
-    "id": "osm-node-14075354283",
-    "name": "Landgoedwinkel Kaamps",
-    "name_is_fallback": false,
-    "lat": 52.29717,
-    "lon": 6.838149,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Th,Sa 09:00-18:00; Fr 09:00-21:00; Su 10:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Th,Sa 09:00-18:00; Fr 09:00-21:00; Su 10:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14075354283"
-  },
-  {
     "id": "osm-node-10936285348",
     "name": "Bouwmeester Eieren",
     "name_is_fallback": false,
@@ -6219,366 +5907,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13598193274"
   },
   {
-    "id": "osm-node-2652759734",
-    "name": "De Braakhekke Mosterd",
-    "name_is_fallback": false,
-    "lat": 52.191709,
-    "lon": 6.296859,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Braakhekkeweg 9",
-      "postcode": "7217SK",
-      "city": "Harfsen",
-      "formatted": "Braakhekkeweg 9, 7217SK Harfsen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2652759734"
-  },
-  {
-    "id": "osm-node-2858794680",
-    "name": "Biologische boerdeij De Wolfskuil",
-    "name_is_fallback": false,
-    "lat": 52.024678,
-    "lon": 6.074308,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Landgoed Middachten 7",
-      "postcode": "6994JC",
-      "city": "De Steeg",
-      "formatted": "Landgoed Middachten 7, 6994JC De Steeg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2858794680"
-  },
-  {
-    "id": "osm-node-5003920820",
-    "name": "Boerderijwinkel Abbink",
-    "name_is_fallback": false,
-    "lat": 52.068055,
-    "lon": 6.339707,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Heideweversweg 8",
-      "postcode": "7255LV",
-      "city": "Hengelo (Gld)",
-      "formatted": "Heideweversweg 8, 7255LV Hengelo (Gld)"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5003920820"
-  },
-  {
-    "id": "osm-node-5444580403",
-    "name": "Фермерская лавка (Kapelweg)",
-    "name_is_fallback": true,
-    "lat": 52.114655,
-    "lon": 6.376316,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kapelweg 10A",
-      "postcode": "7251KM",
-      "city": "Vorden",
-      "formatted": "Kapelweg 10A, 7251KM Vorden"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5444580403"
-  },
-  {
-    "id": "osm-node-8285004123",
-    "name": "Landswinkel Smits",
-    "name_is_fallback": false,
-    "lat": 51.885937,
-    "lon": 6.485271,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lage Heurnseweg 35",
-      "postcode": "7095AL",
-      "city": "De Heurne",
-      "formatted": "Lage Heurnseweg 35, 7095AL De Heurne"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8285004123"
-  },
-  {
-    "id": "osm-node-8739406480",
-    "name": "Boer'nwinkel De Hulleboer",
-    "name_is_fallback": false,
-    "lat": 52.393277,
-    "lon": 6.628918,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Westerweilandweg 17",
-      "postcode": "7671GG",
-      "city": "Vriezenveen",
-      "formatted": "Westerweilandweg 17, 7671GG Vriezenveen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8739406480"
-  },
-  {
     "id": "osm-node-10097988354",
     "name": "Rustpunt Schanebroek",
     "name_is_fallback": false,
@@ -6645,126 +5973,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10097988354"
-  },
-  {
-    "id": "osm-node-13378522806",
-    "name": "Olthof",
-    "name_is_fallback": false,
-    "lat": 52.402822,
-    "lon": 6.574013,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Bekkenhaarsweg 8-BEDR",
-      "postcode": "7645AH",
-      "city": "Hoge Hexel",
-      "formatted": "Bekkenhaarsweg 8-BEDR, 7645AH Hoge Hexel"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13378522806"
-  },
-  {
-    "id": "osm-node-14078994257",
-    "name": "Boerderijwinkel Vrielink",
-    "name_is_fallback": false,
-    "lat": 52.323247,
-    "lon": 6.860759,
-    "region_id": "nl-twente-achterhoek",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Oude Deurningerstraat 8",
-      "postcode": "7561PJ",
-      "city": "Deurningen",
-      "formatted": "Oude Deurningerstraat 8, 7561PJ Deurningen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14078994257"
   },
   {
     "id": "osm-node-7844143487",

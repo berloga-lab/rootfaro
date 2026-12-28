@@ -1,78 +1,350 @@
 {
-  "updated_at": "2026-12-27T19:40:16Z",
-  "queue_total": 26,
-  "queue_remaining": 0,
-  "checked_this_run": 26,
-  "ok_this_run": 24,
-  "social_redirect_this_run": 0,
+  "updated_at": "2026-12-28T05:23:38Z",
+  "queue_total": 9000,
+  "queue_remaining": 8000,
+  "checked_this_run": 1000,
+  "ok_this_run": 660,
+  "social_redirect_this_run": 1,
   "directory_this_run": 0,
-  "non_direct_this_run": 2,
-  "parked_this_run": 0,
-  "dead_this_run": 0,
-  "ssl_error_this_run": 0,
+  "non_direct_this_run": 1,
+  "parked_this_run": 1,
+  "dead_this_run": 145,
+  "ssl_error_this_run": 40,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 0,
-  "total_cached_sites": 12957,
-  "enriched_points": 462,
-  "added_product_tags": 36,
-  "excluded_non_direct_total": 4,
+  "error_this_run": 152,
+  "total_cached_sites": 13385,
+  "enriched_points": 6454,
+  "added_product_tags": 26472,
+  "excluded_non_direct_total": 21,
   "directory_sites_total": 0,
-  "dead_sites_total": 5,
-  "ssl_sites_total": 0,
-  "pending_recheck_total": 1017,
+  "dead_sites_total": 312,
+  "ssl_sites_total": 181,
+  "pending_recheck_total": 879,
   "excluded_non_direct_sample": [
     {
-      "id": "osm-way-852326161",
-      "name": "Hott's, Хотяніська броварня",
-      "url": "https://www.pivo.kiev.ua/",
-      "reason": "hotel_spa_hospitality"
+      "id": "osm-way-143413983",
+      "name": "Brauerei Gebr. Maisel",
+      "url": "https://www.maisel.com/",
+      "reason": "wide_retail_distribution"
     },
     {
-      "id": "osm-node-10143784096",
-      "name": "Кіблер",
-      "url": "https://publo.com.ua/",
-      "reason": "hotel_spa_hospitality"
+      "id": "osm-way-416367511",
+      "name": "Brauerei Göller",
+      "url": "https://www.brauerei-goeller.de/",
+      "reason": "b2b_private_label"
     },
     {
-      "id": "osm-node-11056314448",
-      "name": "Пивне Ремесло",
-      "url": "https://pivnoe-remeslo.com.ua",
+      "id": "osm-way-67194043",
+      "name": "Auerbräu",
+      "url": "http://www.auerbraeu.de",
+      "reason": "wide_retail_distribution"
+    },
+    {
+      "id": "osm-node-9995818031",
+      "name": "Rola Weinbrennerei und Likörfabrik",
+      "url": "https://www.rola-spirits.de",
+      "reason": "no_retail_b2b_or_online_only"
+    },
+    {
+      "id": "osm-node-506995708",
+      "name": "Ölmühle Hartmann",
+      "url": "https://oelmuehle-hartmann.de/",
+      "reason": "no_retail_b2b_or_online_only"
+    },
+    {
+      "id": "osm-node-12569300468",
+      "name": "Автомат • Metzgerei Konrad Sedlmeir GmbH",
+      "url": "https://www.metzgerei-sedlmeir.net/",
       "reason": "chain_or_aggregator_delivery"
     },
     {
-      "id": "osm-way-181600832",
-      "name": "Умань Пиво",
-      "url": "https://umanpivo.ua/ua",
-      "reason": "mass_market_alcohol_ecommerce"
+      "id": "osm-way-259702481",
+      "name": "Kaltenthaler",
+      "url": "https://www.destillekaltenthaler.de/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-14443966601",
+      "name": "Imkerei SaNi’s Honeybees",
+      "url": "https://sanis-honeybees.de/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-14480976208",
+      "name": "Organic Distillery",
+      "url": "https://www.organic-distillery.com/",
+      "reason": "no_retail_b2b_or_online_only"
+    },
+    {
+      "id": "osm-way-1315596666",
+      "name": "Bioland Frischgeflügel Roth",
+      "url": "https://bio-frischgefluegel-roth.de",
+      "reason": "no_retail_b2b_or_online_only"
+    },
+    {
+      "id": "osm-way-38755953",
+      "name": "Kelterei Stenger",
+      "url": "https://stengersfruchterlebnis.de/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-way-994029051",
+      "name": "Zum Dorfkrug Landhof",
+      "url": "https://landhof.zum-dorfkrug.de/",
+      "reason": "no_retail_b2b_or_online_only"
+    },
+    {
+      "id": "osm-node-1908097395",
+      "name": "Brennerei Nordhoff - Werksverkauf",
+      "url": "https://www.feinbrennerei-northoff.de/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-13271782801",
+      "name": "Finne Brauerei",
+      "url": "https://finne-brauerei.de/pages/hafenbrauerei",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-4370860402",
+      "name": "Münsteraner Finne GmbH",
+      "url": "https://www.finne-brauerei.de/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-12100930244",
+      "name": "Jobelius Spirituosen",
+      "url": "https://jobelius.de/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-8079126420",
+      "name": "Weingut Andre",
+      "url": "https://www.weingut-andre-kg.de/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-1315433317",
+      "name": "Weingut Hubertus M. Apel",
+      "url": "https://www.apel-weingut.de/",
+      "reason": "no_retail_b2b_or_online_only"
+    },
+    {
+      "id": "osm-node-4086883372",
+      "name": "Weingut Julius Treis",
+      "url": "http://www.treis-wein.de/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-8720727205",
+      "name": "AROMATIQUE",
+      "url": "https://www.aromatique.de",
+      "reason": "b2b_private_label"
     }
   ],
   "directory_sites_sample": [],
   "dead_sites_sample": [
     {
-      "id": "osm-way-866226320",
-      "name": "Vinăria Hîncești",
-      "url": "https://vinariahincesti.md/"
+      "id": "osm-node-6288771468",
+      "name": "Bauernhof Holzer",
+      "url": "https://www.bauernhof-holzer.at"
     },
     {
-      "id": "osm-node-9906912885",
-      "name": "Castlehill",
-      "url": "https://www.castlehill.beer/"
+      "id": "osm-node-12384393019",
+      "name": "Biohof Weber",
+      "url": "https://www.biohof-weber.at"
     },
     {
-      "id": "osm-node-3920649052",
-      "name": "Кельтський Двір",
-      "url": "http://keltic-yard.com"
+      "id": "osm-node-8932917467",
+      "name": "Biokäserei Roland Berger",
+      "url": "https://www.biokaeserei-berger.at/kontakt.asp"
     },
     {
-      "id": "osm-node-6600848409",
-      "name": "Одеська приватна пивоварня",
-      "url": "https://pivoodessa.od.ua/"
+      "id": "osm-node-2477829955",
+      "name": "Eva's Naturkostladen",
+      "url": "https://www.evas-naturkostladen.at/"
     },
     {
-      "id": "osm-node-9211954295",
-      "name": "Черкаська Баварія",
-      "url": "http://bavaria.ck.ua/"
+      "id": "osm-node-4230001621",
+      "name": "Genuss Heuriger",
+      "url": "http://www.genussheuriger.at/"
+    },
+    {
+      "id": "osm-way-239872476",
+      "name": "Horst Preissl und Johannes Neuburger",
+      "url": "http://buckfast-urquell.at/"
+    },
+    {
+      "id": "osm-node-5226812732",
+      "name": "KernObstHof Haberg",
+      "url": "https://www.bio-austria.at/biobauer/biohof-dornabauer/"
+    },
+    {
+      "id": "osm-node-12182674468",
+      "name": "Kürnberger Ziege",
+      "url": "https://www.kuernbergerziege.at/impressum/"
+    },
+    {
+      "id": "osm-node-9792526210",
+      "name": "Natur ab Hof",
+      "url": "https://www.sonnenklee.at/erdbeeren/"
+    },
+    {
+      "id": "osm-node-12386055458",
+      "name": "Waldviertler Obstgenuss",
+      "url": "https://www.hofbrennerei-witzmann.at"
+    },
+    {
+      "id": "osm-node-7577896125",
+      "name": "Weingut \"Der Bader\"",
+      "url": "https://www.der-bader.at/"
+    },
+    {
+      "id": "osm-way-1164859211",
+      "name": "Weingut Gruber",
+      "url": "https://www.gruber-roeschitz.bio/page/"
+    },
+    {
+      "id": "osm-node-3678301025",
+      "name": "Weingut Günther Wendelin",
+      "url": "http://www.guentherwendelin.at"
+    },
+    {
+      "id": "osm-node-12308880001",
+      "name": "Weingut Ottmann",
+      "url": "https://weingut-ottmann.at"
+    },
+    {
+      "id": "osm-node-2562938229",
+      "name": "Winzerhof Otto Kletzer",
+      "url": "https://www.kletzerwein.com"
+    },
+    {
+      "id": "osm-way-152683741",
+      "name": "Ziegenhof Welser Heide",
+      "url": "http://www.ziegenhof-welserheide.at/"
+    },
+    {
+      "id": "osm-way-262435679",
+      "name": "Фермерская лавка (Wachtberg)",
+      "url": "http://www.waldviertlerkraeuter.at"
+    },
+    {
+      "id": "osm-node-7096872852",
+      "name": "Arztenbauerhof",
+      "url": "http://www.arztenbauerhof.at/index.html"
+    },
+    {
+      "id": "osm-way-159423878",
+      "name": "Bauernmarkt",
+      "url": "http://www.bauernmarkt-wolfsberg.at/"
+    },
+    {
+      "id": "osm-node-9525241080",
+      "name": "Biohof Freiler",
+      "url": "https://www.freiler-milch.at/"
     }
   ],
-  "ssl_sites_sample": []
+  "ssl_sites_sample": [
+    {
+      "id": "osm-node-10914653769",
+      "name": "Biobauernhof Leeb",
+      "url": "https://www.bauernhof-leeb.at"
+    },
+    {
+      "id": "osm-node-958135672",
+      "name": "Biogemüße Hummer / Stemberger",
+      "url": "http://bio-leonding.jimdo.com"
+    },
+    {
+      "id": "osm-way-377203582",
+      "name": "Hauer der Biobauer",
+      "url": "https://www.hauerderbiobauer.at/"
+    },
+    {
+      "id": "osm-node-5996500704",
+      "name": "Hopfenspinnerei",
+      "url": "https://www.hopfenspinnerei.at"
+    },
+    {
+      "id": "osm-node-9219814604",
+      "name": "Iser Spargel und Erdbeeren",
+      "url": "https://spargel.at/impressum"
+    },
+    {
+      "id": "osm-node-9001112246",
+      "name": "Jagahof Dangl",
+      "url": "https://www.jagahof.at/"
+    },
+    {
+      "id": "osm-node-10124252761",
+      "name": "Little-Texas Ranch",
+      "url": "https://www.little-texas.at/"
+    },
+    {
+      "id": "osm-node-7515361677",
+      "name": "Rathmacher Hof",
+      "url": "https://www.rathmacher.at/"
+    },
+    {
+      "id": "osm-way-363620360",
+      "name": "Rodauner Biermanufaktur",
+      "url": "http://www.rodauner-biermanufaktur.at"
+    },
+    {
+      "id": "osm-node-12650028782",
+      "name": "Weidehaltung von Angusrindern",
+      "url": "https://sittmannshof.at"
+    },
+    {
+      "id": "osm-way-440596833",
+      "name": "Hirmann",
+      "url": "https://www.alles-essig.at/"
+    },
+    {
+      "id": "osm-way-208562323",
+      "name": "Regele Keuschn`",
+      "url": "https://www.kuerbiskerne.at/"
+    },
+    {
+      "id": "osm-node-5084519079",
+      "name": "Weinhof Gollenz",
+      "url": "https://www.weinhof-gollenz.at/"
+    },
+    {
+      "id": "osm-node-6509413254",
+      "name": "Фермерская лавка (Masternitzen)",
+      "url": "https://lucky-bur.jimdo.com/"
+    },
+    {
+      "id": "osm-node-3265517336",
+      "name": "Langveldhoeve",
+      "url": "https://www.langveldhoeve.be/"
+    },
+    {
+      "id": "osm-way-439190448",
+      "name": "Pom d'Happy",
+      "url": "http://www.pomdhappy.biz"
+    },
+    {
+      "id": "osm-node-8662282437",
+      "name": "Ferme Bienfait",
+      "url": "https://maquinzainelocale.be/points-de-vente/la-ferme-bienfait/"
+    },
+    {
+      "id": "osm-node-10882818975",
+      "name": "BenknerBüchel Honig",
+      "url": "https://www.benknerbuechel.ch/web/index.php?idcat=6"
+    },
+    {
+      "id": "osm-node-12211431678",
+      "name": "Bio Hof Wandeler",
+      "url": "https://www.biohofwandeler.ch"
+    },
+    {
+      "id": "osm-node-9592180045",
+      "name": "Chrimberg-Hof",
+      "url": "https://www.chrimberg-hof.ch/"
+    }
+  ]
 }

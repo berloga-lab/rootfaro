@@ -1690,80 +1690,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4072593649"
   },
   {
-    "id": "osm-node-12102696851",
-    "name": "Melkautomaat",
-    "name_is_fallback": false,
-    "lat": 52.863371,
-    "lon": 6.641857,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "bakery"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "flour"
-    ],
-    "products_confirmed": [
-      "milk",
-      "eggs",
-      "flour"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://boerenbeef.nl/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12102696851"
-  },
-  {
     "id": "osm-node-2830294327",
     "name": "Hoeve Zuidwending",
     "name_is_fallback": false,
@@ -2010,6 +1936,77 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11610750775"
+  },
+  {
+    "id": "osm-node-12102696851",
+    "name": "Melkautomaat",
+    "name_is_fallback": false,
+    "lat": 52.863371,
+    "lon": 6.641857,
+    "region_id": "nl-nord",
+    "country": "NL",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://boerenbeef.nl/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12102696851"
   },
   {
     "id": "osm-node-566597317",
@@ -3772,66 +3769,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11065644491"
   },
   {
-    "id": "osm-node-2770558277",
-    "name": "De Marwijkshof",
-    "name_is_fallback": false,
-    "lat": 52.961711,
-    "lon": 6.660725,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Sa 09:00-17:00",
-      "self_service": null,
-      "raw": "Tu-Sa 09:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Marwijksoord 21a",
-      "postcode": "9448XA",
-      "city": "Marwijksoord",
-      "formatted": "Marwijksoord 21a, 9448XA Marwijksoord"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2770558277"
-  },
-  {
     "id": "osm-node-2812727084",
     "name": "Wijngaard Groot Maarslag",
     "name_is_fallback": false,
@@ -3896,126 +3833,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2812727084"
-  },
-  {
-    "id": "osm-node-2835318700",
-    "name": "Zandhoek Noord-Sleen",
-    "name_is_fallback": false,
-    "lat": 52.791599,
-    "lon": 6.78702,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We-Sa 11:00-16:00",
-      "self_service": null,
-      "raw": "We-Sa 11:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Wolfgarensweg 3",
-      "postcode": "7846TH",
-      "city": "Noord-Sleen",
-      "formatted": "Wolfgarensweg 3, 7846TH Noord-Sleen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2835318700"
-  },
-  {
-    "id": "osm-node-13907079804",
-    "name": "Bij de Boerin",
-    "name_is_fallback": false,
-    "lat": 53.01692,
-    "lon": 6.983685,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 08:00-22:00",
-      "self_service": null,
-      "raw": "Mo-Su 08:00-22:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Zijdstukkerweg 8",
-      "postcode": "9501LB",
-      "city": "Stadskanaal",
-      "formatted": "Zijdstukkerweg 8, 9501LB Stadskanaal"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13907079804"
   },
   {
     "id": "osm-node-8814408224",
@@ -4477,66 +4294,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10783865020"
-  },
-  {
-    "id": "osm-node-13076635470",
-    "name": "Boerderijwinkel Fluitenberg",
-    "name_is_fallback": false,
-    "lat": 52.736461,
-    "lon": 6.428928,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Domeinweg 3",
-      "postcode": "7931TJ",
-      "city": "Fluitenberg",
-      "formatted": "Domeinweg 3, 7931TJ Fluitenberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+31 6 276 10 959"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13076635470"
   },
   {
     "id": "osm-node-13105610941",
@@ -5049,246 +4806,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2758120126"
-  },
-  {
-    "id": "osm-node-1351363979",
-    "name": "Schapenboerderij Halfweg",
-    "name_is_fallback": false,
-    "lat": 53.372631,
-    "lon": 5.246323,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kooipad 7",
-      "postcode": "8881HD",
-      "city": "West-Terschelling",
-      "formatted": "Kooipad 7, 8881HD West-Terschelling"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1351363979"
-  },
-  {
-    "id": "osm-node-2753636931",
-    "name": "Boneschansker",
-    "name_is_fallback": false,
-    "lat": 53.276347,
-    "lon": 6.696829,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Koopmansplein 19",
-      "postcode": "9791MD",
-      "city": "Ten Boer",
-      "formatted": "Koopmansplein 19, 9791MD Ten Boer"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2753636931"
-  },
-  {
-    "id": "osm-node-2851591527",
-    "name": "De Morene",
-    "name_is_fallback": false,
-    "lat": 52.954232,
-    "lon": 6.811386,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lemenweg 4A",
-      "postcode": "9533TB",
-      "city": "Drouwen",
-      "formatted": "Lemenweg 4A, 9533TB Drouwen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2851591527"
-  },
-  {
-    "id": "osm-node-2862008473",
-    "name": "Kloostertuin",
-    "name_is_fallback": false,
-    "lat": 52.880948,
-    "lon": 6.168306,
-    "region_id": "nl-nord",
-    "country": "NL",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Vallaatweg 8A",
-      "postcode": "8391MB",
-      "city": "Noordwolde",
-      "formatted": "Vallaatweg 8A, 8391MB Noordwolde"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2862008473"
   },
   {
     "id": "osm-node-3270399468",

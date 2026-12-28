@@ -2371,82 +2371,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1108473211"
   },
   {
-    "id": "osm-node-1343614430",
-    "name": "Thieles Hofladen",
-    "name_is_fallback": false,
-    "lat": 51.415333,
-    "lon": 7.338527,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "meat_general",
-      "potatoes",
-      "apples"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "meat_general",
-      "potatoes",
-      "apples"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Th 07:30-14:00,15:00-18:00; Fr 07:30-18:00; Sa 07:30-13:00; Su,PH off",
-      "self_service": null,
-      "raw": "Tu-Th 07:30-14:00,15:00-18:00; Fr 07:30-18:00; Sa 07:30-13:00; Su,PH off"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://thieles-hofladen.de/",
-      "phone": "+49 2302 33737"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1343614430"
-  },
-  {
     "id": "osm-node-8842886995",
     "name": "SimplySnacks",
     "name_is_fallback": false,
@@ -3070,86 +2994,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8792511653"
-  },
-  {
-    "id": "osm-node-9159297764",
-    "name": "Hofladen-Automaten Königshof Nettetal",
-    "name_is_fallback": false,
-    "lat": 51.32831,
-    "lon": 6.291657,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "cheese",
-      "meat_general",
-      "potatoes",
-      "vegetables",
-      "fruit"
-    ],
-    "products_confirmed": [
-      "milk",
-      "eggs",
-      "cheese",
-      "meat_general",
-      "potatoes",
-      "vegetables",
-      "fruit"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": "Oirlich 4",
-      "postcode": "41334",
-      "city": "Nettetal",
-      "formatted": "Oirlich 4, 41334 Nettetal"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "milk, eggs, meat",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9159297764"
   },
   {
     "id": "osm-node-9233202386",
@@ -4122,6 +3966,155 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/503430843"
+  },
+  {
+    "id": "osm-node-1343614430",
+    "name": "Thieles Hofladen",
+    "name_is_fallback": false,
+    "lat": 51.415333,
+    "lon": 7.338527,
+    "region_id": "de-nrw-ruhr-rhein",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce"
+    ],
+    "products_l2": [
+      "eggs",
+      "meat_general",
+      "apples"
+    ],
+    "products_confirmed": [
+      "eggs",
+      "meat_general",
+      "apples"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Tu-Th 07:30-14:00,15:00-18:00; Fr 07:30-18:00; Sa 07:30-13:00; Su,PH off",
+      "self_service": null,
+      "raw": "Tu-Th 07:30-14:00,15:00-18:00; Fr 07:30-18:00; Sa 07:30-13:00; Su,PH off"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://thieles-hofladen.de/",
+      "phone": "+49 2302 33737"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1343614430"
+  },
+  {
+    "id": "osm-node-4523776499",
+    "name": "Hofladen Wingertsches Erb",
+    "name_is_fallback": false,
+    "lat": 51.342746,
+    "lon": 6.494645,
+    "region_id": "de-nrw-ruhr-rhein",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "honey_pantry",
+      "drinks"
+    ],
+    "products_l2": [
+      "jam",
+      "preserves",
+      "wine",
+      "beer",
+      "spirits"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "jam",
+      "preserves",
+      "wine",
+      "beer",
+      "spirits"
+    ],
+    "hours": {
+      "shop": "We-Fr 14:00-18:00; Sa 10:00-13:00",
+      "self_service": null,
+      "raw": "We-Fr 14:00-18:00; Sa 10:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Unterweiden 161",
+      "postcode": "47918",
+      "city": "Tönisvorst",
+      "formatted": "Unterweiden 161, 47918 Tönisvorst"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2151 790904"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Senf, Brotaufstrich, Gelee, Sirup, Essig, Öl, Pestos, Früchte in Rotwein oder Likör",
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4523776499"
   },
   {
     "id": "osm-node-6579934200",
@@ -6345,7 +6338,7 @@
     },
     "contacts": {
       "website": "https://www.coltro-brauerei.de/",
-      "phone": "+49 157 39261074; +49 172 1695349"
+      "phone": "+49 157 39261074"
     },
     "amenities": {
       "tasting": false,
@@ -6411,7 +6404,7 @@
     },
     "contacts": {
       "website": "https://www.spargelhof-janssen.de",
-      "phone": "+49 2831 3371;+49 2831 991811"
+      "phone": "+49 2831 3371"
     },
     "amenities": {
       "tasting": false,
@@ -6438,6 +6431,87 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8356161304"
+  },
+  {
+    "id": "osm-node-9159297764",
+    "name": "Hofladen-Automaten Königshof Nettetal",
+    "name_is_fallback": false,
+    "lat": 51.32831,
+    "lon": 6.291657,
+    "region_id": "de-nrw-ruhr-rhein",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "produce",
+      "meat"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "cheese",
+      "potatoes",
+      "vegetables",
+      "fruit",
+      "meat_general"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "cheese",
+      "potatoes",
+      "vegetables",
+      "fruit"
+    ],
+    "products_inferred": [
+      "meat_general"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": "Oirlich 4",
+      "postcode": "41334",
+      "city": "Nettetal",
+      "formatted": "Oirlich 4, 41334 Nettetal"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "milk, eggs, meat",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9159297764"
   },
   {
     "id": "osm-node-9271461779",
@@ -8547,79 +8621,6 @@
     "osm_url": "https://www.openstreetmap.org/node/831804476"
   },
   {
-    "id": "osm-node-4523776499",
-    "name": "Hofladen Wingertsches Erb",
-    "name_is_fallback": false,
-    "lat": 51.342746,
-    "lon": 6.494645,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "jam",
-      "preserves",
-      "wine",
-      "spirits"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "jam",
-      "preserves",
-      "wine",
-      "spirits"
-    ],
-    "hours": {
-      "shop": "We-Fr 14:00-18:00; Sa 10:00-13:00",
-      "self_service": null,
-      "raw": "We-Fr 14:00-18:00; Sa 10:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Unterweiden 161",
-      "postcode": "47918",
-      "city": "Tönisvorst",
-      "formatted": "Unterweiden 161, 47918 Tönisvorst"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2151 790904"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Senf, Brotaufstrich, Gelee, Sirup, Essig, Öl, Pestos, Früchte in Rotwein oder Likör",
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4523776499"
-  },
-  {
     "id": "osm-node-6738649461",
     "name": "Automatenkiosk",
     "name_is_fallback": false,
@@ -9288,81 +9289,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/834956878"
-  },
-  {
-    "id": "osm-node-10811087506",
-    "name": "Автомат • Brungs Bauernladen GbR",
-    "name_is_fallback": true,
-    "lat": 51.211068,
-    "lon": 6.410183,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "meat_general",
-      "potatoes",
-      "jam"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "meat_general",
-      "potatoes",
-      "jam"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://brungs-bauernladen.de/brungs-o-mat",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10811087506"
   },
   {
     "id": "osm-node-538836968",
@@ -10064,7 +9990,7 @@
     },
     "contacts": {
       "website": "http://www.hofladen-weitz.de/",
-      "phone": "+49 211 307194;+49 211 3033235"
+      "phone": "+49 211 307194"
     },
     "amenities": {
       "tasting": false,
@@ -15223,74 +15149,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9046076259"
   },
   {
-    "id": "osm-node-9164313770",
-    "name": "Hof Dörkes",
-    "name_is_fallback": false,
-    "lat": 51.388074,
-    "lon": 6.418678,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.hof-doerkes.de/",
-      "phone": "+49 2152 7181"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "potatos, flowers",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9164313770"
-  },
-  {
     "id": "osm-node-9530305012",
     "name": "Автомат • Metzgerei Rütten",
     "name_is_fallback": true,
@@ -16432,6 +16290,78 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9265169442"
+  },
+  {
+    "id": "osm-node-10811087506",
+    "name": "Автомат • Brungs Bauernladen GbR",
+    "name_is_fallback": true,
+    "lat": 51.211068,
+    "lon": 6.410183,
+    "region_id": "de-nrw-ruhr-rhein",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "eggs",
+      "potatoes",
+      "jam"
+    ],
+    "products_confirmed": [
+      "eggs",
+      "potatoes",
+      "jam"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://brungs-bauernladen.de/brungs-o-mat",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10811087506"
   },
   {
     "id": "osm-node-11375362581",
@@ -18375,6 +18305,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5652246476"
+  },
+  {
+    "id": "osm-node-9164313770",
+    "name": "Hof Dörkes",
+    "name_is_fallback": false,
+    "lat": 51.388074,
+    "lon": 6.418678,
+    "region_id": "de-nrw-ruhr-rhein",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.hof-doerkes.de/",
+      "phone": "+49 2152 7181"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "potatos, flowers",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9164313770"
   },
   {
     "id": "osm-node-9724722225",
@@ -28791,75 +28783,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8792511654"
   },
   {
-    "id": "osm-node-9159201195",
-    "name": "Jacobs Hof",
-    "name_is_fallback": false,
-    "lat": 51.242485,
-    "lon": 6.267747,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce"
-    ],
-    "products_l2": [
-      "meat_general",
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "meat_general",
-      "potatoes"
-    ],
-    "hours": {
-      "shop": "Fr 08:30-12:30,14:00-18:30; Sa 08:00-12:30",
-      "self_service": null,
-      "raw": "Fr 08:30-12:30,14:00-18:30; Sa 08:00-12:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2163 2409"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "meat, potatos",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9159201195"
-  },
-  {
     "id": "osm-node-9668544190",
     "name": "Schmitz-Mühle",
     "name_is_fallback": false,
@@ -30626,66 +30549,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7550614209"
   },
   {
-    "id": "osm-node-9667975422",
-    "name": "Gardumshof",
-    "name_is_fallback": false,
-    "lat": 51.315624,
-    "lon": 6.888817,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Th 15:00-18:30; Fr 10:00-13:00,15:00-19:00; Sa 10:00-19:00; PH,Su,Mo off",
-      "self_service": null,
-      "raw": "Tu-Th 15:00-18:30; Fr 10:00-13:00,15:00-19:00; Sa 10:00-19:00; PH,Su,Mo off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://instagram.com/gardumshof/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9667975422"
-  },
-  {
     "id": "osm-node-10284993983",
     "name": "Hofladen Flassrath",
     "name_is_fallback": false,
@@ -30744,69 +30607,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10284993983"
-  },
-  {
-    "id": "osm-node-11050474772",
-    "name": "Appelbaum Erzeugnisse",
-    "name_is_fallback": false,
-    "lat": 51.461297,
-    "lon": 7.121093,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 06:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 06:00-21:00"
-    },
-    "payments": [
-      "cash",
-      "mobile"
-    ],
-    "address": {
-      "street": "In den Höfen 4",
-      "postcode": "44867",
-      "city": "Bochum",
-      "formatted": "In den Höfen 4, 44867 Bochum"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11050474772"
   },
   {
     "id": "osm-node-12178210954",
@@ -32900,68 +32700,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7834274947"
   },
   {
-    "id": "osm-node-8806903901",
-    "name": "Hofladen Fillerfeldshof",
-    "name_is_fallback": false,
-    "lat": 51.372443,
-    "lon": 6.853291,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We-Su 09:00-18:00",
-      "self_service": null,
-      "raw": "We-Su 09:00-18:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Wedauer Straße 56",
-      "postcode": "45481",
-      "city": "Mülheim an der Ruhr",
-      "formatted": "Wedauer Straße 56, 45481 Mülheim an der Ruhr"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8806903901"
-  },
-  {
     "id": "osm-node-8863022251",
     "name": "Автомат • Edelrot GmbH",
     "name_is_fallback": true,
@@ -33094,6 +32832,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9157615439"
+  },
+  {
+    "id": "osm-node-9159201195",
+    "name": "Jacobs Hof",
+    "name_is_fallback": false,
+    "lat": 51.242485,
+    "lon": 6.267747,
+    "region_id": "de-nrw-ruhr-rhein",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "meat_general"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "meat_general"
+    ],
+    "hours": {
+      "shop": "Fr 08:30-12:30,14:00-18:30; Sa 08:00-12:30",
+      "self_service": null,
+      "raw": "Fr 08:30-12:30,14:00-18:30; Sa 08:00-12:30"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2163 2409"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "meat, potatos",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9159201195"
   },
   {
     "id": "osm-node-9674402431",
@@ -33353,70 +33157,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11138806768"
   },
   {
-    "id": "osm-node-12173599770",
-    "name": "Snacky",
-    "name_is_fallback": false,
-    "lat": 51.221171,
-    "lon": 7.011142,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card",
-      "mobile"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://linktr.ee/snackomat_gruiten",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12173599770"
-  },
-  {
     "id": "osm-node-12213748028",
     "name": "Hof Felbeck",
     "name_is_fallback": false,
@@ -33536,10 +33276,10 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 50,
+      "score": 25,
       "has_address": false,
       "has_hours": false,
-      "has_contact": true,
+      "has_contact": false,
       "has_confirmed_products": true
     },
     "source": "osm",
@@ -33795,68 +33535,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/300527109"
-  },
-  {
-    "id": "osm-way-1381694564",
-    "name": "Eierhäuschen Möller",
-    "name_is_fallback": false,
-    "lat": 51.186259,
-    "lon": 6.913342,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 09:00-19:00; Su,PH 10:00-19:00",
-      "self_service": null,
-      "raw": "Mo-Sa 09:00-19:00; Su,PH 10:00-19:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Elb 61",
-      "postcode": "40721",
-      "city": "Hilden",
-      "formatted": "Elb 61, 40721 Hilden"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1381694564"
   },
   {
     "id": "osm-node-5318100322",
@@ -34783,126 +34461,6 @@
     "osm_url": "https://www.openstreetmap.org/node/1648579093"
   },
   {
-    "id": "osm-node-2425638908",
-    "name": "Hofladen am Brunnenhof",
-    "name_is_fallback": false,
-    "lat": 51.627994,
-    "lon": 7.12435,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Fr 07:00-18:00; Sa 06:00-18:00; Su 09:00-18:00",
-      "self_service": null,
-      "raw": "Tu-Fr 07:00-18:00; Sa 06:00-18:00; Su 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Riedstraße 169",
-      "postcode": "45701",
-      "city": "Herten",
-      "formatted": "Riedstraße 169, 45701 Herten"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2425638908"
-  },
-  {
-    "id": "osm-node-3123053533",
-    "name": "Busch's Kleinenbroicher Hofmarkt",
-    "name_is_fallback": false,
-    "lat": 51.197687,
-    "lon": 6.562814,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We 14:00-18:00",
-      "self_service": null,
-      "raw": "We 14:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Antoniusstraße 55",
-      "postcode": "41352",
-      "city": "Korschenbroich",
-      "formatted": "Antoniusstraße 55, 41352 Korschenbroich"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3123053533"
-  },
-  {
     "id": "osm-node-3389055205",
     "name": "Eier Automat",
     "name_is_fallback": false,
@@ -35044,66 +34602,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3492842365"
   },
   {
-    "id": "osm-node-4339535091",
-    "name": "Hofladen Bauer Büttgen",
-    "name_is_fallback": false,
-    "lat": 51.164925,
-    "lon": 6.791499,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu,We 09:00-12:30; Th,Fr 09:00-12:30,15:00-18:00; Sa 08:00-13:00",
-      "self_service": null,
-      "raw": "Tu,We 09:00-12:30; Th,Fr 09:00-12:30,15:00-18:00; Sa 08:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Rheinfährstraße 179",
-      "postcode": "41468",
-      "city": "Neuss",
-      "formatted": "Rheinfährstraße 179, 41468 Neuss"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4339535091"
-  },
-  {
     "id": "osm-node-5354947078",
     "name": "Imkerei Livre",
     "name_is_fallback": false,
@@ -35170,66 +34668,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5354947078"
   },
   {
-    "id": "osm-node-5751406121",
-    "name": "Heinenhof Bauernladen",
-    "name_is_fallback": false,
-    "lat": 51.009085,
-    "lon": 6.829423,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:30-18:30; Sa 08:30-14:00",
-      "self_service": null,
-      "raw": "Mo-Fr 08:30-18:30; Sa 08:30-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Heinenhof",
-      "postcode": "50259",
-      "city": "Pulheim",
-      "formatted": "Heinenhof, 50259 Pulheim"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5751406121"
-  },
-  {
     "id": "osm-node-5978310548",
     "name": "Overather Honig",
     "name_is_fallback": false,
@@ -35294,246 +34732,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5978310548"
-  },
-  {
-    "id": "osm-node-6050589133",
-    "name": "Schröers Hofladen",
-    "name_is_fallback": false,
-    "lat": 51.296987,
-    "lon": 7.223588,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Fr 17:00-19:00, Sa 10:00-13:00",
-      "self_service": null,
-      "raw": "Tu-Fr 17:00-19:00, Sa 10:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Ochsenkamp 1",
-      "postcode": "42279",
-      "city": "Wuppertal",
-      "formatted": "Ochsenkamp 1, 42279 Wuppertal"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6050589133"
-  },
-  {
-    "id": "osm-node-7141833095",
-    "name": "Poller Hofladen",
-    "name_is_fallback": false,
-    "lat": 50.914144,
-    "lon": 6.993464,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 17:00-18:30, Sa 08:30-12:30; PH off",
-      "self_service": null,
-      "raw": "Fr 17:00-18:30, Sa 08:30-12:30; PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Auf dem Sandberg 66",
-      "postcode": "51105",
-      "city": "Köln",
-      "formatted": "Auf dem Sandberg 66, 51105 Köln"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7141833095"
-  },
-  {
-    "id": "osm-node-7218650682",
-    "name": "Hof Niermann",
-    "name_is_fallback": false,
-    "lat": 51.525604,
-    "lon": 7.334596,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-19:00; Sa 08:00-17:00; Su,PH 09:00-17:00",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-19:00; Sa 08:00-17:00; Su,PH 09:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "In den Kämpen 17",
-      "postcode": "44577",
-      "city": "Castrop-Rauxel",
-      "formatted": "In den Kämpen 17, 44577 Castrop-Rauxel"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7218650682"
-  },
-  {
-    "id": "osm-node-8383236995",
-    "name": "Hofladen Fam. Rüttgers",
-    "name_is_fallback": false,
-    "lat": 50.961838,
-    "lon": 6.604106,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu 09:00-12:00; Fr 15:00-18:00; Sa 09:00-12:00; PH off",
-      "self_service": null,
-      "raw": "Tu 09:00-12:00; Fr 15:00-18:00; Sa 09:00-12:00; PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Hähnsaler Hof",
-      "postcode": "50126",
-      "city": "Bergheim",
-      "formatted": "Hähnsaler Hof, 50126 Bergheim"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8383236995"
   },
   {
     "id": "osm-node-8475953391",
@@ -35722,66 +34920,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8954808802"
-  },
-  {
-    "id": "osm-node-8957467607",
-    "name": "Rathshof Henn",
-    "name_is_fallback": false,
-    "lat": 50.9177,
-    "lon": 7.396422,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Th off; Fr 09:30-17:00; Sa 09:30-13:00; Su off",
-      "self_service": null,
-      "raw": "Mo-Th off; Fr 09:30-17:00; Sa 09:30-13:00; Su off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Tillinghausen 6-8",
-      "postcode": "53804",
-      "city": "Much",
-      "formatted": "Tillinghausen 6-8, 53804 Much"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8957467607"
   },
   {
     "id": "osm-node-9022435212",
@@ -36530,66 +35668,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11618322988"
   },
   {
-    "id": "osm-node-11618322990",
-    "name": "Kleineschay",
-    "name_is_fallback": false,
-    "lat": 51.53024,
-    "lon": 6.468656,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-We \"nach Vereinbarung\", Tu-Sa 09:00-19:00, Su 09:00-14:00",
-      "self_service": null,
-      "raw": "Mo-We \"nach Vereinbarung\", Tu-Sa 09:00-19:00, Su 09:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Braustraße 24",
-      "postcode": "47661",
-      "city": "Issum",
-      "formatted": "Braustraße 24, 47661 Issum"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11618322990"
-  },
-  {
     "id": "osm-node-11618322992",
     "name": "Kartoffelhof Franken",
     "name_is_fallback": false,
@@ -36920,126 +35998,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11640715579"
   },
   {
-    "id": "osm-node-11809311821",
-    "name": "Hofladen van der Wingen",
-    "name_is_fallback": false,
-    "lat": 51.205393,
-    "lon": 6.751969,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:30-12:30+,14:00-18:30; Sa 08:30-14:00",
-      "self_service": null,
-      "raw": "Mo-Fr 08:30-12:30+,14:00-18:30; Sa 08:30-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Grüneweg 8",
-      "postcode": "40221",
-      "city": "Düsseldorf",
-      "formatted": "Grüneweg 8, 40221 Düsseldorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11809311821"
-  },
-  {
-    "id": "osm-node-12759816252",
-    "name": "Hofladen Sticht",
-    "name_is_fallback": false,
-    "lat": 51.379552,
-    "lon": 7.19355,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Sa 10:00-18:00; Mo,Su,PH off",
-      "self_service": null,
-      "raw": "Tu-Sa 10:00-18:00; Mo,Su,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Bredenscheider Straße 120",
-      "postcode": "45527",
-      "city": "Hattingen",
-      "formatted": "Bredenscheider Straße 120, 45527 Hattingen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12759816252"
-  },
-  {
     "id": "osm-node-13086452115",
     "name": "Imker Markus Albrecht",
     "name_is_fallback": true,
@@ -37239,66 +36197,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13651975259"
   },
   {
-    "id": "osm-node-13859808774",
-    "name": "30",
-    "name_is_fallback": false,
-    "lat": 51.419161,
-    "lon": 6.648453,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo,Tu,Th,Fr 08:00-13:00, Mo,Tu,Th,Fr 15:00-18:00, Sa 08:00-13:00",
-      "self_service": null,
-      "raw": "Mo,Tu,Th,Fr 08:00-13:00, Mo,Tu,Th,Fr 15:00-18:00, Sa 08:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Schwarzer Weg 30",
-      "postcode": "47447",
-      "city": "Moers",
-      "formatted": "Schwarzer Weg 30, 47447 Moers"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13859808774"
-  },
-  {
     "id": "osm-node-14133609334",
     "name": "Фермерская лавка • Яйца, Мёд",
     "name_is_fallback": true,
@@ -37370,126 +36268,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14133609334"
   },
   {
-    "id": "osm-way-46874320",
-    "name": "Obsthof Mertens",
-    "name_is_fallback": false,
-    "lat": 51.253267,
-    "lon": 6.716941,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:30-18:30; Sa 08:30-16:00; Apr-Oct: Su 09:30-16:00",
-      "self_service": null,
-      "raw": "Mo-Fr 08:30-18:30; Sa 08:30-16:00; Apr-Oct: Su 09:30-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Niederlöricker Straße 61",
-      "postcode": "40667",
-      "city": "Meerbusch",
-      "formatted": "Niederlöricker Straße 61, 40667 Meerbusch"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/46874320"
-  },
-  {
-    "id": "osm-way-87934845",
-    "name": "Coenens Bauernladen",
-    "name_is_fallback": false,
-    "lat": 51.194553,
-    "lon": 6.609128,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-12:30,14:30-18:30; Sa 08:30-13:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-12:30,14:30-18:30; Sa 08:30-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Glehner Straße 7",
-      "postcode": "41564",
-      "city": "Kaarst",
-      "formatted": "Glehner Straße 7, 41564 Kaarst"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/87934845"
-  },
-  {
     "id": "osm-way-139516636",
     "name": "Spargelhof Bonnen",
     "name_is_fallback": false,
@@ -37554,126 +36332,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/139516636"
-  },
-  {
-    "id": "osm-way-286944373",
-    "name": "Bioladen Haus Neuenhoven eG",
-    "name_is_fallback": false,
-    "lat": 51.134406,
-    "lon": 6.525061,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu,Fr 09:00-18:00; We,Sa 09:00-13:00",
-      "self_service": null,
-      "raw": "Tu,Fr 09:00-18:00; We,Sa 09:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Haus Neuenhoven 1",
-      "postcode": "41363",
-      "city": "Jüchen",
-      "formatted": "Haus Neuenhoven 1, 41363 Jüchen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/286944373"
-  },
-  {
-    "id": "osm-way-301047829",
-    "name": "Hofladen Engelkamp",
-    "name_is_fallback": false,
-    "lat": 51.648335,
-    "lon": 7.311972,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-18:30; Sa 09:00-14:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-18:30; Sa 09:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Friedrich-Ebert-Straße 251",
-      "postcode": "45711",
-      "city": "Datteln",
-      "formatted": "Friedrich-Ebert-Straße 251, 45711 Datteln"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/301047829"
   },
   {
     "id": "osm-way-398529164",
@@ -39591,6 +38249,142 @@
     "osm_url": "https://www.openstreetmap.org/node/14277436581"
   },
   {
+    "id": "osm-node-14525784602",
+    "name": "Автомат с яйцами 24/7",
+    "name_is_fallback": true,
+    "lat": 51.278634,
+    "lon": 7.018707,
+    "region_id": "de-nrw-ruhr-rhein",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14525784602"
+  },
+  {
+    "id": "osm-node-14525877461",
+    "name": "Автомат • STWDO",
+    "name_is_fallback": true,
+    "lat": 51.492807,
+    "lon": 7.415277,
+    "region_id": "de-nrw-ruhr-rhein",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "meat_general"
+    ],
+    "products_confirmed": [
+      "meat_general"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14525877461"
+  },
+  {
     "id": "osm-way-435721002",
     "name": "Honigbären",
     "name_is_fallback": false,
@@ -39724,69 +38518,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7626914681"
-  },
-  {
-    "id": "osm-node-9824114811",
-    "name": "Автомат • Metzgerei und Partyservice Familie Schier GbR",
-    "name_is_fallback": true,
-    "lat": 51.270946,
-    "lon": 7.455137,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7; Dec-Feb off",
-      "raw": "24/7; Dec-Feb off"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9824114811"
   },
   {
     "id": "osm-node-10792916005",
@@ -40323,69 +39054,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14141420504"
   },
   {
-    "id": "osm-node-14216100545",
-    "name": "Kolpings Jode Lade",
-    "name_is_fallback": false,
-    "lat": 50.861637,
-    "lon": 6.695107,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "05:00-24:00; 00:00-01:00",
-      "self_service": null,
-      "raw": "05:00-24:00; 00:00-01:00"
-    },
-    "payments": [
-      "card",
-      "mobile"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14216100545"
-  },
-  {
     "id": "osm-way-992721392",
     "name": "Nirmer Lädchen",
     "name_is_fallback": false,
@@ -40447,66 +39115,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/992721392"
-  },
-  {
-    "id": "osm-node-418415661",
-    "name": "Biohof Stöcker",
-    "name_is_fallback": false,
-    "lat": 50.897511,
-    "lon": 7.213389,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Fußheide",
-      "postcode": "51503",
-      "city": null,
-      "formatted": "Fußheide, 51503"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2205 3445"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Der Hofladen ist geschlossen",
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/418415661"
   },
   {
     "id": "osm-node-1350284435",
@@ -40641,66 +39249,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2300256858"
   },
   {
-    "id": "osm-node-4486867726",
-    "name": "Gotthardt",
-    "name_is_fallback": false,
-    "lat": 51.217588,
-    "lon": 6.253282,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Rieth 10",
-      "postcode": "41366",
-      "city": "Schwalmtal",
-      "formatted": "Rieth 10, 41366 Schwalmtal"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2163 49726"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4486867726"
-  },
-  {
     "id": "osm-node-4565497974",
     "name": "Автомат • Fleischwaren Kaißner",
     "name_is_fallback": true,
@@ -40765,66 +39313,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4565497974"
-  },
-  {
-    "id": "osm-node-5214532054",
-    "name": "Minis-Hof",
-    "name_is_fallback": false,
-    "lat": 50.874921,
-    "lon": 6.108449,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Geilenkirchener Straße 138",
-      "postcode": "52134",
-      "city": "Herzogenrath",
-      "formatted": "Geilenkirchener Straße 138, 52134 Herzogenrath"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2406 61451"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5214532054"
   },
   {
     "id": "osm-node-5286580892",
@@ -41089,66 +39577,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6614896407"
-  },
-  {
-    "id": "osm-node-6813745948",
-    "name": "Hofladen Krevert",
-    "name_is_fallback": false,
-    "lat": 51.371986,
-    "lon": 7.291116,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Wittener Straße 292",
-      "postcode": "45549",
-      "city": "Sprockhövel",
-      "formatted": "Wittener Straße 292, 45549 Sprockhövel"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2339 2524"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6813745948"
   },
   {
     "id": "osm-node-7428770664",
@@ -41558,126 +39986,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9883060670"
   },
   {
-    "id": "osm-node-10178047934",
-    "name": "Dellenhof",
-    "name_is_fallback": false,
-    "lat": 51.192156,
-    "lon": 6.615448,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dellenhof 1",
-      "postcode": "41564",
-      "city": "Kaarst",
-      "formatted": "Dellenhof 1, 41564 Kaarst"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2131 514588"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10178047934"
-  },
-  {
-    "id": "osm-node-10736493454",
-    "name": "Walter Hüsken",
-    "name_is_fallback": true,
-    "lat": 51.612604,
-    "lon": 6.708067,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Langenhorster Weg 20",
-      "postcode": "46562",
-      "city": "Voerde (Niederrhein)",
-      "formatted": "Langenhorster Weg 20, 46562 Voerde (Niederrhein)"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+4928558485"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10736493454"
-  },
-  {
     "id": "osm-node-10793274881",
     "name": "Автомат • Birkshof",
     "name_is_fallback": true,
@@ -41749,366 +40057,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10793274881"
-  },
-  {
-    "id": "osm-node-11618322989",
-    "name": "Bio-Hofladen Pauwen",
-    "name_is_fallback": false,
-    "lat": 51.53107,
-    "lon": 6.451682,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Pauenweg 68",
-      "postcode": "47661",
-      "city": "Issum",
-      "formatted": "Pauenweg 68, 47661 Issum"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2835 444331"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11618322989"
-  },
-  {
-    "id": "osm-node-11618322991",
-    "name": "Hof Janßen",
-    "name_is_fallback": false,
-    "lat": 51.556043,
-    "lon": 6.458306,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Strohweg 11",
-      "postcode": "47661",
-      "city": "Issum",
-      "formatted": "Strohweg 11, 47661 Issum"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2835 3852"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11618322991"
-  },
-  {
-    "id": "osm-node-11640133878",
-    "name": "Hofverkauf Engh",
-    "name_is_fallback": false,
-    "lat": 51.46344,
-    "lon": 6.24141,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Arcener Straße 53",
-      "postcode": "47638",
-      "city": "Straelen",
-      "formatted": "Arcener Straße 53, 47638 Straelen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2834 588"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11640133878"
-  },
-  {
-    "id": "osm-node-11640715575",
-    "name": "Hofverkauf Koppers",
-    "name_is_fallback": false,
-    "lat": 51.395806,
-    "lon": 6.239179,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Am Amandusbach 7",
-      "postcode": "47638",
-      "city": "Straelen",
-      "formatted": "Am Amandusbach 7, 47638 Straelen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2839 687"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11640715575"
-  },
-  {
-    "id": "osm-node-11640715578",
-    "name": "Druyenhof",
-    "name_is_fallback": false,
-    "lat": 51.475603,
-    "lon": 6.234211,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Holter Straße 38",
-      "postcode": "47638",
-      "city": "Straelen",
-      "formatted": "Holter Straße 38, 47638 Straelen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2834 2064"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11640715578"
-  },
-  {
-    "id": "osm-node-11640715580",
-    "name": "Gartenbau Berghs-Trienkens",
-    "name_is_fallback": false,
-    "lat": 51.436509,
-    "lon": 6.294775,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Boekholter Weg 56",
-      "postcode": "47638",
-      "city": "Straelen",
-      "formatted": "Boekholter Weg 56, 47638 Straelen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2834 8561"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11640715580"
   },
   {
     "id": "osm-node-12066693626",
@@ -42244,66 +40192,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12117087176"
-  },
-  {
-    "id": "osm-node-12184487988",
-    "name": "Hofladen Nassenkamp",
-    "name_is_fallback": false,
-    "lat": 51.343394,
-    "lon": 6.982488,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Langenbügeler Straße 145",
-      "postcode": "42579",
-      "city": "Heiligenhaus",
-      "formatted": "Langenbügeler Straße 145, 42579 Heiligenhaus"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 171 4552286"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12184487988"
   },
   {
     "id": "osm-node-12539155942",
@@ -42575,68 +40463,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/146602274"
-  },
-  {
-    "id": "osm-node-831804464",
-    "name": "Hofladen Köller",
-    "name_is_fallback": false,
-    "lat": 51.345521,
-    "lon": 7.193351,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su, PH 09:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Su, PH 09:00-18:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/831804464"
   },
   {
     "id": "osm-node-3057110957",
@@ -43710,306 +41536,6 @@
     "osm_url": "https://www.openstreetmap.org/way/470254898"
   },
   {
-    "id": "osm-node-2139293706",
-    "name": "Lepkeshof",
-    "name_is_fallback": false,
-    "lat": 51.471984,
-    "lon": 6.89895,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-18:00; Sa 09:00-14:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-18:00; Sa 09:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2139293706"
-  },
-  {
-    "id": "osm-node-2428436794",
-    "name": "Hofladen Ellscheid",
-    "name_is_fallback": false,
-    "lat": 51.202877,
-    "lon": 6.998329,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo, We 16:00-18:30; Fr 10:00-12:00,16:00-18:30; Sa 10:00-12:00; Tu, Su off",
-      "self_service": null,
-      "raw": "Mo, We 16:00-18:30; Fr 10:00-12:00,16:00-18:30; Sa 10:00-12:00; Tu, Su off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2428436794"
-  },
-  {
-    "id": "osm-node-3147159957",
-    "name": "Leckeres vom Sackerhof",
-    "name_is_fallback": false,
-    "lat": 51.364983,
-    "lon": 6.862754,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo, Th, Fr 08:00-18:00; Sa, Su 08:00-14:00",
-      "self_service": null,
-      "raw": "Mo, Th, Fr 08:00-18:00; Sa, Su 08:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3147159957"
-  },
-  {
-    "id": "osm-node-3744279109",
-    "name": "Hofladen Schultenhof",
-    "name_is_fallback": false,
-    "lat": 51.479196,
-    "lon": 7.448397,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Th 10:00-18:00; Fr-Sa 10:00-19:00; Su 10:00-15:00",
-      "self_service": null,
-      "raw": "Tu-Th 10:00-18:00; Fr-Sa 10:00-19:00; Su 10:00-15:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3744279109"
-  },
-  {
-    "id": "osm-node-3775712695",
-    "name": "Bahleswinkelhof",
-    "name_is_fallback": false,
-    "lat": 51.131992,
-    "lon": 6.809991,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:00-13:00,17:00-19:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:00-13:00,17:00-19:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3775712695"
-  },
-  {
     "id": "osm-node-4921039194",
     "name": "Familienimkerei Heimes",
     "name_is_fallback": false,
@@ -44147,246 +41673,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5282067784"
   },
   {
-    "id": "osm-node-5964916988",
-    "name": "Giesens Hofladen",
-    "name_is_fallback": false,
-    "lat": 50.865253,
-    "lon": 6.887924,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo off; Tu-Fr 08:00-12:30,15:30-18:00; Sa 08:00-13:00; Su off",
-      "self_service": null,
-      "raw": "Mo off; Tu-Fr 08:00-12:30,15:30-18:00; Sa 08:00-13:00; Su off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5964916988"
-  },
-  {
-    "id": "osm-node-6142258549",
-    "name": "Maas",
-    "name_is_fallback": false,
-    "lat": 51.389363,
-    "lon": 7.001136,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-18:00; Sa 08:00-13:30",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-18:00; Sa 08:00-13:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6142258549"
-  },
-  {
-    "id": "osm-node-7721413544",
-    "name": "Großmarkthalle Lindchen",
-    "name_is_fallback": false,
-    "lat": 51.702697,
-    "lon": 6.230756,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 04:00-18:00; Sa 04:00-13:00",
-      "self_service": null,
-      "raw": "Mo-Fr 04:00-18:00; Sa 04:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7721413544"
-  },
-  {
-    "id": "osm-node-7775408386",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 51.60542,
-    "lon": 7.640998,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7775408386"
-  },
-  {
     "id": "osm-node-9071232208",
     "name": "Автомат • Fleischerei Schäfer",
     "name_is_fallback": true,
@@ -44445,66 +41731,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9071232208"
-  },
-  {
-    "id": "osm-node-9609736429",
-    "name": "Johi's Hofladen",
-    "name_is_fallback": false,
-    "lat": 51.181272,
-    "lon": 6.370895,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Th 09:00-12:30,15:00-18:00; Fr 09:00-18:00; Sa 09:00-12:30",
-      "self_service": null,
-      "raw": "Mo-Th 09:00-12:30,15:00-18:00; Fr 09:00-18:00; Sa 09:00-12:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9609736429"
   },
   {
     "id": "osm-node-9872291768",
@@ -45062,188 +42288,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12539129555"
   },
   {
-    "id": "osm-node-12557293808",
-    "name": "Фермерский автомат",
-    "name_is_fallback": true,
-    "lat": 51.378465,
-    "lon": 6.835239,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Nachbarsweg 319",
-      "postcode": null,
-      "city": null,
-      "formatted": "Nachbarsweg 319"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12557293808"
-  },
-  {
-    "id": "osm-node-12800866639",
-    "name": "Tomperhof",
-    "name_is_fallback": false,
-    "lat": 51.206678,
-    "lon": 6.336779,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-18:00; Sa 09:00-14:00; Su,PH 10:00-13:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-18:00; Sa 09:00-14:00; Su,PH 10:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12800866639"
-  },
-  {
-    "id": "osm-node-12963870731",
-    "name": "Lievré",
-    "name_is_fallback": false,
-    "lat": 51.096898,
-    "lon": 6.231674,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Sa",
-      "self_service": null,
-      "raw": "Sa"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12963870731"
-  },
-  {
     "id": "osm-node-13121675207",
     "name": "Kuhlimat",
     "name_is_fallback": false,
@@ -45362,186 +42406,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13759071198"
-  },
-  {
-    "id": "osm-way-64737498",
-    "name": "Hofladen Lohmann",
-    "name_is_fallback": false,
-    "lat": 51.378809,
-    "lon": 7.19394,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo,We,Fr 09:00-18:00; Tu 09:00-13:00; PH closed; Sa 09:00-14:00",
-      "self_service": null,
-      "raw": "Mo,We,Fr 09:00-18:00; Tu 09:00-13:00; PH closed; Sa 09:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/64737498"
-  },
-  {
-    "id": "osm-way-510714400",
-    "name": "Himmel und Erde",
-    "name_is_fallback": false,
-    "lat": 51.599834,
-    "lon": 7.622775,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo,We,Fr 15:00-18:00",
-      "self_service": null,
-      "raw": "Mo,We,Fr 15:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/510714400"
-  },
-  {
-    "id": "osm-way-975047153",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 51.013359,
-    "lon": 6.770862,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 09:00-19:00",
-      "self_service": null,
-      "raw": "Mo-Su 09:00-19:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/975047153"
   },
   {
     "id": "osm-node-8913678273",
@@ -46027,186 +42891,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1200842528"
   },
   {
-    "id": "osm-node-369550032",
-    "name": "Hof Heine",
-    "name_is_fallback": false,
-    "lat": 51.629218,
-    "lon": 7.142412,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kampstraße 16",
-      "postcode": "45701",
-      "city": "Herten",
-      "formatted": "Kampstraße 16, 45701 Herten"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/369550032"
-  },
-  {
-    "id": "osm-node-1647282431",
-    "name": "Spixhof",
-    "name_is_fallback": false,
-    "lat": 51.113807,
-    "lon": 6.773427,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Neusser Straße 1",
-      "postcode": "41542",
-      "city": "Dormagen",
-      "formatted": "Neusser Straße 1, 41542 Dormagen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1647282431"
-  },
-  {
-    "id": "osm-node-2406937506",
-    "name": "Фермерская лавка (Conradshof)",
-    "name_is_fallback": true,
-    "lat": 51.088012,
-    "lon": 6.768205,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Conradshof 1",
-      "postcode": "41542",
-      "city": "Dormagen",
-      "formatted": "Conradshof 1, 41542 Dormagen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2406937506"
-  },
-  {
     "id": "osm-node-2906397750",
     "name": "Erdbeeren zum Selberpflücken",
     "name_is_fallback": false,
@@ -46342,66 +43026,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3545023510"
-  },
-  {
-    "id": "osm-node-5771637904",
-    "name": "Фермерская лавка (Hörsterholz)",
-    "name_is_fallback": true,
-    "lat": 51.440171,
-    "lon": 7.143998,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hörsterholz 6",
-      "postcode": "44879",
-      "city": "Bochum",
-      "formatted": "Hörsterholz 6, 44879 Bochum"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5771637904"
   },
   {
     "id": "osm-node-6347246858",
@@ -46542,255 +43166,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6695038775"
   },
   {
-    "id": "osm-node-6942784692",
-    "name": "Hofladen 9LAJ-HJAK",
-    "name_is_fallback": false,
-    "lat": 51.208432,
-    "lon": 6.741209,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hammer Dorfstraße 116b",
-      "postcode": "40221",
-      "city": "Düsseldorf",
-      "formatted": "Hammer Dorfstraße 116b, 40221 Düsseldorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6942784692"
-  },
-  {
-    "id": "osm-node-7181651933",
-    "name": "Heidehof Kötter",
-    "name_is_fallback": false,
-    "lat": 51.484214,
-    "lon": 7.717023,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Heideweg 5",
-      "postcode": "58730",
-      "city": "Fröndenberg/Ruhr",
-      "formatted": "Heideweg 5, 58730 Fröndenberg/Ruhr"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7181651933"
-  },
-  {
-    "id": "osm-node-7218650683",
-    "name": "Hof Stoffers",
-    "name_is_fallback": false,
-    "lat": 51.608906,
-    "lon": 7.103629,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Langenbochumer Straße 334",
-      "postcode": "45701",
-      "city": "Herten",
-      "formatted": "Langenbochumer Straße 334, 45701 Herten"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7218650683"
-  },
-  {
-    "id": "osm-node-7470518586",
-    "name": "Фермерский автомат • Яйца, Картофель",
-    "name_is_fallback": true,
-    "lat": 50.960193,
-    "lon": 6.429786,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "potatoes"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7470518586"
-  },
-  {
     "id": "osm-node-7626914684",
     "name": "Автомат • Kartoffeln und Gemüse Lemm",
     "name_is_fallback": true,
@@ -46858,246 +43233,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7626914684"
-  },
-  {
-    "id": "osm-node-7710200966",
-    "name": "Hofladen Hosten",
-    "name_is_fallback": false,
-    "lat": 50.937647,
-    "lon": 6.636206,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Römerstraße 76",
-      "postcode": "50127",
-      "city": "Bergheim",
-      "formatted": "Römerstraße 76, 50127 Bergheim"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7710200966"
-  },
-  {
-    "id": "osm-node-7791118761",
-    "name": "Фермерская лавка (Holterhöfe)",
-    "name_is_fallback": true,
-    "lat": 51.286398,
-    "lon": 6.49318,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Holterhöfe 8",
-      "postcode": "47877",
-      "city": "Willich",
-      "formatted": "Holterhöfe 8, 47877 Willich"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7791118761"
-  },
-  {
-    "id": "osm-node-8475130598",
-    "name": "Steffenhof",
-    "name_is_fallback": false,
-    "lat": 51.476632,
-    "lon": 7.51131,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Am Steffenhof 10",
-      "postcode": "44269",
-      "city": "Dortmund",
-      "formatted": "Am Steffenhof 10, 44269 Dortmund"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8475130598"
-  },
-  {
-    "id": "osm-node-8488303230",
-    "name": "Johannes Hennen Landwirtschaft",
-    "name_is_fallback": false,
-    "lat": 51.190884,
-    "lon": 6.51564,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Steinstraße 26",
-      "postcode": "41352",
-      "city": "Korschenbroich",
-      "formatted": "Steinstraße 26, 41352 Korschenbroich"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8488303230"
   },
   {
     "id": "osm-node-8792555978",
@@ -47578,126 +43713,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10052119643"
-  },
-  {
-    "id": "osm-node-10598754009",
-    "name": "Litjes, Hofladen",
-    "name_is_fallback": false,
-    "lat": 51.638538,
-    "lon": 6.147354,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Niederhelsum 23",
-      "postcode": "47652",
-      "city": "Weeze",
-      "formatted": "Niederhelsum 23, 47652 Weeze"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10598754009"
-  },
-  {
-    "id": "osm-node-10875085931",
-    "name": "Lendershof",
-    "name_is_fallback": false,
-    "lat": 51.164904,
-    "lon": 6.53678,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Landstraße 2",
-      "postcode": "41352",
-      "city": "Korschenbroich",
-      "formatted": "Landstraße 2, 41352 Korschenbroich"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10875085931"
   },
   {
     "id": "osm-node-11409382666",
@@ -48248,246 +44263,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14228022349"
   },
   {
-    "id": "osm-way-80139030",
-    "name": "Фермерская лавка (Bonner Straße)",
-    "name_is_fallback": true,
-    "lat": 51.17463,
-    "lon": 6.748856,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Bonner Straße 165",
-      "postcode": "41468",
-      "city": "Neuss",
-      "formatted": "Bonner Straße 165, 41468 Neuss"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/80139030"
-  },
-  {
-    "id": "osm-way-96691084",
-    "name": "Dümptener Bauernhof",
-    "name_is_fallback": false,
-    "lat": 51.458626,
-    "lon": 6.915693,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Bonnemannstraße 66",
-      "postcode": "45475",
-      "city": "Mülheim an der Ruhr",
-      "formatted": "Bonnemannstraße 66, 45475 Mülheim an der Ruhr"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/96691084"
-  },
-  {
-    "id": "osm-way-140075363",
-    "name": "Hof Dickhöfer",
-    "name_is_fallback": false,
-    "lat": 51.612515,
-    "lon": 7.338383,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "In der Torfheide 7",
-      "postcode": "45731",
-      "city": "Waltrop",
-      "formatted": "In der Torfheide 7, 45731 Waltrop"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/140075363"
-  },
-  {
-    "id": "osm-way-142802050",
-    "name": "Фермерская лавка (Unterdorfstraße)",
-    "name_is_fallback": true,
-    "lat": 51.414282,
-    "lon": 7.557726,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Unterdorfstraße 52",
-      "postcode": "58239",
-      "city": "Schwerte",
-      "formatted": "Unterdorfstraße 52, 58239 Schwerte"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/142802050"
-  },
-  {
     "id": "osm-way-194028495",
     "name": "Milk Eggs & Farmer Products",
     "name_is_fallback": false,
@@ -48554,126 +44329,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/194028495"
-  },
-  {
-    "id": "osm-way-313164792",
-    "name": "Boddens Bio-Büdchen",
-    "name_is_fallback": false,
-    "lat": 51.70334,
-    "lon": 6.045605,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kapellenhofstraße 57",
-      "postcode": "47574",
-      "city": "Goch",
-      "formatted": "Kapellenhofstraße 57, 47574 Goch"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/313164792"
-  },
-  {
-    "id": "osm-node-541415733",
-    "name": "Wiebachhof",
-    "name_is_fallback": false,
-    "lat": 50.931358,
-    "lon": 6.639048,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2271 64983"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/541415733"
   },
   {
     "id": "osm-node-1706997701",
@@ -48946,126 +44601,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4928786411"
-  },
-  {
-    "id": "osm-node-5651866173",
-    "name": "Hofladen Schiffers",
-    "name_is_fallback": false,
-    "lat": 51.141852,
-    "lon": 6.335768,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2161 581436"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5651866173"
-  },
-  {
-    "id": "osm-node-5739059389",
-    "name": "Bauer Heinz",
-    "name_is_fallback": false,
-    "lat": 51.175906,
-    "lon": 6.276391,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2434 992699"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5739059389"
   },
   {
     "id": "osm-node-5742058022",
@@ -49476,66 +45011,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8696468270"
   },
   {
-    "id": "osm-node-9992268024",
-    "name": "GHoflden Mertens",
-    "name_is_fallback": false,
-    "lat": 50.937841,
-    "lon": 6.209971,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2401 51378"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9992268024"
-  },
-  {
     "id": "osm-node-10801365022",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -49876,6 +45351,74 @@
     "osm_url": "https://www.openstreetmap.org/node/13087170146"
   },
   {
+    "id": "osm-node-14344372743",
+    "name": "Автомат • Metzgerei Stürmer",
+    "name_is_fallback": true,
+    "lat": 50.926403,
+    "lon": 6.957937,
+    "region_id": "de-nrw-ruhr-rhein",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "meat_general"
+    ],
+    "products_confirmed": [
+      "meat_general"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14344372743"
+  },
+  {
     "id": "osm-node-14399467941",
     "name": "Honigwabe",
     "name_is_fallback": false,
@@ -49942,66 +45485,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14399467941"
-  },
-  {
-    "id": "osm-way-32668689",
-    "name": "Franz Leuffen",
-    "name_is_fallback": true,
-    "lat": 51.11577,
-    "lon": 6.774803,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2133 90984"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/32668689"
   },
   {
     "id": "osm-node-1153165149",
@@ -50596,6 +46079,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6350032456"
+  },
+  {
+    "id": "osm-node-7470518586",
+    "name": "Автомат с яйцами",
+    "name_is_fallback": true,
+    "lat": 50.960193,
+    "lon": 6.429786,
+    "region_id": "de-nrw-ruhr-rhein",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7470518586"
   },
   {
     "id": "osm-node-7473578129",
@@ -53241,72 +48790,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14112231828"
-  },
-  {
-    "id": "osm-node-14344372743",
-    "name": "Фермерский автомат • Мясо",
-    "name_is_fallback": true,
-    "lat": 50.926403,
-    "lon": 6.957937,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "meat_general"
-    ],
-    "products_confirmed": [
-      "meat_general"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14344372743"
   },
   {
     "id": "osm-way-1280614398",

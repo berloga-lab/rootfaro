@@ -2701,79 +2701,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14059211860"
   },
   {
-    "id": "osm-way-237788970",
-    "name": "Kelterei Bunge",
-    "name_is_fallback": false,
-    "lat": 51.308695,
-    "lon": 12.454135,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "fruit",
-      "wine",
-      "cider",
-      "juice"
-    ],
-    "products_confirmed": [
-      "fruit",
-      "wine",
-      "cider",
-      "juice"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Wiesenblumenweg 34",
-      "postcode": "04288",
-      "city": "Leipzig",
-      "formatted": "Wiesenblumenweg 34, 04288 Leipzig"
-    },
-    "contacts": {
-      "website": "https://www.kelterei-bunge.de/",
-      "phone": "+49 34297 42285"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/237788970"
-  },
-  {
     "id": "osm-node-747042724",
     "name": "Mühlenladen",
     "name_is_fallback": false,
@@ -8545,7 +8472,7 @@
     },
     "contacts": {
       "website": "http://www.pflanzenhof-zoethen.de/",
-      "phone": "+49 36421 30650;+49 173 35 62 169"
+      "phone": "+49 36421 30650"
     },
     "amenities": {
       "tasting": false,
@@ -12848,6 +12775,74 @@
     "osm_url": "https://www.openstreetmap.org/way/78882970"
   },
   {
+    "id": "osm-way-237788970",
+    "name": "Kelterei Bunge",
+    "name_is_fallback": false,
+    "lat": 51.308695,
+    "lon": 12.454135,
+    "region_id": "de-sachsen-thueringen",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine",
+      "spirits"
+    ],
+    "products_confirmed": [
+      "wine",
+      "spirits"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Wiesenblumenweg 34",
+      "postcode": "04288",
+      "city": "Leipzig",
+      "formatted": "Wiesenblumenweg 34, 04288 Leipzig"
+    },
+    "contacts": {
+      "website": "https://www.kelterei-bunge.de/",
+      "phone": "+49 34297 42285"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/237788970"
+  },
+  {
     "id": "osm-way-309705462",
     "name": "Privatbrauerei Specht",
     "name_is_fallback": false,
@@ -13344,7 +13339,7 @@
       "workshops": false
     },
     "notes": null,
-    "organic": true,
+    "organic": false,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -21182,76 +21177,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4282072248"
   },
   {
-    "id": "osm-node-4457883135",
-    "name": "Roder GbR",
-    "name_is_fallback": true,
-    "lat": 50.687394,
-    "lon": 12.606311,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_confirmed": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "07:00-20:00",
-      "self_service": null,
-      "raw": "07:00-20:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Karl-Marx-Straße 82",
-      "postcode": "08134",
-      "city": "Wildenfels",
-      "formatted": "Karl-Marx-Straße 82, 08134 Wildenfels"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Milchzapfstelle Roder",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4457883135"
-  },
-  {
     "id": "osm-node-4584270893",
     "name": "Verkaufsautomat für Eier und Nudeln",
     "name_is_fallback": false,
@@ -22607,7 +22532,7 @@
     },
     "contacts": {
       "website": null,
-      "phone": "+49 35933 5266;+49 152 05405577"
+      "phone": "+49 35933 5266"
     },
     "amenities": {
       "tasting": false,
@@ -24395,6 +24320,77 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4223717320"
+  },
+  {
+    "id": "osm-node-4457883135",
+    "name": "Roder GbR",
+    "name_is_fallback": true,
+    "lat": 50.687394,
+    "lon": 12.606311,
+    "region_id": "de-sachsen-thueringen",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [
+      "raw_milk"
+    ],
+    "products_inferred": [
+      "milk"
+    ],
+    "hours": {
+      "shop": "07:00-20:00",
+      "self_service": null,
+      "raw": "07:00-20:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Karl-Marx-Straße 82",
+      "postcode": "08134",
+      "city": "Wildenfels",
+      "formatted": "Karl-Marx-Straße 82, 08134 Wildenfels"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Milchzapfstelle Roder",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4457883135"
   },
   {
     "id": "osm-node-4622747220",
@@ -29441,72 +29437,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10864209655"
   },
   {
-    "id": "osm-node-10963970771",
-    "name": "Imkerei Meindl",
-    "name_is_fallback": false,
-    "lat": 50.358889,
-    "lon": 12.469663,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 14:00-18:00; Sa 10:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 14:00-18:00; Sa 10:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "27",
-      "postcode": null,
-      "city": null,
-      "formatted": "27"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10963970771"
-  },
-  {
     "id": "osm-node-11058044529",
     "name": "Die Wurstkiste",
     "name_is_fallback": false,
@@ -30345,68 +30275,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5698707283"
   },
   {
-    "id": "osm-node-5743069798",
-    "name": "Goldener Stern Memmendorf",
-    "name_is_fallback": true,
-    "lat": 50.876165,
-    "lon": 13.206294,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 14:00-18:00; Sa,Su 12:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Fr 14:00-18:00; Sa,Su 12:00-18:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": "09569",
-      "city": "Oederan",
-      "formatted": "09569 Oederan"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Alpaca-Pordukte und regionale",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5743069798"
-  },
-  {
     "id": "osm-node-5907980377",
     "name": "Ziegenhof Friedrich",
     "name_is_fallback": false,
@@ -30525,192 +30393,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6705677929"
-  },
-  {
-    "id": "osm-node-7598367466",
-    "name": "Charlottenhof Härtensdorf",
-    "name_is_fallback": false,
-    "lat": 50.676536,
-    "lon": 12.609782,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We,Sa 09:00-12:00; Th,Fr 09:00-18:00",
-      "self_service": null,
-      "raw": "We,Sa 09:00-12:00; Th,Fr 09:00-18:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Otto-Nuschke-Straße 1",
-      "postcode": "08134",
-      "city": "Wildenfels",
-      "formatted": "Otto-Nuschke-Straße 1, 08134 Wildenfels"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7598367466"
-  },
-  {
-    "id": "osm-node-7598579243",
-    "name": "Hofladen Armin Ehrler",
-    "name_is_fallback": false,
-    "lat": 50.684396,
-    "lon": 12.604373,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-We off; Th-Fr 09:00-17:00; Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "Mo-We off; Th-Fr 09:00-17:00; Sa 09:00-12:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Karl-Marx-Straße 103",
-      "postcode": "08134",
-      "city": "Wildenfels",
-      "formatted": "Karl-Marx-Straße 103, 08134 Wildenfels"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7598579243"
-  },
-  {
-    "id": "osm-node-7598599458",
-    "name": "Kunz Spezialitäten vom Bauernhof",
-    "name_is_fallback": false,
-    "lat": 50.681668,
-    "lon": 12.60497,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo off; Tu-Fr 09:00-18:00; Sa 08:00-11:00",
-      "self_service": null,
-      "raw": "Mo off; Tu-Fr 09:00-18:00; Sa 08:00-11:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Karl-Marx-Straße 70",
-      "postcode": "08134",
-      "city": "Wildenfels",
-      "formatted": "Karl-Marx-Straße 70, 08134 Wildenfels"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7598599458"
   },
   {
     "id": "osm-node-10235685142",
@@ -31088,130 +30770,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10972180366"
-  },
-  {
-    "id": "osm-node-11276634992",
-    "name": "Naumanns Hofladen",
-    "name_is_fallback": false,
-    "lat": 51.053601,
-    "lon": 13.81244,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu,We,Fr 09:00-18:00; Th 09:00-19:00; Sa 08:00-13:00",
-      "self_service": null,
-      "raw": "Tu,We,Fr 09:00-18:00; Th 09:00-19:00; Sa 08:00-13:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Friedrich-Wieck-Str.",
-      "postcode": "01324",
-      "city": "Dresden",
-      "formatted": "Friedrich-Wieck-Str., 01324 Dresden"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11276634992"
-  },
-  {
-    "id": "osm-node-11809870227",
-    "name": "SB-Hofladen Trieb",
-    "name_is_fallback": false,
-    "lat": 50.485497,
-    "lon": 12.291292,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 06:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 06:00-21:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Am Wehr 4",
-      "postcode": "08239",
-      "city": "Falkenstein/Vogtl.",
-      "formatted": "Am Wehr 4, 08239 Falkenstein/Vogtl."
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11809870227"
   },
   {
     "id": "osm-node-11916759670",
@@ -32437,66 +31995,6 @@
     "osm_url": "https://www.openstreetmap.org/node/2419553844"
   },
   {
-    "id": "osm-node-3302024665",
-    "name": "Bauernhof Weise",
-    "name_is_fallback": false,
-    "lat": 51.109655,
-    "lon": 13.56557,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"nach Absprache / Aushang\"",
-      "self_service": null,
-      "raw": "\"nach Absprache / Aushang\""
-    },
-    "payments": [],
-    "address": {
-      "street": "Langer Weg 15",
-      "postcode": "01665",
-      "city": "Klipphausen",
-      "formatted": "Langer Weg 15, 01665 Klipphausen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3302024665"
-  },
-  {
     "id": "osm-node-3495124599",
     "name": "Meinel's Hofbrennerei",
     "name_is_fallback": false,
@@ -32563,66 +32061,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3495124599"
   },
   {
-    "id": "osm-node-4078427103",
-    "name": "Hofladen Blockhauscafé",
-    "name_is_fallback": false,
-    "lat": 50.81871,
-    "lon": 13.077422,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We,Th 14:00-21:00; Fr 14:00-22:00; Sa 11:00-22:00; Su 11:00-17:00",
-      "self_service": null,
-      "raw": "We,Th 14:00-21:00; Fr 14:00-22:00; Sa 11:00-22:00; Su 11:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Rittergasse 17",
-      "postcode": "09573",
-      "city": "Augustusburg",
-      "formatted": "Rittergasse 17, 09573 Augustusburg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4078427103"
-  },
-  {
     "id": "osm-node-4155039629",
     "name": "Imkerei Ramaker",
     "name_is_fallback": false,
@@ -32687,66 +32125,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4155039629"
-  },
-  {
-    "id": "osm-node-5235634114",
-    "name": "Agrargenossenschaft Niederseidewitz e. G.",
-    "name_is_fallback": true,
-    "lat": 50.913751,
-    "lon": 13.895329,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th 10:00-17:00",
-      "self_service": null,
-      "raw": "Th 10:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Niederseidewitz 22",
-      "postcode": "01819",
-      "city": "Bahretal",
-      "formatted": "Niederseidewitz 22, 01819 Bahretal"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5235634114"
   },
   {
     "id": "osm-node-5532629455",
@@ -33346,66 +32724,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7862796820"
   },
   {
-    "id": "osm-node-9045509371",
-    "name": "Bauer Knoll",
-    "name_is_fallback": false,
-    "lat": 50.629656,
-    "lon": 12.100794,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Oct-Apr: Fr[4]",
-      "self_service": null,
-      "raw": "Oct-Apr: Fr[4]"
-    },
-    "payments": [],
-    "address": {
-      "street": "Wellsdorf 9",
-      "postcode": "07957",
-      "city": "Langenwetzendorf",
-      "formatted": "Wellsdorf 9, 07957 Langenwetzendorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9045509371"
-  },
-  {
     "id": "osm-node-9069454967",
     "name": "Автомат • Landwirtschaftsbetrieb Lukas und Tobias Krätzschmar GbR",
     "name_is_fallback": true,
@@ -33867,66 +33185,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10207001921"
-  },
-  {
-    "id": "osm-node-10272877148",
-    "name": "C' Mohn - Callenberger Mohnspezialitäten",
-    "name_is_fallback": false,
-    "lat": 50.843237,
-    "lon": 12.63502,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu,Th 10:00-18:00",
-      "self_service": null,
-      "raw": "Tu,Th 10:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Bachgasse 20a",
-      "postcode": "09337",
-      "city": "Callenberg",
-      "formatted": "Bachgasse 20a, 09337 Callenberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10272877148"
   },
   {
     "id": "osm-node-10293204407",
@@ -34525,126 +33783,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12692681201"
   },
   {
-    "id": "osm-node-12728372729",
-    "name": "Hofladen Pfarrgut Taubenheim",
-    "name_is_fallback": false,
-    "lat": 51.093884,
-    "lon": 13.466522,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 07:00-18:00; Sa 07:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 07:00-18:00; Sa 07:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Alte Schulstraße 5",
-      "postcode": null,
-      "city": null,
-      "formatted": "Alte Schulstraße 5"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12728372729"
-  },
-  {
-    "id": "osm-node-12752052032",
-    "name": "Hofladen Bornitz",
-    "name_is_fallback": false,
-    "lat": 51.304102,
-    "lon": 13.177389,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu 10:00-17:00; We 12:00-17:00; Th 10:00-18:00; Fr 09:00 -17:00; Sa 10:00-12:00; Mo,Su,PH off",
-      "self_service": null,
-      "raw": "Tu 10:00-17:00; We 12:00-17:00; Th 10:00-18:00; Fr 09:00 -17:00; Sa 10:00-12:00; Mo,Su,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Friedensstraße 11",
-      "postcode": "04758",
-      "city": "Liebschützberg",
-      "formatted": "Friedensstraße 11, 04758 Liebschützberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12752052032"
-  },
-  {
     "id": "osm-node-12815270525",
     "name": "R. G. Barthel",
     "name_is_fallback": true,
@@ -34711,66 +33849,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12815270525"
   },
   {
-    "id": "osm-node-13017490289",
-    "name": "Rüdiger Topf",
-    "name_is_fallback": true,
-    "lat": 50.87672,
-    "lon": 10.518906,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu,We,Fr,Sa,Su 11:00-14:00; Mo,Th off",
-      "self_service": null,
-      "raw": "Tu,We,Fr,Sa,Su 11:00-14:00; Mo,Th off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Karl-Kornhaß-Straße 14",
-      "postcode": "99891",
-      "city": "Bad Tabarz",
-      "formatted": "Karl-Kornhaß-Straße 14, 99891 Bad Tabarz"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13017490289"
-  },
-  {
     "id": "osm-node-13230684472",
     "name": "Imkerei Barthel",
     "name_is_fallback": false,
@@ -34835,129 +33913,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13230684472"
-  },
-  {
-    "id": "osm-node-14214294758",
-    "name": "Фермерская лавка (Brühl)",
-    "name_is_fallback": true,
-    "lat": 50.932206,
-    "lon": 10.886196,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "Sa 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Brühl 40",
-      "postcode": "99192",
-      "city": "Nesse-Apfelstädt",
-      "formatted": "Brühl 40, 99192 Nesse-Apfelstädt"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14214294758"
-  },
-  {
-    "id": "osm-node-14230501235",
-    "name": "Naschomat 24/7",
-    "name_is_fallback": false,
-    "lat": 50.933667,
-    "lon": 12.702737,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.instagram.com/naschomat24.7",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14230501235"
   },
   {
     "id": "osm-way-102269019",
@@ -35546,66 +34501,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/258768364"
-  },
-  {
-    "id": "osm-way-397154585",
-    "name": "Bio-Hof Kretzschmar",
-    "name_is_fallback": false,
-    "lat": 50.758502,
-    "lon": 12.710153,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 08:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Su 08:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Erlbacher Straße 6",
-      "postcode": "09355",
-      "city": "Gersdorf",
-      "formatted": "Erlbacher Straße 6, 09355 Gersdorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/397154585"
   },
   {
     "id": "osm-way-546308117",
@@ -36812,68 +35707,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5712839397"
   },
   {
-    "id": "osm-node-6007051080",
-    "name": "Hofladen Sachse",
-    "name_is_fallback": false,
-    "lat": 51.360622,
-    "lon": 12.018224,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Kollenbeyer Weg 11",
-      "postcode": null,
-      "city": "Merseburg",
-      "formatted": "Kollenbeyer Weg 11, Merseburg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 3461 211391"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6007051080"
-  },
-  {
     "id": "osm-node-7894785097",
     "name": "Lippachs Hofladen",
     "name_is_fallback": false,
@@ -37394,68 +36227,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12232705489"
   },
   {
-    "id": "osm-node-12241728039",
-    "name": "Hof Pietzer",
-    "name_is_fallback": false,
-    "lat": 51.499981,
-    "lon": 10.645076,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Alte Dorfstraße 3",
-      "postcode": "99735",
-      "city": "Werther",
-      "formatted": "Alte Dorfstraße 3, 99735 Werther"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 173 8248326"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12241728039"
-  },
-  {
     "id": "osm-node-12488297546",
     "name": "Imkerei Spansberg",
     "name_is_fallback": false,
@@ -37655,68 +36426,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13974883672"
-  },
-  {
-    "id": "osm-node-14454240569",
-    "name": "Floristik Galsterer",
-    "name_is_fallback": false,
-    "lat": 50.925243,
-    "lon": 12.551098,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "August-Bebel-Straße 31",
-      "postcode": "04603",
-      "city": "Nobitz",
-      "formatted": "August-Bebel-Straße 31, 04603 Nobitz"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 34494 70839"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14454240569"
   },
   {
     "id": "osm-way-55453200",
@@ -38452,186 +37161,6 @@
     "osm_url": "https://www.openstreetmap.org/node/1701315338"
   },
   {
-    "id": "osm-node-1792264175",
-    "name": "Ziegenhof Wokurka",
-    "name_is_fallback": false,
-    "lat": 50.793181,
-    "lon": 13.393715,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Zethau 18",
-      "postcode": "09619",
-      "city": "Mulda/Sa.",
-      "formatted": "Zethau 18, 09619 Mulda/Sa."
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 37320 9551"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1792264175"
-  },
-  {
-    "id": "osm-node-2310269030",
-    "name": "Pfaffengrüner Schweinezucht GmbH & Co. KG",
-    "name_is_fallback": false,
-    "lat": 50.562772,
-    "lon": 12.279602,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Bauernweg 7",
-      "postcode": "08233",
-      "city": "Treuen",
-      "formatted": "Bauernweg 7, 08233 Treuen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 37468 2763"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2310269030"
-  },
-  {
-    "id": "osm-node-2823204888",
-    "name": "Ziegenhof Hornschänke",
-    "name_is_fallback": false,
-    "lat": 50.97321,
-    "lon": 13.73738,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hornschänke 1",
-      "postcode": "01728",
-      "city": "Bannewitz",
-      "formatted": "Hornschänke 1, 01728 Bannewitz"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 351 4247260"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2823204888"
-  },
-  {
     "id": "osm-node-4311650456",
     "name": "Milchautomat",
     "name_is_fallback": false,
@@ -38764,66 +37293,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5306722063"
   },
   {
-    "id": "osm-node-6451605590",
-    "name": "Hofladen Rückersdorf",
-    "name_is_fallback": false,
-    "lat": 50.822211,
-    "lon": 12.220768,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Paitzdorfer Straße 2",
-      "postcode": "07580",
-      "city": "Rückersdorf",
-      "formatted": "Paitzdorfer Straße 2, 07580 Rückersdorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 36602 37007"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6451605590"
-  },
-  {
     "id": "osm-node-7589051418",
     "name": "Молокомат 24/7",
     "name_is_fallback": true,
@@ -38888,66 +37357,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7589051418"
-  },
-  {
-    "id": "osm-node-8176535946",
-    "name": "Strigistaler Wiesenei",
-    "name_is_fallback": false,
-    "lat": 50.987043,
-    "lon": 13.183353,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Richard-Witzsch-Straße 69",
-      "postcode": "09661",
-      "city": "Striegistal",
-      "formatted": "Richard-Witzsch-Straße 69, 09661 Striegistal"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 37207 999885"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8176535946"
   },
   {
     "id": "osm-node-9526381344",
@@ -39023,17 +37432,17 @@
     "osm_url": "https://www.openstreetmap.org/node/9526381344"
   },
   {
-    "id": "osm-node-9591311058",
-    "name": "Imkerei",
+    "id": "osm-node-10963970771",
+    "name": "Imkerei Meindl",
     "name_is_fallback": false,
-    "lat": 50.839866,
-    "lon": 12.776333,
+    "lat": 50.358889,
+    "lon": 12.469663,
     "region_id": "de-sachsen-thueringen",
     "country": "DE",
     "categories": [
-      "producer"
+      "farm_shop"
     ],
-    "craft": "beekeeper",
+    "craft": null,
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
@@ -39047,9 +37456,9 @@
     ],
     "products_inferred": [],
     "hours": {
-      "shop": "\"auf Nachfrage\"",
+      "shop": "Mo-Fr 14:00-18:00; Sa 10:00-12:00",
       "self_service": null,
-      "raw": "\"auf Nachfrage\""
+      "raw": "Mo-Fr 14:00-18:00; Sa 10:00-12:00"
     },
     "payments": [],
     "address": {
@@ -39073,7 +37482,7 @@
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
-    "own_production": true,
+    "own_production": false,
     "pick_your_own": false,
     "preorder": false,
     "takeaway_uncertain": false,
@@ -39086,7 +37495,7 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9591311058"
+    "osm_url": "https://www.openstreetmap.org/node/10963970771"
   },
   {
     "id": "osm-node-10965349055",
@@ -39295,72 +37704,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11165399838"
   },
   {
-    "id": "osm-node-11372532694",
-    "name": "Jürgen Stelzer",
-    "name_is_fallback": false,
-    "lat": 50.782992,
-    "lon": 12.912388,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"auf Nachfrage\"",
-      "self_service": null,
-      "raw": "\"auf Nachfrage\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11372532694"
-  },
-  {
     "id": "osm-node-11968397740",
     "name": "Hofladen Bienenmuseum",
     "name_is_fallback": false,
@@ -39425,132 +37768,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11968397740"
-  },
-  {
-    "id": "osm-node-11977975324",
-    "name": "Landberggold",
-    "name_is_fallback": false,
-    "lat": 51.02504,
-    "lon": 13.550211,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"auf Nachfrage\"",
-      "self_service": null,
-      "raw": "\"auf Nachfrage\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11977975324"
-  },
-  {
-    "id": "osm-node-12018504542",
-    "name": "Friedrich Kurth",
-    "name_is_fallback": true,
-    "lat": 51.265957,
-    "lon": 12.789182,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kirchstraße 23",
-      "postcode": "04668",
-      "city": "Grimma",
-      "formatted": "Kirchstraße 23, 04668 Grimma"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 34382 41788"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12018504542"
   },
   {
     "id": "osm-node-12042456900",
@@ -39619,390 +37836,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12042456900"
   },
   {
-    "id": "osm-node-12531254200",
-    "name": "Bärbels Bienenkärbel",
-    "name_is_fallback": false,
-    "lat": 50.703045,
-    "lon": 12.883485,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"auf Nachfrage\"",
-      "self_service": null,
-      "raw": "\"auf Nachfrage\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12531254200"
-  },
-  {
-    "id": "osm-node-12531261805",
-    "name": "Landgraf",
-    "name_is_fallback": false,
-    "lat": 50.892615,
-    "lon": 12.344026,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"auf Nachfrage\"",
-      "self_service": null,
-      "raw": "\"auf Nachfrage\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12531261805"
-  },
-  {
-    "id": "osm-node-12531261806",
-    "name": "Grünert",
-    "name_is_fallback": false,
-    "lat": 51.098157,
-    "lon": 13.238991,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"auf Nachfrage\"",
-      "self_service": null,
-      "raw": "\"auf Nachfrage\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12531261806"
-  },
-  {
-    "id": "osm-node-12531275056",
-    "name": "Strörtzel",
-    "name_is_fallback": false,
-    "lat": 51.38582,
-    "lon": 12.251002,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"auf Nachfrage\"",
-      "self_service": null,
-      "raw": "\"auf Nachfrage\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12531275056"
-  },
-  {
-    "id": "osm-node-12752720379",
-    "name": "Bornaer Hofladen",
-    "name_is_fallback": false,
-    "lat": 51.314671,
-    "lon": 13.186368,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Oschatzer Straße 19",
-      "postcode": "04758",
-      "city": "Liebschützberg",
-      "formatted": "Oschatzer Straße 19, 04758 Liebschützberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 3435 988367"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12752720379"
-  },
-  {
-    "id": "osm-node-13348331240",
-    "name": "Hofladen Schmidt",
-    "name_is_fallback": false,
-    "lat": 50.543419,
-    "lon": 12.137508,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Schloßstraße 6",
-      "postcode": "08547",
-      "city": "Plauen",
-      "formatted": "Schloßstraße 6, 08547 Plauen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 3741 5957748"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13348331240"
-  },
-  {
     "id": "osm-node-13531945647",
     "name": "Falk Schaarschmidt",
     "name_is_fallback": false,
@@ -40067,72 +37900,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13531945647"
-  },
-  {
-    "id": "osm-node-13531945648",
-    "name": "Frank Weiße",
-    "name_is_fallback": false,
-    "lat": 50.7374,
-    "lon": 12.946261,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"auf Nachfrage\"",
-      "self_service": null,
-      "raw": "\"auf Nachfrage\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13531945648"
   },
   {
     "id": "osm-node-13545483199",
@@ -40201,198 +37968,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13545483199"
   },
   {
-    "id": "osm-node-13626484729",
-    "name": "Schmidt",
-    "name_is_fallback": false,
-    "lat": 50.803813,
-    "lon": 12.94832,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"auf Nachfrage\"",
-      "self_service": null,
-      "raw": "\"auf Nachfrage\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13626484729"
-  },
-  {
-    "id": "osm-node-13664777059",
-    "name": "Naturhof Cosul",
-    "name_is_fallback": false,
-    "lat": 51.117326,
-    "lon": 14.471486,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Cosul 22b",
-      "postcode": "02692",
-      "city": "Großpostwitz/O.L.",
-      "formatted": "Cosul 22b, 02692 Großpostwitz/O.L."
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 35938 986479"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13664777059"
-  },
-  {
-    "id": "osm-node-14148004096",
-    "name": "Vogelberg-Imkerei",
-    "name_is_fallback": false,
-    "lat": 51.311959,
-    "lon": 13.35259,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"auf Nachfrage\"",
-      "self_service": null,
-      "raw": "\"auf Nachfrage\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14148004096"
-  },
-  {
     "id": "osm-way-275803050",
     "name": "Pasta Laden",
     "name_is_fallback": false,
@@ -40457,126 +38032,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/275803050"
-  },
-  {
-    "id": "osm-way-322514022",
-    "name": "Bio Hofladen Grünheide",
-    "name_is_fallback": false,
-    "lat": 50.481277,
-    "lon": 12.450343,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Waldhofstraße 27",
-      "postcode": "08209",
-      "city": "Auerbach",
-      "formatted": "Waldhofstraße 27, 08209 Auerbach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 3744 224080"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/322514022"
-  },
-  {
-    "id": "osm-way-792498954",
-    "name": "Direktvermarktung Familie Bretschneider",
-    "name_is_fallback": false,
-    "lat": 50.542402,
-    "lon": 12.507248,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kastanienweg 7",
-      "postcode": "08237",
-      "city": "Steinberg",
-      "formatted": "Kastanienweg 7, 08237 Steinberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 37462 7497"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/792498954"
   },
   {
     "id": "osm-node-2984819279",
@@ -41179,68 +38634,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11750710612"
-  },
-  {
-    "id": "osm-node-11795451744",
-    "name": "Vendos 24/7",
-    "name_is_fallback": false,
-    "lat": 51.320355,
-    "lon": 12.3738,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Su,PH 00:00-00:00",
-      "raw": "Mo-Su,PH 00:00-00:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11795451744"
   },
   {
     "id": "osm-node-12036049765",
@@ -42558,66 +39951,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1114895932"
   },
   {
-    "id": "osm-node-564857956",
-    "name": "Hofladen Peretzki",
-    "name_is_fallback": false,
-    "lat": 50.8885,
-    "lon": 12.728342,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 08:00-18:00; Sa 08:30-12:00",
-      "self_service": null,
-      "raw": "Fr 08:00-18:00; Sa 08:30-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/564857956"
-  },
-  {
     "id": "osm-node-3204520692",
     "name": "Entzian",
     "name_is_fallback": false,
@@ -42821,68 +40154,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5306206992"
   },
   {
-    "id": "osm-node-7598567672",
-    "name": "Hauschlachtbetrieb Jenkner",
-    "name_is_fallback": false,
-    "lat": 50.679619,
-    "lon": 12.607219,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Karl-Marx-Straße 60",
-      "postcode": "08134",
-      "city": "Wildenfels",
-      "formatted": "Karl-Marx-Straße 60, 08134 Wildenfels"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7598567672"
-  },
-  {
     "id": "osm-node-8163166727",
     "name": "Hobby-Imkerei Weigandt",
     "name_is_fallback": false,
@@ -43081,126 +40352,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9038601856"
   },
   {
-    "id": "osm-node-9043443046",
-    "name": "Klostergut",
-    "name_is_fallback": false,
-    "lat": 50.873224,
-    "lon": 10.975445,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 09:00-11:00",
-      "self_service": null,
-      "raw": "Mo-Su 09:00-11:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9043443046"
-  },
-  {
-    "id": "osm-node-9062819087",
-    "name": "Kleingartenstände Kötzschenbroda",
-    "name_is_fallback": false,
-    "lat": 51.101373,
-    "lon": 13.63438,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"Sommer und Herbst\"",
-      "self_service": null,
-      "raw": "\"Sommer und Herbst\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Mehrere Stände entlang des Weges während der Erntesaison",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9062819087"
-  },
-  {
     "id": "osm-node-9194852435",
     "name": "Horst Süß",
     "name_is_fallback": false,
@@ -43394,186 +40545,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9407357882"
   },
   {
-    "id": "osm-node-9694503655",
-    "name": "Lehnchen",
-    "name_is_fallback": false,
-    "lat": 50.988007,
-    "lon": 10.929533,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Sa 12:00-17:00",
-      "self_service": null,
-      "raw": "Sa 12:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9694503655"
-  },
-  {
-    "id": "osm-node-9735532294",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 50.996975,
-    "lon": 13.615441,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th-Fr 14:00-18:00, Sa 09:00-13:00",
-      "self_service": null,
-      "raw": "Th-Fr 14:00-18:00, Sa 09:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9735532294"
-  },
-  {
-    "id": "osm-node-9895668709",
-    "name": "Familie Robert",
-    "name_is_fallback": true,
-    "lat": 51.084883,
-    "lon": 14.020112,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu, Sa",
-      "self_service": null,
-      "raw": "Tu, Sa"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9895668709"
-  },
-  {
     "id": "osm-node-10864337449",
     "name": "Agrargenossenschaft Drei Eichen eG Leubsdorf",
     "name_is_fallback": true,
@@ -43632,126 +40603,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10864337449"
-  },
-  {
-    "id": "osm-node-10896942108",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 50.842702,
-    "lon": 13.738727,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Sa-Su 10:00+",
-      "self_service": null,
-      "raw": "Sa-Su 10:00+"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10896942108"
-  },
-  {
-    "id": "osm-node-12195412474",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 51.179525,
-    "lon": 12.784719,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Sa,Su 11:00-18:00",
-      "self_service": null,
-      "raw": "Sa,Su 11:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12195412474"
   },
   {
     "id": "osm-node-12206762677",
@@ -43818,66 +40669,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12206762677"
-  },
-  {
-    "id": "osm-node-12593826825",
-    "name": "Meissner Obstgarten Geisler",
-    "name_is_fallback": false,
-    "lat": 51.123397,
-    "lon": 13.496545,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-We,Fr 09:00-16:30; Th 09:00-17:00; Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "Mo-We,Fr 09:00-16:30; Th 09:00-17:00; Sa 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12593826825"
   },
   {
     "id": "osm-node-12784543848",
@@ -44213,126 +41004,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14152285271"
-  },
-  {
-    "id": "osm-node-14226003012",
-    "name": "Hofladen Kleinrettbach",
-    "name_is_fallback": false,
-    "lat": 50.935905,
-    "lon": 10.886151,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-18:00; Sa 08:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-18:00; Sa 08:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14226003012"
-  },
-  {
-    "id": "osm-node-14322616152",
-    "name": "Ross & Rettich",
-    "name_is_fallback": false,
-    "lat": 50.683346,
-    "lon": 10.914803,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We-Fr 10:00-18:00",
-      "self_service": null,
-      "raw": "We-Fr 10:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14322616152"
   },
   {
     "id": "osm-way-797540678",
@@ -44746,486 +41417,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14264518439"
   },
   {
-    "id": "osm-node-604982559",
-    "name": "Ökoladen Lindenmüller",
-    "name_is_fallback": false,
-    "lat": 50.950223,
-    "lon": 13.834489,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Sürßen 7",
-      "postcode": "01809",
-      "city": "Dohna",
-      "formatted": "Sürßen 7, 01809 Dohna"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/604982559"
-  },
-  {
-    "id": "osm-node-1275868867",
-    "name": "Фермерская лавка (Helbigsdorf)",
-    "name_is_fallback": true,
-    "lat": 50.810069,
-    "lon": 13.371306,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Helbigsdorf 35",
-      "postcode": "09619",
-      "city": "Mulda/Sa.",
-      "formatted": "Helbigsdorf 35, 09619 Mulda/Sa."
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1275868867"
-  },
-  {
-    "id": "osm-node-3914810154",
-    "name": "Фермерская лавка (Kastanienweg)",
-    "name_is_fallback": true,
-    "lat": 51.465928,
-    "lon": 11.513845,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kastanienweg 7",
-      "postcode": "06295",
-      "city": "Lutherstadt Eisleben",
-      "formatted": "Kastanienweg 7, 06295 Lutherstadt Eisleben"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3914810154"
-  },
-  {
-    "id": "osm-node-4271773488",
-    "name": "Hofladen Heike und Jörg Grimm",
-    "name_is_fallback": false,
-    "lat": 50.721773,
-    "lon": 12.753588,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lichtensteiner Straße 12",
-      "postcode": "09399",
-      "city": "Niederwürschnitz",
-      "formatted": "Lichtensteiner Straße 12, 09399 Niederwürschnitz"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4271773488"
-  },
-  {
-    "id": "osm-node-9940579273",
-    "name": "Kühnerts Hofladen",
-    "name_is_fallback": false,
-    "lat": 50.718988,
-    "lon": 12.547613,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Pöhlauer Straße 95",
-      "postcode": "08066",
-      "city": "Zwickau",
-      "formatted": "Pöhlauer Straße 95, 08066 Zwickau"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9940579273"
-  },
-  {
-    "id": "osm-node-10313177969",
-    "name": "Фермерская лавка (Amtmann-Wincopp-Straße)",
-    "name_is_fallback": true,
-    "lat": 50.968212,
-    "lon": 10.892628,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Amtmann-Wincopp-Straße 20",
-      "postcode": "99092",
-      "city": "Erfurt",
-      "formatted": "Amtmann-Wincopp-Straße 20, 99092 Erfurt"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10313177969"
-  },
-  {
-    "id": "osm-node-12079863537",
-    "name": "Fräulein Lottas Hofladen",
-    "name_is_fallback": false,
-    "lat": 51.077356,
-    "lon": 10.863864,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lange Straße 57a",
-      "postcode": "99100",
-      "city": "Dachwig",
-      "formatted": "Lange Straße 57a, 99100 Dachwig"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12079863537"
-  },
-  {
-    "id": "osm-node-12151124912",
-    "name": "Hofladen Schmalkalden",
-    "name_is_fallback": false,
-    "lat": 50.718654,
-    "lon": 10.464208,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Näherstiller Straße 27",
-      "postcode": "98574",
-      "city": "Schmalkalden",
-      "formatted": "Näherstiller Straße 27, 98574 Schmalkalden"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12151124912"
-  },
-  {
     "id": "osm-node-12919589894",
     "name": "Gönnataler Wurstautomat + Eierautomat",
     "name_is_fallback": false,
@@ -45361,246 +41552,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13708184513"
-  },
-  {
-    "id": "osm-node-14032079234",
-    "name": "Obsthof Bosse - Verkaufsstand",
-    "name_is_fallback": false,
-    "lat": 51.495165,
-    "lon": 10.776674,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Freiherr-vom-Stein-Straße",
-      "postcode": "99734",
-      "city": "Nordhausen",
-      "formatted": "Freiherr-vom-Stein-Straße, 99734 Nordhausen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14032079234"
-  },
-  {
-    "id": "osm-way-92409226",
-    "name": "Фермерская лавка (Goetheweg)",
-    "name_is_fallback": true,
-    "lat": 50.862131,
-    "lon": 12.813234,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Goetheweg 112",
-      "postcode": "09247",
-      "city": "Chemnitz",
-      "formatted": "Goetheweg 112, 09247 Chemnitz"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/92409226"
-  },
-  {
-    "id": "osm-way-154734074",
-    "name": "Hofladen Ponickau",
-    "name_is_fallback": false,
-    "lat": 51.341784,
-    "lon": 13.768225,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Finkenmühlenweg 2",
-      "postcode": "01561",
-      "city": "Thiendorf",
-      "formatted": "Finkenmühlenweg 2, 01561 Thiendorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/154734074"
-  },
-  {
-    "id": "osm-way-233308334",
-    "name": "Rita Baumbach",
-    "name_is_fallback": false,
-    "lat": 50.771922,
-    "lon": 11.071141,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Schwarzburger Straße 2",
-      "postcode": "99326",
-      "city": "Stadtilm",
-      "formatted": "Schwarzburger Straße 2, 99326 Stadtilm"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/233308334"
   },
   {
     "id": "osm-way-338411636",
@@ -45739,126 +41690,6 @@
     "osm_url": "https://www.openstreetmap.org/way/338414306"
   },
   {
-    "id": "osm-way-603658267",
-    "name": "Фермерская лавка (Lindenstraße)",
-    "name_is_fallback": true,
-    "lat": 51.261681,
-    "lon": 14.158618,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lindenstraße",
-      "postcode": "01920",
-      "city": "Nebelschütz",
-      "formatted": "Lindenstraße, 01920 Nebelschütz"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/603658267"
-  },
-  {
-    "id": "osm-way-967508354",
-    "name": "Hofladen Lippach (Flurstedt)",
-    "name_is_fallback": false,
-    "lat": 51.058007,
-    "lon": 11.555395,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "In Flurstedt 14a",
-      "postcode": "99518",
-      "city": "Bad Sulza",
-      "formatted": "In Flurstedt 14a, 99518 Bad Sulza"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/967508354"
-  },
-  {
     "id": "osm-node-5306206991",
     "name": "Автомат • Land- und Wildfleischerei Schempp",
     "name_is_fallback": true,
@@ -45925,66 +41756,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5306206991"
-  },
-  {
-    "id": "osm-node-5459842936",
-    "name": "Brauhof / Brückenborn",
-    "name_is_fallback": false,
-    "lat": 51.022552,
-    "lon": 11.514856,
-    "region_id": "de-sachsen-thueringen",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 3644 651 9601"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5459842936"
   },
   {
     "id": "osm-node-5537190022",

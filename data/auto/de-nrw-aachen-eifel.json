@@ -1717,7 +1717,7 @@
       "workshops": false
     },
     "notes": null,
-    "organic": true,
+    "organic": false,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -6761,76 +6761,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1372041930"
   },
   {
-    "id": "osm-node-6173259710",
-    "name": "Waldhausener Milchstübchen",
-    "name_is_fallback": false,
-    "lat": 50.747783,
-    "lon": 6.099686,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_confirmed": [
-      "raw_milk",
-      "milk"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "I. Rote-Haag-Weg",
-      "postcode": null,
-      "city": null,
-      "formatted": "I. Rote-Haag-Weg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6173259710"
-  },
-  {
     "id": "osm-node-11091454130",
     "name": "Hofladen Fuchs",
     "name_is_fallback": false,
@@ -7125,7 +7055,7 @@
       "workshops": false
     },
     "notes": null,
-    "organic": true,
+    "organic": false,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -7651,6 +7581,77 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4561809327"
+  },
+  {
+    "id": "osm-node-6173259710",
+    "name": "Waldhausener Milchstübchen",
+    "name_is_fallback": false,
+    "lat": 50.747783,
+    "lon": 6.099686,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [
+      "raw_milk"
+    ],
+    "products_inferred": [
+      "milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "I. Rote-Haag-Weg",
+      "postcode": null,
+      "city": null,
+      "formatted": "I. Rote-Haag-Weg"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6173259710"
   },
   {
     "id": "osm-node-9481331797",
@@ -8788,78 +8789,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11883828224"
   },
   {
-    "id": "osm-node-12192854875",
-    "name": "Фермерская лавка • Мясо, Овощи",
-    "name_is_fallback": true,
-    "lat": 50.75911,
-    "lon": 6.03681,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce",
-      "bakery"
-    ],
-    "products_l2": [
-      "meat_general",
-      "vegetables",
-      "bread"
-    ],
-    "products_confirmed": [
-      "meat_general",
-      "vegetables",
-      "bread"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Sa 10:00-15:00",
-      "self_service": null,
-      "raw": "Sa 10:00-15:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12192854875"
-  },
-  {
     "id": "osm-node-13374745164",
     "name": "Автомат • ADL Vending GmbH",
     "name_is_fallback": true,
@@ -9899,66 +9828,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13519048262"
   },
   {
-    "id": "osm-node-3859057718",
-    "name": "Annahof",
-    "name_is_fallback": false,
-    "lat": 50.761255,
-    "lon": 7.050038,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Fr 09:45-12:30, Th,Fr 14:30-18:00, Sa 09:00-13:00",
-      "self_service": null,
-      "raw": "Tu-Fr 09:45-12:30, Th,Fr 14:30-18:00, Sa 09:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Von-den-Driesch-Straße 4",
-      "postcode": "53117",
-      "city": "Bonn",
-      "formatted": "Von-den-Driesch-Straße 4, 53117 Bonn"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3859057718"
-  },
-  {
     "id": "osm-node-6764777850",
     "name": "Hofverkauf Berta Roevenich",
     "name_is_fallback": false,
@@ -10372,6 +10241,75 @@
     "osm_url": "https://www.openstreetmap.org/node/11688663697"
   },
   {
+    "id": "osm-node-12192854875",
+    "name": "Фермерская лавка • Мясо, Овощи",
+    "name_is_fallback": true,
+    "lat": 50.75911,
+    "lon": 6.03681,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "meat",
+      "produce"
+    ],
+    "products_l2": [
+      "meat_general",
+      "vegetables"
+    ],
+    "products_confirmed": [
+      "meat_general",
+      "vegetables"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Sa 10:00-15:00",
+      "self_service": null,
+      "raw": "Sa 10:00-15:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12192854875"
+  },
+  {
     "id": "osm-node-14333587798",
     "name": "Автомат • Hofladen Pude-Nolden",
     "name_is_fallback": true,
@@ -10580,66 +10518,6 @@
     "osm_url": "https://www.openstreetmap.org/way/150077023"
   },
   {
-    "id": "osm-way-267952388",
-    "name": "Hofladen Ockenfels",
-    "name_is_fallback": false,
-    "lat": 50.61037,
-    "lon": 7.139782,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 09:00-17:30",
-      "self_service": null,
-      "raw": "Mo-Sa 09:00-17:30"
-    },
-    "payments": [],
-    "address": {
-      "street": "Weißer Weg 4",
-      "postcode": "53343",
-      "city": "Wachtberg",
-      "formatted": "Weißer Weg 4, 53343 Wachtberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/267952388"
-  },
-  {
     "id": "osm-node-775155526",
     "name": "Gemüsehof Mertens",
     "name_is_fallback": false,
@@ -10772,74 +10650,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3667157811"
-  },
-  {
-    "id": "osm-node-6434631073",
-    "name": "Apollonia Hof Der Hofladen",
-    "name_is_fallback": false,
-    "lat": 50.578848,
-    "lon": 6.946048,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "meat"
-    ],
-    "products_l2": [
-      "poultry"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "poultry"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6434631073"
   },
   {
     "id": "osm-node-8328261401",
@@ -11176,68 +10986,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14123760395"
   },
   {
-    "id": "osm-way-1387786536",
-    "name": "Bauernhof Höller / Johannishof Kleinbüllesheim",
-    "name_is_fallback": false,
-    "lat": 50.67659,
-    "lon": 6.831675,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Am Heiligenhäuschen 15",
-      "postcode": "53881",
-      "city": "Euskirchen",
-      "formatted": "Am Heiligenhäuschen 15, 53881 Euskirchen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 173 2851114"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Gartenhäuschen mit Verkaufsautomat",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1387786536"
-  },
-  {
     "id": "osm-node-5643625610",
     "name": "Автомат • Kernbachhof",
     "name_is_fallback": true,
@@ -11443,66 +11191,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10899998620"
   },
   {
-    "id": "osm-node-505821116",
-    "name": "Hofladen Weißweiler",
-    "name_is_fallback": false,
-    "lat": 50.609386,
-    "lon": 7.087883,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Villiper Weg 1",
-      "postcode": "53343",
-      "city": "Wachtberg",
-      "formatted": "Villiper Weg 1, 53343 Wachtberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2225 13969"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/505821116"
-  },
-  {
     "id": "osm-node-1317057323",
     "name": "Spargelhof Saß",
     "name_is_fallback": false,
@@ -11699,126 +11387,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4746488238"
-  },
-  {
-    "id": "osm-node-4935180007",
-    "name": "Fruchthof Habbig",
-    "name_is_fallback": false,
-    "lat": 50.636714,
-    "lon": 6.857987,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Palmersheimer Straße 17",
-      "postcode": "53881",
-      "city": "Euskirchen",
-      "formatted": "Palmersheimer Straße 17, 53881 Euskirchen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2255 2424"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4935180007"
-  },
-  {
-    "id": "osm-node-6128049246",
-    "name": "Vitaminkiste",
-    "name_is_fallback": false,
-    "lat": 50.763406,
-    "lon": 6.472642,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Gerichtsweg 4",
-      "postcode": "52355",
-      "city": "Düren",
-      "formatted": "Gerichtsweg 4, 52355 Düren"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2421 56270"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6128049246"
   },
   {
     "id": "osm-node-8811305902",
@@ -12028,66 +11596,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9885941842"
   },
   {
-    "id": "osm-node-10275627146",
-    "name": "Der Bauernladen",
-    "name_is_fallback": false,
-    "lat": 50.546073,
-    "lon": 7.11055,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Wilhelmstraße 58b",
-      "postcode": "53474",
-      "city": "Bad Neuenahr-Ahrweiler",
-      "formatted": "Wilhelmstraße 58b, 53474 Bad Neuenahr-Ahrweiler"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2641 901378"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10275627146"
-  },
-  {
     "id": "osm-node-10776082989",
     "name": "Eierhof Mützeler Eierstand",
     "name_is_fallback": true,
@@ -12152,66 +11660,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10776082989"
-  },
-  {
-    "id": "osm-node-11470971877",
-    "name": "Himmel & Erde Hofladen",
-    "name_is_fallback": false,
-    "lat": 50.824604,
-    "lon": 7.089811,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Uckendorfer Straße 11",
-      "postcode": "53859",
-      "city": "Niederkassel",
-      "formatted": "Uckendorfer Straße 11, 53859 Niederkassel"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2208 919480"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11470971877"
   },
   {
     "id": "osm-node-12108486301",
@@ -12280,90 +11728,30 @@
     "osm_url": "https://www.openstreetmap.org/node/12108486301"
   },
   {
-    "id": "osm-way-117330012",
-    "name": "Eschmarer Futterladen",
+    "id": "osm-node-6434631073",
+    "name": "Apollonia Hof Der Hofladen",
     "name_is_fallback": false,
-    "lat": 50.791693,
-    "lon": 7.110717,
+    "lat": 50.578848,
+    "lon": 6.946048,
     "region_id": "de-nrw-aachen-eifel",
     "country": "DE",
     "categories": [
       "farm_shop"
     ],
     "craft": null,
-    "is_24_7": false,
+    "is_24_7": true,
     "is_vending": false,
     "products_l1": [],
     "products_l2": [],
     "products_confirmed": [],
     "products_inferred": [],
     "hours": {
-      "shop": null,
+      "shop": "24/7",
       "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Rheinstraße 38",
-      "postcode": "53844",
-      "city": "Troisdorf",
-      "formatted": "Rheinstraße 38, 53844 Troisdorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2241 42169"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/117330012"
-  },
-  {
-    "id": "osm-node-7556743066",
-    "name": "Obstbau Felten",
-    "name_is_fallback": false,
-    "lat": 50.630947,
-    "lon": 7.026962,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-19:00; Sa 08:00-17:30; Su 09:00-17:30",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-19:00; Sa 08:00-17:30; Su 09:00-17:30"
+      "raw": "24/7"
     },
     "payments": [
-      "card"
+      "cash"
     ],
     "address": {
       "street": null,
@@ -12399,7 +11787,7 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7556743066"
+    "osm_url": "https://www.openstreetmap.org/node/6434631073"
   },
   {
     "id": "osm-node-7787089416",
@@ -12522,69 +11910,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8402183734"
   },
   {
-    "id": "osm-node-9881458030",
-    "name": "Автомат • Obst-Gemüsebau Früh, Madbachstr. 81, 53359 Rheinbach",
-    "name_is_fallback": true,
-    "lat": 50.619279,
-    "lon": 6.933355,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 2255 2626"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9881458030"
-  },
-  {
     "id": "osm-node-12407449967",
     "name": "Автомат • Milchhof Schäfer",
     "name_is_fallback": true,
@@ -12653,66 +11978,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12407449967"
-  },
-  {
-    "id": "osm-node-1344121769",
-    "name": "Hofladen Leif",
-    "name_is_fallback": false,
-    "lat": 50.403934,
-    "lon": 6.830739,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Fr 08:00-13:00; Sa 07:00-13:00",
-      "self_service": null,
-      "raw": "Tu-Fr 08:00-13:00; Sa 07:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1344121769"
   },
   {
     "id": "osm-node-4787696231",
@@ -12847,126 +12112,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4788407468"
   },
   {
-    "id": "osm-node-6030544752",
-    "name": "Hofladen Brüsseler",
-    "name_is_fallback": false,
-    "lat": 50.793717,
-    "lon": 6.084662,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-18:00; Sa 09:00-14:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-18:00; Sa 09:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6030544752"
-  },
-  {
-    "id": "osm-node-6085573768",
-    "name": "EiScienceShop",
-    "name_is_fallback": false,
-    "lat": 50.71386,
-    "lon": 7.206553,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 14:00-16:00",
-      "self_service": null,
-      "raw": "Fr 14:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6085573768"
-  },
-  {
     "id": "osm-node-7266625188",
     "name": "Weinhandel Heidbüchel",
     "name_is_fallback": false,
@@ -13031,126 +12176,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7266625188"
-  },
-  {
-    "id": "osm-node-7661102205",
-    "name": "Hofladen Sampels",
-    "name_is_fallback": false,
-    "lat": 50.56412,
-    "lon": 6.96694,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Fr 10:00-19:00; Sa,Su 10:00-18:00",
-      "self_service": null,
-      "raw": "Tu-Fr 10:00-19:00; Sa,Su 10:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7661102205"
-  },
-  {
-    "id": "osm-node-8167953672",
-    "name": "Honert'Hof",
-    "name_is_fallback": false,
-    "lat": 50.594696,
-    "lon": 6.929535,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "07:00-19:00",
-      "self_service": null,
-      "raw": "07:00-19:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8167953672"
   },
   {
     "id": "osm-node-10031778644",
@@ -13277,66 +12302,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12163559275"
-  },
-  {
-    "id": "osm-node-13794894970",
-    "name": "Hofladen Feucht",
-    "name_is_fallback": false,
-    "lat": 50.8442,
-    "lon": 6.420908,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th,Fr 09:00-18:00; Sa 09:00-13:00; PH off",
-      "self_service": null,
-      "raw": "Th,Fr 09:00-18:00; Sa 09:00-13:00; PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13794894970"
   },
   {
     "id": "osm-node-14367873602",
@@ -13616,66 +12581,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13174745745"
   },
   {
-    "id": "osm-node-3649011403",
-    "name": "Автомат • Nessler Hof",
-    "name_is_fallback": true,
-    "lat": 50.802659,
-    "lon": 6.970463,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Staffelsweg 70",
-      "postcode": "50389",
-      "city": "Wesseling",
-      "formatted": "Staffelsweg 70, 50389 Wesseling"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3649011403"
-  },
-  {
     "id": "osm-node-3813929358",
     "name": "Gut Paffenbroich",
     "name_is_fallback": false,
@@ -13745,126 +12650,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3813929358"
   },
   {
-    "id": "osm-node-4603519496",
-    "name": "Hof Lenzen",
-    "name_is_fallback": false,
-    "lat": 50.705437,
-    "lon": 6.469935,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Rather Straße 106",
-      "postcode": "52385",
-      "city": "Nideggen",
-      "formatted": "Rather Straße 106, 52385 Nideggen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4603519496"
-  },
-  {
-    "id": "osm-node-5641474387",
-    "name": "Hofladen Schürheck",
-    "name_is_fallback": false,
-    "lat": 50.807899,
-    "lon": 7.023493,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Rheinstraße 132",
-      "postcode": "50389",
-      "city": "Wesseling",
-      "formatted": "Rheinstraße 132, 50389 Wesseling"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5641474387"
-  },
-  {
     "id": "osm-node-5659225510",
     "name": "Фермерская лавка • Клубника, Ягоды",
     "name_is_fallback": true,
@@ -13931,135 +12716,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5659225510"
-  },
-  {
-    "id": "osm-node-8010132136",
-    "name": "Фермерская лавка (Reichsstraße)",
-    "name_is_fallback": true,
-    "lat": 50.688253,
-    "lon": 6.811634,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Reichsstraße 1",
-      "postcode": "53881",
-      "city": "Euskirchen",
-      "formatted": "Reichsstraße 1, 53881 Euskirchen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8010132136"
-  },
-  {
-    "id": "osm-node-10616179437",
-    "name": "Фермерский автомат • Яйца, Картофель",
-    "name_is_fallback": true,
-    "lat": 50.738803,
-    "lon": 7.027003,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "potatoes"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10616179437"
   },
   {
     "id": "osm-node-12513911803",
@@ -14199,126 +12855,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13921051640"
   },
   {
-    "id": "osm-way-167037222",
-    "name": "Hof Steinrausch",
-    "name_is_fallback": false,
-    "lat": 50.256462,
-    "lon": 6.412533,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hauptstraße 63",
-      "postcode": "54595",
-      "city": "Gondenbrett",
-      "formatted": "Hauptstraße 63, 54595 Gondenbrett"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/167037222"
-  },
-  {
-    "id": "osm-way-251064101",
-    "name": "Obsthof Johannes Auen",
-    "name_is_fallback": false,
-    "lat": 50.639531,
-    "lon": 7.17356,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Konrad-Adenauer-Straße 96",
-      "postcode": null,
-      "city": "Wachtberg",
-      "formatted": "Konrad-Adenauer-Straße 96, Wachtberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/251064101"
-  },
-  {
     "id": "osm-way-399198881",
     "name": "Obsthof Schwind Obst-Verkaufsautomaten",
     "name_is_fallback": false,
@@ -14385,66 +12921,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/399198881"
-  },
-  {
-    "id": "osm-way-465177030",
-    "name": "Hofverkauf Kühlwetter",
-    "name_is_fallback": false,
-    "lat": 50.637527,
-    "lon": 7.093372,
-    "region_id": "de-nrw-aachen-eifel",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Villiper Hauptstraße 15",
-      "postcode": null,
-      "city": null,
-      "formatted": "Villiper Hauptstraße 15"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/465177030"
   },
   {
     "id": "osm-way-1410662078",
@@ -15120,6 +13596,72 @@
     "osm_url": "https://www.openstreetmap.org/node/6755729778"
   },
   {
+    "id": "osm-node-10616179437",
+    "name": "Автомат с яйцами",
+    "name_is_fallback": true,
+    "lat": 50.738803,
+    "lon": 7.027003,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10616179437"
+  },
+  {
     "id": "osm-node-11352306505",
     "name": "Hühnerhotel Heiden",
     "name_is_fallback": false,
@@ -15514,6 +14056,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14061917343"
+  },
+  {
+    "id": "osm-node-14523597309",
+    "name": "Пасека • Мёд",
+    "name_is_fallback": true,
+    "lat": 50.497954,
+    "lon": 6.428809,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "products_confirmed": [
+      "honey"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14523597309"
   },
   {
     "id": "osm-way-27825358",

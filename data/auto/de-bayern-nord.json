@@ -380,6 +380,95 @@
     "osm_url": "https://www.openstreetmap.org/node/5575518699"
   },
   {
+    "id": "osm-node-4546401367",
+    "name": "Wirth's Hof",
+    "name_is_fallback": false,
+    "lat": 49.626983,
+    "lon": 10.937828,
+    "region_id": "de-bayern-nord",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "produce",
+      "honey_pantry",
+      "drinks"
+    ],
+    "products_l2": [
+      "eggs",
+      "potatoes",
+      "apples",
+      "vegetables",
+      "honey",
+      "jam",
+      "oil",
+      "pasta",
+      "preserves",
+      "juice"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "potatoes",
+      "apples",
+      "vegetables",
+      "honey",
+      "jam",
+      "oil",
+      "pasta",
+      "preserves",
+      "juice"
+    ],
+    "hours": {
+      "shop": "PH,Mo-Su 09:00-20:00",
+      "self_service": null,
+      "raw": "PH,Mo-Su 09:00-20:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Brühl 2",
+      "postcode": "91056",
+      "city": "Erlangen",
+      "formatted": "Brühl 2, 91056 Erlangen"
+    },
+    "contacts": {
+      "website": "https://www.wirths-hof.de",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Aus eigenem Anbau: Kartoffeln, Apfelsaft Speise-, Zier- und Halloween-Kürbisse, Zugekauft: Honig, Nudeln,Fruchtaufstriche, Eier, eingewecktes Gemüse, Kürbiskernprodukte, Rapsöl, Brennholz, ...",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4546401367"
+  },
+  {
     "id": "osm-node-7432880176",
     "name": "Lern- und Erlebnishof Eichenmüller",
     "name_is_fallback": false,
@@ -635,93 +724,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7438685003"
   },
   {
-    "id": "osm-node-4546401367",
-    "name": "Wirth's Hof",
-    "name_is_fallback": false,
-    "lat": 49.626983,
-    "lon": 10.937828,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes",
-      "apples",
-      "vegetables",
-      "honey",
-      "jam",
-      "oil",
-      "pasta",
-      "juice"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "potatoes",
-      "apples",
-      "vegetables",
-      "honey",
-      "jam",
-      "oil",
-      "pasta",
-      "juice"
-    ],
-    "hours": {
-      "shop": "PH,Mo-Su 09:00-20:00",
-      "self_service": null,
-      "raw": "PH,Mo-Su 09:00-20:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Brühl 2",
-      "postcode": "91056",
-      "city": "Erlangen",
-      "formatted": "Brühl 2, 91056 Erlangen"
-    },
-    "contacts": {
-      "website": "https://www.wirths-hof.de",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Aus eigenem Anbau: Kartoffeln, Apfelsaft Speise-, Zier- und Halloween-Kürbisse, Zugekauft: Honig, Nudeln,Fruchtaufstriche, Eier, eingewecktes Gemüse, Kürbiskernprodukte, Rapsöl, Brennholz, ...",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4546401367"
-  },
-  {
     "id": "osm-node-848935016",
     "name": "Der Dorfladen",
     "name_is_fallback": false,
@@ -942,7 +944,7 @@
     },
     "contacts": {
       "website": "https://www.wendlers-hofladen.com/",
-      "phone": "+49 9131 603702;+49 170 7101802"
+      "phone": "+49 9131 603702"
     },
     "amenities": {
       "tasting": false,
@@ -1042,7 +1044,7 @@
       "workshops": false
     },
     "notes": "Angebot: Obst, Gemüse & Kartoffeln, Getreide (Weizen, Roggen, Dinkel, Einkorn, Nackthafer, Emmer), Brot & Backwaren, Eier, Fleisch & Wurst, Käse, Milch, Wein",
-    "organic": true,
+    "organic": false,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -3651,72 +3653,6 @@
     "osm_url": "https://www.openstreetmap.org/node/1628489803"
   },
   {
-    "id": "osm-node-2324559178",
-    "name": "Weingut Max Müller",
-    "name_is_fallback": false,
-    "lat": 49.867112,
-    "lon": 10.22611,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-18:00; Sa 10:00-16:00; Su,PH 10:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-18:00; Sa 10:00-16:00; Su,PH 10:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "97332",
-      "city": null,
-      "formatted": "97332"
-    },
-    "contacts": {
-      "website": "https://www.max-mueller.de/",
-      "phone": "+49 9381 1218"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2324559178"
-  },
-  {
     "id": "osm-node-2678733767",
     "name": "Stefansbräu",
     "name_is_fallback": false,
@@ -4842,72 +4778,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7626172104"
-  },
-  {
-    "id": "osm-node-7736811385",
-    "name": "Hopfengarten Bamberg",
-    "name_is_fallback": false,
-    "lat": 49.902995,
-    "lon": 10.901571,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th-Fr 09:00-12:00, 13:30-18:00; Sa 10:00-13:00",
-      "self_service": null,
-      "raw": "Th-Fr 09:00-12:00, 13:30-18:00; Sa 10:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "96052",
-      "city": null,
-      "formatted": "96052"
-    },
-    "contacts": {
-      "website": "https://hopfengarten-bamberg.de",
-      "phone": "+49 951 1503 1940"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": true,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7736811385"
   },
   {
     "id": "osm-node-8305729701",
@@ -10112,6 +9982,72 @@
     "osm_url": "https://www.openstreetmap.org/node/776417794"
   },
   {
+    "id": "osm-node-2324559178",
+    "name": "Weingut Max Müller",
+    "name_is_fallback": false,
+    "lat": 49.867112,
+    "lon": 10.22611,
+    "region_id": "de-bayern-nord",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Fr 09:00-18:00; Sa 10:00-16:00; Su,PH 10:00-12:00",
+      "self_service": null,
+      "raw": "Mo-Fr 09:00-18:00; Sa 10:00-16:00; Su,PH 10:00-12:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "97332",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.max-mueller.de/",
+      "phone": "+49 9381 1218"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/2324559178"
+  },
+  {
     "id": "osm-node-2357579252",
     "name": "Drechsler Gemüse- und Kutscherhof",
     "name_is_fallback": false,
@@ -10573,6 +10509,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6433882295"
+  },
+  {
+    "id": "osm-node-7736811385",
+    "name": "Hopfengarten Bamberg",
+    "name_is_fallback": false,
+    "lat": 49.902995,
+    "lon": 10.901571,
+    "region_id": "de-bayern-nord",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Th-Fr 09:00-12:00, 13:30-18:00; Sa 10:00-13:00",
+      "self_service": null,
+      "raw": "Th-Fr 09:00-12:00, 13:30-18:00; Sa 10:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "96052",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://hopfengarten-bamberg.de",
+      "phone": "+49 951 1503 1940"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": true,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7736811385"
   },
   {
     "id": "osm-node-8941132033",
@@ -11480,7 +11482,7 @@
     },
     "contacts": {
       "website": "https://www.brauerei-kuerzdoerfer.de",
-      "phone": "+49 160 91978835; +49 9246 9887946"
+      "phone": "+49 160 91978835"
     },
     "amenities": {
       "tasting": false,
@@ -12527,7 +12529,7 @@
       "workshops": false
     },
     "notes": null,
-    "organic": true,
+    "organic": false,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -18280,7 +18282,7 @@
     },
     "contacts": {
       "website": "https://www.bauernhof-reck.de/",
-      "phone": "+49 9725 6474;+49 151 46403944"
+      "phone": "+49 9725 6474"
     },
     "amenities": {
       "tasting": false,
@@ -21957,72 +21959,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8957701245"
   },
   {
-    "id": "osm-node-9246980882",
-    "name": "Leikeim",
-    "name_is_fallback": false,
-    "lat": 50.12452,
-    "lon": 11.238012,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "96264",
-      "city": null,
-      "formatted": "96264"
-    },
-    "contacts": {
-      "website": "https://www.leikeim.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9246980882"
-  },
-  {
     "id": "osm-node-10306274759",
     "name": "Ritter St.Georgen-Brauerei",
     "name_is_fallback": false,
@@ -22219,72 +22155,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11160747159"
-  },
-  {
-    "id": "osm-node-11247689739",
-    "name": "Blüten.Gold",
-    "name_is_fallback": false,
-    "lat": 50.08051,
-    "lon": 10.570054,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "97486",
-      "city": null,
-      "formatted": "97486"
-    },
-    "contacts": {
-      "website": "http://www.blüten.gold",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11247689739"
   },
   {
     "id": "osm-node-11377621527",
@@ -23605,72 +23475,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/419500866"
-  },
-  {
-    "id": "osm-way-589133720",
-    "name": "Brauerei Stöckel",
-    "name_is_fallback": false,
-    "lat": 49.850759,
-    "lon": 11.453874,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "4",
-      "postcode": null,
-      "city": null,
-      "formatted": "4"
-    },
-    "contacts": {
-      "website": "https://stoeckel-braeu.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/589133720"
   },
   {
     "id": "osm-way-689615763",
@@ -25497,10 +25301,10 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 50,
+      "score": 25,
       "has_address": false,
       "has_hours": true,
-      "has_contact": true,
+      "has_contact": false,
       "has_confirmed_products": false
     },
     "source": "osm",
@@ -27196,68 +27000,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5599003269"
   },
   {
-    "id": "osm-node-5643687848",
-    "name": "Holzhobelhof",
-    "name_is_fallback": false,
-    "lat": 49.344786,
-    "lon": 11.080526,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We-Sa 08:30-18:30",
-      "self_service": null,
-      "raw": "We-Sa 08:30-18:30"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Greuth 1",
-      "postcode": "90455",
-      "city": "Nürnberg",
-      "formatted": "Greuth 1, 90455 Nürnberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5643687848"
-  },
-  {
     "id": "osm-node-5694286669",
     "name": "Brauerei-Gasthaus Gradl",
     "name_is_fallback": false,
@@ -28423,68 +28165,6 @@
     "osm_url": "https://www.openstreetmap.org/way/370360942"
   },
   {
-    "id": "osm-way-1024637042",
-    "name": "Hoflädla",
-    "name_is_fallback": false,
-    "lat": 49.804487,
-    "lon": 10.986926,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "06:00-20:00",
-      "self_service": null,
-      "raw": "06:00-20:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Pfarrer-Hopfenmüller-Straße 39",
-      "postcode": "96114",
-      "city": "Hirschaid",
-      "formatted": "Pfarrer-Hopfenmüller-Straße 39, 96114 Hirschaid"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1024637042"
-  },
-  {
     "id": "osm-node-366542944",
     "name": "Hofladen Leibold",
     "name_is_fallback": false,
@@ -28794,74 +28474,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6747097191"
-  },
-  {
-    "id": "osm-node-6789254879",
-    "name": "Автомат • Florian Wendler",
-    "name_is_fallback": true,
-    "lat": 49.54696,
-    "lon": 11.031036,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [
-      "eggs"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.wendlers-hofladen.com/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6789254879"
   },
   {
     "id": "osm-node-7942200946",
@@ -31770,66 +31382,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3495386281"
   },
   {
-    "id": "osm-node-4707484003",
-    "name": "Erlebnisbauernhof Clemens Schmitt",
-    "name_is_fallback": false,
-    "lat": 49.630793,
-    "lon": 11.036743,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 09:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Su 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Bubenreuther Straße 8",
-      "postcode": "91094",
-      "city": "Langensendelbach",
-      "formatted": "Bubenreuther Straße 8, 91094 Langensendelbach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4707484003"
-  },
-  {
     "id": "osm-node-4774273658",
     "name": "Spargel- und Erdbeer-Stand",
     "name_is_fallback": false,
@@ -32165,66 +31717,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6855637917"
-  },
-  {
-    "id": "osm-node-7502792108",
-    "name": "Bauernladen Zimmermann",
-    "name_is_fallback": false,
-    "lat": 49.350087,
-    "lon": 11.057494,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 09:00-18:00; Sa 08:30-12:45",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-18:00; Sa 08:30-12:45"
-    },
-    "payments": [],
-    "address": {
-      "street": "Hans-Traut-Straße 21",
-      "postcode": "90455",
-      "city": "Nürnberg",
-      "formatted": "Hans-Traut-Straße 21, 90455 Nürnberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7502792108"
   },
   {
     "id": "osm-node-7958101329",
@@ -32693,126 +32185,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11214366482"
   },
   {
-    "id": "osm-node-11248494629",
-    "name": "Kreut 3 Käsehandwerk",
-    "name_is_fallback": false,
-    "lat": 49.087253,
-    "lon": 12.718243,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 14:00-17:00",
-      "self_service": null,
-      "raw": "Fr 14:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Kreut 3",
-      "postcode": "94357",
-      "city": "Konzell",
-      "formatted": "Kreut 3, 94357 Konzell"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11248494629"
-  },
-  {
-    "id": "osm-node-11293797930",
-    "name": "Rotes Höhenvieh aus der Regentalaue - Fuchs",
-    "name_is_fallback": false,
-    "lat": 49.214066,
-    "lon": 12.578439,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"nach Bestellung\"",
-      "self_service": null,
-      "raw": "\"nach Bestellung\""
-    },
-    "payments": [],
-    "address": {
-      "street": "Untertraubenbach 63",
-      "postcode": "93413",
-      "city": "Cham",
-      "formatted": "Untertraubenbach 63, 93413 Cham"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11293797930"
-  },
-  {
     "id": "osm-node-11427799894",
     "name": "Фермерская лавка • Яйца, Мёд",
     "name_is_fallback": true,
@@ -33011,66 +32383,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12496862166"
   },
   {
-    "id": "osm-node-12768656201",
-    "name": "Hofladen zur Krämara (Brotzeithüttla)",
-    "name_is_fallback": false,
-    "lat": 49.911712,
-    "lon": 11.012494,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Lohndorfer Weg",
-      "postcode": null,
-      "city": null,
-      "formatted": "Lohndorfer Weg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12768656201"
-  },
-  {
     "id": "osm-node-12798789892",
     "name": "Schwannen Bräu",
     "name_is_fallback": false,
@@ -33135,66 +32447,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12798789892"
-  },
-  {
-    "id": "osm-node-13849058462",
-    "name": "Hofladen Riese",
-    "name_is_fallback": false,
-    "lat": 49.478339,
-    "lon": 11.071297,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo,Tu,Th 09:00-13:00, Mo,Tu,Th 15:00-18:00, Fr 09:00-18:00, Sa 08:00-13:00",
-      "self_service": null,
-      "raw": "Mo,Tu,Th 09:00-13:00, Mo,Tu,Th 15:00-18:00, Fr 09:00-18:00, Sa 08:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Lohestraße 40",
-      "postcode": "90425",
-      "city": "Nürnberg",
-      "formatted": "Lohestraße 40, 90425 Nürnberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13849058462"
   },
   {
     "id": "osm-way-38435816",
@@ -33791,66 +33043,6 @@
     "osm_url": "https://www.openstreetmap.org/way/231499915"
   },
   {
-    "id": "osm-way-259104989",
-    "name": "Hofladen Altmühltaler Teigwaren",
-    "name_is_fallback": false,
-    "lat": 49.110848,
-    "lon": 11.277198,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 00:00-18:00, Sa 08:00-14:00",
-      "self_service": null,
-      "raw": "Mo-Fr 00:00-18:00, Sa 08:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Lohen 6",
-      "postcode": "91177",
-      "city": "Thalmässing",
-      "formatted": "Lohen 6, 91177 Thalmässing"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/259104989"
-  },
-  {
     "id": "osm-way-261400203",
     "name": "Винокурня",
     "name_is_fallback": true,
@@ -33915,66 +33107,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/261400203"
-  },
-  {
-    "id": "osm-way-320016238",
-    "name": "Hofladen Hüttner-Hof",
-    "name_is_fallback": false,
-    "lat": 49.436332,
-    "lon": 11.814213,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th 14:00-17:00",
-      "self_service": null,
-      "raw": "Th 14:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Zum Espan 12",
-      "postcode": "92224",
-      "city": "Amberg",
-      "formatted": "Zum Espan 12, 92224 Amberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/320016238"
   },
   {
     "id": "osm-way-326038407",
@@ -35896,6 +35028,72 @@
     "osm_url": "https://www.openstreetmap.org/node/8998061550"
   },
   {
+    "id": "osm-node-9246980882",
+    "name": "Leikeim",
+    "name_is_fallback": false,
+    "lat": 50.12452,
+    "lon": 11.238012,
+    "region_id": "de-bayern-nord",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "96264",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.leikeim.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9246980882"
+  },
+  {
     "id": "osm-node-9409890784",
     "name": "Lindenbräu",
     "name_is_fallback": false,
@@ -36224,6 +35422,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11090135974"
+  },
+  {
+    "id": "osm-node-11247689739",
+    "name": "Blüten.Gold",
+    "name_is_fallback": false,
+    "lat": 50.08051,
+    "lon": 10.570054,
+    "region_id": "de-bayern-nord",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "beekeeper",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "products_confirmed": [
+      "honey"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "97486",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://www.blüten.gold",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11247689739"
   },
   {
     "id": "osm-node-11691833462",
@@ -37156,6 +36420,72 @@
     "osm_url": "https://www.openstreetmap.org/way/416367511"
   },
   {
+    "id": "osm-way-589133720",
+    "name": "Brauerei Stöckel",
+    "name_is_fallback": false,
+    "lat": 49.850759,
+    "lon": 11.453874,
+    "region_id": "de-bayern-nord",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://stoeckel-braeu.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/589133720"
+  },
+  {
     "id": "osm-way-650744388",
     "name": "Brauerei Landwehr-Bräu",
     "name_is_fallback": false,
@@ -37688,6 +37018,68 @@
     "osm_url": "https://www.openstreetmap.org/node/4011573291"
   },
   {
+    "id": "osm-node-6789254879",
+    "name": "Автомат • Florian Wendler",
+    "name_is_fallback": true,
+    "lat": 49.54696,
+    "lon": 11.031036,
+    "region_id": "de-bayern-nord",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.wendlers-hofladen.com/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6789254879"
+  },
+  {
     "id": "osm-node-7817692854",
     "name": "Автомат • Archehof",
     "name_is_fallback": true,
@@ -37937,66 +37329,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11281624143"
   },
   {
-    "id": "osm-node-1454741185",
-    "name": "Naturland-Hof Ruhl",
-    "name_is_fallback": false,
-    "lat": 49.723846,
-    "lon": 10.411568,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße 4",
-      "postcode": "91483",
-      "city": "Oberscheinfeld",
-      "formatted": "Dorfstraße 4, 91483 Oberscheinfeld"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 9167 284"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1454741185"
-  },
-  {
     "id": "osm-node-2920194750",
     "name": "Hofladen Laufer Mühle",
     "name_is_fallback": false,
@@ -38061,132 +37393,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2920194750"
-  },
-  {
-    "id": "osm-node-3928973006",
-    "name": "Пасека • Мёд",
-    "name_is_fallback": true,
-    "lat": 49.503724,
-    "lon": 10.919507,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su off",
-      "self_service": null,
-      "raw": "Mo-Su off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "2 Bienenstöcke",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3928973006"
-  },
-  {
-    "id": "osm-node-6162151931",
-    "name": "Hofladen Kellermann",
-    "name_is_fallback": false,
-    "lat": 50.46898,
-    "lon": 10.440989,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Am Sportplatz 3",
-      "postcode": "98631",
-      "city": "Grabfeld",
-      "formatted": "Am Sportplatz 3, 98631 Grabfeld"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 36944 54436"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6162151931"
   },
   {
     "id": "osm-node-7470377657",
@@ -38403,66 +37609,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8170849121"
-  },
-  {
-    "id": "osm-node-9016606426",
-    "name": "Geisenhof Schöneberg",
-    "name_is_fallback": false,
-    "lat": 50.363569,
-    "lon": 10.471534,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Mendhäuser Straße 2",
-      "postcode": "97633",
-      "city": "Höchheim",
-      "formatted": "Mendhäuser Straße 2, 97633 Höchheim"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 9764 1095"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9016606426"
   },
   {
     "id": "osm-node-9108250284",
@@ -38735,72 +37881,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9952068061"
-  },
-  {
-    "id": "osm-node-10034224801",
-    "name": "Weingut Glaser-Himmelreich",
-    "name_is_fallback": false,
-    "lat": 49.859104,
-    "lon": 10.184868,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 13:00-17:00; Sa-Su 14:00-18:00; Tu off",
-      "self_service": null,
-      "raw": "Mo-Fr 13:00-17:00; Sa-Su 14:00-18:00; Tu off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10034224801"
   },
   {
     "id": "osm-node-10913894273",
@@ -39335,264 +38415,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14140442015"
-  },
-  {
-    "id": "osm-way-234431327",
-    "name": "Günter Stadelmann",
-    "name_is_fallback": false,
-    "lat": 49.635495,
-    "lon": 10.139685,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Enheim 60",
-      "postcode": "97340",
-      "city": "Enheim",
-      "formatted": "Enheim 60, 97340 Enheim"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+49 9332 59 14 48"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Marke: Bioland",
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/234431327"
-  },
-  {
-    "id": "osm-way-275823308",
-    "name": "Brauerei Schroll",
-    "name_is_fallback": false,
-    "lat": 49.864872,
-    "lon": 11.337755,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:00-19:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:00-19:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/275823308"
-  },
-  {
-    "id": "osm-way-598549907",
-    "name": "Brauerei Gradl",
-    "name_is_fallback": false,
-    "lat": 49.813044,
-    "lon": 11.525129,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:00-16:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/598549907"
-  },
-  {
-    "id": "osm-way-598557438",
-    "name": "Brauerei Gradl",
-    "name_is_fallback": false,
-    "lat": 49.812565,
-    "lon": 11.52544,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:00-16:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/598557438"
   },
   {
     "id": "osm-node-3560336465",
@@ -40346,68 +39168,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10651125330"
   },
   {
-    "id": "osm-node-11222727356",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 49.649013,
-    "lon": 11.006339,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-21:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11222727356"
-  },
-  {
     "id": "osm-node-11276796402",
     "name": "Фермерская лавка",
     "name_is_fallback": true,
@@ -40660,66 +39420,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11945097569"
-  },
-  {
-    "id": "osm-node-12196375450",
-    "name": "Автомат • BergBox",
-    "name_is_fallback": true,
-    "lat": 49.63183,
-    "lon": 11.25431,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.instagram.com/berg.box",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12196375450"
   },
   {
     "id": "osm-node-12288958991",
@@ -43021,126 +41721,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4005150289"
   },
   {
-    "id": "osm-node-4230235004",
-    "name": "Hofladen Erlebnisernte",
-    "name_is_fallback": false,
-    "lat": 49.831002,
-    "lon": 10.918859,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 13:00-17:00; Sa 09:30-16:00",
-      "self_service": null,
-      "raw": "Mo-Fr 13:00-17:00; Sa 09:30-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4230235004"
-  },
-  {
-    "id": "osm-node-4278523489",
-    "name": "Graf - Der Hofladen",
-    "name_is_fallback": false,
-    "lat": 49.031083,
-    "lon": 12.0478,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-18:00; Sa 08:00-14:00",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-18:00; Sa 08:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4278523489"
-  },
-  {
     "id": "osm-node-7378564014",
     "name": "Spargelhof Schwarzkopf",
     "name_is_fallback": false,
@@ -43209,186 +41789,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7378564014"
-  },
-  {
-    "id": "osm-node-7437940877",
-    "name": "Schwarz",
-    "name_is_fallback": false,
-    "lat": 49.519892,
-    "lon": 11.05126,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 09:00-18:00; Sa 09:00-14:00",
-      "self_service": null,
-      "raw": "Fr 09:00-18:00; Sa 09:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7437940877"
-  },
-  {
-    "id": "osm-node-7775583886",
-    "name": "Gärtnerei Eichfelder",
-    "name_is_fallback": false,
-    "lat": 49.911884,
-    "lon": 10.895802,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-12:30,14:30-18:00; Sa 08:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-12:30,14:30-18:00; Sa 08:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7775583886"
-  },
-  {
-    "id": "osm-node-7814234030",
-    "name": "Hofladen Wörle",
-    "name_is_fallback": false,
-    "lat": 49.866587,
-    "lon": 10.045578,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-We off; Th 15:00-18:30; Fr 10:00-18:30; Sa 10:00-13:00; Su off; PH off",
-      "self_service": null,
-      "raw": "Mo-We off; Th 15:00-18:30; Fr 10:00-18:30; Sa 10:00-13:00; Su off; PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7814234030"
   },
   {
     "id": "osm-node-7916813642",
@@ -43834,66 +42234,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9811380944"
   },
   {
-    "id": "osm-node-9921190063",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 49.437306,
-    "lon": 10.851325,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo Off; Tu 09:00-16:00; We-Fr 09:00-18:30; Sa 08:00-14:00; Su Off",
-      "self_service": null,
-      "raw": "Mo Off; Tu 09:00-16:00; We-Fr 09:00-18:30; Sa 08:00-14:00; Su Off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9921190063"
-  },
-  {
     "id": "osm-node-10074297362",
     "name": "Buchberghof",
     "name_is_fallback": false,
@@ -43952,66 +42292,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10074297362"
-  },
-  {
-    "id": "osm-node-10559228528",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 49.009729,
-    "lon": 11.961191,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su, PH 07:00-19:00",
-      "self_service": null,
-      "raw": "Mo-Su, PH 07:00-19:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10559228528"
   },
   {
     "id": "osm-node-10931967407",
@@ -44078,66 +42358,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10931967407"
-  },
-  {
-    "id": "osm-node-11091200974",
-    "name": "Seebühler Bauernladen",
-    "name_is_fallback": false,
-    "lat": 49.238142,
-    "lon": 11.175671,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 09:00-18:30; Sa 09:00-13:00",
-      "self_service": null,
-      "raw": "Fr 09:00-18:30; Sa 09:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11091200974"
   },
   {
     "id": "osm-node-11281553729",
@@ -44258,66 +42478,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11281553730"
-  },
-  {
-    "id": "osm-node-11503264880",
-    "name": "Zimmers Obstgarten",
-    "name_is_fallback": false,
-    "lat": 49.878518,
-    "lon": 10.88917,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo,Fr 10:00-17:00; We-Th,Sa 10:00-13:00",
-      "self_service": null,
-      "raw": "Mo,Fr 10:00-17:00; We-Th,Sa 10:00-13:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11503264880"
   },
   {
     "id": "osm-node-11547758052",
@@ -44460,128 +42620,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11609889630"
-  },
-  {
-    "id": "osm-node-11830227941",
-    "name": "Hofladen Seeberger",
-    "name_is_fallback": false,
-    "lat": 49.682538,
-    "lon": 10.933583,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Apostelstraße 17",
-      "postcode": "91334",
-      "city": "Hemhofen",
-      "formatted": "Apostelstraße 17, 91334 Hemhofen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11830227941"
-  },
-  {
-    "id": "osm-node-11881109094",
-    "name": "Wagner",
-    "name_is_fallback": false,
-    "lat": 49.623868,
-    "lon": 11.107562,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 08:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Su 08:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11881109094"
   },
   {
     "id": "osm-node-12453369442",
@@ -44900,126 +42938,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13137098558"
   },
   {
-    "id": "osm-node-13272838278",
-    "name": "Max Küffner",
-    "name_is_fallback": true,
-    "lat": 49.030987,
-    "lon": 12.043568,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-18:00, Sa 08:00-14:30; PH off",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-18:00, Sa 08:00-14:30; PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13272838278"
-  },
-  {
-    "id": "osm-node-13460980566",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 49.190843,
-    "lon": 10.670445,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:00-22:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-22:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13460980566"
-  },
-  {
     "id": "osm-node-13467537790",
     "name": "SB-Laden",
     "name_is_fallback": false,
@@ -45138,246 +43056,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13759638238"
-  },
-  {
-    "id": "osm-node-13907820478",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 49.091646,
-    "lon": 12.23914,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 08:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 08:00-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13907820478"
-  },
-  {
-    "id": "osm-node-14086108705",
-    "name": "Staudner's Hofladen",
-    "name_is_fallback": false,
-    "lat": 49.393772,
-    "lon": 10.824249,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 13:00-17:00, Mo-Th,Sa,Su,PH off",
-      "self_service": null,
-      "raw": "Fr 13:00-17:00, Mo-Th,Sa,Su,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14086108705"
-  },
-  {
-    "id": "osm-node-14115550514",
-    "name": "Veitsbronner Hofladen",
-    "name_is_fallback": false,
-    "lat": 49.512874,
-    "lon": 10.882959,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Fr 09:00-18:00",
-      "raw": "Mo-Fr 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14115550514"
-  },
-  {
-    "id": "osm-way-1219889027",
-    "name": "Hoflädla",
-    "name_is_fallback": false,
-    "lat": 50.098769,
-    "lon": 11.205227,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "PH,Mo-Su 10:00-22:00+",
-      "self_service": null,
-      "raw": "PH,Mo-Su 10:00-22:00+"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1219889027"
   },
   {
     "id": "osm-node-8784848162",
@@ -45725,66 +43403,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12696245210"
   },
   {
-    "id": "osm-node-1523838373",
-    "name": "Bauer Sippel",
-    "name_is_fallback": false,
-    "lat": 49.470408,
-    "lon": 11.041576,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Alte Parlerstraße 3",
-      "postcode": "90425",
-      "city": "Nürnberg",
-      "formatted": "Alte Parlerstraße 3, 90425 Nürnberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1523838373"
-  },
-  {
     "id": "osm-node-2209822141",
     "name": "Фермерская лавка • Яйца, Яблоки",
     "name_is_fallback": true,
@@ -45852,66 +43470,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2209822141"
-  },
-  {
-    "id": "osm-node-3454830037",
-    "name": "Biolandhof Karl Dollinger",
-    "name_is_fallback": false,
-    "lat": 49.122289,
-    "lon": 11.270968,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Offenbau 24",
-      "postcode": "91177",
-      "city": "Thalmässing",
-      "formatted": "Offenbau 24, 91177 Thalmässing"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3454830037"
   },
   {
     "id": "osm-node-3789119435",
@@ -45986,66 +43544,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3789119435"
   },
   {
-    "id": "osm-node-3991146409",
-    "name": "Фермерская лавка (Waldweg)",
-    "name_is_fallback": true,
-    "lat": 49.210112,
-    "lon": 12.489375,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Waldweg 26",
-      "postcode": "93426",
-      "city": "Roding",
-      "formatted": "Waldweg 26, 93426 Roding"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3991146409"
-  },
-  {
     "id": "osm-node-4350967860",
     "name": "Фермерский автомат • Яйца, Мороженое",
     "name_is_fallback": true,
@@ -46112,66 +43610,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4350967860"
-  },
-  {
-    "id": "osm-node-4437723442",
-    "name": "Schluckerhof",
-    "name_is_fallback": false,
-    "lat": 49.068079,
-    "lon": 11.257711,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Feinschluck 1",
-      "postcode": "91177",
-      "city": "Thalmässing",
-      "formatted": "Feinschluck 1, 91177 Thalmässing"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4437723442"
   },
   {
     "id": "osm-node-5641988069",
@@ -46242,186 +43680,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5641988069"
   },
   {
-    "id": "osm-node-7395295165",
-    "name": "Hofladen Groh",
-    "name_is_fallback": false,
-    "lat": 50.252381,
-    "lon": 11.86789,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Wendlershofer Weg 6",
-      "postcode": "95176",
-      "city": "Konradsreuth",
-      "formatted": "Wendlershofer Weg 6, 95176 Konradsreuth"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7395295165"
-  },
-  {
-    "id": "osm-node-8001251758",
-    "name": "Bauernmarkt Keller",
-    "name_is_fallback": false,
-    "lat": 49.810512,
-    "lon": 9.987543,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Laurentiusstraße 1",
-      "postcode": "97076",
-      "city": "Würzburg",
-      "formatted": "Laurentiusstraße 1, 97076 Würzburg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Schild draußen am Haus, wenn Ware angeboten wird.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8001251758"
-  },
-  {
-    "id": "osm-node-9039422270",
-    "name": "Hofladen Galster",
-    "name_is_fallback": false,
-    "lat": 49.701628,
-    "lon": 11.202329,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Seidmar 2",
-      "postcode": null,
-      "city": null,
-      "formatted": "Seidmar 2"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9039422270"
-  },
-  {
     "id": "osm-node-9592396024",
     "name": "Фермерский автомат • Яйца, Колбасы",
     "name_is_fallback": true,
@@ -46489,66 +43747,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9592396024"
-  },
-  {
-    "id": "osm-node-11211151303",
-    "name": "Фермерская лавка (St.-Moritz-Straße)",
-    "name_is_fallback": true,
-    "lat": 49.7094,
-    "lon": 11.172569,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "St.-Moritz-Straße 3",
-      "postcode": null,
-      "city": null,
-      "formatted": "St.-Moritz-Straße 3"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11211151303"
   },
   {
     "id": "osm-node-11850959114",
@@ -46826,66 +44024,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12196385184"
   },
   {
-    "id": "osm-node-13698140337",
-    "name": "Hofladen Sonnenzauber",
-    "name_is_fallback": false,
-    "lat": 49.37717,
-    "lon": 10.201426,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Ansbacher Straße 137",
-      "postcode": null,
-      "city": null,
-      "formatted": "Ansbacher Straße 137"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13698140337"
-  },
-  {
     "id": "osm-node-13744530103",
     "name": "Фермерский автомат • Мороженое, Мясо",
     "name_is_fallback": true,
@@ -46953,126 +44091,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13744530103"
-  },
-  {
-    "id": "osm-way-155903700",
-    "name": "Фермерская лавка (Laubersreuth)",
-    "name_is_fallback": true,
-    "lat": 50.213162,
-    "lon": 11.778589,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Laubersreuth 2",
-      "postcode": "95213",
-      "city": "Münchberg",
-      "formatted": "Laubersreuth 2, 95213 Münchberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Gebäude mit Hofladen",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/155903700"
-  },
-  {
-    "id": "osm-way-354324604",
-    "name": "Bärenhof",
-    "name_is_fallback": false,
-    "lat": 49.239874,
-    "lon": 11.054282,
-    "region_id": "de-bayern-nord",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Schwabacher Straße",
-      "postcode": "91154",
-      "city": "Roth",
-      "formatted": "Schwabacher Straße, 91154 Roth"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/354324604"
   },
   {
     "id": "osm-node-2004911201",

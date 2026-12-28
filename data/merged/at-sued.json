@@ -3443,78 +3443,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6542399497"
   },
   {
-    "id": "osm-node-9423437324",
-    "name": "Pschaid",
-    "name_is_fallback": false,
-    "lat": 47.103717,
-    "lon": 15.581132,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "meat",
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "meat_general",
-      "fruit",
-      "juice"
-    ],
-    "products_confirmed": [
-      "meat_general",
-      "fruit",
-      "juice"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Römerstraße 103",
-      "postcode": "8063",
-      "city": "Eggersdorf bei Graz",
-      "formatted": "Römerstraße 103, 8063 Eggersdorf bei Graz"
-    },
-    "contacts": {
-      "website": "https://www.pschaid.co.at/",
-      "phone": "+43 664 3775830"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9423437324"
-  },
-  {
     "id": "osm-node-3037694415",
     "name": "Biobauernhof Scharler",
     "name_is_fallback": false,
@@ -4042,7 +3970,7 @@
     },
     "contacts": {
       "website": "https://www.meranhof.com/",
-      "phone": "+43 699 11053954;+43 699 10062008"
+      "phone": "+43 699 11053954"
     },
     "amenities": {
       "tasting": false,
@@ -4671,66 +4599,6 @@
     "osm_url": "https://www.openstreetmap.org/way/620976006"
   },
   {
-    "id": "osm-way-1128200534",
-    "name": "Gams 24/7",
-    "name_is_fallback": false,
-    "lat": 46.557628,
-    "lon": 13.797105,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "9587",
-      "city": null,
-      "formatted": "9587"
-    },
-    "contacts": {
-      "website": "https://dergams.at/",
-      "phone": "+43 676 8355 5632"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1128200534"
-  },
-  {
     "id": "osm-way-1221860350",
     "name": "Hofladen Pöllauertal Alpakas",
     "name_is_fallback": false,
@@ -5115,6 +4983,75 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6464938084"
+  },
+  {
+    "id": "osm-node-9423437324",
+    "name": "Pschaid",
+    "name_is_fallback": false,
+    "lat": 47.103717,
+    "lon": 15.581132,
+    "region_id": "at-sued",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce",
+      "drinks"
+    ],
+    "products_l2": [
+      "fruit",
+      "juice"
+    ],
+    "products_confirmed": [
+      "fruit",
+      "juice"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Römerstraße 103",
+      "postcode": "8063",
+      "city": "Eggersdorf bei Graz",
+      "formatted": "Römerstraße 103, 8063 Eggersdorf bei Graz"
+    },
+    "contacts": {
+      "website": "https://www.pschaid.co.at/",
+      "phone": "+43 664 3775830"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9423437324"
   },
   {
     "id": "osm-way-111449096",
@@ -5567,10 +5504,10 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 75,
+      "score": 50,
       "has_address": true,
       "has_hours": true,
-      "has_contact": true,
+      "has_contact": false,
       "has_confirmed_products": false
     },
     "source": "osm",
@@ -10170,6 +10107,66 @@
     "osm_url": "https://www.openstreetmap.org/node/10749310989"
   },
   {
+    "id": "osm-way-1128200534",
+    "name": "Gams 24/7",
+    "name_is_fallback": false,
+    "lat": 46.557628,
+    "lon": 13.797105,
+    "region_id": "at-sued",
+    "country": "AT",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "9587",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://dergams.at/",
+      "phone": "+43 676 8355 5632"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/1128200534"
+  },
+  {
     "id": "osm-way-1221711152",
     "name": "Hofladen Familie Kröpfl",
     "name_is_fallback": false,
@@ -10447,15 +10444,19 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "meat"
+      "meat",
+      "dairy_eggs"
     ],
     "products_l2": [
-      "meat_general"
+      "meat_general",
+      "milk"
     ],
     "products_confirmed": [
       "meat_general"
     ],
-    "products_inferred": [],
+    "products_inferred": [
+      "milk"
+    ],
     "hours": {
       "shop": "\"Freitag nachmittag, Samstag ganztägig und nach Vereinbarung\"",
       "self_service": null,
@@ -11171,6 +11172,87 @@
     "osm_url": "https://www.openstreetmap.org/node/9009303132"
   },
   {
+    "id": "osm-node-10576831653",
+    "name": "BIO Freiland EIER",
+    "name_is_fallback": false,
+    "lat": 47.171133,
+    "lon": 14.636385,
+    "region_id": "at-sued",
+    "country": "AT",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "honey_pantry",
+      "drinks"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "cheese",
+      "yogurt",
+      "sausages",
+      "pasta",
+      "juice"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "milk",
+      "eggs",
+      "cheese",
+      "yogurt",
+      "sausages",
+      "pasta",
+      "juice"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Speck, Eier, Käse, Joghurt, Milch, Nudeln, Säfte",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10576831653"
+  },
+  {
     "id": "osm-node-12966465910",
     "name": "Rudis Christbäume",
     "name_is_fallback": false,
@@ -11262,7 +11344,7 @@
     },
     "contacts": {
       "website": "http://www.eisenkoelbl.at/-/index.htm",
-      "phone": "+4326293428;+4367675 34 450"
+      "phone": "+4326293428"
     },
     "amenities": {
       "tasting": false,
@@ -11388,7 +11470,7 @@
     },
     "contacts": {
       "website": "https://www.untermaierhof.at/",
-      "phone": "+43 664 9148029; +43 4855 8621"
+      "phone": "+43 664 9148029"
     },
     "amenities": {
       "tasting": false,
@@ -14328,7 +14410,7 @@
       "workshops": false
     },
     "notes": null,
-    "organic": true,
+    "organic": false,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -15338,84 +15420,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8108164140"
-  },
-  {
-    "id": "osm-node-10576831653",
-    "name": "BIO Freiland EIER",
-    "name_is_fallback": false,
-    "lat": 47.171133,
-    "lon": 14.636385,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "honey_pantry",
-      "drinks"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "cheese",
-      "yogurt",
-      "pasta",
-      "juice"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "eggs",
-      "cheese",
-      "yogurt",
-      "pasta",
-      "juice"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Speck, Eier, Käse, Joghurt, Milch, Nudeln, Säfte",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10576831653"
   },
   {
     "id": "osm-node-10938015914",
@@ -17859,68 +17863,6 @@
     "osm_url": "https://www.openstreetmap.org/way/440596833"
   },
   {
-    "id": "osm-way-1063272074",
-    "name": "Biohof am Stickelberg",
-    "name_is_fallback": false,
-    "lat": 47.613954,
-    "lon": 16.238071,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 08:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 08:00-21:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Stickelberg 22",
-      "postcode": "2812",
-      "city": "Hollenthon",
-      "formatted": "Stickelberg 22, 2812 Hollenthon"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1063272074"
-  },
-  {
     "id": "osm-node-1625176314",
     "name": "Pöllauer Bauernladen",
     "name_is_fallback": false,
@@ -18350,126 +18292,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/806290199"
-  },
-  {
-    "id": "osm-node-3765543457",
-    "name": "Bauernmarkt",
-    "name_is_fallback": false,
-    "lat": 47.126169,
-    "lon": 13.812181,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 09:00-12:00",
-      "self_service": null,
-      "raw": "Fr 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Amtsgasse 9",
-      "postcode": null,
-      "city": null,
-      "formatted": "Amtsgasse 9"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3765543457"
-  },
-  {
-    "id": "osm-node-4237860694",
-    "name": "Raabauer Eisvogel",
-    "name_is_fallback": false,
-    "lat": 46.961203,
-    "lon": 15.921694,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We-Fr 15:00-18:00, Sa 09:00-12:00",
-      "self_service": null,
-      "raw": "We-Fr 15:00-18:00, Sa 09:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Raabau 168",
-      "postcode": "8330",
-      "city": "Feldbach",
-      "formatted": "Raabau 168, 8330 Feldbach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4237860694"
   },
   {
     "id": "osm-node-4340747094",
@@ -19326,66 +19148,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6172761341"
   },
   {
-    "id": "osm-node-6700061650",
-    "name": "Hofladen Fam. Lienhart",
-    "name_is_fallback": false,
-    "lat": 46.791066,
-    "lon": 15.429094,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "\"wenn Betreiber Zuhause - if operater at home\"",
-      "self_service": null,
-      "raw": "\"wenn Betreiber Zuhause - if operater at home\""
-    },
-    "payments": [],
-    "address": {
-      "street": "Höch 49",
-      "postcode": "8442",
-      "city": "Sankt Andrä-Höch",
-      "formatted": "Höch 49, 8442 Sankt Andrä-Höch"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6700061650"
-  },
-  {
     "id": "osm-node-8875547145",
     "name": "Bio Box Stiegler Bauer",
     "name_is_fallback": false,
@@ -19462,66 +19224,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8875547145"
   },
   {
-    "id": "osm-node-10050052290",
-    "name": "Bauernladen",
-    "name_is_fallback": false,
-    "lat": 47.098587,
-    "lon": 13.637147,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 14:30-17:00",
-      "self_service": null,
-      "raw": "Fr 14:30-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Gerichtsplatz 467",
-      "postcode": "5582",
-      "city": "Sankt Michael im Lungau",
-      "formatted": "Gerichtsplatz 467, 5582 Sankt Michael im Lungau"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10050052290"
-  },
-  {
     "id": "osm-node-11054242634",
     "name": "Автомат • Der Hofveitl",
     "name_is_fallback": true,
@@ -19583,66 +19285,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11054242634"
-  },
-  {
-    "id": "osm-node-11209616438",
-    "name": "Schatzkammer",
-    "name_is_fallback": false,
-    "lat": 46.632147,
-    "lon": 13.357074,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 08:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Su 08:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Untermöschach 8",
-      "postcode": "9620",
-      "city": "Hermagor",
-      "formatted": "Untermöschach 8, 9620 Hermagor"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11209616438"
   },
   {
     "id": "osm-node-13157164355",
@@ -19707,66 +19349,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13157164355"
-  },
-  {
-    "id": "osm-way-99468280",
-    "name": "Krogger's Biohof",
-    "name_is_fallback": false,
-    "lat": 47.457207,
-    "lon": 15.899466,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-18:00; Sa 08:00-12:00",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-18:00; Sa 08:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Karnerviertel 61",
-      "postcode": "8252",
-      "city": "Waldbach-Mönichwald",
-      "formatted": "Karnerviertel 61, 8252 Waldbach-Mönichwald"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/99468280"
   },
   {
     "id": "osm-way-166519141",
@@ -19965,66 +19547,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/216975383"
-  },
-  {
-    "id": "osm-way-221356739",
-    "name": "Bauernladen",
-    "name_is_fallback": false,
-    "lat": 47.462884,
-    "lon": 13.257824,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-We, Fr-Sa 09:00-17:00",
-      "self_service": null,
-      "raw": "Mo-We, Fr-Sa 09:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Weng 151",
-      "postcode": "5453",
-      "city": "Werfenweng",
-      "formatted": "Weng 151, 5453 Werfenweng"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/221356739"
   },
   {
     "id": "osm-way-339816138",
@@ -20733,68 +20255,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5799395980"
-  },
-  {
-    "id": "osm-node-5884555920",
-    "name": "Biohof Pscheiden",
-    "name_is_fallback": false,
-    "lat": 46.986734,
-    "lon": 15.767998,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Kirchberg an der Raab 41",
-      "postcode": "8324",
-      "city": "Kirchberg an der Raab",
-      "formatted": "Kirchberg an der Raab 41, 8324 Kirchberg an der Raab"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 3115 3941"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5884555920"
   },
   {
     "id": "osm-node-6882686673",
@@ -21654,69 +21114,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7291043809"
   },
   {
-    "id": "osm-node-9381347595",
-    "name": "Maluhof - Hofladen",
-    "name_is_fallback": false,
-    "lat": 47.16482,
-    "lon": 16.029051,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We-Sa 09:00-19:00",
-      "self_service": null,
-      "raw": "We-Sa 09:00-19:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9381347595"
-  },
-  {
     "id": "osm-node-10657247224",
     "name": "Sieder´s Genussplatzl SB-Hofladen",
     "name_is_fallback": false,
@@ -21904,735 +21301,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/108388418"
-  },
-  {
-    "id": "osm-way-1329969050",
-    "name": "Zettel Hofladen",
-    "name_is_fallback": false,
-    "lat": 47.038596,
-    "lon": 15.635922,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 05:30-20:00",
-      "self_service": null,
-      "raw": "Mo-Su 05:30-20:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1329969050"
-  },
-  {
-    "id": "osm-node-4433717972",
-    "name": "Laller",
-    "name_is_fallback": false,
-    "lat": 46.783815,
-    "lon": 15.97642,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Deutsch Haseldorf 28",
-      "postcode": "8493",
-      "city": "Klöch",
-      "formatted": "Deutsch Haseldorf 28, 8493 Klöch"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 3475 7204"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4433717972"
-  },
-  {
-    "id": "osm-node-4704776926",
-    "name": "Obsthof Gether",
-    "name_is_fallback": false,
-    "lat": 47.025228,
-    "lon": 15.868748,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Auersbach 16",
-      "postcode": "8330",
-      "city": "Feldbach",
-      "formatted": "Auersbach 16, 8330 Feldbach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 3114 2685"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4704776926"
-  },
-  {
-    "id": "osm-node-4704781108",
-    "name": "Biohof Familie Grain",
-    "name_is_fallback": false,
-    "lat": 46.90192,
-    "lon": 15.922277,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Gossendorf 41",
-      "postcode": "8330",
-      "city": "Feldbach",
-      "formatted": "Gossendorf 41, 8330 Feldbach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 664 6434666"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4704781108"
-  },
-  {
-    "id": "osm-node-4812941621",
-    "name": "Peter Pölzl",
-    "name_is_fallback": false,
-    "lat": 46.801562,
-    "lon": 15.75917,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hauptstraße 15",
-      "postcode": "8093",
-      "city": "Sankt Peter am Ottersbach",
-      "formatted": "Hauptstraße 15, 8093 Sankt Peter am Ottersbach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 3477 2141"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4812941621"
-  },
-  {
-    "id": "osm-node-5799463880",
-    "name": "die Greisslerei",
-    "name_is_fallback": false,
-    "lat": 46.939688,
-    "lon": 16.00894,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Fürstenfelderstraße 6",
-      "postcode": "8350",
-      "city": "Fehring",
-      "formatted": "Fürstenfelderstraße 6, 8350 Fehring"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 699 81315522"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5799463880"
-  },
-  {
-    "id": "osm-node-7079835916",
-    "name": "Obsthof Stix",
-    "name_is_fallback": false,
-    "lat": 47.097369,
-    "lon": 15.557289,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hönigtaler Straße 10",
-      "postcode": "8010",
-      "city": "Kainbach bei Graz",
-      "formatted": "Hönigtaler Straße 10, 8010 Kainbach bei Graz"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 664 51 79 824"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7079835916"
-  },
-  {
-    "id": "osm-node-7728544878",
-    "name": "Ordo Equestris Vini Europae Consulat Steiermark",
-    "name_is_fallback": false,
-    "lat": 47.0726,
-    "lon": 15.4356,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We-Fr 13:00-18:00",
-      "self_service": null,
-      "raw": "We-Fr 13:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7728544878"
-  },
-  {
-    "id": "osm-node-9920037880",
-    "name": "Danke Bauer",
-    "name_is_fallback": false,
-    "lat": 46.595456,
-    "lon": 13.83558,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kärntner Straße 34",
-      "postcode": "9500",
-      "city": "Villach",
-      "formatted": "Kärntner Straße 34, 9500 Villach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 4242 36103 11"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9920037880"
-  },
-  {
-    "id": "osm-node-10121242596",
-    "name": "Deutsch \"kleiner Hofladen\"",
-    "name_is_fallback": false,
-    "lat": 47.331201,
-    "lon": 16.232379,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Angergasse 18",
-      "postcode": "7431",
-      "city": "Bad Tatzmannsdorf",
-      "formatted": "Angergasse 18, 7431 Bad Tatzmannsdorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 6644390557"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10121242596"
-  },
-  {
-    "id": "osm-node-10784133121",
-    "name": "Familie Pitsch",
-    "name_is_fallback": false,
-    "lat": 46.97742,
-    "lon": 15.334468,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße 26",
-      "postcode": "8501",
-      "city": "Lieboch",
-      "formatted": "Dorfstraße 26, 8501 Lieboch"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 3136 62230"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10784133121"
-  },
-  {
-    "id": "osm-node-10784133122",
-    "name": "Familie Wieser",
-    "name_is_fallback": false,
-    "lat": 46.975499,
-    "lon": 15.313652,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Mühlaustraße 45",
-      "postcode": "8501",
-      "city": "Lieboch",
-      "formatted": "Mühlaustraße 45, 8501 Lieboch"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 3136 62034"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10784133122"
   },
   {
     "id": "osm-node-11241205414",
@@ -22831,246 +21499,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13611749520"
-  },
-  {
-    "id": "osm-way-149752094",
-    "name": "Direktvermarkter Stocker Johann",
-    "name_is_fallback": false,
-    "lat": 46.792952,
-    "lon": 12.665684,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dörfl 6",
-      "postcode": "9911",
-      "city": "Assling",
-      "formatted": "Dörfl 6, 9911 Assling"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 664 9859073; +43 4855 8627"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/149752094"
-  },
-  {
-    "id": "osm-way-216729665",
-    "name": "Biohof Gunczy",
-    "name_is_fallback": false,
-    "lat": 46.655037,
-    "lon": 15.521912,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Glanz 74",
-      "postcode": "8463",
-      "city": "Glanz an der Weinstraße",
-      "formatted": "Glanz 74, 8463 Glanz an der Weinstraße"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 3454 6302"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/216729665"
-  },
-  {
-    "id": "osm-way-216729666",
-    "name": "Brothof Atschko",
-    "name_is_fallback": false,
-    "lat": 46.658745,
-    "lon": 15.530851,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Glanz 11",
-      "postcode": "8463",
-      "city": "Glanz an der Weinstraße",
-      "formatted": "Glanz 11, 8463 Glanz an der Weinstraße"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 3454 6413"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/216729666"
-  },
-  {
-    "id": "osm-way-216975392",
-    "name": "Direktvermarktung-Zeburinder Muster",
-    "name_is_fallback": false,
-    "lat": 46.650024,
-    "lon": 15.422449,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Remschnigg 50",
-      "postcode": "8463",
-      "city": "Schloßberg",
-      "formatted": "Remschnigg 50, 8463 Schloßberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 650 8205955"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/216975392"
   },
   {
     "id": "osm-way-449115148",
@@ -23815,130 +22243,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9986760830"
   },
   {
-    "id": "osm-node-10981975106",
-    "name": "Hofladen Schöckl",
-    "name_is_fallback": false,
-    "lat": 47.206975,
-    "lon": 15.563254,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su,PH 00:00-23:59",
-      "self_service": null,
-      "raw": "Mo-Su,PH 00:00-23:59"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10981975106"
-  },
-  {
-    "id": "osm-node-11005388007",
-    "name": "Das Grüne Dachl",
-    "name_is_fallback": false,
-    "lat": 46.825419,
-    "lon": 15.597089,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "06:00-22:00",
-      "self_service": null,
-      "raw": "06:00-22:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11005388007"
-  },
-  {
     "id": "osm-node-11425679496",
     "name": "Knittelfelder 24h Selbstbedienungsladen",
     "name_is_fallback": false,
@@ -24059,68 +22363,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12409885430"
-  },
-  {
-    "id": "osm-node-12768184541",
-    "name": "Ölladen",
-    "name_is_fallback": false,
-    "lat": 46.992012,
-    "lon": 15.786672,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "08:00-19:00",
-      "self_service": null,
-      "raw": "08:00-19:00"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12768184541"
   },
   {
     "id": "osm-node-12851628444",
@@ -24710,78 +22952,6 @@
     "osm_url": "https://www.openstreetmap.org/node/8330184142"
   },
   {
-    "id": "osm-node-8958329347",
-    "name": "Автомат • Familie Wessely",
-    "name_is_fallback": true,
-    "lat": 47.075173,
-    "lon": 15.531601,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "drinks"
-    ],
-    "products_l2": [
-      "eggs",
-      "apples",
-      "juice"
-    ],
-    "products_confirmed": [
-      "eggs",
-      "apples",
-      "juice"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8958329347"
-  },
-  {
     "id": "osm-way-439668486",
     "name": "Höllerl's Freilandeier",
     "name_is_fallback": false,
@@ -24846,66 +23016,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/439668486"
-  },
-  {
-    "id": "osm-node-1739294356",
-    "name": "Stubenberger Bauernmarkt",
-    "name_is_fallback": false,
-    "lat": 47.244394,
-    "lon": 15.802401,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 14:00-17:00; Jul-Aug Fr 14:00-18:00; PH off",
-      "self_service": null,
-      "raw": "Fr 14:00-17:00; Jul-Aug Fr 14:00-18:00; PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1739294356"
   },
   {
     "id": "osm-node-3763312688",
@@ -25044,66 +23154,6 @@
     "osm_url": "https://www.openstreetmap.org/node/3929974896"
   },
   {
-    "id": "osm-node-4363251107",
-    "name": "Gut Landskron",
-    "name_is_fallback": false,
-    "lat": 46.639507,
-    "lon": 13.895379,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-12:00,16:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-12:00,16:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4363251107"
-  },
-  {
     "id": "osm-node-4701857291",
     "name": "Фермерский автомат • Молоко, Яйца",
     "name_is_fallback": true,
@@ -25172,66 +23222,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4701857291"
-  },
-  {
-    "id": "osm-node-5528816685",
-    "name": "Bauerngreißlerei Löscher",
-    "name_is_fallback": false,
-    "lat": 46.8332,
-    "lon": 13.515885,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th 15:00-18:00; Sa 09:00-12:00; PH off",
-      "self_service": null,
-      "raw": "Th 15:00-18:00; Sa 09:00-12:00; PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5528816685"
   },
   {
     "id": "osm-node-5529091345",
@@ -25364,188 +23354,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5624492891"
   },
   {
-    "id": "osm-node-5799463058",
-    "name": "Nagl Vulkanland Kernöl",
-    "name_is_fallback": false,
-    "lat": 46.897417,
-    "lon": 15.727347,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Gleichenbergerstraße 18",
-      "postcode": "8083",
-      "city": "Sankt Stefan im Rosental",
-      "formatted": "Gleichenbergerstraße 18, 8083 Sankt Stefan im Rosental"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5799463058"
-  },
-  {
-    "id": "osm-node-5892691729",
-    "name": "Coen Dieter",
-    "name_is_fallback": false,
-    "lat": 47.180292,
-    "lon": 14.601819,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mar-Oct: Mo-Su 09:00-20:00",
-      "self_service": null,
-      "raw": "Mar-Oct: Mo-Su 09:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5892691729"
-  },
-  {
-    "id": "osm-node-5905808036",
-    "name": "Hofladen Steirerstadl",
-    "name_is_fallback": false,
-    "lat": 46.886448,
-    "lon": 13.037041,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 13:00 - 18:00;\nSa 09:00 - 13:00;\nSu 09:00 - 12:00",
-      "self_service": null,
-      "raw": "Fr 13:00 - 18:00;\nSa 09:00 - 13:00;\nSu 09:00 - 12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5905808036"
-  },
-  {
     "id": "osm-node-6387628927",
     "name": "Фермерская лавка",
     "name_is_fallback": true,
@@ -25604,66 +23412,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6387628927"
-  },
-  {
-    "id": "osm-node-6436878320",
-    "name": "Obenauf",
-    "name_is_fallback": true,
-    "lat": 46.996007,
-    "lon": 15.649798,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th 08:00-17:00;Fr 08:00-15:00;\"on arrangement\"",
-      "self_service": null,
-      "raw": "Th 08:00-17:00;Fr 08:00-15:00;\"on arrangement\""
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6436878320"
   },
   {
     "id": "osm-node-6740127122",
@@ -25734,128 +23482,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6740127122"
-  },
-  {
-    "id": "osm-node-7657020404",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 46.820017,
-    "lon": 13.453963,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": "9811",
-      "city": "Lendorf",
-      "formatted": "9811 Lendorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7657020404"
-  },
-  {
-    "id": "osm-node-7750459231",
-    "name": "Hofladele Santlerhof",
-    "name_is_fallback": false,
-    "lat": 46.817913,
-    "lon": 13.521782,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7750459231"
   },
   {
     "id": "osm-node-8071896620",
@@ -26238,66 +23864,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9672799491"
   },
   {
-    "id": "osm-node-9725010924",
-    "name": "Bauernladen",
-    "name_is_fallback": false,
-    "lat": 46.599307,
-    "lon": 14.295877,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "06:00-22:00",
-      "raw": "06:00-22:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9725010924"
-  },
-  {
     "id": "osm-node-10169492186",
     "name": "Автомат • BioBienenApfel",
     "name_is_fallback": true,
@@ -26428,66 +23994,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10694329849"
   },
   {
-    "id": "osm-node-10981975105",
-    "name": "Wild Hofladen",
-    "name_is_fallback": false,
-    "lat": 47.205224,
-    "lon": 15.566719,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th 14:00-19:00; Fr 09:00-19:00",
-      "self_service": null,
-      "raw": "Th 14:00-19:00; Fr 09:00-19:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10981975105"
-  },
-  {
     "id": "osm-node-11166212304",
     "name": "24h Automat Kröll - Rupp - Buschenschank Urbi",
     "name_is_fallback": false,
@@ -26606,186 +24112,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11866225164"
-  },
-  {
-    "id": "osm-node-11897430245",
-    "name": "Hofladen Kurasch",
-    "name_is_fallback": false,
-    "lat": 46.523136,
-    "lon": 14.154007,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 08:00-12:30; PH closed",
-      "self_service": null,
-      "raw": "Fr 08:00-12:30; PH closed"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11897430245"
-  },
-  {
-    "id": "osm-node-12177037079",
-    "name": "Bio aus dem Tal",
-    "name_is_fallback": false,
-    "lat": 47.27764,
-    "lon": 13.310383,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 14:00-16:00; Sa-Th,PH off",
-      "self_service": null,
-      "raw": "Fr 14:00-16:00; Sa-Th,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12177037079"
-  },
-  {
-    "id": "osm-node-12185556424",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 46.641744,
-    "lon": 14.299907,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "06:00-22:00",
-      "self_service": null,
-      "raw": "06:00-22:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12185556424"
   },
   {
     "id": "osm-node-12247960140",
@@ -26978,128 +24304,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12709468853"
   },
   {
-    "id": "osm-node-14053576564",
-    "name": "Mallhof - Die Biobauern",
-    "name_is_fallback": false,
-    "lat": 46.811199,
-    "lon": 13.771978,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-16:00; Sa 08:00-12:00; Su,PH off",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-16:00; Sa 08:00-12:00; Su,PH off"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14053576564"
-  },
-  {
-    "id": "osm-node-14142684593",
-    "name": "Фермерская лавка (Hubertusweg)",
-    "name_is_fallback": true,
-    "lat": 47.243342,
-    "lon": 16.148937,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Hubertusweg 16",
-      "postcode": "7531",
-      "city": "Kemeten",
-      "formatted": "Hubertusweg 16, 7531 Kemeten"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14142684593"
-  },
-  {
     "id": "osm-way-507852616",
     "name": "Marktl's Eierhaus",
     "name_is_fallback": false,
@@ -27158,188 +24362,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/507852616"
-  },
-  {
-    "id": "osm-way-1190769250",
-    "name": "Genussladen",
-    "name_is_fallback": false,
-    "lat": 46.942448,
-    "lon": 14.022699,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:00-19:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-19:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1190769250"
-  },
-  {
-    "id": "osm-way-1324981130",
-    "name": "Selbstbedienungshütte Kurzmann (vulgo Köppel)",
-    "name_is_fallback": false,
-    "lat": 46.971211,
-    "lon": 15.499232,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Murbergstraße 4",
-      "postcode": "8072",
-      "city": "Fernitz-Mellach",
-      "formatted": "Murbergstraße 4, 8072 Fernitz-Mellach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1324981130"
-  },
-  {
-    "id": "osm-way-1366615291",
-    "name": "Talwirt's SB-Shop",
-    "name_is_fallback": false,
-    "lat": 47.147946,
-    "lon": 13.287314,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1366615291"
   },
   {
     "id": "osm-node-7066368630",
@@ -27687,1446 +24709,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14232908592"
   },
   {
-    "id": "osm-node-745948985",
-    "name": "Weinbau Hermann",
-    "name_is_fallback": false,
-    "lat": 47.00932,
-    "lon": 15.192422,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Krottendorf 63",
-      "postcode": "8564",
-      "city": "Krottendorf-Gaisfeld",
-      "formatted": "Krottendorf 63, 8564 Krottendorf-Gaisfeld"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Schilcher",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/745948985"
-  },
-  {
-    "id": "osm-node-790313638",
-    "name": "Obstbau Wipfler",
-    "name_is_fallback": false,
-    "lat": 46.991463,
-    "lon": 15.186602,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Unterwald 87",
-      "postcode": "8563",
-      "city": "Ligist",
-      "formatted": "Unterwald 87, 8563 Ligist"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/790313638"
-  },
-  {
-    "id": "osm-node-2503726203",
-    "name": "Hofladen Familie Bauer",
-    "name_is_fallback": false,
-    "lat": 46.998826,
-    "lon": 15.29176,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Packerstraße 79",
-      "postcode": "8561",
-      "city": "Söding-Sankt Johann",
-      "formatted": "Packerstraße 79, 8561 Söding-Sankt Johann"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2503726203"
-  },
-  {
-    "id": "osm-node-2676871582",
-    "name": "Bauernladen",
-    "name_is_fallback": false,
-    "lat": 47.349245,
-    "lon": 13.202044,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Ing. Ludwig Pech-Straße 1",
-      "postcode": "5600",
-      "city": "Sankt Johann im Pongau",
-      "formatted": "Ing. Ludwig Pech-Straße 1, 5600 Sankt Johann im Pongau"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2676871582"
-  },
-  {
-    "id": "osm-node-3649482142",
-    "name": "Großarler Troadkasten",
-    "name_is_fallback": false,
-    "lat": 47.236664,
-    "lon": 13.200922,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dorfstraße 2",
-      "postcode": "5611",
-      "city": "Großarl",
-      "formatted": "Dorfstraße 2, 5611 Großarl"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3649482142"
-  },
-  {
-    "id": "osm-node-3696413471",
-    "name": "Obsthof Berghold",
-    "name_is_fallback": false,
-    "lat": 47.005625,
-    "lon": 15.837476,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Edelsbach 48",
-      "postcode": "8332",
-      "city": "Edelsbach bei Feldbach",
-      "formatted": "Edelsbach 48, 8332 Edelsbach bei Feldbach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3696413471"
-  },
-  {
-    "id": "osm-node-3697310905",
-    "name": "Obsthof Raidl",
-    "name_is_fallback": false,
-    "lat": 46.995758,
-    "lon": 15.911359,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Altenmarkt bei Riegersburg 64",
-      "postcode": "8333",
-      "city": "Riegersburg",
-      "formatted": "Altenmarkt bei Riegersburg 64, 8333 Riegersburg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3697310905"
-  },
-  {
-    "id": "osm-node-4143921956",
-    "name": "Biofux GmbH",
-    "name_is_fallback": false,
-    "lat": 46.948127,
-    "lon": 15.873614,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Unterweißenbach 22",
-      "postcode": "8330",
-      "city": "Feldbach",
-      "formatted": "Unterweißenbach 22, 8330 Feldbach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4143921956"
-  },
-  {
-    "id": "osm-node-4704787935",
-    "name": "Dani's Hofladen",
-    "name_is_fallback": false,
-    "lat": 46.93825,
-    "lon": 15.906268,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Mühldorf 77a",
-      "postcode": "8330",
-      "city": "Feldbach",
-      "formatted": "Mühldorf 77a, 8330 Feldbach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4704787935"
-  },
-  {
-    "id": "osm-node-4812890119",
-    "name": "Hofladen LFS Hatzendorf",
-    "name_is_fallback": false,
-    "lat": 46.980079,
-    "lon": 16.004974,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hatzendorf 110",
-      "postcode": "8361",
-      "city": "Fehring",
-      "formatted": "Hatzendorf 110, 8361 Fehring"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4812890119"
-  },
-  {
-    "id": "osm-node-4816417359",
-    "name": "Direktvermarkter Hütter",
-    "name_is_fallback": false,
-    "lat": 46.945735,
-    "lon": 15.837779,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Saaz 1",
-      "postcode": "8341",
-      "city": "Paldau",
-      "formatted": "Saaz 1, 8341 Paldau"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4816417359"
-  },
-  {
-    "id": "osm-node-5125086863",
-    "name": "Obstbau Astl",
-    "name_is_fallback": false,
-    "lat": 47.007587,
-    "lon": 15.844972,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Edelsbach 54",
-      "postcode": "8332",
-      "city": "Edelsbach bei Feldbach",
-      "formatted": "Edelsbach 54, 8332 Edelsbach bei Feldbach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5125086863"
-  },
-  {
-    "id": "osm-node-5264324009",
-    "name": "Фермерская лавка (Paldau)",
-    "name_is_fallback": true,
-    "lat": 46.940697,
-    "lon": 15.795116,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Paldau 45",
-      "postcode": "8341",
-      "city": "Paldau",
-      "formatted": "Paldau 45, 8341 Paldau"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5264324009"
-  },
-  {
-    "id": "osm-node-5799428844",
-    "name": "Obsthof List",
-    "name_is_fallback": false,
-    "lat": 46.940034,
-    "lon": 15.632815,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kittenbach 2",
-      "postcode": "8082",
-      "city": "Kirchbach-Zerlach",
-      "formatted": "Kittenbach 2, 8082 Kirchbach-Zerlach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5799428844"
-  },
-  {
-    "id": "osm-node-5884559297",
-    "name": "Biohof Paar",
-    "name_is_fallback": false,
-    "lat": 47.004732,
-    "lon": 15.803453,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Fladnitz im Raabtal 46",
-      "postcode": "8322",
-      "city": "Kirchberg an der Raab",
-      "formatted": "Fladnitz im Raabtal 46, 8322 Kirchberg an der Raab"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5884559297"
-  },
-  {
-    "id": "osm-node-5884564405",
-    "name": "Hofladen Wonisch",
-    "name_is_fallback": false,
-    "lat": 46.957703,
-    "lon": 15.800569,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Reith 1",
-      "postcode": "8341",
-      "city": "Paldau",
-      "formatted": "Reith 1, 8341 Paldau"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5884564405"
-  },
-  {
-    "id": "osm-node-5884564753",
-    "name": "Biohof Hofleben",
-    "name_is_fallback": false,
-    "lat": 46.938301,
-    "lon": 15.997078,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Höflach 6",
-      "postcode": "8350",
-      "city": "Fehring",
-      "formatted": "Höflach 6, 8350 Fehring"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5884564753"
-  },
-  {
-    "id": "osm-node-5884564776",
-    "name": "Hofladen Heuberger",
-    "name_is_fallback": false,
-    "lat": 46.948584,
-    "lon": 16.070329,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hohenbrugg an der Raab 130",
-      "postcode": "8350",
-      "city": "Fehring",
-      "formatted": "Hohenbrugg an der Raab 130, 8350 Fehring"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5884564776"
-  },
-  {
-    "id": "osm-node-5884571867",
-    "name": "Hofladen Krenn-Pfundner",
-    "name_is_fallback": false,
-    "lat": 46.872909,
-    "lon": 15.992155,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Pretal 89",
-      "postcode": "8353",
-      "city": "Kapfenstein",
-      "formatted": "Pretal 89, 8353 Kapfenstein"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5884571867"
-  },
-  {
-    "id": "osm-node-5984508837",
-    "name": "Biohof Gollmann",
-    "name_is_fallback": false,
-    "lat": 46.862465,
-    "lon": 15.920697,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Steinbach 13",
-      "postcode": "8344",
-      "city": "Bad Gleichenberg",
-      "formatted": "Steinbach 13, 8344 Bad Gleichenberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5984508837"
-  },
-  {
-    "id": "osm-node-9063936796",
-    "name": "Eckfastl's Hofladen",
-    "name_is_fallback": false,
-    "lat": 46.774313,
-    "lon": 15.204884,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Aichegg 54",
-      "postcode": "8541",
-      "city": "Schwanberg",
-      "formatted": "Aichegg 54, 8541 Schwanberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9063936796"
-  },
-  {
-    "id": "osm-node-10684266235",
-    "name": "Dounighof",
-    "name_is_fallback": false,
-    "lat": 46.552437,
-    "lon": 14.093341,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Strein 1",
-      "postcode": "9072",
-      "city": "Ludmannsdorf",
-      "formatted": "Strein 1, 9072 Ludmannsdorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10684266235"
-  },
-  {
-    "id": "osm-node-11078836445",
-    "name": "Kölbl - Frisch vom Bauernhof",
-    "name_is_fallback": false,
-    "lat": 46.936843,
-    "lon": 15.445714,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hauptstraße 89",
-      "postcode": "8142",
-      "city": "Wundschuh",
-      "formatted": "Hauptstraße 89, 8142 Wundschuh"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11078836445"
-  },
-  {
-    "id": "osm-node-11151338059",
-    "name": "Biohof Buchbauer",
-    "name_is_fallback": false,
-    "lat": 46.652691,
-    "lon": 14.803075,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Sankt Nikolai 6",
-      "postcode": "9113",
-      "city": "Ruden",
-      "formatted": "Sankt Nikolai 6, 9113 Ruden"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11151338059"
-  },
-  {
     "id": "osm-node-12086957651",
     "name": "Bauer Milch & Joghurt - Milchhof Bauer",
     "name_is_fallback": false,
@@ -29195,66 +24777,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12086957651"
   },
   {
-    "id": "osm-node-13072369002",
-    "name": "Binterhof Fam. Mosser",
-    "name_is_fallback": false,
-    "lat": 46.73338,
-    "lon": 13.117643,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Feistritz 4",
-      "postcode": "9771",
-      "city": null,
-      "formatted": "Feistritz 4, 9771"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13072369002"
-  },
-  {
     "id": "osm-node-13316241271",
     "name": "Автомат • hofeck",
     "name_is_fallback": true,
@@ -29321,786 +24843,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13316241271"
-  },
-  {
-    "id": "osm-way-104023927",
-    "name": "Zauneralm",
-    "name_is_fallback": false,
-    "lat": 47.38972,
-    "lon": 13.827346,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Seewigtal 1",
-      "postcode": "8966",
-      "city": "Aich",
-      "formatted": "Seewigtal 1, 8966 Aich"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/104023927"
-  },
-  {
-    "id": "osm-way-223896110",
-    "name": "Handlhof",
-    "name_is_fallback": false,
-    "lat": 46.915842,
-    "lon": 15.556099,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Allerheiligen bei Wildon 46",
-      "postcode": "8412",
-      "city": "Allerheiligen bei Wildon",
-      "formatted": "Allerheiligen bei Wildon 46, 8412 Allerheiligen bei Wildon"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/223896110"
-  },
-  {
-    "id": "osm-way-235441079",
-    "name": "Hofladen Scherr",
-    "name_is_fallback": false,
-    "lat": 46.966651,
-    "lon": 15.504335,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Murbergstraße 69",
-      "postcode": "8072",
-      "city": "Fernitz-Mellach",
-      "formatted": "Murbergstraße 69, 8072 Fernitz-Mellach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/235441079"
-  },
-  {
-    "id": "osm-way-243124512",
-    "name": "Hofladen Ibovnik",
-    "name_is_fallback": false,
-    "lat": 46.552053,
-    "lon": 14.076486,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": "St. Jakob im Rosental",
-      "formatted": "St. Jakob im Rosental"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/243124512"
-  },
-  {
-    "id": "osm-way-252970733",
-    "name": "Biohof Retter",
-    "name_is_fallback": false,
-    "lat": 47.305599,
-    "lon": 15.865169,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Oberneuberg 235",
-      "postcode": "8225",
-      "city": "Pöllauberg",
-      "formatted": "Oberneuberg 235, 8225 Pöllauberg"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/252970733"
-  },
-  {
-    "id": "osm-way-325677809",
-    "name": "Ortlechner",
-    "name_is_fallback": false,
-    "lat": 47.05972,
-    "lon": 15.56776,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Krachelberg 51",
-      "postcode": "8301",
-      "city": "Laßnitzhöhe",
-      "formatted": "Krachelberg 51, 8301 Laßnitzhöhe"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/325677809"
-  },
-  {
-    "id": "osm-way-370826077",
-    "name": "Neuwirt",
-    "name_is_fallback": false,
-    "lat": 46.831227,
-    "lon": 13.447616,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Feicht 3",
-      "postcode": "9811",
-      "city": "Lendorf",
-      "formatted": "Feicht 3, 9811 Lendorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/370826077"
-  },
-  {
-    "id": "osm-way-382534762",
-    "name": "Wakonig's HofgreißlerEi",
-    "name_is_fallback": false,
-    "lat": 46.65685,
-    "lon": 14.326578,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Schumystraße 52a",
-      "postcode": null,
-      "city": "Klagenfurt am Wörthersee",
-      "formatted": "Schumystraße 52a, Klagenfurt am Wörthersee"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/382534762"
-  },
-  {
-    "id": "osm-way-395519456",
-    "name": "Manuela Skerlak",
-    "name_is_fallback": false,
-    "lat": 47.096734,
-    "lon": 16.286698,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kroatisch Tschantschendorf 15",
-      "postcode": "7544",
-      "city": "Tobaj",
-      "formatted": "Kroatisch Tschantschendorf 15, 7544 Tobaj"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/395519456"
-  },
-  {
-    "id": "osm-way-453524243",
-    "name": "Familie Hieden",
-    "name_is_fallback": false,
-    "lat": 46.968856,
-    "lon": 15.355013,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Waldgasse 18",
-      "postcode": "8501",
-      "city": "Lieboch",
-      "formatted": "Waldgasse 18, 8501 Lieboch"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/453524243"
-  },
-  {
-    "id": "osm-way-561046910",
-    "name": "Familie Wippel",
-    "name_is_fallback": false,
-    "lat": 46.965609,
-    "lon": 15.41557,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Bierbaum 23",
-      "postcode": "8141",
-      "city": "Premstätten",
-      "formatted": "Bierbaum 23, 8141 Premstätten"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/561046910"
-  },
-  {
-    "id": "osm-way-984906893",
-    "name": "vonumadum",
-    "name_is_fallback": false,
-    "lat": 47.12019,
-    "lon": 15.715053,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hartberger Straße 167",
-      "postcode": "8200",
-      "city": "Gleisdorf",
-      "formatted": "Hartberger Straße 167, 8200 Gleisdorf"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/984906893"
-  },
-  {
-    "id": "osm-way-1409735326",
-    "name": "Фермерская лавка (Steinbergstraße)",
-    "name_is_fallback": true,
-    "lat": 47.045484,
-    "lon": 15.544582,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Steinbergstraße",
-      "postcode": null,
-      "city": "Dürwagersbach",
-      "formatted": "Steinbergstraße, Dürwagersbach"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1409735326"
   },
   {
     "id": "osm-node-4248667115",
@@ -30781,66 +25523,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12012092668"
-  },
-  {
-    "id": "osm-node-12895417594",
-    "name": "Biohof Lautemann",
-    "name_is_fallback": false,
-    "lat": 46.666603,
-    "lon": 14.144247,
-    "region_id": "at-sued",
-    "country": "AT",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+43 676 4324520"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12895417594"
   },
   {
     "id": "osm-node-12959185557",
@@ -31749,7 +26431,7 @@
       "workshops": false
     },
     "notes": null,
-    "organic": true,
+    "organic": false,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -31833,6 +26515,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8849224520"
+  },
+  {
+    "id": "osm-node-8958329347",
+    "name": "Автомат • Familie Wessely",
+    "name_is_fallback": true,
+    "lat": 47.075173,
+    "lon": 15.531601,
+    "region_id": "at-sued",
+    "country": "AT",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8958329347"
   },
   {
     "id": "osm-node-8962380890",
@@ -32182,12 +26930,12 @@
       "meat"
     ],
     "products_l2": [
-      "meat_general"
+      "sausages"
     ],
-    "products_confirmed": [
-      "meat_general"
+    "products_confirmed": [],
+    "products_inferred": [
+      "sausages"
     ],
-    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -32221,11 +26969,11 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 25,
+      "score": 10,
       "has_address": false,
       "has_hours": false,
       "has_contact": false,
-      "has_confirmed_products": true
+      "has_confirmed_products": false
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11326591287"
