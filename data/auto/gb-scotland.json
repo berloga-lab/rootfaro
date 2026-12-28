@@ -621,10 +621,10 @@
     },
     "payments": [],
     "address": {
-      "street": "B8018",
+      "street": null,
       "postcode": "PA49 7UT",
       "city": "Bruichladdich",
-      "formatted": "B8018, PA49 7UT Bruichladdich"
+      "formatted": "PA49 7UT Bruichladdich"
     },
     "contacts": {
       "website": "https://kilchomandistillery.com/",
@@ -655,72 +655,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/366403379"
-  },
-  {
-    "id": "osm-way-372194636",
-    "name": "Edradour Distillery",
-    "name_is_fallback": false,
-    "lat": 56.702177,
-    "lon": -3.699311,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "producer"
-    ],
-    "craft": "distillery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "spirits"
-    ],
-    "products_confirmed": [
-      "spirits"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 10:00-17:00",
-      "self_service": null,
-      "raw": "Mo-Sa 10:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "PH16 5JP",
-      "city": null,
-      "formatted": "PH16 5JP"
-    },
-    "contacts": {
-      "website": "https://www.edradour.com/",
-      "phone": "+44 1796 472095"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": true,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/372194636"
   },
   {
     "id": "osm-way-584522199",
@@ -1116,66 +1050,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4716819184"
   },
   {
-    "id": "osm-node-6020418729",
-    "name": "Lochend Farm Shop",
-    "name_is_fallback": false,
-    "lat": 56.189591,
-    "lon": -3.319229,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "09:00-18:00",
-      "self_service": null,
-      "raw": "09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "KY13 9JQ",
-      "city": null,
-      "formatted": "KY13 9JQ"
-    },
-    "contacts": {
-      "website": "https://www.lochendfarmshop.co.uk/",
-      "phone": "+44 1592 840745"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6020418729"
-  },
-  {
     "id": "osm-node-6839052013",
     "name": "Castleton Farm Shop & Café",
     "name_is_fallback": false,
@@ -1486,75 +1360,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1369534604"
-  },
-  {
-    "id": "osm-node-8346266295",
-    "name": "Ardgour Ales",
-    "name_is_fallback": false,
-    "lat": 56.728474,
-    "lon": -5.255166,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "bakery",
-      "drinks"
-    ],
-    "products_l2": [
-      "bread",
-      "beer"
-    ],
-    "products_confirmed": [
-      "bread",
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "PH33 7AH",
-      "city": null,
-      "formatted": "PH33 7AH"
-    },
-    "contacts": {
-      "website": "https://www.ardgourales.scot/",
-      "phone": "+44 7785 763659"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8346266295"
   },
   {
     "id": "osm-node-12760879301",
@@ -2419,68 +2224,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4795395846"
   },
   {
-    "id": "osm-node-8796569028",
-    "name": "The Veg Shed",
-    "name_is_fallback": false,
-    "lat": 55.985147,
-    "lon": -2.737368,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": "EH39 5BH",
-      "city": null,
-      "formatted": "EH39 5BH"
-    },
-    "contacts": {
-      "website": "https://www.thevegshed.co.uk/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8796569028"
-  },
-  {
     "id": "osm-way-309855804",
     "name": "Laphroaig Distillery",
     "name_is_fallback": false,
@@ -2611,6 +2354,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/319665412"
+  },
+  {
+    "id": "osm-way-372194636",
+    "name": "Edradour Distillery",
+    "name_is_fallback": false,
+    "lat": 56.702177,
+    "lon": -3.699311,
+    "region_id": "gb-scotland",
+    "country": "GB",
+    "categories": [
+      "producer"
+    ],
+    "craft": "distillery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "spirits"
+    ],
+    "products_confirmed": [
+      "spirits"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Sa 10:00-17:00",
+      "self_service": null,
+      "raw": "Mo-Sa 10:00-17:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "PH16 5JP",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.edradour.com/",
+      "phone": "+44 1796 472095"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": true,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/372194636"
   },
   {
     "id": "osm-node-2836192751",
@@ -2871,72 +2680,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6591189092"
   },
   {
-    "id": "osm-node-11026261006",
-    "name": "Uile-bheist Distillery",
-    "name_is_fallback": false,
-    "lat": 57.473945,
-    "lon": -4.226343,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "producer"
-    ],
-    "craft": "distillery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "spirits"
-    ],
-    "products_confirmed": [
-      "spirits"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "IV2 4SG",
-      "city": null,
-      "formatted": "IV2 4SG"
-    },
-    "contacts": {
-      "website": "https://www.uilebheist.com",
-      "phone": "+44 1463 234308"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11026261006"
-  },
-  {
     "id": "osm-node-11205452336",
     "name": "Café & Organic Farm Shop",
     "name_is_fallback": false,
@@ -2995,72 +2738,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11205452336"
-  },
-  {
-    "id": "osm-node-13007182592",
-    "name": "Kinrara Distillery",
-    "name_is_fallback": false,
-    "lat": 57.173156,
-    "lon": -3.852216,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "producer"
-    ],
-    "craft": "distillery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "spirits"
-    ],
-    "products_confirmed": [
-      "spirits"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "PH22 1PZ",
-      "city": null,
-      "formatted": "PH22 1PZ"
-    },
-    "contacts": {
-      "website": "https://www.kinraradistillery.com/",
-      "phone": "+44 1479 816362"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13007182592"
   },
   {
     "id": "osm-way-115917853",
@@ -4449,6 +4126,66 @@
     "osm_url": "https://www.openstreetmap.org/way/1214927623"
   },
   {
+    "id": "osm-node-6020418729",
+    "name": "Lochend Farm Shop",
+    "name_is_fallback": false,
+    "lat": 56.189591,
+    "lon": -3.319229,
+    "region_id": "gb-scotland",
+    "country": "GB",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "09:00-18:00",
+      "self_service": null,
+      "raw": "09:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "KY13 9JQ",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.lochendfarmshop.co.uk/",
+      "phone": "+44 1592 840745"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6020418729"
+  },
+  {
     "id": "osm-way-404939202",
     "name": "Country Ways",
     "name_is_fallback": false,
@@ -4572,6 +4309,75 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/1907470299"
+  },
+  {
+    "id": "osm-node-8346266295",
+    "name": "Ardgour Ales",
+    "name_is_fallback": false,
+    "lat": 56.728474,
+    "lon": -5.255166,
+    "region_id": "gb-scotland",
+    "country": "GB",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "bakery",
+      "drinks"
+    ],
+    "products_l2": [
+      "bread",
+      "beer"
+    ],
+    "products_confirmed": [
+      "bread",
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "PH33 7AH",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.ardgourales.scot/",
+      "phone": "+44 7785 763659"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8346266295"
   },
   {
     "id": "osm-way-154873666",
@@ -4706,66 +4512,6 @@
     "osm_url": "https://www.openstreetmap.org/way/309854850"
   },
   {
-    "id": "osm-way-539312915",
-    "name": "Smiddy Farm Shop, Butchery and Cafe",
-    "name_is_fallback": false,
-    "lat": 56.162406,
-    "lon": -4.062022,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "FK9 4UY",
-      "city": null,
-      "formatted": "FK9 4UY"
-    },
-    "contacts": {
-      "website": "https://www.blairdrummondsmiddy.co.uk/",
-      "phone": "+44 1786 235 024"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/539312915"
-  },
-  {
     "id": "osm-way-734450761",
     "name": "Whinnieknowe",
     "name_is_fallback": false,
@@ -4884,6 +4630,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/1490237883"
+  },
+  {
+    "id": "osm-node-8796569028",
+    "name": "The Veg Shed",
+    "name_is_fallback": false,
+    "lat": 55.985147,
+    "lon": -2.737368,
+    "region_id": "gb-scotland",
+    "country": "GB",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": "EH39 5BH",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.thevegshed.co.uk/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8796569028"
   },
   {
     "id": "osm-node-3726901400",
@@ -5082,75 +4890,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4465033150"
-  },
-  {
-    "id": "osm-node-6289171132",
-    "name": "Strathearn Cider Company",
-    "name_is_fallback": false,
-    "lat": 56.407936,
-    "lon": -3.665013,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer",
-      "cider"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [
-      "cider"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "PH1 3RA",
-      "city": null,
-      "formatted": "PH1 3RA"
-    },
-    "contacts": {
-      "website": "http://www.strathearncider.co.uk/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6289171132"
   },
   {
     "id": "osm-node-8350464109",
@@ -6269,72 +6008,6 @@
     "osm_url": "https://www.openstreetmap.org/way/653803659"
   },
   {
-    "id": "osm-way-666349049",
-    "name": "Scapa Distillery",
-    "name_is_fallback": false,
-    "lat": 58.963614,
-    "lon": -2.985092,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "producer"
-    ],
-    "craft": "distillery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "spirits"
-    ],
-    "products_confirmed": [
-      "spirits"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "KW15 1SE",
-      "city": null,
-      "formatted": "KW15 1SE"
-    },
-    "contacts": {
-      "website": "http://www.scapamalt.com/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": true,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/666349049"
-  },
-  {
     "id": "osm-way-669330433",
     "name": "Isle of Raasay Distillery",
     "name_is_fallback": false,
@@ -6465,72 +6138,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/896560008"
-  },
-  {
-    "id": "osm-way-922968069",
-    "name": "Brewdog DogTap",
-    "name_is_fallback": false,
-    "lat": 57.369501,
-    "lon": -2.050693,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "AB41 8BX",
-      "city": null,
-      "formatted": "AB41 8BX"
-    },
-    "contacts": {
-      "website": "https://drink.brewdog.com/uk/dogtap-ellon",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": true,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/922968069"
   },
   {
     "id": "osm-way-993782086",
@@ -6709,7 +6316,7 @@
     },
     "contacts": {
       "website": null,
-      "phone": "+44 1307462475;+44 7956487442"
+      "phone": "+44 1307462475"
     },
     "amenities": {
       "tasting": false,
@@ -6798,6 +6405,72 @@
     "osm_url": "https://www.openstreetmap.org/node/8951313414"
   },
   {
+    "id": "osm-node-11026261006",
+    "name": "Uile-bheist Distillery",
+    "name_is_fallback": false,
+    "lat": 57.473945,
+    "lon": -4.226343,
+    "region_id": "gb-scotland",
+    "country": "GB",
+    "categories": [
+      "producer"
+    ],
+    "craft": "distillery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "spirits"
+    ],
+    "products_confirmed": [
+      "spirits"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "IV2 4SG",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.uilebheist.com",
+      "phone": "+44 1463 234308"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11026261006"
+  },
+  {
     "id": "osm-node-12118351169",
     "name": "Woodside Farmshop",
     "name_is_fallback": false,
@@ -6856,6 +6529,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12118351169"
+  },
+  {
+    "id": "osm-node-13007182592",
+    "name": "Kinrara Distillery",
+    "name_is_fallback": false,
+    "lat": 57.173156,
+    "lon": -3.852216,
+    "region_id": "gb-scotland",
+    "country": "GB",
+    "categories": [
+      "producer"
+    ],
+    "craft": "distillery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "spirits"
+    ],
+    "products_confirmed": [
+      "spirits"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "PH22 1PZ",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.kinraradistillery.com/",
+      "phone": "+44 1479 816362"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13007182592"
   },
   {
     "id": "osm-way-1215808450",
@@ -7182,66 +6921,6 @@
     "osm_url": "https://www.openstreetmap.org/node/4319346752"
   },
   {
-    "id": "osm-node-7073744222",
-    "name": "Woodlea Stables​",
-    "name_is_fallback": false,
-    "lat": 56.075562,
-    "lon": -3.375888,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "KY11 7ER",
-      "city": null,
-      "formatted": "KY11 7ER"
-    },
-    "contacts": {
-      "website": "http://www.woodleastables.co.uk/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7073744222"
-  },
-  {
     "id": "osm-node-13039024050",
     "name": "The Dunes Larder",
     "name_is_fallback": false,
@@ -7302,66 +6981,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13039024050"
-  },
-  {
-    "id": "osm-node-14509428218",
-    "name": "Ballywilline Farm Shop",
-    "name_is_fallback": false,
-    "lat": 55.441962,
-    "lon": -5.618596,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Campbeltown",
-      "postcode": "PA28 6NX",
-      "city": "Argyll",
-      "formatted": "Campbeltown, PA28 6NX Argyll"
-    },
-    "contacts": {
-      "website": "https://linktr.ee/ballywilline_beef",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14509428218"
   },
   {
     "id": "osm-way-31433709",
@@ -7482,6 +7101,66 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/431448985"
+  },
+  {
+    "id": "osm-way-539312915",
+    "name": "Smiddy Farm Shop, Butchery and Cafe",
+    "name_is_fallback": false,
+    "lat": 56.162406,
+    "lon": -4.062022,
+    "region_id": "gb-scotland",
+    "country": "GB",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "FK9 4UY",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.blairdrummondsmiddy.co.uk/",
+      "phone": "+44 1786 235 024"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/539312915"
   },
   {
     "id": "osm-node-8432089120",
@@ -7746,6 +7425,75 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4232542210"
+  },
+  {
+    "id": "osm-node-6289171132",
+    "name": "Strathearn Cider Company",
+    "name_is_fallback": false,
+    "lat": 56.407936,
+    "lon": -3.665013,
+    "region_id": "gb-scotland",
+    "country": "GB",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer",
+      "cider"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [
+      "cider"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "PH1 3RA",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://www.strathearncider.co.uk/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6289171132"
   },
   {
     "id": "osm-node-9061255045",
@@ -8864,6 +8612,72 @@
     "osm_url": "https://www.openstreetmap.org/way/666348376"
   },
   {
+    "id": "osm-way-666349049",
+    "name": "Scapa Distillery",
+    "name_is_fallback": false,
+    "lat": 58.963614,
+    "lon": -2.985092,
+    "region_id": "gb-scotland",
+    "country": "GB",
+    "categories": [
+      "producer"
+    ],
+    "craft": "distillery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "spirits"
+    ],
+    "products_confirmed": [
+      "spirits"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "KW15 1SE",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://www.scapamalt.com/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": true,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/666349049"
+  },
+  {
     "id": "osm-way-666350362",
     "name": "Tobermory Distillery",
     "name_is_fallback": false,
@@ -9194,6 +9008,72 @@
     "osm_url": "https://www.openstreetmap.org/way/896564984"
   },
   {
+    "id": "osm-way-922968069",
+    "name": "Brewdog DogTap",
+    "name_is_fallback": false,
+    "lat": 57.369501,
+    "lon": -2.050693,
+    "region_id": "gb-scotland",
+    "country": "GB",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "AB41 8BX",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://drink.brewdog.com/uk/dogtap-ellon",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": true,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/922968069"
+  },
+  {
     "id": "osm-way-978127659",
     "name": "Glenturret distillery",
     "name_is_fallback": false,
@@ -9398,72 +9278,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11966322070"
   },
   {
-    "id": "osm-node-12396882914",
-    "name": "Rosebank Distillery",
-    "name_is_fallback": false,
-    "lat": 56.002319,
-    "lon": -3.80354,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "producer"
-    ],
-    "craft": "distillery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "spirits"
-    ],
-    "products_confirmed": [
-      "spirits"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "10:00-18:00",
-      "self_service": null,
-      "raw": "10:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12396882914"
-  },
-  {
     "id": "osm-way-1384789961",
     "name": "The Egg Box",
     "name_is_fallback": false,
@@ -9650,6 +9464,66 @@
     "osm_url": "https://www.openstreetmap.org/node/4972803446"
   },
   {
+    "id": "osm-node-7073744222",
+    "name": "Woodlea Stables​",
+    "name_is_fallback": false,
+    "lat": 56.075562,
+    "lon": -3.375888,
+    "region_id": "gb-scotland",
+    "country": "GB",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "KY11 7ER",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://www.woodleastables.co.uk/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7073744222"
+  },
+  {
     "id": "osm-node-8809918442",
     "name": "Bowhouse Market",
     "name_is_fallback": false,
@@ -9708,131 +9582,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8809918442"
-  },
-  {
-    "id": "osm-node-10860694217",
-    "name": "Фермерский автомат",
-    "name_is_fallback": true,
-    "lat": 55.90481,
-    "lon": -4.334919,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "Mo-Sa 06:30-20:53; Su 09:10-16:50",
-      "raw": "Mo-Sa 06:30-20:53; Su 09:10-16:50"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10860694217"
-  },
-  {
-    "id": "osm-node-12662799208",
-    "name": "Mill of Inverarity Farm Shop",
-    "name_is_fallback": false,
-    "lat": 56.586715,
-    "lon": -2.894358,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Mill Of Inverarity",
-      "postcode": "DD8 2JN",
-      "city": "Forfar",
-      "formatted": "Mill Of Inverarity, DD8 2JN Forfar"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12662799208"
   },
   {
     "id": "osm-node-14267049523",
@@ -10025,317 +9774,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/1245335141"
-  },
-  {
-    "id": "osm-node-10745477595",
-    "name": "Ardross Farm Shop",
-    "name_is_fallback": false,
-    "lat": 56.197016,
-    "lon": -2.79416,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr-We 09:00-17:30; Th 09:00-20:00",
-      "self_service": null,
-      "raw": "Fr-We 09:00-17:30; Th 09:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10745477595"
-  },
-  {
-    "id": "osm-node-11935131633",
-    "name": "The Big Bun Box",
-    "name_is_fallback": false,
-    "lat": 59.034791,
-    "lon": -3.293109,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 10:00-19:00",
-      "self_service": null,
-      "raw": "Mo-Su 10:00-19:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11935131633"
-  },
-  {
-    "id": "osm-node-12869583184",
-    "name": "Miss Puffin's Farm Shop",
-    "name_is_fallback": false,
-    "lat": 58.637455,
-    "lon": -3.067928,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Jan-Feb: Mo-Su,PH 10:00-14:00; Apr-Aug: Mo-Su,PH 10:00-17:00; Sep: Mo-Su,PH 10:00-16:00; Mar,Oct-Dec: Mo-Su,PH 10:00-15:00",
-      "self_service": null,
-      "raw": "Jan-Feb: Mo-Su,PH 10:00-14:00; Apr-Aug: Mo-Su,PH 10:00-17:00; Sep: Mo-Su,PH 10:00-16:00; Mar,Oct-Dec: Mo-Su,PH 10:00-15:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12869583184"
-  },
-  {
-    "id": "osm-node-14197101307",
-    "name": "Glencoe farm shop and café",
-    "name_is_fallback": false,
-    "lat": 56.682984,
-    "lon": -5.100519,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 09:00-18:00; Su 09:00-16:30",
-      "self_service": null,
-      "raw": "Mo-Sa 09:00-18:00; Su 09:00-16:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14197101307"
-  },
-  {
-    "id": "osm-way-1306373869",
-    "name": "Real Free Range Eggs & Potatoes",
-    "name_is_fallback": false,
-    "lat": 56.620472,
-    "lon": -2.612406,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1306373869"
   },
   {
     "id": "osm-node-7132941995",
@@ -10545,687 +9983,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13309701641"
   },
   {
-    "id": "osm-node-8875186387",
-    "name": "Ardentrive Farm Shop",
-    "name_is_fallback": false,
-    "lat": 56.413797,
-    "lon": -5.502426,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kerrera",
-      "postcode": "PA34 4SX",
-      "city": "Oban",
-      "formatted": "Kerrera, PA34 4SX Oban"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8875186387"
-  },
-  {
-    "id": "osm-node-12821159404",
-    "name": "Carnoustie Farm Shop",
-    "name_is_fallback": false,
-    "lat": 56.509868,
-    "lon": -2.726713,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "DD7 6LA",
-      "city": "Carnoustie",
-      "formatted": "DD7 6LA Carnoustie"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12821159404"
-  },
-  {
-    "id": "osm-node-13615171555",
-    "name": "Upper Dysart Larder",
-    "name_is_fallback": false,
-    "lat": 56.670867,
-    "lon": -2.513391,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Upper Dysart",
-      "postcode": "DD10 9TQ",
-      "city": "Montrose",
-      "formatted": "Upper Dysart, DD10 9TQ Montrose"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13615171555"
-  },
-  {
-    "id": "osm-way-105019426",
-    "name": "Comrie Croft Reception & Shop",
-    "name_is_fallback": false,
-    "lat": 56.384672,
-    "lon": -3.94069,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "PH7 4JZ",
-      "city": "Comrie",
-      "formatted": "PH7 4JZ Comrie"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/105019426"
-  },
-  {
-    "id": "osm-way-253091318",
-    "name": "Jamesfield Organic Centre",
-    "name_is_fallback": false,
-    "lat": 56.341187,
-    "lon": -3.292922,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "KY14 6EW",
-      "city": null,
-      "formatted": "KY14 6EW"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/253091318"
-  },
-  {
-    "id": "osm-way-485642544",
-    "name": "Brand Larder Farm Shop",
-    "name_is_fallback": false,
-    "lat": 56.006071,
-    "lon": -2.721982,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "EH39 5BT",
-      "city": "North Berwick",
-      "formatted": "EH39 5BT North Berwick"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/485642544"
-  },
-  {
-    "id": "osm-way-1052842610",
-    "name": "Fresh Eggs & Potatoes",
-    "name_is_fallback": false,
-    "lat": 56.625914,
-    "lon": -2.87967,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce"
-    ],
-    "products_l2": [
-      "eggs",
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1052842610"
-  },
-  {
-    "id": "osm-way-1254978223",
-    "name": "Sour Power Vinegars",
-    "name_is_fallback": false,
-    "lat": 56.773398,
-    "lon": -2.509839,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Waterside Cottages 1",
-      "postcode": "DD10 9JY",
-      "city": "Montrose",
-      "formatted": "Waterside Cottages 1, DD10 9JY Montrose"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1254978223"
-  },
-  {
-    "id": "osm-node-11934472052",
-    "name": "The Tattie Box",
-    "name_is_fallback": false,
-    "lat": 59.069103,
-    "lon": -3.306448,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+447585228935"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11934472052"
-  },
-  {
-    "id": "osm-node-2206814686",
-    "name": "Belhaven Fruit Farm",
-    "name_is_fallback": false,
-    "lat": 55.989903,
-    "lon": -2.561646,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2206814686"
-  },
-  {
-    "id": "osm-node-11928818858",
-    "name": "Kinloch Honesty Shed",
-    "name_is_fallback": false,
-    "lat": 59.29081,
-    "lon": -2.425462,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Eggs",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11928818858"
-  },
-  {
     "id": "osm-node-12770513027",
     "name": "Автомат • Farrah's",
     "name_is_fallback": true,
@@ -11290,72 +10047,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12770513027"
-  },
-  {
-    "id": "osm-node-13389112586",
-    "name": "Egg Shed",
-    "name_is_fallback": false,
-    "lat": 57.64158,
-    "lon": -3.202703,
-    "region_id": "gb-scotland",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13389112586"
   },
   {
     "id": "osm-node-14265148999",

@@ -14,18 +14,14 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "meat",
-      "honey_pantry"
+      "meat"
     ],
     "products_l2": [
-      "game",
-      "honey"
-    ],
-    "products_confirmed": [
       "game"
     ],
+    "products_confirmed": [],
     "products_inferred": [
-      "honey"
+      "game"
     ],
     "hours": {
       "shop": "Sa-Su 11:00-16:00",
@@ -65,14 +61,91 @@
       "https://commons.wikimedia.org/wiki/File:Sundby_G%C3%A5rd_Magasinet_20260628_03.jpg"
     ],
     "data_quality": {
-      "score": 75,
+      "score": 60,
       "has_address": false,
       "has_hours": true,
       "has_contact": true,
-      "has_confirmed_products": true
+      "has_confirmed_products": false
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/220389506"
+  },
+  {
+    "id": "osm-node-10801600328",
+    "name": "Henja mjölk",
+    "name_is_fallback": false,
+    "lat": 57.30222,
+    "lon": 13.58729,
+    "region_id": "se-south",
+    "country": "SE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "potatoes",
+      "honey"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "milk",
+      "eggs",
+      "potatoes",
+      "honey"
+    ],
+    "hours": {
+      "shop": "Tu-Su 09:00-19:00",
+      "self_service": null,
+      "raw": "Tu-Su 09:00-19:00"
+    },
+    "payments": [
+      "card",
+      "mobile"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.facebook.com/johan.gustavsson.927758",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Mejeri med försäljning av mjölk i automat samt närproducerad honung, ägg och ibland potatis",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10801600328"
   },
   {
     "id": "osm-way-477995504",
@@ -214,82 +287,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8706757839"
-  },
-  {
-    "id": "osm-node-10801600328",
-    "name": "Henja mjölk",
-    "name_is_fallback": false,
-    "lat": 57.30222,
-    "lon": 13.58729,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "potatoes",
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk",
-      "eggs",
-      "potatoes",
-      "honey"
-    ],
-    "hours": {
-      "shop": "Tu-Su 09:00-19:00",
-      "self_service": null,
-      "raw": "Tu-Su 09:00-19:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.facebook.com/johan.gustavsson.927758",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Mejeri med försäljning av mjölk i automat samt närproducerad honung, ägg och ibland potatis",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10801600328"
   },
   {
     "id": "osm-node-10967935005",
@@ -488,80 +485,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/344134724"
-  },
-  {
-    "id": "osm-node-1315261774",
-    "name": "Östanviks gårdsbutik",
-    "name_is_fallback": false,
-    "lat": 59.196147,
-    "lon": 18.732326,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "vegetables",
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "vegetables",
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://xn--nmdskrgrden-l8aeq3w.se/utbud-aktiviteter/ostanviks-gard-gardsbutik",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Gårdsbutik med produkter från den egna gården och närbelägna producenter. Ägg, grönsaker, glass och kaffe samt får- och lammskinn och lokalt hantverk.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [
-      "https://commons.wikimedia.org/wiki/File:%C3%96stanviksg%C3%A5rd_med_d%C3%B6rr_%C3%B6ppen_till_dricksvatten.jpg"
-    ],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1315261774"
   },
   {
     "id": "osm-node-2705545489",
@@ -1128,19 +1051,16 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "drinks",
-      "honey_pantry"
+      "drinks"
     ],
     "products_l2": [
       "spirits",
-      "honey",
       "beer"
     ],
     "products_confirmed": [
       "spirits"
     ],
     "products_inferred": [
-      "honey",
       "beer"
     ],
     "hours": {
@@ -1254,11 +1174,11 @@
     "osm_url": "https://www.openstreetmap.org/way/356741381"
   },
   {
-    "id": "osm-way-444958755",
-    "name": "Vistakulle fruktodling",
+    "id": "osm-node-1315261774",
+    "name": "Östanviks gårdsbutik",
     "name_is_fallback": false,
-    "lat": 57.860554,
-    "lon": 14.281821,
+    "lat": 59.196147,
+    "lon": 18.732326,
     "region_id": "se-south",
     "country": "SE",
     "categories": [
@@ -1268,29 +1188,32 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
+      "dairy_eggs",
       "produce"
     ],
     "products_l2": [
-      "fruit"
+      "eggs",
+      "vegetables"
     ],
     "products_confirmed": [],
     "products_inferred": [
-      "fruit"
+      "eggs",
+      "vegetables"
     ],
     "hours": {
-      "shop": "We-Fr 10:00-18:00; Sa 10:00-17:00; Su 11:00-17:00",
+      "shop": null,
       "self_service": null,
-      "raw": "We-Fr 10:00-18:00; Sa 10:00-17:00; Su 11:00-17:00"
+      "raw": null
     },
     "payments": [],
     "address": {
-      "street": "Bosgård Norrgård 1",
-      "postcode": "56192",
-      "city": "Huskvarna",
-      "formatted": "Bosgård Norrgård 1, 56192 Huskvarna"
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
     },
     "contacts": {
-      "website": "https://vistakullefruktodling.se/",
+      "website": "https://xn--nmdskrgrden-l8aeq3w.se/utbud-aktiviteter/ostanviks-gard-gardsbutik",
       "phone": null
     },
     "amenities": {
@@ -1299,8 +1222,72 @@
       "parking": false,
       "workshops": false
     },
-    "notes": "Gårdsbutik",
+    "notes": "Gårdsbutik med produkter från den egna gården och närbelägna producenter. Ägg, grönsaker, glass och kaffe samt får- och lammskinn och lokalt hantverk.",
     "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [
+      "https://commons.wikimedia.org/wiki/File:%C3%96stanviksg%C3%A5rd_med_d%C3%B6rr_%C3%B6ppen_till_dricksvatten.jpg"
+    ],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/1315261774"
+  },
+  {
+    "id": "osm-node-14201354908",
+    "name": "Lindbacken gårdsbutik",
+    "name_is_fallback": false,
+    "lat": 59.443413,
+    "lon": 15.293035,
+    "region_id": "se-south",
+    "country": "SE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Su 07:00-20:00",
+      "self_service": null,
+      "raw": "Mo-Su 07:00-20:00"
+    },
+    "payments": [
+      "mobile"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": "Ervalla",
+      "formatted": "Ervalla"
+    },
+    "contacts": {
+      "website": "https://lindbackengard.se/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": true,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -1310,14 +1297,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 85,
+      "score": 75,
       "has_address": true,
       "has_hours": true,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/444958755"
+    "osm_url": "https://www.openstreetmap.org/node/14201354908"
   },
   {
     "id": "osm-node-2484948277",
@@ -1380,6 +1367,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2484948277"
+  },
+  {
+    "id": "osm-node-12065112258",
+    "name": "Joarsbo Gårdsbutik",
+    "name_is_fallback": false,
+    "lat": 57.187765,
+    "lon": 13.141448,
+    "region_id": "se-south",
+    "country": "SE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Su 09:00-18:00",
+      "self_service": null,
+      "raw": "Mo-Su 09:00-18:00"
+    },
+    "payments": [
+      "mobile"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.joarsbo.com/gardsbutik/",
+      "phone": "+46 70 227 30 85"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12065112258"
   },
   {
     "id": "osm-node-628107229",
@@ -2216,6 +2265,70 @@
     "osm_url": "https://www.openstreetmap.org/node/12104987549"
   },
   {
+    "id": "osm-node-13039638505",
+    "name": "Vretens gårdsbutik",
+    "name_is_fallback": false,
+    "lat": 60.434494,
+    "lon": 15.890571,
+    "region_id": "se-south",
+    "country": "SE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Tu,Th 16:00-18:00",
+      "self_service": null,
+      "raw": "Tu,Th 16:00-18:00"
+    },
+    "payments": [
+      "cash",
+      "card",
+      "mobile"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://vretensgardsgris.se",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13039638505"
+  },
+  {
     "id": "osm-node-13787805375",
     "name": "Glommens Bryggeri",
     "name_is_fallback": false,
@@ -2282,66 +2395,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13787805375"
   },
   {
-    "id": "osm-node-14201354908",
-    "name": "Lindbacken gårdsbutik",
-    "name_is_fallback": false,
-    "lat": 59.443413,
-    "lon": 15.293035,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:00-20:00",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-20:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "2",
-      "postcode": null,
-      "city": "Ervalla",
-      "formatted": "2, Ervalla"
-    },
-    "contacts": {
-      "website": "https://lindbackengard.se/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14201354908"
-  },
-  {
     "id": "osm-way-407274568",
     "name": "Greby Mejeri",
     "name_is_fallback": false,
@@ -2406,6 +2459,66 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/407274568"
+  },
+  {
+    "id": "osm-way-444958755",
+    "name": "Vistakulle fruktodling",
+    "name_is_fallback": false,
+    "lat": 57.860554,
+    "lon": 14.281821,
+    "region_id": "se-south",
+    "country": "SE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "We-Fr 10:00-18:00; Sa 10:00-17:00; Su 11:00-17:00",
+      "self_service": null,
+      "raw": "We-Fr 10:00-18:00; Sa 10:00-17:00; Su 11:00-17:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Bosgård Norrgård 1",
+      "postcode": "56192",
+      "city": "Huskvarna",
+      "formatted": "Bosgård Norrgård 1, 56192 Huskvarna"
+    },
+    "contacts": {
+      "website": "https://vistakullefruktodling.se/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Gårdsbutik",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/444958755"
   },
   {
     "id": "osm-way-477628060",
@@ -3044,66 +3157,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11883681012"
   },
   {
-    "id": "osm-node-12065112258",
-    "name": "Joarsbo Gårdsbutik",
-    "name_is_fallback": false,
-    "lat": 57.187765,
-    "lon": 13.141448,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 09:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Su 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.joarsbo.com/gardsbutik/",
-      "phone": "+46 70 227 30 85"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12065112258"
-  },
-  {
     "id": "osm-node-3985568959",
     "name": "Widichs - Gårdsprodukter från Gustafs",
     "name_is_fallback": false,
@@ -3236,11 +3289,11 @@
     "osm_url": "https://www.openstreetmap.org/node/7589625037"
   },
   {
-    "id": "osm-node-13039638505",
-    "name": "Vretens gårdsbutik",
+    "id": "osm-node-14220440391",
+    "name": "Kärrbo Prästgård Gårdsbutik",
     "name_is_fallback": false,
-    "lat": 60.434494,
-    "lon": 15.890571,
+    "lat": 59.555028,
+    "lon": 16.757409,
     "region_id": "se-south",
     "country": "SE",
     "categories": [
@@ -3254,13 +3307,13 @@
     "products_confirmed": [],
     "products_inferred": [],
     "hours": {
-      "shop": "Tu,Th 16:00-18:00",
+      "shop": "Mo-Su 06:00-21:00",
       "self_service": null,
-      "raw": "Tu,Th 16:00-18:00"
+      "raw": "Mo-Su 06:00-21:00"
     },
     "payments": [
-      "cash",
-      "card"
+      "card",
+      "mobile"
     ],
     "address": {
       "street": null,
@@ -3269,7 +3322,7 @@
       "formatted": null
     },
     "contacts": {
-      "website": "http://vretensgardsgris.se",
+      "website": "https://www.karrboprastgard.se/gardsbutik",
       "phone": null
     },
     "amenities": {
@@ -3282,7 +3335,7 @@
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
-    "self_service": false,
+    "self_service": true,
     "own_production": false,
     "pick_your_own": false,
     "preorder": false,
@@ -3296,7 +3349,7 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13039638505"
+    "osm_url": "https://www.openstreetmap.org/node/14220440391"
   },
   {
     "id": "osm-node-1278543966",
@@ -3590,7 +3643,7 @@
     "seasonal": true,
     "self_service": false,
     "own_production": false,
-    "pick_your_own": false,
+    "pick_your_own": true,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
@@ -3921,72 +3974,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7491871724"
-  },
-  {
-    "id": "osm-node-8783816878",
-    "name": "Kvarnnibble Butik och Musteri",
-    "name_is_fallback": false,
-    "lat": 59.599233,
-    "lon": 17.625364,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "bakery"
-    ],
-    "products_l2": [
-      "flour"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "flour"
-    ],
-    "hours": {
-      "shop": "Mo-We off; Th-Fr 11:00-18:00; Sa-Su 11:00-16:00",
-      "self_service": null,
-      "raw": "Mo-We off; Th-Fr 11:00-18:00; Sa-Su 11:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.kvarnnibble.se/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8783816878"
   },
   {
     "id": "osm-node-11105559601",
@@ -4563,19 +4550,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "honey_pantry"
+      "produce"
     ],
     "products_l2": [
-      "vegetables",
-      "honey"
+      "vegetables"
     ],
     "products_confirmed": [
       "vegetables"
     ],
-    "products_inferred": [
-      "honey"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": "Mo-Fr 10:00-17:00; Sa 11:00-16:00; Su 12:00-16:00",
       "self_service": null,
@@ -4633,19 +4616,15 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "honey_pantry"
+      "produce"
     ],
     "products_l2": [
-      "vegetables",
-      "honey"
+      "vegetables"
     ],
     "products_confirmed": [
       "vegetables"
     ],
-    "products_inferred": [
-      "honey"
-    ],
+    "products_inferred": [],
     "hours": {
       "shop": "Tu,Th 10:00-18:00; Sa 10:00-14:00; Fr 10:00-15:00",
       "self_service": null,
@@ -4942,68 +4921,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11128427932"
-  },
-  {
-    "id": "osm-node-14220440391",
-    "name": "Kärrbo Prästgård Gårdsbutik",
-    "name_is_fallback": false,
-    "lat": 59.555028,
-    "lon": 16.757409,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 06:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 06:00-21:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.karrboprastgard.se/gardsbutik",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14220440391"
   },
   {
     "id": "osm-node-765348162",
@@ -6268,20 +6185,17 @@
     "is_24_7": false,
     "is_vending": false,
     "products_l1": [
-      "produce",
-      "honey_pantry"
+      "produce"
     ],
     "products_l2": [
       "vegetables",
-      "herbs",
-      "honey"
+      "herbs"
     ],
     "products_confirmed": [
       "vegetables"
     ],
     "products_inferred": [
-      "herbs",
-      "honey"
+      "herbs"
     ],
     "hours": {
       "shop": null,
@@ -6890,11 +6804,11 @@
     "osm_url": "https://www.openstreetmap.org/node/7795448363"
   },
   {
-    "id": "osm-node-9665952331",
-    "name": "Lilla Mattsa blåbär",
+    "id": "osm-node-8783816878",
+    "name": "Kvarnnibble Butik och Musteri",
     "name_is_fallback": false,
-    "lat": 58.055498,
-    "lon": 14.497924,
+    "lat": 59.599233,
+    "lon": 17.625364,
     "region_id": "se-south",
     "country": "SE",
     "categories": [
@@ -6903,20 +6817,14 @@
     "craft": null,
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "berries"
-    ],
+    "products_l1": [],
+    "products_l2": [],
     "products_confirmed": [],
-    "products_inferred": [
-      "berries"
-    ],
+    "products_inferred": [],
     "hours": {
-      "shop": null,
+      "shop": "Mo-We off; Th-Fr 11:00-18:00; Sa-Su 11:00-16:00",
       "self_service": null,
-      "raw": null
+      "raw": "Mo-We off; Th-Fr 11:00-18:00; Sa-Su 11:00-16:00"
     },
     "payments": [],
     "address": {
@@ -6926,8 +6834,8 @@
       "formatted": null
     },
     "contacts": {
-      "website": "https://www.lillamattsa.se/",
-      "phone": "+46 70 878 72 26"
+      "website": "https://www.kvarnnibble.se/",
+      "phone": null
     },
     "amenities": {
       "tasting": false,
@@ -6946,14 +6854,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 35,
+      "score": 50,
       "has_address": false,
-      "has_hours": false,
+      "has_hours": true,
       "has_contact": true,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9665952331"
+    "osm_url": "https://www.openstreetmap.org/node/8783816878"
   },
   {
     "id": "osm-node-9883424641",
@@ -7142,69 +7050,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12964872768"
   },
   {
-    "id": "osm-node-13081434062",
-    "name": "Mariebergs gårdsbutik",
-    "name_is_fallback": false,
-    "lat": 57.862451,
-    "lon": 11.996068,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "10:00-18:00",
-      "self_service": null,
-      "raw": "10:00-18:00"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Färjevägen 2",
-      "postcode": null,
-      "city": null,
-      "formatted": "Färjevägen 2"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13081434062"
-  },
-  {
     "id": "osm-node-13866436939",
     "name": "Axelssons i Aby",
     "name_is_fallback": false,
@@ -7263,66 +7108,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13866436939"
-  },
-  {
-    "id": "osm-node-14080260201",
-    "name": "Resö gård",
-    "name_is_fallback": false,
-    "lat": 58.807419,
-    "lon": 11.194575,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Su 11:00-16:00",
-      "self_service": null,
-      "raw": "Tu-Su 11:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.facebook.com/groups/resogard/?hpir=1",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14080260201"
   },
   {
     "id": "osm-node-14273268368",
@@ -8171,6 +7956,66 @@
     "osm_url": "https://www.openstreetmap.org/node/9104406332"
   },
   {
+    "id": "osm-node-9665952331",
+    "name": "Lilla Mattsa blåbär",
+    "name_is_fallback": false,
+    "lat": 58.055498,
+    "lon": 14.497924,
+    "region_id": "se-south",
+    "country": "SE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.lillamattsa.se/",
+      "phone": "+46 70 878 72 26"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9665952331"
+  },
+  {
     "id": "osm-node-10920368174",
     "name": "Vikentomater",
     "name_is_fallback": false,
@@ -8409,126 +8254,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/467473119"
-  },
-  {
-    "id": "osm-node-5446115515",
-    "name": "Sånnagården",
-    "name_is_fallback": false,
-    "lat": 56.147598,
-    "lon": 13.036467,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 13:00-17:00",
-      "self_service": null,
-      "raw": "Mo-Su 13:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Sånnabyväg 35",
-      "postcode": "26572",
-      "city": "Kvidinge",
-      "formatted": "Sånnabyväg 35, 26572 Kvidinge"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5446115515"
-  },
-  {
-    "id": "osm-node-11966174569",
-    "name": "Bertil i Bästekille",
-    "name_is_fallback": false,
-    "lat": 55.669637,
-    "lon": 14.188824,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 06:00-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 06:00-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Bästekillevägen 106",
-      "postcode": "27735",
-      "city": null,
-      "formatted": "Bästekillevägen 106, 27735"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11966174569"
   },
   {
     "id": "osm-way-200069061",
@@ -9191,74 +8916,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9124366596"
   },
   {
-    "id": "osm-node-9221997044",
-    "name": "Prästakvarna Gårdsbutik",
-    "name_is_fallback": false,
-    "lat": 58.50669,
-    "lon": 13.823351,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [
-      "bakery"
-    ],
-    "products_l2": [
-      "flour"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "flour"
-    ],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9221997044"
-  },
-  {
     "id": "osm-node-9687573218",
     "name": "Wallhöll Brygghus",
     "name_is_fallback": false,
@@ -9389,137 +9046,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10763753379"
-  },
-  {
-    "id": "osm-node-11097480479",
-    "name": "Blåbär i Vitaby",
-    "name_is_fallback": false,
-    "lat": 55.69531,
-    "lon": 14.170287,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "berries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Vitaby kyrkväg 30",
-      "postcode": "27736",
-      "city": "Vitaby",
-      "formatted": "Vitaby kyrkväg 30, 27736 Vitaby"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11097480479"
-  },
-  {
-    "id": "osm-node-12075501337",
-    "name": "Eco Care Gårdsbutik & Relax",
-    "name_is_fallback": false,
-    "lat": 56.420084,
-    "lon": 15.785242,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Råbäcksmåla 101",
-      "postcode": "385 95",
-      "city": "Gullabo",
-      "formatted": "Råbäcksmåla 101, 385 95 Gullabo"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+46 70 899 31 21"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12075501337"
   },
   {
     "id": "osm-node-12824887770",
@@ -9654,72 +9180,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12889073978"
-  },
-  {
-    "id": "osm-node-13013411958",
-    "name": "Solberga Gårdsbutik",
-    "name_is_fallback": false,
-    "lat": 59.256058,
-    "lon": 18.758318,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.solbergagard.nu/butik.htm",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Solberga Gård på Runmarö har också en liten gårdsbutik med ett mindre ekologiskt livsmedelssortiment. Här hittar du bland annat lammkorv och fårfiol, lammskinn, växtfärgade garner, konsthantverk och slöjd, örtvinägrar, Pipers kravgodkända glass m.m.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13013411958"
   },
   {
     "id": "osm-node-13929831420",
@@ -10178,72 +9638,6 @@
     "osm_url": "https://www.openstreetmap.org/way/406160593"
   },
   {
-    "id": "osm-way-482635353",
-    "name": "Tavlebords Honungsgård",
-    "name_is_fallback": false,
-    "lat": 58.148238,
-    "lon": 11.578399,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "http://tavlebordshonungsgard.se",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Gårdsbutik",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/482635353"
-  },
-  {
     "id": "osm-way-555017973",
     "name": "Björröds Ägg",
     "name_is_fallback": false,
@@ -10508,6 +9902,69 @@
     "osm_url": "https://www.openstreetmap.org/way/1305230729"
   },
   {
+    "id": "osm-node-9221997044",
+    "name": "Prästakvarna Gårdsbutik",
+    "name_is_fallback": false,
+    "lat": 58.50669,
+    "lon": 13.823351,
+    "region_id": "se-south",
+    "country": "SE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "mobile"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9221997044"
+  },
+  {
     "id": "osm-node-701552636",
     "name": "Äggbod",
     "name_is_fallback": false,
@@ -10572,132 +10029,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/701552636"
-  },
-  {
-    "id": "osm-node-3051687496",
-    "name": "Syltgaraget",
-    "name_is_fallback": false,
-    "lat": 59.734338,
-    "lon": 17.311308,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Verkstadsvägen 11",
-      "postcode": "749 61",
-      "city": "Örsundsbro",
-      "formatted": "Verkstadsvägen 11, 749 61 Örsundsbro"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+4676 087 83 65"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3051687496"
-  },
-  {
-    "id": "osm-node-6041341010",
-    "name": "Särdals Kvarns gårdsbutik",
-    "name_is_fallback": false,
-    "lat": 56.741412,
-    "lon": 12.658005,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "bakery"
-    ],
-    "products_l2": [
-      "flour"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "flour"
-    ],
-    "hours": {
-      "shop": "Mo-Su 11:00-18:00",
-      "self_service": null,
-      "raw": "Mo-Su 11:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 35,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6041341010"
   },
   {
     "id": "osm-node-11078333487",
@@ -10766,11 +10097,11 @@
     "osm_url": "https://www.openstreetmap.org/node/11078333487"
   },
   {
-    "id": "osm-way-777935740",
-    "name": "Högsta Lantbruk HB",
+    "id": "osm-node-12164341348",
+    "name": "Grensholm viltkött",
     "name_is_fallback": false,
-    "lat": 59.482334,
-    "lon": 15.974934,
+    "lat": 58.5315,
+    "lon": 15.80498,
     "region_id": "se-south",
     "country": "SE",
     "categories": [
@@ -10779,78 +10110,22 @@
     "craft": null,
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "game"
+    ],
     "products_confirmed": [],
-    "products_inferred": [],
+    "products_inferred": [
+      "game"
+    ],
     "hours": {
-      "shop": null,
+      "shop": "07:00-21:00",
       "self_service": null,
-      "raw": null
+      "raw": "07:00-21:00"
     },
     "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "73197",
-      "city": "Köping",
-      "formatted": "73197 Köping"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+46 221 310 60"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/777935740"
-  },
-  {
-    "id": "osm-node-1253548064",
-    "name": "Bullergårdens handelsbod",
-    "name_is_fallback": false,
-    "lat": 60.407902,
-    "lon": 15.600787,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 09:00-19:00",
-      "self_service": null,
-      "raw": "Mo-Su 09:00-19:00"
-    },
-    "payments": [
-      "cash"
-    ],
     "address": {
       "street": null,
       "postcode": null,
@@ -10878,14 +10153,14 @@
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 25,
+      "score": 35,
       "has_address": false,
       "has_hours": true,
       "has_contact": false,
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1253548064"
+    "osm_url": "https://www.openstreetmap.org/node/12164341348"
   },
   {
     "id": "osm-node-4754885677",
@@ -11668,6 +10943,66 @@
     "osm_url": "https://www.openstreetmap.org/node/12809111812"
   },
   {
+    "id": "osm-node-13013411958",
+    "name": "Solberga Gårdsbutik",
+    "name_is_fallback": false,
+    "lat": 59.256058,
+    "lon": 18.758318,
+    "region_id": "se-south",
+    "country": "SE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.solbergagard.nu/butik.htm",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Solberga Gård på Runmarö har också en liten gårdsbutik med ett mindre ekologiskt livsmedelssortiment. Här hittar du bland annat lammkorv och fårfiol, lammskinn, växtfärgade garner, konsthantverk och slöjd, örtvinägrar, Pipers kravgodkända glass m.m.",
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13013411958"
+  },
+  {
     "id": "osm-node-14056588659",
     "name": "Västerslät Gårdsbutik",
     "name_is_fallback": false,
@@ -11848,6 +11183,66 @@
     "osm_url": "https://www.openstreetmap.org/way/442974431"
   },
   {
+    "id": "osm-way-482635353",
+    "name": "Tavlebords Honungsgård",
+    "name_is_fallback": false,
+    "lat": 58.148238,
+    "lon": 11.578399,
+    "region_id": "se-south",
+    "country": "SE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://tavlebordshonungsgard.se",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Gårdsbutik",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/482635353"
+  },
+  {
     "id": "osm-way-482692202",
     "name": "Hållbar Hälsa",
     "name_is_fallback": false,
@@ -11953,7 +11348,7 @@
     "seasonal": false,
     "self_service": false,
     "own_production": false,
-    "pick_your_own": false,
+    "pick_your_own": true,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
@@ -12220,126 +11615,6 @@
     "osm_url": "https://www.openstreetmap.org/node/698691791"
   },
   {
-    "id": "osm-node-3655688732",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 56.172609,
-    "lon": 15.479475,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "10:00-17:00",
-      "self_service": null,
-      "raw": "10:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3655688732"
-  },
-  {
-    "id": "osm-node-3793526173",
-    "name": "Jima Lantbruk",
-    "name_is_fallback": false,
-    "lat": 55.837078,
-    "lon": 13.700329,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 15:00-18:00",
-      "self_service": null,
-      "raw": "Fr 15:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3793526173"
-  },
-  {
     "id": "osm-node-4954716967",
     "name": "Gaardsbutik",
     "name_is_fallback": false,
@@ -12460,11 +11735,11 @@
     "osm_url": "https://www.openstreetmap.org/node/5003787114"
   },
   {
-    "id": "osm-node-9935773467",
-    "name": "Kåseberga Odlingen",
+    "id": "osm-way-1382407723",
+    "name": "Nyborgs gårdsbod",
     "name_is_fallback": false,
-    "lat": 55.396389,
-    "lon": 14.057686,
+    "lat": 59.63019,
+    "lon": 17.544731,
     "region_id": "se-south",
     "country": "SE",
     "categories": [
@@ -12473,376 +11748,24 @@
     "craft": null,
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 10:00-15:00",
-      "self_service": null,
-      "raw": "Mo-Su 10:00-15:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9935773467"
-  },
-  {
-    "id": "osm-node-12164341348",
-    "name": "Grensholm viltkött",
-    "name_is_fallback": false,
-    "lat": 58.5315,
-    "lon": 15.80498,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
+    "products_l1": [
+      "produce"
     ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "07:00-21:00",
-      "self_service": null,
-      "raw": "07:00-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12164341348"
-  },
-  {
-    "id": "osm-node-12168355575",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 57.593277,
-    "lon": 18.242558,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
+    "products_l2": [
+      "vegetables"
     ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "11:00-17:00",
-      "self_service": null,
-      "raw": "11:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12168355575"
-  },
-  {
-    "id": "osm-node-12894381062",
-    "name": "Tjolöholms Gård Köttboden",
-    "name_is_fallback": false,
-    "lat": 57.409959,
-    "lon": 12.113543,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
+    "products_confirmed": [
+      "vegetables"
     ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
     "products_inferred": [],
     "hours": {
-      "shop": "Mo-Su 10:00-19:00",
+      "shop": null,
       "self_service": null,
-      "raw": "Mo-Su 10:00-19:00"
+      "raw": null
     },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12894381062"
-  },
-  {
-    "id": "osm-node-13089784666",
-    "name": "Lärjeans gårdsbutik",
-    "name_is_fallback": false,
-    "lat": 57.792712,
-    "lon": 12.054743,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
+    "payments": [
+      "mobile"
     ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 11:00-14:00",
-      "self_service": null,
-      "raw": "Mo-Su 11:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13089784666"
-  },
-  {
-    "id": "osm-node-13893610883",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 55.721605,
-    "lon": 13.24153,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th-Su 11:00-17:00",
-      "self_service": null,
-      "raw": "Th-Su 11:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13893610883"
-  },
-  {
-    "id": "osm-way-513932241",
-    "name": "Larssons Gårdsbutik & Lantbruk",
-    "name_is_fallback": false,
-    "lat": 58.908916,
-    "lon": 12.541547,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Th-Su 11:00-16:00",
-      "self_service": null,
-      "raw": "Th-Su 11:00-16:00"
-    },
-    "payments": [],
     "address": {
       "street": null,
       "postcode": null,
@@ -12864,7 +11787,7 @@
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
-    "own_production": false,
+    "own_production": true,
     "pick_your_own": false,
     "preorder": false,
     "takeaway_uncertain": false,
@@ -12872,890 +11795,12 @@
     "data_quality": {
       "score": 25,
       "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/513932241"
-  },
-  {
-    "id": "osm-way-603989980",
-    "name": "Jannelunds gård",
-    "name_is_fallback": false,
-    "lat": 59.160944,
-    "lon": 14.741703,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Fr 16:00-18:00; Sa 10:00-12:00",
-      "self_service": null,
-      "raw": "Fr 16:00-18:00; Sa 10:00-12:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/603989980"
-  },
-  {
-    "id": "osm-way-1174140358",
-    "name": "Sonkarby äggbod",
-    "name_is_fallback": false,
-    "lat": 59.814507,
-    "lon": 17.123374,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 08:30-21:00",
-      "self_service": null,
-      "raw": "Mo-Su 08:30-21:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1174140358"
-  },
-  {
-    "id": "osm-node-3102038376",
-    "name": "Petras fårbod",
-    "name_is_fallback": false,
-    "lat": 59.862995,
-    "lon": 18.922843,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Holmsundsvägen",
-      "postcode": null,
-      "city": "Norrtälje",
-      "formatted": "Holmsundsvägen, Norrtälje"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
       "has_hours": false,
       "has_contact": false,
-      "has_confirmed_products": false
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3102038376"
-  },
-  {
-    "id": "osm-node-10781647520",
-    "name": "Brännans Gårdsbutik",
-    "name_is_fallback": false,
-    "lat": 56.162728,
-    "lon": 12.575217,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Brännans byaväg 186",
-      "postcode": "263 62",
-      "city": "Viken",
-      "formatted": "Brännans byaväg 186, 263 62 Viken"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10781647520"
-  },
-  {
-    "id": "osm-node-11134070185",
-    "name": "Mofalla Lantgård",
-    "name_is_fallback": false,
-    "lat": 58.329416,
-    "lon": 14.185827,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Smedsskogen 1",
-      "postcode": null,
-      "city": null,
-      "formatted": "Smedsskogen 1"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11134070185"
-  },
-  {
-    "id": "osm-node-12858913801",
-    "name": "Slätaboden",
-    "name_is_fallback": false,
-    "lat": 56.548333,
-    "lon": 16.182201,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kolbodagatan 4",
-      "postcode": "38896",
-      "city": null,
-      "formatted": "Kolbodagatan 4, 38896"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12858913801"
-  },
-  {
-    "id": "osm-node-13239259924",
-    "name": "Moren's Gröna",
-    "name_is_fallback": false,
-    "lat": 60.457062,
-    "lon": 15.796497,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Moren 26",
-      "postcode": null,
-      "city": null,
-      "formatted": "Moren 26"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13239259924"
-  },
-  {
-    "id": "osm-node-13381846801",
-    "name": "Norrbys Köttbutik",
-    "name_is_fallback": false,
-    "lat": 60.061788,
-    "lon": 18.736967,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Norrby byaväg 9",
-      "postcode": "763 94",
-      "city": null,
-      "formatted": "Norrby byaväg 9, 763 94"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13381846801"
-  },
-  {
-    "id": "osm-node-11083408094",
-    "name": "Honey",
-    "name_is_fallback": false,
-    "lat": 59.710966,
-    "lon": 13.679367,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11083408094"
-  },
-  {
-    "id": "osm-node-4357627531",
-    "name": "Röaby Bär",
-    "name_is_fallback": false,
-    "lat": 56.254105,
-    "lon": 15.117171,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "berries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4357627531"
-  },
-  {
-    "id": "osm-node-4423322108",
-    "name": "Rögle blommor & bär",
-    "name_is_fallback": false,
-    "lat": 55.696126,
-    "lon": 13.312603,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "berries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4423322108"
-  },
-  {
-    "id": "osm-node-5927011693",
-    "name": "Karlersgårdens Mejeri & Butik",
-    "name_is_fallback": false,
-    "lat": 60.342007,
-    "lon": 15.861268,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "dairy_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "dairy_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5927011693"
-  },
-  {
-    "id": "osm-node-6617522890",
-    "name": "Ägg",
-    "name_is_fallback": false,
-    "lat": 56.409055,
-    "lon": 15.098501,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6617522890"
-  },
-  {
-    "id": "osm-node-6617522891",
-    "name": "Ägg",
-    "name_is_fallback": false,
-    "lat": 56.40965,
-    "lon": 15.098863,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6617522891"
+    "osm_url": "https://www.openstreetmap.org/way/1382407723"
   },
   {
     "id": "osm-node-6743620873",
@@ -13824,72 +11869,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6743620873"
   },
   {
-    "id": "osm-node-11110690072",
-    "name": "Heddas frukt & grönt",
-    "name_is_fallback": false,
-    "lat": 60.365017,
-    "lon": 15.924918,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "fruit"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "fruit"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11110690072"
-  },
-  {
     "id": "osm-node-11128432918",
     "name": "Фермерская лавка • Яйца",
     "name_is_fallback": true,
@@ -13954,72 +11933,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11128432918"
-  },
-  {
-    "id": "osm-node-12858438524",
-    "name": "Viby Potatis Gårdsbutik",
-    "name_is_fallback": false,
-    "lat": 56.011876,
-    "lon": 14.248618,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12858438524"
   },
   {
     "id": "osm-node-13662469354",
@@ -14088,72 +12001,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13662469354"
   },
   {
-    "id": "osm-node-14058929102",
-    "name": "Kärrets Grönsaker (organic, ekologiskt)",
-    "name_is_fallback": false,
-    "lat": 57.005114,
-    "lon": 12.487694,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "vegetables"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14058929102"
-  },
-  {
     "id": "osm-node-14273256736",
     "name": "Ägg från trakten",
     "name_is_fallback": false,
@@ -14218,270 +12065,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14273256736"
-  },
-  {
-    "id": "osm-way-213164305",
-    "name": "Gessie Potatis Gårdsbutik",
-    "name_is_fallback": false,
-    "lat": 55.50236,
-    "lon": 12.97214,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/213164305"
-  },
-  {
-    "id": "osm-way-419903379",
-    "name": "Fridtuna Ägg",
-    "name_is_fallback": false,
-    "lat": 56.82044,
-    "lon": 13.923134,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/419903379"
-  },
-  {
-    "id": "osm-way-705725805",
-    "name": "Kvarnfors gårdsbutik",
-    "name_is_fallback": false,
-    "lat": 60.403309,
-    "lon": 15.693453,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "bakery"
-    ],
-    "products_l2": [
-      "flour"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "flour"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/705725805"
-  },
-  {
-    "id": "osm-way-1382407723",
-    "name": "Nyborgs gårdsbod",
-    "name_is_fallback": false,
-    "lat": 59.63019,
-    "lon": 17.544731,
-    "region_id": "se-south",
-    "country": "SE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "vegetables"
-    ],
-    "products_confirmed": [
-      "vegetables"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1382407723"
   },
   {
     "id": "osm-way-1382932953",

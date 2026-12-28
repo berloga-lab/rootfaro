@@ -72,82 +72,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11800429256"
   },
   {
-    "id": "osm-node-9104223956",
-    "name": "Midtown Milkhouse",
-    "name_is_fallback": false,
-    "lat": 54.748189,
-    "lon": -3.051544,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "meat"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "cheese",
-      "sausages"
-    ],
-    "products_confirmed": [
-      "milk",
-      "eggs",
-      "cheese",
-      "sausages"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": "24/7",
-      "raw": "24/7"
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": "CA7 8EL",
-      "city": null,
-      "formatted": "CA7 8EL"
-    },
-    "contacts": {
-      "website": "https://midtownmilkhouse.co.uk/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9104223956"
-  },
-  {
     "id": "osm-node-7243021170",
     "name": "Snowdon Honey Farm and Winery",
     "name_is_fallback": false,
@@ -283,6 +207,82 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/303323021"
+  },
+  {
+    "id": "osm-node-9104223956",
+    "name": "Midtown Milkhouse",
+    "name_is_fallback": false,
+    "lat": 54.748189,
+    "lon": -3.051544,
+    "region_id": "gb-north",
+    "country": "GB",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "cheese",
+      "sausages"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "cheese",
+      "sausages"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": "CA7 8EL",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://midtownmilkhouse.co.uk/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9104223956"
   },
   {
     "id": "osm-node-6088897863",
@@ -480,75 +480,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/243715184"
-  },
-  {
-    "id": "osm-way-630737673",
-    "name": "Honeycomb Co.",
-    "name_is_fallback": false,
-    "lat": 53.988855,
-    "lon": -2.779884,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey",
-      "preserves"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [
-      "preserves"
-    ],
-    "hours": {
-      "shop": "Mo-Fr 09:00-17:00; Sa-Su off",
-      "self_service": null,
-      "raw": "Mo-Fr 09:00-17:00; Sa-Su off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Stoney Lane",
-      "postcode": "LA2 0QY",
-      "city": "Galgate",
-      "formatted": "Stoney Lane, LA2 0QY Galgate"
-    },
-    "contacts": {
-      "website": "https://www.honeycombco.co.uk/",
-      "phone": "+44 1524 751347"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Honey, preserves, beekeeping equipment",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 100,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/630737673"
   },
   {
     "id": "osm-way-755684920",
@@ -1878,68 +1809,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1086179807"
   },
   {
-    "id": "osm-node-14142984719",
-    "name": "Cragg House Farm Shop",
-    "name_is_fallback": false,
-    "lat": 54.542887,
-    "lon": -3.278919,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": "CA13 9XA",
-      "city": null,
-      "formatted": "CA13 9XA"
-    },
-    "contacts": {
-      "website": "https://www.cragghousefarm.com/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14142984719"
-  },
-  {
     "id": "osm-way-470643038",
     "name": "Thorswood Farm Shop",
     "name_is_fallback": false,
@@ -3244,72 +3113,6 @@
     "osm_url": "https://www.openstreetmap.org/way/727437633"
   },
   {
-    "id": "osm-way-896547763",
-    "name": "Annandale Distillery",
-    "name_is_fallback": false,
-    "lat": 55.003152,
-    "lon": -3.262586,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "producer"
-    ],
-    "craft": "distillery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "spirits"
-    ],
-    "products_confirmed": [
-      "spirits"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "DG12 5LL",
-      "city": null,
-      "formatted": "DG12 5LL"
-    },
-    "contacts": {
-      "website": "https://www.annandaledistillery.com/",
-      "phone": "+44 1461 207817"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": true,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/896547763"
-  },
-  {
     "id": "osm-way-901974504",
     "name": "Langtree Farm Shop",
     "name_is_fallback": false,
@@ -3896,66 +3699,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6085937621"
-  },
-  {
-    "id": "osm-node-7788296552",
-    "name": "Ravenshead Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.092726,
-    "lon": -1.162274,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Main Road 131",
-      "postcode": "NG15 9GS",
-      "city": "Nottingham",
-      "formatted": "Main Road 131, NG15 9GS Nottingham"
-    },
-    "contacts": {
-      "website": "https://www.facebook.com/ravensheadfarmshop",
-      "phone": "+44 7950 653610"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7788296552"
   },
   {
     "id": "osm-node-14002187401",
@@ -4631,6 +4374,68 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10049750921"
+  },
+  {
+    "id": "osm-node-14142984719",
+    "name": "Cragg House Farm Shop",
+    "name_is_fallback": false,
+    "lat": 54.542887,
+    "lon": -3.278919,
+    "region_id": "gb-north",
+    "country": "GB",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": "CA13 9XA",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.cragghousefarm.com/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14142984719"
   },
   {
     "id": "osm-way-797085519",
@@ -7718,51 +7523,57 @@
     "osm_url": "https://www.openstreetmap.org/way/513647304"
   },
   {
-    "id": "osm-way-1426189357",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 53.2326,
-    "lon": -1.490301,
+    "id": "osm-way-896547763",
+    "name": "Annandale Distillery",
+    "name_is_fallback": false,
+    "lat": 55.003152,
+    "lon": -3.262586,
     "region_id": "gb-north",
     "country": "GB",
     "categories": [
-      "farm_shop"
+      "producer"
     ],
-    "craft": null,
+    "craft": "distillery",
     "is_24_7": false,
     "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "spirits"
+    ],
+    "products_confirmed": [
+      "spirits"
+    ],
     "products_inferred": [],
     "hours": {
-      "shop": "Mo-Su 10:00-17:00",
+      "shop": null,
       "self_service": null,
-      "raw": "Mo-Su 10:00-17:00"
+      "raw": null
     },
     "payments": [],
     "address": {
       "street": null,
-      "postcode": null,
+      "postcode": "DG12 5LL",
       "city": null,
       "formatted": null
     },
     "contacts": {
-      "website": "https://www.facebook.com/AdamsHappyHens/?locale=en_GB",
-      "phone": null
+      "website": "https://www.annandaledistillery.com/",
+      "phone": "+44 1461 207817"
     },
     "amenities": {
       "tasting": false,
-      "tours": false,
+      "tours": true,
       "parking": false,
       "workshops": false
     },
     "notes": null,
-    "organic": true,
+    "organic": false,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
-    "own_production": false,
+    "own_production": true,
     "pick_your_own": false,
     "preorder": false,
     "takeaway_uncertain": false,
@@ -7770,12 +7581,12 @@
     "data_quality": {
       "score": 50,
       "has_address": false,
-      "has_hours": true,
+      "has_hours": false,
       "has_contact": true,
-      "has_confirmed_products": false
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1426189357"
+    "osm_url": "https://www.openstreetmap.org/way/896547763"
   },
   {
     "id": "osm-node-7503213193",
@@ -8330,66 +8141,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9178839075"
   },
   {
-    "id": "osm-node-9918896527",
-    "name": "The Nook Farm Shop",
-    "name_is_fallback": false,
-    "lat": 54.833596,
-    "lon": -2.472227,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "CA9 3BG",
-      "city": null,
-      "formatted": "CA9 3BG"
-    },
-    "contacts": {
-      "website": "https://www.thenookfarmshop.com/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9918896527"
-  },
-  {
     "id": "osm-node-11370610439",
     "name": "The Spring Head",
     "name_is_fallback": false,
@@ -8576,11 +8327,11 @@
     "osm_url": "https://www.openstreetmap.org/node/13929181691"
   },
   {
-    "id": "osm-node-14269136670",
-    "name": "Rock House Farm Shop",
+    "id": "osm-way-187083924",
+    "name": "Bolster Moor Farm Shop",
     "name_is_fallback": false,
-    "lat": 54.30061,
-    "lon": -1.674364,
+    "lat": 53.635207,
+    "lon": -1.869705,
     "region_id": "gb-north",
     "country": "GB",
     "categories": [
@@ -8600,13 +8351,13 @@
     },
     "payments": [],
     "address": {
-      "street": null,
-      "postcode": "DL8 1SX",
-      "city": null,
-      "formatted": "DL8 1SX"
+      "street": "Bolster Moor Road 1A",
+      "postcode": "HD7 4JU",
+      "city": "Huddersfield",
+      "formatted": "Bolster Moor Road 1A, HD7 4JU Huddersfield"
     },
     "contacts": {
-      "website": "https://rockhousemeats.co.uk/",
+      "website": "https://bolstermoor.co.uk/",
       "phone": null
     },
     "amenities": {
@@ -8633,67 +8384,7 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14269136670"
-  },
-  {
-    "id": "osm-node-14406060852",
-    "name": "Barnfield Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.102191,
-    "lon": -2.3764,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Holmshaw Lane",
-      "postcode": null,
-      "city": "Haslington",
-      "formatted": "Holmshaw Lane, Haslington"
-    },
-    "contacts": {
-      "website": "https://www.facebook.com/BarnfieldFarm1",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14406060852"
+    "osm_url": "https://www.openstreetmap.org/way/187083924"
   },
   {
     "id": "osm-way-305313314",
@@ -8874,68 +8565,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/512369003"
-  },
-  {
-    "id": "osm-way-1018761977",
-    "name": "Parkhouse Fresh Produce",
-    "name_is_fallback": false,
-    "lat": 53.5509,
-    "lon": -1.666857,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "sunrise-sunset",
-      "self_service": null,
-      "raw": "sunrise-sunset"
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Huddersfield Road 29",
-      "postcode": "S36 7GF",
-      "city": "Sheffield",
-      "formatted": "Huddersfield Road 29, S36 7GF Sheffield"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1018761977"
   },
   {
     "id": "osm-way-1087252868",
@@ -9178,186 +8807,6 @@
     "osm_url": "https://www.openstreetmap.org/way/713942578"
   },
   {
-    "id": "osm-node-3499143363",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 54.452759,
-    "lon": -2.605511,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 07:00-22:45",
-      "self_service": null,
-      "raw": "Mo-Su 07:00-22:45"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "CA10 3SB",
-      "city": "Orton",
-      "formatted": "CA10 3SB Orton"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3499143363"
-  },
-  {
-    "id": "osm-node-4901694141",
-    "name": "Rhubarb Triangle Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.73512,
-    "lon": -1.489087,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 08:30-17:00; Su 10:00-16:00; PH 10:00-16:00",
-      "self_service": null,
-      "raw": "Mo-Sa 08:30-17:00; Su 10:00-16:00; PH 10:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Ouzlewell Green",
-      "postcode": "WF3 3QR",
-      "city": "Wakefield",
-      "formatted": "Ouzlewell Green, WF3 3QR Wakefield"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4901694141"
-  },
-  {
-    "id": "osm-node-12960995356",
-    "name": "Woods Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.70597,
-    "lon": -2.786528,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Sa 08:30-17:30",
-      "self_service": null,
-      "raw": "Tu-Sa 08:30-17:30"
-    },
-    "payments": [],
-    "address": {
-      "street": "Knoll Lane",
-      "postcode": "PR4 4TB",
-      "city": "Preston",
-      "formatted": "Knoll Lane, PR4 4TB Preston"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12960995356"
-  },
-  {
     "id": "osm-node-13413848943",
     "name": "Lincolnshire Craft Beers",
     "name_is_fallback": false,
@@ -9424,66 +8873,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13413848943"
   },
   {
-    "id": "osm-node-14338219101",
-    "name": "yolk Farm Shop",
-    "name_is_fallback": false,
-    "lat": 54.0834,
-    "lon": -1.402852,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 09:00-17:00",
-      "self_service": null,
-      "raw": "Mo-Su 09:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Minskip Road",
-      "postcode": null,
-      "city": null,
-      "formatted": "Minskip Road"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14338219101"
-  },
-  {
     "id": "osm-way-278315441",
     "name": "K Stuart & Sons Milk & Farm Shop",
     "name_is_fallback": false,
@@ -9548,246 +8937,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/278315441"
-  },
-  {
-    "id": "osm-way-359514090",
-    "name": "Country Style Meats Farm Shop",
-    "name_is_fallback": false,
-    "lat": 54.039913,
-    "lon": -2.780356,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Th 09:00-17:00; Fr,Sa 09:00-17:30; Su 10:30-16:30",
-      "self_service": null,
-      "raw": "Mo-Th 09:00-17:00; Fr,Sa 09:00-17:30; Su 10:30-16:30"
-    },
-    "payments": [],
-    "address": {
-      "street": "Wyresdale Road",
-      "postcode": "LA1 3LA",
-      "city": "Lancaster",
-      "formatted": "Wyresdale Road, LA1 3LA Lancaster"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/359514090"
-  },
-  {
-    "id": "osm-way-671243017",
-    "name": "Southwards Farm Shop",
-    "name_is_fallback": false,
-    "lat": 54.18929,
-    "lon": -3.205198,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo,Th 09:00-14:00; Tu,We,Fr,Sa 09:00-16:00; Fr 09:00-17:00; Su off",
-      "self_service": null,
-      "raw": "Mo,Th 09:00-14:00; Tu,We,Fr,Sa 09:00-16:00; Fr 09:00-17:00; Su off"
-    },
-    "payments": [],
-    "address": {
-      "street": "Station Yard",
-      "postcode": "LA16 7AL",
-      "city": "Askam-in-Furness",
-      "formatted": "Station Yard, LA16 7AL Askam-in-Furness"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/671243017"
-  },
-  {
-    "id": "osm-way-1025151229",
-    "name": "Harrops",
-    "name_is_fallback": false,
-    "lat": 53.535531,
-    "lon": -2.004542,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 08:00-17:00; Sa 08:00-14:00",
-      "self_service": null,
-      "raw": "Mo-Fr 08:00-17:00; Sa 08:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Chew Valley Road 135",
-      "postcode": "OL3 7JN",
-      "city": "Oldham",
-      "formatted": "Chew Valley Road 135, OL3 7JN Oldham"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1025151229"
-  },
-  {
-    "id": "osm-way-1376112598",
-    "name": "Roby Mill Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.556631,
-    "lon": -2.721632,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Sa 09:00-17:00; Su 10:00-16:00",
-      "self_service": null,
-      "raw": "Tu-Sa 09:00-17:00; Su 10:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Lafford Lane",
-      "postcode": "WN8 0QY",
-      "city": null,
-      "formatted": "Lafford Lane, WN8 0QY"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1376112598"
   },
   {
     "id": "osm-node-4813118893",
@@ -10584,126 +9733,6 @@
     "osm_url": "https://www.openstreetmap.org/way/829868489"
   },
   {
-    "id": "osm-node-4716924575",
-    "name": "Frankie's Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.300232,
-    "lon": -3.414143,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "High Street 7",
-      "postcode": "LL18 6AB",
-      "city": "Rhyl",
-      "formatted": "High Street 7, LL18 6AB Rhyl"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+44 1745 270738"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4716924575"
-  },
-  {
-    "id": "osm-way-571816940",
-    "name": "Brook House Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.314091,
-    "lon": -2.193119,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Wilmslow Road",
-      "postcode": "SK10 4QY",
-      "city": null,
-      "formatted": "Wilmslow Road, SK10 4QY"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+44 1625 402722"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/571816940"
-  },
-  {
     "id": "osm-node-9359423069",
     "name": "Фермерская лавка",
     "name_is_fallback": true,
@@ -10822,6 +9851,66 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9382070638"
+  },
+  {
+    "id": "osm-node-9918896527",
+    "name": "The Nook Farm Shop",
+    "name_is_fallback": false,
+    "lat": 54.833596,
+    "lon": -2.472227,
+    "region_id": "gb-north",
+    "country": "GB",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "CA9 3BG",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.thenookfarmshop.com/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9918896527"
   },
   {
     "id": "osm-node-10577756259",
@@ -11072,69 +10161,6 @@
     "osm_url": "https://www.openstreetmap.org/node/11212219353"
   },
   {
-    "id": "osm-node-11895969334",
-    "name": "The Clumsy Goat Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.044312,
-    "lon": 0.147455,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash",
-      "card"
-    ],
-    "address": {
-      "street": "Holland Lane",
-      "postcode": "PE22 9AT",
-      "city": "Boston",
-      "formatted": "Holland Lane, PE22 9AT Boston"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11895969334"
-  },
-  {
     "id": "osm-node-12253844001",
     "name": "Old Oaks Farm",
     "name_is_fallback": false,
@@ -11324,6 +10350,66 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13434271778"
+  },
+  {
+    "id": "osm-node-14269136670",
+    "name": "Rock House Farm Shop",
+    "name_is_fallback": false,
+    "lat": 54.30061,
+    "lon": -1.674364,
+    "region_id": "gb-north",
+    "country": "GB",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": "DL8 1SX",
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://rockhousemeats.co.uk/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14269136670"
   },
   {
     "id": "osm-way-274617097",
@@ -11654,72 +10740,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13239585455"
   },
   {
-    "id": "osm-node-13993273834",
-    "name": "Fabi's Fabulous Milk",
-    "name_is_fallback": false,
-    "lat": 54.628475,
-    "lon": -2.790719,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [
-      "milk"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "CA10 2LR",
-      "city": null,
-      "formatted": "CA10 2LR"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13993273834"
-  },
-  {
     "id": "osm-node-14158019697",
     "name": "Atley Hill Raw Milk",
     "name_is_fallback": false,
@@ -11789,318 +10809,6 @@
     "osm_url": "https://www.openstreetmap.org/node/14158019697"
   },
   {
-    "id": "osm-way-61291405",
-    "name": "Фермерская лавка • Сыр, Мясо",
-    "name_is_fallback": true,
-    "lat": 53.097215,
-    "lon": -1.80553,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "bakery"
-    ],
-    "products_l2": [
-      "cheese",
-      "meat_general",
-      "bread"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese",
-      "meat_general",
-      "bread"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/61291405"
-  },
-  {
-    "id": "osm-node-3487680364",
-    "name": "Kenyon Hall Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.450368,
-    "lon": -2.572973,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "09:30-05:30",
-      "self_service": null,
-      "raw": "09:30-05:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3487680364"
-  },
-  {
-    "id": "osm-node-3724877070",
-    "name": "Little Heath Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.389359,
-    "lon": -2.390532,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We-Su 10:00-17:30",
-      "self_service": null,
-      "raw": "We-Su 10:00-17:30"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3724877070"
-  },
-  {
-    "id": "osm-node-7932396773",
-    "name": "The Whole Hogg",
-    "name_is_fallback": false,
-    "lat": 54.177087,
-    "lon": -0.759838,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Sa 09:00-17:00; Su 09:00-16:00",
-      "self_service": null,
-      "raw": "Mo-Sa 09:00-17:00; Su 09:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7932396773"
-  },
-  {
-    "id": "osm-node-9378808335",
-    "name": "The Hollies",
-    "name_is_fallback": false,
-    "lat": 53.328021,
-    "lon": -2.56838,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-We 08:00-18:00; Th-Sa 08:00-19:00; Su 08:00-17:00",
-      "self_service": null,
-      "raw": "Mo-We 08:00-18:00; Th-Sa 08:00-19:00; Su 08:00-17:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9378808335"
-  },
-  {
     "id": "osm-node-12066238665",
     "name": "Mithril",
     "name_is_fallback": false,
@@ -12165,846 +10873,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12066238665"
-  },
-  {
-    "id": "osm-node-13180327461",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 53.370351,
-    "lon": -2.567722,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Su 09:00-16:00",
-      "self_service": null,
-      "raw": "Mo-Su 09:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13180327461"
-  },
-  {
-    "id": "osm-node-653383208",
-    "name": "Chipping Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.884044,
-    "lon": -2.577005,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "PR3 2QH",
-      "city": "Chipping",
-      "formatted": "PR3 2QH Chipping"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/653383208"
-  },
-  {
-    "id": "osm-node-1240390739",
-    "name": "Redgates Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.029936,
-    "lon": -1.30028,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Mansfield Road",
-      "postcode": "NG16 5AE",
-      "city": "Nottingham",
-      "formatted": "Mansfield Road, NG16 5AE Nottingham"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1240390739"
-  },
-  {
-    "id": "osm-node-1863307318",
-    "name": "Marsh Green Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.172795,
-    "lon": -1.491839,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Matlock Road",
-      "postcode": "S45 0DX",
-      "city": "Chesterfield",
-      "formatted": "Matlock Road, S45 0DX Chesterfield"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1863307318"
-  },
-  {
-    "id": "osm-node-2525922463",
-    "name": "DD and E Bates and Sons",
-    "name_is_fallback": false,
-    "lat": 53.153116,
-    "lon": -1.241503,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Penniment Lane",
-      "postcode": "NG19 6PH",
-      "city": "Mansfield",
-      "formatted": "Penniment Lane, NG19 6PH Mansfield"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2525922463"
-  },
-  {
-    "id": "osm-node-3248591698",
-    "name": "Ainsty Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.998008,
-    "lon": -1.271564,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "York Road",
-      "postcode": "YO26 8EQ",
-      "city": "York",
-      "formatted": "York Road, YO26 8EQ York"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3248591698"
-  },
-  {
-    "id": "osm-node-3679454127",
-    "name": "Brooke Farm",
-    "name_is_fallback": false,
-    "lat": 53.054368,
-    "lon": -1.203972,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Main Street",
-      "postcode": "NG15 8AE",
-      "city": "Nottingham",
-      "formatted": "Main Street, NG15 8AE Nottingham"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3679454127"
-  },
-  {
-    "id": "osm-node-4127694691",
-    "name": "Granville's Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.204244,
-    "lon": -1.005883,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Forest Road",
-      "postcode": "NG22 9PR",
-      "city": "Newark",
-      "formatted": "Forest Road, NG22 9PR Newark"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4127694691"
-  },
-  {
-    "id": "osm-node-4273323762",
-    "name": "Greenbank Farm",
-    "name_is_fallback": false,
-    "lat": 54.123766,
-    "lon": -2.740719,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kellet Road",
-      "postcode": "LA6 1BS",
-      "city": "Over Kellet",
-      "formatted": "Kellet Road, LA6 1BS Over Kellet"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4273323762"
-  },
-  {
-    "id": "osm-node-4463497162",
-    "name": "The Paddock Farm Shop",
-    "name_is_fallback": false,
-    "lat": 54.935989,
-    "lon": -1.781786,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Ramsay Street",
-      "postcode": null,
-      "city": "High Spen",
-      "formatted": "Ramsay Street, High Spen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4463497162"
-  },
-  {
-    "id": "osm-node-4485380692",
-    "name": "Overton Farm Shop",
-    "name_is_fallback": false,
-    "lat": 55.716445,
-    "lon": -3.889192,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lanark Road",
-      "postcode": "ML8 5QF",
-      "city": "Carluke",
-      "formatted": "Lanark Road, ML8 5QF Carluke"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4485380692"
-  },
-  {
-    "id": "osm-node-4830982266",
-    "name": "The Eden Valley Farm Shop",
-    "name_is_fallback": false,
-    "lat": 55.043467,
-    "lon": -1.451118,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Park View",
-      "postcode": null,
-      "city": "Whitley Bay",
-      "formatted": "Park View, Whitley Bay"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4830982266"
-  },
-  {
-    "id": "osm-node-5101109622",
-    "name": "The Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.521957,
-    "lon": -1.134453,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Printing Office Street 38",
-      "postcode": "DN1 1TR",
-      "city": "Doncaster",
-      "formatted": "Printing Office Street 38, DN1 1TR Doncaster"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5101109622"
-  },
-  {
-    "id": "osm-node-5147935386",
-    "name": "Smithy Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.818565,
-    "lon": -2.89829,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "PR4 3HJ",
-      "city": "Preston",
-      "formatted": "PR4 3HJ Preston"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5147935386"
   },
   {
     "id": "osm-node-5739941899",
@@ -13076,426 +10944,6 @@
     "osm_url": "https://www.openstreetmap.org/node/5739941899"
   },
   {
-    "id": "osm-node-5993461974",
-    "name": "Peckfield Farm Produce",
-    "name_is_fallback": false,
-    "lat": 53.779861,
-    "lon": -1.350565,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Selby Road",
-      "postcode": "LS25 4BD",
-      "city": "Leeds",
-      "formatted": "Selby Road, LS25 4BD Leeds"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5993461974"
-  },
-  {
-    "id": "osm-node-6061911169",
-    "name": "Dolwen Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.262216,
-    "lon": -3.657085,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Dolwen",
-      "postcode": "LL22 8NH",
-      "city": "Abergele",
-      "formatted": "Dolwen, LL22 8NH Abergele"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6061911169"
-  },
-  {
-    "id": "osm-node-6353264591",
-    "name": "Honeywell Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.828479,
-    "lon": -2.763298,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Eaves Lane",
-      "postcode": "PR4 0BH",
-      "city": "Preston",
-      "formatted": "Eaves Lane, PR4 0BH Preston"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6353264591"
-  },
-  {
-    "id": "osm-node-6586381622",
-    "name": "None-Go-Bye Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.873561,
-    "lon": -1.637038,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Otley Old Road",
-      "postcode": "LS18 5HZ",
-      "city": "Leeds",
-      "formatted": "Otley Old Road, LS18 5HZ Leeds"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6586381622"
-  },
-  {
-    "id": "osm-node-6710211386",
-    "name": "Nells Urban Greens",
-    "name_is_fallback": false,
-    "lat": 53.795636,
-    "lon": -1.433512,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Barrowby Avenue 6",
-      "postcode": "LS15 8QF",
-      "city": "Leeds",
-      "formatted": "Barrowby Avenue 6, LS15 8QF Leeds"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6710211386"
-  },
-  {
-    "id": "osm-node-6746742808",
-    "name": "Holmfield Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.717579,
-    "lon": -1.291835,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Fryston Lane",
-      "postcode": "WF11 8SF",
-      "city": "Knottingley",
-      "formatted": "Fryston Lane, WF11 8SF Knottingley"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6746742808"
-  },
-  {
-    "id": "osm-node-7248742935",
-    "name": "The Blagdon Farm Shop",
-    "name_is_fallback": false,
-    "lat": 55.079362,
-    "lon": -1.662132,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Milkhope Centre 16-18",
-      "postcode": "NE13 6DA",
-      "city": "Newcastle upon Tyne",
-      "formatted": "Milkhope Centre 16-18, NE13 6DA Newcastle upon Tyne"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7248742935"
-  },
-  {
     "id": "osm-node-8916872640",
     "name": "Greyleys Jersey Milk",
     "name_is_fallback": false,
@@ -13562,1806 +11010,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8916872640"
-  },
-  {
-    "id": "osm-node-8984167601",
-    "name": "Frithville Country Store",
-    "name_is_fallback": false,
-    "lat": 53.035757,
-    "lon": -0.032522,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Main Road",
-      "postcode": "PE22 7DT",
-      "city": "Boston",
-      "formatted": "Main Road, PE22 7DT Boston"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8984167601"
-  },
-  {
-    "id": "osm-node-8988615065",
-    "name": "Partney Valley Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.192382,
-    "lon": 0.099,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Sausthorpe Road",
-      "postcode": "PE23 4JJ",
-      "city": "Spilsby",
-      "formatted": "Sausthorpe Road, PE23 4JJ Spilsby"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8988615065"
-  },
-  {
-    "id": "osm-node-8997105649",
-    "name": "Winning Post Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.155617,
-    "lon": 0.295774,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Burgh Road West",
-      "postcode": "PE24 4UF",
-      "city": "Skegness",
-      "formatted": "Burgh Road West, PE24 4UF Skegness"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8997105649"
-  },
-  {
-    "id": "osm-node-8999684405",
-    "name": "Tastee Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.176779,
-    "lon": 0.207994,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Station Road",
-      "postcode": "PE24 5EX",
-      "city": "Skegness",
-      "formatted": "Station Road, PE24 5EX Skegness"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8999684405"
-  },
-  {
-    "id": "osm-node-8999690239",
-    "name": "The Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.158564,
-    "lon": 0.264602,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Skegness Road",
-      "postcode": "PE24 5AA",
-      "city": "Skegness",
-      "formatted": "Skegness Road, PE24 5AA Skegness"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8999690239"
-  },
-  {
-    "id": "osm-node-14070738222",
-    "name": "Hangram Lane Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.353725,
-    "lon": -1.55267,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Hangram Lane",
-      "postcode": "S11 7TQ",
-      "city": "Sheffield",
-      "formatted": "Hangram Lane, S11 7TQ Sheffield"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14070738222"
-  },
-  {
-    "id": "osm-node-14070738227",
-    "name": "Firs Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.351098,
-    "lon": -1.548315,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Ringinglow Road",
-      "postcode": "S11 7TD",
-      "city": "Sheffield",
-      "formatted": "Ringinglow Road, S11 7TD Sheffield"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14070738227"
-  },
-  {
-    "id": "osm-way-69768795",
-    "name": "Greythwaite Estate Farm Shop",
-    "name_is_fallback": false,
-    "lat": 54.313525,
-    "lon": -2.974545,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "LA12 8BA",
-      "city": "Ulverston",
-      "formatted": "LA12 8BA Ulverston"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/69768795"
-  },
-  {
-    "id": "osm-way-77685848",
-    "name": "Homer Hill Farm Shop",
-    "name_is_fallback": false,
-    "lat": 54.805535,
-    "lon": -1.504322,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Pittington Road",
-      "postcode": "DH5 9RG",
-      "city": "Houghton-le-Spring",
-      "formatted": "Pittington Road, DH5 9RG Houghton-le-Spring"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/77685848"
-  },
-  {
-    "id": "osm-way-137600391",
-    "name": "Huntley's County Stores",
-    "name_is_fallback": false,
-    "lat": 53.774274,
-    "lon": -2.5858,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Whalley Road",
-      "postcode": "PR5 0UN",
-      "city": "Preston",
-      "formatted": "Whalley Road, PR5 0UN Preston"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/137600391"
-  },
-  {
-    "id": "osm-way-147909599",
-    "name": "The Balloon Tree",
-    "name_is_fallback": false,
-    "lat": 53.990547,
-    "lon": -0.937845,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "YO41 1NB",
-      "city": "York",
-      "formatted": "YO41 1NB York"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/147909599"
-  },
-  {
-    "id": "osm-way-187083924",
-    "name": "Bolster Moor Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.635207,
-    "lon": -1.869705,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Bolster Moor Road",
-      "postcode": "HD7 4JU",
-      "city": "Huddersfield",
-      "formatted": "Bolster Moor Road, HD7 4JU Huddersfield"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/187083924"
-  },
-  {
-    "id": "osm-way-203137233",
-    "name": "Chatsworth Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.234124,
-    "lon": -1.638299,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Top Road",
-      "postcode": "DE45 1UF",
-      "city": "Bakewell",
-      "formatted": "Top Road, DE45 1UF Bakewell"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/203137233"
-  },
-  {
-    "id": "osm-way-233571032",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 53.261779,
-    "lon": -1.179544,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "S80 3LW",
-      "city": null,
-      "formatted": "S80 3LW"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/233571032"
-  },
-  {
-    "id": "osm-way-243539776",
-    "name": "Little Morton Farm",
-    "name_is_fallback": false,
-    "lat": 53.176634,
-    "lon": -1.387149,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Little Morton Road 49",
-      "postcode": "S42 5HL",
-      "city": "Chesterfield",
-      "formatted": "Little Morton Road 49, S42 5HL Chesterfield"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/243539776"
-  },
-  {
-    "id": "osm-way-248100990",
-    "name": "Rob Royd Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.538977,
-    "lon": -1.490586,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Genn Lane",
-      "postcode": "S70 6NW",
-      "city": "Barnsley",
-      "formatted": "Genn Lane, S70 6NW Barnsley"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/248100990"
-  },
-  {
-    "id": "osm-way-261101143",
-    "name": "Willow Farm Cafe",
-    "name_is_fallback": false,
-    "lat": 54.003167,
-    "lon": -1.088787,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Wigginton Road",
-      "postcode": "YO32 2RH",
-      "city": "York",
-      "formatted": "Wigginton Road, YO32 2RH York"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/261101143"
-  },
-  {
-    "id": "osm-way-272822705",
-    "name": "High Royd Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.534344,
-    "lon": -1.603099,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "High Royd Lane",
-      "postcode": "S36 7JR",
-      "city": "Sheffield",
-      "formatted": "High Royd Lane, S36 7JR Sheffield"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/272822705"
-  },
-  {
-    "id": "osm-way-319327147",
-    "name": "Fishers Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.590058,
-    "lon": -0.206647,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Stallingborough Road",
-      "postcode": "DN41 8BL",
-      "city": "Grimsby",
-      "formatted": "Stallingborough Road, DN41 8BL Grimsby"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/319327147"
-  },
-  {
-    "id": "osm-way-332557358",
-    "name": "Фермерская лавка (White Cross Lane)",
-    "name_is_fallback": true,
-    "lat": 53.534279,
-    "lon": -1.446259,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "White Cross Lane",
-      "postcode": "S70 4RW",
-      "city": "Barnsley",
-      "formatted": "White Cross Lane, S70 4RW Barnsley"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/332557358"
-  },
-  {
-    "id": "osm-way-338365719",
-    "name": "Hinchliffe's Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.609866,
-    "lon": -1.801852,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Netherton Moor Road",
-      "postcode": "HD4 7LE",
-      "city": "Huddersfield",
-      "formatted": "Netherton Moor Road, HD4 7LE Huddersfield"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/338365719"
-  },
-  {
-    "id": "osm-way-353282464",
-    "name": "Blue Hills Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.745988,
-    "lon": -1.700905,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "BD11 2DU",
-      "city": "Bradford",
-      "formatted": "BD11 2DU Bradford"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/353282464"
-  },
-  {
-    "id": "osm-way-422043708",
-    "name": "Villa Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.679069,
-    "lon": -1.774768,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Bradley Road",
-      "postcode": "HD2 2JX",
-      "city": "Huddersfield",
-      "formatted": "Bradley Road, HD2 2JX Huddersfield"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/422043708"
-  },
-  {
-    "id": "osm-way-440212844",
-    "name": "Фермерская лавка (Newton Lane)",
-    "name_is_fallback": true,
-    "lat": 53.137608,
-    "lon": -2.777612,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Newton Lane",
-      "postcode": "CH3 9AY",
-      "city": "Chester",
-      "formatted": "Newton Lane, CH3 9AY Chester"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/440212844"
-  },
-  {
-    "id": "osm-way-459956348",
-    "name": "The Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.786201,
-    "lon": -1.653236,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Roker Lane 89",
-      "postcode": "LS28 9NB",
-      "city": "Pudsey",
-      "formatted": "Roker Lane 89, LS28 9NB Pudsey"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/459956348"
-  },
-  {
-    "id": "osm-way-640084870",
-    "name": "Wharfe Valley Farms",
-    "name_is_fallback": false,
-    "lat": 53.908769,
-    "lon": -1.404554,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Jewitt Lane",
-      "postcode": "LS22 5BA",
-      "city": "Wetherby",
-      "formatted": "Jewitt Lane, LS22 5BA Wetherby"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/640084870"
-  },
-  {
-    "id": "osm-way-683604143",
-    "name": "Фермерская лавка",
-    "name_is_fallback": true,
-    "lat": 53.090587,
-    "lon": -2.320848,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": "ST7 2UB",
-      "city": "Stoke-on-Trent",
-      "formatted": "ST7 2UB Stoke-on-Trent"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/683604143"
-  },
-  {
-    "id": "osm-way-891724594",
-    "name": "Malpas Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.03796,
-    "lon": -2.749241,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Chester Road",
-      "postcode": "SY14 8JQ",
-      "city": null,
-      "formatted": "Chester Road, SY14 8JQ"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/891724594"
-  },
-  {
-    "id": "osm-way-1330246332",
-    "name": "Hall's Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.368867,
-    "lon": -1.210817,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Laughton Road 48",
-      "postcode": "S25 2PN",
-      "city": "Sheffield",
-      "formatted": "Laughton Road 48, S25 2PN Sheffield"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1330246332"
-  },
-  {
-    "id": "osm-way-1496339696",
-    "name": "Ludbrooks Farm Shop",
-    "name_is_fallback": false,
-    "lat": 53.826055,
-    "lon": -1.813132,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Cottingley Cliffe Road",
-      "postcode": "BD16 1UW",
-      "city": null,
-      "formatted": "Cottingley Cliffe Road, BD16 1UW"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1496339696"
   },
   {
     "id": "osm-node-3441956126",
@@ -15770,206 +11418,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11816305251"
-  },
-  {
-    "id": "osm-node-13625118002",
-    "name": "Mootiful Milk Shack",
-    "name_is_fallback": false,
-    "lat": 53.310623,
-    "lon": -1.801904,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13625118002"
-  },
-  {
-    "id": "osm-node-3723840381",
-    "name": "Фермерская лавка • Молоко",
-    "name_is_fallback": true,
-    "lat": 53.177915,
-    "lon": -1.438855,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3723840381"
-  },
-  {
-    "id": "osm-node-5311987331",
-    "name": "iBeacon Strawberry Growing",
-    "name_is_fallback": false,
-    "lat": 53.076436,
-    "lon": -2.887953,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "strawberries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "strawberries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5311987331"
   },
   {
     "id": "osm-node-5351612949",
@@ -16896,72 +12344,6 @@
     "osm_url": "https://www.openstreetmap.org/node/7137960397"
   },
   {
-    "id": "osm-node-7314551285",
-    "name": "Buston Barns Potatoes",
-    "name_is_fallback": false,
-    "lat": 55.360975,
-    "lon": -1.647744,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "potatoes"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "potatoes"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7314551285"
-  },
-  {
     "id": "osm-node-7510531190",
     "name": "Автомат с яйцами",
     "name_is_fallback": true,
@@ -17820,72 +13202,6 @@
     "osm_url": "https://www.openstreetmap.org/node/10236122169"
   },
   {
-    "id": "osm-node-10970548462",
-    "name": "Mrs Kirkhams Cheese",
-    "name_is_fallback": false,
-    "lat": 53.84877,
-    "lon": -2.667971,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "cheese"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "cheese"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10970548462"
-  },
-  {
     "id": "osm-node-11249144276",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -18216,29 +13532,29 @@
     "osm_url": "https://www.openstreetmap.org/node/12918118135"
   },
   {
-    "id": "osm-node-13596289582",
-    "name": "Betton Farm Shop & Bakery",
+    "id": "osm-node-13993273834",
+    "name": "Fabi's Fabulous Milk",
     "name_is_fallback": false,
-    "lat": 54.254693,
-    "lon": -0.466469,
+    "lat": 54.628475,
+    "lon": -2.790719,
     "region_id": "gb-north",
     "country": "GB",
     "categories": [
-      "farm_shop"
+      "vending"
     ],
     "craft": null,
     "is_24_7": false,
-    "is_vending": false,
+    "is_vending": true,
     "products_l1": [
-      "bakery"
+      "dairy_eggs"
     ],
     "products_l2": [
-      "bread"
+      "milk"
     ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "bread"
+    "products_confirmed": [
+      "milk"
     ],
+    "products_inferred": [],
     "hours": {
       "shop": null,
       "self_service": null,
@@ -18247,7 +13563,7 @@
     "payments": [],
     "address": {
       "street": null,
-      "postcode": null,
+      "postcode": "CA10 2LR",
       "city": null,
       "formatted": null
     },
@@ -18265,21 +13581,21 @@
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
-    "self_service": false,
+    "self_service": true,
     "own_production": false,
     "pick_your_own": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 10,
+      "score": 25,
       "has_address": false,
       "has_hours": false,
       "has_contact": false,
-      "has_confirmed_products": false
+      "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13596289582"
+    "osm_url": "https://www.openstreetmap.org/node/13993273834"
   },
   {
     "id": "osm-node-14068774719",
@@ -18412,203 +13728,5 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14516269112"
-  },
-  {
-    "id": "osm-way-297709922",
-    "name": "Daltons Dairy",
-    "name_is_fallback": false,
-    "lat": 53.004178,
-    "lon": -1.845349,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "dairy_general"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "dairy_general"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/297709922"
-  },
-  {
-    "id": "osm-way-851812815",
-    "name": "Spuds and Berries",
-    "name_is_fallback": false,
-    "lat": 53.764481,
-    "lon": -0.949805,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "berries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/851812815"
-  },
-  {
-    "id": "osm-way-1286801812",
-    "name": "The Milk Hut",
-    "name_is_fallback": false,
-    "lat": 54.103612,
-    "lon": -3.131374,
-    "region_id": "gb-north",
-    "country": "GB",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "milk"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1286801812"
   }
 ]

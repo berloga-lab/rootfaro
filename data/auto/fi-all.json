@@ -42,7 +42,7 @@
     },
     "contacts": {
       "website": "https://www.walldenstradgard.com/",
-      "phone": "+358400902727;+358400918477"
+      "phone": "+358400902727"
     },
     "amenities": {
       "tasting": false,
@@ -1042,6 +1042,69 @@
     "osm_url": "https://www.openstreetmap.org/node/14221967726"
   },
   {
+    "id": "osm-node-9861985297",
+    "name": "Kaalikioski",
+    "name_is_fallback": false,
+    "lat": 60.47619,
+    "lon": 24.544738,
+    "region_id": "fi-all",
+    "country": "FI",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Jun-Aug Mo-Su 09:00-19:00",
+      "self_service": null,
+      "raw": "Jun-Aug Mo-Su 09:00-19:00"
+    },
+    "payments": [
+      "card",
+      "mobile"
+    ],
+    "address": {
+      "street": "Haimoontie 31",
+      "postcode": "05100",
+      "city": "Nurmijärvi",
+      "formatted": "Haimoontie 31, 05100 Nurmijärvi"
+    },
+    "contacts": {
+      "website": "https://www.vaihiantila.fi/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9861985297"
+  },
+  {
     "id": "osm-node-540755665",
     "name": "Beer Hunter's",
     "name_is_fallback": false,
@@ -1245,6 +1308,72 @@
     "osm_url": "https://www.openstreetmap.org/node/7018672163"
   },
   {
+    "id": "osm-node-9868187635",
+    "name": "Farmishoppi",
+    "name_is_fallback": false,
+    "lat": 60.479167,
+    "lon": 21.878804,
+    "region_id": "fi-all",
+    "country": "FI",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": "Tamsaarentie 80",
+      "postcode": "21160",
+      "city": "Naantali",
+      "formatted": "Tamsaarentie 80, 21160 Naantali"
+    },
+    "contacts": {
+      "website": "https://www.tamsaari.fi/maatila/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Tamsaaren tilan tien päässä on itsepalvelulla toimiva farmishoppi, jossa myydään lähituottajien tuotteita, kuten kananmunia ja perunoita.",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9868187635"
+  },
+  {
     "id": "osm-node-12670727215",
     "name": "Korpiahon Hunaja",
     "name_is_fallback": false,
@@ -1309,68 +1438,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12670727215"
-  },
-  {
-    "id": "osm-node-9861985297",
-    "name": "Kaalikioski",
-    "name_is_fallback": false,
-    "lat": 60.47619,
-    "lon": 24.544738,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Jun-Aug Mo-Su 09:00-19:00",
-      "self_service": null,
-      "raw": "Jun-Aug Mo-Su 09:00-19:00"
-    },
-    "payments": [
-      "card"
-    ],
-    "address": {
-      "street": "Haimoontie 31",
-      "postcode": "05100",
-      "city": "Nurmijärvi",
-      "formatted": "Haimoontie 31, 05100 Nurmijärvi"
-    },
-    "contacts": {
-      "website": "https://www.vaihiantila.fi/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": true,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9861985297"
   },
   {
     "id": "osm-node-8947266902",
@@ -1439,6 +1506,69 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8947266902"
+  },
+  {
+    "id": "osm-node-10785162291",
+    "name": "Lindqvist Gård, Myyntikioski",
+    "name_is_fallback": false,
+    "lat": 60.293863,
+    "lon": 25.26545,
+    "region_id": "fi-all",
+    "country": "FI",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "mobile"
+    ],
+    "address": {
+      "street": "Vanha Immersbyntie 2",
+      "postcode": "01150",
+      "city": "Sipoo",
+      "formatted": "Vanha Immersbyntie 2, 01150 Sipoo"
+    },
+    "contacts": {
+      "website": "https://www.lindqvistgard.fi/",
+      "phone": "+358 50 5012082"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10785162291"
   },
   {
     "id": "osm-node-10979131640",
@@ -1759,72 +1889,6 @@
     "osm_url": "https://www.openstreetmap.org/node/6330866694"
   },
   {
-    "id": "osm-node-6743269407",
-    "name": "Marjatila Mielonen",
-    "name_is_fallback": false,
-    "lat": 62.729613,
-    "lon": 27.556837,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "produce"
-    ],
-    "products_l2": [
-      "berries"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "berries"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Vehmasmäentie 338",
-      "postcode": "70870",
-      "city": "Hiltulanlahti",
-      "formatted": "Vehmasmäentie 338, 70870 Hiltulanlahti"
-    },
-    "contacts": {
-      "website": "https://www.hmlry.fi/suoramyynti/",
-      "phone": "+358 50 5225214"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 60,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6743269407"
-  },
-  {
     "id": "osm-node-7454956822",
     "name": "Haapalan Panimo",
     "name_is_fallback": false,
@@ -2015,66 +2079,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7710204109"
-  },
-  {
-    "id": "osm-node-9868187635",
-    "name": "Farmishoppi",
-    "name_is_fallback": false,
-    "lat": 60.479167,
-    "lon": 21.878804,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": "Tamsaarentie 80",
-      "postcode": "21160",
-      "city": "Naantali",
-      "formatted": "Tamsaarentie 80, 21160 Naantali"
-    },
-    "contacts": {
-      "website": "https://www.tamsaari.fi/maatila/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Tamsaaren tilan tien päässä on itsepalvelulla toimiva farmishoppi, jossa myydään lähituottajien tuotteita, kuten kananmunia ja perunoita.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9868187635"
   },
   {
     "id": "osm-node-10056618032",
@@ -3587,68 +3591,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1072616463"
   },
   {
-    "id": "osm-node-10785162291",
-    "name": "Lindqvist Gård, Myyntikioski",
-    "name_is_fallback": false,
-    "lat": 60.293863,
-    "lon": 25.26545,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Vanha Immersbyntie 2",
-      "postcode": "01150",
-      "city": "Sipoo",
-      "formatted": "Vanha Immersbyntie 2, 01150 Sipoo"
-    },
-    "contacts": {
-      "website": "https://www.lindqvistgard.fi/",
-      "phone": "+358 50 5012082"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10785162291"
-  },
-  {
     "id": "osm-node-12458626135",
     "name": "Kinttalan tilan putiikki",
     "name_is_fallback": false,
@@ -3893,6 +3835,68 @@
     "osm_url": "https://www.openstreetmap.org/node/10785162290"
   },
   {
+    "id": "osm-node-12213564898",
+    "name": "Helsieni farm",
+    "name_is_fallback": false,
+    "lat": 60.06379,
+    "lon": 23.653106,
+    "region_id": "fi-all",
+    "country": "FI",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Fr 07:00-17:45",
+      "self_service": null,
+      "raw": "Mo-Fr 07:00-17:45"
+    },
+    "payments": [
+      "mobile"
+    ],
+    "address": {
+      "street": "Pohjoispellonkatu",
+      "postcode": "10320",
+      "city": "Karjaa",
+      "formatted": "Pohjoispellonkatu, 10320 Karjaa"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+358 44 983 7274"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12213564898"
+  },
+  {
     "id": "osm-node-12463519602",
     "name": "Möljän tila",
     "name_is_fallback": false,
@@ -3951,66 +3955,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12463519602"
-  },
-  {
-    "id": "osm-node-12686519769",
-    "name": "Kallbäck Ranch",
-    "name_is_fallback": false,
-    "lat": 60.293652,
-    "lon": 25.328451,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Gunnarsintie 25",
-      "postcode": "01150",
-      "city": "Söderkulla",
-      "formatted": "Gunnarsintie 25, 01150 Söderkulla"
-    },
-    "contacts": {
-      "website": "https://www.facebook.com/kallbackranch/",
-      "phone": "+358 40 5797976"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12686519769"
   },
   {
     "id": "osm-node-12817750624",
@@ -4841,6 +4785,138 @@
     "osm_url": "https://www.openstreetmap.org/node/9796687441"
   },
   {
+    "id": "osm-node-9868187636",
+    "name": "Isotalon Tilan myyntipiste",
+    "name_is_fallback": false,
+    "lat": 60.449804,
+    "lon": 21.900882,
+    "region_id": "fi-all",
+    "country": "FI",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Rymättyläntie",
+      "postcode": "21160",
+      "city": "Naantali",
+      "formatted": "Rymättyläntie, 21160 Naantali"
+    },
+    "contacts": {
+      "website": "https://www.isotalonmansikka.fi/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Isotalon tila erikoistuu mansikoihin, mutta tilan suoramyynnistä saa myös herneitä, perunoita ja muita marjoja.",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9868187636"
+  },
+  {
+    "id": "osm-node-9868187638",
+    "name": "Länstalon Tilan Tilamyymälä",
+    "name_is_fallback": false,
+    "lat": 60.449848,
+    "lon": 21.843872,
+    "region_id": "fi-all",
+    "country": "FI",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Iskolantie 366",
+      "postcode": "21160",
+      "city": "Naantali",
+      "formatted": "Iskolantie 366, 21160 Naantali"
+    },
+    "contacts": {
+      "website": "https://www.lanstalontila.fi/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": "Maatilan herneitä ja marjoja, sekä säilöttyjä kurkkuja",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9868187638"
+  },
+  {
     "id": "osm-node-9868222531",
     "name": "Naantalin Hunaja",
     "name_is_fallback": false,
@@ -5231,66 +5307,6 @@
     "osm_url": "https://www.openstreetmap.org/node/12095675775"
   },
   {
-    "id": "osm-node-12213564898",
-    "name": "Helsieni farm",
-    "name_is_fallback": false,
-    "lat": 60.06379,
-    "lon": 23.653106,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Fr 07:00-17:45",
-      "self_service": null,
-      "raw": "Mo-Fr 07:00-17:45"
-    },
-    "payments": [],
-    "address": {
-      "street": "Pohjoispellonkatu",
-      "postcode": "10320",
-      "city": "Karjaa",
-      "formatted": "Pohjoispellonkatu, 10320 Karjaa"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+358 44 983 7274"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12213564898"
-  },
-  {
     "id": "osm-node-12670757525",
     "name": "Vesterisen mehiläistarhat",
     "name_is_fallback": false,
@@ -5425,72 +5441,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12670758316"
-  },
-  {
-    "id": "osm-node-12993154103",
-    "name": "Panimo Hoppa",
-    "name_is_fallback": false,
-    "lat": 60.911567,
-    "lon": 26.637324,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "producer"
-    ],
-    "craft": "brewery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "beer"
-    ],
-    "products_confirmed": [
-      "beer"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Valtakatu 11",
-      "postcode": "45700",
-      "city": "Kuusankoski",
-      "formatted": "Valtakatu 11, 45700 Kuusankoski"
-    },
-    "contacts": {
-      "website": "https://www.facebook.com/PanimoHoppa/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12993154103"
   },
   {
     "id": "osm-node-13106625882",
@@ -6515,66 +6465,6 @@
     "osm_url": "https://www.openstreetmap.org/node/9808224012"
   },
   {
-    "id": "osm-node-9868187636",
-    "name": "Isotalon Tilan myyntipiste",
-    "name_is_fallback": false,
-    "lat": 60.449804,
-    "lon": 21.900882,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Rymättyläntie",
-      "postcode": "21160",
-      "city": "Naantali",
-      "formatted": "Rymättyläntie, 21160 Naantali"
-    },
-    "contacts": {
-      "website": "https://www.isotalonmansikka.fi/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Isotalon tila erikoistuu mansikoihin, mutta tilan suoramyynnistä saa myös herneitä, perunoita ja muita marjoja.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9868187636"
-  },
-  {
     "id": "osm-node-9868187637",
     "name": "Köylijärven Tilan Kioski",
     "name_is_fallback": false,
@@ -6633,66 +6523,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9868187637"
-  },
-  {
-    "id": "osm-node-9868187638",
-    "name": "Länstalon Tilan Tilamyymälä",
-    "name_is_fallback": false,
-    "lat": 60.449848,
-    "lon": 21.843872,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Iskolantie 366",
-      "postcode": "21160",
-      "city": "Naantali",
-      "formatted": "Iskolantie 366, 21160 Naantali"
-    },
-    "contacts": {
-      "website": "https://www.lanstalontila.fi/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Maatilan herneitä ja marjoja, sekä säilöttyjä kurkkuja",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9868187638"
   },
   {
     "id": "osm-node-9868187639",
@@ -7196,6 +7026,72 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3735071494"
+  },
+  {
+    "id": "osm-node-6743269407",
+    "name": "Marjatila Mielonen",
+    "name_is_fallback": false,
+    "lat": 62.729613,
+    "lon": 27.556837,
+    "region_id": "fi-all",
+    "country": "FI",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "berries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "berries"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Vehmasmäentie 338",
+      "postcode": "70870",
+      "city": "Hiltulanlahti",
+      "formatted": "Vehmasmäentie 338, 70870 Hiltulanlahti"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+358 50 5225214"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6743269407"
   },
   {
     "id": "osm-node-7710130618",
@@ -7723,66 +7619,6 @@
     "osm_url": "https://www.openstreetmap.org/node/13451905955"
   },
   {
-    "id": "osm-node-14402381032",
-    "name": "Lähiruokamyymälä Pian Puoti",
-    "name_is_fallback": false,
-    "lat": 61.869567,
-    "lon": 28.882532,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Tu-Fr 11:00-17:30; Sa 11:00-16:00",
-      "self_service": null,
-      "raw": "Tu-Fr 11:00-17:30; Sa 11:00-16:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Olavinkatu 41",
-      "postcode": "57100",
-      "city": "Savonlinna",
-      "formatted": "Olavinkatu 41, 57100 Savonlinna"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Pieni lähiruokamyymälä. Luomua ja lähiruokaa noin 150 km säteeltä Savonlinnasta.",
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14402381032"
-  },
-  {
     "id": "osm-node-5643696483",
     "name": "Mattas Gårdsmejeri",
     "name_is_fallback": false,
@@ -8113,215 +7949,31 @@
     "osm_url": "https://www.openstreetmap.org/node/12047233655"
   },
   {
-    "id": "osm-node-6276819774",
-    "name": "Ahtilan luomukanala",
+    "id": "osm-node-12080719449",
+    "name": "Huljalan Tupala",
     "name_is_fallback": false,
-    "lat": 61.094081,
-    "lon": 24.332762,
+    "lat": 61.004684,
+    "lon": 25.218464,
     "region_id": "fi-all",
     "country": "FI",
     "categories": [
       "farm_shop"
     ],
     "craft": null,
-    "is_24_7": false,
+    "is_24_7": true,
     "is_vending": false,
     "products_l1": [],
     "products_l2": [],
     "products_confirmed": [],
     "products_inferred": [],
     "hours": {
-      "shop": null,
+      "shop": "24/7",
       "self_service": null,
-      "raw": null
+      "raw": "24/7"
     },
-    "payments": [],
-    "address": {
-      "street": "Ahtilantie 28",
-      "postcode": "13720",
-      "city": "Hattula",
-      "formatted": "Ahtilantie 28, 13720 Hattula"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+358 45 1891759"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6276819774"
-  },
-  {
-    "id": "osm-node-7747174016",
-    "name": "Sokkalan pottukioski",
-    "name_is_fallback": false,
-    "lat": 61.141251,
-    "lon": 25.659658,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
+    "payments": [
+      "mobile"
     ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Vesivehmaantie 418",
-      "postcode": "17130",
-      "city": "Asikkala",
-      "formatted": "Vesivehmaantie 418, 17130 Asikkala"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+358 400 943 174"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7747174016"
-  },
-  {
-    "id": "osm-node-10570128081",
-    "name": "Raikon tila",
-    "name_is_fallback": false,
-    "lat": 60.690103,
-    "lon": 21.98941,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Rekolantie 31",
-      "postcode": "23100",
-      "city": "Mynämäki",
-      "formatted": "Rekolantie 31, 23100 Mynämäki"
-    },
-    "contacts": {
-      "website": null,
-      "phone": "+358 40 5793751"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10570128081"
-  },
-  {
-    "id": "osm-node-12180682288",
-    "name": "Henry’s Distillery",
-    "name_is_fallback": false,
-    "lat": 60.169799,
-    "lon": 24.935792,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "producer"
-    ],
-    "craft": "distillery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "spirits"
-    ],
-    "products_confirmed": [
-      "spirits"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo-Th,Su 11:30-24:00; Fr-Sa 11:30-01:00",
-      "self_service": null,
-      "raw": "Mo-Th,Su 11:30-24:00; Fr-Sa 11:30-01:00"
-    },
-    "payments": [],
     "address": {
       "street": null,
       "postcode": null,
@@ -8342,21 +7994,21 @@
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
-    "self_service": false,
-    "own_production": true,
+    "self_service": true,
+    "own_production": false,
     "pick_your_own": false,
     "preorder": false,
     "takeaway_uncertain": false,
     "photos": [],
     "data_quality": {
-      "score": 50,
+      "score": 25,
       "has_address": false,
       "has_hours": true,
       "has_contact": false,
-      "has_confirmed_products": true
+      "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12180682288"
+    "osm_url": "https://www.openstreetmap.org/node/12080719449"
   },
   {
     "id": "osm-node-12100103795",
@@ -8459,7 +8111,7 @@
       "workshops": false
     },
     "notes": null,
-    "organic": false,
+    "organic": true,
     "gmo_free": false,
     "seasonal": false,
     "self_service": false,
@@ -8677,188 +8329,6 @@
     "osm_url": "https://www.openstreetmap.org/way/1287222965"
   },
   {
-    "id": "osm-node-4706010931",
-    "name": "Töllin myllyosuuskunta",
-    "name_is_fallback": true,
-    "lat": 60.490611,
-    "lon": 23.963028,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We 17:00-19:00; Sa 09:00-14:00",
-      "self_service": null,
-      "raw": "We 17:00-19:00; Sa 09:00-14:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4706010931"
-  },
-  {
-    "id": "osm-node-12080719449",
-    "name": "Huljalan Tupala",
-    "name_is_fallback": false,
-    "lat": 61.004684,
-    "lon": 25.218464,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": true,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "24/7",
-      "self_service": null,
-      "raw": "24/7"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12080719449"
-  },
-  {
-    "id": "osm-node-13542236316",
-    "name": "Mullivainio",
-    "name_is_fallback": false,
-    "lat": 62.513905,
-    "lon": 24.014937,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": "Vääräkoskentie",
-      "postcode": null,
-      "city": null,
-      "formatted": "Vääräkoskentie"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13542236316"
-  },
-  {
     "id": "osm-node-13971846770",
     "name": "Фермерская лавка",
     "name_is_fallback": true,
@@ -8917,66 +8387,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13971846770"
-  },
-  {
-    "id": "osm-node-14502363697",
-    "name": "Lampaamo",
-    "name_is_fallback": false,
-    "lat": 62.747704,
-    "lon": 25.413464,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "We,Sa 12:00-18:00",
-      "self_service": null,
-      "raw": "We,Sa 12:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": true,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14502363697"
   },
   {
     "id": "osm-way-589295498",
@@ -9045,846 +8455,6 @@
     "osm_url": "https://www.openstreetmap.org/way/589295498"
   },
   {
-    "id": "osm-node-829239986",
-    "name": "Aholammen tila",
-    "name_is_fallback": false,
-    "lat": 61.015282,
-    "lon": 26.945005,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Haukjärventie 36",
-      "postcode": null,
-      "city": null,
-      "formatted": "Haukjärventie 36"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": "Mansikoita, vadelmia yms.",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/829239986"
-  },
-  {
-    "id": "osm-node-1169047845",
-    "name": "Ukkolan vuohitila",
-    "name_is_fallback": false,
-    "lat": 60.114822,
-    "lon": 23.782623,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Pusesvägen 71",
-      "postcode": null,
-      "city": null,
-      "formatted": "Pusesvägen 71"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1169047845"
-  },
-  {
-    "id": "osm-node-3670227363",
-    "name": "Mäkisen mansikkatila",
-    "name_is_fallback": true,
-    "lat": 61.321813,
-    "lon": 25.607526,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kalkkistentie 214",
-      "postcode": "17240",
-      "city": "Kalkkinen",
-      "formatted": "Kalkkistentie 214, 17240 Kalkkinen"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3670227363"
-  },
-  {
-    "id": "osm-node-4388723322",
-    "name": "Majvikin tilakauppa",
-    "name_is_fallback": false,
-    "lat": 60.256715,
-    "lon": 25.253661,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Majvikintie 68",
-      "postcode": "01120",
-      "city": "Västerskog",
-      "formatted": "Majvikintie 68, 01120 Västerskog"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4388723322"
-  },
-  {
-    "id": "osm-node-4957479761",
-    "name": "Niitty-Seppälän Kesätori",
-    "name_is_fallback": false,
-    "lat": 61.336025,
-    "lon": 24.312337,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Pälkänevedentie 135",
-      "postcode": null,
-      "city": null,
-      "formatted": "Pälkänevedentie 135"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4957479761"
-  },
-  {
-    "id": "osm-node-9096907315",
-    "name": "Фермерская лавка (Lintulantie)",
-    "name_is_fallback": true,
-    "lat": 61.012363,
-    "lon": 23.530421,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lintulantie 185",
-      "postcode": null,
-      "city": null,
-      "formatted": "Lintulantie 185"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9096907315"
-  },
-  {
-    "id": "osm-node-10586251248",
-    "name": "linnanpuiston tila",
-    "name_is_fallback": false,
-    "lat": 60.816287,
-    "lon": 21.53251,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kehäntie 92",
-      "postcode": "23600",
-      "city": "Kalanti",
-      "formatted": "Kehäntie 92, 23600 Kalanti"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10586251248"
-  },
-  {
-    "id": "osm-node-10945769006",
-    "name": "Lännentila",
-    "name_is_fallback": false,
-    "lat": 64.840519,
-    "lon": 25.092115,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lännentie 43",
-      "postcode": null,
-      "city": "Lumijoki",
-      "formatted": "Lännentie 43, Lumijoki"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10945769006"
-  },
-  {
-    "id": "osm-node-11132199087",
-    "name": "Mäntyniemen tila",
-    "name_is_fallback": false,
-    "lat": 62.15724,
-    "lon": 25.994264,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Lampilantie 84",
-      "postcode": "41660",
-      "city": "Toivakka",
-      "formatted": "Lampilantie 84, 41660 Toivakka"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11132199087"
-  },
-  {
-    "id": "osm-node-12114113363",
-    "name": "Rossihaan lammastila",
-    "name_is_fallback": false,
-    "lat": 60.797427,
-    "lon": 26.047342,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Rossihaantie 111",
-      "postcode": null,
-      "city": "Artjärvi",
-      "formatted": "Rossihaantie 111, Artjärvi"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12114113363"
-  },
-  {
-    "id": "osm-node-12949953736",
-    "name": "Harjulan tila",
-    "name_is_fallback": false,
-    "lat": 60.803655,
-    "lon": 25.48658,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Harjulankatu 6",
-      "postcode": "16510",
-      "city": "Luhtikylä",
-      "formatted": "Harjulankatu 6, 16510 Luhtikylä"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12949953736"
-  },
-  {
-    "id": "osm-node-13725498583",
-    "name": "Mantereen tila",
-    "name_is_fallback": false,
-    "lat": 61.239504,
-    "lon": 23.798125,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Perälänraitti 39",
-      "postcode": "37830",
-      "city": "Lempäälä",
-      "formatted": "Perälänraitti 39, 37830 Lempäälä"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13725498583"
-  },
-  {
-    "id": "osm-way-711261915",
-    "name": "Фермерская лавка (Kirkkoahontie)",
-    "name_is_fallback": true,
-    "lat": 64.25281,
-    "lon": 27.735297,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kirkkoahontie 115",
-      "postcode": "87910",
-      "city": null,
-      "formatted": "Kirkkoahontie 115, 87910"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/711261915"
-  },
-  {
-    "id": "osm-way-711261916",
-    "name": "Фермерская лавка (Kirkkoahontie)",
-    "name_is_fallback": true,
-    "lat": 64.25246,
-    "lon": 27.735806,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Kirkkoahontie 115",
-      "postcode": "87910",
-      "city": null,
-      "formatted": "Kirkkoahontie 115, 87910"
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/711261916"
-  },
-  {
     "id": "osm-node-3665178040",
     "name": "Kesätori",
     "name_is_fallback": false,
@@ -9949,72 +8519,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3665178040"
-  },
-  {
-    "id": "osm-node-8390343842",
-    "name": "Marbackan hunajatila",
-    "name_is_fallback": false,
-    "lat": 60.542699,
-    "lon": 26.083335,
-    "region_id": "fi-all",
-    "country": "FI",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "honey"
-    ],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 10,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8390343842"
   },
   {
     "id": "osm-way-640505199",
