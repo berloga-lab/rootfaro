@@ -30300,82 +30300,6 @@
     "osm_timestamp": "2022-02-26T02:43:02Z"
   },
   {
-    "id": "osm-node-7520916005",
-    "name": "Regiomat",
-    "name_is_fallback": false,
-    "lat": 51.751081,
-    "lon": 8.687988,
-    "region_id": "de-hessen-mitte",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "milk",
-      "yogurt",
-      "honey"
-    ],
-    "products_confirmed": [
-      "milk",
-      "yogurt",
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [
-      "cash"
-    ],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": "https://www.regiomat.de/",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false,
-      "restaurant": false,
-      "buffet": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 50,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7520916005",
-    "osm_timestamp": "2026-09-09T14:03:09Z"
-  },
-  {
     "id": "osm-node-7926113219",
     "name": "Eike's Hofladen",
     "name_is_fallback": false,
@@ -52758,6 +52682,82 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7359315101",
     "osm_timestamp": "2020-04-02T18:56:47Z"
+  },
+  {
+    "id": "osm-node-7520916005",
+    "name": "Regiomat",
+    "name_is_fallback": false,
+    "lat": 51.751081,
+    "lon": 8.687988,
+    "region_id": "de-hessen-mitte",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "milk",
+      "yogurt",
+      "honey"
+    ],
+    "products_confirmed": [
+      "milk",
+      "yogurt",
+      "honey"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7520916005",
+    "osm_timestamp": "2026-09-09T14:03:09Z"
   },
   {
     "id": "osm-node-7857159997",
