@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.32 — IPv4-First Opener, Vending-Stock Portal/Iframe Support, Full --url Diagnostics, Pure-Beekeeper Guard)
+RootFaro Bot-Enricher (v1.33 — Browser-UA Fallback on 403/Timeout, Fixed --url 15s Timeout, Compound Cheese Rule, IPv4-First Opener)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,11 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.32 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.33 (+https://github.com/berloga-lab/rootfaro)"
+BROWSER_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 DEEPL_LANG_MAP = {
     "en": "EN-GB", "de": "DE", "nl": "NL", "fr": "FR", "ru": "RU", "uk": "UK",
     "it": "IT", "es": "ES", "pl": "PL", "cs": "CS", "sk": "SK", "pt": "PT-PT",
@@ -967,6 +971,8 @@ def _build_extra_site_product_rules() -> list[tuple[re.Pattern[str], str, str]]:
         (("vegetables",), r"(?<![a-zäöüßåæøа-яё])(?:ärtor|ærter|herne(?:et|itä)?|свеж\w*\s+[^\n.]{0,20}горох)(?![a-zäöüßåæøа-яё])"),
         # Bread / sourdough (Lille Fjordgaard / Bauernstand Schaschel: surdejsbrød, bauernbrot)
         (("bread", "bakery"), r"(?<![a-zäöüßåæø])(?:surdejsbrød|surdegsbröd|bauernbrot|pain\s+au\s+levain)(?![a-zäöüßåæø])"),
+        # Compound German farm cheeses (Biokäse, Hartkäse, Hirtenkäse, Bergkäse, Ziegenkäse, Camembert) — excludes Fleischkäse/Leberkäse
+        (("cheese",), r"(?<![a-zäöüßåæø])(?:(?:bio-?|hof|bauern|berg|alm|hart|weich|frisch|schnitt|ziegen|schafs?|kuh|hirten|kräuter|kraeuter|rohmilch|natur|land|rahm|schimmel|grill|räucher|raeucher|gouda|butter)k(?:ä|ae)se|camembert|gouda|mozzarella|feta)(?![a-zäöüßåæø])"),
     ]
 
     compiled: list[tuple[re.Pattern[str], str, str]] = []
@@ -3164,8 +3170,19 @@ def _read_response_bytes(resp: Any, max_bytes: int = MAX_HTML_BYTES) -> tuple[by
     return raw, truncated
 
 
-def _make_headers(country: str = "") -> dict[str, str]:
+def _make_headers(country: str = "", browser_ua: bool = False) -> dict[str, str]:
     accept_lang = COUNTRY_ACCEPT_LANG.get((country or "").upper(), "de,nl,en;q=0.8")
+    if browser_ua:
+        return {
+            "User-Agent": BROWSER_USER_AGENT,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+            "Accept-Language": accept_lang,
+            "Accept-Encoding": "gzip, deflate",
+            "Upgrade-Insecure-Requests": "1",
+            "Sec-Fetch-Dest": "document",
+            "Sec-Fetch-Mode": "navigate",
+            "Sec-Fetch-Site": "none",
+        }
     return {
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
@@ -3174,7 +3191,12 @@ def _make_headers(country: str = "") -> dict[str, str]:
     }
 
 
-def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country: str = "") -> dict[str, Any]:
+def fetch_and_analyze(
+    url: str,
+    timeout_sec: int = DEFAULT_TIMEOUT_SEC,
+    country: str = "",
+    _use_browser_ua: bool = False,
+) -> dict[str, Any]:
     if is_parked_domain(url):
         return {
             "status": "parked",
@@ -3209,7 +3231,7 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
         }
 
     opener = _get_thread_opener()
-    headers = _make_headers(country)
+    headers = _make_headers(country, browser_ua=_use_browser_ua)
     req = urllib.request.Request(_encode_url_for_http(url), headers=headers, method="GET")
     t_start = time.monotonic()
     try:
@@ -3403,6 +3425,8 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                     result["subpages"] = subpages_used
             if truncated:
                 result["truncated"] = True
+            if _use_browser_ua:
+                result["browser_ua_fallback"] = True
             return result
     except ParkedDomainError as exc:
         return {
@@ -3441,6 +3465,8 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
             "extracted": {},
         }
     except urllib.error.HTTPError as exc:
+        if not _use_browser_ua and exc.code in (403, 406):
+            return fetch_and_analyze(url, timeout_sec=timeout_sec, country=country, _use_browser_ua=True)
         status = "dead" if exc.code in (404, 410) else "error"
         return {
             "status": status,
@@ -3459,6 +3485,8 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                 "extracted": {},
             }
         reason_str = str(exc).lower()
+        if not _use_browser_ua and ("timed out" in reason_str or isinstance(getattr(exc, "reason", None), (TimeoutError, socket.timeout))):
+            return fetch_and_analyze(url, timeout_sec=timeout_sec, country=country, _use_browser_ua=True)
         status = (
             "dead"
             if ("name or service not known" in reason_str or "nodename nor servname" in reason_str or "getaddrinfo failed" in reason_str)
@@ -3471,6 +3499,8 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
             "extracted": {},
         }
     except Exception as exc:
+        if not _use_browser_ua and (isinstance(exc, (TimeoutError, socket.timeout)) or "timed out" in str(exc).lower()):
+            return fetch_and_analyze(url, timeout_sec=timeout_sec, country=country, _use_browser_ua=True)
         return {
             "status": "error",
             "error": str(exc),
@@ -4587,7 +4617,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.32")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.33")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4733,7 +4763,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.32: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.33: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -4767,13 +4797,14 @@ def main() -> None:
             def _fill_pool() -> None:
                 nonlocal stopped_by_deadline
                 while len(in_flight) < max_in_flight:
-                    eff_timeout = max(args.timeout, 15) if filter_url else args.timeout
+                    base_timeout = max(args.timeout, 15) if filter_url else args.timeout
+                    eff_timeout = base_timeout
                     if deadline is not None:
                         remaining_sec = deadline - time.monotonic()
                         if remaining_sec <= 2.0:
                             stopped_by_deadline = True
                             break
-                        eff_timeout = max(2, min(args.timeout, int(remaining_sec)))
+                        eff_timeout = max(2, min(base_timeout, int(remaining_sec)))
                     try:
                         nxt_url = next(url_iter)
                     except StopIteration:
@@ -5063,7 +5094,7 @@ def main() -> None:
             if filter_url and url in url_candidates:
                 pid_key = str(p.get("id") or url)
                 print(f"\n--- DIAGNOSTIC [--url {filter_url}] {p.get('name')} ({pid_key}) ---", flush=True)
-                print(f"  URL: {url} | HTTP={c.get('http_code')} | osm_timestamp={p.get('osm_timestamp')} (stale={is_osm_point_stale(p, ref_now)}) | subpages={c.get('subpages') or ([c['subpage']] if c.get('subpage') else [])}", flush=True)
+                print(f"  URL: {url} | HTTP={c.get('http_code')} | browser_ua={bool(c.get('browser_ua_fallback'))} | osm_timestamp={p.get('osm_timestamp')} (stale={is_osm_point_stale(p, ref_now)}) | subpages={c.get('subpages') or ([c['subpage']] if c.get('subpage') else [])}", flush=True)
                 if pid_key in url_target_before:
                     b = url_target_before[pid_key]
                     print(f"  BEFORE products_l2={b['products_l2']} (from_site={b['products_from_site']})", flush=True)
