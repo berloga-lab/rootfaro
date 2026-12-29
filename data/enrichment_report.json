@@ -1,31 +1,32 @@
 {
-  "updated_at": "2026-12-29T17:23:19Z",
-  "queue_total": 5543,
-  "queue_remaining": 3543,
-  "checked_this_run": 2000,
-  "ok_this_run": 1961,
+  "updated_at": "2026-12-29T17:54:24Z",
+  "queue_total": 3543,
+  "queue_remaining": 1043,
+  "checked_this_run": 2500,
+  "ok_this_run": 2195,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
-  "non_direct_this_run": 2,
-  "under_construction_this_run": 0,
-  "parked_this_run": 0,
-  "dead_this_run": 1,
-  "ssl_error_this_run": 0,
+  "non_direct_this_run": 16,
+  "under_construction_this_run": 2,
+  "parked_this_run": 2,
+  "dead_this_run": 56,
+  "ssl_error_this_run": 2,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 36,
+  "error_this_run": 227,
   "total_cached_sites": 18158,
-  "enriched_points": 4831,
-  "added_product_tags": 19652,
-  "excluded_non_direct_total": 37,
-  "under_construction_sites_total": 0,
+  "enriched_points": 5185,
+  "added_product_tags": 20018,
+  "excluded_non_direct_total": 54,
+  "under_construction_sites_total": 2,
   "directory_sites_total": 0,
-  "dead_sites_total": 523,
-  "ssl_sites_total": 181,
-  "pending_recheck_total": 295,
-  "review_broken_with_products_total": 312,
+  "dead_sites_total": 580,
+  "ssl_sites_total": 183,
+  "pending_recheck_total": 238,
+  "review_broken_with_products_total": 370,
   "review_broken_with_products_by_category": {
-    "dead_or_abandoned": 283,
-    "parked_or_abandoned": 29
+    "dead_or_abandoned": 338,
+    "parked_or_abandoned": 30,
+    "under_construction": 2
   },
   "review_broken_with_products": [
     {
@@ -110,6 +111,18 @@
       "category": "parked_or_abandoned",
       "products_l2": [
         "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-5454994275",
+      "name": "Dorn-Bräu Inh. Karl Dorn e.K.",
+      "country": "DE",
+      "url": "https://www.dorn-braeu.de",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
       ]
     },
     {
@@ -223,6 +236,31 @@
       ]
     },
     {
+      "id": "osm-way-41822894",
+      "name": "Maisel's Bier-Erlebnis-Welt",
+      "country": "DE",
+      "url": "https://www.biererlebniswelt.de/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits",
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-97667090",
+      "name": "Mühlenladen",
+      "country": "DE",
+      "url": "http://gailertsreuther-muehle.de/default.asp?SID=MBLMBM5",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "flour"
+      ]
+    },
+    {
       "id": "osm-node-3468906821",
       "name": "Patersberg Hofgärtnerei",
       "country": "DE",
@@ -232,6 +270,20 @@
       "category": "dead_or_abandoned",
       "products_l2": [
         "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-9543707214",
+      "name": "Reimehof",
+      "country": "DE",
+      "url": "https://www.reimehof.de/verkaufvermarktung/hofomat-kaese-und-mehr.html",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "yogurt",
+        "sausages",
+        "honey"
       ]
     },
     {
@@ -689,6 +741,18 @@
       ]
     },
     {
+      "id": "osm-node-2347258907",
+      "name": "Fürstliche Weingalerie Schloss Weikersheim",
+      "country": "DE",
+      "url": "http://www.weingalerie-weikersheim.de/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
       "id": "osm-node-8371394121",
       "name": "Geflügelhof Reber",
       "country": "DE",
@@ -760,6 +824,18 @@
       ]
     },
     {
+      "id": "osm-node-6776590058",
+      "name": "Husaren Destillerie Heidelberg",
+      "country": "DE",
+      "url": "https://www.husaren-destillerie.de",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
       "id": "osm-node-4273731596",
       "name": "Imkerei Honigmanufaktur Göltl",
       "country": "DE",
@@ -798,6 +874,18 @@
       ]
     },
     {
+      "id": "osm-node-2196359505",
+      "name": "Mühlenladen Spielberger",
+      "country": "DE",
+      "url": "http://www.spielberger-muehle.de/de/unsere-muehle/zum-muehlenladen.html",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "flour"
+      ]
+    },
+    {
       "id": "osm-node-963046046",
       "name": "Obst und Weinhof Michael Fischer",
       "country": "DE",
@@ -819,6 +907,18 @@
       "category": "dead_or_abandoned",
       "products_l2": [
         "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-9349265422",
+      "name": "Obstgut Knoerzer",
+      "country": "DE",
+      "url": "https://www.obstweingut-knoerzer.de/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
       ]
     },
     {
@@ -870,6 +970,30 @@
       ]
     },
     {
+      "id": "osm-node-6341757266",
+      "name": "Sigloch´schen Weinkeller",
+      "country": "DE",
+      "url": "https://www.shop.sigloch.de",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-95274080",
+      "name": "Spargel und Melonenhof Gieser",
+      "country": "DE",
+      "url": "https://www.spargelhofgieser.de/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "asparagus"
+      ]
+    },
+    {
       "id": "osm-node-3862397448",
       "name": "Straußwirtschaft Weingut Walter Henninger",
       "country": "DE",
@@ -879,6 +1003,19 @@
       "category": "dead_or_abandoned",
       "products_l2": [
         "wine"
+      ]
+    },
+    {
+      "id": "osm-node-5687676781",
+      "name": "Weiherhof Eierautomat",
+      "country": "DE",
+      "url": "http://www.weiherhof-theobald.de/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "honey"
       ]
     },
     {
@@ -911,6 +1048,18 @@
       "name": "Weingut & Straußwirtschaft Kaufmann",
       "country": "DE",
       "url": "http://www.rhein-pfalz-wein.de/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-7280487825",
+      "name": "Weingut Acuntius",
+      "country": "DE",
+      "url": "https://www.pfalz.de/de/winzer/wein-und-sektgut-horst-u-uwe-acuntius-sohn",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -983,6 +1132,18 @@
       "name": "Weingut Hummel",
       "country": "DE",
       "url": "https://www.weingut-hummel.de",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-4758447559",
+      "name": "Weingut Junker",
+      "country": "DE",
+      "url": "https://www.weingut-junker.de/cms/cms/front_content.php",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -1067,6 +1228,18 @@
       "name": "Weinkellerei Otto Schönbeck",
       "country": "DE",
       "url": "http://www.weingut-schoenbeck.de/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-380388016",
+      "name": "Weinwirtschaft Ökoweingut Christian Geier",
+      "country": "DE",
+      "url": "http://www.oekoweingut-geier.de/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -1259,6 +1432,18 @@
       ]
     },
     {
+      "id": "osm-node-6326826112",
+      "name": "Gemüsemarkt im Paradies",
+      "country": "DE",
+      "url": "http://www.gemuesemarkt-paradies.de/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
       "id": "osm-node-5827876243",
       "name": "Hirschbrauerei Schilling",
       "country": "DE",
@@ -1268,6 +1453,37 @@
       "category": "parked_or_abandoned",
       "products_l2": [
         "beer"
+      ]
+    },
+    {
+      "id": "osm-node-5286487411",
+      "name": "Hirscher Konserven",
+      "country": "DE",
+      "url": "http://www.hirscher-konserven.de",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "preserves"
+      ]
+    },
+    {
+      "id": "osm-node-2500030907",
+      "name": "Hofladen Hofgut Rengoldshausen",
+      "country": "DE",
+      "url": "https://www.rengo.de/einkaufen/hofladen/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "milk",
+        "eggs",
+        "cheese",
+        "yogurt",
+        "sausages",
+        "vegetables",
+        "fruit",
+        "bread"
       ]
     },
     {
@@ -1335,6 +1551,26 @@
       "products_l2": [
         "eggs",
         "sausages"
+      ]
+    },
+    {
+      "id": "osm-way-93400452",
+      "name": "Landvielfalt Blankenhorn",
+      "country": "DE",
+      "url": "https://www.kreis-reutlingen.de/de/Service%2BVerwaltung/B%C3%BCrgerservice-A-Z/Verbraucherforum-Ern%C3%A4hrung/Direktvermarkter",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "milk",
+        "eggs",
+        "potatoes",
+        "apples",
+        "vegetables",
+        "fruit",
+        "flour",
+        "jam",
+        "pasta"
       ]
     },
     {
@@ -1526,6 +1762,21 @@
       ]
     },
     {
+      "id": "osm-node-559700723",
+      "name": "Bauer Maaß Hofladen",
+      "country": "DE",
+      "url": "http://www.bauer-maass.de/laden.htm",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "beef",
+        "pork",
+        "potatoes"
+      ]
+    },
+    {
       "id": "osm-way-397097993",
       "name": "Bräukels",
       "country": "DE",
@@ -1547,6 +1798,18 @@
       "category": "dead_or_abandoned",
       "products_l2": [
         "honey"
+      ]
+    },
+    {
+      "id": "osm-node-8850984180",
+      "name": "Eierautomat Biohof Imöhl",
+      "country": "DE",
+      "url": "https://diebiohennen.de/die-bauern/bauernhof-imoehl/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs"
       ]
     },
     {
@@ -1576,6 +1839,20 @@
       ]
     },
     {
+      "id": "osm-node-9267612920",
+      "name": "Hana's Hoflädchen",
+      "country": "DE",
+      "url": "http://www.hanas-hoflädchen.de/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "sausages",
+        "vegetables"
+      ]
+    },
+    {
       "id": "osm-node-2689801281",
       "name": "Hof Jostmeier",
       "country": "DE",
@@ -1588,6 +1865,24 @@
         "beef",
         "pork",
         "potatoes"
+      ]
+    },
+    {
+      "id": "osm-node-11905047042",
+      "name": "Hof Müller - Frisches aus der Niedersorpe",
+      "country": "DE",
+      "url": "https://www.milchhof-mueller.de/",
+      "status": "under_construction",
+      "reason": "under_construction",
+      "category": "under_construction",
+      "products_l2": [
+        "milk",
+        "eggs",
+        "ice_cream",
+        "cheese",
+        "sausages",
+        "bbq_meat",
+        "pasta"
       ]
     },
     {
@@ -1748,6 +2043,18 @@
       "category": "dead_or_abandoned",
       "products_l2": [
         "wine"
+      ]
+    },
+    {
+      "id": "osm-node-10983513110",
+      "name": "Wintruper Hofgemüse",
+      "country": "DE",
+      "url": "https://www.wintruper-hofgemuese.de",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
       ]
     },
     {
@@ -2026,6 +2333,18 @@
       ]
     },
     {
+      "id": "osm-node-8514355000",
+      "name": "Hofladen Kulinarisches Hasetal",
+      "country": "DE",
+      "url": "https://hof-moellering.de/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "sausages"
+      ]
+    },
+    {
       "id": "osm-node-8886918805",
       "name": "Hofladen Stajohann",
       "country": "DE",
@@ -2237,6 +2556,19 @@
       ]
     },
     {
+      "id": "osm-node-9356558265",
+      "name": "Biolandhof Bonhoff",
+      "country": "DE",
+      "url": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=73",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "beef"
+      ]
+    },
+    {
       "id": "osm-node-9869662895",
       "name": "Brauwerk Schacht 8",
       "country": "DE",
@@ -2246,6 +2578,18 @@
       "category": "dead_or_abandoned",
       "products_l2": [
         "beer"
+      ]
+    },
+    {
+      "id": "osm-node-5381240664",
+      "name": "Der Milchmann",
+      "country": "DE",
+      "url": "https://www.der-milchmann.nrw",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "milk"
       ]
     },
     {
@@ -2260,6 +2604,18 @@
         "eggs",
         "potatoes",
         "honey"
+      ]
+    },
+    {
+      "id": "osm-node-9074752830",
+      "name": "Geflügelhof Willing",
+      "country": "DE",
+      "url": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=40",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "poultry"
       ]
     },
     {
@@ -2279,6 +2635,18 @@
       "name": "Imkerei Buddenkotte",
       "country": "DE",
       "url": "https://www.imkerei-buddenkotte.de",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-9356603708",
+      "name": "Imkerei Unterberg",
+      "country": "DE",
+      "url": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=138",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -2385,6 +2753,71 @@
       ]
     },
     {
+      "id": "osm-node-9233224130",
+      "name": "Hof Meteling",
+      "country": "DE",
+      "url": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=134",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "poultry",
+        "potatoes",
+        "vegetables",
+        "fruit",
+        "jam"
+      ]
+    },
+    {
+      "id": "osm-node-9272301368",
+      "name": "Hof Vahnenbruck",
+      "country": "DE",
+      "url": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=19",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "milk",
+        "eggs",
+        "poultry",
+        "potatoes",
+        "asparagus",
+        "strawberries",
+        "berries",
+        "fruit",
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-9374548781",
+      "name": "Hofladen Abels",
+      "country": "DE",
+      "url": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=237",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "potatoes"
+      ]
+    },
+    {
+      "id": "osm-node-5054221568",
+      "name": "Hofladen Helfeshof",
+      "country": "DE",
+      "url": "https://www.naturpark-msn.de/Naturpark-erleben/Bauernh%C3%B6fe/Helfeshof.html",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "poultry",
+        "potatoes",
+        "vegetables"
+      ]
+    },
+    {
       "id": "osm-way-435721002",
       "name": "Honigbären",
       "country": "DE",
@@ -2397,6 +2830,33 @@
       ]
     },
     {
+      "id": "osm-node-9272090554",
+      "name": "Horstmannshof",
+      "country": "DE",
+      "url": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=45",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "beef",
+        "pork"
+      ]
+    },
+    {
+      "id": "osm-node-9356468728",
+      "name": "Hücklekemkes",
+      "country": "DE",
+      "url": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=69",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "poultry"
+      ]
+    },
+    {
       "id": "osm-node-13287327699",
       "name": "Imkerei Jörg Kaiser",
       "country": "DE",
@@ -2406,6 +2866,19 @@
       "category": "dead_or_abandoned",
       "products_l2": [
         "honey"
+      ]
+    },
+    {
+      "id": "osm-node-9272075981",
+      "name": "Kaldewey",
+      "country": "DE",
+      "url": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=46",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beef",
+        "potatoes"
       ]
     },
     {
@@ -2432,6 +2905,30 @@
       "products_l2": [
         "vegetables",
         "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-11640842887",
+      "name": "Kürbishof Draack",
+      "country": "DE",
+      "url": "https://www.kuerbishof-draack.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-9316290285",
+      "name": "Leimkühler Blumen & Gärtnerei",
+      "country": "DE",
+      "url": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=57",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
       ]
     },
     {
@@ -2474,6 +2971,40 @@
       ]
     },
     {
+      "id": "osm-node-9316393560",
+      "name": "Paschenhof",
+      "country": "DE",
+      "url": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=234",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "milk",
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-9272318849",
+      "name": "Petra Kühne",
+      "country": "DE",
+      "url": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=50",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "beef",
+        "potatoes",
+        "vegetables",
+        "fruit",
+        "honey",
+        "jam",
+        "pasta",
+        "beer",
+        "spirits"
+      ]
+    },
+    {
       "id": "osm-way-468045534",
       "name": "Regional-Lädchen Schwanenhof",
       "country": "DE",
@@ -2488,6 +3019,18 @@
         "fruit",
         "honey",
         "jam"
+      ]
+    },
+    {
+      "id": "osm-node-9373888291",
+      "name": "Ruth Pattay",
+      "country": "DE",
+      "url": "https://www.gutes-vom-niederrhein.de/hoflaeden/detailansicht.html?liste_id=119",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "meat_general"
       ]
     },
     {
@@ -2616,6 +3159,23 @@
       ]
     },
     {
+      "id": "osm-node-8044988622",
+      "name": "Der Hofladen",
+      "country": "DE",
+      "url": "https://derhofladen.hpage.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "sausages",
+        "herbs",
+        "jam",
+        "preserves",
+        "spirits"
+      ]
+    },
+    {
       "id": "osm-node-6007397495",
       "name": "Einbar Brauerei",
       "country": "DE",
@@ -2662,510 +3222,6 @@
       "products_l2": [
         "honey"
       ]
-    },
-    {
-      "id": "osm-way-572791023",
-      "name": "Imkerei Tony Hörning",
-      "country": "DE",
-      "url": "http://www.imkerei-hoerning.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-way-572791069",
-      "name": "Imkerei Tony Hörning",
-      "country": "DE",
-      "url": "http://www.imkerei-hoerning.de",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-way-1234729813",
-      "name": "Obst & Spargelhof Leue",
-      "country": "DE",
-      "url": "http://www.obst-spargelhof-leue.de/",
-      "status": "parked",
-      "reason": "gambling_hijack",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "asparagus",
-        "fruit"
-      ]
-    },
-    {
-      "id": "osm-way-263392202",
-      "name": "Schlossimkerei Hundisburg",
-      "country": "DE",
-      "url": "http://www.boerdehonig.de",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-6700610167",
-      "name": "Spargelhof Giese",
-      "country": "DE",
-      "url": "https://www.spargelhof-giese.de/hofladen/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "asparagus"
-      ]
-    },
-    {
-      "id": "osm-way-199115020",
-      "name": "Tackmannshof",
-      "country": "DE",
-      "url": "http://tackmannshof.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-9653348476",
-      "name": "Treat",
-      "country": "DE",
-      "url": "https://treat.wine",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-2854755029",
-      "name": "Wild und Gemüse",
-      "country": "DE",
-      "url": "https://speisegut-online.shop/shop/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-node-871816175",
-      "name": "Zur Kräuterhexe",
-      "country": "DE",
-      "url": "http://rabe-werksverkauf.de",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "herbs"
-      ]
-    },
-    {
-      "id": "osm-node-2357488845",
-      "name": "Alte Winzerschenke",
-      "country": "DE",
-      "url": "http://www.weingut-schneiders.de/",
-      "status": "parked",
-      "reason": "placeholder_or_unconnected",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-111206070",
-      "name": "Andreas Oster Weinkellerei KG",
-      "country": "DE",
-      "url": "http://www.ao-weine.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-792183937",
-      "name": "Andreas Oster Weinkellerei KG - Büro",
-      "country": "DE",
-      "url": "http://www.ao-weine.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-792183938",
-      "name": "Andreas Oster Weinkellerei KG - Tanklager",
-      "country": "DE",
-      "url": "http://www.ao-weine.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-847595062",
-      "name": "C. A. Immich-Batterieberg Weingut GmbH & Co. KG;Weingut Immich-Batterieberg",
-      "country": "DE",
-      "url": "https://www.batterieberg.com/;http://www.batterieberg.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-1092047333",
-      "name": "Churtrierischer Weinhof",
-      "country": "DE",
-      "url": "http://www.churtrierischer-weinhof.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-8786502844",
-      "name": "Demeter Imkerei Michol",
-      "country": "DE",
-      "url": "https://www.demeter-imkerei-michol.de",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-1833301434",
-      "name": "Elstermühle",
-      "country": "DE",
-      "url": "http://www.elstermuehle.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "flour"
-      ]
-    },
-    {
-      "id": "osm-node-4072354472",
-      "name": "Familienwein- und Sektgut Traut-Mathy",
-      "country": "DE",
-      "url": "http://www.weingut-traut-mathy.de/",
-      "status": "parked",
-      "reason": "placeholder_or_unconnected",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9694294431",
-      "name": "Fante´s-Finest",
-      "country": "DE",
-      "url": "https://fantes-finest.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-4361825935",
-      "name": "Ferienweingut Rockenbach",
-      "country": "DE",
-      "url": "http://www.weingut-rockenbach.de/",
-      "status": "parked",
-      "reason": "placeholder_or_unconnected",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-11108194150",
-      "name": "Ferienweingut Rudi Steuer",
-      "country": "DE",
-      "url": "https://www.weingut-steuer.de/index.php/weingut",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4364328422",
-      "name": "Gästehaus Reis-Kroth",
-      "country": "DE",
-      "url": "http://www.reis-kroth.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4086883351",
-      "name": "Haus Christina",
-      "country": "DE",
-      "url": "http://www.ferienwohnung-hoehnen.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9297256941",
-      "name": "Hofgut Eichen",
-      "country": "DE",
-      "url": "http://www.hofgut-eichen.de/WordPress/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine",
-        "eggs",
-        "poultry",
-        "sausages",
-        "pasta",
-        "cider"
-      ]
-    },
-    {
-      "id": "osm-way-29285123",
-      "name": "Hofgut Serrig",
-      "country": "DE",
-      "url": "https://hofgut-serrig.de/ueber-uns/herzlich-willkommen",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits",
-        "cider"
-      ]
-    },
-    {
-      "id": "osm-way-815177150",
-      "name": "Imker Bernd & Marco Klei",
-      "country": "DE",
-      "url": "https://www.imkerei-klei.de",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-5899750996",
-      "name": "Imkerei am Limes",
-      "country": "DE",
-      "url": "http://www.imkerei-am-limes.de",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-1481633976",
-      "name": "Kees Kieren",
-      "country": "DE",
-      "url": "http://www.kees-kieren.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-821582222",
-      "name": "Milich Heisje",
-      "country": "DE",
-      "url": "http://www.biolandhof-wack.de/?page_id=83",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "eggs",
-        "ice_cream"
-      ]
-    },
-    {
-      "id": "osm-node-2932971463",
-      "name": "Milich Heisje",
-      "country": "DE",
-      "url": "http://www.biolandhof-wack.de/?page_id=83",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "eggs"
-      ]
-    },
-    {
-      "id": "osm-node-4356128170",
-      "name": "Privatzimmer Ulrike Schneiders",
-      "country": "DE",
-      "url": "http://www.weingut-schneiders-frey.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-3178979071",
-      "name": "Schweizer Hof",
-      "country": "DE",
-      "url": "https://www.schweizer-hof-partenheim.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9124037196",
-      "name": "Stahlberg Brennerei Protze",
-      "country": "DE",
-      "url": "https://www.stahlberg-brennerei.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-5099020340",
-      "name": "Strausswirtschaft Kremer-Herres",
-      "country": "DE",
-      "url": "http://www.weingut-kremer-herres.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9293918796",
-      "name": "Viezgut Joachim Meyer",
-      "country": "DE",
-      "url": "https://www.zellerland.de/gastro/viezgut-joachim-meyer",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine",
-        "cider"
-      ]
-    },
-    {
-      "id": "osm-node-3406100388",
-      "name": "Vinothek Immerheiser",
-      "country": "DE",
-      "url": "https://www.immerheiser-wein.de/2.html",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-3182493962",
-      "name": "Wein- & Sektgut F.B. Schönleber",
-      "country": "DE",
-      "url": "https://www.fb-schoenleber.de/",
-      "status": "parked",
-      "reason": "placeholder_or_unconnected",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-1092848816",
-      "name": "Wein- und Gästehaus Renate und Werner Hill",
-      "country": "DE",
-      "url": "http://home.arcor.de/werner1hill/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4072354479",
-      "name": "Weingut & Brennerei Haubst Martin",
-      "country": "DE",
-      "url": "http://www.weingut-mhaubst.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine",
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-4086834261",
-      "name": "Weingut & Ferienwohnungen Carlshof",
-      "country": "DE",
-      "url": "http://www.weingut-carlshof.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4066900650",
-      "name": "Weingut & Gästehaus Falkenburg",
-      "country": "DE",
-      "url": "http://www.weingut-falkenburg.de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
     }
   ],
   "excluded_non_direct_sample": [
@@ -3186,6 +3242,24 @@
       "name": "Brauerei Göller",
       "url": "https://www.brauerei-goeller.de/",
       "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-6305406700",
+      "name": "Frankenwabe",
+      "url": "https://www.frankenwabe.de",
+      "reason": "beekeeping_equipment_retail"
+    },
+    {
+      "id": "osm-way-55508730",
+      "name": "Hotel Gasthof Resengörg",
+      "url": "https://www.resengoerg.de/",
+      "reason": "hotel_spa_hospitality"
+    },
+    {
+      "id": "osm-node-6308564884",
+      "name": "Wagner Bienen",
+      "url": "https://www.imkertechnik-wagner.de/",
+      "reason": "beekeeping_equipment_retail"
     },
     {
       "id": "osm-node-13606348623",
@@ -3230,6 +3304,12 @@
       "reason": "chain_or_aggregator_delivery"
     },
     {
+      "id": "osm-node-11648717532",
+      "name": "Автомат • Peter",
+      "url": "https://metallbau-peter.de/",
+      "reason": "agrochem_or_b2b_industrial"
+    },
+    {
       "id": "osm-node-11834861654",
       "name": "Автомат • Schönegger Käse-Alm GmbH",
       "url": "https://shop.schoenegger.com/kaese-schmankerl.html",
@@ -3254,39 +3334,15 @@
       "reason": "no_retail_b2b_or_online_only"
     },
     {
+      "id": "osm-node-6103146524",
+      "name": "Gold Imkerei",
+      "url": "http://goldimkerei.de",
+      "reason": "beekeeping_equipment_retail"
+    },
+    {
       "id": "osm-node-14443966601",
       "name": "Imkerei SaNi’s Honeybees",
       "url": "https://sanis-honeybees.de/",
-      "reason": "b2b_private_label"
-    },
-    {
-      "id": "osm-node-14480976208",
-      "name": "Organic Distillery",
-      "url": "https://www.organic-distillery.com/",
-      "reason": "no_retail_b2b_or_online_only"
-    },
-    {
-      "id": "osm-node-11758290078",
-      "name": "Weingut Lena Flubacher",
-      "url": "https://www.weingut-lena-flubacher.de/",
-      "reason": "industrial_distributor_network"
-    },
-    {
-      "id": "osm-node-14480977009",
-      "name": "Weingut Volz",
-      "url": "https://www.volzwein.com",
-      "reason": "agrochem_or_b2b_industrial"
-    },
-    {
-      "id": "osm-way-1315596666",
-      "name": "Bioland Frischgeflügel Roth",
-      "url": "https://bio-frischgefluegel-roth.de",
-      "reason": "no_retail_b2b_or_online_only"
-    },
-    {
-      "id": "osm-way-38755953",
-      "name": "Kelterei Stenger",
-      "url": "https://stengersfruchterlebnis.de/",
       "reason": "b2b_private_label"
     }
   ],
@@ -3338,6 +3394,11 @@
       "url": "http://www.suelzfelder-genuss.de/#Kontakt"
     },
     {
+      "id": "osm-node-5454994275",
+      "name": "Dorn-Bräu Inh. Karl Dorn e.K.",
+      "url": "https://www.dorn-braeu.de"
+    },
+    {
       "id": "osm-node-7437879947",
       "name": "Familie Alt",
       "url": "https://www.fsvf.de/de/branchenbuch/detail/5d5119a66e386757f454f028"
@@ -3386,11 +3447,6 @@
       "id": "osm-node-8569006107",
       "name": "Karin und Herbert Rupp Landwirtschaft",
       "url": "https://direktvermarktung.nuernberger-land.de/direktvermarkter/herbert-rupp-offenhausen/"
-    },
-    {
-      "id": "osm-node-11261005451",
-      "name": "Katzwanger Saftladen",
-      "url": "https://www.saftladen-katzwang.de"
     }
   ],
   "ssl_sites_sample": [
