@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T18:08:29Z",
+  "updated_at": "2026-12-29T18:48:25Z",
   "sharded": true,
-  "total_unique_points": 30355,
+  "total_unique_points": 30350,
   "countries": [
     {
       "code": "AL",
@@ -93,7 +93,7 @@
     },
     {
       "code": "DE",
-      "count": 10867,
+      "count": 10862,
       "file": "data/countries/de.json",
       "bbox": [
         47.27,
@@ -667,8 +667,9 @@
       "vending_247": 53,
       "vending_total": 128,
       "quarantine": 247,
-      "quarantine_known": true,
-      "excluded": 1
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "de-nrw-ruhr-rhein",
@@ -686,8 +687,9 @@
       "vending_247": 101,
       "vending_total": 205,
       "quarantine": 413,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "de-nrw-aachen-eifel",
@@ -699,12 +701,12 @@
         50.85,
         7.25
       ],
-      "active": 195,
-      "farm_shop": 117,
-      "producer": 45,
-      "vending_247": 29,
-      "vending_total": 49,
-      "quarantine": 140,
+      "active": 205,
+      "farm_shop": 122,
+      "producer": 48,
+      "vending_247": 32,
+      "vending_total": 52,
+      "quarantine": 144,
       "quarantine_known": true,
       "excluded": 0
     },
@@ -718,14 +720,15 @@
         53.95,
         10.6
       ],
-      "active": 931,
+      "active": 930,
       "farm_shop": 524,
       "producer": 76,
       "vending_247": 137,
       "vending_total": 371,
       "quarantine": 625,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "de-nord",
@@ -743,8 +746,9 @@
       "vending_247": 61,
       "vending_total": 164,
       "quarantine": 496,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "de-ost-berlin",
@@ -762,8 +766,9 @@
       "vending_247": 40,
       "vending_total": 92,
       "quarantine": 400,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "de-sachsen-thueringen",
@@ -781,8 +786,9 @@
       "vending_247": 56,
       "vending_total": 139,
       "quarantine": 460,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "de-hessen-mitte",
@@ -800,8 +806,9 @@
       "vending_247": 118,
       "vending_total": 374,
       "quarantine": 882,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "de-rlp-saar",
@@ -813,14 +820,15 @@
         50.85,
         8.3
       ],
-      "active": 1266,
+      "active": 1254,
       "farm_shop": 139,
       "producer": 1038,
       "vending_247": 44,
       "vending_total": 109,
       "quarantine": 758,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "de-bw-nord",
@@ -838,8 +846,9 @@
       "vending_247": 189,
       "vending_total": 395,
       "quarantine": 1344,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "de-bw-sued",
@@ -857,8 +866,9 @@
       "vending_247": 208,
       "vending_total": 432,
       "quarantine": 891,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "de-bayern-nord",
@@ -876,8 +886,9 @@
       "vending_247": 64,
       "vending_total": 158,
       "quarantine": 573,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "de-bayern-sued",
@@ -889,14 +900,15 @@
         49.0,
         13.85
       ],
-      "active": 1230,
+      "active": 1228,
       "farm_shop": 622,
       "producer": 181,
       "vending_247": 207,
       "vending_total": 493,
       "quarantine": 882,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "dk-all",
@@ -1791,5 +1803,19 @@
       "quarantine_known": true,
       "excluded": 0
     }
+  ],
+  "failed_regions": [
+    "de-bayern-nord",
+    "de-bayern-sued",
+    "de-bw-nord",
+    "de-bw-sued",
+    "de-hessen-mitte",
+    "de-nord",
+    "de-nordwest",
+    "de-nrw-muensterland",
+    "de-nrw-ruhr-rhein",
+    "de-ost-berlin",
+    "de-rlp-saar",
+    "de-sachsen-thueringen"
   ]
 }
