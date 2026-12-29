@@ -186,26 +186,6 @@ jobs:
           fi
           python scraper.py "${ARGS[@]}"
 
-      - name: Re-apply Enrichment Cache (offline, 0 HTTP)
-        id: reapply_cache
-        if: ${{ !cancelled() && steps.cfg.outputs.mode == 'scraper' && steps.scrape.outcome == 'success' }}
-        env:
-          INPUT_COUNTRY: ${{ steps.cfg.outputs.country }}
-          INPUT_REGION: ${{ steps.cfg.outputs.region }}
-          DRY_RUN: ${{ github.event.inputs.dry_run }}
-        run: |
-          ARGS=(--limit 0 --translate-char-budget 0)
-          if [ -n "$INPUT_COUNTRY" ]; then
-            ARGS+=(--country "$INPUT_COUNTRY")
-          fi
-          if [ -n "$INPUT_REGION" ]; then
-            ARGS+=(--region "$INPUT_REGION")
-          fi
-          if [ "$DRY_RUN" = "true" ]; then
-            ARGS+=(--dry-run)
-          fi
-          python enricher.py "${ARGS[@]}"
-
       - name: Run RootFaro Website Bot-Enricher
         id: enrich
         if: ${{ !cancelled() && steps.cfg.outputs.mode != 'scraper' && (steps.cfg.outputs.mode == 'enricher' || steps.scrape.outcome == 'success') }}
@@ -238,9 +218,29 @@ jobs:
           fi
           python enricher.py "${ARGS[@]}"
 
+      - name: Re-apply Enrichment Cache (offline fallback, 0 HTTP)
+        id: reapply_cache
+        if: ${{ !cancelled() && steps.scrape.outcome == 'success' && (steps.cfg.outputs.mode == 'scraper' || steps.enrich.outcome == 'failure') }}
+        env:
+          INPUT_COUNTRY: ${{ steps.cfg.outputs.country }}
+          INPUT_REGION: ${{ steps.cfg.outputs.region }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          ARGS=(--limit 0 --translate-char-budget 0)
+          if [ -n "$INPUT_COUNTRY" ]; then
+            ARGS+=(--country "$INPUT_COUNTRY")
+          fi
+          if [ -n "$INPUT_REGION" ]; then
+            ARGS+=(--region "$INPUT_REGION")
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          python enricher.py "${ARGS[@]}"
+
       - name: Commit and push updated data
         id: commit
-        if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' && (steps.scrape.outcome == 'success' || steps.enrich.outcome == 'success') }}
+        if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' && (steps.enrich.outcome == 'success' || (steps.scrape.outcome == 'success' && steps.reapply_cache.outcome == 'success')) }}
         run: |
           git config user.name "RootFaro Bot"
           git config user.email "actions@users.noreply.github.com"
@@ -369,7 +369,7 @@ jobs:
               url,
               data=data,
               method="POST",
-              headers={"User-Agent": "RootFaro-Bot/1.29 (+https://github.com/berloga-lab/rootfaro)"},
+              headers={"User-Agent": "RootFaro-Bot/1.30 (+https://github.com/berloga-lab/rootfaro)"},
           )
           try:
               with urllib.request.urlopen(req, timeout=15) as resp:
