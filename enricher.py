@@ -46,6 +46,7 @@ from scraper import (
     PICK_YOUR_OWN_RE,
     PRODUCT_RULES,
     clean_url,
+    compile_country_product_rules,
     compile_product_rules,
     is_social_or_messenger_url,
     strip_redundant_generic_products,
@@ -60,14 +61,14 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.24 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.27 (+https://github.com/berloga-lab/rootfaro)"
 DEEPL_LANG_MAP = {
     "en": "EN-GB", "de": "DE", "nl": "NL", "fr": "FR", "ru": "RU", "uk": "UK",
     "it": "IT", "es": "ES", "pl": "PL", "cs": "CS", "sk": "SK", "pt": "PT-PT",
 }
 DEFAULT_TRANSLATE_LANGS = ("ru", "en", "de", "uk", "nl", "fr")
 DEFAULT_TRANSLATE_CHAR_BUDGET = 80_000
-MAX_HTML_BYTES = 350_000
+MAX_HTML_BYTES = 650_000
 MAX_REDIRECTS = 3
 MAX_SUBPAGES = 4
 DEFAULT_TIMEOUT_SEC = 8
@@ -76,7 +77,7 @@ SLOW_HOST_THRESHOLD_SEC = 5.0
 COMPLETE_OK_TTL_HOURS = 90 * 24  # 90 days for already-complete healthy cards
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
-EXTRACT_VERSION = 15  # Re-enriches ok entries with v1.23 under_construction split, subpage product priority & restaurant/buffet extraction
+EXTRACT_VERSION = 18  # Re-enriches ok entries with v1.27 IDN/Punycode & Unicode URL support (fixes umlaut domains & /öffnungszeiten), &nbsp; normalization, country-scoped keywords & 650KB cap
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -953,6 +954,7 @@ def _build_extra_site_product_rules() -> list[tuple[re.Pattern[str], str, str]]:
 
 
 COMPILED_PRODUCT_RULES = list(compile_product_rules()) + _build_extra_site_product_rules()
+COMPILED_COUNTRY_PRODUCT_RULES = compile_country_product_rules()
 COMPILED_PAYMENT_RULES = {
     pay_key: _compile_bounded_keywords(kws)
     for pay_key, kws in PAYMENT_SITE_RULES.items()
@@ -1081,8 +1083,32 @@ def _resolve_host_ips(host: str, port: int) -> tuple[str, ...]:
     return tuple(dict.fromkeys(sockaddr[0] for _, _, _, _, sockaddr in infos))
 
 
+def _to_idna_host(host: str) -> str:
+    """Convert Unicode IDN hostname (e.g. gemüsehof-grobe.de) to lowercase ASCII Punycode."""
+    clean = (host or "").strip().lower().rstrip(".")
+    if not clean:
+        return ""
+    try:
+        return clean.encode("idna").decode("ascii").lower()
+    except Exception:
+        return clean
+
+
+def _encode_url_for_http(url: str) -> str:
+    """Convert IRI (IDN domain / Unicode path or query like /öffnungszeiten) into ASCII HTTP URI for urllib."""
+    p = urllib.parse.urlsplit(url)
+    scheme = (p.scheme or "https").lower()
+    host = _to_idna_host(p.hostname or "")
+    if ":" in host and not host.startswith("["):
+        host = f"[{host}]"
+    netloc = f"{host}:{p.port}" if p.port is not None else host
+    path = urllib.parse.quote(p.path or "", safe="/:@!$&'()*+,;=-._~%")
+    query = urllib.parse.quote(p.query or "", safe="=&/:@!$'()*+,;?-._~%")
+    return urllib.parse.urlunsplit((scheme, netloc, path, query, ""))
+
+
 def validate_public_url(url: str, resolve_dns: bool = True) -> None:
-    """Best-effort SSRF protection: validates scheme, host, port, and resolved IPs."""
+    """Best-effort SSRF protection: validates scheme, host, port, and resolved IPs (supports IDN domains)."""
     parsed = urllib.parse.urlparse(url)
     scheme = (parsed.scheme or "").lower()
     if scheme not in ("http", "https"):
@@ -1095,7 +1121,8 @@ def validate_public_url(url: str, resolve_dns: bool = True) -> None:
     if not host:
         raise SSRFBlockedError("Пустой хост в URL")
 
-    if host in ("localhost", "localhost.localdomain") or host.endswith((".local", ".internal", ".localhost")):
+    ascii_host = _to_idna_host(host)
+    if ascii_host in ("localhost", "localhost.localdomain") or ascii_host.endswith((".local", ".internal", ".localhost")):
         raise SSRFBlockedError(f"Внутренний хост запрещён: {host}")
 
     try:
@@ -1106,8 +1133,8 @@ def validate_public_url(url: str, resolve_dns: bool = True) -> None:
         raise SSRFBlockedError(f"Нестандартный порт запрещён: {port}")
 
     try:
-        ipaddress.ip_address(host)
-        if not is_public_ip(host):
+        ipaddress.ip_address(ascii_host)
+        if not is_public_ip(ascii_host):
             raise SSRFBlockedError(f"Внутренний IP запрещён: {host}")
         return
     except ValueError:
@@ -1117,7 +1144,7 @@ def validate_public_url(url: str, resolve_dns: bool = True) -> None:
         return
 
     resolved_port = port if port is not None else (443 if scheme == "https" else 80)
-    ips = _resolve_host_ips(host, resolved_port)
+    ips = _resolve_host_ips(ascii_host, resolved_port)
     if not ips:
         raise SSRFBlockedError(f"Не удалось разрешить IP для хоста: {host}")
 
@@ -1140,7 +1167,7 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
         if should_skip_url(abs_url):
             raise SkipDomainRedirectError(abs_url)
         validate_public_url(abs_url, resolve_dns=True)
-        return super().redirect_request(req, fp, code, msg, headers, abs_url)
+        return super().redirect_request(req, fp, code, msg, headers, _encode_url_for_http(abs_url))
 
 
 # ================= SITE CLASSIFICATION (HIJACK / DIRECTORY / NON-DIRECT) =================
@@ -1407,21 +1434,23 @@ AMBIGUOUS_LOWERCASE_SHORT = {
     "po", "st", "ne", "pr", "ot", "tr", "ce", "se", "sv", "pt", "pn", "wt", "pk",
 }
 
+_DASH = r"[\-\u2010-\u2015\u2212]"
 _DAY_ALT = "|".join(sorted((re.escape(k) for k in ALL_DAY_TO_OSM.keys()), key=len, reverse=True))
+_DAY_TOK = rf"(?:{_DAY_ALT})\.?"
 _TIME_UNIT = r"(?:uhr|uur|h\.?|hrs?|год\.?|ч\.?|час\.?|godz\.?|hod\.?|óra|ora|ore|sati|val\.?|plkst\.?)"
 _TIME_POINT = r"\d{1,2}(?:[:.]\d{2})"
-_TIME_RANGE = rf"{_TIME_POINT}\s*(?:[-–—]|bis|tot|to|til|till|до|alle|a|do|la)\s*{_TIME_POINT}(?:\s*{_TIME_UNIT})?"
-_TIME_RANGE_SIMPLE = rf"\d{{1,2}}\s*(?:[-–—]|bis|tot|to|til|till|до|do)\s*\d{{1,2}}\s*{_TIME_UNIT}"
-_TIME_RANGE_CUED = rf"(?:(?:fra|kl\.?|klo|von|ab|from|alle|с|з|від|od|de\s+la)\s+)\d{{1,2}}(?:[:.]\d{{2}})?\s*(?:[-–—]|bis|tot|to|til|till|до|do|la)\s*\d{{1,2}}(?:[:.]\d{{2}})?(?:\s*{_TIME_UNIT})?"
-_TIME_RANGE_BARE = r"\d{1,2}\s*[-–—]\s*\d{1,2}(?![.:]\d|\s*(?:mal|x|km|kg|g|ml|l|€|\$|%|грн|lei|zł|kč|ft|eur|jahre|tage|days|дн|міс|рок|let|lat))"
+_TIME_RANGE = rf"{_TIME_POINT}\s*(?:{_DASH}|bis|tot|to|til|till|до|alle|a|do|la)\s*{_TIME_POINT}(?:\s*{_TIME_UNIT})?"
+_TIME_RANGE_SIMPLE = rf"\d{{1,2}}\s*(?:{_DASH}|bis|tot|to|til|till|до|do)\s*\d{{1,2}}\s*{_TIME_UNIT}"
+_TIME_RANGE_CUED = rf"(?:(?:fra|kl\.?|klo|von|ab|from|alle|с|з|від|od|de\s+la)\s+)\d{{1,2}}(?:[:.]\d{{2}})?\s*(?:{_DASH}|bis|tot|to|til|till|до|do|la)\s*\d{{1,2}}(?:[:.]\d{{2}})?(?:\s*{_TIME_UNIT})?"
+_TIME_RANGE_BARE = rf"\d{{1,2}}\s*{_DASH}\s*\d{{1,2}}(?![.:]\d|\s*(?:mal|x|km|kg|g|ml|l|€|\$|%|грн|lei|zł|kč|ft|eur|jahre|tage|days|дн|міс|рок|let|lat))"
 _ANY_TIME_RANGE = rf"(?:{_TIME_RANGE}|{_TIME_RANGE_SIMPLE}|{_TIME_RANGE_CUED}|{_TIME_RANGE_BARE})"
 
 SITE_HOURS_RULE_RE = re.compile(
     rf"(?<![^\W\d_])"
-    rf"(?P<days>(?:{_DAY_ALT})(?:\s*(?:[-–—]|bis|tot|to|til|till|по|до|do|/|&|,|\+|und|en|and|og|och|ja|і|и|та|și|si|i|a)\s*(?:{_DAY_ALT})){{0,4}})"
+    rf"(?P<days>{_DAY_TOK}(?:\s*(?:{_DASH}|bis|tot|to|til|till|по|до|do|/|&|,|\+|und|en|and|og|och|ja|і|и|та|și|si|i|a)\s*{_DAY_TOK}){{0,6}})"
     rf"\s*[:,.]?\s*"
     rf"(?:(?:(?:geöffnet|geoeffnet|offen|geopend|open|ouvert|åben|öppen|åpen|avoinna|deschis|открыто|відчинено|працюємо|работаем)\s+)?(?:von|ab|van|vanaf|from|de\s+la|de|fra|kl\.?|klo|dalle|с|з|від|od)\s+)?"
-    rf"(?P<times>{_ANY_TIME_RANGE}(?:(?:\s*(?:,|&|\+|/|und|en|and|og|och|ja|e|і|и|și|si)\s*|\s+){_ANY_TIME_RANGE}){{0,2}})",
+    rf"(?P<times>{_ANY_TIME_RANGE}(?:(?:\s*(?:[,;&+/|]|und|en|and|og|och|ja|e|і|и|și|si)\s*|\s+){_ANY_TIME_RANGE}){{0,2}})",
     re.I,
 )
 
@@ -1501,7 +1530,7 @@ DAY_ORDER = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su", "PH"]
 
 def _is_ambiguous_day_match(days_raw: str) -> bool:
     """Reject lowercase ambiguous 2-3 letter tokens when standalone (e.g., English 'do', 'we', 'so', 'to')."""
-    stripped = days_raw.strip()
+    stripped = days_raw.strip(" .")
     low = stripped.lower()
     if low in AMBIGUOUS_LOWERCASE_SHORT and stripped == low:
         return True
@@ -1509,22 +1538,22 @@ def _is_ambiguous_day_match(days_raw: str) -> bool:
 
 
 def _normalize_site_days(days_raw: str) -> str:
-    low_full = re.sub(r"\s+", " ", days_raw.strip().lower())
+    low_full = re.sub(r"\s+", " ", days_raw.strip(" .").lower())
     if low_full in ALL_DAY_TO_OSM:
         return ALL_DAY_TO_OSM[low_full]
     tokens = re.split(
-        r"(\s*(?:[-–—/,&+])\s*|\s+(?:bis|tot|to|til|till|по|до|und|en|and|og|och|ja|a|do|i|e|і|и|та|și|si)\s+)",
+        rf"(\s*(?:{_DASH}|[/,&+])\s*|\s+(?:bis|tot|to|til|till|по|до|und|en|and|og|och|ja|a|do|i|e|і|и|та|și|si)\s+)",
         days_raw.strip(),
         flags=re.I,
     )
     out: list[str] = []
     for tok in tokens:
-        t_clean = tok.strip().lower()
+        t_clean = tok.strip(" .").lower()
         if not t_clean:
             continue
         if t_clean in ALL_DAY_TO_OSM:
             out.append(ALL_DAY_TO_OSM[t_clean])
-        elif t_clean in ("-", "–", "—", "bis", "tot", "to", "til", "till", "по", "до", "do", "a"):
+        elif t_clean in ("-", "–", "—", "‐", "‑", "‒", "―", "−", "bis", "tot", "to", "til", "till", "по", "до", "do", "a"):
             out.append("-")
         else:
             out.append(",")
@@ -1535,7 +1564,7 @@ def _normalize_site_days(days_raw: str) -> str:
 
 def _normalize_site_times(times_raw: str) -> str | None:
     pairs = re.findall(
-        r"(\d{1,2})(?:[:.](\d{2}))?\s*(?:[-–—]|bis|tot|to|til|till|до|alle|a|do|la)\s*(\d{1,2})(?:[:.](\d{2}))?",
+        rf"(\d{{1,2}})(?:[:.](\d{{2}}))?\s*(?:{_DASH}|bis|tot|to|til|till|до|alle|a|do|la)\s*(\d{{1,2}})(?:[:.](\d{{2}}))?",
         times_raw,
         flags=re.I,
     )
@@ -1720,7 +1749,7 @@ def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
         before_h = text[max(0, hm.start() - 120): hm.start()]
         if DELIVERY_CONTEXT_BEFORE_RE.search(before_h):
             continue
-        window = text[hm.end(): hm.end() + 500]
+        window = text[hm.end(): hm.end() + 700]
         scoped = _scan_hours_in_text(window)
         if scoped:
             return _join_rules_safely(scoped)
@@ -2339,8 +2368,8 @@ SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
 
 
 def _same_site_host(base_host: str, cand_host: str) -> bool:
-    b = base_host.lower().removeprefix("www.")
-    c = cand_host.lower().removeprefix("www.")
+    b = _to_idna_host(base_host).removeprefix("www.")
+    c = _to_idna_host(cand_host).removeprefix("www.")
     return bool(b and c and (b == c or c.endswith("." + b) or b.endswith("." + c)))
 
 
@@ -2438,6 +2467,8 @@ def html_to_clean_text(raw_html: str) -> str:
     )
     cleaned = re.sub(r"<[^>]+>", " ", cleaned)
     cleaned = html_lib.unescape(cleaned)
+    cleaned = re.sub(r"[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]", " ", cleaned)
+    cleaned = re.sub(r"[\u200b-\u200d\ufeff\u00ad]", "", cleaned)
     lines = [re.sub(r"[ \t\r\f\v]+", " ", ln).strip() for ln in cleaned.split("\n")]
     return "\n".join(ln for ln in lines if ln)
 
@@ -2587,7 +2618,13 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
 
     l1_found: list[str] = []
     l2_found: list[str] = []
-    for regex, l1, l2 in COMPILED_PRODUCT_RULES:
+    cc_upper = (country or "").upper()
+    active_product_rules: list[tuple[re.Pattern[str], str, str]] = list(COMPILED_PRODUCT_RULES)
+    if cc_upper:
+        for countries_set, regex, l1, l2 in COMPILED_COUNTRY_PRODUCT_RULES:
+            if cc_upper in countries_set:
+                active_product_rules.append((regex, l1, l2))
+    for regex, l1, l2 in active_product_rules:
         if regex.search(blob):
             if l2 in THIRD_PARTY_SENSITIVE_L2 and _product_match_is_third_party_only(regex, blob):
                 continue
@@ -3052,7 +3089,7 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
 
     opener = _get_thread_opener()
     headers = _make_headers(country)
-    req = urllib.request.Request(url, headers=headers, method="GET")
+    req = urllib.request.Request(_encode_url_for_http(url), headers=headers, method="GET")
     t_start = time.monotonic()
     try:
         with opener.open(req, timeout=timeout_sec) as resp:
@@ -3157,10 +3194,10 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
             combined_html = raw_html
             main_elapsed = time.monotonic() - t_start
 
-            # Smart subpage budget: follow product/menu/hours/contact subpages when data is missing or gastro menu exists
+            # Smart subpage budget: follow product/menu/hours/contact subpages when data is missing or homepage has <3 products
             subpages_used: list[str] = []
-            has_gastro_nav = bool(GASTRO_NAV_LINK_RE.search(raw_html[:120000]))
-            need_products = not extracted.get("products_l2")
+            has_gastro_nav = bool(GASTRO_NAV_LINK_RE.search(raw_html[:150000]))
+            need_products = len(extracted.get("products_l2") or []) < 3
             need_gastro = has_gastro_nav and (not extracted.get("buffet") or not extracted.get("restaurant"))
             need_subpage = (
                 need_products
@@ -3184,11 +3221,13 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                     has_remaining_gastro = need_gastro and (not extracted.get("buffet")) and any(
                         GASTRO_NAV_LINK_RE.search(u) for u in sub_urls[idx:]
                     )
+                    still_want_product_subpage = (len(extracted.get("products_l2") or []) < 3) and idx == 0
                     if (
                         extracted.get("products_l2")
                         and extracted.get("opening_hours")
                         and extracted.get("address")
                         and not has_remaining_gastro
+                        and not still_want_product_subpage
                     ):
                         if idx >= 1 or extracted.get("phone"):
                             break
@@ -3196,7 +3235,7 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                         break
                     try:
                         validate_public_url(sub_url, resolve_dns=True)
-                        sub_req = urllib.request.Request(sub_url, headers=headers, method="GET")
+                        sub_req = urllib.request.Request(_encode_url_for_http(sub_url), headers=headers, method="GET")
                         with opener.open(sub_req, timeout=sub_timeout) as sresp:
                             sctype = (sresp.headers.get("Content-Type") or "").lower()
                             if not sctype or "text/html" in sctype or "application/xhtml" in sctype:
@@ -3445,8 +3484,7 @@ def apply_enrichment_to_point(
         new_from_site: list[str] = []
         for k in ext_l2:
             if k not in confirmed_set and k not in new_from_site:
-                if (not has_split_osm) or (k not in inferred_set):
-                    new_from_site.append(k)
+                new_from_site.append(k)
             if k not in new_l2:
                 new_l2.append(k)
                 if k not in old_l2:
@@ -4098,7 +4136,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.24")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.27")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4166,7 +4204,9 @@ def main() -> None:
             continue
         if filter_url:
             norm_u = re.sub(r"^https?://", "", url.lower()).removeprefix("www.").rstrip("/")
-            if filter_url not in norm_u:
+            norm_u_idna = _to_idna_host(urllib.parse.urlparse(url).hostname or "").removeprefix("www.")
+            filter_idna = _to_idna_host(filter_url.split("/", 1)[0]).removeprefix("www.")
+            if filter_url not in norm_u and (not filter_idna or filter_idna not in norm_u_idna):
                 continue
             url_target_before[str(p.get("id") or url)] = {
                 "name": p.get("name"),
@@ -4242,7 +4282,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.24: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.27: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
