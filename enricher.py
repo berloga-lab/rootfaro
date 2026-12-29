@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.22 — Beekeeping Supply, Corporate Factory & Multi-Branch Chain Filters, Milk-Stout & Apitherapy Hygiene, Location Heading)
+RootFaro Bot-Enricher (v1.23 — Under-Construction vs Parked Review Split, Subpage Product Priority, Restaurant & Buffet Detection)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -58,17 +58,17 @@ CACHE_FILE = DATA_DIR / "enriched_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.22 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.23 (+https://github.com/berloga-lab/rootfaro)"
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
-MAX_SUBPAGES = 3
+MAX_SUBPAGES = 4
 DEFAULT_TIMEOUT_SEC = 8
 SUBPAGE_TIMEOUT_SEC = 5
 SLOW_HOST_THRESHOLD_SEC = 5.0
 COMPLETE_OK_TTL_HOURS = 90 * 24  # 90 days for already-complete healthy cards
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
-EXTRACT_VERSION = 14  # Re-enriches ok entries with v1.23 Namecheap parking drop, dead/parked point exclusion & subpage product crawling
+EXTRACT_VERSION = 15  # Re-enriches ok entries with v1.23 under_construction split, subpage product priority & restaurant/buffet extraction
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -77,6 +77,7 @@ CACHE_TTL_HOURS = {
     "directory": 30 * 24,        # 30 days for association/directory map sites (hide wrong link, keep point)
     "non_direct": 30 * 24,       # 30 days for aggregators, B2B-no-retail, pure distribution networks
     "parked": 14 * 24,           # 14 days for parked/for-sale/Wix/gambling-hijacked domains
+    "under_construction": 7 * 24,  # 7 days for sites currently being built / coming soon
     "dead": 7 * 24,              # 7 days once confirmed dead (24h after 1st fail; 60d after 3+ fails)
     "ssl_error": 7 * 24,         # 7 days once confirmed broken SSL (24h after 1st fail)
     "error": 12,                 # 12 hours for transient timeouts / 5xx errors
@@ -156,6 +157,38 @@ DIRECTORY_DOMAINS = (
     "hmlry.fi",
 )
 
+# Sites currently being built / under construction (kept if point has product descriptions, queued for review)
+UNDER_CONSTRUCTION_CONTENT_RE = re.compile(
+    r"(?:"
+    r"hier\s+entsteht\s+(?:in\s+kürze\s+)?(?:eine\s+neue|ein\s+neuer)\s+(?:internet|web)(?:präsenz|seite|site|auftritt)|"
+    r"in\s+kürze\s+erwartet\s+sie\s+hier\s+eine\s+neue\s+(?:internet|web)(?:präsenz|seite|site)|"
+    r"(?:website|webseite|homepage|internetpräsenz)\s+(?:ist\s+|befindet\s+sich\s+)?(?:im\s+aufbau|in\s+bearbeitung|im\s+umbau)|"
+    r"wir\s+arbeiten\s+(?:gerade\s+)?an\s+(?:unserer|einer)\s+neuen\s+(?:website|webseite|homepage|internetpräsenz)|"
+    r"(?:a\s+new\s+)?(?:website|site)\s+(?:will\s+be\s+|is\s+)?(?:coming\s+soon|under\s+construction)|"
+    r"(?:site|website)\s+(?:en\s+construction|in\s+aanbouw|in\s+costruzione|w\s+budowie|ve\s+výstavbě)|"
+    r"сайт\s+(?:находится\s+)?(?:в\s+разработке|на\s+реконструкции|у\s+розробці)"
+    r")",
+    re.I,
+)
+
+UNDER_CONSTRUCTION_HTML_RE = re.compile(
+    r"(?:in\s+kürze\s+erwartet\s+sie\s+hier\s+eine\s+neue\s+internetpräsenz|"
+    r"a\s+new\s+website\s+will\s+be\s+coming\s+soon|"
+    r"strato[\-_]?coming)",
+    re.I,
+)
+
+RECENTLY_REGISTERED_RE = re.compile(
+    r"(?:"
+    r"(?:has\s+)?recently\s+(?:been\s+)?registered\s+(?:at|on|with)\s+namecheap|"
+    r"недавно\s+был\s+зарегистрирован\s+на\s+namecheap|"
+    r"diese\s+domain\s+wurde\s+(?:erfolgreich\s+)?(?:reserviert|registriert)|"
+    r"this\s+domain\s+(?:has\s+just\s+been|was\s+recently)\s+registered|"
+    r"lander\.namecheap"
+    r")",
+    re.I,
+)
+
 PARKED_CONTENT_RE = re.compile(
     r"(?:"
     r"this\s+domain\s+(?:is\s+for\s+sale|is\s+parked|has\s+expired|is\s+not\s+connected|isn'?t\s+connected)|"
@@ -170,10 +203,6 @@ PARKED_CONTENT_RE = re.compile(
     r"domänen\s+är\s+(?:till\s+salu|parkerad)|"
     r"domaine\s+(?:à\s+vendre|expiré|parké)|"
     r"dominio\s+(?:in\s+vendita|scaduto|parcheggiato)|"
-    r"hier\s+entsteht\s+(?:in\s+kürze\s+)?(?:eine\s+neue|ein\s+neuer)\s+(?:internet|web)(?:präsenz|seite|site|auftritt)|"
-    r"in\s+kürze\s+erwartet\s+sie\s+hier\s+eine\s+neue\s+(?:internet|web)(?:präsenz|seite|site)|"
-    r"(?:website|webseite|homepage|internetpräsenz)\s+(?:ist\s+|befindet\s+sich\s+)?(?:im\s+aufbau|in\s+bearbeitung)|"
-    r"(?:a\s+new\s+)?website\s+(?:will\s+be\s+|is\s+)?coming\s+soon|"
     r"apache2?\s+(?:ubuntu|debian)\s+default\s+page|welcome\s+to\s+nginx!|"
     r"account\s+(?:has\s+been\s+)?suspended|"
     r"profile\s+type\s*[-–]\s*businesses|\d+\s+\.eco\s+profiles?|"
@@ -186,11 +215,9 @@ PARKED_CONTENT_RE = re.compile(
 )
 
 PARKED_HTML_RE = re.compile(
-    r"(?:in\s+kürze\s+erwartet\s+sie\s+hier\s+eine\s+neue\s+internetpräsenz|"
-    r"a\s+new\s+website\s+will\s+be\s+coming\s+soon|"
-    r"reconnect\s+your\s+domain\s*\|\s*wix\.com|"
+    r"(?:reconnect\s+your\s+domain\s*\|\s*wix\.com|"
     r"domain\s+not\s+connected.*wix|"
-    r"strato[\-_]?(?:park|placeholder|coming)|sedoparking|parkingcrew|"
+    r"strato[\-_]?(?:park|placeholder)|sedoparking|parkingcrew|"
     r"namecheap\.com|registrar-servers\.com|parkingpage|lander\.namecheap)",
     re.I,
 )
@@ -232,7 +259,7 @@ DIRECTORY_CONTENT_RE = re.compile(
 # Affirmative signals that a physical on-site shop / cellar / direct sale exists at the farm/producer
 HAS_ONSITE_SHOP_RE = re.compile(
     r"(?:"
-    r"hofladen|hofverkauf|ab[\s\-]hof|bauernladen|bauernstand|direktverkauf\s+(?:ab\s+hof|vor\s+ort|auf\s+dem\s+hof)|"
+    r"hofladen|hofverkauf|ab[\s\-]hof|bauernladen|bauernmarkt|bauernstand|direktverkauf\s+(?:ab\s+hof|vor\s+ort|auf\s+dem\s+hof)|"
     r"verkaufsautomat|regiomat|milchtankstelle|selbstpflücke|vinothek|"
     r"boerderijwinkel|hoevewinkel|landwinkel|melktap|verkoop\s+aan\s+huis|zelfpluk|"
     r"boutique\s+à\s+la\s+ferme|magasin\s+(?:à\s+la\s+|de\s+la\s+)?ferme|vente\s+à\s+la\s+ferme|"
@@ -606,6 +633,46 @@ SITE_TOURS_RE = re.compile(
 )
 SITE_WORKSHOPS_RE = re.compile(
     r"(?<![a-zäöüßåæø])(?:workshops?|bauernhofpädagogik|lernort\s+bauernhof|hofkurse?|kinderkurse?|kursangebote?)(?![a-zäöüßåæø])",
+    re.I,
+)
+SITE_RESTAURANT_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"restaurant|hofrestaurant|bauernrestaurant|landrestaurant|gutshofrestaurant|"
+    r"hofcaf[eé]|bauerncaf[eé]|bauernkaffee|bauernstube|hofküche|hofkueche|hofgastronomie|"
+    r"gaststätte|gaststaette|landgasthof|gutsschänke|straußwirtschaft|buschenschank|"
+    r"boerderijrestaurant|boerderijcaf[eé]|eetcaf[eé]|ferme[\s\-]auberge|table\s+d['’]h[ôo]tes|"
+    r"ristorante|trattoria|osteria|agriturismo\s+con\s+ristorante|"
+    r"restauracja|restaurace|reštaurácia|étterem|restoran|ravintola|restaurang|ресторан"
+    r")(?![^\W\d_])",
+    re.I,
+)
+SITE_BUFFET_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"frühstücksbuffet|fruehstuecksbuffet|frühstücksbüfett|frühstücksbüffet|"
+    r"schlemmerbuffet|brunchbuffet|kuchenbuffet|salatbuffet|bauernbuffet|hofbuffet|"
+    r"mittagsbuffet|abendbuffet|spargelbuffet|grillbuffet|sonntagsbuffet|"
+    r"ontbijtbuffet|lunchbuffet|boerenbuffet|brunch[\s\-]?buffet|"
+    r"breakfast\s+buffet|lunch\s+buffet|dinner\s+buffet|all[\s\-]you[\s\-]can[\s\-]eat|"
+    r"buffet|büfett|büffet|"
+    r"шведский\s+стол|шведський\s+стіл|szwedzki\s+stół|bufet\s+śniadaniowy|"
+    r"snídaňový\s+bufet|švédské\s+stoly|raňajkový\s+bufet|svédasztal|seisova\s+pöytä|smörgåsbord"
+    r")(?![^\W\d_])",
+    re.I,
+)
+RESTAURANT_B2B_NOISE_RE = re.compile(
+    r"(?:"
+    r"beliefer\w*[^.\n]{0,40}(?:restaurant|gastronomie|hotellerie)|"
+    r"für\s+(?:die\s+)?(?:gastronomie|restaurants?|hotels?)|"
+    r"in\s+ausgewählten\s+restaurants?|"
+    r"(?:supply|deliver|wholesale)[^.\n]{0,35}restaurants?|"
+    r"livraison\s+aux\s+restaurants?|pour\s+les\s+restaurants?|"
+    r"поставля\w*[^.\n]{0,30}ресторан|для\s+ресторан|ресторан\w*[-\s]партн[её]р"
+    r")",
+    re.I,
+)
+GASTRO_NAV_LINK_RE = re.compile(
+    r"(?:speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|"
+    r"restaurant|gastronomie|hofcaf|bauerncaf|küche|kueche|menu|menü|menue|eetcaf|ristorante)",
     re.I,
 )
 DIRECTIONS_HINT_RE = re.compile(
@@ -2255,9 +2322,10 @@ SUBPAGE_ASSET_EXT_RE = re.compile(r"\.(?:pdf|jpg|jpeg|png|webp|gif|svg|zip|mp4|m
 
 SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
     (100, "hours", re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires|åbningstider|öppettider|åpningstider|aukioloajat|orari|nyitvatart|schlachttermin|verkaufstermin|termine|графік|график|час[\s\-_]*робот|режим[\s\-_]*робот|program|orar|godziny|oteviraci|otvaracie|radno[\s\-_]*vr|работно[\s\-_]*време|lahtioleku|darba[\s\-_]*laik|darbo[\s\-_]*laik|horario|horário|ωραριο)", re.I)),
-    (90, "shop", re.compile(r"(hofladen|bauernladen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta|крамниц|лавк|магазин|продаж|замовлен|доставк|magazin|vanzar|vânzar|sklep|prodej|predaj|mintabolt|pincebolt|trgovin|tienda|loja|pood|veikals|parduotuv)", re.I)),
+    (92, "shop", re.compile(r"(hofladen|bauernladen|bauernmarkt|land[\-_]?la?edchen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta|крамниц|лавк|магазин|продаж|замовлен|доставк|magazin|vanzar|vânzar|sklep|prodej|predaj|mintabolt|pincebolt|trgovin|tienda|loja|pood|veikals|parduotuv)", re.I)),
+    (86, "products", re.compile(r"(tuotteet|produits|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|produktübersicht|waren|angebot|unsere[\s\-_]*produkt|unser[\s\-_]*angebot|spezialität|spezialitaet|erzeugnisse|einkaufen|preise|preisliste|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|obst|gemüse|gemuese|käse|kaese|milch|eier|honig|wurst|backwaren|kartoffel|spargel|erdbeer|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
+    (84, "menu_gastro", re.compile(r"(speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|restaurant|gastronomie|hofcaf[eé]?|bauerncaf[eé]?|küche|kueche|gaststätte|gaststaette|/menu\b|/menue?\b|eetcaf[eé]?|ristorante)", re.I)),
     (80, "contact", re.compile(r"(kontakt|contact|contatti|contacte|contacto|dove[\s\-_]*siamo|ota[\s\-_]*yhteyttä|yhteystiedot|hitta[\s\-_]*hit|find[\s\-_]*os|anfahrt|standort|adresse|adres|adresa|kapcsolat|контакт|адрес|як[\s\-_]*знайти|как[\s\-_]*найти|unde[\s\-_]*ne|kontaktai|kontakti|επικοινων)", re.I)),
-    (75, "products", re.compile(r"(tuotteet|produits|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|waren|angebot|unsere[\s\-_]*produkt|preise|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
     (40, "about", re.compile(r"(impressum|over[\s\-_]*ons|über[\s\-_]*uns|ueber[\s\-_]*uns|om[\s\-_]*os|про[\s\-_]*нас|о[\s\-_]*нас|despre|o[\s\-_]*nas|o[\s\-_]*nás|rólunk|o[\s\-_]*nama|за[\s\-_]*нас|meist|par[\s\-_]*mums|apie[\s\-_]*mus|sobre[\s\-_]*nos|about)", re.I)),
 ]
 
@@ -2268,8 +2336,14 @@ def _same_site_host(base_host: str, cand_host: str) -> bool:
     return bool(b and c and (b == c or c.endswith("." + b) or b.endswith("." + c)))
 
 
-def find_contact_subpage_urls(base_url: str, raw_html: str, max_urls: int = MAX_SUBPAGES) -> list[str]:
-    """Pick up to `max_urls` best same-domain subpages (e.g. 1 hours/shop page + 1 contact/address page)."""
+def find_contact_subpage_urls(
+    base_url: str,
+    raw_html: str,
+    max_urls: int = MAX_SUBPAGES,
+    need_products: bool = False,
+    need_gastro: bool = False,
+) -> list[str]:
+    """Pick up to `max_urls` best same-domain subpages, prioritizing product/menu pages when needed."""
     if not raw_html:
         return []
     base_parsed = urllib.parse.urlparse(base_url)
@@ -2307,9 +2381,17 @@ def find_contact_subpage_urls(base_url: str, raw_html: str, max_urls: int = MAX_
         best_pts = 0
         best_bucket = ""
         for pts, bucket, pat in SUBPAGE_PRIORITY_PATTERNS:
-            if pat.search(haystack) and pts > best_pts:
-                best_pts = pts
-                best_bucket = bucket
+            if pat.search(haystack):
+                eff_pts = pts
+                if need_products and bucket == "products":
+                    eff_pts += 30  # 116: guarantees product catalog beats hours/contact when homepage has no products
+                elif need_products and bucket == "shop":
+                    eff_pts += 15  # 107
+                if need_gastro and bucket == "menu_gastro":
+                    eff_pts += 25  # 109: guarantees restaurant/buffet menu is checked
+                if eff_pts > best_pts:
+                    best_pts = eff_pts
+                    best_bucket = bucket
         if best_pts > 0:
             scored.append((best_pts, best_bucket, abs_url))
 
@@ -2470,6 +2552,25 @@ def _spirits_match_is_apitherapy_only(regex: re.Pattern[str], blob: str) -> bool
     return found_any
 
 
+def _has_onsite_restaurant(text: str) -> bool:
+    """Detect an on-site farm restaurant/café while ignoring B2B 'we supply restaurants' mentions and negations."""
+    for m in SITE_RESTAURANT_RE.finditer(text):
+        before = text[max(0, m.start() - 32): m.start()]
+        before = re.split(r"[.!?\n;,]", before)[-1]
+        if NEGATION_BEFORE_RE.search(before):
+            continue
+        sentence = _sentence_around_match(text, m.start(), m.end(), m.group(0), radius=120)
+        if RESTAURANT_B2B_NOISE_RE.search(sentence):
+            continue
+        return True
+    return False
+
+
+def _has_onsite_buffet(text: str) -> bool:
+    """Detect an on-site buffet (e.g. Frühstücksbuffet / Bauernbuffet / шведский стол), skipping negations."""
+    return _has_affirmative_match(SITE_BUFFET_RE, text)
+
+
 def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[str, Any]:
     head_text = extract_html_head_text(raw_html)
     product_text = _ARCHIVE_LINE_RE.sub(" ", text)
@@ -2530,6 +2631,9 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
     tasting = bool(SITE_TASTING_RE.search(blob))
     tours = bool(SITE_TOURS_RE.search(blob))
     workshops = bool(SITE_WORKSHOPS_RE.search(blob))
+    gastro_sample = f"{head_text}\n{text[:30000]}"
+    restaurant = _has_onsite_restaurant(gastro_sample)
+    buffet = _has_onsite_buffet(gastro_sample)
     has_vending_machine = bool(VENDING_MACHINE_SITE_RE.search(blob))
     self_service_hours = extract_self_service_hours(text)
     is_24_7 = _has_physical_247_match(text) or (self_service_hours == "24/7")
@@ -2563,6 +2667,8 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         "tasting": tasting,
         "tours": tours,
         "workshops": workshops,
+        "restaurant": restaurant,
+        "buffet": buffet,
         "site_has_shop": site_has_shop,
         "hospitality_caution": bool(
             not site_has_shop
@@ -2606,7 +2712,7 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
 
     for flag in (
         "organic", "gmo_free", "self_service", "pick_your_own", "preorder",
-        "site_has_shop", "tasting", "tours", "workshops", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
+        "site_has_shop", "tasting", "tours", "workshops", "restaurant", "buffet", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
     ):
         out[flag] = bool(out.get(flag) or secondary.get(flag))
 
@@ -3009,11 +3115,24 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
                     "checked_at": utc_now_iso(),
                     "extracted": {},
                 }
+            if (len(text) < 4000 and UNDER_CONSTRUCTION_CONTENT_RE.search(text)) or UNDER_CONSTRUCTION_HTML_RE.search(raw_html[:15000]):
+                return {
+                    "status": "under_construction",
+                    "reason": "under_construction",
+                    "error": "Сайт находится в разработке / скоро открытие",
+                    "checked_at": utc_now_iso(),
+                    "extracted": {},
+                }
             if (len(text) < 4000 and PARKED_CONTENT_RE.search(text)) or PARKED_HTML_RE.search(raw_html[:15000]):
+                is_recent_reg = bool(RECENTLY_REGISTERED_RE.search(text) or RECENTLY_REGISTERED_RE.search(raw_html[:15000]))
                 return {
                     "status": "parked",
-                    "reason": "placeholder_or_unconnected",
-                    "error": "Обнаружена парковочная страница или непривязанный домен",
+                    "reason": "recently_registered" if is_recent_reg else "placeholder_or_unconnected",
+                    "error": (
+                        "Домен недавно зарегистрирован (заглушка регистратора)"
+                        if is_recent_reg
+                        else "Обнаружена парковочная страница или непривязанный домен"
+                    ),
                     "checked_at": utc_now_iso(),
                     "extracted": {},
                 }
@@ -3030,21 +3149,39 @@ def fetch_and_analyze(url: str, timeout_sec: int = DEFAULT_TIMEOUT_SEC, country:
             combined_html = raw_html
             main_elapsed = time.monotonic() - t_start
 
-            # Smart subpage budget: skip subpages on slow hosts; use 2nd subpage only if hours or address are still missing
+            # Smart subpage budget: follow product/menu/hours/contact subpages when data is missing or gastro menu exists
             subpages_used: list[str] = []
+            has_gastro_nav = bool(GASTRO_NAV_LINK_RE.search(raw_html[:120000]))
+            need_products = not extracted.get("products_l2")
+            need_gastro = has_gastro_nav and (not extracted.get("buffet") or not extracted.get("restaurant"))
             need_subpage = (
-                not extracted.get("products_l2")
+                need_products
+                or need_gastro
                 or not extracted.get("opening_hours")
                 or not extracted.get("address")
                 or not extracted.get("phone")
                 or (extracted.get("preorder") and not extracted.get("preorder_schedule"))
             )
             if need_subpage and main_elapsed <= SLOW_HOST_THRESHOLD_SEC:
-                sub_urls = find_contact_subpage_urls(final_url, raw_html, max_urls=MAX_SUBPAGES)
+                sub_urls = find_contact_subpage_urls(
+                    final_url,
+                    raw_html,
+                    max_urls=MAX_SUBPAGES,
+                    need_products=need_products,
+                    need_gastro=need_gastro,
+                )
                 sub_timeout = min(timeout_sec, SUBPAGE_TIMEOUT_SEC)
-                url_budget_sec = max(timeout_sec * 1.8, 12.0)
+                url_budget_sec = max(timeout_sec * 2.0, 14.0)
                 for idx, sub_url in enumerate(sub_urls):
-                    if extracted.get("products_l2") and extracted.get("opening_hours") and extracted.get("address"):
+                    has_remaining_gastro = need_gastro and (not extracted.get("buffet")) and any(
+                        GASTRO_NAV_LINK_RE.search(u) for u in sub_urls[idx:]
+                    )
+                    if (
+                        extracted.get("products_l2")
+                        and extracted.get("opening_hours")
+                        and extracted.get("address")
+                        and not has_remaining_gastro
+                    ):
                         if idx >= 1 or extracted.get("phone"):
                             break
                     if (time.monotonic() - t_start) >= url_budget_sec:
@@ -3412,19 +3549,19 @@ def apply_enrichment_to_point(
     new_am_site: list[str] = []
     if replace_site_data:
         old_am_site_set = set(old_am_site)
-        for am_k in ("tasting", "tours", "workshops"):
+        for am_k in ("tasting", "tours", "workshops", "restaurant", "buffet"):
             if ext.get(am_k):
                 if not new_am.get(am_k):
                     new_am[am_k] = True
                     new_am_site.append(am_k)
-                elif am_k in old_am_site_set or am_k == "workshops":
+                elif am_k in old_am_site_set or am_k in ("workshops", "restaurant", "buffet"):
                     new_am_site.append(am_k)
             else:
                 if am_k in old_am_site_set or (am_k == "workshops" and new_am.get("workshops")):
                     new_am[am_k] = False
     else:
         new_am_site = list(old_am_site)
-        for am_k in ("tasting", "tours", "workshops"):
+        for am_k in ("tasting", "tours", "workshops", "restaurant", "buffet"):
             if ext.get(am_k) and not new_am.get(am_k):
                 new_am[am_k] = True
                 if am_k not in new_am_site:
@@ -3785,8 +3922,23 @@ def _point_missing_priority(p: dict[str, Any]) -> tuple[int, bool]:
     return prio, is_complete
 
 
+def _point_has_non_site_products(p: dict[str, Any]) -> bool:
+    """Return True if the point already has product descriptions from OSM/manual data (excluding site-scraped tags)."""
+    if p.get("price_list"):
+        return True
+    if p.get("products_confirmed") or p.get("products_inferred"):
+        return True
+    site_set = set(p.get("products_from_site") or [])
+    non_site_l2 = [k for k in (p.get("products_l2") or []) if k not in site_set]
+    if non_site_l2:
+        return True
+    site_l1_set = set(p.get("products_l1_from_site") or [])
+    non_site_l1 = [k for k in (p.get("products_l1") or []) if k not in site_l1_set]
+    return bool(non_site_l1)
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.22")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.23")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -3928,7 +4080,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.22: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.23: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -3940,6 +4092,7 @@ def main() -> None:
     social_now = 0
     directory_now = 0
     non_direct_now = 0
+    under_construction_now = 0
     parked_now = 0
     dead_now = 0
     ssl_now = 0
@@ -4026,6 +4179,9 @@ def main() -> None:
                         if new_fails < HIDE_LINK_FAIL_THRESHOLD and prev_ext:
                             res["extracted"] = prev_ext
                         ssl_now += 1
+                    elif st == "under_construction":
+                        res["fail_count"] = prev_fails + 1
+                        under_construction_now += 1
                     elif st == "parked":
                         res["fail_count"] = prev_fails + 1
                         parked_now += 1
@@ -4053,7 +4209,7 @@ def main() -> None:
             f"  Проверено сейчас: {checked_now} за {fetch_elapsed:.1f}с ({rate:.1f} сайтов/с"
             + (", стоп по --max-minutes" if stopped_by_deadline else "")
             + f") — живых: {ok_now}, соцсети: {social_now}, каталоги: {directory_now}, "
-            f"не прямые: {non_direct_now}, парковка/казино: {parked_now}, не работают: {dead_now}, "
+            f"не прямые: {non_direct_now}, в разработке: {under_construction_now}, парковка/казино: {parked_now}, не работают: {dead_now}, "
             f"битый SSL: {ssl_now}, заблокировано SSRF: {blocked_now}, временные ошибки: {error_now}"
             + (f", очищено старых из кэша: {pruned}" if pruned else ""),
             flush=True,
@@ -4062,6 +4218,8 @@ def main() -> None:
     enriched_points_count = 0
     newly_added_products = 0
     dead_site_points: list[dict[str, str]] = []
+    under_construction_site_points: list[dict[str, str]] = []
+    review_broken_with_products: list[dict[str, Any]] = []
     ssl_site_points: list[dict[str, str]] = []
     directory_site_points: list[dict[str, str]] = []
     excluded_non_direct_points: list[dict[str, str]] = []
@@ -4110,14 +4268,57 @@ def main() -> None:
             kept_points.append(p)
             continue
 
-        # Parked / domain-broker / Namecheap / Wix placeholder / gambling hijack: drop non-manual point completely
-        if st == "parked":
-            dead_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
-            if str(p.get("source") or "").startswith("manual"):
+        # Site under construction ("im Aufbau" / "coming soon"): keep if manual or has product descriptions; log for review
+        if st == "under_construction":
+            is_manual_pt = str(p.get("source") or "").startswith("manual")
+            has_prods_desc = _point_has_non_site_products(p)
+            under_construction_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
+            if is_manual_pt or has_prods_desc:
                 contacts["website"] = None
                 p["contacts"] = contacts
                 strip_site_enrichment_from_point(p)
                 recompute_data_quality(p)
+                if not is_manual_pt:
+                    review_broken_with_products.append({
+                        "id": p.get("id", ""),
+                        "name": p.get("name", ""),
+                        "country": p.get("country", ""),
+                        "url": url,
+                        "status": st,
+                        "reason": str(c.get("reason") or "under_construction"),
+                        "category": "under_construction",
+                        "products_l2": list(p.get("products_l2") or []),
+                    })
+                kept_points.append(p)
+            else:
+                dead_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
+            continue
+
+        # Parked / Namecheap / Wix placeholder / gambling hijack:
+        # - Without product descriptions (non-manual): drop point completely
+        # - With product descriptions (non-manual): keep point, hide broken link, and log to review_broken_with_products
+        if st == "parked":
+            is_manual_pt = str(p.get("source") or "").startswith("manual")
+            has_prods_desc = _point_has_non_site_products(p)
+            p_reason = str(c.get("reason") or "parked")
+            dead_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
+            if is_manual_pt or has_prods_desc:
+                contacts["website"] = None
+                p["contacts"] = contacts
+                strip_site_enrichment_from_point(p)
+                recompute_data_quality(p)
+                if not is_manual_pt:
+                    rev_cat = "recently_registered" if p_reason == "recently_registered" else "parked_or_abandoned"
+                    review_broken_with_products.append({
+                        "id": p.get("id", ""),
+                        "name": p.get("name", ""),
+                        "country": p.get("country", ""),
+                        "url": url,
+                        "status": st,
+                        "reason": p_reason,
+                        "category": rev_cat,
+                        "products_l2": list(p.get("products_l2") or []),
+                    })
                 kept_points.append(p)
             continue
 
@@ -4135,9 +4336,11 @@ def main() -> None:
         if st in ("dead", "ssl_error"):
             fc = _entry_fail_count(c)
             if fc >= HIDE_LINK_FAIL_THRESHOLD:
+                is_manual_pt = str(p.get("source") or "").startswith("manual")
+                has_prods_desc = _point_has_non_site_products(p)
                 if st == "dead":
                     dead_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
-                    if not str(p.get("source") or "").startswith("manual"):
+                    if not is_manual_pt and not has_prods_desc:
                         continue
                 else:
                     ssl_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
@@ -4145,6 +4348,17 @@ def main() -> None:
                 p["contacts"] = contacts
                 strip_site_enrichment_from_point(p)
                 recompute_data_quality(p)
+                if st == "dead" and not is_manual_pt and has_prods_desc:
+                    review_broken_with_products.append({
+                        "id": p.get("id", ""),
+                        "name": p.get("name", ""),
+                        "country": p.get("country", ""),
+                        "url": url,
+                        "status": st,
+                        "reason": str(c.get("reason") or "dead"),
+                        "category": "dead_or_abandoned",
+                        "products_l2": list(p.get("products_l2") or []),
+                    })
                 kept_points.append(p)
                 continue
             pending_recheck_points += 1
@@ -4296,6 +4510,11 @@ def main() -> None:
         )
         return
 
+    review_by_cat: dict[str, int] = {}
+    for item in review_broken_with_products:
+        cat = str(item.get("category") or "other")
+        review_by_cat[cat] = review_by_cat.get(cat, 0) + 1
+
     report_data = {
         "updated_at": utc_now_iso(),
         "queue_total": total_queue,
@@ -4305,6 +4524,7 @@ def main() -> None:
         "social_redirect_this_run": social_now,
         "directory_this_run": directory_now,
         "non_direct_this_run": non_direct_now,
+        "under_construction_this_run": under_construction_now,
         "parked_this_run": parked_now,
         "dead_this_run": dead_now,
         "ssl_error_this_run": ssl_now,
@@ -4314,10 +4534,14 @@ def main() -> None:
         "enriched_points": enriched_points_count,
         "added_product_tags": newly_added_products,
         "excluded_non_direct_total": len(excluded_non_direct_points),
+        "under_construction_sites_total": len(under_construction_site_points),
         "directory_sites_total": len(directory_site_points),
         "dead_sites_total": len(dead_site_points),
         "ssl_sites_total": len(ssl_site_points),
         "pending_recheck_total": pending_recheck_points,
+        "review_broken_with_products_total": len(review_broken_with_products),
+        "review_broken_with_products_by_category": review_by_cat,
+        "review_broken_with_products": review_broken_with_products[:250],
         "excluded_non_direct_sample": excluded_non_direct_points[:20],
         "directory_sites_sample": directory_site_points[:20],
         "dead_sites_sample": dead_site_points[:20],
@@ -4335,13 +4559,14 @@ def main() -> None:
         (
             f"- **Проверено сайтов за запуск:** {checked_now} из {total_queue} в очереди "
             f"(живых: {ok_now}, соцсети: {social_now}, каталоги: {directory_now}, не прямые: {non_direct_now}, "
-            f"парковка/казино: {parked_now}, мёртвых: {dead_now}, битый SSL: {ssl_now}, "
+            f"в разработке: {under_construction_now}, парковка/казино: {parked_now}, мёртвых: {dead_now}, битый SSL: {ssl_now}, "
             f"SSRF-блок: {blocked_now}, временные ошибки: {error_now})"
         ),
         f"- **Всего в кэше бота:** {len(cache)} сайтов",
         f"- **Дополнено карточек данными с сайтов:** **{enriched_points_count}** (+{newly_added_products} тегов продуктов)",
         f"- **Отсеяно не прямых продаж (агрегаторы / B2B / дистрибуция):** {len(excluded_non_direct_points)}",
-        f"- **Скрыто проблемных ссылок (мёртвых/парковка/казино / каталоги / битый SSL):** {len(dead_site_points)} / {len(directory_site_points)} / {len(ssl_site_points)}",
+        f"- **Скрыто проблемных ссылок (мёртвых/парковка/казино / в разработке / каталоги / битый SSL):** {len(dead_site_points)} / {len(under_construction_site_points)} / {len(directory_site_points)} / {len(ssl_site_points)}",
+        f"- **На разбор (есть описание товаров, но сайт битый/в разработке):** {len(review_broken_with_products)} ({review_by_cat or 'нет'})",
     ]
     REPORT_FILE.write_text(rep.rstrip() + "\n" + "\n".join(extra) + "\n", encoding="utf-8")
 

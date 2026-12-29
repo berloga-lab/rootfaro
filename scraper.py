@@ -60,7 +60,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.10 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.11 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 35
 HTTP_TIMEOUT = 45
 REGION_DEADLINE_SEC = 90
@@ -346,6 +346,30 @@ OSM_ORGANIC_RE = re.compile(
     r")(?![^\W\d_])",
     re.I,
 )
+
+OSM_RESTAURANT_RE = re.compile(
+    r"(?<![^\W\d_])("
+    r"restaurant|hofrestaurant|bauernrestaurant|landrestaurant|hofcaf[eé]|bauerncaf[eé]|"
+    r"bauernkaffee|bauernstube|hofküche|hofkueche|gaststätte|gaststaette|boerderijrestaurant|"
+    r"eetcaf[eé]|ferme[\s\-]auberge|table\s+d['’]h[ôo]tes|ristorante|trattoria|restauracja|"
+    r"restaurace|reštaurácia|étterem|restoran|ravintola|restaurang|ресторан"
+    r")(?![^\W\d_])",
+    re.I,
+)
+
+OSM_BUFFET_RE = re.compile(
+    r"(?<![^\W\d_])("
+    r"frühstücksbuffet|fruehstuecksbuffet|frühstücksbüfett|frühstücksbüffet|"
+    r"schlemmerbuffet|brunchbuffet|kuchenbuffet|salatbuffet|bauernbuffet|hofbuffet|"
+    r"mittagsbuffet|abendbuffet|ontbijtbuffet|lunchbuffet|boerenbuffet|"
+    r"breakfast\s+buffet|lunch\s+buffet|buffet|büfett|büffet|"
+    r"шведский\s+стол|шведський\s+стіл|szwedzki\s+stół|bufet\s+śniadaniowy|"
+    r"snídaňový\s+bufet|švédské\s+stoly|raňajkový\s+bufet|svédasztal|seisova\s+pöytä|smörgåsbord"
+    r")(?![^\W\d_])",
+    re.I,
+)
+
+SUPPORTED_NOTES_LANGS = ("en", "de", "nl", "fr", "ru", "uk", "it", "es", "pl", "cs", "sk", "pt")
 
 # Localized "by appointment" OSM opening_hours values -> normalized to "by appointment"
 BY_APPOINTMENT_OSM_RE = re.compile(
@@ -2060,13 +2084,38 @@ def normalize_osm_element(
         or any(k in name_and_desc.lower() for k in ("ohne gentechnik", "gentechnikfrei", "non-gmo", "gmo-vrij"))
     )
 
+    notes_i18n: dict[str, str] = {}
+    for _lang in SUPPORTED_NOTES_LANGS:
+        _lval = (tags.get(f"description:{_lang}") or "").strip()
+        if _lval:
+            notes_i18n[_lang] = _lval
+    notes = (
+        tags.get("description")
+        or notes_i18n.get("en")
+        or notes_i18n.get("de")
+        or notes_i18n.get("ru")
+        or ""
+    ).strip() or None
+    gastro_blob = " ".join([
+        tags.get("name", ""),
+        tags.get("description", ""),
+        tags.get("note", ""),
+    ])
     amenities = {
         "tasting": tags.get("tasting", "").lower() == "yes",
         "tours": (tags.get("tourism", "").lower() == "attraction" or tags.get("guided_tours", "").lower() == "yes"),
         "parking": tags.get("parking", "").lower() in ("yes", "surface", "customers"),
         "workshops": False,
+        "restaurant": (
+            tags.get("restaurant", "").lower() in ("yes", "only")
+            or (tags.get("amenity", "").lower() in ("restaurant", "cafe") and "farm_shop" in categories)
+            or bool(OSM_RESTAURANT_RE.search(gastro_blob))
+        ),
+        "buffet": (
+            tags.get("buffet", "").lower() in ("yes", "only")
+            or bool(OSM_BUFFET_RE.search(gastro_blob))
+        ),
     }
-    notes = (tags.get("description:ru") or tags.get("description") or "").strip() or None
 
     name_is_fallback = not has_real_osm_name(tags)
     name = build_fallback_name(tags, categories, products_l2, is_24_7, is_vending)
@@ -2166,6 +2215,7 @@ def normalize_osm_element(
         },
         "amenities": amenities,
         "notes": notes,
+        **({"notes_i18n": notes_i18n} if notes_i18n else {}),
         "organic": organic,
         "gmo_free": gmo_free,
         "seasonal": seasonal,
@@ -2379,7 +2429,7 @@ def normalize_manual_point(mp: dict[str, Any], region: dict[str, Any]) -> dict[s
     }
 
     out.setdefault("payments", [])
-    out.setdefault("amenities", {"tasting": False, "tours": False, "parking": False, "workshops": False})
+    out.setdefault("amenities", {"tasting": False, "tours": False, "parking": False, "workshops": False, "restaurant": False, "buffet": False})
     out.setdefault("notes", None)
     out.setdefault("organic", False)
     out.setdefault("gmo_free", False)
@@ -2831,7 +2881,7 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.10")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.11")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")
