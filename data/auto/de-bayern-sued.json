@@ -9402,6 +9402,77 @@
     "osm_timestamp": "2025-07-29T20:00:34Z"
   },
   {
+    "id": "osm-node-12433287725",
+    "name": "24h Milch- & Eiertankstelle",
+    "name_is_fallback": false,
+    "lat": 48.437709,
+    "lon": 10.949855,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": "Pfaffensteig 2a",
+      "postcode": "86444",
+      "city": "Affing",
+      "formatted": "Pfaffensteig 2a, 86444 Affing"
+    },
+    "contacts": {
+      "website": "https://www.matzerhof.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/12433287725",
+    "osm_timestamp": "2026-05-10T23:03:37Z"
+  },
+  {
     "id": "osm-node-682267776",
     "name": "Eberlhof",
     "name_is_fallback": false,
@@ -14155,6 +14226,87 @@
     "osm_timestamp": "2021-09-18T11:42:09Z"
   },
   {
+    "id": "osm-way-491794085",
+    "name": "Anna´s Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 48.699025,
+    "lon": 12.373344,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk",
+      "eggs",
+      "cheese",
+      "butter"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk",
+      "eggs",
+      "cheese",
+      "butter"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Vogelsang 5",
+      "postcode": "84152",
+      "city": "Mengkofen",
+      "formatted": "Vogelsang 5, 84152 Mengkofen"
+    },
+    "contacts": {
+      "website": "http://annas-milchtankstelle.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "Eier, Milchtankstelle, am Freitag auch Butter und Käse, Selbstbedienung",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/491794085",
+    "osm_timestamp": "2021-04-09T23:04:01Z"
+  },
+  {
     "id": "osm-way-559250905",
     "name": "Biohof Rettermayer",
     "name_is_fallback": false,
@@ -14542,6 +14694,80 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/412786985",
     "osm_timestamp": "2024-04-30T18:02:43Z"
+  },
+  {
+    "id": "osm-node-4417752409",
+    "name": "Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 47.803193,
+    "lon": 10.87075,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://biohof-jocher.de",
+      "phone": "+49 171 7287801"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "Bio-Milchautomat, Automat wechselt nicht; Milchflaschen stehen in einem Schrank (2 € pro Flasche)",
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4417752409",
+    "osm_timestamp": "2025-11-20T18:44:29Z"
   },
   {
     "id": "osm-node-6388317268",
@@ -23345,6 +23571,80 @@
     "osm_timestamp": "2025-03-10T05:14:16Z"
   },
   {
+    "id": "osm-node-9814296988",
+    "name": "Milchtankstelle® Familie Gasteiger",
+    "name_is_fallback": false,
+    "lat": 47.827516,
+    "lon": 12.103486,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://www.milchtankstellen.com/cms/front_content.php?idart=6&kd=20143",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9814296988",
+    "osm_timestamp": "2025-09-14T11:15:10Z"
+  },
+  {
     "id": "osm-node-9901316198",
     "name": "Hofkäserei Hodersberg",
     "name_is_fallback": false,
@@ -27636,6 +27936,80 @@
     "osm_timestamp": "2020-08-19T23:23:23Z"
   },
   {
+    "id": "osm-node-4676156695",
+    "name": "Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 48.436296,
+    "lon": 12.347255,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://biohof-zehetmeier.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4676156695",
+    "osm_timestamp": "2020-02-13T20:20:41Z"
+  },
+  {
     "id": "osm-node-5049374083",
     "name": "Biohof Hörl",
     "name_is_fallback": false,
@@ -27854,6 +28228,80 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5635594956",
     "osm_timestamp": "2025-05-02T20:06:49Z"
+  },
+  {
+    "id": "osm-node-5874003996",
+    "name": "Milchtankstelle Niederwegscheid",
+    "name_is_fallback": false,
+    "lat": 48.589912,
+    "lon": 13.777376,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "09:00-20:00",
+      "raw": "09:00-20:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://www.milchtankstelle-niederwegscheid.de",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5874003996",
+    "osm_timestamp": "2018-09-01T19:21:20Z"
   },
   {
     "id": "osm-node-7620202572",
@@ -29885,6 +30333,79 @@
     "osm_timestamp": "2025-08-05T19:08:35Z"
   },
   {
+    "id": "osm-node-13143284610",
+    "name": "Milchtankstelle Fam. Dietenhauser",
+    "name_is_fallback": false,
+    "lat": 48.608334,
+    "lon": 11.26579,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "raw_milk",
+      "milk"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Sommerfeldstraße 6",
+      "postcode": "86529",
+      "city": "Schrobenhausen",
+      "formatted": "Sommerfeldstraße 6, 86529 Schrobenhausen"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13143284610",
+    "osm_timestamp": "2025-09-14T20:28:30Z"
+  },
+  {
     "id": "osm-node-13512799401",
     "name": "Imkerei Goßner - Honig aus Augsburg",
     "name_is_fallback": false,
@@ -29953,6 +30474,79 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13512799401",
     "osm_timestamp": "2026-05-31T14:03:11Z"
+  },
+  {
+    "id": "osm-way-785651251",
+    "name": "Milchtankstelle Salzdorf",
+    "name_is_fallback": false,
+    "lat": 48.519656,
+    "lon": 12.17468,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "raw_milk",
+      "milk"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": "84036",
+      "city": "Landshut",
+      "formatted": "84036 Landshut"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/785651251",
+    "osm_timestamp": "2024-03-07T07:41:46Z"
   },
   {
     "id": "osm-way-904461721",
@@ -30551,6 +31145,78 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5290002622",
     "osm_timestamp": "2026-04-04T19:39:53Z"
+  },
+  {
+    "id": "osm-node-5471575776",
+    "name": "Hofer's Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 48.404288,
+    "lon": 12.936983,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://www.milchtankstelle.eu",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5471575776",
+    "osm_timestamp": "2018-03-11T19:56:57Z"
   },
   {
     "id": "osm-node-6249717890",
@@ -35762,6 +36428,88 @@
     "osm_timestamp": "2021-06-02T10:18:06Z"
   },
   {
+    "id": "osm-node-8930690463",
+    "name": "Schmankerlhütte Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 48.90968,
+    "lon": 13.161212,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "bbq_meat",
+      "honey",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "bbq_meat",
+      "honey"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+499927357"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8930690463",
+    "osm_timestamp": "2026-04-20T13:02:47Z"
+  },
+  {
     "id": "osm-node-9077417955",
     "name": "Ittlingers Hofladen",
     "name_is_fallback": false,
@@ -36239,6 +36987,84 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9950708156",
     "osm_timestamp": "2022-08-13T09:49:18Z"
+  },
+  {
+    "id": "osm-node-9974449513",
+    "name": "Kienings Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 48.321209,
+    "lon": 11.387369,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "cheese",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "cheese"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9974449513",
+    "osm_timestamp": "2022-08-24T09:07:51Z"
   },
   {
     "id": "osm-node-9988003559",
@@ -39438,6 +40264,82 @@
     "osm_timestamp": "2020-03-03T19:56:08Z"
   },
   {
+    "id": "osm-node-5075185008",
+    "name": "Biohof Pollner",
+    "name_is_fallback": false,
+    "lat": 48.550978,
+    "lon": 12.165547,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk",
+      "eggs",
+      "pasta"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "raw_milk",
+      "milk",
+      "eggs",
+      "pasta"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Dekan-Simbürger-Straße 18",
+      "postcode": "84030",
+      "city": "Ergolding",
+      "formatted": "Dekan-Simbürger-Straße 18, 84030 Ergolding"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "Eier, Nudeln, Milchtankstelle",
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5075185008",
+    "osm_timestamp": "2025-05-09T14:19:10Z"
+  },
+  {
     "id": "osm-node-5190799916",
     "name": "Fischermeister Gastl",
     "name_is_fallback": false,
@@ -42255,6 +43157,84 @@
     "osm_timestamp": "2024-08-02T15:58:29Z"
   },
   {
+    "id": "osm-node-4100014776",
+    "name": "Milchtankstelle Pollner",
+    "name_is_fallback": false,
+    "lat": 48.551181,
+    "lon": 12.165408,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "cheese",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "cheese"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Dekan-Simbürger-Straße 18",
+      "postcode": "84030",
+      "city": "Ergolding",
+      "formatted": "Dekan-Simbürger-Straße 18, 84030 Ergolding"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4100014776",
+    "osm_timestamp": "2024-05-29T13:37:16Z"
+  },
+  {
     "id": "osm-node-4397562105",
     "name": "Lehrbienenstand",
     "name_is_fallback": false,
@@ -42391,6 +43371,93 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4777460046",
     "osm_timestamp": "2017-07-17T03:14:11Z"
+  },
+  {
+    "id": "osm-node-5513674271",
+    "name": "Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 48.342142,
+    "lon": 12.105299,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "cheese",
+      "sausages",
+      "honey",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "cheese",
+      "sausages",
+      "honey"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "Rohmilch, Milch, Eier, Käse, Wurstwaren, Grillfleisch, Sülze, Ochsenfleisch, Nudeln, Dinkelnudeln, Weizennudeln, Honig, Blütenhonig, Waldhonig",
+    "notes_i18n": {
+      "de": "Rohmilch, Milch, Eier, Käse, Wurstwaren, Grillfleisch, Sülze, Ochsenfleisch, Nudeln, Dinkelnudeln, Weizennudeln, Honig, Blütenhonig, Waldhonig"
+    },
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5513674271",
+    "osm_timestamp": "2021-07-15T14:38:47Z"
   },
   {
     "id": "osm-node-5578788001",
@@ -47575,6 +48642,80 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/2131135568",
     "osm_timestamp": "2026-11-01T20:39:15Z"
+  },
+  {
+    "id": "osm-node-3671697800",
+    "name": "Frosch's Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 48.967526,
+    "lon": 10.269346,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://milchtankstellen.com",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3671697800",
+    "osm_timestamp": "2021-02-18T13:36:43Z"
   },
   {
     "id": "osm-node-5058153843",
@@ -52984,6 +54125,81 @@
     "osm_timestamp": "2021-01-30T17:46:22Z"
   },
   {
+    "id": "osm-node-7434220096",
+    "name": "Milchtankstelle/Wurstautomat",
+    "name_is_fallback": false,
+    "lat": 47.606098,
+    "lon": 10.262016,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk",
+      "sausages"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk",
+      "sausages"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://bauernhof-koegel.de",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7434220096",
+    "osm_timestamp": "2020-04-22T14:17:11Z"
+  },
+  {
     "id": "osm-node-7750349671",
     "name": "Фермерский автомат • Колбасы, Мясо для гриля",
     "name_is_fallback": true,
@@ -53975,6 +55191,80 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/8867471302",
     "osm_timestamp": "2023-10-30T19:36:33Z"
+  },
+  {
+    "id": "osm-node-8979731566",
+    "name": "Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 48.379872,
+    "lon": 10.792321,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8979731566",
+    "osm_timestamp": "2024-10-16T18:39:55Z"
   },
   {
     "id": "osm-node-9123519228",
@@ -57180,6 +58470,77 @@
     "osm_timestamp": "2025-07-08T08:57:43Z"
   },
   {
+    "id": "osm-node-8318843823",
+    "name": "Milchherz Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 48.455952,
+    "lon": 12.105587,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "raw_milk",
+      "milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Aster Straße",
+      "postcode": "84186",
+      "city": "Vilsheim",
+      "formatted": "Aster Straße, 84186 Vilsheim"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8318843823",
+    "osm_timestamp": "2025-12-22T17:14:09Z"
+  },
+  {
     "id": "osm-node-8912668413",
     "name": "Автомат • Familie Raab Waltendorf 11 84101 Obersüßbach",
     "name_is_fallback": true,
@@ -58796,6 +60157,82 @@
     "osm_timestamp": "2026-01-29T14:34:12Z"
   },
   {
+    "id": "osm-node-4363534028",
+    "name": "Автомат • Milchtankstelle",
+    "name_is_fallback": true,
+    "lat": 47.844364,
+    "lon": 11.659516,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "milk",
+      "cheese",
+      "meat_general"
+    ],
+    "products_confirmed": [
+      "milk",
+      "cheese",
+      "meat_general"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4363534028",
+    "osm_timestamp": "2025-12-21T18:03:55Z"
+  },
+  {
     "id": "osm-node-4853355020",
     "name": "Maxi Gigl",
     "name_is_fallback": false,
@@ -59300,6 +60737,149 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5870765230",
     "osm_timestamp": "2021-09-02T07:28:00Z"
+  },
+  {
+    "id": "osm-node-6140241387",
+    "name": "Koferer Milch-Tankstelle",
+    "name_is_fallback": false,
+    "lat": 48.706207,
+    "lon": 12.196812,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Regensburger Straße 67",
+      "postcode": "84061",
+      "city": "Ergoldsbach",
+      "formatted": "Regensburger Straße 67, 84061 Ergoldsbach"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6140241387",
+    "osm_timestamp": "2026-07-23T08:29:10Z"
+  },
+  {
+    "id": "osm-node-6631348116",
+    "name": "Hopser Hof Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 47.812102,
+    "lon": 11.006917,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6631348116",
+    "osm_timestamp": "2019-07-19T12:48:47Z"
   },
   {
     "id": "osm-node-7837545761",
@@ -60607,6 +62187,78 @@
     "osm_timestamp": "2025-06-29T14:01:21Z"
   },
   {
+    "id": "osm-node-11010222632",
+    "name": "Bio Milchtankstelle Sailer",
+    "name_is_fallback": false,
+    "lat": 48.346579,
+    "lon": 11.052891,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11010222632",
+    "osm_timestamp": "2024-04-02T19:10:55Z"
+  },
+  {
     "id": "osm-node-11165011015",
     "name": "Пасека • Мёд",
     "name_is_fallback": true,
@@ -61373,6 +63025,85 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/13057439427",
     "osm_timestamp": "2025-08-08T05:54:31Z"
+  },
+  {
+    "id": "osm-node-13393222805",
+    "name": "Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 47.881934,
+    "lon": 11.684921,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "meat_general",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "meat_general"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13393222805",
+    "osm_timestamp": "2025-12-21T18:03:55Z"
   },
   {
     "id": "osm-node-13409201468",
@@ -63926,6 +65657,78 @@
     "osm_timestamp": "2019-09-29T16:34:06Z"
   },
   {
+    "id": "osm-node-4787594240",
+    "name": "Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 48.809559,
+    "lon": 10.582209,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Dorfplatz 14",
+      "postcode": "86753",
+      "city": "Möttingen",
+      "formatted": "Dorfplatz 14, 86753 Möttingen"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4787594240",
+    "osm_timestamp": "2018-11-06T08:11:36Z"
+  },
+  {
     "id": "osm-node-4953642265",
     "name": "Автомат • Riedlhof",
     "name_is_fallback": true,
@@ -64066,6 +65869,78 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5012372240",
     "osm_timestamp": "2022-02-16T10:37:47Z"
+  },
+  {
+    "id": "osm-node-5012372243",
+    "name": "Naturlandhof Osterwind",
+    "name_is_fallback": false,
+    "lat": 48.652784,
+    "lon": 12.003064,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Osterwind 1",
+      "postcode": "84076",
+      "city": "Pfeffenhausen",
+      "formatted": "Osterwind 1, 84076 Pfeffenhausen"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "Milchtankstelle",
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5012372243",
+    "osm_timestamp": "2022-02-03T15:12:18Z"
   },
   {
     "id": "osm-node-5049378064",
@@ -77483,6 +79358,78 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4896345038",
     "osm_timestamp": "2020-11-12T14:07:51Z"
+  },
+  {
+    "id": "osm-node-4907448279",
+    "name": "Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 48.139847,
+    "lon": 11.26334,
+    "region_id": "de-bayern-sued",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4907448279",
+    "osm_timestamp": "2020-06-07T08:22:33Z"
   },
   {
     "id": "osm-node-4953642285",

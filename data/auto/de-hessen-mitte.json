@@ -27210,6 +27210,80 @@
     "osm_timestamp": "2023-01-22T13:55:29Z"
   },
   {
+    "id": "osm-node-3714164446",
+    "name": "Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 51.419792,
+    "lon": 9.528404,
+    "region_id": "de-hessen-mitte",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "Mo-Sa 07:15-(sunset-02:00); Su, PH 07:45-(sunset-02:00)",
+      "raw": "Mo-Sa 07:15-(sunset-02:00); Su, PH 07:45-(sunset-02:00)"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://milchviehbetrieb-schaefer.de/milchtankstelle",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3714164446",
+    "osm_timestamp": "2022-05-15T04:59:01Z"
+  },
+  {
     "id": "osm-node-4071211864",
     "name": "biokeller",
     "name_is_fallback": false,
@@ -45214,6 +45288,88 @@
     "osm_timestamp": "2022-11-11T06:15:55Z"
   },
   {
+    "id": "osm-node-10962211716",
+    "name": "Thiele's Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 51.184573,
+    "lon": 10.004504,
+    "region_id": "de-hessen-mitte",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "potatoes",
+      "honey",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "potatoes",
+      "honey"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10962211716",
+    "osm_timestamp": "2023-06-08T12:49:08Z"
+  },
+  {
     "id": "osm-node-11111472364",
     "name": "Regiomat",
     "name_is_fallback": false,
@@ -46374,6 +46530,77 @@
     "osm_timestamp": "2024-06-06T16:57:26Z"
   },
   {
+    "id": "osm-way-421121473",
+    "name": "Timmermann Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 51.533523,
+    "lon": 9.735101,
+    "region_id": "de-hessen-mitte",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "raw_milk",
+      "milk"
+    ],
+    "hours": {
+      "shop": "Mo-Su 08:00-22:00",
+      "self_service": null,
+      "raw": "Mo-Su 08:00-22:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/421121473",
+    "osm_timestamp": "2021-03-29T19:01:36Z"
+  },
+  {
     "id": "osm-way-913499658",
     "name": "Eier Automat 24/7",
     "name_is_fallback": false,
@@ -47064,6 +47291,80 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4185844558",
     "osm_timestamp": "2023-05-14T10:43:23Z"
+  },
+  {
+    "id": "osm-node-4209405997",
+    "name": "Timmermann Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 51.533524,
+    "lon": 9.7351,
+    "region_id": "de-hessen-mitte",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "Mo-Su 08:00-22:00",
+      "raw": "Mo-Su 08:00-22:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4209405997",
+    "osm_timestamp": "2021-03-29T19:01:36Z"
   },
   {
     "id": "osm-node-4618125389",
@@ -51255,6 +51556,77 @@
     "osm_timestamp": "2024-01-05T16:53:34Z"
   },
   {
+    "id": "osm-node-13704050668",
+    "name": "Weber Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 51.415551,
+    "lon": 10.209733,
+    "region_id": "de-hessen-mitte",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "raw_milk",
+      "milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Stammeinte",
+      "postcode": "37308",
+      "city": "Steinbach",
+      "formatted": "Stammeinte, 37308 Steinbach"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13704050668",
+    "osm_timestamp": "2026-04-03T17:37:22Z"
+  },
+  {
     "id": "osm-node-14086910941",
     "name": "Фермерский автомат • Яйца, Картофель",
     "name_is_fallback": true,
@@ -52031,6 +52403,85 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5561866413",
     "osm_timestamp": "2024-12-26T15:54:13Z"
+  },
+  {
+    "id": "osm-node-5779101977",
+    "name": "Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 49.960226,
+    "lon": 8.945344,
+    "region_id": "de-hessen-mitte",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "meat_general",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "meat_general"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5779101977",
+    "osm_timestamp": "2024-01-01T14:22:02Z"
   },
   {
     "id": "osm-node-6104099355",
@@ -57110,6 +57561,82 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/360394792",
     "osm_timestamp": "2024-07-31T11:57:23Z"
+  },
+  {
+    "id": "osm-way-700723686",
+    "name": "Oevel's Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 51.562411,
+    "lon": 8.009377,
+    "region_id": "de-hessen-mitte",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk",
+      "bbq_meat"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk",
+      "bbq_meat"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Lindweg 66",
+      "postcode": "59494",
+      "city": "Soest",
+      "formatted": "Lindweg 66, 59494 Soest"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "Milchtankstelle und Automat für Grillfleisch usw.",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/700723686",
+    "osm_timestamp": "2023-03-17T22:37:25Z"
   },
   {
     "id": "osm-node-3479674804",
@@ -66811,6 +67338,78 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5459322528",
     "osm_timestamp": "2018-03-06T13:29:12Z"
+  },
+  {
+    "id": "osm-node-5554959329",
+    "name": "Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 50.579268,
+    "lon": 8.638245,
+    "region_id": "de-hessen-mitte",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5554959329",
+    "osm_timestamp": "2025-08-05T12:25:33Z"
   },
   {
     "id": "osm-node-5610382418",

@@ -1,27 +1,27 @@
 {
-  "updated_at": "2026-12-29T20:58:03Z",
-  "queue_total": 4783,
-  "queue_remaining": 2283,
-  "checked_this_run": 2500,
-  "ok_this_run": 2489,
+  "updated_at": "2026-12-29T21:24:22Z",
+  "queue_total": 2330,
+  "queue_remaining": 0,
+  "checked_this_run": 2330,
+  "ok_this_run": 2303,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
-  "non_direct_this_run": 0,
+  "non_direct_this_run": 3,
   "under_construction_this_run": 0,
   "parked_this_run": 0,
-  "dead_this_run": 0,
-  "ssl_error_this_run": 0,
+  "dead_this_run": 8,
+  "ssl_error_this_run": 3,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 11,
-  "total_cached_sites": 18179,
-  "enriched_points": 5561,
-  "added_product_tags": 21034,
-  "excluded_non_direct_total": 70,
+  "error_this_run": 13,
+  "total_cached_sites": 18226,
+  "enriched_points": 5545,
+  "added_product_tags": 21062,
+  "excluded_non_direct_total": 74,
   "under_construction_sites_total": 2,
   "directory_sites_total": 0,
   "dead_sites_total": 580,
-  "ssl_sites_total": 189,
-  "pending_recheck_total": 246,
+  "ssl_sites_total": 192,
+  "pending_recheck_total": 254,
   "review_broken_with_products_total": 365,
   "review_broken_with_products_by_category": {
     "dead_or_abandoned": 333,
@@ -3226,6 +3226,12 @@
   ],
   "excluded_non_direct_sample": [
     {
+      "id": "osm-node-4700002699",
+      "name": "Frisch vom Hof Bettingen",
+      "url": "https://www.frischvomhof.ch/",
+      "reason": "agrochem_or_b2b_industrial"
+    },
+    {
       "id": "osm-node-2917600463",
       "name": "Adam Bräu",
       "url": "https://www.adam-braeu.de",
@@ -3338,12 +3344,6 @@
       "name": "Автомат • Peter",
       "url": "https://metallbau-peter.de/",
       "reason": "agrochem_or_b2b_industrial"
-    },
-    {
-      "id": "osm-node-11834861654",
-      "name": "Автомат • Schönegger Käse-Alm GmbH",
-      "url": "https://shop.schoenegger.com/kaese-schmankerl.html",
-      "reason": "multi_branch_chain"
     }
   ],
   "directory_sites_sample": [],
@@ -3546,9 +3546,9 @@
       "url": "https://heindlhof-gerolfing.de"
     },
     {
-      "id": "osm-node-3784387963",
-      "name": "Hofhammer",
-      "url": "https://www.direkt-ab-hof.de/anbieter/evi-und-michael-hofhammer-gbr/"
+      "id": "osm-node-5471575776",
+      "name": "Hofer's Milchtankstelle",
+      "url": "http://www.milchtankstelle.eu"
     }
   ]
 }

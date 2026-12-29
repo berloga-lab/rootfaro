@@ -350,6 +350,93 @@
     "osm_timestamp": "2024-02-09T08:39:23Z"
   },
   {
+    "id": "osm-node-6041921058",
+    "name": "Nordhorner Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 52.450448,
+    "lon": 7.086942,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "ice_cream",
+      "sausages",
+      "potatoes",
+      "vegetables",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "ice_cream",
+      "sausages",
+      "potatoes",
+      "vegetables"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": "Wietmarscher Straße 67",
+      "postcode": "48531",
+      "city": "Nordhorn",
+      "formatted": "Wietmarscher Straße 67, 48531 Nordhorn"
+    },
+    "contacts": {
+      "website": "https://www.nordhorner-milchtankstelle.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/6041921058",
+    "osm_timestamp": "2026-03-03T13:40:14Z"
+  },
+  {
     "id": "osm-node-9373862606",
     "name": "Hofladen Landluft",
     "name_is_fallback": false,
@@ -2907,6 +2994,79 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/205892127",
     "osm_timestamp": "2023-05-13T11:41:20Z"
+  },
+  {
+    "id": "osm-way-296408344",
+    "name": "Reinerts Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 51.991473,
+    "lon": 7.27299,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": "Hamern 25a",
+      "postcode": "48727",
+      "city": "Billerbeck",
+      "formatted": "Hamern 25a, 48727 Billerbeck"
+    },
+    "contacts": {
+      "website": "https://www.reinert-milchtankstelle.de/",
+      "phone": "+49 2543 25357"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "Milch-Hues",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/296408344",
+    "osm_timestamp": "2023-11-03T09:26:38Z"
   },
   {
     "id": "osm-way-409313155",
@@ -5639,6 +5799,88 @@
     "osm_timestamp": "2026-09-19T12:02:42Z"
   },
   {
+    "id": "osm-node-3760689143",
+    "name": "Milchtankstelle Hof Pelkum",
+    "name_is_fallback": false,
+    "lat": 51.866952,
+    "lon": 7.330494,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "raw_milk",
+      "milk",
+      "eggs",
+      "meat_general",
+      "potatoes",
+      "honey"
+    ],
+    "products_confirmed": [
+      "raw_milk",
+      "milk",
+      "eggs",
+      "meat_general",
+      "potatoes",
+      "honey"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.hof-pelkum.de",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3760689143",
+    "osm_timestamp": "2022-12-06T11:10:52Z"
+  },
+  {
     "id": "osm-node-14508749974",
     "name": "Imkerei Grimmbart",
     "name_is_fallback": false,
@@ -7108,6 +7350,75 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3538431694",
     "osm_timestamp": "2026-08-23T16:19:49Z"
+  },
+  {
+    "id": "osm-node-3691415173",
+    "name": "Läuterwerk",
+    "name_is_fallback": false,
+    "lat": 51.928206,
+    "lon": 7.628732,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Hammer Straße 371",
+      "postcode": "48153",
+      "city": "Münster",
+      "formatted": "Hammer Straße 371, 48153 Münster"
+    },
+    "contacts": {
+      "website": "https://laeuterwerk.de",
+      "phone": "+49 251 20817052"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "Verkaufen im nebenan liegenden Trinkgut, kein Ausschank vor Ort, es gibt aber sowas wie open tap nights",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3691415173",
+    "osm_timestamp": "2025-06-10T14:34:00Z"
   },
   {
     "id": "osm-node-4022648430",
@@ -8635,6 +8946,80 @@
     "osm_timestamp": "2025-11-02T17:55:57Z"
   },
   {
+    "id": "osm-node-7309405143",
+    "name": "Kökelsumer Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 51.722883,
+    "lon": 7.349606,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "http://www.hof-ellertmann.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7309405143",
+    "osm_timestamp": "2020-03-19T15:35:39Z"
+  },
+  {
     "id": "osm-node-7553232334",
     "name": "Spargelhof Gut Holsterfeld",
     "name_is_fallback": false,
@@ -9441,6 +9826,85 @@
     "osm_timestamp": "2025-11-10T06:20:18Z"
   },
   {
+    "id": "osm-node-3478232537",
+    "name": "Milchtankstelle Närmann",
+    "name_is_fallback": false,
+    "lat": 51.708074,
+    "lon": 7.393827,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "ice_cream",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "ice_cream"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3478232537",
+    "osm_timestamp": "2026-09-20T07:55:44Z"
+  },
+  {
     "id": "osm-node-9271769468",
     "name": "Huferhof",
     "name_is_fallback": false,
@@ -10111,6 +10575,80 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/1274848216",
     "osm_timestamp": "2026-07-23T16:52:25Z"
+  },
+  {
+    "id": "osm-node-4370992200",
+    "name": "Familie Schedding Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 51.969629,
+    "lon": 7.528197,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "Mo-Su 08:00-22:00",
+      "raw": "Mo-Su 08:00-22:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Hohenholter Straße 48",
+      "postcode": null,
+      "city": null,
+      "formatted": "Hohenholter Straße 48"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4370992200",
+    "osm_timestamp": "2016-10-03T19:31:46Z"
   },
   {
     "id": "osm-node-4713697380",
@@ -13617,6 +14155,80 @@
     "osm_timestamp": "2025-01-18T13:46:24Z"
   },
   {
+    "id": "osm-node-4173051189",
+    "name": "Gösling's Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 52.312664,
+    "lon": 7.995965,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://www.hof-goesling.de/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4173051189",
+    "osm_timestamp": "2024-02-29T10:11:06Z"
+  },
+  {
     "id": "osm-node-5839634368",
     "name": "Автомат • Hidding",
     "name_is_fallback": true,
@@ -15226,6 +15838,154 @@
     "osm_timestamp": "2018-04-03T10:14:03Z"
   },
   {
+    "id": "osm-node-3788011666",
+    "name": "Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 51.698472,
+    "lon": 7.878169,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "Mo-Su 07:00-22:00",
+      "raw": "Mo-Su 07:00-22:00"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3788011666",
+    "osm_timestamp": "2015-10-15T19:20:12Z"
+  },
+  {
+    "id": "osm-node-4773283135",
+    "name": "Milchtankstelle Südkirchen",
+    "name_is_fallback": false,
+    "lat": 51.702058,
+    "lon": 7.550866,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "Mo-Su 06:00-22:30",
+      "raw": "Mo-Su 06:00-22:30"
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4773283135",
+    "osm_timestamp": "2017-08-16T09:38:42Z"
+  },
+  {
     "id": "osm-node-5002927109",
     "name": "Автомат • Hof Werning",
     "name_is_fallback": true,
@@ -16429,6 +17189,150 @@
     "osm_timestamp": "2026-08-30T15:55:01Z"
   },
   {
+    "id": "osm-node-4042001924",
+    "name": "Milchtankstelle Droste",
+    "name_is_fallback": false,
+    "lat": 51.781018,
+    "lon": 7.415767,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4042001924",
+    "osm_timestamp": "2016-03-05T17:10:27Z"
+  },
+  {
+    "id": "osm-node-4254534360",
+    "name": "Milchtankstelle Krückendorf",
+    "name_is_fallback": false,
+    "lat": 51.785605,
+    "lon": 7.364578,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/4254534360",
+    "osm_timestamp": "2016-07-30T16:54:49Z"
+  },
+  {
     "id": "osm-node-4921079303",
     "name": "Молокомат",
     "name_is_fallback": true,
@@ -16496,6 +17400,79 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4921079303",
     "osm_timestamp": "2020-08-15T17:57:15Z"
+  },
+  {
+    "id": "osm-node-7553287045",
+    "name": "Voltlager Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 52.428116,
+    "lon": 7.743395,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/7553287045",
+    "osm_timestamp": "2026-01-09T19:28:54Z"
   },
   {
     "id": "osm-node-7553296025",
@@ -18535,6 +19512,85 @@
     "osm_timestamp": "2023-03-10T08:59:15Z"
   },
   {
+    "id": "osm-node-3788013089",
+    "name": "Middendorfer Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 52.182644,
+    "lon": 7.624942,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "raw_milk",
+      "poultry"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs"
+    ],
+    "products_inferred": [
+      "raw_milk",
+      "poultry"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "je nach Saison und Verfügbarkeit: Hühnerereier, Kuhmilch und regionale Lebensmittel",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3788013089",
+    "osm_timestamp": "2026-08-23T05:59:03Z"
+  },
+  {
     "id": "osm-node-3900276153",
     "name": "Bienengarten",
     "name_is_fallback": false,
@@ -19202,6 +20258,82 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/799307490",
     "osm_timestamp": "2021-07-17T21:08:20Z"
+  },
+  {
+    "id": "osm-way-815959304",
+    "name": "Milchtankstelle Dieckmann",
+    "name_is_fallback": false,
+    "lat": 51.969602,
+    "lon": 7.553981,
+    "region_id": "de-nrw-muensterland",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/815959304",
+    "osm_timestamp": "2026-07-25T13:30:09Z"
   },
   {
     "id": "osm-way-981536617",
