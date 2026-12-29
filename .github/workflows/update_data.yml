@@ -172,25 +172,45 @@ jobs:
           INPUT_SOURCE: ${{ steps.cfg.outputs.source }}
           INPUT_COUNTRY: ${{ steps.cfg.outputs.country }}
           INPUT_REGION: ${{ steps.cfg.outputs.region }}
-          INPUT_ENRICH_URL: ${{ steps.cfg.outputs.enrich_url }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
-          ARGS="--source $INPUT_SOURCE"
+          ARGS=(--source "$INPUT_SOURCE")
           if [ -n "$INPUT_COUNTRY" ]; then
-            ARGS="$ARGS --country $INPUT_COUNTRY"
+            ARGS+=(--country "$INPUT_COUNTRY")
           fi
           if [ -n "$INPUT_REGION" ]; then
-            ARGS="$ARGS --region $INPUT_REGION"
+            ARGS+=(--region "$INPUT_REGION")
           fi
           if [ "$DRY_RUN" = "true" ]; then
-            ARGS="$ARGS --dry-run"
+            ARGS+=(--dry-run)
           fi
-          python scraper.py $ARGS
+          python scraper.py "${ARGS[@]}"
+
+      - name: Re-apply Enrichment Cache (offline, 0 HTTP)
+        id: reapply_cache
+        if: ${{ !cancelled() && steps.cfg.outputs.mode == 'scraper' && steps.scrape.outcome == 'success' }}
+        env:
+          INPUT_COUNTRY: ${{ steps.cfg.outputs.country }}
+          INPUT_REGION: ${{ steps.cfg.outputs.region }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          ARGS=(--limit 0 --translate-char-budget 0)
+          if [ -n "$INPUT_COUNTRY" ]; then
+            ARGS+=(--country "$INPUT_COUNTRY")
+          fi
+          if [ -n "$INPUT_REGION" ]; then
+            ARGS+=(--region "$INPUT_REGION")
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          python enricher.py "${ARGS[@]}"
 
       - name: Run RootFaro Website Bot-Enricher
         id: enrich
         if: ${{ !cancelled() && steps.cfg.outputs.mode != 'scraper' && (steps.cfg.outputs.mode == 'enricher' || steps.scrape.outcome == 'success') }}
         env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
           INPUT_COUNTRY: ${{ steps.cfg.outputs.country }}
           INPUT_REGION: ${{ steps.cfg.outputs.region }}
           ENRICH_LIMIT: ${{ steps.cfg.outputs.enrich_limit }}
@@ -246,6 +266,7 @@ jobs:
           INPUT_SOURCE: ${{ steps.cfg.outputs.source }}
           INPUT_COUNTRY: ${{ steps.cfg.outputs.country }}
           INPUT_REGION: ${{ steps.cfg.outputs.region }}
+          INPUT_ENRICH_URL: ${{ steps.cfg.outputs.enrich_url }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           REPO_NAME: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
@@ -348,7 +369,7 @@ jobs:
               url,
               data=data,
               method="POST",
-              headers={"User-Agent": "RootFaro-Bot/1.18 (+https://github.com/berloga-lab/rootfaro)"},
+              headers={"User-Agent": "RootFaro-Bot/1.29 (+https://github.com/berloga-lab/rootfaro)"},
           )
           try:
               with urllib.request.urlopen(req, timeout=15) as resp:
