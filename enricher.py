@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.30 — Before/After Negations, Full Reversible Site Rollback, Atomic Writes, Strict Deadline)
+RootFaro Bot-Enricher (v1.32 — IPv4-First Opener, Vending-Stock Portal/Iframe Support, Full --url Diagnostics, Pure-Beekeeper Guard)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -26,6 +26,7 @@ import argparse
 import concurrent.futures
 import functools
 import html as html_lib
+import http.client
 import ipaddress
 import json
 import os
@@ -62,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.30 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.32 (+https://github.com/berloga-lab/rootfaro)"
 DEEPL_LANG_MAP = {
     "en": "EN-GB", "de": "DE", "nl": "NL", "fr": "FR", "ru": "RU", "uk": "UK",
     "it": "IT", "es": "ES", "pl": "PL", "cs": "CS", "sk": "SK", "pt": "PT-PT",
@@ -843,7 +844,10 @@ RECIPE_OR_PRESS_NOISE_RE = re.compile(
     r"accord\s+mets|abbinament\w*|pasuje\s+do|podawać\s+do|"
     r"нотк\w*|ноти\b|ноты\b|відтінк\w*|оттенк\w*|присмак\w*|привкус\w*|післясмак\w*|послевкуси\w*|"
     r"аромат\w*|букет\w*|note\s+de\b|arome?\s+de\b|gust\s+de\b|notes?\s+of\b|hints?\s+of\b|"
-    r"noten\s+von\b|aromen\s+von\b|geschmack\s+nach\b|tonen\s+van\b|nuty\b|tóny\b|flavo[u]?r\w*"
+    r"noten\s+von\b|aromen\s+von\b|geschmack\s+nach\b|tonen\s+van\b|nuty\b|tóny\b|flavo[u]?r\w*|"
+    r"bestäub\w*|pollination|blühkalender|trachtpflanz\w*|bienenweide|nektar\w*|blütenpollen|buckfast|imkertipps?|bienenhaltung|"
+    r"(?:im|in|mit|zu)\s+(?:joghurt|quark|müsli|tee|salatdressing)|müsli|salatdressing|dressing|marinade|hausmittel|erkältung|"
+    r"aufs\s+brot|auf\s+dem\s+brot|zum\s+süßen|in\s+yogurt|with\s+yogurt|опылен\w*|медонос\w*|в\s+йогурт|с\s+творогом"
     r")",
     re.I,
 )
@@ -877,7 +881,8 @@ DISTILLATE_WINE_NOISE_RE = re.compile(
 NOISE_SENSITIVE_L2 = {
     "eggs", "bread", "flour", "beer", "craft_beer", "wine", "spirits",
     "poultry", "game", "beef", "pork", "sausages", "meat_general", "dairy_general",
-    "vegetables", "fish", "apples", "fruit", "cheese", "honey",
+    "yogurt", "butter", "milk", "vegetables", "potatoes", "herbs",
+    "fish", "apples", "fruit", "berries", "strawberries", "cheese", "honey",
 }
 
 # Preorder / slaughter / sale-date schedule & local delivery cues (e.g. Hof Wahlkamp TERMINE / Bestellung / Verkaufstermin)
@@ -2374,12 +2379,23 @@ def extract_seasonal_note(text: str) -> str | None:
 
 
 HREF_LINK_RE = re.compile(r'<a\b[^>]*\bhref\s*=\s*["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', re.I | re.S)
+IFRAME_SRC_RE = re.compile(r'<iframe\b[^>]*\bsrc\s*=\s*["\']([^"\'#]+)["\'][^>]*>', re.I)
+
+# Trusted external live-inventory portals used by farm vending machines (strictly SSRF-validated before fetch)
+TRUSTED_VENDING_STOCK_DOMAINS = (
+    "selfservice.sisoft.nl",
+)
+
+
+def _is_trusted_vending_stock_host(host: str) -> bool:
+    h = _to_idna_host(host).removeprefix("www.")
+    return bool(h and any(h == dom or h.endswith("." + dom) for dom in TRUSTED_VENDING_STOCK_DOMAINS))
 SUBPAGE_ASSET_EXT_RE = re.compile(r"\.(?:pdf|jpg|jpeg|png|webp|gif|svg|zip|mp4|mp3|doc|docx|xls|xlsx|ics)(?:\?|$)", re.I)
 
 SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
     (100, "hours", re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires|åbningstider|öppettider|åpningstider|aukioloajat|orari|nyitvatart|schlachttermin|verkaufstermin|termine|графік|график|час[\s\-_]*робот|режим[\s\-_]*робот|program|orar|godziny|oteviraci|otvaracie|radno[\s\-_]*vr|работно[\s\-_]*време|lahtioleku|darba[\s\-_]*laik|darbo[\s\-_]*laik|horario|horário|ωραριο)", re.I)),
     (92, "shop", re.compile(r"(hofladen|bauernladen|bauernmarkt|land[\-_]?la?edchen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta|крамниц|лавк|магазин|продаж|замовлен|доставк|magazin|vanzar|vânzar|sklep|prodej|predaj|mintabolt|pincebolt|trgovin|tienda|loja|pood|veikals|parduotuv)", re.I)),
-    (86, "products", re.compile(r"(tuotteet|produits|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|produktübersicht|waren|angebot|unsere[\s\-_]*produkt|unser[\s\-_]*angebot|spezialität|spezialitaet|erzeugnisse|einkaufen|preise|preisliste|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|obst|gemüse|gemuese|käse|kaese|milch|eier|honig|wurst|backwaren|kartoffel|spargel|erdbeer|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
+    (86, "products", re.compile(r"(tuotteet|produits|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|produktübersicht|waren|angebot|unsere[\s\-_]*produkt|unser[\s\-_]*angebot|spezialität|spezialitaet|erzeugnisse|einkaufen|preise|preisliste|bestand|lagerbestand|automatenbestand|vorrat|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|obst|gemüse|gemuese|käse|kaese|milch|eier|honig|wurst|backwaren|kartoffel|spargel|erdbeer|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
     (84, "menu_gastro", re.compile(r"(speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|restaurant|gastronomie|hofcaf[eé]?|bauerncaf[eé]?|küche|kueche|gaststätte|gaststaette|/menu\b|/menue?\b|eetcaf[eé]?|ristorante)", re.I)),
     (80, "contact", re.compile(r"(kontakt|contact|contatti|contacte|contacto|dove[\s\-_]*siamo|ota[\s\-_]*yhteyttä|yhteystiedot|hitta[\s\-_]*hit|find[\s\-_]*os|anfahrt|standort|adresse|adres|adresa|kapcsolat|контакт|адрес|як[\s\-_]*знайти|как[\s\-_]*найти|unde[\s\-_]*ne|kontaktai|kontakti|επικοινων)", re.I)),
     (40, "about", re.compile(r"(impressum|over[\s\-_]*ons|über[\s\-_]*uns|ueber[\s\-_]*uns|om[\s\-_]*os|про[\s\-_]*нас|о[\s\-_]*нас|despre|o[\s\-_]*nas|o[\s\-_]*nás|rólunk|o[\s\-_]*nama|за[\s\-_]*нас|meist|par[\s\-_]*mums|apie[\s\-_]*mus|sobre[\s\-_]*nos|about)", re.I)),
@@ -2409,8 +2425,14 @@ def find_contact_subpage_urls(
     scored: list[tuple[int, str, str]] = []
     seen: set[str] = set()
 
-    for m in HREF_LINK_RE.finditer(raw_html):
-        raw_href = html_lib.unescape(m.group(1)).strip()
+    raw_candidates: list[tuple[str, str]] = [
+        (m.group(1), m.group(2)) for m in HREF_LINK_RE.finditer(raw_html)
+    ]
+    for im in IFRAME_SRC_RE.finditer(raw_html):
+        raw_candidates.append((im.group(1), "iframe bestand"))
+
+    for raw_href_in, raw_label in raw_candidates:
+        raw_href = html_lib.unescape(raw_href_in).strip()
         if not raw_href or raw_href.startswith(("mailto:", "tel:", "javascript:", "data:")):
             continue
         abs_url = urllib.parse.urljoin(base_url, raw_href).split("#", 1)[0]
@@ -2421,14 +2443,20 @@ def find_contact_subpage_urls(
         parsed = urllib.parse.urlparse(abs_url)
         if parsed.scheme.lower() not in ("http", "https"):
             continue
-        if not _same_site_host(base_host, parsed.hostname or ""):
+        cand_host = parsed.hostname or ""
+        is_vending_portal = _is_trusted_vending_stock_host(cand_host)
+        if not _same_site_host(base_host, cand_host) and not is_vending_portal:
             continue
         if SUBPAGE_ASSET_EXT_RE.search(parsed.path or ""):
             continue
         if should_skip_url(abs_url):
             continue
 
-        link_text = re.sub(r"<[^>]+>", " ", m.group(2))
+        if is_vending_portal:
+            scored.append((120, "vending_stock", abs_url))
+            continue
+
+        link_text = re.sub(r"<[^>]+>", " ", raw_label)
         link_text = html_lib.unescape(link_text)
         haystack = f"{parsed.path} {link_text}"
         if re.search(r"(datenschutz|privacy|cookie|widerruf|agb|login|cart|warenkorb|checkout|wp-admin|handelsbetingelser|villkor|/archive|/archives|/архів|/архив|/tag/|/category/|/author/|/blog/|/news/|/novyny/|/novosti/|/stiri/|/feed)", haystack, re.I):
@@ -2697,6 +2725,15 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         HAS_ONSITE_SHOP_RE.search(f"{head_text}\n{text[:15000]}")
         or SITE_SHOP_OR_CART_RE.search(f"{head_text}\n{text[:15000]}")
     )
+    site_has_farm_shop = bool(
+        re.search(
+            r"(?<![^\W\d_])(?:hofladen|bauernladen|bauernmarkt|boerderijwinkel|hoevewinkel|landwinkel|"
+            r"farm\s+shop|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|boutique\s+à\s+la\s+ferme|"
+            r"фермерськ\w*\s+лавк\w*|фермерск\w*\s+лавк\w*)(?![^\W\d_])",
+            f"{head_text}\n{text[:15000]}",
+            re.I,
+        )
+    )
     tasting = _has_affirmative_match(SITE_TASTING_RE, blob)
     tours = _has_affirmative_match(SITE_TOURS_RE, blob)
     workshops = _has_affirmative_match(SITE_WORKSHOPS_RE, blob)
@@ -2739,6 +2776,7 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         "restaurant": restaurant,
         "buffet": buffet,
         "site_has_shop": site_has_shop,
+        "site_has_farm_shop": site_has_farm_shop,
         "hospitality_caution": bool(
             not site_has_shop
             and len({m.group(0).lower() for m in SITE_HOSPITALITY_CAUTION_RE.finditer(text[:15000])}) >= 2
@@ -2781,7 +2819,7 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
 
     for flag in (
         "organic", "gmo_free", "self_service", "pick_your_own", "preorder",
-        "site_has_shop", "tasting", "tours", "workshops", "restaurant", "buffet", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
+        "site_has_shop", "site_has_farm_shop", "tasting", "tours", "workshops", "restaurant", "buffet", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
     ):
         out[flag] = bool(out.get(flag) or secondary.get(flag))
 
@@ -3031,11 +3069,70 @@ def _get_shared_ssl_context() -> ssl.SSLContext:
     return _SHARED_SSL_CTX
 
 
+def _create_connection_ipv4_first(
+    address: tuple[str, int],
+    timeout: Any = socket._GLOBAL_DEFAULT_TIMEOUT,
+    source_address: tuple[str, int] | None = None,
+) -> socket.socket:
+    """Connect trying IPv4 (AF_INET) addresses before IPv6 (AF_INET6) to avoid hanging/unreachable IPv6 routes on CI runners."""
+    host, port = address
+    infos = socket.getaddrinfo(host, port, 0, socket.SOCK_STREAM)
+    infos.sort(key=lambda item: 0 if item[0] == socket.AF_INET else 1)
+    last_err: OSError | None = None
+    for af, socktype, proto, _, sa in infos:
+        sock: socket.socket | None = None
+        try:
+            sock = socket.socket(af, socktype, proto)
+            if timeout is not socket._GLOBAL_DEFAULT_TIMEOUT:
+                sock.settimeout(timeout)
+            if source_address:
+                sock.bind(source_address)
+            sock.connect(sa)
+            return sock
+        except OSError as exc:
+            last_err = exc
+            if sock is not None:
+                sock.close()
+    if last_err is not None:
+        raise last_err
+    raise OSError("getaddrinfo returns an empty list")
+
+
+class _IPv4FirstHTTPConnection(http.client.HTTPConnection):
+    def connect(self) -> None:
+        self.sock = _create_connection_ipv4_first((self.host, self.port), self.timeout, self.source_address)
+        if self._tunnel_host:
+            self._tunnel()
+
+
+class _IPv4FirstHTTPSConnection(http.client.HTTPSConnection):
+    def connect(self) -> None:
+        sock = _create_connection_ipv4_first((self.host, self.port), self.timeout, self.source_address)
+        if self._tunnel_host:
+            self.sock = sock
+            self._tunnel()
+            server_hostname = self._tunnel_host
+        else:
+            server_hostname = self.host
+        self.sock = self._context.wrap_socket(sock, server_hostname=server_hostname)
+
+
+class _IPv4FirstHTTPHandler(urllib.request.HTTPHandler):
+    def http_open(self, req):
+        return self.do_open(_IPv4FirstHTTPConnection, req)
+
+
+class _IPv4FirstHTTPSHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(_IPv4FirstHTTPSConnection, req, context=self._context)
+
+
 def _get_thread_opener() -> urllib.request.OpenerDirector:
     opener = getattr(_THREAD_LOCAL, "opener", None)
     if opener is None:
         opener = urllib.request.build_opener(
-            urllib.request.HTTPSHandler(context=_get_shared_ssl_context()),
+            _IPv4FirstHTTPHandler(),
+            _IPv4FirstHTTPSHandler(context=_get_shared_ssl_context()),
             SafeRedirectHandler(),
         )
         _THREAD_LOCAL.opener = opener
@@ -3482,6 +3579,7 @@ def apply_enrichment_to_point(
         website only supplements missing data.
     Returns (changed, newly_added_site_products_count).
     """
+    orig_point_snapshot = json.dumps(p, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     changed = False
     newly_added = 0
     osm_stale = is_osm_point_stale(p, ref_now=ref_now)
@@ -3538,6 +3636,43 @@ def apply_enrichment_to_point(
             ext_l1 = [k for k in ext_l1 if k != "produce"]
         if not any(k in ext_l2 for k in ("raw_milk", "milk", "cheese", "butter", "yogurt", "eggs", "ice_cream", "dairy_general")):
             ext_l1 = [k for k in ext_l1 if k != "dairy_eggs"]
+
+    # Pure beekeepers (craft=beekeeper or Imkerei/Пасека/Apiculture without farm_shop & without other OSM products)
+    # should not pick up dairy/vegetable/meat/fruit noise from honey serving suggestions ("im Joghurt/Quark")
+    # or bee pollination/blooming-calendar pages ("Bestäubung von Obst und Gemüse").
+    p_name_low = str(p.get("name") or "").lower()
+    has_beekeeper_name = bool(re.search(
+        r"(?<![^\W\d_])(?:imkerei|imker|bienenhof|honighaus|honigmanufaktur|beekeeper|apiary|apiculture|apicoltura|imkerij|pasieka|včelařství|včelárstvo|пасіка|пасека|бджільництв\w*)(?![^\W\d_])",
+        p_name_low,
+        re.I,
+    ))
+    non_honey_osm_prods = {k for k in (confirmed_set | set(orig_inferred)) if k not in ("honey", "jam", "preserves")}
+    is_pure_beekeeper = (
+        not non_honey_osm_prods
+        and not ext.get("site_has_farm_shop")
+        and (
+            (p_craft == "beekeeper" and "farm_shop" not in p_cats)
+            or (has_beekeeper_name and "farm_shop" not in p_cats)
+            or (has_beekeeper_name and confirmed_set == {"honey"})
+        )
+    )
+    if is_pure_beekeeper:
+        beekeeper_noise = {
+            "yogurt", "milk", "raw_milk", "cheese", "butter", "dairy_general", "ice_cream",
+            "vegetables", "potatoes", "asparagus", "mushrooms",
+            "beef", "pork", "poultry", "game", "sausages", "bbq_meat", "meat_general", "fish",
+            "apples", "fruit", "berries", "strawberries",
+            "bread", "flour", "pasta",
+        }
+        ext_l2 = [k for k in ext_l2 if k not in beekeeper_noise]
+        if not any(k in ext_l2 for k in ("raw_milk", "milk", "cheese", "butter", "yogurt", "eggs", "ice_cream", "dairy_general")):
+            ext_l1 = [k for k in ext_l1 if k != "dairy_eggs"]
+        if not any(k in ext_l2 for k in ("potatoes", "asparagus", "strawberries", "berries", "apples", "vegetables", "herbs", "mushrooms", "fruit")):
+            ext_l1 = [k for k in ext_l1 if k != "produce"]
+        if not any(k in ext_l2 for k in ("beef", "pork", "poultry", "game", "sausages", "bbq_meat", "meat_general", "fish")):
+            ext_l1 = [k for k in ext_l1 if k != "meat"]
+        if not any(k in ext_l2 for k in ("bread", "pastry", "flour")):
+            ext_l1 = [k for k in ext_l1 if k != "bakery"]
 
     site_leads_products = bool(replace_site_data and osm_stale and len(ext_l2) >= SITE_PRIMARY_MIN_PRODUCTS)
 
@@ -4120,8 +4255,9 @@ def apply_enrichment_to_point(
         changed = True
 
     # 7. Keep data_quality score consistent with enriched fields
-    if recompute_data_quality(p):
-        changed = True
+    recompute_data_quality(p)
+    after_point_snapshot = json.dumps(p, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    changed = (after_point_snapshot != orig_point_snapshot)
 
     return changed, newly_added
 
@@ -4451,7 +4587,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.30")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.32")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4597,7 +4733,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.30: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.32: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -4631,7 +4767,7 @@ def main() -> None:
             def _fill_pool() -> None:
                 nonlocal stopped_by_deadline
                 while len(in_flight) < max_in_flight:
-                    eff_timeout = args.timeout
+                    eff_timeout = max(args.timeout, 15) if filter_url else args.timeout
                     if deadline is not None:
                         remaining_sec = deadline - time.monotonic()
                         if remaining_sec <= 2.0:
@@ -4764,6 +4900,14 @@ def main() -> None:
             continue
         c = cache[url]
         st = c.get("status")
+        if filter_url and url in url_candidates and st != "ok":
+            pid_key = str(p.get("id") or url)
+            print(f"\n--- DIAGNOSTIC [--url {filter_url}] {p.get('name')} ({pid_key}) ---", flush=True)
+            print(
+                f"  URL: {url} | STATUS={st} | HTTP={c.get('http_code')} | "
+                f"reason={c.get('reason')} | redirect_to={c.get('redirect_to')} | error={c.get('error')}",
+                flush=True,
+            )
 
         # Confirmed non-direct site (aggregator, B2B/online-only without retail, wide retail distribution): exclude point
         if st == "non_direct" and not str(p.get("source") or "").startswith("manual"):
@@ -5083,6 +5227,8 @@ def main() -> None:
         "total_cached_sites": len(cache),
         "enriched_points": enriched_points_count,
         "added_product_tags": newly_added_products,
+        "translated_notes_points": translated_notes_pts,
+        "newly_translated_notes": newly_translated_notes,
         "excluded_non_direct_total": len(excluded_non_direct_points),
         "under_construction_sites_total": len(under_construction_site_points),
         "directory_sites_total": len(directory_site_points),
@@ -5114,6 +5260,7 @@ def main() -> None:
         ),
         f"- **Всего в кэше бота:** {len(cache)} сайтов",
         f"- **Дополнено карточек данными с сайтов:** **{enriched_points_count}** (+{newly_added_products} тегов продуктов)",
+        f"- **Переведено описаний «О точке» (DeepL / кэш):** {translated_notes_pts} карточек (новых переводов: {newly_translated_notes})",
         f"- **Отсеяно не прямых продаж (агрегаторы / B2B / дистрибуция):** {len(excluded_non_direct_points)}",
         f"- **Скрыто проблемных ссылок (мёртвых/парковка/казино / в разработке / каталоги / битый SSL):** {len(dead_site_points)} / {len(under_construction_site_points)} / {len(directory_site_points)} / {len(ssl_site_points)}",
         f"- **На разбор (есть описание товаров, но сайт битый/в разработке):** {len(review_broken_with_products)} ({review_by_cat or 'нет'})",

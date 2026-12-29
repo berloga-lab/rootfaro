@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v3.14 — Boundary-Safe Chain Stopwords, Milchtankstelle-Safe Fuel Filter, Atomic Writes)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.15 — IPv4-First Network Opener, Boundary-Safe Chain Stopwords, Milchtankstelle-Safe Fuel Filter, Atomic Writes)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -22,11 +22,13 @@ import argparse
 import calendar
 import concurrent.futures
 import hashlib
+import http.client
 import json
 import math
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -61,12 +63,73 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.14 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.15 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 35
 HTTP_TIMEOUT = 45
 REGION_DEADLINE_SEC = 90
 PREFETCH_MIN_FREE_BYTES = 6 * 1024 * 1024 * 1024  # Require >=6 GB free disk before prefetching next PBF
 DEAD_MIRROR_COOLDOWN_SEC = 300
+
+
+def _create_connection_ipv4_first(
+    address: tuple[str, int],
+    timeout: Any = socket._GLOBAL_DEFAULT_TIMEOUT,
+    source_address: tuple[str, int] | None = None,
+) -> socket.socket:
+    """Connect trying IPv4 (AF_INET) addresses before IPv6 (AF_INET6) to avoid broken IPv6 routes on CI runners."""
+    host, port = address
+    infos = socket.getaddrinfo(host, port, 0, socket.SOCK_STREAM)
+    infos.sort(key=lambda item: 0 if item[0] == socket.AF_INET else 1)
+    last_err: OSError | None = None
+    for af, socktype, proto, _, sa in infos:
+        sock: socket.socket | None = None
+        try:
+            sock = socket.socket(af, socktype, proto)
+            if timeout is not socket._GLOBAL_DEFAULT_TIMEOUT:
+                sock.settimeout(timeout)
+            if source_address:
+                sock.bind(source_address)
+            sock.connect(sa)
+            return sock
+        except OSError as exc:
+            last_err = exc
+            if sock is not None:
+                sock.close()
+    if last_err is not None:
+        raise last_err
+    raise OSError("getaddrinfo returns an empty list")
+
+
+class _IPv4FirstHTTPConnection(http.client.HTTPConnection):
+    def connect(self) -> None:
+        self.sock = _create_connection_ipv4_first((self.host, self.port), self.timeout, self.source_address)
+        if self._tunnel_host:
+            self._tunnel()
+
+
+class _IPv4FirstHTTPSConnection(http.client.HTTPSConnection):
+    def connect(self) -> None:
+        sock = _create_connection_ipv4_first((self.host, self.port), self.timeout, self.source_address)
+        if self._tunnel_host:
+            self.sock = sock
+            self._tunnel()
+            server_hostname = self._tunnel_host
+        else:
+            server_hostname = self.host
+        self.sock = self._context.wrap_socket(sock, server_hostname=server_hostname)
+
+
+class _IPv4FirstHTTPHandler(urllib.request.HTTPHandler):
+    def http_open(self, req):
+        return self.do_open(_IPv4FirstHTTPConnection, req)
+
+
+class _IPv4FirstHTTPSHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(_IPv4FirstHTTPSConnection, req, context=self._context)
+
+
+_HTTP_OPENER = urllib.request.build_opener(_IPv4FirstHTTPHandler(), _IPv4FirstHTTPSHandler())
 
 # Runtime mirror health tracking (shared across regions in a single run)
 _MIRROR_COOLDOWN_UNTIL: dict[str, float] = {}
@@ -782,7 +845,7 @@ def fetch_overpass(query: str, deadline_sec: int = REGION_DEADLINE_SEC) -> dict[
                 method="POST",
             )
             req_timeout = min(HTTP_TIMEOUT, max(5, int(remaining) - 1))
-            with urllib.request.urlopen(req, timeout=req_timeout) as resp:
+            with _HTTP_OPENER.open(req, timeout=req_timeout) as resp:
                 body = resp.read().decode("utf-8", errors="replace")
                 parsed = json.loads(body)
 
@@ -1022,7 +1085,7 @@ def download_geofabrik_pbf(slug: str, dest: Path, timeout_sec: int = 180) -> Pat
         t0 = time.monotonic()
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="GET")
-            with urllib.request.urlopen(req, timeout=timeout_sec) as resp, dest.open("wb") as out:
+            with _HTTP_OPENER.open(req, timeout=timeout_sec) as resp, dest.open("wb") as out:
                 total_bytes = 0
                 while True:
                     chunk = resp.read(2 * 1024 * 1024)
@@ -3040,7 +3103,7 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.14")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.15")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")
