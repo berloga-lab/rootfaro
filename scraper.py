@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v3.10 — Beekeeping Equipment & Industrial Factory Stopwords, Milk-Stout & Apitherapy Tincture Hygiene)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.14 — Boundary-Safe Chain Stopwords, Milchtankstelle-Safe Fuel Filter, Atomic Writes)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -61,7 +61,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.13 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.14 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 35
 HTTP_TIMEOUT = 45
 REGION_DEADLINE_SEC = 90
@@ -132,10 +132,10 @@ CHAIN_STOPWORDS = [
     "trinkgut", "getränke hoffmann", "dursty", "getränkemarkt", "getränkeland",
     "flaschenpost", "großhandel", "grosshandel", "metro cash", "selgros",
     "aral", "shell", "esso", "totalenergies", "jet tankstelle", "star tankstelle",
-    "bft tankstelle", "avd tankstelle", "tankstelle", "tankshop",
+    "bft tankstelle", "avd tankstelle", "tankshop",
     "selecta", "späti", "trinkhalle", "tabak", "shisha", "vape",
     "cannabis", "snackautomat", "süßigkeitenautomat", "zigaretten",
-    "burger king", "mcdonald", "subway", "starbucks", "backwerk", "kamps",
+    "burger king", "mcdonald", "subway", "starbucks", "backwerk", "kamps bäckerei", "kamps backstube", "kamps filiale", "kamps-filiale",
     "famila", "combi-markt", "markant markt",
     "carrefour", "auchan", "e.leclerc", "intermarché", "intermarche", "monoprix", "franprix", "super u", "hyper u",
     "esselunga", "eurospin", "conad", "pam local", "despar", "coop italia",
@@ -183,7 +183,7 @@ CHAIN_STOPWORDS = [
 
 # Compound/stem stopwords intentionally matched inside compound words (e.g. Zigarettenautomat, Biogas-Großhandel, Агрохімсервіс)
 _CHAIN_SUBSTRING_STEMS = {
-    "tankstelle", "tankshop", "getränkemarkt", "getränkeland", "großhandel", "grosshandel",
+    "tankshop", "getränkemarkt", "getränkeland", "großhandel", "grosshandel",
     "snackautomat", "süßigkeitenautomat", "zigaretten", "mcdonald",
     "imkereibedarf", "bienenbedarf", "imkerbedarf", "landhandel", "futterhandel",
     "бджолоінвентар", "пчелоинвентарь", "imkerartikelen", "bijenteeltbenodigdheden",
@@ -1332,19 +1332,40 @@ def has_disused_tag(tags: dict[str, str]) -> bool:
     return False
 
 
+_FARM_TANKSTELLE_PREFIX_RE = re.compile(
+    r"(?:milch|rohmilch|eier|hof|bauern|regio|frische|käse|kaese|honig|apfel|obst|wein|"
+    r"gemüse|gemuese|kartoffel|fleisch|wurst|saft|joghurt|eis)[\-\s]*$",
+    re.I,
+)
+_TANKSTELLE_RE = re.compile(r"tankstelle", re.I)
+
+
+def _has_fuel_tankstelle(text: str) -> bool:
+    """Match gas stations ('Aral Tankstelle', 'Tankstelle Müller') while preserving 'Milchtankstelle' / 'Eiertankstelle'."""
+    for m in _TANKSTELLE_RE.finditer(text):
+        before = text[max(0, m.start() - 24): m.start()]
+        if _FARM_TANKSTELLE_PREFIX_RE.search(before):
+            continue
+        return True
+    return False
+
+
 def matches_chain_stopword(tags: dict[str, str]) -> bool:
     shop = tags.get("shop", "").lower()
     if shop in ("supermarket", "convenience", "beverages", "alcohol", "kiosk", "tobacco", "fuel", "department_store", "wholesale"):
         if tags.get("farm_shop", "").lower() != "yes" and tags.get("amenity", "").lower() != "vending_machine":
             return True
 
+    # Only inspect identity fields (name/brand/operator), never free-text description
+    # (prevents false positives like description="Gegenüber von Lidl" or "Besser als bei Aldi").
     haystack = " ".join([
         tags.get("name", ""),
         tags.get("brand", ""),
         tags.get("operator", ""),
-        tags.get("description", ""),
     ]).lower()
 
+    if _has_fuel_tankstelle(haystack):
+        return True
     for sw in _CHAIN_SUBSTRING_STOPWORDS:
         if sw in haystack:
             return True
@@ -3019,7 +3040,7 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.13")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.14")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")

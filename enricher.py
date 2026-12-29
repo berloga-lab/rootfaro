@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.24 — Cached DeepL Notes Translation + Under-Construction Review Split, Subpage Product Priority, Restaurant & Buffet)
+RootFaro Bot-Enricher (v1.30 — Before/After Negations, Full Reversible Site Rollback, Atomic Writes, Strict Deadline)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -62,7 +62,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.29 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.30 (+https://github.com/berloga-lab/rootfaro)"
 DEEPL_LANG_MAP = {
     "en": "EN-GB", "de": "DE", "nl": "NL", "fr": "FR", "ru": "RU", "uk": "UK",
     "it": "IT", "es": "ES", "pl": "PL", "cs": "CS", "sk": "SK", "pt": "PT-PT",
@@ -80,7 +80,7 @@ ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
 OSM_STALE_DAYS = 365  # When OSM object was last edited > 1 year ago, website becomes primary source
 SITE_PRIMARY_MIN_PRODUCTS = 3  # Minimum website products to treat site catalog as complete without OSM supplement
-EXTRACT_VERSION = 18  # Re-enriches ok entries with v1.27 IDN/Punycode & Unicode URL support (fixes umlaut domains & /öffnungszeiten), &nbsp; normalization, country-scoped keywords & 650KB cap
+EXTRACT_VERSION = 19  # Re-enriches ok entries with v1.30 before/after negation checks & full reversible rollback
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -740,6 +740,22 @@ NEGATION_BEFORE_RE = re.compile(
     r"pas\s+de|pas\s+d'|sans|aucun|aucune|"
     r"ingen|ikke|ej|utan|ei|senza|non"
     r")(?![a-zäöüßåæø])",
+    re.I,
+)
+
+# Negation cues immediately following a keyword (e.g. "Selbstpflücke gibt es nicht mehr", "Verkostung derzeit nicht möglich")
+NEGATION_AFTER_RE = re.compile(
+    r"^\s*(?:ist|sind|wird|werden|gibt\s+es|haben\s+wir|bieten\s+wir|finden|findet|is|are|zijn|er\s+is)?\s*"
+    r"(?:es\s+|hier\s+|derzeit\s+|aktuell\s+|momentan\s+|leider\s+|momentan\s+leider\s+|zurzeit\s+)*"
+    r"(?:"
+    r"nicht\s+mehr|nicht\s+möglich|nicht\s+angeboten|nicht\s+verfügbar|nicht\s+statt|nicht\s+vorhanden|"
+    r"eingestellt|abgeschafft|leider\s+nicht(?:\s+mehr)?|"
+    r"no\s+longer|not\s+(?:available|offered|possible)|discontinued|"
+    r"niet\s+meer|niet\s+mogelijk|gestopt|"
+    r"n['’]est\s+plus|plus\s+(?:disponible|possible|proposé)|"
+    r"non\s+(?:più|disponibile)|ikke\s+(?:længere|lenger|mulig)|inte\s+längre|ei\s+(?:enää|saatavilla)|"
+    r"больше\s+нет|не\s+проводится|не\s+предлагается|більше\s+немає"
+    r")(?![^\W\d_])",
     re.I,
 )
 
@@ -2480,17 +2496,20 @@ def _has_affirmative_match(
     pattern: re.Pattern[str],
     blob: str,
     exclude_after_re: re.Pattern[str] | None = None,
+    check_after_negation: bool = True,
 ) -> bool:
-    """Return True if pattern matches without a negation cue before or excluded context right after."""
+    """Return True if pattern matches without a negation cue before/after or excluded context right after."""
     for m in pattern.finditer(blob):
         before = blob[max(0, m.start() - 32): m.start()]
         before = re.split(r"[.!?\n;,]", before)[-1]
         if NEGATION_BEFORE_RE.search(before):
             continue
-        if exclude_after_re is not None:
-            after = blob[m.end(): m.end() + 32]
-            if exclude_after_re.search(after):
-                continue
+        after_raw = blob[m.end(): m.end() + 48]
+        after_clause = re.split(r"[.!?\n;,]", after_raw)[0]
+        if exclude_after_re is not None and exclude_after_re.search(after_clause):
+            continue
+        if check_after_negation and NEGATION_AFTER_RE.search(after_clause):
+            continue
         return True
     return False
 
@@ -2663,9 +2682,11 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         or bool(EU_BIO_CERT_RE.search(text))
         or bool(raw_html and EU_BIO_CERT_RE.search(raw_html[:30000]))
     )
-    gmo_free = bool(GMO_FREE_RE.search(blob) or (raw_html and HTML_GMO_FREE_RE.search(raw_html)))
-    self_service = bool(COMPILED_SELF_SERVICE_RE.search(blob))
-    pick_your_own = bool(PICK_YOUR_OWN_RE.search(blob) or EXTRA_PICK_YOUR_OWN_RE.search(blob))
+    gmo_free = _has_affirmative_match(GMO_FREE_RE, blob) or (
+        bool(raw_html and HTML_GMO_FREE_RE.search(raw_html)) and not GMO_FREE_RE.search(blob)
+    )
+    self_service = _has_affirmative_match(COMPILED_SELF_SERVICE_RE, blob)
+    pick_your_own = _has_affirmative_match(PICK_YOUR_OWN_RE, blob) or _has_affirmative_match(EXTRA_PICK_YOUR_OWN_RE, blob)
     has_agg_app = bool(AGGREGATOR_DELIVERY_RE.search(blob))
     preorder = (not has_agg_app) and bool(
         COMPILED_PREORDER_RE.search(blob)
@@ -2676,9 +2697,9 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         HAS_ONSITE_SHOP_RE.search(f"{head_text}\n{text[:15000]}")
         or SITE_SHOP_OR_CART_RE.search(f"{head_text}\n{text[:15000]}")
     )
-    tasting = bool(SITE_TASTING_RE.search(blob))
-    tours = bool(SITE_TOURS_RE.search(blob))
-    workshops = bool(SITE_WORKSHOPS_RE.search(blob))
+    tasting = _has_affirmative_match(SITE_TASTING_RE, blob)
+    tours = _has_affirmative_match(SITE_TOURS_RE, blob)
+    workshops = _has_affirmative_match(SITE_WORKSHOPS_RE, blob)
     gastro_sample = f"{head_text}\n{text[:30000]}"
     restaurant = _has_onsite_restaurant(gastro_sample)
     buffet = _has_onsite_buffet(gastro_sample)
@@ -3669,30 +3690,47 @@ def apply_enrichment_to_point(
         p["site_payments_checked"] = True
         changed = True
 
-    # 3. Organic, self-service, PYO, seasonal flags
-    if ext.get("organic") and not p.get("organic"):
-        p["organic"] = True
+    # 3. Organic, self-service, PYO, preorder, seasonal flags (tracked in flags_from_site for clean rollback)
+    old_flags_site = list(p.get("flags_from_site") or [])
+    old_flags_site_set = set(old_flags_site)
+    new_flags_site: list[str] = [] if replace_site_data else list(old_flags_site)
+
+    def _sync_bool_flag(flag_key: str, ext_val: bool) -> None:
+        nonlocal changed
+        if ext_val:
+            if not p.get(flag_key):
+                p[flag_key] = True
+                changed = True
+                if flag_key not in new_flags_site:
+                    new_flags_site.append(flag_key)
+            elif flag_key in old_flags_site_set and flag_key not in new_flags_site:
+                new_flags_site.append(flag_key)
+        elif replace_site_data and flag_key in old_flags_site_set:
+            if p.get(flag_key):
+                p[flag_key] = False
+                changed = True
+
+    _sync_bool_flag("organic", bool(ext.get("organic")))
+    _sync_bool_flag("gmo_free", bool(ext.get("gmo_free")))
+    _sync_bool_flag("self_service", bool(ext.get("self_service")))
+    _sync_bool_flag("pick_your_own", bool(ext.get("pick_your_own")))
+    _sync_bool_flag("preorder", bool(ext.get("preorder") or ext.get("preorder_schedule")))
+    _sync_bool_flag("seasonal", bool(ext.get("seasonal_closed") or ext.get("seasonal_note")))
+
+    if ext.get("vacation_notice"):
+        if p.get("vacation_notice") != ext.get("vacation_notice"):
+            p["vacation_notice"] = ext["vacation_notice"]
+            changed = True
+    elif replace_site_data and "vacation_notice" in p:
+        p.pop("vacation_notice", None)
         changed = True
-    if ext.get("gmo_free") and not p.get("gmo_free"):
-        p["gmo_free"] = True
-        changed = True
-    if ext.get("self_service") and not p.get("self_service"):
-        p["self_service"] = True
-        changed = True
-    if ext.get("pick_your_own") and not p.get("pick_your_own"):
-        p["pick_your_own"] = True
-        changed = True
-    if ext.get("preorder") and not p.get("preorder"):
-        p["preorder"] = True
-        changed = True
-    if ext.get("seasonal_closed") and not p.get("seasonal"):
-        p["seasonal"] = True
-        changed = True
-    if ext.get("vacation_notice") and p.get("vacation_notice") != ext.get("vacation_notice"):
-        p["vacation_notice"] = ext["vacation_notice"]
-        changed = True
-    if ext.get("directions_hint") and not p.get("directions_hint"):
-        p["directions_hint"] = ext["directions_hint"]
+
+    if ext.get("directions_hint"):
+        if p.get("directions_hint") != ext.get("directions_hint"):
+            p["directions_hint"] = ext["directions_hint"]
+            changed = True
+    elif replace_site_data and "directions_hint" in p and not str(p.get("source") or "").startswith("manual"):
+        p.pop("directions_hint", None)
         changed = True
 
     old_am = dict(p.get("amenities") or {})
@@ -3729,32 +3767,76 @@ def apply_enrichment_to_point(
             p.pop("amenities_from_site", None)
         changed = True
 
+    # Reversible site_has_shop & takeaway_uncertain handling
     if ext.get("site_has_shop"):
         if not p.get("site_has_shop"):
             p["site_has_shop"] = True
             changed = True
+    elif replace_site_data and "site_has_shop" in p:
+        p.pop("site_has_shop", None)
+        changed = True
+
+    orig_takeaway = (
+        bool(p["takeaway_osm_backup"])
+        if "takeaway_osm_backup" in p
+        else bool(p.get("takeaway_uncertain"))
+    )
+    desired_takeaway = orig_takeaway if replace_site_data else bool(p.get("takeaway_uncertain"))
+    if ext.get("site_has_shop"):
         # Full-featured wineries with an on-site shop or online cart sell bottles directly
         is_winery_point = (
             str(p.get("craft") or "").lower() == "winery"
             or ("wine" in (p.get("products_l2") or []) and str(p.get("craft") or "").lower() != "brewery")
         )
-        if is_winery_point and p.get("takeaway_uncertain"):
-            p["takeaway_uncertain"] = False
+        if is_winery_point:
+            desired_takeaway = False
+    elif (
+        ext.get("hospitality_caution")
+        and "producer" in (p.get("categories") or [])
+        and "farm_shop" not in (p.get("categories") or [])
+    ):
+        desired_takeaway = True
+
+    if desired_takeaway != orig_takeaway:
+        if p.get("takeaway_osm_backup") != orig_takeaway or "takeaway_osm_backup" not in p:
+            p["takeaway_osm_backup"] = orig_takeaway
+            changed = True
+        if bool(p.get("takeaway_uncertain")) != desired_takeaway:
+            p["takeaway_uncertain"] = desired_takeaway
+            changed = True
+    else:
+        if bool(p.get("takeaway_uncertain")) != orig_takeaway:
+            p["takeaway_uncertain"] = orig_takeaway
+            changed = True
+        if "takeaway_osm_backup" in p:
+            p.pop("takeaway_osm_backup", None)
             changed = True
 
-    if ext.get("hospitality_caution") and not ext.get("site_has_shop") and "producer" in (p.get("categories") or []) and "farm_shop" not in (p.get("categories") or []):
-        if not p.get("takeaway_uncertain"):
-            p["takeaway_uncertain"] = True
+    # 4. Safe 24/7 & vending hours propagation (with full reversible rollback)
+    cats = list(p.get("categories") or [])
+    hours = dict(p.get("hours") or {})
+    if replace_site_data:
+        if "is_24_7" in old_flags_site_set and p.get("is_24_7"):
+            p["is_24_7"] = False
+            changed = True
+        if "is_vending" in old_flags_site_set and p.get("is_vending"):
+            p["is_vending"] = False
+            changed = True
+        if "cat_vending" in old_flags_site_set and "vending" in cats:
+            cats = [c for c in cats if c != "vending"]
+            p["categories"] = cats
+            changed = True
+        if hours.get("self_service_from_site"):
+            hours["self_service"] = hours.pop("self_service_osm_backup", None)
+            hours.pop("self_service_from_site", None)
+            p["hours"] = hours
             changed = True
 
-    # 4. Safe 24/7 & vending hours propagation
     if ext.get("is_24_7"):
         if not p.get("site_mentions_24_7"):
             p["site_mentions_24_7"] = True
             changed = True
 
-        cats = list(p.get("categories") or [])
-        hours = dict(p.get("hours") or {})
         raw_h = str(hours.get("raw") or "").strip()
         self_h = str(hours.get("self_service") or "").strip()
         is_vending_only = ("farm_shop" not in cats and "producer" not in cats)
@@ -3771,19 +3853,28 @@ def apply_enrichment_to_point(
             if not p.get("is_24_7"):
                 p["is_24_7"] = True
                 changed = True
+                if "is_24_7" not in new_flags_site:
+                    new_flags_site.append("is_24_7")
             if ext.get("has_vending_machine") or p.get("is_vending"):
                 if not p.get("is_vending"):
                     p["is_vending"] = True
                     changed = True
+                    if "is_vending" not in new_flags_site:
+                        new_flags_site.append("is_vending")
                 if "vending" not in cats:
                     cats.append("vending")
                     p["categories"] = cats
                     changed = True
+                    if "cat_vending" not in new_flags_site:
+                        new_flags_site.append("cat_vending")
             if (ext.get("self_service") or ext.get("has_vending_machine")) and not hours.get("self_service"):
                 hours["self_service"] = "24/7"
                 hours["self_service_from_site"] = True
                 p["hours"] = hours
                 changed = True
+    elif replace_site_data and "site_mentions_24_7" in p:
+        p.pop("site_mentions_24_7", None)
+        changed = True
 
     # 5. Website opening hours, separate vending/self-service hours & seasonal note
     site_self_hours = ext.get("self_service_hours")
@@ -3791,18 +3882,31 @@ def apply_enrichment_to_point(
         hours = dict(p.get("hours") or {})
         existing_shop = str(hours.get("shop") or hours.get("raw") or "").strip()
         if (not hours.get("self_service") or hours.get("self_service_from_site") or osm_stale) and site_self_hours != existing_shop:
-            if hours.get("self_service") != site_self_hours:
+            if hours.get("self_service") and not hours.get("self_service_from_site") and "self_service_osm_backup" not in hours:
+                hours["self_service_osm_backup"] = hours.get("self_service")
+            if hours.get("self_service") != site_self_hours or not hours.get("self_service_from_site"):
                 hours["self_service"] = site_self_hours
                 hours["self_service_from_site"] = True
                 p["hours"] = hours
                 changed = True
             if ext.get("has_vending_machine") and not p.get("is_vending"):
                 p["is_vending"] = True
+                if "is_vending" not in new_flags_site:
+                    new_flags_site.append("is_vending")
                 cats = list(p.get("categories") or [])
                 if "vending" not in cats:
                     cats.append("vending")
                     p["categories"] = cats
+                    if "cat_vending" not in new_flags_site:
+                        new_flags_site.append("cat_vending")
                 changed = True
+
+    if new_flags_site != old_flags_site:
+        if new_flags_site:
+            p["flags_from_site"] = new_flags_site
+        else:
+            p.pop("flags_from_site", None)
+        changed = True
 
     site_hours = ext.get("opening_hours")
     site_hours_is_concrete = bool(site_hours and str(site_hours).strip().lower() != "by appointment")
@@ -3851,9 +3955,6 @@ def apply_enrichment_to_point(
         if p.get("preorder_schedule") != ps:
             p["preorder_schedule"] = ps
             changed = True
-        if not p.get("preorder"):
-            p["preorder"] = True
-            changed = True
     elif replace_site_data and "preorder_schedule" in p:
         p.pop("preorder_schedule", None)
         changed = True
@@ -3892,9 +3993,11 @@ def apply_enrichment_to_point(
             hours["seasonal_note"] = seasonal_note
             p["hours"] = hours
             changed = True
-        if not p.get("seasonal"):
-            p["seasonal"] = True
-            changed = True
+    elif replace_site_data and "seasonal_note" in (p.get("hours") or {}):
+        hours = dict(p.get("hours") or {})
+        hours.pop("seasonal_note", None)
+        p["hours"] = hours
+        changed = True
 
     # 6. Website address & phone (if OSM > 1 year old, website leads when present & plausible; else supplement from OSM)
     site_addr = _select_best_site_address_for_point(p, ext)
@@ -3903,7 +4006,7 @@ def apply_enrichment_to_point(
     if site_phone:
         cur_phone = contacts.get("phone")
         if not cur_phone or contacts.get("phone_from_site"):
-            if cur_phone != site_phone:
+            if cur_phone != site_phone or not contacts.get("phone_from_site"):
                 contacts["phone"] = site_phone
                 contacts["phone_from_site"] = True
                 p["contacts"] = contacts
@@ -3915,27 +4018,36 @@ def apply_enrichment_to_point(
                 contacts["phone_from_site"] = True
                 p["contacts"] = contacts
                 changed = True
-    elif replace_site_data and contacts.get("phone_from_site") and contacts.get("osm_phone_backup"):
-        contacts["phone"] = contacts.pop("osm_phone_backup")
+    elif replace_site_data and contacts.get("phone_from_site"):
+        contacts["phone"] = contacts.pop("osm_phone_backup", None)
         contacts.pop("phone_from_site", None)
         p["contacts"] = contacts
         changed = True
 
     addr = dict(p.get("address") or {})
+    orig_addr = (
+        dict(addr["osm_backup"])
+        if isinstance(addr.get("osm_backup"), dict)
+        else {
+            "street": addr.get("street"),
+            "postcode": addr.get("postcode"),
+            "city": addr.get("city"),
+            "formatted": addr.get("formatted"),
+        }
+    )
     if isinstance(site_addr, dict) and site_addr.get("formatted"):
-        cur_street = str(addr.get("street") or "").strip()
+        base_addr = orig_addr if (addr.get("from_site") and isinstance(addr.get("osm_backup"), dict)) else addr
+        cur_street = str(base_addr.get("street") or "").strip()
         cur_has_num = bool(re.search(r"(?:\d|s\.?n\.?c\.?)", cur_street, re.I))
         site_street = str(site_addr.get("street") or "").strip()
         site_has_num = bool(re.search(r"(?:\d|s\.?n\.?c\.?)", site_street, re.I))
 
-        if osm_stale and _site_address_is_complete_and_plausible(addr, site_addr):
-            if addr.get("formatted") and not addr.get("from_site") and not isinstance(addr.get("osm_backup"), dict):
-                addr["osm_backup"] = {
-                    "street": addr.get("street"),
-                    "postcode": addr.get("postcode"),
-                    "city": addr.get("city"),
-                    "formatted": addr.get("formatted"),
-                }
+        def _ensure_addr_backup(target: dict[str, Any]) -> None:
+            if not target.get("from_site") and not isinstance(target.get("osm_backup"), dict):
+                target["osm_backup"] = dict(orig_addr)
+
+        if osm_stale and _site_address_is_complete_and_plausible(base_addr, site_addr):
+            _ensure_addr_backup(addr)
             new_pc = site_addr.get("postcode")
             new_city = site_addr.get("city")
             new_street = site_street
@@ -3949,13 +4061,14 @@ def apply_enrichment_to_point(
                 addr["from_site"] = True
                 p["address"] = addr
                 changed = True
-        elif not addr.get("formatted") or addr.get("from_site") or _is_bare_postcode_or_city(addr):
-            new_pc = site_addr.get("postcode") or addr.get("postcode")
-            new_city = site_addr.get("city") or addr.get("city")
+        elif not base_addr.get("formatted") or _is_bare_postcode_or_city(base_addr):
+            _ensure_addr_backup(addr)
+            new_pc = site_addr.get("postcode") or base_addr.get("postcode")
+            new_city = site_addr.get("city") or base_addr.get("city")
             new_street = site_street or cur_street
             city_part = " ".join(x for x in (new_pc, new_city) if x)
             new_formatted = ", ".join(x for x in (new_street, city_part) if x) or site_addr["formatted"]
-            if addr.get("formatted") != new_formatted or addr.get("city") != new_city:
+            if addr.get("formatted") != new_formatted or addr.get("city") != new_city or not addr.get("from_site"):
                 addr["street"] = new_street or None
                 addr["postcode"] = new_pc or None
                 addr["city"] = new_city or None
@@ -3964,8 +4077,8 @@ def apply_enrichment_to_point(
                 p["address"] = addr
                 changed = True
         elif (
-            not addr.get("postcode")
-            or not addr.get("city")
+            not base_addr.get("postcode")
+            or not base_addr.get("city")
             or not cur_street
             or (not cur_has_num and site_has_num)
             or re.fullmatch(r"\d+[a-zA-Z]?(?:\s*[-/]\s*\d+[a-zA-Z]?)?", cur_street)
@@ -3977,11 +4090,12 @@ def apply_enrichment_to_point(
                 street_val = site_street
             else:
                 street_val = cur_street
-            new_pc = addr.get("postcode") or site_addr.get("postcode")
-            new_city = addr.get("city") or site_addr.get("city")
+            new_pc = base_addr.get("postcode") or site_addr.get("postcode")
+            new_city = base_addr.get("city") or site_addr.get("city")
             city_part = " ".join(x for x in (new_pc, new_city) if x)
             new_formatted = ", ".join(x for x in (street_val, city_part) if x) or site_addr["formatted"]
-            if new_formatted != addr.get("formatted"):
+            if new_formatted != addr.get("formatted") or not addr.get("from_site"):
+                _ensure_addr_backup(addr)
                 addr["street"] = street_val
                 addr["postcode"] = new_pc
                 addr["city"] = new_city
@@ -3989,12 +4103,18 @@ def apply_enrichment_to_point(
                 addr["from_site"] = True
                 p["address"] = addr
                 changed = True
-    elif replace_site_data and addr.get("from_site") and isinstance(addr.get("osm_backup"), dict):
-        b = addr.pop("osm_backup")
-        addr["street"] = b.get("street")
-        addr["postcode"] = b.get("postcode")
-        addr["city"] = b.get("city")
-        addr["formatted"] = b.get("formatted")
+    elif replace_site_data and addr.get("from_site"):
+        if isinstance(addr.get("osm_backup"), dict):
+            b = addr.pop("osm_backup")
+            addr["street"] = b.get("street")
+            addr["postcode"] = b.get("postcode")
+            addr["city"] = b.get("city")
+            addr["formatted"] = b.get("formatted")
+        else:
+            addr["street"] = None
+            addr["postcode"] = None
+            addr["city"] = None
+            addr["formatted"] = None
         addr.pop("from_site", None)
         p["address"] = addr
         changed = True
@@ -4331,7 +4451,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.29")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.30")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4477,7 +4597,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.29: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.30: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
