@@ -820,7 +820,13 @@
     "name": "Brewer’s Tribute Brauerei",
     "region_id": "de-ost-berlin",
     "osm_url": "https://www.openstreetmap.org/node/6005026588",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:housenumber": "41 (Halle 3)",
+      "addr:street": "Zur Alten Börse",
+      "craft": "brewery",
+      "name": "Brewer’s Tribute Brauerei"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-6005026589",

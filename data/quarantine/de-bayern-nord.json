@@ -516,6 +516,13 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
+    "id": "osm-node-3339632394",
+    "name": "Storchenmühle-Hofladen",
+    "region_id": "de-bayern-nord",
+    "osm_url": "https://www.openstreetmap.org/node/3339632394",
+    "quarantine_reason": "empty_products_incomplete"
+  },
+  {
     "id": "osm-node-3419521213",
     "name": "Bienenzuchtverein Langenzenn und Umgebung",
     "region_id": "de-bayern-nord",
@@ -681,7 +688,7 @@
     "name": "Hofladen Herrnmühle",
     "region_id": "de-bayern-nord",
     "osm_url": "https://www.openstreetmap.org/node/4163857638",
-    "quarantine_reason": "empty_inferred_only_card"
+    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-4230235004",
@@ -891,7 +898,17 @@
     "name": "Imker Harald Fiedler",
     "region_id": "de-bayern-nord",
     "osm_url": "https://www.openstreetmap.org/node/5167760295",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Mainleus",
+      "addr:country": "DE",
+      "addr:housenumber": "4",
+      "addr:postcode": "95336",
+      "addr:street": "Festweg",
+      "addr:suburb": "Rothwind",
+      "craft": "beekeeper",
+      "name": "Imker Harald Fiedler"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-5277810835",
@@ -1320,7 +1337,7 @@
     "name": "Weinbergsmühle",
     "region_id": "de-bayern-nord",
     "osm_url": "https://www.openstreetmap.org/node/7806556367",
-    "quarantine_reason": "empty_inferred_only_card"
+    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-7812125053",
@@ -1377,7 +1394,7 @@
     "name": "Mühlenladen",
     "region_id": "de-bayern-nord",
     "osm_url": "https://www.openstreetmap.org/node/7973720440",
-    "quarantine_reason": "empty_inferred_only_card"
+    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-7985896931",
@@ -2637,6 +2654,13 @@
     "region_id": "de-bayern-nord",
     "osm_url": "https://www.openstreetmap.org/node/11835753484",
     "quarantine_reason": "non_farm_vending"
+  },
+  {
+    "id": "osm-node-11865556189",
+    "name": "Brandmühle Hofladen",
+    "region_id": "de-bayern-nord",
+    "osm_url": "https://www.openstreetmap.org/node/11865556189",
+    "quarantine_reason": "empty_products_incomplete"
   },
   {
     "id": "osm-node-11881109094",
@@ -4021,13 +4045,6 @@
     "name": "Spezialitäten-Brennerei Liebl",
     "region_id": "de-bayern-nord",
     "osm_url": "https://www.openstreetmap.org/way/217200232",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-219303693",
-    "name": "Bavarian Festbeer Brewery",
-    "region_id": "de-bayern-nord",
-    "osm_url": "https://www.openstreetmap.org/way/219303693",
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {

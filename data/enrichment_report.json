@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-29T18:48:25Z",
-  "queue_total": 5146,
-  "queue_remaining": 2646,
+  "updated_at": "2026-12-29T20:18:02Z",
+  "queue_total": 2667,
+  "queue_remaining": 167,
   "checked_this_run": 2500,
-  "ok_this_run": 2148,
+  "ok_this_run": 2467,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
   "non_direct_this_run": 3,
   "under_construction_this_run": 0,
   "parked_this_run": 0,
-  "dead_this_run": 1,
+  "dead_this_run": 4,
   "ssl_error_this_run": 1,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 347,
-  "total_cached_sites": 18158,
-  "enriched_points": 5959,
-  "added_product_tags": 20897,
-  "excluded_non_direct_total": 67,
+  "error_this_run": 25,
+  "total_cached_sites": 18178,
+  "enriched_points": 5421,
+  "added_product_tags": 21114,
+  "excluded_non_direct_total": 70,
   "under_construction_sites_total": 2,
   "directory_sites_total": 0,
   "dead_sites_total": 580,
-  "ssl_sites_total": 188,
-  "pending_recheck_total": 242,
-  "review_broken_with_products_total": 370,
+  "ssl_sites_total": 189,
+  "pending_recheck_total": 246,
+  "review_broken_with_products_total": 365,
   "review_broken_with_products_by_category": {
-    "dead_or_abandoned": 338,
+    "dead_or_abandoned": 333,
     "parked_or_abandoned": 30,
     "under_construction": 2
   },
@@ -246,18 +246,6 @@
       "products_l2": [
         "spirits",
         "beer"
-      ]
-    },
-    {
-      "id": "osm-way-97667090",
-      "name": "Mühlenladen",
-      "country": "DE",
-      "url": "http://gailertsreuther-muehle.de/default.asp?SID=MBLMBM5",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "flour"
       ]
     },
     {
@@ -513,18 +501,6 @@
         "milk",
         "eggs",
         "honey"
-      ]
-    },
-    {
-      "id": "osm-node-2276198181",
-      "name": "Mühlenladen Engelhardmühle",
-      "country": "DE",
-      "url": "https://www.engelhardmuehle.de/muehlenladen/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "flour"
       ]
     },
     {
@@ -871,18 +847,6 @@
         "asparagus",
         "strawberries",
         "berries"
-      ]
-    },
-    {
-      "id": "osm-node-2196359505",
-      "name": "Mühlenladen Spielberger",
-      "country": "DE",
-      "url": "http://www.spielberger-muehle.de/de/unsere-muehle/zum-muehlenladen.html",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "flour"
       ]
     },
     {
@@ -3222,6 +3186,42 @@
       "products_l2": [
         "honey"
       ]
+    },
+    {
+      "id": "osm-node-6183561167",
+      "name": "Imkerei Rohde",
+      "country": "DE",
+      "url": "http://www.honig-domaene.de/",
+      "status": "under_construction",
+      "reason": "under_construction",
+      "category": "under_construction",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-way-572791023",
+      "name": "Imkerei Tony Hörning",
+      "country": "DE",
+      "url": "http://www.imkerei-hoerning.de/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-way-572791069",
+      "name": "Imkerei Tony Hörning",
+      "country": "DE",
+      "url": "http://www.imkerei-hoerning.de",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
     }
   ],
   "excluded_non_direct_sample": [
@@ -3298,6 +3298,12 @@
       "reason": "beekeeping_equipment_retail"
     },
     {
+      "id": "osm-node-3013042734",
+      "name": "Hofkäserei Stroblberg",
+      "url": "https://www.stroblberg.de/",
+      "reason": "agrochem_or_b2b_industrial"
+    },
+    {
       "id": "osm-node-6650024154",
       "name": "Regiomat",
       "url": "https://www.asamhof-kissing.de/",
@@ -3338,12 +3344,6 @@
       "name": "Автомат • Schönegger Käse-Alm GmbH",
       "url": "https://shop.schoenegger.com/kaese-schmankerl.html",
       "reason": "multi_branch_chain"
-    },
-    {
-      "id": "osm-node-5637004835",
-      "name": "Dehner Bienen",
-      "url": "https://www.dehner-bienen.de/",
-      "reason": "beekeeping_equipment_retail"
     }
   ],
   "directory_sites_sample": [],
@@ -3511,6 +3511,11 @@
       "url": "https://hofladen-winkelmann.jimdo.com/"
     },
     {
+      "id": "osm-way-420253966",
+      "name": "Weingut Loos",
+      "url": "https://weingut-loos.de"
+    },
+    {
       "id": "osm-node-4546401367",
       "name": "Wirth's Hof",
       "url": "https://www.wirths-hof.de"
@@ -3544,11 +3549,6 @@
       "id": "osm-node-3784387963",
       "name": "Hofhammer",
       "url": "https://www.direkt-ab-hof.de/anbieter/evi-und-michael-hofhammer-gbr/"
-    },
-    {
-      "id": "osm-node-8511370889",
-      "name": "Hofladen Griesmühle",
-      "url": "https://www.hofladen-griesmuehle.de/"
     }
   ]
 }

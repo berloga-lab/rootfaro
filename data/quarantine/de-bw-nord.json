@@ -555,7 +555,7 @@
     "name": "W. Marzolph unterm Grasdach",
     "region_id": "de-bw-nord",
     "osm_url": "https://www.openstreetmap.org/node/2315936757",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "quarantine_reason": "producer_no_contacts_or_address"
   },
   {
     "id": "osm-node-2331904176",
@@ -1406,7 +1406,13 @@
     "name": "Weingut Harals Leiner",
     "region_id": "de-bw-nord",
     "osm_url": "https://www.openstreetmap.org/node/4350708021",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:housenumber": "3",
+      "addr:street": "Hauptstraße",
+      "craft": "winery",
+      "name": "Weingut Harals Leiner"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-4366133399",
@@ -1657,7 +1663,7 @@
     "name": "Hoflädle Schäffer",
     "region_id": "de-bw-nord",
     "osm_url": "https://www.openstreetmap.org/node/4586504008",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-4640406948",
@@ -1679,6 +1685,13 @@
     "region_id": "de-bw-nord",
     "osm_url": "https://www.openstreetmap.org/node/4687822937",
     "quarantine_reason": "non_farm_vending"
+  },
+  {
+    "id": "osm-node-4699207279",
+    "name": "Der Mühleladen",
+    "region_id": "de-bw-nord",
+    "osm_url": "https://www.openstreetmap.org/node/4699207279",
+    "quarantine_reason": "empty_products_incomplete"
   },
   {
     "id": "osm-node-4708732196",
@@ -2011,13 +2024,6 @@
       "name": "Destillerie Achim Lingenfelder"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-5405246235",
-    "name": "Sekt- und Weingut Harald Fath",
-    "region_id": "de-bw-nord",
-    "osm_url": "https://www.openstreetmap.org/node/5405246235",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-5405752930",
@@ -2573,7 +2579,7 @@
     "name": "Hofladen Kleinsägmühlerhof",
     "region_id": "de-bw-nord",
     "osm_url": "https://www.openstreetmap.org/node/6721729292",
-    "quarantine_reason": "empty_inferred_only_card"
+    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-6744596296",
@@ -4567,6 +4573,13 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
+    "id": "osm-node-9668030085",
+    "name": "Hofladen Mühlenhof",
+    "region_id": "de-bw-nord",
+    "osm_url": "https://www.openstreetmap.org/node/9668030085",
+    "quarantine_reason": "empty_products_incomplete"
+  },
+  {
     "id": "osm-node-9669786918",
     "name": "Wurstautomat",
     "region_id": "de-bw-nord",
@@ -4961,13 +4974,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-10287953229",
-    "name": "BROW. modern brewery",
-    "region_id": "de-bw-nord",
-    "osm_url": "https://www.openstreetmap.org/node/10287953229",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-10289871560",
     "name": "osm-node-10289871560",
     "region_id": "de-bw-nord",
@@ -4979,7 +4985,7 @@
     "name": "Ottenmühle",
     "region_id": "de-bw-nord",
     "osm_url": "https://www.openstreetmap.org/node/10296986278",
-    "quarantine_reason": "empty_inferred_only_card"
+    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-10300655210",
@@ -5575,13 +5581,6 @@
     "region_id": "de-bw-nord",
     "osm_url": "https://www.openstreetmap.org/node/11308045364",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-11333182184",
-    "name": "Harald Kempf",
-    "region_id": "de-bw-nord",
-    "osm_url": "https://www.openstreetmap.org/node/11333182184",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-11340764280",
@@ -6914,7 +6913,7 @@
     "name": "Hofladen Gut Hohenberg",
     "region_id": "de-bw-nord",
     "osm_url": "https://www.openstreetmap.org/node/12751747292",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-12752192150",
@@ -8377,7 +8376,19 @@
     "name": "Weingut Aldinger",
     "region_id": "de-bw-nord",
     "osm_url": "https://www.openstreetmap.org/way/47360021",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Fellbach",
+      "addr:country": "DE",
+      "addr:housenumber": "22",
+      "addr:postcode": "70734",
+      "addr:street": "Schmerstraße",
+      "building": "yes",
+      "craft": "winery",
+      "name": "Weingut Aldinger",
+      "operator": "Aldinger",
+      "wikidata": "Q2556020"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-53269141",
@@ -8694,6 +8705,13 @@
       "wikidata": "Q382394"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-way-117702173",
+    "name": "Eselsmühle",
+    "region_id": "de-bw-nord",
+    "osm_url": "https://www.openstreetmap.org/way/117702173",
+    "quarantine_reason": "empty_products_incomplete"
   },
   {
     "id": "osm-way-120341482",
@@ -10421,13 +10439,6 @@
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
-    "id": "osm-way-490076772",
-    "name": "Weingut Harald Schäffer",
-    "region_id": "de-bw-nord",
-    "osm_url": "https://www.openstreetmap.org/way/490076772",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-499654494",
     "name": "Klostergut Fremersberg",
     "region_id": "de-bw-nord",
@@ -10880,13 +10891,6 @@
     "name": "Weingut Wieder",
     "region_id": "de-bw-nord",
     "osm_url": "https://www.openstreetmap.org/way/681786484",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-686317743",
-    "name": "Hofladen Billau",
-    "region_id": "de-bw-nord",
-    "osm_url": "https://www.openstreetmap.org/way/686317743",
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
