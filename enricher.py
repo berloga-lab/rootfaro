@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.23 — Under-Construction vs Parked Review Split, Subpage Product Priority, Restaurant & Buffet Detection)
+RootFaro Bot-Enricher (v1.24 — Cached DeepL Notes Translation + Under-Construction Review Split, Subpage Product Priority, Restaurant & Buffet)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -28,6 +28,7 @@ import functools
 import html as html_lib
 import ipaddress
 import json
+import os
 import re
 import socket
 import ssl
@@ -55,10 +56,17 @@ DATA_DIR = ROOT_DIR / "data"
 ALL_POINTS_FILE = DATA_DIR / "all_points.json"
 COUNTRIES_DIR = DATA_DIR / "countries"
 CACHE_FILE = DATA_DIR / "enriched_cache.json"
+NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.23 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.24 (+https://github.com/berloga-lab/rootfaro)"
+DEEPL_LANG_MAP = {
+    "en": "EN-GB", "de": "DE", "nl": "NL", "fr": "FR", "ru": "RU", "uk": "UK",
+    "it": "IT", "es": "ES", "pl": "PL", "cs": "CS", "sk": "SK", "pt": "PT-PT",
+}
+DEFAULT_TRANSLATE_LANGS = ("ru", "en", "de", "uk", "nl", "fr")
+DEFAULT_TRANSLATE_CHAR_BUDGET = 80_000
 MAX_HTML_BYTES = 350_000
 MAX_REDIRECTS = 3
 MAX_SUBPAGES = 4
@@ -3922,6 +3930,158 @@ def _point_missing_priority(p: dict[str, Any]) -> tuple[int, bool]:
     return prio, is_complete
 
 
+def _load_notes_cache() -> dict[str, dict[str, str]]:
+    if not NOTES_CACHE_FILE.exists():
+        return {}
+    try:
+        raw = json.loads(NOTES_CACHE_FILE.read_text(encoding="utf-8"))
+        return raw if isinstance(raw, dict) else {}
+    except Exception as exc:
+        print(f"  [!] Кэш переводов {NOTES_CACHE_FILE} повреждён ({exc}), начинаем с пустого.", flush=True)
+        return {}
+
+
+def _deepl_translate_batch(
+    texts: list[str],
+    target_lang: str,
+    api_key: str,
+    timeout_sec: int = 20,
+) -> list[str] | None:
+    """Translate a batch of strings via DeepL Free/Pro API. Returns list of translations or None on quota/error."""
+    deepl_target = DEEPL_LANG_MAP.get(target_lang.lower())
+    if not deepl_target or not texts or not api_key:
+        return None
+    endpoint = (
+        "https://api-free.deepl.com/v2/translate"
+        if api_key.endswith(":fx")
+        else "https://api.deepl.com/v2/translate"
+    )
+    payload = json.dumps({
+        "text": texts,
+        "target_lang": deepl_target,
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        endpoint,
+        data=payload,
+        method="POST",
+        headers={
+            "Authorization": f"DeepL-Auth-Key {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        items = data.get("translations") or []
+        if len(items) != len(texts):
+            return None
+        return [str(it.get("text") or "").strip() for it in items]
+    except urllib.error.HTTPError as exc:
+        if exc.code == 456:
+            print("  [deepl] Достигнут месячный лимит DeepL (HTTP 456) — сохраняем уже переведённое.", flush=True)
+        elif exc.code == 403:
+            print("  [deepl] Ошибка авторизации DeepL (HTTP 403) — проверьте DEEPL_API_KEY.", flush=True)
+        else:
+            print(f"  [deepl] HTTP {exc.code}: {exc}", flush=True)
+        return None
+    except Exception as exc:
+        print(f"  [deepl] Сбой запроса: {exc}", flush=True)
+        return None
+
+
+def translate_points_notes_with_cache(
+    points: list[dict[str, Any]],
+    target_langs: list[str],
+    api_key: str,
+    char_budget: int = DEFAULT_TRANSLATE_CHAR_BUDGET,
+    dry_run: bool = False,
+) -> tuple[int, int]:
+    """
+    Populate `notes_i18n` on points from persistent `data/notes_i18n_cache.json`.
+    When `api_key` is provided (DEEPL_API_KEY), translates uncached unique `notes` in batches
+    up to `char_budget` chars per run without overwriting native OSM `description:<lang>` tags.
+    Returns (applied_points_count, newly_translated_pairs).
+    """
+    notes_cache = _load_notes_cache()
+    valid_langs = [lg for lg in target_langs if lg in DEEPL_LANG_MAP]
+    if not valid_langs:
+        valid_langs = list(DEFAULT_TRANSLATE_LANGS)
+
+    # Collect unique raw notes across current points
+    unique_notes: list[str] = []
+    seen_notes: set[str] = set()
+    for p in points:
+        raw = str(p.get("notes") or "").strip()
+        if not raw or len(raw) < 3 or len(raw) > 800:
+            continue
+        if raw not in seen_notes:
+            seen_notes.add(raw)
+            unique_notes.append(raw)
+
+    newly_translated = 0
+    chars_used = 0
+    cache_dirty = False
+
+    if api_key and unique_notes and char_budget > 0:
+        quota_hit = False
+        for lang in valid_langs:
+            if quota_hit or chars_used >= char_budget:
+                break
+            missing_for_lang: list[str] = []
+            for raw in unique_notes:
+                cached_map = notes_cache.get(raw)
+                if cached_map and cached_map.get(lang):
+                    continue
+                if chars_used + len(raw) > char_budget and missing_for_lang:
+                    break
+                if chars_used + len(raw) <= char_budget:
+                    missing_for_lang.append(raw)
+                    chars_used += len(raw)
+            if not missing_for_lang:
+                continue
+
+            for idx in range(0, len(missing_for_lang), 40):
+                batch = missing_for_lang[idx: idx + 40]
+                translated_batch = _deepl_translate_batch(batch, lang, api_key)
+                if translated_batch is None:
+                    quota_hit = True
+                    break
+                for src_txt, tr_txt in zip(batch, translated_batch):
+                    if tr_txt:
+                        notes_cache.setdefault(src_txt, {})[lang] = tr_txt
+                        newly_translated += 1
+                        cache_dirty = True
+
+        if cache_dirty and not dry_run:
+            save_json(NOTES_CACHE_FILE, notes_cache, compact=True)
+        if newly_translated:
+            print(
+                f"  [deepl] Переведено новых пар (текст×язык): {newly_translated} (~{chars_used} симв., кэш: {len(notes_cache)} строк)",
+                flush=True,
+            )
+
+    applied_points = 0
+    for p in points:
+        raw = str(p.get("notes") or "").strip()
+        if not raw:
+            continue
+        cached_map = notes_cache.get(raw)
+        if not cached_map:
+            continue
+        cur_i18n = dict(p.get("notes_i18n") or {})
+        pt_changed = False
+        for lang, tr_txt in cached_map.items():
+            if tr_txt and not cur_i18n.get(lang):
+                cur_i18n[lang] = tr_txt
+                pt_changed = True
+        if pt_changed:
+            p["notes_i18n"] = cur_i18n
+            applied_points += 1
+
+    return applied_points, newly_translated
+
+
 def _point_has_non_site_products(p: dict[str, Any]) -> bool:
     """Return True if the point already has product descriptions from OSM/manual data (excluding site-scraped tags)."""
     if p.get("price_list"):
@@ -3938,7 +4098,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.23")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.24")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -3948,6 +4108,8 @@ def main() -> None:
     parser.add_argument("--url", default="", help="Точечная проверка одного URL или домена (например, hof-wahlkamp.de)")
     parser.add_argument("--force", action="store_true", help="Игнорировать TTL кэша для выбранных сайтов")
     parser.add_argument("--dry-run", action="store_true", help="Проверить сайты без записи файлов на диск")
+    parser.add_argument("--translate-langs", default="", help="Языки перевода notes через DeepL (например, ru,en,de,uk,nl,fr или all)")
+    parser.add_argument("--translate-char-budget", type=int, default=DEFAULT_TRANSLATE_CHAR_BUDGET, help="Лимит символов DeepL за запуск")
     args = parser.parse_args()
 
     run_started = time.monotonic()
@@ -4080,7 +4242,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.23: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.24: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -4448,6 +4610,28 @@ def main() -> None:
             flush=True,
         )
     kept_points = final_kept_points
+
+    # Populate localized notes_i18n from persistent cache (and DeepL Free API when DEEPL_API_KEY is configured)
+    deepl_key = os.environ.get("DEEPL_API_KEY", "").strip()
+    raw_t_langs = (args.translate_langs or os.environ.get("DEEPL_TARGET_LANGS", "")).strip().lower()
+    if raw_t_langs == "all":
+        t_langs = list(DEEPL_LANG_MAP.keys())
+    elif raw_t_langs:
+        t_langs = [x.strip() for x in re.split(r"[,\s;]+", raw_t_langs) if x.strip()]
+    else:
+        t_langs = list(DEFAULT_TRANSLATE_LANGS)
+    translated_notes_pts, newly_translated_notes = translate_points_notes_with_cache(
+        kept_points,
+        target_langs=t_langs,
+        api_key=deepl_key,
+        char_budget=args.translate_char_budget,
+        dry_run=args.dry_run,
+    )
+    if translated_notes_pts:
+        print(
+            f"  Локализовано описаний «О точке» (notes_i18n): {translated_notes_pts} карточек (новых переводов: {newly_translated_notes})",
+            flush=True,
+        )
 
     # Save only changed per-country shards (data/countries/<cc>.json) to keep I/O and git diffs minimal
     by_country: dict[str, list[dict[str, Any]]] = {}
