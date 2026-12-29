@@ -53150,6 +53150,72 @@
     "osm_url": "https://www.openstreetmap.org/node/13417849254"
   },
   {
+    "id": "osm-node-14528077701",
+    "name": "Hausbrauerei Weinert",
+    "name_is_fallback": false,
+    "lat": 49.344088,
+    "lon": 9.134478,
+    "region_id": "de-bw-nord",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Heinrich-von-Kleist-Straße 4",
+      "postcode": "74821",
+      "city": null,
+      "formatted": "Heinrich-von-Kleist-Straße 4, 74821"
+    },
+    "contacts": {
+      "website": "https://www.813r.de",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": true,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14528077701"
+  },
+  {
     "id": "osm-way-32933764",
     "name": "Hofladen Glaser",
     "name_is_fallback": false,
@@ -75135,6 +75201,79 @@
     "osm_url": "https://www.openstreetmap.org/node/10959259723"
   },
   {
+    "id": "osm-node-11009112039",
+    "name": "Finkenhof - Feldfrüchte",
+    "name_is_fallback": false,
+    "lat": 49.540143,
+    "lon": 8.30419,
+    "region_id": "de-bw-nord",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "eggs",
+      "ice_cream"
+    ],
+    "products_confirmed": [
+      "milk",
+      "eggs",
+      "ice_cream"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11009112039"
+  },
+  {
     "id": "osm-node-11212000509",
     "name": "Weingut Isegrim",
     "name_is_fallback": false,
@@ -84706,76 +84845,6 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9748955509"
-  },
-  {
-    "id": "osm-node-11009112039",
-    "name": "Finkenhof - Feldfrüchte",
-    "name_is_fallback": false,
-    "lat": 49.540143,
-    "lon": 8.30419,
-    "region_id": "de-bw-nord",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "milk",
-      "eggs",
-      "ice_cream"
-    ],
-    "products_confirmed": [
-      "milk",
-      "eggs",
-      "ice_cream"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11009112039"
   },
   {
     "id": "osm-node-11323279528",
