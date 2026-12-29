@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.33 — Browser-UA Fallback on 403/Timeout, Fixed --url 15s Timeout, Compound Cheese Rule, IPv4-First Opener)
+RootFaro Bot-Enricher (v1.34 — Vending-Manufacturer Link Filter, Browser-UA Fallback, IPv4-First Opener, Vending-Stock Support)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.33 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.34 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -172,6 +172,29 @@ PARKED_DOMAINS = (
 # Known association / multi-farm directory domains (link should be hidden, not scraped as a single farm)
 DIRECTORY_DOMAINS = (
     "hmlry.fi",
+    # Vending machine manufacturers/suppliers (hide manufacturer link while keeping the real farm vending point)
+    "hensing.de",
+    "hensing-gmbh.de",
+    "regiomat.de",
+    "stuewer.de",
+    "stüwer.de",
+    "brunimat.com",
+    "brunimat.ch",
+    "brunimat.de",
+    "roesler-automaten.de",
+    "rösler-automaten.de",
+    "sielaff.de",
+    "sielaff.com",
+    "sandenvendo.eu",
+    "sandenvendo.de",
+    "milch-automat.de",
+    "milchtankstelle.com",
+    "df-automaten.de",
+    "vendomat.de",
+    "automaten-seitz.de",
+    "automaten-herzog.de",
+    "hofladen-automaten.de",
+    "bauernhof-automaten.de",
 )
 
 # Sites currently being built / under construction (kept if point has product descriptions, queued for review)
@@ -268,7 +291,17 @@ DIRECTORY_CONTENT_RE = re.compile(
     r"отфильтруйте\s+отображаемые\s+на\s+карте\s+точки|"
     r"под\s+картой\s+вы\s+найд[её]те\s+точки\s+продаж|"
     r"annuaire\s+des\s+producteurs|trouver\s+un\s+producteur\s+près\s+de\s+chez\s+vous|"
-    r"find\s+(?:all|nearest)\s+farm\s+shops\s+on\s+the\s+map"
+    r"find\s+(?:all|nearest)\s+farm\s+shops\s+on\s+the\s+map|"
+    # Vending machine manufacturers/suppliers accidentally tagged as website= on OSM vending nodes
+    r"(?:führende[rn]?\s+)?(?:anbieter|hersteller)\s+(?:von\s+)?(?:verkaufs|waren|lebensmittel|milch|hof|regio)?automaten|"
+    r"automatenhersteller|automatenlösungen|automatenloesungen|automatenkonfigurator|"
+    r"(?:verkaufs|waren|milch|hof|regio)automaten\s+(?:kaufen|mieten|leasen|finanzieren|konfigurieren)|"
+    r"ihren\s+(?:eigenen\s+)?(?:verkaufs|waren|milch|hof)?automaten\s+(?:kaufen|mieten|leasen|konfigurieren)|"
+    r"vending\s+machine\s+(?:manufacturer|supplier|solutions?|for\s+sale|leasing)|"
+    r"verkoopautomaten\s+(?:kopen|huren|leasen|fabrikant|leverancier)|"
+    r"fabricant\s+de\s+distributeurs?\s+automatiques?|"
+    r"produttore\s+di\s+distributori\s+automatici|"
+    r"(?:ведущих\s+)?(?:поставщик(?:ов|и)?|производител(?:ь|ей|и))\s+(?:торговых|вендинговых)\s+автоматов"
     r")",
     re.I,
 )
@@ -4617,7 +4650,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.33")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.34")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4763,7 +4796,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.33: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.34: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -4925,12 +4958,20 @@ def main() -> None:
         normalize_point_hygiene(p)
         contacts = p.get("contacts") or {}
         url = contacts.get("website")
+        if url and is_directory_domain(url) and url not in cache:
+            directory_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
+            contacts["website"] = None
+            p["contacts"] = contacts
+            strip_site_enrichment_from_point(p)
+            recompute_data_quality(p)
+            kept_points.append(p)
+            continue
         if not url or url not in cache:
             recompute_data_quality(p)
             kept_points.append(p)
             continue
         c = cache[url]
-        st = c.get("status")
+        st = "directory" if is_directory_domain(url) else c.get("status")
         if filter_url and url in url_candidates and st != "ok":
             pid_key = str(p.get("id") or url)
             print(f"\n--- DIAGNOSTIC [--url {filter_url}] {p.get('name')} ({pid_key}) ---", flush=True)

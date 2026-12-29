@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v3.15 — IPv4-First Network Opener, Boundary-Safe Chain Stopwords, Milchtankstelle-Safe Fuel Filter, Atomic Writes)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.16 — Strip Vending-Manufacturer URLs, IPv4-First Network Opener, Boundary-Safe Chain Stopwords)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -63,7 +63,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.15 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.16 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 35
 HTTP_TIMEOUT = 45
 REGION_DEADLINE_SEC = 90
@@ -163,6 +163,29 @@ STRIP_WEBSITE_DOMAINS = (
     "hugedomains.com",
     "bodis.com",
     "parkingcrew.net",
+    # Vending machine manufacturers/suppliers often mistakenly tagged as website= on OSM vending nodes
+    "hensing.de",
+    "hensing-gmbh.de",
+    "regiomat.de",
+    "stuewer.de",
+    "stüwer.de",
+    "brunimat.com",
+    "brunimat.ch",
+    "brunimat.de",
+    "roesler-automaten.de",
+    "rösler-automaten.de",
+    "sielaff.de",
+    "sielaff.com",
+    "sandenvendo.eu",
+    "sandenvendo.de",
+    "milch-automat.de",
+    "milchtankstelle.com",
+    "df-automaten.de",
+    "vendomat.de",
+    "automaten-seitz.de",
+    "automaten-herzog.de",
+    "hofladen-automaten.de",
+    "bauernhof-automaten.de",
 )
 
 # Social networks & messaging channels: kept clickable if present, but not treated as verified standalone websites
@@ -3103,7 +3126,7 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.15")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.16")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")
