@@ -3290,6 +3290,69 @@
     "osm_timestamp": "2025-05-05T19:00:26Z"
   },
   {
+    "id": "osm-node-11141472946",
+    "name": "Litzbachhof",
+    "name_is_fallback": false,
+    "lat": 50.178082,
+    "lon": 7.040269,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Fr 15:00-18:00; Sa 10:00-13:00",
+      "self_service": null,
+      "raw": "Fr 15:00-18:00; Sa 10:00-13:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Litzbachhof 1",
+      "postcode": "56828",
+      "city": "Alflen",
+      "formatted": "Litzbachhof 1, 56828 Alflen"
+    },
+    "contacts": {
+      "website": "https://www.litzbachhof.de/",
+      "phone": "+49 2678 735"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11141472946",
+    "osm_timestamp": "2023-11-08T17:02:04Z"
+  },
+  {
     "id": "osm-node-11958838347",
     "name": "Bauernhof Nußbaum",
     "name_is_fallback": false,
@@ -4010,6 +4073,89 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5400641422",
     "osm_timestamp": "2026-05-11T03:23:29Z"
+  },
+  {
+    "id": "osm-node-5839468093",
+    "name": "Milchtankstelle Schümmer",
+    "name_is_fallback": false,
+    "lat": 50.818551,
+    "lon": 6.15776,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk",
+      "beef",
+      "vegetables",
+      "fruit"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk",
+      "beef",
+      "vegetables",
+      "fruit"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": "Hauptstraße 172",
+      "postcode": "52146",
+      "city": "Würselen",
+      "formatted": "Hauptstraße 172, 52146 Würselen"
+    },
+    "contacts": {
+      "website": "https://www.hofladen-bauernladen.info/adressen/wuerselen-milchtankstelle-schuemmer__48384.php",
+      "phone": "+49 2405 71288"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "An der Milch-Tankstelle von Karl-Heinz Schümmer in Würselen bekommt man von Montag bis Samstag von 6.30 Uhr bis 19 Uhr und am Sonntag von 7-9 Uhr und 18-19 Uhr frische Milch. Zudem gibt es Obst und Gemüse nach Jahreszeit und alle 6 Wochen Rindfleisch.",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5839468093",
+    "osm_timestamp": "2026-07-28T15:03:38Z"
   },
   {
     "id": "osm-node-6854373248",
@@ -4906,6 +5052,75 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/4715723498",
     "osm_timestamp": "2024-06-22T14:59:51Z"
+  },
+  {
+    "id": "osm-node-5213125555",
+    "name": "Weinkellerei Einig-Zenzen",
+    "name_is_fallback": false,
+    "lat": 50.232537,
+    "lon": 7.15609,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Carl-Friedrich-Benz-Straße 8",
+      "postcode": "56759",
+      "city": "Kaisersesch",
+      "formatted": "Carl-Friedrich-Benz-Straße 8, 56759 Kaisersesch"
+    },
+    "contacts": {
+      "website": "https://www.einig-zenzen.de/",
+      "phone": "+49 2653 99070"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5213125555",
+    "osm_timestamp": "2019-03-08T08:08:35Z"
   },
   {
     "id": "osm-node-5645689597",
@@ -5859,7 +6074,7 @@
     "id": "osm-way-150077022",
     "name": "Weingut Bäcker",
     "name_is_fallback": false,
-    "lat": 50.53323,
+    "lat": 50.533229,
     "lon": 7.081699,
     "region_id": "de-nrw-aachen-eifel",
     "country": "DE",
@@ -6124,7 +6339,7 @@
     "name": "Weingut Kurth",
     "name_is_fallback": false,
     "lat": 50.539414,
-    "lon": 7.104211,
+    "lon": 7.10421,
     "region_id": "de-nrw-aachen-eifel",
     "country": "DE",
     "categories": [
@@ -7277,6 +7492,69 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/226610590",
     "osm_timestamp": "2022-03-09T12:01:32Z"
+  },
+  {
+    "id": "osm-node-3726589167",
+    "name": "Waldhof",
+    "name_is_fallback": false,
+    "lat": 50.188545,
+    "lon": 7.020232,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Peterskaul 41",
+      "postcode": "56828",
+      "city": "Alflen",
+      "formatted": "Peterskaul 41, 56828 Alflen"
+    },
+    "contacts": {
+      "website": "http://www.waldhof-alflen.de",
+      "phone": "+49 2678 347"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3726589167",
+    "osm_timestamp": "2019-05-22T19:53:42Z"
   },
   {
     "id": "osm-node-4705308992",
@@ -9183,6 +9461,75 @@
     "osm_timestamp": "2026-10-13T18:36:38Z"
   },
   {
+    "id": "osm-node-13462703577",
+    "name": "Weinmanufaktur Hubertus",
+    "name_is_fallback": false,
+    "lat": 50.162973,
+    "lon": 7.200221,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Fr 18:00+, Sa,Su 13:00+, \"nach Voranmeldung\"",
+      "self_service": null,
+      "raw": "Fr 18:00+, Sa,Su 13:00+, \"nach Voranmeldung\""
+    },
+    "payments": [],
+    "address": {
+      "street": "Moselstraße 9",
+      "postcode": "56818",
+      "city": "Klotten",
+      "formatted": "Moselstraße 9, 56818 Klotten"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/13462703577",
+    "osm_timestamp": "2026-08-01T21:13:39Z"
+  },
+  {
     "id": "osm-way-164081206",
     "name": "Forschungsstelle für Bienenkunde",
     "name_is_fallback": false,
@@ -10204,6 +10551,75 @@
     "osm_timestamp": "2026-03-08T09:30:29Z"
   },
   {
+    "id": "osm-node-5303722571",
+    "name": "Imkerei Eifelgold",
+    "name_is_fallback": false,
+    "lat": 50.240287,
+    "lon": 7.113223,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "beekeeper",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "honey"
+    ],
+    "products_confirmed": [
+      "honey"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Eppenberger Straße 16",
+      "postcode": "56761",
+      "city": "Masburg",
+      "formatted": "Eppenberger Straße 16, 56761 Masburg"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 2653 8947"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5303722571",
+    "osm_timestamp": "2019-04-16T14:45:40Z"
+  },
+  {
     "id": "osm-node-6764777850",
     "name": "Hofverkauf Berta Roevenich",
     "name_is_fallback": false,
@@ -10564,6 +10980,69 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/10813989590",
     "osm_timestamp": "2023-12-17T11:53:17Z"
+  },
+  {
+    "id": "osm-node-11141375548",
+    "name": "Natürchlich Ehlen",
+    "name_is_fallback": false,
+    "lat": 50.17846,
+    "lon": 7.036884,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": "Kreuzweg",
+      "postcode": "56828",
+      "city": "Alflen",
+      "formatted": "Kreuzweg, 56828 Alflen"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11141375548",
+    "osm_timestamp": "2023-08-24T13:20:11Z"
   },
   {
     "id": "osm-node-11688663697",
@@ -11413,6 +11892,78 @@
     "osm_timestamp": "2026-08-25T20:49:03Z"
   },
   {
+    "id": "osm-node-3558108809",
+    "name": "Hühner-Eier. Hen's eggs",
+    "name_is_fallback": false,
+    "lat": 50.216174,
+    "lon": 7.102909,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat"
+    ],
+    "products_l2": [
+      "eggs",
+      "poultry"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "poultry"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Weierhof 1c",
+      "postcode": "56759",
+      "city": "Leienkaul",
+      "formatted": "Weierhof 1c, 56759 Leienkaul"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3558108809",
+    "osm_timestamp": "2023-01-06T11:55:12Z"
+  },
+  {
     "id": "osm-node-5643625610",
     "name": "Автомат • Kernbachhof",
     "name_is_fallback": true,
@@ -12045,6 +12596,147 @@
     "osm_timestamp": "2023-03-31T16:32:00Z"
   },
   {
+    "id": "osm-node-11140677290",
+    "name": "Kartoffelkiste",
+    "name_is_fallback": false,
+    "lat": 50.176468,
+    "lon": 7.036655,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "potatoes"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "potatoes"
+    ],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 35,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11140677290",
+    "osm_timestamp": "2023-08-24T09:21:11Z"
+  },
+  {
+    "id": "osm-node-11476412969",
+    "name": "Молокомат 24/7",
+    "name_is_fallback": true,
+    "lat": 50.236384,
+    "lon": 6.656981,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": "24/7",
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "Bio-Milchtankstelle",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11476412969",
+    "osm_timestamp": "2026-04-21T15:05:16Z"
+  },
+  {
     "id": "osm-node-12108486301",
     "name": "Фермерский автомат • Мёд",
     "name_is_fallback": true,
@@ -12648,6 +13340,69 @@
     "osm_timestamp": "2026-11-13T15:47:09Z"
   },
   {
+    "id": "osm-node-11141095289",
+    "name": "Alfler Wiesen-Ei",
+    "name_is_fallback": false,
+    "lat": 50.175137,
+    "lon": 7.035294,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "24/7",
+      "self_service": null,
+      "raw": "24/7"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11141095289",
+    "osm_timestamp": "2023-08-24T13:15:20Z"
+  },
+  {
     "id": "osm-node-12163559275",
     "name": "Imkerei Reiner Haas",
     "name_is_fallback": false,
@@ -12934,6 +13689,78 @@
     "osm_timestamp": "2025-09-27T03:58:46Z"
   },
   {
+    "id": "osm-node-14134587674",
+    "name": "Автомат • Automatenhelden",
+    "name_is_fallback": true,
+    "lat": 50.745848,
+    "lon": 6.061321,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": true,
+    "is_vending": true,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "🍫🥤 Snackpause rund um die Uhr!\nUnser Outdoor-Snackautomat der Automatenhelden an der Waldschenke in Aachen ist 24/7 für euch da! 🙌\nEgal ob süß, salzig oder ein kühles Getränk – einfach vorbeikommen, auswählen und genießen! 😋\n📍 Waldschenke Aachen\nLütticher",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 10,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14134587674",
+    "osm_timestamp": "2026-08-30T09:18:32Z"
+  },
+  {
     "id": "osm-node-12513911803",
     "name": "Фермерский автомат • Яйца, Мясо",
     "name_is_fallback": true,
@@ -13146,6 +13973,80 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3667157970",
     "osm_timestamp": "2015-11-28T19:40:43Z"
+  },
+  {
+    "id": "osm-node-3686141225",
+    "name": "Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 50.438352,
+    "lon": 6.618412,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [
+      "cash"
+    ],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3686141225",
+    "osm_timestamp": "2024-02-11T12:40:24Z"
   },
   {
     "id": "osm-node-9502772737",
@@ -13430,6 +14331,152 @@
     "osm_timestamp": "2023-05-29T15:20:39Z"
   },
   {
+    "id": "osm-node-3067201490",
+    "name": "Milchtankstelle",
+    "name_is_fallback": false,
+    "lat": 50.539674,
+    "lon": 6.22748,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "farm_shop",
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "milk",
+      "raw_milk",
+      "eggs",
+      "cheese"
+    ],
+    "products_confirmed": [
+      "milk"
+    ],
+    "products_inferred": [
+      "raw_milk",
+      "eggs",
+      "cheese"
+    ],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "milk;cheese;eggs",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3067201490",
+    "osm_timestamp": "2016-07-02T09:24:47Z"
+  },
+  {
+    "id": "osm-node-5999886955",
+    "name": "Автомат • Nellehof",
+    "name_is_fallback": true,
+    "lat": 50.231806,
+    "lon": 7.141919,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5999886955",
+    "osm_timestamp": "2021-10-24T07:57:22Z"
+  },
+  {
     "id": "osm-node-6755729778",
     "name": "Biomilch",
     "name_is_fallback": false,
@@ -13497,6 +14544,144 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/6755729778",
     "osm_timestamp": "2025-12-12T07:19:40Z"
+  },
+  {
+    "id": "osm-node-8149915028",
+    "name": "Автомат • Metzgerei Wiersch",
+    "name_is_fallback": true,
+    "lat": 50.230148,
+    "lon": 7.138793,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "meat"
+    ],
+    "products_l2": [
+      "meat_general"
+    ],
+    "products_confirmed": [
+      "meat_general"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/8149915028",
+    "osm_timestamp": "2023-10-14T18:08:39Z"
+  },
+  {
+    "id": "osm-node-9927711765",
+    "name": "Автомат с яйцами",
+    "name_is_fallback": true,
+    "lat": 50.242002,
+    "lon": 7.117131,
+    "region_id": "de-nrw-aachen-eifel",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9927711765",
+    "osm_timestamp": "2026-09-29T16:01:48Z"
   },
   {
     "id": "osm-node-10616179437",

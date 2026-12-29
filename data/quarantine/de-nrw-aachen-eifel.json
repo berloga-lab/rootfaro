@@ -73,25 +73,11 @@
     "quarantine_reason": "empty_inferred_only_card"
   },
   {
-    "id": "osm-node-3067201490",
-    "name": "Milchtankstelle",
-    "region_id": "de-nrw-aachen-eifel",
-    "osm_url": "https://www.openstreetmap.org/node/3067201490",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-3649011403",
     "name": "Автомат • Nessler Hof",
     "region_id": "de-nrw-aachen-eifel",
     "osm_url": "https://www.openstreetmap.org/node/3649011403",
     "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-node-3686141225",
-    "name": "Milchtankstelle",
-    "region_id": "de-nrw-aachen-eifel",
-    "osm_url": "https://www.openstreetmap.org/node/3686141225",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-3771527011",
@@ -239,13 +225,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-5839468093",
-    "name": "Milchtankstelle Schümmer",
-    "region_id": "de-nrw-aachen-eifel",
-    "osm_url": "https://www.openstreetmap.org/node/5839468093",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-5841902519",
     "name": "Фермерская лавка",
     "region_id": "de-nrw-aachen-eifel",
@@ -342,6 +321,13 @@
     "region_id": "de-nrw-aachen-eifel",
     "osm_url": "https://www.openstreetmap.org/node/8225292555",
     "quarantine_reason": "empty_card_no_data"
+  },
+  {
+    "id": "osm-node-8355083716",
+    "name": "osm-node-8355083716",
+    "region_id": "de-nrw-aachen-eifel",
+    "osm_url": "https://www.openstreetmap.org/node/8355083716",
+    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-8450187138",
@@ -542,11 +528,25 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
+    "id": "osm-node-11049607321",
+    "name": "Honighandel Doll",
+    "region_id": "de-nrw-aachen-eifel",
+    "osm_url": "https://www.openstreetmap.org/node/11049607321",
+    "quarantine_reason": "empty_inferred_only_card"
+  },
+  {
     "id": "osm-node-11081198305",
     "name": "osm-node-11081198305",
     "region_id": "de-nrw-aachen-eifel",
     "osm_url": "https://www.openstreetmap.org/node/11081198305",
     "quarantine_reason": "non_farm_vending"
+  },
+  {
+    "id": "osm-node-11234582205",
+    "name": "Автомат • Fleischerei Weingart",
+    "region_id": "de-nrw-aachen-eifel",
+    "osm_url": "https://www.openstreetmap.org/node/11234582205",
+    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-11247948560",
@@ -607,13 +607,6 @@
     "region_id": "de-nrw-aachen-eifel",
     "osm_url": "https://www.openstreetmap.org/node/11470971877",
     "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-node-11476412969",
-    "name": "osm-node-11476412969",
-    "region_id": "de-nrw-aachen-eifel",
-    "osm_url": "https://www.openstreetmap.org/node/11476412969",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-11482606506",
@@ -770,7 +763,7 @@
     "name": "osm-node-12964463824",
     "region_id": "de-nrw-aachen-eifel",
     "osm_url": "https://www.openstreetmap.org/node/12964463824",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-13028335060",
@@ -869,13 +862,6 @@
     "region_id": "de-nrw-aachen-eifel",
     "osm_url": "https://www.openstreetmap.org/node/13928632832",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-14134587674",
-    "name": "osm-node-14134587674",
-    "region_id": "de-nrw-aachen-eifel",
-    "osm_url": "https://www.openstreetmap.org/node/14134587674",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-14293926696",
@@ -998,6 +984,18 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
+    "id": "osm-way-582998606",
+    "name": "osm-way-582998606",
+    "region_id": "de-nrw-aachen-eifel",
+    "osm_url": "https://www.openstreetmap.org/way/582998606",
+    "tags": {
+      "area": "yes",
+      "craft": "beekeeper",
+      "description": "Honig aus dem Botanischen Garten"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
     "id": "osm-way-600578615",
     "name": "osm-way-600578615",
     "region_id": "de-nrw-aachen-eifel",
@@ -1059,17 +1057,5 @@
     "region_id": "de-nrw-aachen-eifel",
     "osm_url": "https://www.openstreetmap.org/way/1548616429",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-way-582998606",
-    "name": "osm-way-582998606",
-    "region_id": "de-nrw-aachen-eifel",
-    "osm_url": "https://www.openstreetmap.org/way/582998606",
-    "tags": {
-      "area": "yes",
-      "craft": "beekeeper",
-      "description": "Honig aus dem Botanischen Garten"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
   }
 ]
