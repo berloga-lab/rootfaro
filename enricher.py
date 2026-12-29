@@ -32,6 +32,7 @@ import os
 import re
 import socket
 import ssl
+import tempfile
 import threading
 import time
 import zlib
@@ -61,7 +62,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.27 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.29 (+https://github.com/berloga-lab/rootfaro)"
 DEEPL_LANG_MAP = {
     "en": "EN-GB", "de": "DE", "nl": "NL", "fr": "FR", "ru": "RU", "uk": "UK",
     "it": "IT", "es": "ES", "pl": "PL", "cs": "CS", "sk": "SK", "pt": "PT-PT",
@@ -77,6 +78,8 @@ SLOW_HOST_THRESHOLD_SEC = 5.0
 COMPLETE_OK_TTL_HOURS = 90 * 24  # 90 days for already-complete healthy cards
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
+OSM_STALE_DAYS = 365  # When OSM object was last edited > 1 year ago, website becomes primary source
+SITE_PRIMARY_MIN_PRODUCTS = 3  # Minimum website products to treat site catalog as complete without OSM supplement
 EXTRACT_VERSION = 18  # Re-enriches ok entries with v1.27 IDN/Punycode & Unicode URL support (fixes umlaut domains & /öffnungszeiten), &nbsp; normalization, country-scoped keywords & 650KB cap
 
 # Differentiated cache TTL (hours) by status
@@ -3401,33 +3404,87 @@ def _is_bare_postcode_or_city(addr: dict[str, Any]) -> bool:
     return False
 
 
+def is_osm_point_stale(p: dict[str, Any], ref_now: datetime | None = None) -> bool:
+    """Return True if the point is non-manual and its last OSM edit is older than OSM_STALE_DAYS (365d)."""
+    if str(p.get("source") or "").startswith("manual"):
+        return False
+    ts_str = str(p.get("osm_timestamp") or "").strip()
+    if not ts_str:
+        return False
+    try:
+        dt = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        else:
+            dt = dt.astimezone(timezone.utc)
+        now = ref_now or utc_now()
+        return (now - dt) > timedelta(days=OSM_STALE_DAYS)
+    except Exception:
+        return False
+
+
+def _site_address_is_complete_and_plausible(cur_addr: dict[str, Any], site_addr: dict[str, Any]) -> bool:
+    """Ensure a website address has street+number, postcode and city, and stays in the same postal zone/city if OSM had one."""
+    s_street = str(site_addr.get("street") or "").strip()
+    s_pc = _normalize_postcode(str(site_addr.get("postcode") or ""))
+    s_city = str(site_addr.get("city") or "").strip()
+    if not (s_street and s_pc and s_city):
+        return False
+    if not re.search(r"(?:\d|s\.?n\.?c\.?)", s_street, re.I):
+        return False
+
+    cur_pc = _normalize_postcode(str(cur_addr.get("postcode") or ""))
+    cur_city = str(cur_addr.get("city") or "").strip().lower()
+    if cur_pc:
+        c_digs = re.sub(r"\D", "", cur_pc)
+        s_digs = re.sub(r"\D", "", s_pc)
+        same_zone = bool(len(c_digs) >= 2 and len(s_digs) >= 2 and c_digs[:2] == s_digs[:2])
+        same_city = bool(cur_city and s_city and (cur_city in s_city.lower() or s_city.lower() in cur_city))
+        if not (same_zone or same_city):
+            return False
+    return True
+
+
 def apply_enrichment_to_point(
     p: dict[str, Any],
     ext: dict[str, Any],
     replace_site_data: bool = True,
+    ref_now: datetime | None = None,
 ) -> tuple[bool, int]:
     """
     Merge website-extracted data into a point while preserving OSM provenance.
-    When `replace_site_data=True`, stale site-derived tags (`products_from_site`,
-    `products_l1_from_site`, `payments_from_site`, `hours.from_site`, `preorder_schedule`,
-    `delivery_areas`, `order_methods`) are cleanly replaced with the latest extraction so
-    removed junk tags never linger across enricher upgrades.
+    Source priority rule:
+      - If OSM object was last edited > 1 year ago (non-manual), the website is primary
+        whenever it has sufficient data for a field; sparse/missing website fields are
+        supplemented from OSM (with reversible backups in case the site later disappears).
+      - If OSM object was edited <= 1 year ago (or is manual), OSM stays primary and the
+        website only supplements missing data.
     Returns (changed, newly_added_site_products_count).
     """
     changed = False
     newly_added = 0
+    osm_stale = is_osm_point_stale(p, ref_now=ref_now)
 
-    # 1. Products: keep OSM-confirmed/inferred tags untouched, replace stale website findings cleanly
+    # 1. Products: if OSM > 1 year old & website has a rich catalog (>=3 items), website leads;
+    # otherwise supplement website items with OSM confirmed/inferred products.
     old_l1 = list(p.get("products_l1") or [])
     old_l1_from_site = list(p.get("products_l1_from_site") or [])
     old_l2 = list(p.get("products_l2") or [])
     old_from_site = list(p.get("products_from_site") or [])
 
-    confirmed_list = list(p.get("products_confirmed") or [])
-    inferred_list = list(p.get("products_inferred") or [])
-    confirmed_set = set(confirmed_list)
-    inferred_set = set(inferred_list)
-    has_split_osm = ("products_confirmed" in p) or ("products_inferred" in p)
+    prod_backup = p.get("products_osm_backup")
+    if isinstance(prod_backup, dict):
+        orig_confirmed = list(prod_backup.get("confirmed") or [])
+        orig_inferred = list(prod_backup.get("inferred") or [])
+        orig_l1 = list(prod_backup.get("l1") or [])
+    else:
+        orig_confirmed = list(p.get("products_confirmed") or [])
+        orig_inferred = list(p.get("products_inferred") or [])
+        old_l1_site_set_init = set(old_l1_from_site)
+        orig_l1 = [k for k in old_l1 if k not in old_l1_site_set_init]
+
+    confirmed_set = set(orig_confirmed)
+    has_split_osm = ("products_confirmed" in p) or ("products_inferred" in p) or isinstance(prod_backup, dict)
 
     ext_l1 = list(ext.get("products_l1") or [])
     ext_l2 = list(ext.get("products_l2") or [])
@@ -3461,50 +3518,83 @@ def apply_enrichment_to_point(
         if not any(k in ext_l2 for k in ("raw_milk", "milk", "cheese", "butter", "yogurt", "eggs", "ice_cream", "dairy_general")):
             ext_l1 = [k for k in ext_l1 if k != "dairy_eggs"]
 
-    if replace_site_data:
-        old_l1_site_set = set(old_l1_from_site)
-        base_l1 = [k for k in old_l1 if k not in old_l1_site_set]
-        new_l1 = list(base_l1)
-        new_l1_from_site: list[str] = []
-        for k in ext_l1:
-            if k not in new_l1:
-                new_l1.append(k)
-                new_l1_from_site.append(k)
+    site_leads_products = bool(replace_site_data and osm_stale and len(ext_l2) >= SITE_PRIMARY_MIN_PRODUCTS)
 
-        if has_split_osm:
-            base_l2: list[str] = []
-            for k in confirmed_list + inferred_list:
-                if k not in base_l2:
-                    base_l2.append(k)
-        else:
-            old_site_set = set(old_from_site)
-            base_l2 = [k for k in old_l2 if k not in old_site_set]
-
-        new_l2 = list(base_l2)
-        new_from_site: list[str] = []
-        for k in ext_l2:
-            if k not in confirmed_set and k not in new_from_site:
-                new_from_site.append(k)
-            if k not in new_l2:
-                new_l2.append(k)
-                if k not in old_l2:
-                    newly_added += 1
-    else:
-        new_l1 = list(old_l1)
-        new_l1_from_site = list(old_l1_from_site)
-        for k in ext_l1:
-            if k not in new_l1:
-                new_l1.append(k)
-                if k not in new_l1_from_site:
-                    new_l1_from_site.append(k)
-        new_l2 = list(old_l2)
-        new_from_site = list(old_from_site)
-        for k in ext_l2:
-            if k not in confirmed_set and k not in new_from_site:
-                new_from_site.append(k)
-            if k not in new_l2:
-                new_l2.append(k)
+    if site_leads_products:
+        if (orig_confirmed or orig_inferred or orig_l1) and not isinstance(prod_backup, dict):
+            p["products_osm_backup"] = {
+                "confirmed": orig_confirmed,
+                "inferred": orig_inferred,
+                "l1": orig_l1,
+            }
+            changed = True
+        new_l1 = list(dict.fromkeys(ext_l1))
+        new_l1_from_site = list(new_l1)
+        new_l2 = strip_redundant_generic_products(list(dict.fromkeys(ext_l2)))
+        new_from_site = list(new_l2)
+        for k in new_l2:
+            if k not in old_l2:
                 newly_added += 1
+        if p.get("products_confirmed") != []:
+            p["products_confirmed"] = []
+            changed = True
+        if p.get("products_inferred") != []:
+            p["products_inferred"] = []
+            changed = True
+    else:
+        if isinstance(prod_backup, dict):
+            if p.get("products_confirmed") != orig_confirmed:
+                p["products_confirmed"] = orig_confirmed
+                changed = True
+            if p.get("products_inferred") != orig_inferred:
+                p["products_inferred"] = orig_inferred
+                changed = True
+            p.pop("products_osm_backup", None)
+            changed = True
+
+        if replace_site_data:
+            base_l1 = list(orig_l1)
+            new_l1 = list(base_l1)
+            new_l1_from_site = []
+            for k in ext_l1:
+                if k not in new_l1:
+                    new_l1.append(k)
+                    new_l1_from_site.append(k)
+
+            if has_split_osm:
+                base_l2: list[str] = []
+                for k in orig_confirmed + orig_inferred:
+                    if k not in base_l2:
+                        base_l2.append(k)
+            else:
+                old_site_set = set(old_from_site)
+                base_l2 = [k for k in old_l2 if k not in old_site_set]
+
+            new_l2 = list(base_l2)
+            new_from_site = []
+            for k in ext_l2:
+                if k not in confirmed_set and k not in new_from_site:
+                    new_from_site.append(k)
+                if k not in new_l2:
+                    new_l2.append(k)
+                    if k not in old_l2:
+                        newly_added += 1
+        else:
+            new_l1 = list(old_l1)
+            new_l1_from_site = list(old_l1_from_site)
+            for k in ext_l1:
+                if k not in new_l1:
+                    new_l1.append(k)
+                    if k not in new_l1_from_site:
+                        new_l1_from_site.append(k)
+            new_l2 = list(old_l2)
+            new_from_site = list(old_from_site)
+            for k in ext_l2:
+                if k not in confirmed_set and k not in new_from_site:
+                    new_from_site.append(k)
+                if k not in new_l2:
+                    new_l2.append(k)
+                    newly_added += 1
 
     new_l2 = strip_redundant_generic_products(new_l2)
     new_l2_set = set(new_l2)
@@ -3529,26 +3619,42 @@ def apply_enrichment_to_point(
             p.pop("products_from_site", None)
         changed = True
 
-    # 2. Payments: keep OSM tags untouched, cleanly replace stale site-derived payment methods
+    # 2. Payments: if OSM > 1 year old & website specifies payments, website leads; else supplement from OSM
     old_pays = list(p.get("payments") or [])
     old_pays_site = list(p.get("payments_from_site") or [])
     ext_pays = list(ext.get("payments") or [])
-    if replace_site_data:
-        old_pays_site_set = set(old_pays_site)
-        new_pays = [pk for pk in old_pays if pk not in old_pays_site_set]
-        new_pays_site: list[str] = []
-        for pk in ext_pays:
-            if pk not in new_pays:
-                new_pays.append(pk)
-                new_pays_site.append(pk)
+    pays_osm_backup = p.get("payments_osm_backup")
+    if isinstance(pays_osm_backup, list):
+        orig_osm_pays = list(pays_osm_backup)
     else:
-        new_pays = list(old_pays)
-        new_pays_site = list(old_pays_site)
-        for pk in ext_pays:
-            if pk not in new_pays:
-                new_pays.append(pk)
-                if pk not in new_pays_site:
+        old_pays_site_set_init = set(old_pays_site)
+        orig_osm_pays = [pk for pk in old_pays if pk not in old_pays_site_set_init]
+
+    if replace_site_data and osm_stale and ext_pays:
+        if orig_osm_pays and not isinstance(pays_osm_backup, list):
+            p["payments_osm_backup"] = orig_osm_pays
+            changed = True
+        new_pays = list(dict.fromkeys(ext_pays))
+        new_pays_site = list(new_pays)
+    else:
+        if isinstance(pays_osm_backup, list):
+            p.pop("payments_osm_backup", None)
+            changed = True
+        if replace_site_data:
+            new_pays = list(orig_osm_pays)
+            new_pays_site = []
+            for pk in ext_pays:
+                if pk not in new_pays:
+                    new_pays.append(pk)
                     new_pays_site.append(pk)
+        else:
+            new_pays = list(old_pays)
+            new_pays_site = list(old_pays_site)
+            for pk in ext_pays:
+                if pk not in new_pays:
+                    new_pays.append(pk)
+                    if pk not in new_pays_site:
+                        new_pays_site.append(pk)
 
     if new_pays != old_pays:
         p["payments"] = new_pays
@@ -3684,7 +3790,7 @@ def apply_enrichment_to_point(
     if site_self_hours:
         hours = dict(p.get("hours") or {})
         existing_shop = str(hours.get("shop") or hours.get("raw") or "").strip()
-        if (not hours.get("self_service") or hours.get("self_service_from_site")) and site_self_hours != existing_shop:
+        if (not hours.get("self_service") or hours.get("self_service_from_site") or osm_stale) and site_self_hours != existing_shop:
             if hours.get("self_service") != site_self_hours:
                 hours["self_service"] = site_self_hours
                 hours["self_service_from_site"] = True
@@ -3699,16 +3805,44 @@ def apply_enrichment_to_point(
                 changed = True
 
     site_hours = ext.get("opening_hours")
+    site_hours_is_concrete = bool(site_hours and str(site_hours).strip().lower() != "by appointment")
+    hours = dict(p.get("hours") or {})
+    hours_backup = hours.get("osm_backup") if isinstance(hours.get("osm_backup"), dict) else None
+    has_osm_hours = bool(hours.get("raw") or hours.get("shop"))
+
     if site_hours:
-        hours = dict(p.get("hours") or {})
-        if not hours.get("raw") and not hours.get("shop"):
-            if hours.get("from_site") != site_hours:
+        if osm_stale and site_hours_is_concrete:
+            # OSM > 1 year old & website has a concrete schedule -> website is primary
+            if has_osm_hours and hours_backup is None:
+                hours["osm_backup"] = {
+                    "raw": hours.get("raw"),
+                    "shop": hours.get("shop"),
+                }
+            if hours.get("raw") is not None or hours.get("shop") is not None or hours.get("from_site") != site_hours:
+                hours["raw"] = None
+                hours["shop"] = None
                 hours["from_site"] = site_hours
                 p["hours"] = hours
                 changed = True
-    elif replace_site_data and isinstance(p.get("hours"), dict) and p["hours"].get("from_site"):
-        hours = dict(p["hours"])
+        elif not has_osm_hours:
+            # No OSM hours (or previously overridden): if OSM is fresh or site only has "by appointment", restore OSM backup if any
+            if hours_backup is not None and (not osm_stale or not site_hours_is_concrete):
+                hours["raw"] = hours_backup.get("raw")
+                hours["shop"] = hours_backup.get("shop")
+                hours.pop("osm_backup", None)
+                hours.pop("from_site", None)
+                p["hours"] = hours
+                changed = True
+            elif hours.get("from_site") != site_hours:
+                hours["from_site"] = site_hours
+                p["hours"] = hours
+                changed = True
+    elif replace_site_data and (hours.get("from_site") or hours_backup is not None):
         hours.pop("from_site", None)
+        if hours_backup is not None:
+            hours["raw"] = hours_backup.get("raw")
+            hours["shop"] = hours_backup.get("shop")
+            hours.pop("osm_backup", None)
         p["hours"] = hours
         changed = True
 
@@ -3762,26 +3896,60 @@ def apply_enrichment_to_point(
             p["seasonal"] = True
             changed = True
 
-    # 6. Website address & phone (match multi-location block to point city/postcode when available)
+    # 6. Website address & phone (if OSM > 1 year old, website leads when present & plausible; else supplement from OSM)
     site_addr = _select_best_site_address_for_point(p, ext)
     site_phone = (site_addr.get("phone") if isinstance(site_addr, dict) else None) or ext.get("phone")
+    contacts = dict(p.get("contacts") or {})
     if site_phone:
-        contacts = dict(p.get("contacts") or {})
-        if not contacts.get("phone") or contacts.get("phone_from_site"):
-            if contacts.get("phone") != site_phone:
+        cur_phone = contacts.get("phone")
+        if not cur_phone or contacts.get("phone_from_site"):
+            if cur_phone != site_phone:
                 contacts["phone"] = site_phone
                 contacts["phone_from_site"] = True
                 p["contacts"] = contacts
                 changed = True
+        elif osm_stale:
+            if re.sub(r"\D", "", str(cur_phone)) != re.sub(r"\D", "", str(site_phone)):
+                contacts.setdefault("osm_phone_backup", cur_phone)
+                contacts["phone"] = site_phone
+                contacts["phone_from_site"] = True
+                p["contacts"] = contacts
+                changed = True
+    elif replace_site_data and contacts.get("phone_from_site") and contacts.get("osm_phone_backup"):
+        contacts["phone"] = contacts.pop("osm_phone_backup")
+        contacts.pop("phone_from_site", None)
+        p["contacts"] = contacts
+        changed = True
 
+    addr = dict(p.get("address") or {})
     if isinstance(site_addr, dict) and site_addr.get("formatted"):
-        addr = dict(p.get("address") or {})
         cur_street = str(addr.get("street") or "").strip()
         cur_has_num = bool(re.search(r"(?:\d|s\.?n\.?c\.?)", cur_street, re.I))
         site_street = str(site_addr.get("street") or "").strip()
         site_has_num = bool(re.search(r"(?:\d|s\.?n\.?c\.?)", site_street, re.I))
 
-        if not addr.get("formatted") or addr.get("from_site") or _is_bare_postcode_or_city(addr):
+        if osm_stale and _site_address_is_complete_and_plausible(addr, site_addr):
+            if addr.get("formatted") and not addr.get("from_site") and not isinstance(addr.get("osm_backup"), dict):
+                addr["osm_backup"] = {
+                    "street": addr.get("street"),
+                    "postcode": addr.get("postcode"),
+                    "city": addr.get("city"),
+                    "formatted": addr.get("formatted"),
+                }
+            new_pc = site_addr.get("postcode")
+            new_city = site_addr.get("city")
+            new_street = site_street
+            city_part = " ".join(x for x in (new_pc, new_city) if x)
+            new_formatted = ", ".join(x for x in (new_street, city_part) if x) or site_addr["formatted"]
+            if addr.get("formatted") != new_formatted or addr.get("city") != new_city or not addr.get("from_site"):
+                addr["street"] = new_street or None
+                addr["postcode"] = new_pc or None
+                addr["city"] = new_city or None
+                addr["formatted"] = new_formatted
+                addr["from_site"] = True
+                p["address"] = addr
+                changed = True
+        elif not addr.get("formatted") or addr.get("from_site") or _is_bare_postcode_or_city(addr):
             new_pc = site_addr.get("postcode") or addr.get("postcode")
             new_city = site_addr.get("city") or addr.get("city")
             new_street = site_street or cur_street
@@ -3821,6 +3989,15 @@ def apply_enrichment_to_point(
                 addr["from_site"] = True
                 p["address"] = addr
                 changed = True
+    elif replace_site_data and addr.get("from_site") and isinstance(addr.get("osm_backup"), dict):
+        b = addr.pop("osm_backup")
+        addr["street"] = b.get("street")
+        addr["postcode"] = b.get("postcode")
+        addr["city"] = b.get("city")
+        addr["formatted"] = b.get("formatted")
+        addr.pop("from_site", None)
+        p["address"] = addr
+        changed = True
 
     # 7. Keep data_quality score consistent with enriched fields
     if recompute_data_quality(p):
@@ -3927,13 +4104,28 @@ def prune_cache(cache: dict[str, Any], active_urls: set[str], now: datetime | No
     return len(to_remove)
 
 
-def save_json(path: Path, data: Any, compact: bool = False) -> None:
+def atomic_write_text(path: Path, text: str) -> None:
+    """Write text atomically via a same-directory temp file + os.replace() to prevent truncated files."""
     path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp_path, path)
+    except Exception:
+        tmp_path.unlink(missing_ok=True)
+        raise
+
+
+def save_json(path: Path, data: Any, compact: bool = False) -> None:
     if compact:
         text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
     else:
         text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
-    path.write_text(text, encoding="utf-8")
+    atomic_write_text(path, text)
 
 
 def _point_missing_priority(p: dict[str, Any]) -> tuple[int, bool]:
@@ -4126,6 +4318,9 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
         return True
     if p.get("products_confirmed") or p.get("products_inferred"):
         return True
+    pb = p.get("products_osm_backup")
+    if isinstance(pb, dict) and (pb.get("confirmed") or pb.get("inferred") or pb.get("l1")):
+        return True
     site_set = set(p.get("products_from_site") or [])
     non_site_l2 = [k for k in (p.get("products_l2") or []) if k not in site_set]
     if non_site_l2:
@@ -4136,7 +4331,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.27")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.29")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4282,7 +4477,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.27: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.29: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -4309,25 +4504,36 @@ def main() -> None:
         _get_shared_ssl_context()
 
         url_iter = iter(to_fetch)
-        max_in_flight = max(args.workers * 2, args.workers)
+        max_in_flight = max(1, args.workers)
         in_flight: dict[concurrent.futures.Future[dict[str, Any]], str] = {}
 
-        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max_in_flight) as pool:
             def _fill_pool() -> None:
                 nonlocal stopped_by_deadline
                 while len(in_flight) < max_in_flight:
-                    if deadline is not None and time.monotonic() >= deadline:
-                        stopped_by_deadline = True
-                        break
+                    eff_timeout = args.timeout
+                    if deadline is not None:
+                        remaining_sec = deadline - time.monotonic()
+                        if remaining_sec <= 2.0:
+                            stopped_by_deadline = True
+                            break
+                        eff_timeout = max(2, min(args.timeout, int(remaining_sec)))
                     try:
                         nxt_url = next(url_iter)
                     except StopIteration:
                         break
-                    fut = pool.submit(fetch_and_analyze, nxt_url, args.timeout, url_country.get(nxt_url, ""))
+                    fut = pool.submit(fetch_and_analyze, nxt_url, eff_timeout, url_country.get(nxt_url, ""))
                     in_flight[fut] = nxt_url
 
             _fill_pool()
             while in_flight:
+                if deadline is not None and time.monotonic() >= deadline:
+                    stopped_by_deadline = True
+                    for pending_fut in list(in_flight.keys()):
+                        if pending_fut.cancel():
+                            in_flight.pop(pending_fut, None)
+                    if not in_flight:
+                        break
                 done_futs, _ = concurrent.futures.wait(
                     in_flight.keys(),
                     return_when=concurrent.futures.FIRST_COMPLETED,
@@ -4586,14 +4792,14 @@ def main() -> None:
 
         if st == "ok":
             ext = c.get("extracted") or {}
-            changed, added_cnt = apply_enrichment_to_point(p, ext, replace_site_data=True)
+            changed, added_cnt = apply_enrichment_to_point(p, ext, replace_site_data=True, ref_now=ref_now)
             newly_added_products += added_cnt
             if changed:
                 enriched_points_count += 1
             if filter_url and url in url_candidates:
                 pid_key = str(p.get("id") or url)
                 print(f"\n--- DIAGNOSTIC [--url {filter_url}] {p.get('name')} ({pid_key}) ---", flush=True)
-                print(f"  URL: {url} | HTTP={c.get('http_code')} | subpages={c.get('subpages') or ([c['subpage']] if c.get('subpage') else [])}", flush=True)
+                print(f"  URL: {url} | HTTP={c.get('http_code')} | osm_timestamp={p.get('osm_timestamp')} (stale={is_osm_point_stale(p, ref_now)}) | subpages={c.get('subpages') or ([c['subpage']] if c.get('subpage') else [])}", flush=True)
                 if pid_key in url_target_before:
                     b = url_target_before[pid_key]
                     print(f"  BEFORE products_l2={b['products_l2']} (from_site={b['products_from_site']})", flush=True)
@@ -4792,7 +4998,7 @@ def main() -> None:
         f"- **Скрыто проблемных ссылок (мёртвых/парковка/казино / в разработке / каталоги / битый SSL):** {len(dead_site_points)} / {len(under_construction_site_points)} / {len(directory_site_points)} / {len(ssl_site_points)}",
         f"- **На разбор (есть описание товаров, но сайт битый/в разработке):** {len(review_broken_with_products)} ({review_by_cat or 'нет'})",
     ]
-    REPORT_FILE.write_text(rep.rstrip() + "\n" + "\n".join(extra) + "\n", encoding="utf-8")
+    atomic_write_text(REPORT_FILE, rep.rstrip() + "\n" + "\n".join(extra) + "\n")
 
     total_elapsed = time.monotonic() - run_started
     print(

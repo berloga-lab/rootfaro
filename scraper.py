@@ -24,6 +24,7 @@ import concurrent.futures
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -60,7 +61,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.11 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.13 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 35
 HTTP_TIMEOUT = 45
 REGION_DEADLINE_SEC = 90
@@ -180,9 +181,51 @@ CHAIN_STOPWORDS = [
     "dedeman", "leroy merlin", "obi markt", "hornbach", "bauhaus", "epicentr", "епіцентр",
 ]
 
-# Short stopwords requiring strict word boundaries (e.g. "spar" must NOT match "spargel")
+# Compound/stem stopwords intentionally matched inside compound words (e.g. Zigarettenautomat, Biogas-Großhandel, Агрохімсервіс)
+_CHAIN_SUBSTRING_STEMS = {
+    "tankstelle", "tankshop", "getränkemarkt", "getränkeland", "großhandel", "grosshandel",
+    "snackautomat", "süßigkeitenautomat", "zigaretten", "mcdonald",
+    "imkereibedarf", "bienenbedarf", "imkerbedarf", "landhandel", "futterhandel",
+    "бджолоінвентар", "пчелоинвентарь", "imkerartikelen", "bijenteeltbenodigdheden",
+    "gartencenter", "tierbedarf", "reitsport", "baumarkt", "raiffeisenmarkt",
+    "нафтохім", "нефтехим", "агрохім", "агрохим", "сільгосптехніка", "сельхозтехника",
+    "комбікорм", "комбикорм", "зоомагазин", "ветпрепарат",
+    "пивзавод", "пивкомбінат", "пивкомбинат", "спиртзавод",
+    "молзавод", "молокозавод", "м'ясокомбінат", "мясокомбинат", "сирзавод", "сырзавод",
+    "маслозавод", "вінзавод", "винзавод", "хлібозавод", "хлебозавод", "хлібокомбінат", "хлебокомбинат",
+    "großbäckerei", "grossbäckerei", "grossbaeckerei", "broodfabriek", "brödfabrik", "brødfabrik",
+    "großbrauerei", "pflanzenschutz", "düngemittel", "landmaschinen", "agrartechnik",
+    "landbouwmechanisatie", "gewasbescherming", "velkoobchod", "veľkoobchod", "nagykereskedelem",
+    "veleprodaja", "hurtownia",
+}
+
+_CHAIN_SUBSTRING_STOPWORDS: tuple[str, ...] = tuple(
+    sw for sw in CHAIN_STOPWORDS
+    if (" " in sw.strip() or "-" in sw.strip() or "," in sw.strip() or sw.strip().lower() in _CHAIN_SUBSTRING_STEMS)
+)
+_CHAIN_BOUNDED_STOPWORDS: tuple[str, ...] = tuple(
+    sorted(
+        {
+            "spar", "kiosk", "cbd",
+            *(
+                sw.strip().lower()
+                for sw in CHAIN_STOPWORDS
+                if sw.strip()
+                and " " not in sw.strip()
+                and "-" not in sw.strip()
+                and "," not in sw.strip()
+                and sw.strip().lower() not in _CHAIN_SUBSTRING_STEMS
+            ),
+        },
+        key=len,
+        reverse=True,
+    )
+)
+
+# Boundary-safe brand/short stopwords (e.g. "aldi" must NOT match "Waldidyll"/"Baldinger";
+# "aral" must NOT match "Harald"; "esso" must NOT match "Essoyes"/"Bessonerie"; "spar" != "Spargel")
 CHAIN_WORD_STOPWORDS_RE = re.compile(
-    r"(?<![^\W\d_])(spar|kiosk|cbd)(?![^\W\d_])",
+    r"(?<![^\W\d_])(?:" + "|".join(re.escape(w) for w in _CHAIN_BOUNDED_STOPWORDS) + r")(?![^\W\d_])",
     re.I,
 )
 
@@ -411,6 +454,34 @@ SLAVIC_HONEY_COUNTRIES = {"CZ", "SK", "HR", "SI", "BA", "RS", "ME", "MK", "BG"}
 
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def normalize_osm_timestamp(raw_ts: Any) -> str | None:
+    """Normalize OSM timestamp from osmium Unix epoch int/float or Overpass ISO string into UTC ISO-8601."""
+    if raw_ts is None or raw_ts == "":
+        return None
+    if isinstance(raw_ts, (int, float)):
+        ts_int = int(raw_ts)
+        if ts_int < 946684800:
+            return None
+        return datetime.fromtimestamp(ts_int, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    s = str(raw_ts).strip()
+    if not s:
+        return None
+    if s.isdigit():
+        ts_int = int(s)
+        if ts_int < 946684800:
+            return None
+        return datetime.fromtimestamp(ts_int, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        else:
+            dt = dt.astimezone(timezone.utc)
+        return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    except Exception:
+        return None
 
 
 def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -663,7 +734,7 @@ def build_overpass_query(region: dict[str, Any]) -> str:
         f'  node["amenity"="vending_machine"]["name"~"milch|melk|eier|kartoffel|hof|boerderij|regiomat|frische|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer",i]{loc};\n'
         f'  node["place"="farm"]["produce"]{loc};\n'
         ");\n"
-        "out center tags;\n"
+        "out center meta;\n"
     )
 
 
@@ -924,13 +995,17 @@ def parse_osmium_geojsonseq_stream(lines: Iterable[str]) -> list[dict[str, Any]]
             continue
         lat, lon = center
         seen_keys.add(key)
-        elements.append({
+        ts_iso = normalize_osm_timestamp(props.get("@timestamp"))
+        el_obj: dict[str, Any] = {
             "type": el_type,
             "id": el_id,
             "lat": lat,
             "lon": lon,
             "tags": tags,
-        })
+        }
+        if ts_iso:
+            el_obj["timestamp"] = ts_iso
+        elements.append(el_obj)
     return elements
 
 
@@ -999,7 +1074,7 @@ def extract_elements_from_pbf(raw_pbf: Path, slug: str, unlink_input: bool = Tru
         # Stream `osmium export` directly to stdout (avoids writing large geojsonseq file to disk)
         cmd_export = [
             "osmium", "export",
-            "-a", "type,id",
+            "-a", "type,id,timestamp",
             "-f", "geojsonseq",
             str(filtered_pbf),
         ]
@@ -1270,7 +1345,7 @@ def matches_chain_stopword(tags: dict[str, str]) -> bool:
         tags.get("description", ""),
     ]).lower()
 
-    for sw in CHAIN_STOPWORDS:
+    for sw in _CHAIN_SUBSTRING_STOPWORDS:
         if sw in haystack:
             return True
     if CHAIN_WORD_STOPWORDS_RE.search(haystack):
@@ -1888,6 +1963,7 @@ def normalize_osm_element(
 
     point_id = f"osm-{el_type}-{el_id}"
     osm_url = f"https://www.openstreetmap.org/{el_type}/{el_id}"
+    osm_ts = normalize_osm_timestamp(el.get("timestamp"))
 
     id_candidates = {point_id.lower(), f"{el_type}/{el_id}".lower(), str(el_id)}
     if id_candidates & exclude_ids:
@@ -2280,6 +2356,7 @@ def normalize_osm_element(
         },
         "source": "osm",
         "osm_url": osm_url,
+        **({"osm_timestamp": osm_ts} if osm_ts else {}),
     }
     return point, None
 
@@ -2566,13 +2643,28 @@ def merge_manual_for_region(
     return dedupe_points(merged)
 
 
-def write_json(path: Path, payload: Any, compact: bool = False) -> None:
+def atomic_write_text(path: Path, text: str) -> None:
+    """Write text atomically via a same-directory temp file + os.replace() to prevent truncated files."""
     path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp_path, path)
+    except Exception:
+        tmp_path.unlink(missing_ok=True)
+        raise
+
+
+def write_json(path: Path, payload: Any, compact: bool = False) -> None:
     if compact:
         text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
     else:
         text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
-    path.write_text(text, encoding="utf-8")
+    atomic_write_text(path, text)
 
 
 def rebuild_global_outputs(
@@ -2848,7 +2940,7 @@ def rebuild_global_outputs(
         for reason, cnt in total_reasons.most_common():
             lines.append(f"- `{reason}`: {cnt}")
 
-    REPORT_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    atomic_write_text(REPORT_FILE, "\n".join(lines) + "\n")
     return total_unique_points, written_shards
 
 
@@ -2927,7 +3019,7 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.11")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.13")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")
