@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.34 — Vending-Manufacturer Link Filter, Browser-UA Fallback, IPv4-First Opener, Vending-Stock Support)
+RootFaro Bot-Enricher (v1.36 — Multi-Line Postcode/City Address Support, Domain Pure-Beekeeper Guard, Contact/Impressum Priority)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.34 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.36 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -1946,8 +1946,8 @@ _CITY_CONN = (
     r"aan\s+de[nm]?|aan\s+het|aan|sur|de\s+la|de|den|der|van|le|la|les|vor|unter|auf|di|del|della|sul|sulla)"
 )
 _CITY_PAT = (
-    rf"(?:(?:{_CITY_PREFIX})\s+[{_UC}][{_AL}\-']{{1,26}}|[{_UC}][{_AL}\-']{{1,28}})"
-    rf"(?:(?:\s*-\s*|\s+{_CITY_CONN}\s+)[{_UC}][{_AL}\-']{{1,24}}){{0,3}}"
+    rf"(?:(?:{_CITY_PREFIX})[ \t]+[{_UC}][{_AL}\-']{{1,26}}|[{_UC}][{_AL}\-']{{1,28}})"
+    rf"(?:(?:[ \t]*-[ \t]*|[ \t]+{_CITY_CONN}[ \t]+)[{_UC}][{_AL}\-']{{1,24}}){{0,3}}"
     rf"(?:[ \t]+(?:\([A-Z]{{2}}\)|[A-Z]{{2}}(?![{_AL}])))?"
 )
 _RURAL_STREET_PRE = (
@@ -1956,7 +1956,7 @@ _RURAL_STREET_PRE = (
 )
 
 _PC_PREFIX = r"(?:(?:DK|SE|NO|FI|DE|AT|CH|NL|BE|LU|FR|IT|ES|PT|PL|CZ|SK|HU|HR|SI|BA|RS|RO|BG|EE|LV|LT|D|A|B|F|I|L|N|S)-)?"
-_PC_CORE = r"(?:\d{4}\s?[A-Z]{2}|\d{3}\s\d{2}|\d{2}-\d{3}|\d{4}-\d{3}|\d{4,6})"
+_PC_CORE = r"(?:\d{4}[ \t]?[A-Z]{2}(?![A-Za-z])|\d{3}[ \t]\d{2}|\d{2}-\d{3}|\d{4}-\d{3}|\d{4,6})"
 _PC_PAT = rf"{_PC_PREFIX}{_PC_CORE}"
 
 # Optional intermediate hamlet/locality line (e.g. "Hjortdalvej 227\nVester Svenstrup\nDK-9690 Fjerritslev")
@@ -1972,7 +1972,7 @@ STREET_ADDR_RE = re.compile(
     rf")"
     rf"(?:[ \t]*[,;|·•–\-]?[ \t]*\n?|[ \t]+){_OPT_LOCALITY_LINE}"
     rf"(?P<pc>{_PC_PAT})"
-    rf"[ \t]+"
+    rf"(?:[ \t]+|[ \t]*\n[ \t]*)"
     rf"(?P<city>{_CITY_PAT})",
     re.U,
 )
@@ -1990,7 +1990,7 @@ RURAL_ADDR_RE = re.compile(
     rf"(?P<street>{_RURAL_STREET_PRE}[{_UC}][{_LC}\-']{{2,28}}(?:[ \t]+(?:am|an|im|in|bei|auf|der|den|de|van)?[ \t]*[{_UC}][{_LC}\-']{{2,24}})?(?:[ \t]+\d{{1,4}}(?:[ \t]?[a-zA-Z])?)?)"
     rf"(?:[ \t]*[,;|·•]?[ \t]*\n?|[ \t]+){_OPT_LOCALITY_LINE}"
     rf"(?P<pc>{_PC_PAT})"
-    rf"[ \t]+"
+    rf"(?:[ \t]+|[ \t]*\n[ \t]*)"
     rf"(?P<city>{_CITY_PAT})",
     re.U,
 )
@@ -2437,7 +2437,8 @@ SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
     (86, "products", re.compile(r"(tuotteet|produits|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|produktübersicht|waren|angebot|unsere[\s\-_]*produkt|unser[\s\-_]*angebot|spezialität|spezialitaet|erzeugnisse|einkaufen|preise|preisliste|bestand|lagerbestand|automatenbestand|vorrat|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|obst|gemüse|gemuese|käse|kaese|milch|eier|honig|wurst|backwaren|kartoffel|spargel|erdbeer|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
     (84, "menu_gastro", re.compile(r"(speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|restaurant|gastronomie|hofcaf[eé]?|bauerncaf[eé]?|küche|kueche|gaststätte|gaststaette|/menu\b|/menue?\b|eetcaf[eé]?|ristorante)", re.I)),
     (80, "contact", re.compile(r"(kontakt|contact|contatti|contacte|contacto|dove[\s\-_]*siamo|ota[\s\-_]*yhteyttä|yhteystiedot|hitta[\s\-_]*hit|find[\s\-_]*os|anfahrt|standort|adresse|adres|adresa|kapcsolat|контакт|адрес|як[\s\-_]*знайти|как[\s\-_]*найти|unde[\s\-_]*ne|kontaktai|kontakti|επικοινων)", re.I)),
-    (40, "about", re.compile(r"(impressum|over[\s\-_]*ons|über[\s\-_]*uns|ueber[\s\-_]*uns|om[\s\-_]*os|про[\s\-_]*нас|о[\s\-_]*нас|despre|o[\s\-_]*nas|o[\s\-_]*nás|rólunk|o[\s\-_]*nama|за[\s\-_]*нас|meist|par[\s\-_]*mums|apie[\s\-_]*mus|sobre[\s\-_]*nos|about)", re.I)),
+    (65, "legal_contact", re.compile(r"(impressum|mentions[\s\-_]*l[eé]gales|colofon|imprint)", re.I)),
+    (40, "about", re.compile(r"(over[\s\-_]*ons|über[\s\-_]*uns|ueber[\s\-_]*uns|om[\s\-_]*os|про[\s\-_]*нас|о[\s\-_]*нас|despre|o[\s\-_]*nas|o[\s\-_]*nás|rólunk|o[\s\-_]*nama|за[\s\-_]*нас|meist|par[\s\-_]*mums|apie[\s\-_]*mus|sobre[\s\-_]*nos|about)", re.I)),
 ]
 
 
@@ -2453,6 +2454,7 @@ def find_contact_subpage_urls(
     max_urls: int = MAX_SUBPAGES,
     need_products: bool = False,
     need_gastro: bool = False,
+    need_address: bool = False,
 ) -> list[str]:
     """Pick up to `max_urls` best same-domain subpages, prioritizing product/menu pages when needed."""
     if not raw_html:
@@ -2512,6 +2514,10 @@ def find_contact_subpage_urls(
                     eff_pts += 15  # 107
                 if need_gastro and bucket == "menu_gastro":
                     eff_pts += 25  # 109: guarantees restaurant/buffet menu is checked
+                if need_address and bucket == "contact":
+                    eff_pts += 15  # 95: guarantees contact/anfahrt/standort beats generic about pages
+                elif need_address and bucket == "legal_contact":
+                    eff_pts += 20  # 85: guarantees impressum is checked when address is missing
                 if eff_pts > best_pts:
                     best_pts = eff_pts
                     best_bucket = bucket
@@ -2773,6 +2779,17 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
             re.I,
         )
     )
+    site_is_beekeeper_only = bool(
+        not site_has_farm_shop
+        and "honey" in l2_found
+        and re.search(
+            r"(?<![^\W\d_])(?:imkerei|imker|honigautomat|bienenhaltung|bienenhof|honigverkauf|"
+            r"beekeeper|beekeeping|apiary|apiculture|apicoltura|imkerij|pasieka|včelařství|včelárstvo|"
+            r"пасіка|пасека|бджільництв\w*|пчеловодств\w*)(?![^\W\d_])",
+            f"{head_text}\n{text[:1500]}",
+            re.I,
+        )
+    )
     tasting = _has_affirmative_match(SITE_TASTING_RE, blob)
     tours = _has_affirmative_match(SITE_TOURS_RE, blob)
     workshops = _has_affirmative_match(SITE_WORKSHOPS_RE, blob)
@@ -2816,6 +2833,7 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         "buffet": buffet,
         "site_has_shop": site_has_shop,
         "site_has_farm_shop": site_has_farm_shop,
+        "site_is_beekeeper_only": site_is_beekeeper_only,
         "hospitality_caution": bool(
             not site_has_shop
             and len({m.group(0).lower() for m in SITE_HOSPITALITY_CAUTION_RE.finditer(text[:15000])}) >= 2
@@ -2858,7 +2876,7 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
 
     for flag in (
         "organic", "gmo_free", "self_service", "pick_your_own", "preorder",
-        "site_has_shop", "site_has_farm_shop", "tasting", "tours", "workshops", "restaurant", "buffet", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
+        "site_has_shop", "site_has_farm_shop", "site_is_beekeeper_only", "tasting", "tours", "workshops", "restaurant", "buffet", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
     ):
         out[flag] = bool(out.get(flag) or secondary.get(flag))
 
@@ -3390,6 +3408,7 @@ def fetch_and_analyze(
                     max_urls=MAX_SUBPAGES,
                     need_products=need_products,
                     need_gastro=need_gastro,
+                    need_address=not extracted.get("address"),
                 )
                 sub_timeout = min(timeout_sec, SUBPAGE_TIMEOUT_SEC)
                 url_budget_sec = max(timeout_sec * 2.0, 14.0)
@@ -3705,10 +3724,24 @@ def apply_enrichment_to_point(
     # or bee pollination/blooming-calendar pages ("Bestäubung von Obst und Gemüse").
     p_name_low = str(p.get("name") or "").lower()
     has_beekeeper_name = bool(re.search(
-        r"(?<![^\W\d_])(?:imkerei|imker|bienenhof|honighaus|honigmanufaktur|beekeeper|apiary|apiculture|apicoltura|imkerij|pasieka|včelařství|včelárstvo|пасіка|пасека|бджільництв\w*)(?![^\W\d_])",
+        r"(?<![^\W\d_])(?:imkerei|imker|bienenhof|honighaus|honigmanufaktur|honigautomat|beekeeper|apiary|apiculture|apicoltura|imkerij|pasieka|včelařství|včelárstvo|пасіка|пасека|бджільництв\w*)(?![^\W\d_])",
         p_name_low,
         re.I,
     ))
+    site_host_low = _to_idna_host(urllib.parse.urlparse(str((p.get("contacts") or {}).get("website") or "")).hostname or "").removeprefix("www.")
+    has_beekeeper_domain = bool(
+        site_host_low
+        and re.search(
+            r"(?:honig|imker|biene|honey|honing|miel|miele|pasieka|vcelar|apicult|medus|hunaja|pcela|pasika|paseka)",
+            site_host_low,
+            re.I,
+        )
+        and not re.search(
+            r"(?:hofladen|bauern|obst|gemuese|milch|eier|fleisch|kaese|kartoffel|spargel|erdbeer|beeren|wein|bier|farm|boerderij|ferme)",
+            site_host_low,
+            re.I,
+        )
+    )
     non_honey_osm_prods = {k for k in (confirmed_set | set(orig_inferred)) if k not in ("honey", "jam", "preserves")}
     is_pure_beekeeper = (
         not non_honey_osm_prods
@@ -3717,6 +3750,9 @@ def apply_enrichment_to_point(
             (p_craft == "beekeeper" and "farm_shop" not in p_cats)
             or (has_beekeeper_name and "farm_shop" not in p_cats)
             or (has_beekeeper_name and confirmed_set == {"honey"})
+            or (has_beekeeper_domain and "farm_shop" not in p_cats)
+            or (has_beekeeper_domain and confirmed_set == {"honey"})
+            or (bool(ext.get("site_is_beekeeper_only")) and "farm_shop" not in p_cats)
         )
     )
     if is_pure_beekeeper:
@@ -4650,7 +4686,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.34")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.36")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4796,7 +4832,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.34: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.36: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
