@@ -1284,7 +1284,11 @@
     "name": "Tenuta Valdipiatta",
     "region_id": "it-centro",
     "osm_url": "https://www.openstreetmap.org/node/9161325364",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "winery",
+      "name": "Tenuta Valdipiatta"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-9168869404",
@@ -2067,13 +2071,6 @@
       "shop": "edible_oil"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-12378718722",
-    "name": "Borgo Paglianetto",
-    "region_id": "it-centro",
-    "osm_url": "https://www.openstreetmap.org/node/12378718722",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-12401337554",
@@ -2899,13 +2896,6 @@
     "region_id": "it-centro",
     "osm_url": "https://www.openstreetmap.org/node/14382936837",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-14396498464",
-    "name": "Agricola Laschi & Marchi",
-    "region_id": "it-centro",
-    "osm_url": "https://www.openstreetmap.org/node/14396498464",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-14409765087",
@@ -4573,7 +4563,12 @@
     "name": "osm-way-1209375382",
     "region_id": "it-centro",
     "osm_url": "https://www.openstreetmap.org/way/1209375382",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "yes",
+      "craft": "winery",
+      "operator": "Frescobaldi"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1217274478",
@@ -4616,7 +4611,13 @@
     "name": "Tenuta Cataldi - Madonna",
     "region_id": "it-centro",
     "osm_url": "https://www.openstreetmap.org/way/1221874743",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "winery",
+      "industrial": "agricultural",
+      "landuse": "industrial",
+      "name": "Tenuta Cataldi - Madonna"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1226982107",

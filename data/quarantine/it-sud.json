@@ -1085,7 +1085,11 @@
     "name": "Aleph Microbrewery",
     "region_id": "it-sud",
     "osm_url": "https://www.openstreetmap.org/node/7857110583",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Aleph Microbrewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-7869074073",
@@ -4086,13 +4090,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-601813749",
-    "name": "Barley",
-    "region_id": "it-sud",
-    "osm_url": "https://www.openstreetmap.org/way/601813749",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-662472618",
     "name": "masseria Piccirillo",
     "region_id": "it-sud",
@@ -4710,7 +4707,12 @@
     "name": "Casaldivenere",
     "region_id": "it-sud",
     "osm_url": "https://www.openstreetmap.org/way/1453771653",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "yes",
+      "craft": "winery",
+      "name": "Casaldivenere"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1453771654",

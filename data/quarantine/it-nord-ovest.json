@@ -21,13 +21,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-727685405",
-    "name": "osm-node-727685405",
-    "region_id": "it-nord-ovest",
-    "osm_url": "https://www.openstreetmap.org/node/727685405",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-754647600",
     "name": "Azienda agricola Pian delle Fontane",
     "region_id": "it-nord-ovest",
@@ -122,13 +115,6 @@
     "region_id": "it-nord-ovest",
     "osm_url": "https://www.openstreetmap.org/node/1308003047",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-1342094962",
-    "name": "Birrificio Pagarì",
-    "region_id": "it-nord-ovest",
-    "osm_url": "https://www.openstreetmap.org/node/1342094962",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-1415039954",
@@ -659,7 +645,7 @@
     "name": "Il Fornetto del Corso",
     "region_id": "it-nord-ovest",
     "osm_url": "https://www.openstreetmap.org/node/3343910895",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "quarantine_reason": "empty_products_incomplete"
   },
   {
     "id": "osm-node-3354368443",
@@ -1173,13 +1159,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-4498447289",
-    "name": "Rinaldi Vini",
-    "region_id": "it-nord-ovest",
-    "osm_url": "https://www.openstreetmap.org/node/4498447289",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-4505087306",
     "name": "Ca' di Cicul",
     "region_id": "it-nord-ovest",
@@ -1312,7 +1291,15 @@
     "name": "Araldica Castelvero",
     "region_id": "it-nord-ovest",
     "osm_url": "https://www.openstreetmap.org/node/4511193158",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Castel Boglione",
+      "addr:housenumber": "2",
+      "addr:postcode": "14040",
+      "addr:street": "Viale Pietro Laudano",
+      "craft": "winery",
+      "name": "Araldica Castelvero"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-4515932206",
@@ -1639,7 +1626,17 @@
     "name": "Stefano Baldissera",
     "region_id": "it-nord-ovest",
     "osm_url": "https://www.openstreetmap.org/node/5011022587",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Lozzolo",
+      "addr:country": "IT",
+      "addr:housenumber": "5",
+      "addr:postcode": "13045",
+      "addr:street": "Via Prato Rovere",
+      "craft": "beekeeper",
+      "name": "Stefano Baldissera",
+      "operator": "hobby - Stefano Baldissera"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-5065577798",
@@ -1794,7 +1791,7 @@
   },
   {
     "id": "osm-node-5221764059",
-    "name": "Фермерская лавка • Молоко, Сыр",
+    "name": "Фермерская лавка • Сыр, Молоко",
     "region_id": "it-nord-ovest",
     "osm_url": "https://www.openstreetmap.org/node/5221764059",
     "quarantine_reason": "empty_inferred_only_card"
@@ -2628,13 +2625,6 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-node-7449103637",
-    "name": "Regina Bianca Bufala di Battipaglia",
-    "region_id": "it-nord-ovest",
-    "osm_url": "https://www.openstreetmap.org/node/7449103637",
-    "quarantine_reason": "empty_products_incomplete"
-  },
-  {
     "id": "osm-node-7452351564",
     "name": "Azienda Agricola El Sciàtt Görd",
     "region_id": "it-nord-ovest",
@@ -2907,13 +2897,6 @@
       "name": "La Casanella"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-8400031782",
-    "name": "osm-node-8400031782",
-    "region_id": "it-nord-ovest",
-    "osm_url": "https://www.openstreetmap.org/node/8400031782",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-8422903793",
@@ -3274,13 +3257,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-9717591767",
-    "name": "Montaribaldi",
-    "region_id": "it-nord-ovest",
-    "osm_url": "https://www.openstreetmap.org/node/9717591767",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-9751859590",
     "name": "Автомат • General Matic",
     "region_id": "it-nord-ovest",
@@ -3532,13 +3508,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-10608433945",
-    "name": "osm-node-10608433945",
-    "region_id": "it-nord-ovest",
-    "osm_url": "https://www.openstreetmap.org/node/10608433945",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-10608452402",
     "name": "La Cantina Seiterre",
     "region_id": "it-nord-ovest",
@@ -3659,13 +3628,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-10832177794",
-    "name": "osm-node-10832177794",
-    "region_id": "it-nord-ovest",
-    "osm_url": "https://www.openstreetmap.org/node/10832177794",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-10879198108",
     "name": "Juri",
     "region_id": "it-nord-ovest",
@@ -3761,13 +3723,6 @@
     "region_id": "it-nord-ovest",
     "osm_url": "https://www.openstreetmap.org/node/11062898567",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-11064692706",
-    "name": "Cantina Montaribaldi",
-    "region_id": "it-nord-ovest",
-    "osm_url": "https://www.openstreetmap.org/node/11064692706",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-11086047123",
@@ -4555,13 +4510,6 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-node-12833435580",
-    "name": "Azienda Agricola Giovanetto",
-    "region_id": "it-nord-ovest",
-    "osm_url": "https://www.openstreetmap.org/node/12833435580",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-12844178076",
     "name": "Cascina Dianti - Allevamento biologico",
     "region_id": "it-nord-ovest",
@@ -4921,7 +4869,7 @@
     "name": "Ortofrutta Garibaldi",
     "region_id": "it-nord-ovest",
     "osm_url": "https://www.openstreetmap.org/node/13401462137",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "quarantine_reason": "empty_products_incomplete"
   },
   {
     "id": "osm-node-13434434001",
@@ -7151,13 +7099,6 @@
       "name": "La fioca"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-1497203838",
-    "name": "Personal Brewery - Il primo birrificio personale in Italia",
-    "region_id": "it-nord-ovest",
-    "osm_url": "https://www.openstreetmap.org/way/1497203838",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-1523523924",

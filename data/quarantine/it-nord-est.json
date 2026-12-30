@@ -958,7 +958,11 @@
     "name": "MIONETTO",
     "region_id": "it-nord-est",
     "osm_url": "https://www.openstreetmap.org/node/3868646846",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "winery",
+      "name": "MIONETTO"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-3868649317",
@@ -1792,7 +1796,13 @@
     "name": "Enoteca di Nipozzano",
     "region_id": "it-nord-est",
     "osm_url": "https://www.openstreetmap.org/node/6421972225",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "check_date": "2024-02-11",
+      "craft": "winery",
+      "name": "Enoteca di Nipozzano",
+      "operator": "Frescobaldi"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-6432703023",
@@ -1997,13 +2007,6 @@
       "craft": "beekeeper"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-6833137710",
-    "name": "Dorfladen Slaranusa",
-    "region_id": "it-nord-est",
-    "osm_url": "https://www.openstreetmap.org/node/6833137710",
-    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-6873308562",
@@ -4080,13 +4083,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-12269076013",
-    "name": "Messori",
-    "region_id": "it-nord-est",
-    "osm_url": "https://www.openstreetmap.org/node/12269076013",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-12289980042",
     "name": "Azienda Agricola Sandrin & Bais",
     "region_id": "it-nord-est",
@@ -4166,7 +4162,11 @@
     "name": "Marchesi Frescobaldi",
     "region_id": "it-nord-est",
     "osm_url": "https://www.openstreetmap.org/node/12344572642",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "winery",
+      "name": "Marchesi Frescobaldi"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-12349645255",
@@ -4594,13 +4594,6 @@
     "quarantine_reason": "empty_inferred_only_card"
   },
   {
-    "id": "osm-node-12989931232",
-    "name": "Radical Brewery",
-    "region_id": "it-nord-est",
-    "osm_url": "https://www.openstreetmap.org/node/12989931232",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-13002311888",
     "name": "Apicoltura Baroncini",
     "region_id": "it-nord-est",
@@ -4673,7 +4666,11 @@
     "name": "White Dog Brewery",
     "region_id": "it-nord-est",
     "osm_url": "https://www.openstreetmap.org/node/13087408969",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "White Dog Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-13110632661",
@@ -5258,13 +5255,6 @@
       "craft": "beekeeper"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-13997770370",
-    "name": "Azienda agricola Prata - Frantoio",
-    "region_id": "it-nord-est",
-    "osm_url": "https://www.openstreetmap.org/node/13997770370",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-13999372226",
