@@ -1,308 +1,55 @@
 {
-  "updated_at": "2026-12-30T12:17:38Z",
-  "queue_total": 930,
+  "updated_at": "2026-12-30T14:07:49Z",
+  "queue_total": 50,
   "queue_remaining": 0,
-  "checked_this_run": 930,
-  "ok_this_run": 826,
+  "checked_this_run": 50,
+  "ok_this_run": 36,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
-  "non_direct_this_run": 4,
+  "non_direct_this_run": 0,
   "under_construction_this_run": 0,
-  "parked_this_run": 1,
-  "dead_this_run": 8,
-  "ssl_error_this_run": 2,
+  "parked_this_run": 0,
+  "dead_this_run": 1,
+  "ssl_error_this_run": 0,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 89,
+  "error_this_run": 13,
   "total_cached_sites": 18925,
-  "enriched_points": 466,
-  "added_product_tags": 171,
-  "translated_notes_points": 12,
+  "enriched_points": 14,
+  "added_product_tags": 13,
+  "translated_notes_points": 0,
   "newly_translated_notes": 0,
-  "excluded_non_direct_total": 5,
+  "excluded_non_direct_total": 0,
   "under_construction_sites_total": 0,
   "directory_sites_total": 0,
-  "dead_sites_total": 13,
-  "ssl_sites_total": 3,
-  "pending_recheck_total": 165,
-  "review_broken_with_products_total": 13,
+  "dead_sites_total": 1,
+  "ssl_sites_total": 0,
+  "pending_recheck_total": 164,
+  "review_broken_with_products_total": 1,
   "review_broken_with_products_by_category": {
-    "dead_or_abandoned": 12,
-    "parked_or_abandoned": 1
+    "dead_or_abandoned": 1
   },
   "review_broken_with_products": [
     {
-      "id": "osm-node-4911491735",
-      "name": "Kantina Kokomani Vineyard",
-      "country": "AL",
-      "url": "http://www.kokomani-winery.com/winery/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-5237135010",
-      "name": "Kantina e Veres \"Enisa\"",
-      "country": "AL",
-      "url": "http://wineroad.al/?page_id=527",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-3737018364",
-      "name": "Çobo Winery",
-      "country": "AL",
-      "url": "http://www.cobowineryonline.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-5527338056",
-      "name": "Dos Alamos Winery",
-      "country": "BG",
-      "url": "http://www.dosalamos.net/index.php",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4934047231",
-      "name": "Orbelus Organic winery",
-      "country": "BG",
-      "url": "https://www.orbelus.bg/en/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10747812590",
-      "name": "Вила Враня",
-      "country": "BG",
-      "url": "https://villavranya.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4384347277",
-      "name": "sKřivánek",
-      "country": "CZ",
-      "url": "https://www.ubytovani-pod-palavou.cz/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-11046089585",
-      "name": "World Wines",
-      "country": "ME",
-      "url": "https://worldwines.me",
-      "status": "parked",
-      "reason": "placeholder_or_unconnected",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-231207753",
-      "name": "Piekarnia Piwa",
-      "country": "PL",
-      "url": "https://piekarniapiwa.pl/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer",
-        "bread"
-      ]
-    },
-    {
-      "id": "osm-way-217524869",
-      "name": "Hoppy Lab Browar Rzemieślniczy",
-      "country": "PL",
-      "url": "https://hoppylab.pl/",
+      "id": "osm-node-2532129566",
+      "name": "Weißbräu Kößlarn",
+      "country": "DE",
+      "url": "https://weissbraeu-koesslarn.de/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
         "beer"
       ]
-    },
-    {
-      "id": "osm-node-4462376362",
-      "name": "Pasieka Kluczewo",
-      "country": "PL",
-      "url": "http://www.pasiekakluczewo.pl",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-way-157829104",
-      "name": "Wielkopolski Klub Pszczelarzy",
-      "country": "PL",
-      "url": "http://www.miodowymiesiac.com.pl/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-9864830456",
-      "name": "Matyšák Shop",
-      "country": "SK",
-      "url": "https://www.vinomatysak.sk/o-nas/matysak-shop/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
     }
   ],
-  "excluded_non_direct_sample": [
-    {
-      "id": "osm-way-1112522364",
-      "name": "Villa Melnik",
-      "url": "https://villamelnik.com/?lang=en",
-      "reason": "multi_branch_chain"
-    },
-    {
-      "id": "osm-way-169252273",
-      "name": "Farmàrský Krámek",
-      "url": "https://ovcarna.eu/",
-      "reason": "multi_branch_chain"
-    },
-    {
-      "id": "osm-node-2106290810",
-      "name": "Včelí obchůdek",
-      "url": "https://www.vceliobchudek.cz/",
-      "reason": "beekeeping_equipment_retail"
-    },
-    {
-      "id": "osm-node-2139251094",
-      "name": "Včelí obchůdek",
-      "url": "http://www.vceliobchudek.cz/",
-      "reason": "beekeeping_equipment_retail"
-    },
-    {
-      "id": "osm-way-1207425062",
-      "name": "Miód Podkarpacki",
-      "url": "http://www.miodpodkarpacki.pl/",
-      "reason": "beekeeping_equipment_retail"
-    }
-  ],
+  "excluded_non_direct_sample": [],
   "directory_sites_sample": [],
   "dead_sites_sample": [
     {
-      "id": "osm-node-4911491735",
-      "name": "Kantina Kokomani Vineyard",
-      "url": "http://www.kokomani-winery.com/winery/"
-    },
-    {
-      "id": "osm-node-5237135010",
-      "name": "Kantina e Veres \"Enisa\"",
-      "url": "http://wineroad.al/?page_id=527"
-    },
-    {
-      "id": "osm-node-3737018364",
-      "name": "Çobo Winery",
-      "url": "http://www.cobowineryonline.com/"
-    },
-    {
-      "id": "osm-node-5527338056",
-      "name": "Dos Alamos Winery",
-      "url": "http://www.dosalamos.net/index.php"
-    },
-    {
-      "id": "osm-node-4934047231",
-      "name": "Orbelus Organic winery",
-      "url": "https://www.orbelus.bg/en/"
-    },
-    {
-      "id": "osm-node-10747812590",
-      "name": "Вила Враня",
-      "url": "https://villavranya.com/"
-    },
-    {
-      "id": "osm-node-4384347277",
-      "name": "sKřivánek",
-      "url": "https://www.ubytovani-pod-palavou.cz/"
-    },
-    {
-      "id": "osm-node-11046089585",
-      "name": "World Wines",
-      "url": "https://worldwines.me"
-    },
-    {
-      "id": "osm-way-231207753",
-      "name": "Piekarnia Piwa",
-      "url": "https://piekarniapiwa.pl/"
-    },
-    {
-      "id": "osm-way-217524869",
-      "name": "Hoppy Lab Browar Rzemieślniczy",
-      "url": "https://hoppylab.pl/"
-    },
-    {
-      "id": "osm-node-4462376362",
-      "name": "Pasieka Kluczewo",
-      "url": "http://www.pasiekakluczewo.pl"
-    },
-    {
-      "id": "osm-way-157829104",
-      "name": "Wielkopolski Klub Pszczelarzy",
-      "url": "http://www.miodowymiesiac.com.pl/"
-    },
-    {
-      "id": "osm-node-9864830456",
-      "name": "Matyšák Shop",
-      "url": "https://www.vinomatysak.sk/o-nas/matysak-shop/"
+      "id": "osm-node-2532129566",
+      "name": "Weißbräu Kößlarn",
+      "url": "https://weissbraeu-koesslarn.de/"
     }
   ],
-  "ssl_sites_sample": [
-    {
-      "id": "osm-node-13686846935",
-      "name": "Mézes delikát ajándékbolt",
-      "url": "https://mezesdelikat.net"
-    },
-    {
-      "id": "osm-node-9214185309",
-      "name": "Seletye Méhészet - Termelői Méz",
-      "url": "https://seletyemeheszet.freewb.hu"
-    },
-    {
-      "id": "osm-way-476221803",
-      "name": "Камник Винарија",
-      "url": "https://chateaukamnik.com/"
-    }
-  ]
+  "ssl_sites_sample": []
 }
