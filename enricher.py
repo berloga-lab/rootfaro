@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.43 — Unconditional Frameset-Forwarding Follow Over <noframes>, Apache Soft-404)
+RootFaro Bot-Enricher (v1.44 — Verbal/Seasonal Hours Fallback to Notes + Auto-DeepL, Unconditional Frameset Follow)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.43 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.44 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -1847,6 +1847,55 @@ def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
     return None
 
 
+_VERBAL_HOURS_STOP_LINE_RE = re.compile(
+    r"(?:©|copyright|all\s+rights\s+reserved|impressum|datenschutz|privacy|cookie|algemene\s+voorwaarden|"
+    r"www\.|https?://|@[a-z0-9.\-]+\.[a-z]{2,}|"
+    r"^(?:kontakt|contact|adresse|adres|telefoon|telefon|tel\.?|e-?mail|route|anfahrt)\b)",
+    re.I,
+)
+_VERBAL_DAY_OR_MONTH_RE = re.compile(
+    rf"(?<![^\W\d_])(?:{'|'.join(sorted((re.escape(k) for k in FULL_DAY_TO_OSM.keys()), key=len, reverse=True))}|{_MONTH_ALT})(?![^\W\d_])",
+    re.I,
+)
+
+
+def extract_verbal_hours_note(text: str) -> str | None:
+    """
+    When a website has an Opening Hours heading followed by a verbal/seasonal day schedule
+    without numeric time ranges (e.g. 'April–Oct: Wed–Sun; Dec–Feb: Fri–Sat'), extract a clean
+    short paragraph (<=400 chars) so it can be stored in `notes` and auto-translated via DeepL.
+    """
+    for hm in HOURS_HEADING_RE.finditer(text):
+        before_h = text[max(0, hm.start() - 120): hm.start()]
+        if DELIVERY_CONTEXT_BEFORE_RE.search(before_h):
+            continue
+        window = text[hm.end(): hm.end() + 550]
+        window = re.sub(r"^[\s:–—\-]+", "", window)
+        raw_lines = [ln.strip() for ln in window.split("\n") if ln.strip()]
+        kept: list[str] = []
+        total_len = 0
+        for ln in raw_lines:
+            if _VERBAL_HOURS_STOP_LINE_RE.search(ln):
+                break
+            if not kept and len(ln) <= 22 and ln.endswith(":"):
+                continue
+            if total_len + len(ln) + (1 if kept else 0) > 400:
+                break
+            kept.append(ln)
+            total_len += len(ln) + (1 if len(kept) > 1 else 0)
+            if len(kept) >= 6:
+                break
+        if not kept:
+            continue
+        candidate = re.sub(r"\s+", " ", " ".join(kept)).strip()
+        if len(candidate) < 25:
+            continue
+        found_tokens = {m.group(0).lower() for m in _VERBAL_DAY_OR_MONTH_RE.finditer(candidate)}
+        if len(found_tokens) >= 2:
+            return candidate
+    return None
+
+
 def _has_physical_247_match(text: str) -> bool:
     """Return True if 24/7 appears in text outside an online-shop context (e.g. '24/7 i netbutikken')."""
     for m in SITE_247_RE.finditer(text):
@@ -2818,6 +2867,7 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
     self_service_hours = extract_self_service_hours(text)
     is_24_7 = _has_physical_247_match(text) or (self_service_hours == "24/7")
     opening_hours = extract_hours_from_text(text, raw_html)
+    verbal_hours_note = None if opening_hours else extract_verbal_hours_note(text)
     preorder_schedule = extract_preorder_schedule(text, raw_html)
     delivery_areas, delivery_fee = extract_delivery_info(text)
     order_methods = extract_order_methods(text)
@@ -2859,6 +2909,7 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         "has_vending_machine": has_vending_machine,
         "is_24_7": is_24_7,
         "opening_hours": opening_hours,
+        "verbal_hours_note": verbal_hours_note,
         "self_service_hours": self_service_hours,
         "seasonal_note": seasonal_note,
         "seasonal_closed": seasonal_closed,
@@ -2945,6 +2996,10 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
         out["vacation_notice"] = secondary["vacation_notice"]
     if not out.get("directions_hint") and secondary.get("directions_hint"):
         out["directions_hint"] = secondary["directions_hint"]
+    if out.get("opening_hours"):
+        out["verbal_hours_note"] = None
+    elif not out.get("verbal_hours_note") and secondary.get("verbal_hours_note"):
+        out["verbal_hours_note"] = secondary["verbal_hours_note"]
 
     merged_addrs: list[dict[str, Any]] = []
     seen_fmt: set[str] = set()
@@ -4021,6 +4076,25 @@ def apply_enrichment_to_point(
         p.pop("directions_hint", None)
         changed = True
 
+    # Verbal/seasonal hours fallback into `notes` (only when no numeric hours exist & never overwriting OSM notes)
+    v_hours_note = ext.get("verbal_hours_note")
+    cur_h_obj = p.get("hours") or {}
+    has_any_numeric_hours = bool(
+        cur_h_obj.get("raw") or cur_h_obj.get("shop") or cur_h_obj.get("from_site") or ext.get("opening_hours")
+    )
+    if v_hours_note and not has_any_numeric_hours:
+        if not p.get("notes") or p.get("notes_from_site"):
+            if p.get("notes") != v_hours_note or not p.get("notes_from_site"):
+                p["notes"] = v_hours_note
+                p["notes_from_site"] = True
+                p.pop("notes_i18n", None)
+                changed = True
+    elif replace_site_data and p.get("notes_from_site"):
+        p.pop("notes", None)
+        p.pop("notes_from_site", None)
+        p.pop("notes_i18n", None)
+        changed = True
+
     old_am = dict(p.get("amenities") or {})
     old_am_site = list(p.get("amenities_from_site") or [])
     new_am = dict(old_am)
@@ -4740,7 +4814,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.43")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.44")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4886,7 +4960,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.43: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.44: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
