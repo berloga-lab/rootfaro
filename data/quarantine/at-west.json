@@ -96,13 +96,6 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-node-3260086953",
-    "name": "Milchtankstelle",
-    "region_id": "at-west",
-    "osm_url": "https://www.openstreetmap.org/node/3260086953",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-3547190483",
     "name": "Lebensmittelautomat",
     "region_id": "at-west",
@@ -122,6 +115,13 @@
     "region_id": "at-west",
     "osm_url": "https://www.openstreetmap.org/node/3933124707",
     "quarantine_reason": "retail_or_chain_stopword"
+  },
+  {
+    "id": "osm-node-4090286729",
+    "name": "Fuchsmühle",
+    "region_id": "at-west",
+    "osm_url": "https://www.openstreetmap.org/node/4090286729",
+    "quarantine_reason": "empty_products_incomplete"
   },
   {
     "id": "osm-node-4202392525",
@@ -346,13 +346,6 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-node-5537872589",
-    "name": "Milchtankstelle",
-    "region_id": "at-west",
-    "osm_url": "https://www.openstreetmap.org/node/5537872589",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-5538112343",
     "name": "Ahrnhof",
     "region_id": "at-west",
@@ -372,13 +365,6 @@
     "region_id": "at-west",
     "osm_url": "https://www.openstreetmap.org/node/5730788395",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-5754206424",
-    "name": "Milchtankstelle Schmiedbauer, frische Heumilch selber zapfen",
-    "region_id": "at-west",
-    "osm_url": "https://www.openstreetmap.org/node/5754206424",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-5758334613",
@@ -1284,7 +1270,7 @@
     "name": "Ludwig & Harald Spiegel",
     "region_id": "at-west",
     "osm_url": "https://www.openstreetmap.org/node/9923036861",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "quarantine_reason": "empty_products_incomplete"
   },
   {
     "id": "osm-node-9925265272",
@@ -1393,7 +1379,11 @@
     "name": "Zillertal Bier Brewery",
     "region_id": "at-west",
     "osm_url": "https://www.openstreetmap.org/node/10741067371",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Zillertal Bier Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-10745443503",
@@ -1754,13 +1744,6 @@
     "region_id": "at-west",
     "osm_url": "https://www.openstreetmap.org/node/12049436035",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-12061855160",
-    "name": "Gutshof Maldina",
-    "region_id": "at-west",
-    "osm_url": "https://www.openstreetmap.org/node/12061855160",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-12068433020",
@@ -2505,6 +2488,20 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
+    "id": "osm-node-14528025367",
+    "name": "Wangler's Hofladen",
+    "region_id": "at-west",
+    "osm_url": "https://www.openstreetmap.org/node/14528025367",
+    "quarantine_reason": "empty_products_incomplete"
+  },
+  {
+    "id": "osm-node-14531475862",
+    "name": "Jedelers Hofladen",
+    "region_id": "at-west",
+    "osm_url": "https://www.openstreetmap.org/node/14531475862",
+    "quarantine_reason": "empty_card_no_data"
+  },
+  {
     "id": "osm-way-36275378",
     "name": "osm-way-36275378",
     "region_id": "at-west",
@@ -2536,13 +2533,6 @@
       "wikipedia": "de:Augustiner Bräu Kloster Mülln"
     },
     "quarantine_reason": "hospitality_no_contacts_or_takeaway"
-  },
-  {
-    "id": "osm-way-78255420",
-    "name": "Destillerie Harald Keckeis",
-    "region_id": "at-west",
-    "osm_url": "https://www.openstreetmap.org/way/78255420",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-103215264",
@@ -2991,7 +2981,20 @@
     "name": "Sölsch Bier",
     "region_id": "at-west",
     "osm_url": "https://www.openstreetmap.org/way/993103463",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Sölden",
+      "addr:country": "AT",
+      "addr:housenumber": "7",
+      "addr:postcode": "6450",
+      "addr:street": "Untere Gewerbestraße",
+      "at_bev:addr_date": "2021-10-01",
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Sölsch Bier",
+      "operator": "Bäckelar Brewery",
+      "source": "LT"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1049580235",
@@ -3047,7 +3050,7 @@
     "name": "Gutshof Maldina",
     "region_id": "at-west",
     "osm_url": "https://www.openstreetmap.org/way/1238308565",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-way-1305814385",
