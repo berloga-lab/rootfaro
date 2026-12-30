@@ -1,146 +1,475 @@
 {
-  "updated_at": "2026-12-30T21:15:28Z",
-  "queue_total": 7086,
-  "queue_remaining": 3086,
-  "checked_this_run": 4000,
-  "ok_this_run": 3885,
+  "updated_at": "2026-12-30T22:58:55Z",
+  "queue_total": 3302,
+  "queue_remaining": 827,
+  "checked_this_run": 2475,
+  "ok_this_run": 2236,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
-  "non_direct_this_run": 14,
-  "under_construction_this_run": 0,
+  "non_direct_this_run": 9,
+  "under_construction_this_run": 1,
   "parked_this_run": 0,
-  "dead_this_run": 3,
-  "ssl_error_this_run": 1,
+  "dead_this_run": 26,
+  "ssl_error_this_run": 6,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 97,
+  "error_this_run": 197,
   "total_cached_sites": 18925,
-  "enriched_points": 2594,
-  "added_product_tags": 842,
+  "enriched_points": 1593,
+  "added_product_tags": 623,
   "translated_notes_points": 0,
   "newly_translated_notes": 0,
-  "excluded_non_direct_total": 14,
-  "under_construction_sites_total": 0,
+  "excluded_non_direct_total": 9,
+  "under_construction_sites_total": 1,
   "directory_sites_total": 0,
-  "dead_sites_total": 1,
-  "ssl_sites_total": 1,
-  "pending_recheck_total": 77,
-  "review_broken_with_products_total": 1,
+  "dead_sites_total": 23,
+  "ssl_sites_total": 7,
+  "pending_recheck_total": 80,
+  "review_broken_with_products_total": 20,
   "review_broken_with_products_by_category": {
-    "dead_or_abandoned": 1
+    "dead_or_abandoned": 19,
+    "under_construction": 1
   },
   "review_broken_with_products": [
     {
-      "id": "osm-node-3561527897",
-      "name": "Spargelhof Nytus",
-      "country": "DE",
-      "url": "http://spargelhof-nytus.de/",
+      "id": "osm-node-4840245682",
+      "name": "Wein & Sekt Manufaktur Strohmeier",
+      "country": "AT",
+      "url": "https://www.strohmeier.at/",
       "status": "dead",
       "reason": "connection_refused",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "asparagus"
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-206409408",
+      "name": "Ferme brasserie Maître Hanche",
+      "country": "FR",
+      "url": "https://www.maitrehanche.fr/",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3769737131",
+      "name": "Fromagerie du haut jura",
+      "country": "FR",
+      "url": "https://www.fromagerie-haut-jura.fr",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-13952275084",
+      "name": "Domaine Jean & Michel Naudet",
+      "country": "FR",
+      "url": "https://domainenaudet.fr/",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-13923454789",
+      "name": "Domaine du Carrou",
+      "country": "FR",
+      "url": "https://dominique-roger.fr",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-13712266887",
+      "name": "Domani",
+      "country": "FR",
+      "url": "https://maisondomani.fr/",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-89081225",
+      "name": "Manoir de Lavauguyot",
+      "country": "FR",
+      "url": "https://www.lavauguyot.com",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-6948670803",
+      "name": "Pirates du Clain",
+      "country": "FR",
+      "url": "http://piratesduclain.org/",
+      "status": "under_construction",
+      "reason": "under_construction",
+      "category": "under_construction",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6990860319",
+      "name": "Vignoble Epiard",
+      "country": "FR",
+      "url": "https://vignoble-epiard.viti.pro/",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-79532876",
+      "name": "Domaine Fond Croze",
+      "country": "FR",
+      "url": "https://www.domaine-fondcroze.com",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-5405170076",
+      "name": "Ferme des Fabrigoules",
+      "country": "FR",
+      "url": "https://paysgourmand.com/carte-des-producteurs-locaux/ferme-fabrigoules",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "dairy_general"
+      ]
+    },
+    {
+      "id": "osm-node-7374323262",
+      "name": "Florence Molling",
+      "country": "FR",
+      "url": "https://paysgourmand.com/carte-des-producteurs-locaux/florence-molling",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "fruit",
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-8704471704",
+      "name": "La Boutique des Paysans",
+      "country": "FR",
+      "url": "https://boutique-paysans-bio.com/",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese",
+        "vegetables",
+        "jam"
+      ]
+    },
+    {
+      "id": "osm-node-7904653675",
+      "name": "Les deux font la bière",
+      "country": "FR",
+      "url": "https://lesdeuxfontlabiere.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-269679621",
+      "name": "Whispering Angel",
+      "country": "FR",
+      "url": "https://cavesdesclans.fr",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-291980811",
+      "name": "Château Fabre Cordon",
+      "country": "FR",
+      "url": "https://chateaufabrecordon.com/",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-8399966361",
+      "name": "Elevage d'oies des Granges",
+      "country": "FR",
+      "url": "https://www.elevagedesgranges.com",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "preserves",
+        "poultry"
+      ]
+    },
+    {
+      "id": "osm-way-365331314",
+      "name": "Nauera",
+      "country": "FR",
+      "url": "https://nauera.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9275946884",
+      "name": "Vignobles Moncets & Chambrun",
+      "country": "FR",
+      "url": "http://www.moncets.com",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-2759557935",
+      "name": "Café 100 Watt",
+      "country": "NL",
+      "url": "https://100watt.nl/cafe-100-watt/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
       ]
     }
   ],
   "excluded_non_direct_sample": [
     {
-      "id": "osm-node-4560878793",
-      "name": "Weinbau Hartmann",
-      "url": "https://www.weinbau-hartmann.ch/",
+      "id": "osm-node-11212639426",
+      "name": "Hey Horst Automaten",
+      "url": "http://www.heyhorst.de",
+      "reason": "snack_kiosk_vending"
+    },
+    {
+      "id": "osm-node-3991956036",
+      "name": "Buchele Fruchtsäfte",
+      "url": "https://www.buchele-fruchtsaefte.de/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-way-956063187",
+      "name": "Missing Link Brewery",
+      "url": "https://missinglinkbrewing.com/",
+      "reason": "camping_glamping_resort"
+    },
+    {
+      "id": "osm-node-11033250491",
+      "name": "Singel",
+      "url": "https://www.singel-jubbega.frl/",
+      "reason": "camping_glamping_resort"
+    },
+    {
+      "id": "osm-node-2805304160",
+      "name": "Фермерская лавка",
+      "url": "https://www.brommels.nl/",
+      "reason": "camping_glamping_resort"
+    },
+    {
+      "id": "osm-node-9936219382",
+      "name": "Boerderijwinkel De Buytenhof",
+      "url": "https://debuytenhof.nl/voor-bezoekers/boerderijwinkel/",
+      "reason": "no_retail_b2b_or_online_only"
+    },
+    {
+      "id": "osm-node-2887638000",
+      "name": "De Haarse Gaard",
+      "url": "https://dehaarsegaard.nl/",
+      "reason": "no_retail_b2b_or_online_only"
+    },
+    {
+      "id": "osm-node-2833170261",
+      "name": "Kaasboerderij van Harten",
+      "url": "https://www.kaasboerderijvanharten.nl/",
+      "reason": "no_retail_b2b_or_online_only"
+    },
+    {
+      "id": "osm-way-584013554",
+      "name": "Personal Kraft",
+      "url": "https://personallkraft.pl/",
       "reason": "industrial_distributor_network"
-    },
-    {
-      "id": "osm-node-9632132316",
-      "name": "Distillery Aarau KLG",
-      "url": "https://www.monkeyinabottle.ch/",
-      "reason": "hotel_spa_hospitality"
-    },
-    {
-      "id": "osm-node-2672860819",
-      "name": "Weingut Kurt Erbeldinger und Sohn",
-      "url": "https://weingut-erbeldinger.de/",
-      "reason": "hotel_spa_hospitality"
-    },
-    {
-      "id": "osm-way-1333358169",
-      "name": "Maier Eier/Maier's Hofladen",
-      "url": "https://bauer-maier.jimdofree.com/",
-      "reason": "snack_kiosk_vending"
-    },
-    {
-      "id": "osm-node-4652656107",
-      "name": "Dorfladen Ruttershausen",
-      "url": "https://www.dorfladen-ruttershausen.de",
-      "reason": "snack_kiosk_vending"
-    },
-    {
-      "id": "osm-node-4259835895",
-      "name": "Kartoffeln Bremer",
-      "url": "http://www.kartoffel-bremer.de",
-      "reason": "no_retail_b2b_or_online_only"
-    },
-    {
-      "id": "osm-way-394217083",
-      "name": "Kehrwieder Kreativbrauerei",
-      "url": "https://www.kehrwieder.beer/",
-      "reason": "no_retail_b2b_or_online_only"
-    },
-    {
-      "id": "osm-node-10179005900",
-      "name": "Rittergut Evensen",
-      "url": "http://www.rittergut-evensen.de/",
-      "reason": "camping_glamping_resort"
-    },
-    {
-      "id": "osm-way-1095405531",
-      "name": "Weingut Sonnenberg",
-      "url": "https://weingut-sonnenberg.de",
-      "reason": "camping_glamping_resort"
-    },
-    {
-      "id": "osm-way-220789520",
-      "name": "Imkerei Bienenhort",
-      "url": "https://www.bienenhort.de",
-      "reason": "agrochem_or_b2b_industrial"
-    },
-    {
-      "id": "osm-node-11601958801",
-      "name": "Pellens Hortensien",
-      "url": "https://www.pellens-hortensien.de",
-      "reason": "no_retail_b2b_or_online_only"
-    },
-    {
-      "id": "osm-node-11417742229",
-      "name": "Daniel Champion",
-      "url": "http://www.champagne-champion.com/",
-      "reason": "camping_glamping_resort"
-    },
-    {
-      "id": "osm-node-7894896445",
-      "name": "Les Moutardes du Vexin",
-      "url": "https://www.lesmoutardesduvexin.fr/",
-      "reason": "multi_branch_chain"
-    },
-    {
-      "id": "osm-way-742123366",
-      "name": "3 Brasseurs",
-      "url": "https://www.3brasseurs.com/",
-      "reason": "multi_branch_chain"
     }
   ],
   "directory_sites_sample": [],
   "dead_sites_sample": [
     {
-      "id": "osm-node-3561527897",
-      "name": "Spargelhof Nytus",
-      "url": "http://spargelhof-nytus.de/"
+      "id": "osm-node-4840245682",
+      "name": "Wein & Sekt Manufaktur Strohmeier",
+      "url": "https://www.strohmeier.at/"
+    },
+    {
+      "id": "osm-node-11638361399",
+      "name": "La Dauphine",
+      "url": "https://www.ladauphine.ch/"
+    },
+    {
+      "id": "osm-way-206409408",
+      "name": "Ferme brasserie Maître Hanche",
+      "url": "https://www.maitrehanche.fr/"
+    },
+    {
+      "id": "osm-node-3769737131",
+      "name": "Fromagerie du haut jura",
+      "url": "https://www.fromagerie-haut-jura.fr"
+    },
+    {
+      "id": "osm-node-13952275084",
+      "name": "Domaine Jean & Michel Naudet",
+      "url": "https://domainenaudet.fr/"
+    },
+    {
+      "id": "osm-node-13923454789",
+      "name": "Domaine du Carrou",
+      "url": "https://dominique-roger.fr"
+    },
+    {
+      "id": "osm-node-13712266887",
+      "name": "Domani",
+      "url": "https://maisondomani.fr/"
+    },
+    {
+      "id": "osm-way-89081225",
+      "name": "Manoir de Lavauguyot",
+      "url": "https://www.lavauguyot.com"
+    },
+    {
+      "id": "osm-node-6990860319",
+      "name": "Vignoble Epiard",
+      "url": "https://vignoble-epiard.viti.pro/"
+    },
+    {
+      "id": "osm-way-79532876",
+      "name": "Domaine Fond Croze",
+      "url": "https://www.domaine-fondcroze.com"
+    },
+    {
+      "id": "osm-node-5405170076",
+      "name": "Ferme des Fabrigoules",
+      "url": "https://paysgourmand.com/carte-des-producteurs-locaux/ferme-fabrigoules"
+    },
+    {
+      "id": "osm-node-12014713748",
+      "name": "Ferme des Roussets",
+      "url": "https://www.fermedesroussets.org"
+    },
+    {
+      "id": "osm-node-7374323262",
+      "name": "Florence Molling",
+      "url": "https://paysgourmand.com/carte-des-producteurs-locaux/florence-molling"
+    },
+    {
+      "id": "osm-node-8704471704",
+      "name": "La Boutique des Paysans",
+      "url": "https://boutique-paysans-bio.com/"
+    },
+    {
+      "id": "osm-node-7904653675",
+      "name": "Les deux font la bière",
+      "url": "https://lesdeuxfontlabiere.fr"
+    },
+    {
+      "id": "osm-way-269679621",
+      "name": "Whispering Angel",
+      "url": "https://cavesdesclans.fr"
+    },
+    {
+      "id": "osm-node-7391539528",
+      "name": "Atelier artisanal & Boutique Pierre Sajous",
+      "url": "https://pierresajous.com/"
+    },
+    {
+      "id": "osm-way-291980811",
+      "name": "Château Fabre Cordon",
+      "url": "https://chateaufabrecordon.com/"
+    },
+    {
+      "id": "osm-node-8399966361",
+      "name": "Elevage d'oies des Granges",
+      "url": "https://www.elevagedesgranges.com"
+    },
+    {
+      "id": "osm-node-9097001329",
+      "name": "La Bohème - Gaëlle Hicauber",
+      "url": "https://la-boheme-infusions.fr/"
     }
   ],
   "ssl_sites_sample": [
     {
-      "id": "osm-node-6677017785",
-      "name": "Esprit Fermier",
-      "url": "https://espritfermier.com/"
+      "id": "osm-node-7428764835",
+      "name": "Blackwell",
+      "url": "https://www.blackwellbrewery.ch/"
+    },
+    {
+      "id": "osm-node-8006950937",
+      "name": "Hofladen Junginger",
+      "url": "https://hofladen-junginger.de/"
+    },
+    {
+      "id": "osm-node-9309468365",
+      "name": "Domaine des Arbres Blancs",
+      "url": "https://www.domainedesarbresblancs.com/"
+    },
+    {
+      "id": "osm-node-4389779607",
+      "name": "Ferme Attitude",
+      "url": "https://www.fermeattitude.fr/"
+    },
+    {
+      "id": "osm-node-1578742587",
+      "name": "Ferme Attitude",
+      "url": "https://www.fermeattitude.fr/"
+    },
+    {
+      "id": "osm-node-10563334181",
+      "name": "Ferme Bonnamy",
+      "url": "https://www.ferme-bonnamy.fr/"
+    },
+    {
+      "id": "osm-node-10994403530",
+      "name": "Ferme D Cabriolait",
+      "url": "https://fermedcabriolait.wixsite.com/ferme-d-ca-briolait"
     }
   ]
 }
