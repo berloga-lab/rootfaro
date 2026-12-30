@@ -1,168 +1,146 @@
 {
-  "updated_at": "2026-12-30T20:54:56Z",
-  "queue_total": 8928,
-  "queue_remaining": 7086,
-  "checked_this_run": 1842,
-  "ok_this_run": 1769,
+  "updated_at": "2026-12-30T21:15:28Z",
+  "queue_total": 7086,
+  "queue_remaining": 3086,
+  "checked_this_run": 4000,
+  "ok_this_run": 3885,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
-  "non_direct_this_run": 15,
+  "non_direct_this_run": 14,
   "under_construction_this_run": 0,
-  "parked_this_run": 1,
+  "parked_this_run": 0,
   "dead_this_run": 3,
-  "ssl_error_this_run": 6,
+  "ssl_error_this_run": 1,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 48,
+  "error_this_run": 97,
   "total_cached_sites": 18925,
-  "enriched_points": 1297,
-  "added_product_tags": 237,
+  "enriched_points": 2594,
+  "added_product_tags": 842,
   "translated_notes_points": 0,
   "newly_translated_notes": 0,
-  "excluded_non_direct_total": 16,
+  "excluded_non_direct_total": 14,
   "under_construction_sites_total": 0,
   "directory_sites_total": 0,
   "dead_sites_total": 1,
-  "ssl_sites_total": 6,
-  "pending_recheck_total": 75,
-  "review_broken_with_products_total": 0,
-  "review_broken_with_products_by_category": {},
-  "review_broken_with_products": [],
+  "ssl_sites_total": 1,
+  "pending_recheck_total": 77,
+  "review_broken_with_products_total": 1,
+  "review_broken_with_products_by_category": {
+    "dead_or_abandoned": 1
+  },
+  "review_broken_with_products": [
+    {
+      "id": "osm-node-3561527897",
+      "name": "Spargelhof Nytus",
+      "country": "DE",
+      "url": "http://spargelhof-nytus.de/",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "asparagus"
+      ]
+    }
+  ],
   "excluded_non_direct_sample": [
     {
-      "id": "osm-node-7776771450",
-      "name": "Noordster",
-      "url": "https://noordster.be",
-      "reason": "wide_retail_distribution"
+      "id": "osm-node-4560878793",
+      "name": "Weinbau Hartmann",
+      "url": "https://www.weinbau-hartmann.ch/",
+      "reason": "industrial_distributor_network"
     },
     {
-      "id": "osm-node-11353505505",
-      "name": "Автомат • Bakkerij Lorenzo",
-      "url": "https://www.bakkerij-lorenzo.be/onze-automaten",
+      "id": "osm-node-9632132316",
+      "name": "Distillery Aarau KLG",
+      "url": "https://www.monkeyinabottle.ch/",
+      "reason": "hotel_spa_hospitality"
+    },
+    {
+      "id": "osm-node-2672860819",
+      "name": "Weingut Kurt Erbeldinger und Sohn",
+      "url": "https://weingut-erbeldinger.de/",
+      "reason": "hotel_spa_hospitality"
+    },
+    {
+      "id": "osm-way-1333358169",
+      "name": "Maier Eier/Maier's Hofladen",
+      "url": "https://bauer-maier.jimdofree.com/",
       "reason": "snack_kiosk_vending"
     },
     {
-      "id": "osm-node-5924557283",
-      "name": "Paysans-Artisans",
-      "url": "https://paysans-artisans.be",
-      "reason": "multi_branch_chain"
-    },
-    {
-      "id": "osm-node-4011573291",
-      "name": "Автомат • zoells.de GmbH",
-      "url": "https://zoells.de",
+      "id": "osm-node-4652656107",
+      "name": "Dorfladen Ruttershausen",
+      "url": "https://www.dorfladen-ruttershausen.de",
       "reason": "snack_kiosk_vending"
     },
     {
-      "id": "osm-node-6738649461",
-      "name": "Automatenkiosk",
-      "url": "https://automatenkiosk.net/",
-      "reason": "snack_kiosk_vending"
+      "id": "osm-node-4259835895",
+      "name": "Kartoffeln Bremer",
+      "url": "http://www.kartoffel-bremer.de",
+      "reason": "no_retail_b2b_or_online_only"
     },
     {
-      "id": "osm-node-11096772013",
-      "name": "Regio-Box",
-      "url": "https://www.lieblingsplatz-parey.de/gastronomie/regiobox/",
-      "reason": "snack_kiosk_vending"
+      "id": "osm-way-394217083",
+      "name": "Kehrwieder Kreativbrauerei",
+      "url": "https://www.kehrwieder.beer/",
+      "reason": "no_retail_b2b_or_online_only"
     },
     {
-      "id": "osm-node-13962862471",
-      "name": "Luthopie",
-      "url": "https://luthopie.fr",
+      "id": "osm-node-10179005900",
+      "name": "Rittergut Evensen",
+      "url": "http://www.rittergut-evensen.de/",
+      "reason": "camping_glamping_resort"
+    },
+    {
+      "id": "osm-way-1095405531",
+      "name": "Weingut Sonnenberg",
+      "url": "https://weingut-sonnenberg.de",
+      "reason": "camping_glamping_resort"
+    },
+    {
+      "id": "osm-way-220789520",
+      "name": "Imkerei Bienenhort",
+      "url": "https://www.bienenhort.de",
       "reason": "agrochem_or_b2b_industrial"
     },
     {
-      "id": "osm-node-12936413037",
-      "name": "Фермерская лавка",
-      "url": "https://laruchequiditoui.fr/fr-FR/assemblies/3227",
-      "reason": "snack_kiosk_vending"
+      "id": "osm-node-11601958801",
+      "name": "Pellens Hortensien",
+      "url": "https://www.pellens-hortensien.de",
+      "reason": "no_retail_b2b_or_online_only"
     },
     {
-      "id": "osm-way-218339355",
-      "name": "Château Sainte-Marguerite",
-      "url": "https://www.chateausaintemarguerite.com/",
-      "reason": "online_ecommerce_only"
-    },
-    {
-      "id": "osm-way-218338605",
-      "name": "Château Sainte-Marguerite",
-      "url": "https://www.chateausaintemarguerite.com/",
-      "reason": "online_ecommerce_only"
-    },
-    {
-      "id": "osm-node-9446644827",
-      "name": "Les Jardins du Taillefer",
-      "url": "https://www.jardins-du-taillefer.fr/maraichage/",
+      "id": "osm-node-11417742229",
+      "name": "Daniel Champion",
+      "url": "http://www.champagne-champion.com/",
       "reason": "camping_glamping_resort"
     },
     {
-      "id": "osm-node-14405431701",
-      "name": "Domaine des pradels quartironi",
-      "url": "https://pradels-quartironi.com/",
-      "reason": "online_ecommerce_only"
+      "id": "osm-node-7894896445",
+      "name": "Les Moutardes du Vexin",
+      "url": "https://www.lesmoutardesduvexin.fr/",
+      "reason": "multi_branch_chain"
     },
     {
-      "id": "osm-node-7394444212",
-      "name": "Ferme du lac d'Estaing",
-      "url": "https://laruchequiditoui.fr/fr-FR/producers/29274/salespoints",
-      "reason": "snack_kiosk_vending"
-    },
-    {
-      "id": "osm-node-4929937223",
-      "name": "Orti di mare",
-      "url": "https://www.ortidimare.it/",
-      "reason": "camping_glamping_resort"
-    },
-    {
-      "id": "osm-node-2942996175",
-      "name": "Huttenkloas",
-      "url": "https://huttenkloas.nl/",
-      "reason": "wide_retail_distribution"
-    },
-    {
-      "id": "osm-node-2691934851",
-      "name": "De Jong en zonen",
-      "url": "https://boerderijzuivel.nl/leden/vof-c-q-l-de-jong-en-zonen/",
-      "reason": "wide_retail_distribution"
+      "id": "osm-way-742123366",
+      "name": "3 Brasseurs",
+      "url": "https://www.3brasseurs.com/",
+      "reason": "multi_branch_chain"
     }
   ],
   "directory_sites_sample": [],
   "dead_sites_sample": [
     {
-      "id": "osm-node-5948274181",
-      "name": "De Fruitben",
-      "url": "https://fruitben.nl/"
+      "id": "osm-node-3561527897",
+      "name": "Spargelhof Nytus",
+      "url": "http://spargelhof-nytus.de/"
     }
   ],
   "ssl_sites_sample": [
     {
-      "id": "osm-node-9556581193",
-      "name": "Aazheimerhof",
-      "url": "https://www.schwyn-aazheimerhof.ch/"
-    },
-    {
-      "id": "osm-node-9160384769",
-      "name": "Ammann's Hof",
-      "url": "https://www.ammanns-hof.ch/"
-    },
-    {
-      "id": "osm-node-9997935503",
-      "name": "Azienda Agricola Gianella",
-      "url": "https://www.aziendaagricolagianella.ch"
-    },
-    {
-      "id": "osm-node-9656238822",
-      "name": "Hofladen Einigen",
-      "url": "https://hofladen-einigen.ch/"
-    },
-    {
-      "id": "osm-node-7389883420",
-      "name": "Ferme Cazaux",
-      "url": "https://www.fromage-des-pyrenees.fr"
-    },
-    {
-      "id": "osm-node-6996715149",
-      "name": "Bentley Brook Brewery",
-      "url": "https://www.bentleybrook.co.uk/"
+      "id": "osm-node-6677017785",
+      "name": "Esprit Fermier",
+      "url": "https://espritfermier.com/"
     }
   ]
 }
