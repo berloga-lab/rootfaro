@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.55 — On-Site Accommodation/Lodging Amenity Detection Across Europe)
+RootFaro Bot-Enricher (v1.56 — Accommodation Subpage Crawling & Nav Detection Across Europe)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.55 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.56 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -817,6 +817,14 @@ ACCOMMODATION_NOISE_RE = re.compile(
 GASTRO_NAV_LINK_RE = re.compile(
     r"(?:speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|"
     r"restaurant|gastronomie|hofcaf|bauerncaf|küche|kueche|menu|menü|menue|eetcaf|ristorante)",
+    re.I,
+)
+ACCOMMODATION_NAV_LINK_RE = re.compile(
+    r"(?:ubytovan|penzion|ferienwohnung|fewo|ferienhaus|gästezimmer|gaestezimmer|gästehaus|gaestehaus|"
+    r"übernacht|uebernacht|overnacht|vakantiewoning|gastenverblijf|camperplaats|wohnmobil|"
+    r"gite|gîte|chambres|hebergement|hébergement|alloggi|pernottamento|nocleg|agroturystyk|"
+    r"szallas|szállás|cazare|pensiune|smjestaj|smještaj|smestaj|smeštaj|"
+    r"accommodation|lodging|guesthouse|farm[\-_]?stay|/stay|/rooms|/hotel|/pension|проживан|ночлег)",
     re.I,
 )
 DIRECTIONS_HINT_RE = re.compile(
@@ -2646,6 +2654,7 @@ SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
     (88, "tasting_visit", re.compile(r"(degustacij|degustacj|degustaz|dégustation|degustar|tasting|verkostung|weinprobe|proeverij|poset|visit|besuch|bezoek|дегустац|экскурс|екскурс|посещ|визит|візит|kóstol|ochutnávk)", re.I)),
     (86, "products", re.compile(r"(tuotteet|produits|épicerie|epicerie|feinkost|delikatessen|dispensa|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|produktübersicht|waren|angebot|unsere[\s\-_]*produkt|unser[\s\-_]*angebot|spezialität|spezialitaet|erzeugnisse|einkaufen|preise|preisliste|bestand|lagerbestand|automatenbestand|vorrat|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|obst|gemüse|gemuese|käse|kaese|milch|eier|honig|wurst|backwaren|kartoffel|spargel|erdbeer|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
     (84, "menu_gastro", re.compile(r"(speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|restaurant|gastronomie|hofcaf[eé]?|bauerncaf[eé]?|küche|kueche|gaststätte|gaststaette|/menu\b|/menue?\b|eetcaf[eé]?|ristorante)", re.I)),
+    (82, "accommodation", re.compile(r"(ubytovan|penzion|ferienwohnung|fewo|ferienhaus|gästezimmer|gaestezimmer|gästehaus|gaestehaus|übernacht|uebernacht|overnacht|vakantiewoning|gastenverblijf|camperplaats|wohnmobil|gite|gîte|chambres|hebergement|hébergement|alloggi|pernottamento|nocleg|agroturystyk|szallas|szállás|cazare|pensiune|smjestaj|smještaj|smestaj|smeštaj|accommodation|lodging|guesthouse|farm[\-_]?stay|/stay\b|/rooms\b|/hotel\b|/pension\b|проживан|ночлег)", re.I)),
     (80, "contact", re.compile(r"(kontakt|contact|contatti|contacte|contacto|dove[\s\-_]*siamo|ota[\s\-_]*yhteyttä|yhteystiedot|hitta[\s\-_]*hit|find[\s\-_]*os|anfahrt|standort|adresse|adres|adresa|kapcsolat|контакт|адрес|як[\s\-_]*знайти|как[\s\-_]*найти|unde[\s\-_]*ne|kontaktai|kontakti|επικοινων)", re.I)),
     (65, "legal_contact", re.compile(r"(impressum|mentions[\s\-_]*l[eé]gales|colofon|imprint)", re.I)),
     (40, "about", re.compile(r"(over[\s\-_]*ons|über[\s\-_]*uns|ueber[\s\-_]*uns|om[\s\-_]*os|про[\s\-_]*нас|о[\s\-_]*нас|despre|o[\s\-_]*nas|o[\s\-_]*nás|rólunk|o[\s\-_]*nama|за[\s\-_]*нас|meist|par[\s\-_]*mums|apie[\s\-_]*mus|sobre[\s\-_]*nos|about)", re.I)),
@@ -2664,6 +2673,7 @@ def find_contact_subpage_urls(
     max_urls: int = MAX_SUBPAGES,
     need_products: bool = False,
     need_gastro: bool = False,
+    need_accommodation: bool = False,
     need_address: bool = False,
     need_hours: bool = False,
 ) -> list[str]:
@@ -2731,6 +2741,8 @@ def find_contact_subpage_urls(
                     eff_pts += 12  # 100: guarantees winery tasting/visit page is crawled for hours
                 if need_gastro and bucket == "menu_gastro":
                     eff_pts += 25  # 109: guarantees restaurant/buffet menu is checked
+                if need_accommodation and bucket == "accommodation":
+                    eff_pts += 25  # 107: guarantees lodging/ubytovani/ferienwohnung subpage is checked
                 if need_address and bucket == "contact":
                     eff_pts += 15  # 95: guarantees contact/anfahrt/standort beats generic about pages
                 elif need_address and bucket == "legal_contact":
@@ -3721,8 +3733,10 @@ def fetch_and_analyze(
             # Smart subpage budget: follow product/menu/hours/contact subpages when data is missing or homepage has <3 products
             subpages_used: list[str] = []
             has_gastro_nav = bool(GASTRO_NAV_LINK_RE.search(raw_html[:150000]))
+            has_accom_nav = bool(ACCOMMODATION_NAV_LINK_RE.search(raw_html[:150000]))
             need_products = len(extracted.get("products_l2") or []) < 3
             need_gastro = has_gastro_nav and (not extracted.get("buffet") or not extracted.get("restaurant"))
+            need_accommodation = has_accom_nav and not extracted.get("accommodation")
             has_concrete_hours = bool(
                 extracted.get("opening_hours")
                 and str(extracted.get("opening_hours")).strip().lower() != "by appointment"
@@ -3730,6 +3744,7 @@ def fetch_and_analyze(
             need_subpage = (
                 need_products
                 or need_gastro
+                or need_accommodation
                 or not has_concrete_hours
                 or not extracted.get("address")
                 or not extracted.get("phone")
@@ -3742,6 +3757,7 @@ def fetch_and_analyze(
                     max_urls=MAX_SUBPAGES,
                     need_products=need_products,
                     need_gastro=need_gastro,
+                    need_accommodation=need_accommodation,
                     need_address=not extracted.get("address"),
                     need_hours=not has_concrete_hours,
                 )
@@ -3750,6 +3766,9 @@ def fetch_and_analyze(
                 for idx, sub_url in enumerate(sub_urls):
                     has_remaining_gastro = need_gastro and (not extracted.get("buffet")) and any(
                         GASTRO_NAV_LINK_RE.search(u) for u in sub_urls[idx:]
+                    )
+                    has_remaining_accom = need_accommodation and (not extracted.get("accommodation")) and any(
+                        ACCOMMODATION_NAV_LINK_RE.search(u) for u in sub_urls[idx:]
                     )
                     still_want_product_subpage = (len(extracted.get("products_l2") or []) < 3) and idx == 0
                     has_concrete_hours_now = bool(
@@ -3761,6 +3780,7 @@ def fetch_and_analyze(
                         and has_concrete_hours_now
                         and extracted.get("address")
                         and not has_remaining_gastro
+                        and not has_remaining_accom
                         and not still_want_product_subpage
                     ):
                         if idx >= 1 or extracted.get("phone"):
@@ -5073,7 +5093,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.55")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.56")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -5223,7 +5243,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.55: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.56: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
