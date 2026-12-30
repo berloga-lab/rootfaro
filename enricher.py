@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.47 — Permanently Closed Farm/Shop/Producer Filter, E-Commerce-Only Shipping Filter)
+RootFaro Bot-Enricher (v1.48 — EXTRACT_VERSION=20 Re-Enrich Queue, Multi-Region Filter, Closed/E-Commerce Filters)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.47 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.48 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -85,7 +85,7 @@ ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
 OSM_STALE_DAYS = 365  # When OSM object was last edited > 1 year ago, website becomes primary source
 SITE_PRIMARY_MIN_PRODUCTS = 3  # Minimum website products to treat site catalog as complete without OSM supplement
-EXTRACT_VERSION = 19  # Re-enriches ok entries with v1.30 before/after negation checks & full reversible rollback
+EXTRACT_VERSION = 20  # Re-enriches ok entries with v1.39-v1.48 rules (frameset, verbal hours, closed/e-commerce filters)
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -4835,13 +4835,13 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.47")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.48")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
     parser.add_argument("--max-minutes", type=float, default=0.0, help="Мягкий лимит времени работы в минутах (0 = без лимита)")
     parser.add_argument("--country", default="", help="Фильтр по ISO-коду страны (например, DE)")
-    parser.add_argument("--region", default="", help="Фильтр по region_id")
+    parser.add_argument("--region", default="", help="Фильтр по одному или нескольким region_id через запятую")
     parser.add_argument("--url", default="", help="Точечная проверка одного URL или домена (например, hof-wahlkamp.de)")
     parser.add_argument("--force", action="store_true", help="Игнорировать TTL кэша для выбранных сайтов")
     parser.add_argument("--dry-run", action="store_true", help="Проверить сайты без записи файлов на диск")
@@ -4886,7 +4886,11 @@ def main() -> None:
         for c in re.split(r"[,\s;]+", (args.country or "").strip())
         if c.strip()
     }
-    filter_region = args.region.strip()
+    filter_regions = {
+        r.strip().lower()
+        for r in re.split(r"[,\s;]+", (args.region or "").strip())
+        if r.strip()
+    }
     raw_url_arg = re.sub(r"^(?:enrich_url|url|site|domain)\s*[:=]\s*", "", (args.url or "").strip(), flags=re.I).strip(" \"'<>")
     filter_url = re.sub(r"^https?://", "", raw_url_arg.lower()).removeprefix("www.").rstrip("/")
     effective_force = bool(args.force or filter_url)
@@ -4925,7 +4929,7 @@ def main() -> None:
         else:
             if filter_countries and str(p.get("country") or "").upper() not in filter_countries:
                 continue
-            if filter_region and str(p.get("region_id") or "") != filter_region:
+            if filter_regions and str(p.get("region_id") or "").strip().lower() not in filter_regions:
                 continue
 
         miss_prio, pt_complete = _point_missing_priority(p)
@@ -4981,7 +4985,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.47: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.48: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
