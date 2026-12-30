@@ -406,6 +406,86 @@
     "osm_timestamp": "2026-07-12T14:14:29Z"
   },
   {
+    "id": "osm-node-5638881402",
+    "name": "Kampmeiers Hofladen",
+    "name_is_fallback": false,
+    "lat": 52.149555,
+    "lon": 9.098048,
+    "region_id": "de-hessen-mitte",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs",
+      "meat",
+      "produce",
+      "honey_pantry"
+    ],
+    "products_l2": [
+      "eggs",
+      "poultry",
+      "sausages",
+      "potatoes",
+      "honey"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "eggs",
+      "poultry",
+      "sausages",
+      "potatoes",
+      "honey"
+    ],
+    "hours": {
+      "shop": "Sa 08:00-13:00; We-Fr 09:00-18:00",
+      "self_service": null,
+      "raw": "Sa 08:00-13:00; We-Fr 09:00-18:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Kasseler Landstraße 22",
+      "postcode": "31737",
+      "city": "Rinteln",
+      "formatted": "Kasseler Landstraße 22, 31737 Rinteln"
+    },
+    "contacts": {
+      "website": "https://www.kampmeiers-hofladen.de/",
+      "phone": "+49 5751 43989"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "Wurstwaren, Grillwaren, Eier, Brotaufstriche, Geflügel, Honig, Kartoffeln",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 85,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5638881402",
+    "osm_timestamp": "2026-12-29T19:57:00Z"
+  },
+  {
     "id": "osm-node-10909137817",
     "name": "Thanhof",
     "name_is_fallback": false,
@@ -713,84 +793,6 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/3816102715",
     "osm_timestamp": "2025-12-08T06:16:10Z"
-  },
-  {
-    "id": "osm-node-5638881402",
-    "name": "Kampmeiers Hofladen",
-    "name_is_fallback": false,
-    "lat": 52.149555,
-    "lon": 9.098048,
-    "region_id": "de-hessen-mitte",
-    "country": "DE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "dairy_eggs",
-      "meat",
-      "produce",
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "eggs",
-      "poultry",
-      "potatoes",
-      "honey"
-    ],
-    "products_confirmed": [],
-    "products_inferred": [
-      "eggs",
-      "poultry",
-      "potatoes",
-      "honey"
-    ],
-    "hours": {
-      "shop": "Sa 08:00-13:00; We-Fr 09:00-18:00",
-      "self_service": null,
-      "raw": "Sa 08:00-13:00; We-Fr 09:00-18:00"
-    },
-    "payments": [],
-    "address": {
-      "street": "Kasseler Landstraße 22",
-      "postcode": "31737",
-      "city": "Rinteln",
-      "formatted": "Kasseler Landstraße 22, 31737 Rinteln"
-    },
-    "contacts": {
-      "website": "https://www.kampmeiers-hofladen.de/",
-      "phone": "+49 5751 43989"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false,
-      "restaurant": false,
-      "buffet": false
-    },
-    "notes": "Wustwaren, Grillwaren, Eier, Brotaufstriche, Geflügel, Honig, Kartoffeln",
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 85,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5638881402",
-    "osm_timestamp": "2023-11-10T01:38:30Z"
   },
   {
     "id": "osm-way-322864255",
@@ -21259,75 +21261,6 @@
     "osm_timestamp": "2026-02-15T11:00:19Z"
   },
   {
-    "id": "osm-node-5152539540",
-    "name": "Weingut Lutz",
-    "name_is_fallback": false,
-    "lat": 49.78572,
-    "lon": 9.180859,
-    "region_id": "de-hessen-mitte",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "winery",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "drinks"
-    ],
-    "products_l2": [
-      "wine"
-    ],
-    "products_confirmed": [
-      "wine"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Ludwigstraße 35",
-      "postcode": "63911",
-      "city": "Klingenberg am Main",
-      "formatted": "Ludwigstraße 35, 63911 Klingenberg am Main"
-    },
-    "contacts": {
-      "website": "https://www.haeckerstubelutz.de",
-      "phone": "+49 152 02927911"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false,
-      "restaurant": false,
-      "buffet": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5152539540",
-    "osm_timestamp": "2023-01-21T16:53:08Z"
-  },
-  {
     "id": "osm-node-5196923205",
     "name": "Rapsölpresse Weißgerber",
     "name_is_fallback": false,
@@ -36388,75 +36321,6 @@
     "osm_timestamp": "2026-12-08T11:02:07Z"
   },
   {
-    "id": "osm-way-67390760",
-    "name": "Sonnengold",
-    "name_is_fallback": false,
-    "lat": 50.514402,
-    "lon": 9.023366,
-    "region_id": "de-hessen-mitte",
-    "country": "DE",
-    "categories": [
-      "producer"
-    ],
-    "craft": "beekeeper",
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [
-      "honey_pantry"
-    ],
-    "products_l2": [
-      "honey"
-    ],
-    "products_confirmed": [
-      "honey"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": "Gartenstraße 15",
-      "postcode": "35321",
-      "city": "Laubach",
-      "formatted": "Gartenstraße 15, 35321 Laubach"
-    },
-    "contacts": {
-      "website": "https://www.sonnengold.info",
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false,
-      "restaurant": false,
-      "buffet": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": true,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": false,
-      "has_contact": true,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/67390760",
-    "osm_timestamp": "2025-07-12T04:31:51Z"
-  },
-  {
     "id": "osm-way-101991584",
     "name": "Schlitzer Destillerie",
     "name_is_fallback": false,
@@ -36925,7 +36789,7 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/429858563",
-    "osm_timestamp": "2020-11-16T18:20:09Z"
+    "osm_timestamp": "2026-12-29T14:33:39Z"
   },
   {
     "id": "osm-way-578396919",
@@ -43742,6 +43606,75 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/5045445267",
     "osm_timestamp": "2024-05-16T15:00:07Z"
+  },
+  {
+    "id": "osm-node-5152539540",
+    "name": "Weingut Lutz",
+    "name_is_fallback": false,
+    "lat": 49.78572,
+    "lon": 9.180859,
+    "region_id": "de-hessen-mitte",
+    "country": "DE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "winery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "wine"
+    ],
+    "products_confirmed": [
+      "wine"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Ludwigstraße 35",
+      "postcode": "63911",
+      "city": "Klingenberg am Main",
+      "formatted": "Ludwigstraße 35, 63911 Klingenberg am Main"
+    },
+    "contacts": {
+      "website": null,
+      "phone": "+49 152 02927911"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5152539540",
+    "osm_timestamp": "2026-12-29T08:58:13Z"
   },
   {
     "id": "osm-node-5282767194",
@@ -58493,7 +58426,7 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9476935197",
-    "osm_timestamp": "2022-02-04T20:46:54Z"
+    "osm_timestamp": "2026-12-28T22:09:13Z"
   },
   {
     "id": "osm-node-9706659465",
