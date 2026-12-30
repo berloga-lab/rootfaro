@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30T11:46:16Z",
+  "updated_at": "2026-12-30T12:17:38Z",
   "sharded": true,
-  "total_unique_points": 31012,
+  "total_unique_points": 31009,
   "countries": [
     {
       "code": "AL",
@@ -49,7 +49,7 @@
     },
     {
       "code": "BG",
-      "count": 52,
+      "count": 53,
       "file": "data/countries/bg.json",
       "bbox": [
         41.23,
@@ -82,7 +82,7 @@
     },
     {
       "code": "CZ",
-      "count": 511,
+      "count": 508,
       "file": "data/countries/cz.json",
       "bbox": [
         48.55,
@@ -335,7 +335,7 @@
     },
     {
       "code": "PL",
-      "count": 348,
+      "count": 347,
       "file": "data/countries/pl.json",
       "bbox": [
         49.0,
@@ -566,12 +566,12 @@
         44.22,
         28.62
       ],
-      "active": 52,
+      "active": 53,
       "farm_shop": 20,
-      "producer": 21,
+      "producer": 23,
       "vending_247": 1,
       "vending_total": 11,
-      "quarantine": 193,
+      "quarantine": 195,
       "quarantine_known": true,
       "excluded": 0
     },
@@ -629,8 +629,9 @@
       "vending_247": 0,
       "vending_total": 0,
       "quarantine": 62,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "cz-all",
@@ -642,14 +643,15 @@
         51.06,
         18.87
       ],
-      "active": 511,
+      "active": 508,
       "farm_shop": 98,
       "producer": 347,
       "vending_247": 6,
       "vending_total": 69,
       "quarantine": 595,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "de-nrw-muensterland",
@@ -909,9 +911,9 @@
         15.2
       ],
       "active": 742,
-      "farm_shop": 595,
-      "producer": 205,
-      "vending_247": 10,
+      "farm_shop": 559,
+      "producer": 200,
+      "vending_247": 16,
       "vending_total": 3,
       "quarantine": 425,
       "quarantine_known": true,
@@ -1004,7 +1006,7 @@
         31.6
       ],
       "active": 134,
-      "farm_shop": 77,
+      "farm_shop": 73,
       "producer": 62,
       "vending_247": 5,
       "vending_total": 0,
@@ -1180,8 +1182,9 @@
       "vending_247": 3,
       "vending_total": 7,
       "quarantine": 208,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "hr-all",
@@ -1199,8 +1202,9 @@
       "vending_247": 6,
       "vending_total": 56,
       "quarantine": 289,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "hu-all",
@@ -1218,8 +1222,9 @@
       "vending_247": 5,
       "vending_total": 25,
       "quarantine": 618,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "ie-all",
@@ -1251,7 +1256,7 @@
         -13.48
       ],
       "active": 8,
-      "farm_shop": 3,
+      "farm_shop": 2,
       "producer": 6,
       "vending_247": 1,
       "vending_total": 0,
@@ -1408,8 +1413,9 @@
       "vending_247": 1,
       "vending_total": 0,
       "quarantine": 69,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "me-all",
@@ -1427,8 +1433,9 @@
       "vending_247": 1,
       "vending_total": 1,
       "quarantine": 19,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "mk-all",
@@ -1574,8 +1581,8 @@
         31.2
       ],
       "active": 149,
-      "farm_shop": 76,
-      "producer": 85,
+      "farm_shop": 67,
+      "producer": 84,
       "vending_247": 11,
       "vending_total": 1,
       "quarantine": 108,
@@ -1598,8 +1605,9 @@
       "vending_247": 3,
       "vending_total": 13,
       "quarantine": 283,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "pl-nord-ost",
@@ -1617,8 +1625,9 @@
       "vending_247": 3,
       "vending_total": 9,
       "quarantine": 272,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "pl-sued",
@@ -1630,14 +1639,15 @@
         51.4,
         24.15
       ],
-      "active": 160,
+      "active": 159,
       "farm_shop": 53,
       "producer": 85,
       "vending_247": 3,
       "vending_total": 23,
       "quarantine": 462,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "pt-all",
@@ -1674,8 +1684,9 @@
       "vending_247": 4,
       "vending_total": 40,
       "quarantine": 151,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "rs-all",
@@ -1693,8 +1704,9 @@
       "vending_247": 2,
       "vending_total": 4,
       "quarantine": 86,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "se-south",
@@ -1707,9 +1719,9 @@
         19.35
       ],
       "active": 178,
-      "farm_shop": 139,
-      "producer": 56,
-      "vending_247": 4,
+      "farm_shop": 124,
+      "producer": 55,
+      "vending_247": 6,
       "vending_total": 0,
       "quarantine": 167,
       "quarantine_known": true,
@@ -1726,9 +1738,9 @@
         24.2
       ],
       "active": 16,
-      "farm_shop": 15,
+      "farm_shop": 8,
       "producer": 7,
-      "vending_247": 0,
+      "vending_247": 1,
       "vending_total": 1,
       "quarantine": 31,
       "quarantine_known": true,
@@ -1750,8 +1762,9 @@
       "vending_247": 11,
       "vending_total": 81,
       "quarantine": 165,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "sk-all",
@@ -1769,8 +1782,9 @@
       "vending_247": 8,
       "vending_total": 59,
       "quarantine": 232,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     },
     {
       "id": "ua-all",
@@ -1788,8 +1802,26 @@
       "vending_247": 1,
       "vending_total": 1,
       "quarantine": 1088,
-      "quarantine_known": true,
-      "excluded": 0
+      "quarantine_known": false,
+      "excluded": 0,
+      "stale": true
     }
+  ],
+  "failed_regions": [
+    "cy-all",
+    "cz-all",
+    "gr-all",
+    "hr-all",
+    "hu-all",
+    "md-all",
+    "me-all",
+    "pl-nord-ost",
+    "pl-sued",
+    "pl-west",
+    "ro-all",
+    "rs-all",
+    "si-all",
+    "sk-all",
+    "ua-all"
   ]
 }

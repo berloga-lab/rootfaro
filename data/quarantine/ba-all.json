@@ -142,14 +142,24 @@
     "name": "'84 Olympics Craft Brewery",
     "region_id": "ba-all",
     "osm_url": "https://www.openstreetmap.org/node/13251224801",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:housenumber": "22",
+      "addr:street": "Aerodromska",
+      "craft": "brewery",
+      "name": "'84 Olympics Craft Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-13251224802",
     "name": "Pi Brewery & Brko Brewery - Brew Brothers",
     "region_id": "ba-all",
     "osm_url": "https://www.openstreetmap.org/node/13251224802",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Pi Brewery & Brko Brewery - Brew Brothers"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-13251224901",
