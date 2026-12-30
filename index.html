@@ -4696,11 +4696,14 @@
           if (ps.schedule_on_site_image) {
             psLines.push(t("sched_image_note"));
           }
-          hoursHtml +=
-            '<div class="inferred-note" style="margin-top:' + (hoursHtml ? "8px" : "0") + ';">' + escapeHtml(psTitle) + "</div>" +
-            (psLines.length
-              ? '<div class="hours-lines">' + psLines.map(function (ln) { return "<div>• " + escapeHtml(ln) + "</div>"; }).join("") + "</div>"
-              : '<div class="info-value">' + escapeHtml(t(ps.type === "slaughter_dates" ? "sched_slaughter_short" : "sched_preorder_short")) + "</div>");
+          if (psLines.length) {
+            hoursHtml +=
+              '<div class="inferred-note" style="margin-top:' + (hoursHtml ? "8px" : "0") + ';">' + escapeHtml(psTitle) + "</div>" +
+              '<div class="hours-lines">' + psLines.map(function (ln) { return "<div>• " + escapeHtml(ln) + "</div>"; }).join("") + "</div>";
+          } else {
+            hoursHtml +=
+              '<div class="inferred-note" style="margin-top:' + (hoursHtml ? "8px" : "0") + ';">' + escapeHtml(t(ps.type === "slaughter_dates" ? "sched_slaughter_short" : "sched_preorder_short")) + "</div>";
+          }
         }
         if (Array.isArray(p.order_methods) && p.order_methods.length > 0) {
           const omLabels = p.order_methods.map(function (m) {

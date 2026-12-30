@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.41 — Empty-200 Browser-UA Fallback & Diagnostic Text Snippet, Supermarket Filter)
+RootFaro Bot-Enricher (v1.42 — Apache Soft-404 & Frameset-Forwarding Detection, Empty-200 Browser-UA Fallback)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.41 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.42 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -430,6 +430,7 @@ SOFT_404_BODY_RE = re.compile(
     r"сторінк[ау]\s+не\s+знайден[ао]|схоже\s+на\s+те,?\s+що\s+тут\s+нічого\s+не\s+було\s+знайдено|нічого\s+не\s+знайдено|"
     r"страниц[ау]\s+не\s+найден[ао]|ничего\s+не\s+найдено|страницата\s+не\s+е\s+намерена|"
     r"page\s+(?:not\s+found|cannot\s+be\s+found|doesn['’]t\s+exist)|nothing\s+was\s+found|"
+    r"the\s+requested\s+url\s+was\s+not\s+found\s+on\s+this\s+server|"
     r"seite\s+(?:nicht\s+gefunden|existiert\s+nicht)|pagina\s+niet\s+gevonden|"
     r"page\s+(?:introuvable|non\s+trouvée)|pagina\s+non\s+trovata|página\s+(?:no\s+encontrada|não\s+encontrada)|"
     r"nie\s+znaleziono\s+strony|stránka\s+(?:nenalezena|nebola\s+nájdená)|"
@@ -3401,6 +3402,20 @@ def fetch_and_analyze(
                     "extracted": {},
                 }
 
+            # Follow <frameset><frame src="..."></frameset> domain forwarding (common on older German farm domains)
+            if len(text) < 250 and re.search(r"<frameset\b", raw_html[:15000], re.I):
+                fm = re.search(r'<frame\b[^>]*\bsrc\s*=\s*["\']([^"\']+)["\']', raw_html[:15000], re.I)
+                if fm:
+                    frame_url = urllib.parse.urljoin(final_url, html_lib.unescape(fm.group(1)).strip())
+                    if frame_url.rstrip("/") != final_url.rstrip("/") and not should_skip_url(frame_url):
+                        return fetch_and_analyze(
+                            frame_url,
+                            timeout_sec=timeout_sec,
+                            country=country,
+                            _use_browser_ua=_use_browser_ua,
+                            include_diag_snippet=include_diag_snippet,
+                        )
+
             extracted = extract_from_text(text, raw_html, country=country)
             if (
                 not _use_browser_ua
@@ -4725,7 +4740,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.41")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.42")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4871,7 +4886,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.41: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.42: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
