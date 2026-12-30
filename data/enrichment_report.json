@@ -1,138 +1,40 @@
 {
-  "updated_at": "2026-12-30T10:40:53Z",
-  "queue_total": 1082,
+  "updated_at": "2026-12-30T10:48:06Z",
+  "queue_total": 925,
   "queue_remaining": 0,
-  "checked_this_run": 1082,
-  "ok_this_run": 994,
+  "checked_this_run": 925,
+  "ok_this_run": 778,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
-  "non_direct_this_run": 2,
+  "non_direct_this_run": 5,
   "under_construction_this_run": 0,
-  "parked_this_run": 0,
-  "dead_this_run": 21,
-  "ssl_error_this_run": 1,
+  "parked_this_run": 7,
+  "dead_this_run": 32,
+  "ssl_error_this_run": 10,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 64,
-  "total_cached_sites": 18581,
-  "enriched_points": 1183,
-  "added_product_tags": 1806,
-  "translated_notes_points": 134,
+  "error_this_run": 93,
+  "total_cached_sites": 18896,
+  "enriched_points": 915,
+  "added_product_tags": 1371,
+  "translated_notes_points": 44,
   "newly_translated_notes": 0,
-  "excluded_non_direct_total": 4,
-  "under_construction_sites_total": 1,
+  "excluded_non_direct_total": 14,
+  "under_construction_sites_total": 0,
   "directory_sites_total": 0,
-  "dead_sites_total": 100,
-  "ssl_sites_total": 15,
-  "pending_recheck_total": 146,
-  "review_broken_with_products_total": 56,
+  "dead_sites_total": 95,
+  "ssl_sites_total": 31,
+  "pending_recheck_total": 172,
+  "review_broken_with_products_total": 50,
   "review_broken_with_products_by_category": {
-    "dead_or_abandoned": 48,
-    "parked_or_abandoned": 7,
-    "under_construction": 1
+    "parked_or_abandoned": 8,
+    "dead_or_abandoned": 42
   },
   "review_broken_with_products": [
     {
-      "id": "osm-node-9718289023",
-      "name": "Birrificio Pontino",
-      "country": "IT",
-      "url": "https://www.birrificiopontino.com/contatti-3/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-1419572939",
-      "name": "Cantina Madonna dei Miracoli",
-      "country": "IT",
-      "url": "http://www.vinicasalbordino.com/index.php/en/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-661217813",
-      "name": "Cantina Sociale San Michele Arcangelo",
-      "country": "IT",
-      "url": "https://www.cantinasanmichele.it/index.php/it/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-12833419945",
-      "name": "Cantine D'Ercoli",
-      "country": "IT",
-      "url": "https://www.cantinedercoli.it/contatto.html",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-11773904452",
-      "name": "Capramara",
-      "country": "IT",
-      "url": "https://www.capramara.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "cheese",
-        "sausages"
-      ]
-    },
-    {
-      "id": "osm-node-12506728000",
-      "name": "Casal Pilozzo",
-      "country": "IT",
-      "url": "https://www.casalpilozzo.it/",
-      "status": "parked",
-      "reason": "gambling_hijack",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-490732268",
-      "name": "Cooperativa Oleificio Montecchio",
-      "country": "IT",
-      "url": "http://www.oleificiomontecchio.it/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "oil"
-      ]
-    },
-    {
-      "id": "osm-way-740489725",
-      "name": "Frantoio le Mole",
-      "country": "IT",
-      "url": "http://www.frantoiolemole.it/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "oil"
-      ]
-    },
-    {
-      "id": "osm-node-12770258904",
-      "name": "La Gilda dei Nani Birrai",
-      "country": "IT",
-      "url": "https://www.gildananibirrai.com/",
+      "id": "osm-node-6696636054",
+      "name": "Eden River Brew Co.",
+      "country": "GB",
+      "url": "https://edenriverbrewco.uk/",
       "status": "parked",
       "reason": "gambling_hijack",
       "category": "parked_or_abandoned",
@@ -141,34 +43,34 @@
       ]
     },
     {
-      "id": "osm-way-1308420285",
-      "name": "La Leccetella",
-      "country": "IT",
-      "url": "https://laleccetella.com/",
+      "id": "osm-way-433141757",
+      "name": "Forest Distillery",
+      "country": "GB",
+      "url": "https://www.theforestdistillery.com/distillery/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "wine"
+        "spirits"
       ]
     },
     {
-      "id": "osm-way-896765482",
-      "name": "Moncaro",
-      "country": "IT",
-      "url": "https://www.moncaro.com/it/",
+      "id": "osm-node-6075995969",
+      "name": "Heartwood Poultry",
+      "country": "GB",
+      "url": "https://www.heartwoodpoultry.co.uk/",
       "status": "dead",
-      "reason": "soft_404",
+      "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "wine"
+        "poultry"
       ]
     },
     {
-      "id": "osm-node-8830060387",
-      "name": "Piano B",
-      "country": "IT",
-      "url": "https://www.pianobcraftbar.com/",
+      "id": "osm-way-295805084",
+      "name": "Intrepid Brewing Company",
+      "country": "GB",
+      "url": "http://www.intrepidbrew.co.uk",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -177,22 +79,423 @@
       ]
     },
     {
-      "id": "osm-node-7456486304",
-      "name": "Piccolo caseificio Leoni",
-      "country": "IT",
-      "url": "https://www.piccolocaseificioleoni.com/",
+      "id": "osm-node-8974705118",
+      "name": "Kelso Gin",
+      "country": "GB",
+      "url": "https://kelsoginco.com/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "cheese"
+        "spirits"
       ]
     },
     {
-      "id": "osm-node-12041162270",
-      "name": "Podernuovo SRL Società Agricola",
-      "country": "IT",
-      "url": "http://podernuovopalazzone.com",
+      "id": "osm-way-268972555",
+      "name": "Love Lane Brewery",
+      "country": "GB",
+      "url": "https://www.lovelanebrewing.com/",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-1526250318",
+      "name": "The Marlpool Brewing Company",
+      "country": "GB",
+      "url": "http://www.marlpoolbrewing.co.uk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-931541390",
+      "name": "Barronscourt Brewing Company",
+      "country": "GB",
+      "url": "https://baronscourtbrewery.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-931725482",
+      "name": "Bloodline Brewing Company",
+      "country": "GB",
+      "url": "https://bloodlinebrewing.co.uk",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-470467584",
+      "name": "Dailuaine Distillery",
+      "country": "GB",
+      "url": "https://www.malts.com/en-ca/our-whisky-collection/dailuaine/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-way-682374549",
+      "name": "Dopey Dick Brewing Company",
+      "country": "GB",
+      "url": "https://www.dopeydick.co.uk",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-12762875101",
+      "name": "Epochal Barrel Fermented Ales",
+      "country": "GB",
+      "url": "https://www.epochal.co.uk",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-8350464109",
+      "name": "Glen Spean Brewing Co.",
+      "country": "GB",
+      "url": "https://glenspean-brewing.co.uk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-411715378",
+      "name": "Glencadam Distillery",
+      "country": "GB",
+      "url": "https://www.glencadamwhisky.com/glen-home",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-8637855019",
+      "name": "Hercules Brewing Company",
+      "country": "GB",
+      "url": "http://www.yardsmanlager.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-1014634172",
+      "name": "Brumaison Beer",
+      "country": "GB",
+      "url": "https://brumaison.beer/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-1027685234",
+      "name": "Cornish Orchards",
+      "country": "GB",
+      "url": "https://www.cornishorchards.co.uk/contact-us",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer",
+        "cider"
+      ]
+    },
+    {
+      "id": "osm-way-993524392",
+      "name": "Dowr Kammel Brewing Company",
+      "country": "GB",
+      "url": "https://www.dowrkammelbrewingcompany.co.uk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-10140736455",
+      "name": "Dowstall Farm",
+      "country": "GB",
+      "url": "https://www.dowstallfarm.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-way-1118951089",
+      "name": "Exe Valley Brewery",
+      "country": "GB",
+      "url": "https://exevalleybrewery.co.uk/",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-618625718",
+      "name": "Fierce & Noble",
+      "country": "GB",
+      "url": "https://www.fierceandnoble.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9138142860",
+      "name": "Green Duck Beer Co.",
+      "country": "GB",
+      "url": "https://greenduckbar.co.uk",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-316156992",
+      "name": "Gribble Inn",
+      "country": "GB",
+      "url": "https://gribbleinn.co.uk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9489400527",
+      "name": "Gweal Mellin Cider Co",
+      "country": "GB",
+      "url": "https://www.gwealmellincider.co.uk/contact/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer",
+        "cider"
+      ]
+    },
+    {
+      "id": "osm-node-5893292783",
+      "name": "Haye Farm Cider",
+      "country": "GB",
+      "url": "https://www.hayefarmcider.com/contact",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer",
+        "cider"
+      ]
+    },
+    {
+      "id": "osm-way-168520363",
+      "name": "Left Handed Giant Brewpub",
+      "country": "GB",
+      "url": "https://lefthandedgiant.com/pages/custom-pages/brewpub",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-7216347315",
+      "name": "Little Dewchurch Brewing Co",
+      "country": "GB",
+      "url": "https://www.littledewchurchbrewery.co.uk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-10016815040",
+      "name": "Llaeth Beynon Dairy",
+      "country": "GB",
+      "url": "https://llaethbeynondiary.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "milk"
+      ]
+    },
+    {
+      "id": "osm-way-984776285",
+      "name": "Madrigal Brewery & Tap",
+      "country": "GB",
+      "url": "http://madrigalbrewery.co.uk",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-13777278700",
+      "name": "Manor Brewing Company",
+      "country": "GB",
+      "url": "https://www.brightonbier.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6426201568",
+      "name": "No Frills Joe",
+      "country": "GB",
+      "url": "https://nofrillsjoe.co.uk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4226278390",
+      "name": "Sadler's Ales",
+      "country": "GB",
+      "url": "http://www.sadlersales.co.uk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-804949189",
+      "name": "Slater's Ales",
+      "country": "GB",
+      "url": "https://slatersales.squarespace.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-918687319",
+      "name": "Stannary Brewing Company & Taproom",
+      "country": "GB",
+      "url": "https://stannarybrewing.shop/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-288352715",
+      "name": "The Angel Microbrewery",
+      "country": "GB",
+      "url": "http://angelmicrobrewery.com/",
+      "status": "parked",
+      "reason": "parked",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9485418706",
+      "name": "The Devil's Pleasure",
+      "country": "GB",
+      "url": "https://www.thedevilspleasure.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-907471181",
+      "name": "The Mussel Shoals",
+      "country": "GB",
+      "url": "https://www.musselshoalbrewery.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-7676824443",
+      "name": "The Strawberry Stalls",
+      "country": "GB",
+      "url": "https://www.hillfieldnursery.co.uk/outlets",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "fruit",
+        "strawberries"
+      ]
+    },
+    {
+      "id": "osm-way-138102753",
+      "name": "The Winery",
+      "country": "GB",
+      "url": "http://www.fonthillglebewines.co.uk/pages/contact.html",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -201,70 +504,71 @@
       ]
     },
     {
-      "id": "osm-node-9950155310",
-      "name": "Poggio Nibbiaie",
-      "country": "IT",
-      "url": "https://nibbiaie.com",
+      "id": "osm-way-276647768",
+      "name": "Thurstons",
+      "country": "GB",
+      "url": "https://www.thurstonsbrewery.co.uk/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "wine"
+        "beer"
       ]
     },
     {
-      "id": "osm-node-11128101721",
-      "name": "Sorelli",
-      "country": "IT",
-      "url": "https://www.cantinasorelli.com/",
+      "id": "osm-node-9955497151",
+      "name": "Trailhead",
+      "country": "GB",
+      "url": "https://trailheadbrew.co/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-7057865078",
+      "name": "Victory Distillery",
+      "country": "GB",
+      "url": "https://victorydistillery.co.uk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-13052288801",
+      "name": "Yarde Cider",
+      "country": "GB",
+      "url": "https://orcharddrinks.co.uk",
       "status": "parked",
       "reason": "placeholder_or_unconnected",
       "category": "parked_or_abandoned",
       "products_l2": [
-        "wine"
+        "beer",
+        "cider"
       ]
     },
     {
-      "id": "osm-node-7843057126",
-      "name": "Terre dei Rutuli Cantine & Vigneti",
-      "country": "IT",
-      "url": "http://www.terredeirutuli.com/",
+      "id": "osm-way-507886179",
+      "name": "Фермерская лавка • Картофель",
+      "country": "GB",
+      "url": "https://www.ferndalefarmnorfolkcheeses.co.uk/the-farm",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "wine"
+        "potatoes"
       ]
     },
     {
-      "id": "osm-node-3620808971",
-      "name": "Apicoltura - Čebelarstvo Abrami Carboni",
-      "country": "IT",
-      "url": "http://www.mieleabramicarboni.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-12293591515",
-      "name": "Azienda Agricola Zorzutti Moris",
-      "country": "IT",
-      "url": "http://zorzuttimoris.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-6755717324",
-      "name": "Birrificio di Resiutta - Yo Quiero Mass",
-      "country": "IT",
-      "url": "http://www.birrificiodiresiutta.it/it/birrificio.php",
+      "id": "osm-way-900811156",
+      "name": "12 Acres Brewing Company",
+      "country": "IE",
+      "url": "https://12acresbrewing.ie",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -273,94 +577,34 @@
       ]
     },
     {
-      "id": "osm-node-13568322844",
-      "name": "Ca' de Mel",
-      "country": "IT",
-      "url": "https://cademel.it/agriturismo/;https://cademel.it/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-way-268085893",
-      "name": "Cantine Brusa 1888",
-      "country": "IT",
-      "url": "https://www.brusa1888.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-7813347367",
-      "name": "Cascina Silvestri",
-      "country": "IT",
-      "url": "https://www.cascinasilvestri.it/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-11252920164",
-      "name": "Denever",
-      "country": "IT",
-      "url": "https://www.deneverspirits.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-way-370435380",
-      "name": "Fattoria La Collina",
-      "country": "IT",
-      "url": "http://www.fattorialacollina.com",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-464575487",
-      "name": "Fattoria Sociale La Costa",
-      "country": "IT",
-      "url": "https://www.fattoriasocialelacosta.com/",
+      "id": "osm-way-188157681",
+      "name": "Clonakilty Brewing Company",
+      "country": "IE",
+      "url": "https://clonakiltybrew.ie/",
       "status": "parked",
       "reason": "gambling_hijack",
       "category": "parked_or_abandoned",
       "products_l2": [
-        "wine"
+        "beer"
       ]
     },
     {
-      "id": "osm-node-10829452289",
-      "name": "Il Pianzio",
-      "country": "IT",
-      "url": "https://www.lacortedeisisanda.it/",
+      "id": "osm-way-154998922",
+      "name": "Costello's Brewing Company",
+      "country": "IE",
+      "url": "https://www.costellosbrewco.ie",
       "status": "parked",
       "reason": "gambling_hijack",
       "category": "parked_or_abandoned",
       "products_l2": [
-        "wine"
+        "beer"
       ]
     },
     {
-      "id": "osm-node-8116807011",
-      "name": "Impavida",
-      "country": "IT",
-      "url": "http://wwwbirraimpavida.it",
+      "id": "osm-node-10156484508",
+      "name": "Crew Brewing Company",
+      "country": "IE",
+      "url": "https://www.crewbrewing.ie",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -369,132 +613,10 @@
       ]
     },
     {
-      "id": "osm-node-3397861012",
-      "name": "Jermann - Cantina di Ruttars",
-      "country": "IT",
-      "url": "https://www.jermann.it/azienda/ruttars/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-2432290374",
-      "name": "Malga Verde",
-      "country": "IT",
-      "url": "https://www.malgaverde.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "cheese",
-        "yogurt"
-      ]
-    },
-    {
-      "id": "osm-node-12293942798",
-      "name": "Ronco Severo",
-      "country": "IT",
-      "url": "https://www.roncosevero.it/",
-      "status": "parked",
-      "reason": "placeholder_or_unconnected",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-146059658",
-      "name": "SOCIETA' AGRICOLA DA LOZZO",
-      "country": "IT",
-      "url": "https://www.proseccozinto.it/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4756889202",
-      "name": "Salizzoni",
-      "country": "IT",
-      "url": "https://www.salizzoni.info/it/vini.html",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-36904515",
-      "name": "Agriturismo Stella Alpina",
-      "country": "IT",
-      "url": "https://www.stellalpina.eu",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs"
-      ]
-    },
-    {
-      "id": "osm-node-11968955060",
-      "name": "Apicoltura Sanbernardo di delprete Alessio",
-      "country": "IT",
-      "url": "https://www.apicolturasanbernardo.it/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-way-709361532",
-      "name": "Azienda Agricola Bergonzi Giulio",
-      "country": "IT",
-      "url": "http://www.vinibergonzi.it",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-11450081757",
-      "name": "Azienda Agricola Vigorelli Dario",
-      "country": "IT",
-      "url": "http://www.cascinamirasole.it/",
-      "status": "under_construction",
-      "reason": "under_construction",
-      "category": "under_construction",
-      "products_l2": [
-        "eggs",
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-way-1163063810",
-      "name": "Bibita Brianza",
-      "country": "IT",
-      "url": "http://www.bibitalbrianza.it/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-5933585756",
-      "name": "Birrificio Adda",
-      "country": "IT",
-      "url": "https://www.birrificioadda.it",
+      "id": "osm-way-931946382",
+      "name": "Slieve Bloom Brewing Company",
+      "country": "IE",
+      "url": "https://slievebloombrewing.com",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -503,414 +625,307 @@
       ]
     },
     {
-      "id": "osm-node-4056762769",
-      "name": "Birrificio Artana",
-      "country": "IT",
-      "url": "https://www.birrificioartana.it/",
+      "id": "osm-node-8638067305",
+      "name": "West Cork Brewing Company",
+      "country": "IE",
+      "url": "http://westcorkbrewingco.ie",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
         "beer"
-      ]
-    },
-    {
-      "id": "osm-node-5594404208",
-      "name": "Distillerie Carlo Novelli",
-      "country": "IT",
-      "url": "http://distillerienovelli.it/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-14080943372",
-      "name": "Frantoio da olive",
-      "country": "IT",
-      "url": "https://www.oliofrantoioamoretticarlo.it",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "oil"
-      ]
-    },
-    {
-      "id": "osm-way-571394641",
-      "name": "Frantoio di Biosio",
-      "country": "IT",
-      "url": "http://www.agriturismo.biosio.it/il-frantoio-oleario-della-valsassina-sul-lago-di-como/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "oil"
-      ]
-    },
-    {
-      "id": "osm-node-8586244184",
-      "name": "Mieleria Fefa",
-      "country": "IT",
-      "url": "https://ilmieledileo.com",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-9378734466",
-      "name": "Opificio Il Reale",
-      "country": "IT",
-      "url": "https://ilreale.it/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-3180532214",
-      "name": "Podere La Rosa",
-      "country": "IT",
-      "url": "https://www.poderelarosa.it/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10185292389",
-      "name": "Quota Wine & Coffee",
-      "country": "IT",
-      "url": "https://quotavini.it/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-414704027",
-      "name": "Azienda Vitivinicola Montespina Iovino Agriturismo",
-      "country": "IT",
-      "url": "http://www.agriturismoiovino.it",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-289637625",
-      "name": "Cantina Ogliastra",
-      "country": "IT",
-      "url": "http://www.cantinaogliastra.it",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-454164425",
-      "name": "Cantina Sociale del Vermentino",
-      "country": "IT",
-      "url": "https://www.vermentinomonti.it/it",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10539764026",
-      "name": "Cantine De Lisio - Azienda agricola biologica",
-      "country": "IT",
-      "url": "http://www.cantindelisio.com",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-7892009560",
-      "name": "Cantine Florio",
-      "country": "IT",
-      "url": "https://www.duca.it/florio/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-158188869",
-      "name": "Società Gruthas S.r.l.",
-      "country": "IT",
-      "url": "https://www.gruthas.it/",
-      "status": "parked",
-      "reason": "gambling_hijack",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "cheese"
-      ]
-    },
-    {
-      "id": "osm-node-14516227500",
-      "name": "TENUTEBLASI",
-      "country": "IT",
-      "url": "https://tenuteblasi.it/",
-      "status": "dead",
-      "reason": "soft_404",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-446197879",
-      "name": "Taburni Domus",
-      "country": "IT",
-      "url": "https://www.taburnidomus.com",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-3620808971",
-      "name": "Apicoltura - Čebelarstvo Abrami Carboni",
-      "country": "SI",
-      "url": "http://www.mieleabramicarboni.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
       ]
     }
   ],
   "excluded_non_direct_sample": [
     {
-      "id": "osm-way-1016624765",
-      "name": "Cantina sociale Cincinnato",
-      "url": "https://cincinnato.it/",
+      "id": "osm-way-332151034",
+      "name": "Brack'N'Brew",
+      "url": "https://www.brackenrigginn.co.uk/bracknbrew.htm",
       "reason": "hotel_spa_hospitality"
     },
     {
-      "id": "osm-way-1546669774",
-      "name": "Feudo Antico Tullum- Cantina In",
-      "url": "https://feudoantico.it/",
-      "reason": "hotel_spa_hospitality"
+      "id": "osm-node-13185993201",
+      "name": "Flower of Life",
+      "url": "https://equinoxkombucha.com/",
+      "reason": "wide_retail_distribution"
     },
     {
-      "id": "osm-node-6633516798",
-      "name": "Tenuta Biodinamica Mara",
-      "url": "https://tenutamara.it",
-      "reason": "hotel_spa_hospitality"
+      "id": "osm-way-686127245",
+      "name": "Isle of Barra Distillers",
+      "url": "https://www.isleofbarradistillers.com/",
+      "reason": "wide_retail_distribution"
     },
     {
-      "id": "osm-node-8697093783",
-      "name": "Antonio Dellabianca",
-      "url": "https://www.antoniodellabianca.it/",
+      "id": "osm-way-653803659",
+      "name": "Nc'nean Distillery",
+      "url": "https://www.ncnean.com/",
+      "reason": "wide_retail_distribution"
+    },
+    {
+      "id": "osm-way-289443685",
+      "name": "Springbank Distillery",
+      "url": "http://www.springbankwhisky.com/",
+      "reason": "wide_retail_distribution"
+    },
+    {
+      "id": "osm-way-289443684",
+      "name": "Springbank Distillery (Maltings)",
+      "url": "https://www.springbank.scot/",
+      "reason": "wide_retail_distribution"
+    },
+    {
+      "id": "osm-way-363992351",
+      "name": "Torabhaig Distillery",
+      "url": "https://www.torabhaig.com/",
+      "reason": "wide_retail_distribution"
+    },
+    {
+      "id": "osm-way-929329126",
+      "name": "Cotswolds Distillery",
+      "url": "https://www.cotswoldsdistillery.com/",
+      "reason": "wide_retail_distribution"
+    },
+    {
+      "id": "osm-way-1135143239",
+      "name": "Floc",
+      "url": "https://flocbrewing.com/",
+      "reason": "online_ecommerce_only"
+    },
+    {
+      "id": "osm-way-264522555",
+      "name": "Godminster",
+      "url": "https://www.godminster.com/about-us/godminster-shop",
+      "reason": "wide_retail_distribution"
+    },
+    {
+      "id": "osm-node-9489012099",
+      "name": "Haywood Farm Cider",
+      "url": "https://www.haywoodfarmcider.co.uk/",
       "reason": "industrial_distributor_network"
+    },
+    {
+      "id": "osm-node-5168674696",
+      "name": "My Apple Juice",
+      "url": "https://myapplejuice.co.uk/",
+      "reason": "industrial_distributor_network"
+    },
+    {
+      "id": "osm-node-13731316302",
+      "name": "National Bee Supplies",
+      "url": "https://beekeeping.co.uk/",
+      "reason": "beekeeping_equipment_retail"
+    },
+    {
+      "id": "osm-node-9241202670",
+      "name": "Spirit of Wales",
+      "url": "https://www.spiritofwales.com/",
+      "reason": "b2b_private_label"
     }
   ],
   "directory_sites_sample": [],
   "dead_sites_sample": [
     {
-      "id": "osm-node-14273329900",
-      "name": "Anime Contadine",
-      "url": "https://www.animecontadine.it"
+      "id": "osm-node-2593274954",
+      "name": "B. Whiteley Farm Shop & Nursery",
+      "url": "http://www.bwhiteleyfarmshop.co.uk"
     },
     {
-      "id": "osm-node-9718289023",
-      "name": "Birrificio Pontino",
-      "url": "https://www.birrificiopontino.com/contatti-3/"
+      "id": "osm-node-10600075538",
+      "name": "Cross Lanes Organic Farm",
+      "url": "https://crosslanesorganics.co.uk/our-traditional-butchers-copy-copy/"
     },
     {
-      "id": "osm-way-1419572939",
-      "name": "Cantina Madonna dei Miracoli",
-      "url": "http://www.vinicasalbordino.com/index.php/en/"
+      "id": "osm-node-3980457176",
+      "name": "Doddington Farm Shop",
+      "url": "http://www.doddingtonhall.com/farmshop"
     },
     {
-      "id": "osm-way-661217813",
-      "name": "Cantina Sociale San Michele Arcangelo",
-      "url": "https://www.cantinasanmichele.it/index.php/it/"
+      "id": "osm-node-6696636054",
+      "name": "Eden River Brew Co.",
+      "url": "https://edenriverbrewco.uk/"
     },
     {
-      "id": "osm-node-12833419945",
-      "name": "Cantine D'Ercoli",
-      "url": "https://www.cantinedercoli.it/contatto.html"
+      "id": "osm-node-7660770407",
+      "name": "Farm Shop & Butchers",
+      "url": "https://www.lakelandfarmvisitorcentre.co.uk/farm-shop-butchers/"
     },
     {
-      "id": "osm-node-11773904452",
-      "name": "Capramara",
-      "url": "https://www.capramara.com/"
+      "id": "osm-way-433141757",
+      "name": "Forest Distillery",
+      "url": "https://www.theforestdistillery.com/distillery/"
     },
     {
-      "id": "osm-node-12506728000",
-      "name": "Casal Pilozzo",
-      "url": "https://www.casalpilozzo.it/"
+      "id": "osm-node-6075995969",
+      "name": "Heartwood Poultry",
+      "url": "https://www.heartwoodpoultry.co.uk/"
     },
     {
-      "id": "osm-way-490732268",
-      "name": "Cooperativa Oleificio Montecchio",
-      "url": "http://www.oleificiomontecchio.it/"
+      "id": "osm-way-295805084",
+      "name": "Intrepid Brewing Company",
+      "url": "http://www.intrepidbrew.co.uk"
     },
     {
-      "id": "osm-way-740489725",
-      "name": "Frantoio le Mole",
-      "url": "http://www.frantoiolemole.it/"
+      "id": "osm-node-8974705118",
+      "name": "Kelso Gin",
+      "url": "https://kelsoginco.com/"
     },
     {
-      "id": "osm-node-6724190588",
-      "name": "GAT Soc. Agricola Le Piane Srl",
-      "url": "https://www.gatscansano.it/"
+      "id": "osm-way-268972555",
+      "name": "Love Lane Brewery",
+      "url": "https://www.lovelanebrewing.com/"
     },
     {
-      "id": "osm-node-6740122641",
-      "name": "I Sapori della Natura",
-      "url": "https://www.agroamiternum.it/i_sapori_della_natura_17.html"
+      "id": "osm-way-1041968871",
+      "name": "Robinsons Farm Shop",
+      "url": "https://robinsonsfarmshop.com/"
     },
     {
-      "id": "osm-node-12770258904",
-      "name": "La Gilda dei Nani Birrai",
-      "url": "https://www.gildananibirrai.com/"
+      "id": "osm-node-5314759953",
+      "name": "The Farm Shop",
+      "url": "https://www.greenlandsfarmvillage.co.uk/artisan-village/farm-shop-artisan-village"
     },
     {
-      "id": "osm-way-1308420285",
-      "name": "La Leccetella",
-      "url": "https://laleccetella.com/"
+      "id": "osm-way-1526250318",
+      "name": "The Marlpool Brewing Company",
+      "url": "http://www.marlpoolbrewing.co.uk/"
     },
     {
-      "id": "osm-way-896765482",
-      "name": "Moncaro",
-      "url": "https://www.moncaro.com/it/"
+      "id": "osm-node-4323466593",
+      "name": "Yew Tree Farm Shop",
+      "url": "http://www.yew-tree-farm.org"
     },
     {
-      "id": "osm-node-9743308314",
-      "name": "OJ Food",
-      "url": "https://www.ojfood.it/"
+      "id": "osm-node-9359423069",
+      "name": "Фермерская лавка",
+      "url": "https://www.thorpefarm.co.uk/our-shop.html"
     },
     {
-      "id": "osm-node-3457918263",
-      "name": "Pian dei Lupi",
-      "url": "http://www.agriturismopiandeilupi.it/"
+      "id": "osm-way-1576360687",
+      "name": "Balliemore Farm Shop",
+      "url": "https://balliemore.co.uk/"
     },
     {
-      "id": "osm-node-8830060387",
-      "name": "Piano B",
-      "url": "https://www.pianobcraftbar.com/"
+      "id": "osm-way-931541390",
+      "name": "Barronscourt Brewing Company",
+      "url": "https://baronscourtbrewery.com"
     },
     {
-      "id": "osm-node-7456486304",
-      "name": "Piccolo caseificio Leoni",
-      "url": "https://www.piccolocaseificioleoni.com/"
+      "id": "osm-way-931725482",
+      "name": "Bloodline Brewing Company",
+      "url": "https://bloodlinebrewing.co.uk"
     },
     {
-      "id": "osm-node-12041162270",
-      "name": "Podernuovo SRL Società Agricola",
-      "url": "http://podernuovopalazzone.com"
+      "id": "osm-way-470467584",
+      "name": "Dailuaine Distillery",
+      "url": "https://www.malts.com/en-ca/our-whisky-collection/dailuaine/"
     },
     {
-      "id": "osm-node-9950155310",
-      "name": "Poggio Nibbiaie",
-      "url": "https://nibbiaie.com"
+      "id": "osm-way-682374549",
+      "name": "Dopey Dick Brewing Company",
+      "url": "https://www.dopeydick.co.uk"
     }
   ],
   "ssl_sites_sample": [
     {
-      "id": "osm-way-1008296898",
-      "name": "Cantina Ari",
-      "url": "https://www.vinievino.com/cantina/chieti/ari/cantina-sociale-ari-soc-coop-agr--3466.html"
+      "id": "osm-node-11988317388",
+      "name": "Lake District Farm Shop",
+      "url": "https://adayswalk.co.uk/"
     },
     {
-      "id": "osm-way-1227773189",
-      "name": "Cantina di Ortona",
-      "url": "https://www.cantinadiortona.it/"
+      "id": "osm-way-232570560",
+      "name": "Moorhouse Farm Shop",
+      "url": "https://www.moorhousefarmshop.co.uk/"
     },
     {
-      "id": "osm-node-12151455101",
-      "name": "Montauto",
-      "url": "https://www.montauto.org/"
+      "id": "osm-node-4690343236",
+      "name": "Mordue Brewery",
+      "url": "https://www.morduebrewery.com/"
     },
     {
-      "id": "osm-way-235751383",
-      "name": "Himmelreich-Hof",
-      "url": "https://www.himmelreich-hof.info/"
+      "id": "osm-way-1144910307",
+      "name": "S43 Brewery",
+      "url": "https://s43brewery.com/"
     },
     {
-      "id": "osm-node-8677867187",
-      "name": "Latte e Formaggi Faggiola",
-      "url": "https://www.faggiola.it/"
+      "id": "osm-node-11350728629",
+      "name": "Shaws of Grange",
+      "url": "https://www.shawsofgrange.co.uk/"
     },
     {
-      "id": "osm-way-229660283",
-      "name": "Serene",
-      "url": "https://serenevinibio.it"
+      "id": "osm-node-2995549527",
+      "name": "Unsworth's Yard Brewery",
+      "url": "https://www.unsworthsyardbrewery.co.uk/"
     },
     {
-      "id": "osm-node-5548214189",
-      "name": "Spaccio Latterie Vicentine",
-      "url": "https://www.latterievicentine.it/spacci-aziendali/"
+      "id": "osm-node-14336301703",
+      "name": "Whim Ales",
+      "url": "https://www.whimales.co.uk/"
     },
     {
-      "id": "osm-node-827774568",
-      "name": "Tenuta Montecatone",
-      "url": "https://www.tenutamontecatone.com/"
+      "id": "osm-node-8796569028",
+      "name": "The Veg Shed",
+      "url": "https://www.thevegshed.co.uk/"
     },
     {
-      "id": "osm-node-2499293586",
-      "name": "Azienda Agricola Stefania Goio",
-      "url": "https://stefaniagoio.shop/it_it/"
+      "id": "osm-node-8821717717",
+      "name": "Babel Beerhouse",
+      "url": "https://www.babelbeerhouse.com/"
     },
     {
-      "id": "osm-node-6187517990",
-      "name": "Birrificio Alba",
-      "url": "http://www.birrificioalba.it"
+      "id": "osm-way-1027136752",
+      "name": "Barnaby's Brewhouse",
+      "url": "https://barnabysbrewhouse.com"
     },
     {
-      "id": "osm-node-9841362800",
-      "name": "Cascina Piano",
-      "url": "https://www.cascinapiano.it/"
+      "id": "osm-node-12062799158",
+      "name": "Bee Happy Farm",
+      "url": "https://beehappyfarm.co.uk/"
     },
     {
-      "id": "osm-node-5547800388",
-      "name": "Distilleria Erboristica Alpina",
-      "url": "https://www.distilleriaalpina.it/"
+      "id": "osm-way-1028131863",
+      "name": "Bere Brewery",
+      "url": "https://www.berebrewery.co.uk/contact/"
     },
     {
-      "id": "osm-node-8033503519",
-      "name": "Riseria Pranio",
-      "url": "https://www.risopraino.com/"
+      "id": "osm-node-7057846976",
+      "name": "Exale Brewing",
+      "url": "https://www.exalebrewing.com/"
     },
     {
-      "id": "osm-node-5143049148",
-      "name": "Tenuta Colombara",
-      "url": "https://tenutacolombara.it/"
+      "id": "osm-node-6017837636",
+      "name": "Hill View Farm",
+      "url": "https://www.hillviewmoments.com/"
     },
     {
-      "id": "osm-node-9576564291",
-      "name": "Birra Puddu",
-      "url": "https://www.birrapuddu.it/"
+      "id": "osm-node-4812320346",
+      "name": "Jensen's",
+      "url": "https://www.bermondseygin.com/"
+    },
+    {
+      "id": "osm-way-1027612421",
+      "name": "Keltek Brewery",
+      "url": "https://www.keltekbrewery.co.uk"
+    },
+    {
+      "id": "osm-way-923072973",
+      "name": "Lower Wilbury Farm Shop",
+      "url": "https://www.lowerwilburyfarm.com/"
+    },
+    {
+      "id": "osm-way-146493201",
+      "name": "Malt Kiln Farm",
+      "url": "https://www.maltkilnfarmshop.co.uk/"
+    },
+    {
+      "id": "osm-way-1030365617",
+      "name": "Middlewick Farm Shop",
+      "url": "https://middlewickholidaycottages.co.uk/farm-shop-middlewick/"
+    },
+    {
+      "id": "osm-way-188184741",
+      "name": "Occombe Farm Shop & Cafe",
+      "url": "https://www.countryside-trust.org.uk/explore/occombe-farm/"
     }
   ]
 }

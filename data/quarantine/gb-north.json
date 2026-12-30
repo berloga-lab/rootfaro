@@ -84,27 +84,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-1515938450",
-    "name": "Little Valley Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/1515938450",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-1517566955",
-    "name": "Taylor's Blackbeck Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/1517566955",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-1560729144",
-    "name": "Wainstones Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/1560729144",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-1665777758",
     "name": "Unstone Hall Farm Shop",
     "region_id": "gb-north",
@@ -153,7 +132,12 @@
     "name": "Weetwood Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/2146827442",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "brewery",
+      "craft": "brewery",
+      "name": "Weetwood Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-2320510461",
@@ -203,13 +187,6 @@
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/2537219580",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-2995549527",
-    "name": "Unsworth's Yard Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/2995549527",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-3231723546",
@@ -295,7 +272,11 @@
     "name": "Kings Clipstone Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/3730044242",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Kings Clipstone Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-3769819801",
@@ -316,7 +297,11 @@
     "name": "Fuzzy Duck Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/4081187479",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Fuzzy Duck Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-4127694691",
@@ -355,14 +340,22 @@
     "name": "Three B's Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/4198538205",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Three B's Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-4269642931",
     "name": "VIP Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/4269642931",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "VIP Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-4273323762",
@@ -370,13 +363,6 @@
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/4273323762",
     "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-node-4324214422",
-    "name": "Helmsley Brewing Company",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/4324214422",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-4335121419",
@@ -414,13 +400,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-4540113086",
-    "name": "Brass Castle Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/4540113086",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-4541861468",
     "name": "Hopley House",
     "region_id": "gb-north",
@@ -440,20 +419,6 @@
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/4592873049",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-4618156365",
-    "name": "Brinkburn Street Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/4618156365",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-4690343236",
-    "name": "Mordue Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/4690343236",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-4716924575",
@@ -537,13 +502,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-5305215499",
-    "name": "Bank Top Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/5305215499",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-5311987331",
     "name": "iBeacon Strawberry Growing",
     "region_id": "gb-north",
@@ -619,7 +577,17 @@
     "name": "Thwaites Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/6230379451",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Blackburn",
+      "addr:housename": "Thwaites Brewery",
+      "addr:postcode": "BB2 7LB",
+      "addr:street": "Myerscough Road",
+      "craft": "brewery",
+      "name": "Thwaites Brewery",
+      "operator": "Thwaites",
+      "product": "beer"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-6286866395",
@@ -647,14 +615,33 @@
     "name": "The Sheffield Brewery Co",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/6314265686",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "The Sheffield Brewery Co"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-6340018290",
     "name": "Accidental Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/6340018290",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Lancaster",
+      "addr:housename": "The Old Stables",
+      "addr:postcode": "LA1 1PU",
+      "addr:street": "Bulk Street",
+      "amenity": "pub",
+      "craft": "brewery",
+      "fhrs:id": "1077047",
+      "indoor_seating": "yes",
+      "level": "1",
+      "name": "Accidental Brewery",
+      "opening_hours": "Th 18:00-22:00; Fr 18:00-22:30; Sa 14:00-22:30; Su-We off",
+      "outdoor_seating": "yes",
+      "website": "https://www.facebook.com/accidentalbrewery/"
+    },
+    "quarantine_reason": "hospitality_no_contacts_or_takeaway"
   },
   {
     "id": "osm-node-6353264591",
@@ -682,25 +669,21 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-6376383747",
-    "name": "Blue Bee Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/6376383747",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-6384461587",
     "name": "Crankshaft Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/6384461587",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-6431741624",
-    "name": "Cloudwater Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/6431741624",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Leyland",
+      "addr:housenumber": "Unit 17E",
+      "addr:place": "Moss Side Industrial Estate",
+      "addr:postcode": "PR26 7QL",
+      "addr:street": "Boxer Place",
+      "craft": "brewery",
+      "fhrs:id": "990908",
+      "name": "Crankshaft Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-6583320365",
@@ -780,7 +763,18 @@
     "name": "Hilltop Brewery Tap",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/6691201250",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Pontefract",
+      "addr:housenumber": "41b",
+      "addr:postcode": "WF9 4BA",
+      "addr:street": "Kirkby Road",
+      "addr:suburb": "Hemsworth",
+      "addr:town": "Pontefract",
+      "craft": "brewery",
+      "fhrs:id": "1155842",
+      "name": "Hilltop Brewery Tap"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-6710211386",
@@ -801,7 +795,12 @@
     "name": "Whitby Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/6747289974",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "check_date": "2023-10-07",
+      "craft": "brewery",
+      "name": "Whitby Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-6774318174",
@@ -865,20 +864,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-6953842976",
-    "name": "Bear Claw Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/6953842976",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-6996715149",
-    "name": "Bentley Brook Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/6996715149",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-7063162513",
     "name": "Fare",
     "region_id": "gb-north",
@@ -936,13 +921,6 @@
     "quarantine_reason": "empty_inferred_only_card"
   },
   {
-    "id": "osm-node-7373548187",
-    "name": "Seven Bro7hers Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/7373548187",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-7373548188",
     "name": "SIS4ERS DISTILLERY",
     "region_id": "gb-north",
@@ -963,7 +941,17 @@
     "name": "Beartown Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/7690979732",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:housename": "Bromley House",
+      "addr:postcode": "CW12 1QN",
+      "addr:street": "Spindle Street",
+      "check_date": "2024-11-30",
+      "craft": "brewery",
+      "fhrs:id": "1025992",
+      "name": "Beartown Brewery",
+      "source:addr": "FHRS Open Data"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-7788296552",
@@ -1034,48 +1022,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-8719947213",
-    "name": "Horsforth Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/8719947213",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-8719975398",
-    "name": "Pig Love Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/8719975398",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-8729714335",
-    "name": "Ilkley Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/8729714335",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-8732110009",
-    "name": "Leeds Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/8732110009",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-8732142746",
-    "name": "Wishbone Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/8732142746",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-8767359673",
-    "name": "Bang the elephant brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/8767359673",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-8778668731",
     "name": "Фермерская лавка",
     "region_id": "gb-north",
@@ -1111,34 +1057,6 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-node-8997105649",
-    "name": "Winning Post Farm Shop",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/8997105649",
-    "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-node-8999684405",
-    "name": "Tastee Farm Shop",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/8999684405",
-    "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-node-8999690239",
-    "name": "The Farm Shop",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/8999690239",
-    "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-node-9007589865",
-    "name": "Shottle Farm Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/9007589865",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-9057099340",
     "name": "Stockport Gin",
     "region_id": "gb-north",
@@ -1159,14 +1077,32 @@
     "name": "Robinsons Brewery Visitors Centre",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/9062124758",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Stockport",
+      "addr:housename": "Robinsons Brewery",
+      "addr:postcode": "SK1 1JJ",
+      "addr:street": "Lower Hillgate",
+      "craft": "brewery",
+      "name": "Robinsons Brewery Visitors Centre"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-9063199796",
     "name": "Wrexham Lager Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/9063199796",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Wrexham",
+      "addr:street": "St George's Crescent",
+      "craft": "brewery",
+      "name": "Wrexham Lager Brewery",
+      "name:cy": "Bragdy Wrexham Lager (Lager Wrecsam)",
+      "name:en": "Wrexham Lager Brewery",
+      "wikidata": "Q8038120",
+      "wikipedia": "en:Wrexham Lager"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-9079066899",
@@ -1216,14 +1152,11 @@
     "name": "Arthington Brewery (area)",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/9341513156",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-9360368087",
-    "name": "Borderlands Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/9360368087",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Arthington Brewery (area)"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-9378808335",
@@ -1269,7 +1202,15 @@
     "name": "Joseph Holt Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/9887934162",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Manchester",
+      "addr:housename": "The Brewery",
+      "addr:postcode": "M3 1JD",
+      "addr:street": "Empire Street",
+      "craft": "brewery",
+      "name": "Joseph Holt Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-10052323282",
@@ -1297,7 +1238,15 @@
     "name": "George Samuel Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/10807491806",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Shildon",
+      "addr:housename": "Norland House",
+      "addr:postcode": "DL4 1HE",
+      "addr:unit": "Unit 3",
+      "craft": "brewery",
+      "name": "George Samuel Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-10828075344",
@@ -1373,7 +1322,12 @@
     "name": "Richmond Brewery shop",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/11289492956",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Richmond Brewery shop",
+      "operator": "Richmond Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-11471045126",
@@ -1390,13 +1344,6 @@
       "operator": "Skidbrooke Cyder"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-11676582251",
-    "name": "Settle Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/11676582251",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-11709054288",
@@ -1421,32 +1368,11 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-11758557422",
-    "name": "Spitting Feathers Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/11758557422",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-11760681041",
     "name": "Фермерская лавка",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/11760681041",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-11796293311",
-    "name": "Lamb Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/11796293311",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-11806557907",
-    "name": "Alter Ego Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/11806557907",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-11806737811",
@@ -1468,7 +1394,11 @@
     "name": "4Ts Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/11816199293",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "4Ts Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-11841467180",
@@ -1506,7 +1436,15 @@
     "name": "Manchester Union Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/11882005717",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Manchester",
+      "addr:housenumber": "96d",
+      "addr:postcode": "M12 6JL",
+      "addr:street": "North Western Street",
+      "craft": "brewery",
+      "name": "Manchester Union Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-11895969334",
@@ -1523,13 +1461,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-11974334683",
-    "name": "Eagle's Crag Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/11974334683",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-12003646556",
     "name": "osm-node-12003646556",
     "region_id": "gb-north",
@@ -1544,13 +1475,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-12050215635",
-    "name": "Wensleydale Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12050215635",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-12051487436",
     "name": "Luddite Brewing Co",
     "region_id": "gb-north",
@@ -1562,46 +1486,48 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-12060936634",
-    "name": "Guisborough Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12060936634",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-12060940130",
-    "name": "Jolly Boys' Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12060940130",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-12061109975",
     "name": "Vocation Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/12061109975",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Vocation Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-12066116134",
     "name": "Raven Hill Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/12066116134",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Raven Hill Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-12066388866",
     "name": "Scarborough Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/12066388866",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Scarborough Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-12066414441",
     "name": "Malton Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/12066414441",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Malton Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-12066421554",
@@ -1615,74 +1541,38 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-12066463492",
-    "name": "Bridgehouse Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12066463492",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-12066471372",
-    "name": "Dark Horse Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12066471372",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-12113265781",
     "name": "Briscoe's Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/12113265781",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-12113295398",
-    "name": "DMC Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12113295398",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-12115294020",
-    "name": "Great Newsome Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12115294020",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "level": "-1",
+      "name": "Briscoe's Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-12115303777",
     "name": "Aitcheson's Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/12115303777",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-12115323052",
-    "name": "Rudgate Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12115323052",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-12115327264",
-    "name": "Bosun's Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12115327264",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Aitcheson's Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-12115335471",
     "name": "Ice Cream Factory Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/12115335471",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-12115341619",
-    "name": "Trig Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12115341619",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Ice Cream Factory Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-12115364725",
@@ -1696,20 +1586,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-12115365257",
-    "name": "Half Moon Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12115365257",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-12115759187",
-    "name": "Tigertops Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12115759187",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-12115817919",
     "name": "Chin Chin Brewing Company",
     "region_id": "gb-north",
@@ -1719,27 +1595,6 @@
       "name": "Chin Chin Brewing Company"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-12115839333",
-    "name": "Ossett Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12115839333",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-12116960501",
-    "name": "Stancill Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12116960501",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-12116997389",
-    "name": "Yorkshire Dales Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12116997389",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-12117064447",
@@ -1753,25 +1608,11 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-12117154407",
-    "name": "Barker Bridge Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12117154407",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-12138679607",
     "name": "osm-node-12138679607",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/12138679607",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-12143025432",
-    "name": "Stod Fold Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12143025432",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-12143027353",
@@ -1785,32 +1626,18 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-12143039054",
-    "name": "Crooked Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12143039054",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-12143048210",
-    "name": "Belschnickel Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12143048210",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-12143072936",
-    "name": "Milltown Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12143072936",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-12178327344",
     "name": "Three Kings Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/12178327344",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:housenumber": "15",
+      "addr:street": "Prospect Terrace",
+      "check_date": "2024-09-15",
+      "craft": "brewery",
+      "name": "Three Kings Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-12214100817",
@@ -1840,13 +1667,6 @@
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/12465185725",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-12609613901",
-    "name": "Stubborn Mule Brewery and Tap",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/12609613901",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-12686986766",
@@ -1976,7 +1796,14 @@
     "name": "3 Valleys Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/node/13168090701",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:housenumber": "190",
+      "addr:street": "Rochdale Road",
+      "craft": "brewery",
+      "level": "0",
+      "name": "3 Valleys Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-13180327461",
@@ -2146,13 +1973,6 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-node-14460717843",
-    "name": "Buxton Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/node/14460717843",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-14498391464",
     "name": "osm-node-14498391464",
     "region_id": "gb-north",
@@ -2192,21 +2012,50 @@
     "name": "Black Sheep Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/94611940",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Masham",
+      "addr:postcode": "HG4 4EN",
+      "addr:street": "Wellgarth",
+      "craft": "brewery",
+      "landuse": "industrial",
+      "name": "Black Sheep Brewery",
+      "product": "beer",
+      "wikidata": "Q880551",
+      "wikipedia": "en:Black Sheep Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-94821011",
     "name": "Theakston Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/94821011",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Masham",
+      "addr:housename": "The Brewery",
+      "addr:postcode": "HG4 4YD",
+      "addr:street": "Red Lane",
+      "alt_name": "Theakstons Brewery",
+      "craft": "brewery",
+      "landuse": "industrial",
+      "name": "Theakston Brewery",
+      "product": "beer",
+      "wikidata": "Q7777238",
+      "wikipedia": "en:Theakston Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-107579031",
     "name": "Freewheelin' Brewery Co.",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/107579031",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Freewheelin' Brewery Co."
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-118035647",
@@ -2220,14 +2069,19 @@
     "name": "Tatton Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/120017136",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-137112618",
-    "name": "Titanic Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/137112618",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Knutsford",
+      "addr:country": "GB",
+      "addr:housenumber": "Unit 7",
+      "addr:postcode": "WA16 8PR",
+      "addr:street": "Longridge Trading Estate",
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Tatton Brewery",
+      "ref:GB:uprn": "10014453410",
+      "source": "Bing"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-137600391",
@@ -2241,7 +2095,19 @@
     "name": "Wylam Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/142342494",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Newcastle upon Tyne",
+      "addr:housename": "Palace of Arts",
+      "addr:place": "Exhibition Park",
+      "addr:postcode": "NE2 4PZ",
+      "building": "retail",
+      "check_date": "2025-05-25",
+      "craft": "brewery",
+      "level": "0",
+      "name": "Wylam Brewery",
+      "ref:GB:uprn": "4510706549"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-147909599",
@@ -2262,21 +2128,12 @@
     "name": "Daleside Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/165818202",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-171529356",
-    "name": "Wincle Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/171529356",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-183721199",
-    "name": "Big Lamp Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/183721199",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Daleside Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-188042540",
@@ -2291,13 +2148,6 @@
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/194946956",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-way-196528174",
-    "name": "Thornbridge Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/196528174",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-203137233",
@@ -2325,21 +2175,25 @@
     "name": "North Riding Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/224133265",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-226077181",
-    "name": "Saltaire Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/226077181",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "yes",
+      "craft": "brewery",
+      "name": "North Riding Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-227549626",
     "name": "Chantry Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/227549626",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "commercial",
+      "craft": "brewery",
+      "name": "Chantry Brewery",
+      "source": "Bing;survey"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-229437139",
@@ -2367,25 +2221,11 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-way-234343823",
-    "name": "Kirkstall Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/234343823",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-243539776",
     "name": "Little Morton Farm",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/243539776",
     "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-way-244078706",
-    "name": "Tyne Bank Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/244078706",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-246711260",
@@ -2443,13 +2283,6 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-way-253478041",
-    "name": "Maxim Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/253478041",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-261101143",
     "name": "Willow Farm Cafe",
     "region_id": "gb-north",
@@ -2457,32 +2290,11 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-way-268972555",
-    "name": "Love Lane Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/268972555",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-272822705",
     "name": "High Royd Farm Shop",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/272822705",
     "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-way-280441903",
-    "name": "Jennings Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/280441903",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-282453947",
-    "name": "Abbeydale Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/282453947",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-291482732",
@@ -2503,21 +2315,24 @@
     "name": "Wold Top Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/317296000",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Wold Top Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-319235120",
     "name": "Beckstones Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/319235120",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-319302296",
-    "name": "Riverside Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/319302296",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Beckstones Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-319327147",
@@ -2555,13 +2370,6 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-way-336044381",
-    "name": "Keswick Brewing Co",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/336044381",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-338365719",
     "name": "Hinchliffe's Farm Shop",
     "region_id": "gb-north",
@@ -2583,20 +2391,6 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-way-354074230",
-    "name": "Thomas Hardy Brewery Packaging Plant",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/354074230",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-359514088",
-    "name": "Lancaster Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/359514088",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-359514090",
     "name": "Country Style Meats Farm Shop",
     "region_id": "gb-north",
@@ -2608,7 +2402,11 @@
     "name": "Springhead Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/359616375",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Springhead Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-366080591",
@@ -2627,21 +2425,12 @@
     "name": "Leamside Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/371638210",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-379065589",
-    "name": "Old Mill Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/379065589",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-380585360",
-    "name": "Ennerdale Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/380585360",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "brewery",
+      "craft": "brewery",
+      "name": "Leamside Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-382238801",
@@ -2677,13 +2466,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-401637040",
-    "name": "Conwy Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/401637040",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-403402774",
     "name": "Copper Dragon",
     "region_id": "gb-north",
@@ -2700,7 +2482,12 @@
     "name": "Drone Valley Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/409162367",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Drone Valley Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-422043708",
@@ -2722,13 +2509,6 @@
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/440212848",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-way-443374799",
-    "name": "Ridgeside Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/443374799",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-459956348",
@@ -2782,13 +2562,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-511825810",
-    "name": "Old School Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/511825810",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-532764047",
     "name": "Pennington's Distillery",
     "region_id": "gb-north",
@@ -2806,39 +2579,54 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-534761467",
-    "name": "Cheviot Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/534761467",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-542081403",
     "name": "Anarchy Brewery and Taproom",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/542081403",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-545816385",
-    "name": "Handsome Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/545816385",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "commercial",
+      "craft": "brewery",
+      "name": "Anarchy Brewery and Taproom",
+      "opening_hours": "Fr-Sa 12:00-22:00",
+      "operator": "Anarchy Brew Co",
+      "product": "beer"
+    },
+    "quarantine_reason": "hospitality_no_contacts_or_takeaway"
   },
   {
     "id": "osm-way-549499691",
     "name": "Whaley Tap House",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/549499691",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:housenumber": "20",
+      "addr:postcode": "SK23 7HR",
+      "addr:street": "Old Road",
+      "amenity": "bar",
+      "brewery": "yes",
+      "building": "retail",
+      "craft": "brewery",
+      "fhrs:authority": "High Peak",
+      "fhrs:id": "1258940",
+      "fhrs:local_authority_id": "117949",
+      "name": "Whaley Tap House",
+      "opening_hours": "Tu-Th 17:00-22:00; Fr-Sa 16:00-22:30; Su 15:00-22:30; Mo off",
+      "operator": "Whaley Bridge Brewery",
+      "smoking": "outside"
+    },
+    "quarantine_reason": "hospitality_no_contacts_or_takeaway"
   },
   {
     "id": "osm-way-550819169",
     "name": "Carleton Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/550819169",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Carleton Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-562008835",
@@ -2884,7 +2672,17 @@
     "name": "Hill Island Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/582631278",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Durham",
+      "addr:housenumber": "7",
+      "addr:postcode": "DH1 3RA",
+      "addr:street": "Fowlers Yard",
+      "building": "commercial",
+      "craft": "brewery",
+      "fhrs:id": "802340",
+      "name": "Hill Island Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-590129016",
@@ -2904,13 +2702,6 @@
       "source": "View from road"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-630737673",
-    "name": "Honeycomb Co.",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/630737673",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-640084870",
@@ -2943,13 +2734,6 @@
       "craft": "beekeeper"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-675005909",
-    "name": "The Runaway Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/675005909",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-683604143",
@@ -3020,13 +2804,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-742137018",
-    "name": "Hesket Newmarket Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/742137018",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-767390742",
     "name": "C'84 Brew Co",
     "region_id": "gb-north",
@@ -3045,14 +2822,19 @@
     "name": "Kibble Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/772010832",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-785697928",
-    "name": "Firebrick Brewers",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/785697928",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Sheffield",
+      "addr:country": "GB",
+      "addr:postcode": "S36 9RH",
+      "addr:street": "Towngate",
+      "addr:village": "Thurlstone",
+      "building": "yes",
+      "building:levels": "1",
+      "craft": "brewery",
+      "name": "Kibble Brewery",
+      "operator": "The Crystal Palace"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-787065271",
@@ -3094,7 +2876,14 @@
     "name": "Little Black Dog Brewery and Taproom",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/883372508",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "brewery",
+      "craft": "brewery",
+      "microbrewery": "yes",
+      "name": "Little Black Dog Brewery and Taproom",
+      "smoking": "no"
+    },
+    "quarantine_reason": "hospitality_no_contacts_or_takeaway"
   },
   {
     "id": "osm-way-891724594",
@@ -3288,25 +3077,38 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-1144910307",
-    "name": "S43 Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/1144910307",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-1153282443",
     "name": "Vaux Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/1153282443",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Sunderland",
+      "addr:housenumber": "1-2",
+      "addr:postcode": "SR6 0DB",
+      "addr:street": "Monk Street",
+      "addr:unit": "2",
+      "building": "yes",
+      "craft": "brewery",
+      "fhrs:id": "1360836",
+      "name": "Vaux Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1182887977",
     "name": "Pheasantry Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/1182887977",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Pheasantry Brewery",
+      "note": "Brewery shop separate to bar (if unattended phone numbers on main entrance door)",
+      "takeaway": "yes",
+      "wheelchair": "yes",
+      "wheelchair:description": "Both entrances flat"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1195036023",
@@ -3348,7 +3150,19 @@
     "name": "Triple Point Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/1222598193",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Sheffield",
+      "addr:housenumber": "178",
+      "addr:postcode": "S1 4SQ",
+      "addr:street": "Shoreham Street",
+      "building": "yes",
+      "craft": "brewery",
+      "fhrs:id": "907492",
+      "microbrewery": "yes",
+      "name": "Triple Point Brewery",
+      "operator": "Sentinel Brewing Company"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1235877074",
@@ -3363,13 +3177,6 @@
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/1286801812",
     "quarantine_reason": "empty_inferred_only_card"
-  },
-  {
-    "id": "osm-way-1302236335",
-    "name": "Bingley Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/1302236335",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-1307810873",
@@ -3407,14 +3214,12 @@
     "name": "Milestone Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/1311821151",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-way-1318208108",
-    "name": "Twice Brewed Brew House",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/1318208108",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Milestone Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1323947456",
@@ -3456,21 +3261,57 @@
     "name": "Tatton Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/1417641543",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Knutsford",
+      "addr:country": "GB",
+      "addr:housenumber": "Unit 7",
+      "addr:postcode": "WA16 8PR",
+      "addr:street": "Longridge Trading Estate",
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Tatton Brewery",
+      "ref:GB:uprn": "10014453413",
+      "source": "Bing"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1417641544",
     "name": "Tatton Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/1417641544",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Knutsford",
+      "addr:country": "GB",
+      "addr:housenumber": "Unit 7",
+      "addr:postcode": "WA16 8PR",
+      "addr:street": "Longridge Trading Estate",
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Tatton Brewery",
+      "ref:GB:uprn": "10014453412",
+      "source": "Bing"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1417641545",
     "name": "Tatton Brewery",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/1417641545",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Knutsford",
+      "addr:country": "GB",
+      "addr:housenumber": "Unit 7",
+      "addr:postcode": "WA16 8PR",
+      "addr:street": "Longridge Trading Estate",
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Tatton Brewery",
+      "ref:GB:uprn": "10094310265",
+      "source": "Bing"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1426189357",
@@ -3478,13 +3319,6 @@
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/1426189357",
     "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-way-1453113099",
-    "name": "Acorn Brewery",
-    "region_id": "gb-north",
-    "osm_url": "https://www.openstreetmap.org/way/1453113099",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-1496339696",
@@ -3498,7 +3332,7 @@
     "name": "Thornsett Brewery and Hop Yard",
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/1548288965",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "quarantine_reason": "producer_no_contacts_or_address"
   },
   {
     "id": "osm-way-1561809220",
@@ -3506,5 +3340,23 @@
     "region_id": "gb-north",
     "osm_url": "https://www.openstreetmap.org/way/1561809220",
     "quarantine_reason": "empty_card_no_data"
+  },
+  {
+    "id": "osm-way-1598152525",
+    "name": "Gwenyn Môn",
+    "region_id": "gb-north",
+    "osm_url": "https://www.openstreetmap.org/way/1598152525",
+    "tags": {
+      "addr:city": "Gaerwen",
+      "addr:place": "Llanddaniel Fab",
+      "addr:postcode": "LL60 6ET",
+      "building": "yes",
+      "craft": "beekeeper",
+      "fhrs:id": "1582270",
+      "name": "Gwenyn Môn",
+      "name:cy": "Gwenyn Môn",
+      "name:en": "Anglesey Bees"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   }
 ]
