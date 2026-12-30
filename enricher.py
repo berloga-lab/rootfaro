@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.39 — Dutch t/m Day Ranges & Spaced-Hyphen Phones, Botanical Noise & B2B Filters)
+RootFaro Bot-Enricher (v1.41 — Empty-200 Browser-UA Fallback & Diagnostic Text Snippet, Supermarket Filter)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.39 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.41 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -388,7 +388,17 @@ DISTRIBUTION_LOCATOR_RE = re.compile(
     r"hol\s+kóstolhatom\s+meg|hol\s+kapható|válassz(?:on)?\s+várost|"
     r"где\s+я\s+могу\s+это\s+попробовать|выберите\s+город|"
     r"where\s+to\s+buy|where\s+can\s+i\s+(?:try|buy)\s+it|find\s+a\s+(?:stockist|retailer)|"
+    r"waar\s+te\s+koop|verkooppunten|wo\s+kaufen|où\s+acheter|"
     r"verkaufspunkte\s+finden|händlersuche|jälleenmyyjät\s+kartalla|återförsäljare\s+karta"
+    r")",
+    re.I,
+)
+SUPERMARKET_RETAIL_ONLY_RE = re.compile(
+    r"(?:"
+    r"(?:verkrijgbaar|te\s+koop)\s+(?:bij|in)\s+(?:uw\s+|de\s+)?(?:plaatselijke\s+|lokale\s+)?(?:supermarkt|slijterij|delicatessenzaak)|"
+    r"(?:erhältlich|zu\s+kaufen)\s+(?:im|in|bei)\s+(?:ihrem\s+|dem\s+)?(?:örtlichen\s+|lokalen\s+)?(?:supermarkt|getränkemarkt|einzelhandel|fachhandel|lebensmittelhandel)|"
+    r"available\s+(?:at|in)\s+(?:your\s+)?(?:local\s+)?(?:supermarket|liquor\s+store|bottle\s+shop|grocery\s+store)|"
+    r"disponible\s+(?:dans|chez)\s+(?:votre\s+)?(?:supermarché|caviste|grande\s+surface)"
     r")",
     re.I,
 )
@@ -1406,10 +1416,13 @@ def detect_non_direct_site(text: str, raw_html: str = "", extracted: dict[str, A
             if len(venue_hours_blocks) >= 3:
                 return "multi_branch_chain"
 
-    # 11. Wide distribution stockist map with no on-site shop or hours
-    if DISTRIBUTION_LOCATOR_RE.search(sample) and not has_onsite and not has_hours:
-        if DISTRIBUTION_MAP_HTML_RE.search(raw_html) or re.search(r"<select\b", raw_html, re.I):
+    # 11. Wide distribution / supermarket-only retail without physical on-site shop or hours
+    if not has_onsite and not has_hours:
+        if SUPERMARKET_RETAIL_ONLY_RE.search(sample):
             return "wide_retail_distribution"
+        if DISTRIBUTION_LOCATOR_RE.search(sample):
+            if DISTRIBUTION_MAP_HTML_RE.search(raw_html) or re.search(r"<select\b", raw_html, re.I):
+                return "wide_retail_distribution"
 
     return None
 
@@ -2437,7 +2450,7 @@ SUBPAGE_ASSET_EXT_RE = re.compile(r"\.(?:pdf|jpg|jpeg|png|webp|gif|svg|zip|mp4|m
 
 SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
     (100, "hours", re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires|åbningstider|öppettider|åpningstider|aukioloajat|orari|nyitvatart|schlachttermin|verkaufstermin|termine|графік|график|час[\s\-_]*робот|режим[\s\-_]*робот|program|orar|godziny|oteviraci|otvaracie|radno[\s\-_]*vr|работно[\s\-_]*време|lahtioleku|darba[\s\-_]*laik|darbo[\s\-_]*laik|horario|horário|ωραριο)", re.I)),
-    (92, "shop", re.compile(r"(hofladen|bauernladen|bauernmarkt|land[\-_]?la?edchen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta|крамниц|лавк|магазин|продаж|замовлен|доставк|magazin|vanzar|vânzar|sklep|prodej|predaj|mintabolt|pincebolt|trgovin|tienda|loja|pood|veikals|parduotuv)", re.I)),
+    (92, "shop", re.compile(r"(hofladen|bauernladen|bauernmarkt|land[\-_]?la?edchen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|verkoop|waar[\s\-_]*te[\s\-_]*koop|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta|крамниц|лавк|магазин|продаж|замовлен|доставк|magazin|vanzar|vânzar|sklep|prodej|predaj|mintabolt|pincebolt|trgovin|tienda|loja|pood|veikals|parduotuv)", re.I)),
     (86, "products", re.compile(r"(tuotteet|produits|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|produktübersicht|waren|angebot|unsere[\s\-_]*produkt|unser[\s\-_]*angebot|spezialität|spezialitaet|erzeugnisse|einkaufen|preise|preisliste|bestand|lagerbestand|automatenbestand|vorrat|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|obst|gemüse|gemuese|käse|kaese|milch|eier|honig|wurst|backwaren|kartoffel|spargel|erdbeer|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
     (84, "menu_gastro", re.compile(r"(speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|restaurant|gastronomie|hofcaf[eé]?|bauerncaf[eé]?|küche|kueche|gaststätte|gaststaette|/menu\b|/menue?\b|eetcaf[eé]?|ristorante)", re.I)),
     (80, "contact", re.compile(r"(kontakt|contact|contatti|contacte|contacto|dove[\s\-_]*siamo|ota[\s\-_]*yhteyttä|yhteystiedot|hitta[\s\-_]*hit|find[\s\-_]*os|anfahrt|standort|adresse|adres|adresa|kapcsolat|контакт|адрес|як[\s\-_]*знайти|как[\s\-_]*найти|unde[\s\-_]*ne|kontaktai|kontakti|επικοινων)", re.I)),
@@ -3251,6 +3264,7 @@ def fetch_and_analyze(
     timeout_sec: int = DEFAULT_TIMEOUT_SEC,
     country: str = "",
     _use_browser_ua: bool = False,
+    include_diag_snippet: bool = False,
 ) -> dict[str, Any]:
     if is_parked_domain(url):
         return {
@@ -3388,6 +3402,21 @@ def fetch_and_analyze(
                 }
 
             extracted = extract_from_text(text, raw_html, country=country)
+            if (
+                not _use_browser_ua
+                and len(text) < 250
+                and not extracted.get("products_l2")
+                and not extracted.get("opening_hours")
+                and not extracted.get("phone")
+                and not extracted.get("address")
+            ):
+                return fetch_and_analyze(
+                    url,
+                    timeout_sec=timeout_sec,
+                    country=country,
+                    _use_browser_ua=True,
+                    include_diag_snippet=include_diag_snippet,
+                )
             combined_text = text
             combined_html = raw_html
             main_elapsed = time.monotonic() - t_start
@@ -3483,6 +3512,9 @@ def fetch_and_analyze(
                 result["truncated"] = True
             if _use_browser_ua:
                 result["browser_ua_fallback"] = True
+            if include_diag_snippet:
+                snip = re.sub(r"\s+", " ", text).strip()[:320]
+                result["_diag_snippet"] = f"len={len(text)} | {snip}"
             return result
     except ParkedDomainError as exc:
         return {
@@ -3522,7 +3554,7 @@ def fetch_and_analyze(
         }
     except urllib.error.HTTPError as exc:
         if not _use_browser_ua and exc.code in (403, 406):
-            return fetch_and_analyze(url, timeout_sec=timeout_sec, country=country, _use_browser_ua=True)
+            return fetch_and_analyze(url, timeout_sec=timeout_sec, country=country, _use_browser_ua=True, include_diag_snippet=include_diag_snippet)
         status = "dead" if exc.code in (404, 410) else "error"
         return {
             "status": status,
@@ -4693,7 +4725,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.39")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.41")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4839,7 +4871,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.39: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.41: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -4885,7 +4917,7 @@ def main() -> None:
                         nxt_url = next(url_iter)
                     except StopIteration:
                         break
-                    fut = pool.submit(fetch_and_analyze, nxt_url, eff_timeout, url_country.get(nxt_url, ""))
+                    fut = pool.submit(fetch_and_analyze, nxt_url, eff_timeout, url_country.get(nxt_url, ""), False, bool(filter_url))
                     in_flight[fut] = nxt_url
 
             _fill_pool()
@@ -4975,7 +5007,8 @@ def main() -> None:
         rate = checked_now / fetch_elapsed
         pruned = prune_cache(cache, active_urls)
         if not args.dry_run:
-            save_json(CACHE_FILE, cache, compact=True)
+            cache_to_save = {k: {ek: ev for ek, ev in v.items() if ek != "_diag_snippet"} if isinstance(v, dict) else v for k, v in cache.items()}
+            save_json(CACHE_FILE, cache_to_save, compact=True)
         print(
             f"  Проверено сейчас: {checked_now} за {fetch_elapsed:.1f}с ({rate:.1f} сайтов/с"
             + (", стоп по --max-minutes" if stopped_by_deadline else "")
@@ -5179,6 +5212,8 @@ def main() -> None:
                 pid_key = str(p.get("id") or url)
                 print(f"\n--- DIAGNOSTIC [--url {filter_url}] {p.get('name')} ({pid_key}) ---", flush=True)
                 print(f"  URL: {url} | HTTP={c.get('http_code')} | browser_ua={bool(c.get('browser_ua_fallback'))} | osm_timestamp={p.get('osm_timestamp')} (stale={is_osm_point_stale(p, ref_now)}) | subpages={c.get('subpages') or ([c['subpage']] if c.get('subpage') else [])}", flush=True)
+                if c.get("_diag_snippet"):
+                    print(f"  SNIPPET: {c.get('_diag_snippet')}", flush=True)
                 if pid_key in url_target_before:
                     b = url_target_before[pid_key]
                     print(f"  BEFORE products_l2={b['products_l2']} (from_site={b['products_from_site']})", flush=True)
