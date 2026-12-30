@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.44 — Verbal/Seasonal Hours Fallback to Notes + Auto-DeepL, Unconditional Frameset Follow)
+RootFaro Bot-Enricher (v1.45 — Discontinued Direct/Private Sales Filter, Verbal/Seasonal Hours Fallback to Notes)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.44 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.45 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -357,6 +357,10 @@ EXPLICIT_NO_RETAIL_RE = re.compile(
     r"wholesale\s+only|b2b\s+only|"
     r"kein(?:en?)?\s+(?:hofladen|direktverkauf|einzelhandel|ladenverkauf|werksverkauf|privatverkauf|verkauf\s+an\s+privat(?:kunden|personen)?)|"
     r"privatverkauf\s+(?:ist\s+)?(?:derzeit\s+|aktuell\s+|momentan\s+)?(?:[^.\n]{0,40})?(?:nicht\s+möglich|ausgeschlossen|eingestellt)|"
+    r"(?:direktverkauf|ab[\s\-]hof[\s\-]?verkauf|hofverkauf|verkauf\s+an\s+privat(?:kunden|personen)?|einzelhandel)\s+(?:an\s+privat(?:kunden|personen)?\s+)?(?:[^.\n]{0,60})?(?:einzustellen|eingestellt|beendet|aufgegeben|dauerhaft\s+geschlossen)|"
+    r"(?:hofladen|boerderijwinkel|farm\s+shop)\s+(?:ist\s+|bleibt\s+|wurde\s+|is\s+)?(?:dauerhaft\s+geschlossen|für\s+immer\s+geschlossen|permanently\s+closed|definitief\s+gesloten)|"
+    r"(?:stop(?:ped)?|discontinued|ended)\s+(?:direct\s+sales|farm\s+gate\s+sales|selling\s+to\s+private\s+customers)|"
+    r"(?:gestopt\s+met|beëindigd)\s+(?:de\s+)?(?:particuliere\s+verkoop|verkoop\s+aan\s+huis|boerderijwinkel)|"
     r"(?:ausschließlich|nur)\s+(?:online|großhandel|b2b|im\s+onlineshop|an\s+(?:gewerbliche\s+kunden|gewerbekunden|wiederverkäufer|fachhandel|händler))|"
     r"(?:trade|business|commercial)\s+customers?\s+only|no\s+private\s+sales|"
     r"geen\s+(?:boerderijwinkel|winkel\s+aan\s+huis|particuliere\s+verkoop|verkoop\s+aan\s+particulieren)|"
@@ -4814,7 +4818,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.44")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.45")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4960,7 +4964,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.44: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.45: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
