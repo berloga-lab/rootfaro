@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.53 — Polish/EU 3-Letter Weekdays, PrestaShop/Store-Locator Subpages & Legal-Page Exclusions)
+RootFaro Bot-Enricher (v1.55 — On-Site Accommodation/Lodging Amenity Detection Across Europe)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.53 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.55 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -777,6 +777,43 @@ RESTAURANT_B2B_NOISE_RE = re.compile(
     r")",
     re.I,
 )
+SITE_ACCOMMODATION_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"ubytování|ubytovani|ubytovanie|ubytovn[aěe]|penzion|penzión|přespat|prespat|"
+    r"ferienwohnung(?:en)?|ferienhaus|ferienhäuser|ferienhaeuser|gästezimmer|gaestezimmer|"
+    r"gästehaus|gaestehaus|übernachtung(?:en)?|uebernachtung(?:en)?|übernachten|uebernachten|"
+    r"urlaub\s+auf\s+dem\s+(?:bauernhof|winzerhof|hof)|bauernhofurlaub|winzerhotel|landhotel|hofhotel|weingutshotel|"
+    r"wohnmobilstellpl[aä]tz\w*|stellpl[aä]tz\w*\s+für\s+wohnmobil\w*|obytn\w*\s+aut\w*|"
+    r"overnachten|overnachting(?:en)?|vakantiewoning(?:en)?|vakantiehuis(?:je)?s?|gastenverblijf|gastenkamers?|"
+    r"logeren\s+bij\s+de\s+boer|camperplaats(?:en)?|"
+    r"bed\s*(?:&|and)\s*breakfast|b\s*&\s*b|guest\s*rooms?|guest\s*house|guesthouse|farm\s*stay|"
+    r"holiday\s+(?:cottages?|apartments?)|accommodation|overnight\s+stay|"
+    r"gîtes?|gites?|chambres?\s+d['’]h[ôo]tes?|hébergement|hebergement|meublé\s+de\s+tourisme|"
+    r"alloggi[o]?|pernottamento|camere\s+e\s+appartamenti|camere\s+degli\s+ospiti|case\s+vacanza|ospitalità\s+rurale|"
+    r"noclegi?|agroturystyka|pokoje\s+gościnne|kwatery\s+prywatne|pensjonat|"
+    r"szállás\w*|vendégház\w*|panzió|"
+    r"smještaj|smeštaj|prenoćište|prenociste|nastanitev|sobe\s+za\s+goste|"
+    r"cazare|pensiune|camere\s+de\s+închiriat|"
+    r"overnatning|övernattning|overnatting|boende|majoitus|gårdshotell|ferielejlighed\w*|"
+    r"alojamiento|alojamento|casa\s+rural|turismo\s+rural|"
+    r"проживання|проживание|ночлег|ночівля|гостьов\w*\s+(?:будин\w*|номер\w*)|гостев\w*\s+(?:дом\w*|номер\w*)|"
+    r"hotel|(?:frühstücks|fruehstuecks|privat|gäste|gaeste|bauern|land|hof|winzer)?pension"
+    r")(?![^\W\d_])",
+    re.I,
+)
+ACCOMMODATION_NOISE_RE = re.compile(
+    r"(?:"
+    r"beliefer\w*[^.\n]{0,40}(?:hotel|gastronomie|hotellerie|pension)|"
+    r"für\s+(?:die\s+)?(?:hotels?|hotellerie|gastronomie|pferde|hunde|katzen|tiere)|"
+    r"(?:supply|deliver|wholesale)[^.\n]{0,35}hotels?|"
+    r"in\s+der\s+(?:nähe|umgebung)[^.\n]{0,35}(?:hotel|pension|übernachtung)|"
+    r"(?:hotel|pension|übernachtung)[^.\n]{0,35}in\s+der\s+(?:nähe|umgebung)|"
+    r"nearby\s+hotels?|hotels?\s+nearby|in\s+de\s+buurt|"
+    r"(?<![^\W\d_])in\s+pension(?![^\W\d_])|pferdepension|hundepension|katzenpension|tierpension|pferde[\s\-]?hotel|insekten[\s\-]?hotel|bienen[\s\-]?hotel|"
+    r"поставля\w*[^.\n]{0,30}(?:отел|готел)|для\s+(?:отел|готел)"
+    r")",
+    re.I,
+)
 GASTRO_NAV_LINK_RE = re.compile(
     r"(?:speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|"
     r"restaurant|gastronomie|hofcaf|bauerncaf|küche|kueche|menu|menü|menue|eetcaf|ristorante)",
@@ -941,7 +978,15 @@ RECIPE_OR_PRESS_NOISE_RE = re.compile(
     r"noten\s+von\b|aromen\s+von\b|geschmack\s+nach\b|tonen\s+van\b|nuty\b|tóny\b|flavo[u]?r\w*|"
     r"bestäub\w*|pollination|blühkalender|trachtpflanz\w*|bienenweide|nektar\w*|blütenpollen|buckfast|imkertipps?|bienenhaltung|"
     r"(?:im|in|mit|zu)\s+(?:joghurt|quark|müsli|tee|salatdressing)|müsli|salatdressing|dressing|marinade|hausmittel|erkältung|"
-    r"aufs\s+brot|auf\s+dem\s+brot|zum\s+süßen|in\s+yogurt|with\s+yogurt|опылен\w*|медонос\w*|в\s+йогурт|с\s+творогом"
+    r"aufs\s+brot|auf\s+dem\s+brot|zum\s+süßen|in\s+yogurt|with\s+yogurt|опылен\w*|медонос\w*|в\s+йогурт|с\s+творогом|"
+    r"beilage\w*|gericht\w*|pfanne\w*|anbraten|gebraten\w*|braten\s+mit|kochen\s+mit|zubereiten|zubereitet\w*|abschmecken|würzen|gewürzt\w*|verfeiner\w*|"
+    r"alternative\s+zu\s+fleisch|statt\s+fleisch|vegetarisch\w*|vegan\w*|weißes?\s+fleisch|festes?\s+fleisch|zartes?\s+fleisch|"
+    r"omelett\w*|pfannkuchen|auflauf|ragout|risotto|suppe\w*|soße\w*|sauce\w*|salat\w*|quiche|"
+    r"harmoniert\s+mit|kombination\s+mit|kombiniert\s+mit|eigne[nt]\s+sich\s+(?:als|für|zu|hervorragend|besonders|ideal|perfekt)|"
+    r"ideal\s+(?:zu|für)|perfekt\s+(?:zu|für)|hervorragend\s+(?:zu|für)|wunderbar\s+(?:zu|für)|ob\s+zu\s+(?:fleisch|fisch|gemüse|eier)|"
+    r"in\s+der\s+küche|küchentipp\w*|kochtipp\w*|kochidee\w*|genusstipp\w*|mit\s+frischen\s+kräutern|"
+    r"side\s+dish|meat\s+substitute|meat\s+alternative|stir[\-\s]?fry|omelette|scrambled\s+eggs?|dishes?\s+with|cooking\s+with|"
+    r"bijgerecht|vleesvervanger|roerei|gerechten?\s+met|accompagnement|substitut\s+de\s+viande"
     r")",
     re.I,
 )
@@ -2666,7 +2711,7 @@ def find_contact_subpage_urls(
         link_text = re.sub(r"<[^>]+>", " ", raw_label)
         link_text = html_lib.unescape(link_text)
         haystack = f"{parsed.path} {link_text}"
-        if re.search(r"(datenschutz|privacy|cookie|widerruf|agb|login|cart|warenkorb|checkout|wp-admin|handelsbetingelser|villkor|regulamin|polityka|zwrot|reklamacj|koszyk|logowanie|rejestracja|moje[\-_]?konto|rodo|gdpr|cgv|obchodni[\-_]?podminky|obchodne[\-_]?podmienky|/archive|/archives|/архів|/архив|/tag/|/category/|/author/|/blog/|/news/|/novyny/|/novosti/|/stiri/|/feed)", haystack, re.I):
+        if re.search(r"(datenschutz|privacy|cookie|widerruf|agb|login|cart|warenkorb|checkout|wp-admin|handelsbetingelser|villkor|regulamin|polityka|zwrot|reklamacj|koszyk|logowanie|rejestracja|moje[\-_]?konto|rodo|gdpr|cgv|obchodni[\-_]?podminky|obchodne[\-_]?podmienky|rezept|recipe|recept|recette|ricett|przepis|рецепт|kochtipp|kuechentipp|küchentipp|zubereitung|ratgeber|lexikon|pilzlexikon|karriere|stellenangebot|/jobs\b|/archive|/archives|/архів|/архив|/tag/|/category/|/author/|/blog/|/news/|/novyny/|/novosti/|/stiri/|/feed)", haystack, re.I):
             continue
 
         best_pts = 0
@@ -2778,11 +2823,47 @@ def _product_match_is_third_party_only(regex: re.Pattern[str], blob: str) -> boo
     return found_any
 
 
+_RECIPE_SECTION_HEADING_RE = re.compile(
+    r"^\s*(?:zutaten|zubereitung|rezept(?:e|ideen?)?|küchentipps?|kochtipps?|allergene?|nährwerte|"
+    r"ingredients?|directions?|preparation|recipes?|ingrédients?|recettes?|recept(?:en)?|"
+    r"składniki|przepisy|ингредиенты|рецепты|інгредієнти|рецепти)\s*:?\s*$",
+    re.I | re.M,
+)
+_SHOP_SECTION_HEADING_RE = re.compile(
+    r"^\s*(?:hofladen|sortiment|produkte|unser\s+angebot|angebot|verkauf|shop|kontakt|contact|öffnungszeiten|openingstijden|opening\s+hours|impressum)\s*:?\s*$",
+    re.I | re.M,
+)
+_COMPOUND_MUSHROOM_RE = re.compile(
+    r"(?<![^\W\d_])(?:kräuter[\-\s]?seitling\w*|kraeuter[\-\s]?seitling\w*|eierschwammerl\w*|eierpilz\w*|austernpilz\w*|austernseitling\w*|leberreischling\w*|schwefelporling\w*)(?![^\W\d_])",
+    re.I,
+)
+_CULINARY_COMPOUND_NOISE_RE = re.compile(
+    r"(?<![^\W\d_])(?:fruchtfleisch\w*|fleischersatz\w*|fleischlos\w*|fleischig\w*|kräuterbutter|kraeuterbutter|rührei\w*|spiegelei\w*|eierspeise\w*)(?![^\W\d_])",
+    re.I,
+)
+
+
+def _match_in_recipe_section(blob: str, start: int) -> bool:
+    """Detect bulleted multi-line Zutaten/Rezepte/Allergene blocks up to 500 chars before a match."""
+    window = blob[max(0, start - 500): start]
+    last_recipe = None
+    for rm in _RECIPE_SECTION_HEADING_RE.finditer(window):
+        last_recipe = rm.end()
+    if last_recipe is None:
+        return False
+    after_recipe = window[last_recipe:]
+    if _SHOP_SECTION_HEADING_RE.search(after_recipe):
+        return False
+    return True
+
+
 def _product_match_is_recipe_or_press_noise(regex: re.Pattern[str], blob: str) -> bool:
     """Return True if every match of `regex` appears only inside recipe, baking-pairing, or press quote context."""
     found_any = False
     for m in regex.finditer(blob):
         found_any = True
+        if _match_in_recipe_section(blob, m.start()):
+            continue
         sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0), radius=160)
         if not RECIPE_OR_PRESS_NOISE_RE.search(sentence):
             return False
@@ -2877,14 +2958,40 @@ def _has_onsite_buffet(text: str) -> bool:
     return _has_affirmative_match(SITE_BUFFET_RE, text)
 
 
-def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[str, Any]:
+def _has_onsite_accommodation(text: str) -> bool:
+    """Detect on-site farm/winery accommodation (rooms, apartments, guesthouse, camper overnight) without B2B/nearby-hotel noise."""
+    for m in SITE_ACCOMMODATION_RE.finditer(text):
+        before = text[max(0, m.start() - 32): m.start()]
+        before = re.split(r"[.!?\n;,]", before)[-1]
+        if NEGATION_BEFORE_RE.search(before):
+            continue
+        after_clause = re.split(r"[.!?\n;,]", text[m.end(): m.end() + 48])[0]
+        if NEGATION_AFTER_RE.search(after_clause):
+            continue
+        sentence = _sentence_around_match(text, m.start(), m.end(), m.group(0), radius=120)
+        if ACCOMMODATION_NOISE_RE.search(sentence):
+            continue
+        return True
+    return False
+
+
+def extract_from_text(
+    text: str,
+    raw_html: str = "",
+    country: str = "",
+    collect_product_debug: bool = False,
+    debug_source_label: str = "main",
+) -> dict[str, Any]:
     head_text = extract_html_head_text(raw_html)
     product_text = _ARCHIVE_LINE_RE.sub(" ", text)
+    product_text = _COMPOUND_MUSHROOM_RE.sub(" pilze ", product_text)
+    product_text = _CULINARY_COMPOUND_NOISE_RE.sub(" ", product_text)
     blob = " " + product_text.lower() + " "
     head_and_blob = f" {head_text.lower()}\n{blob}"
 
     l1_found: list[str] = []
     l2_found: list[str] = []
+    product_debug: dict[str, str] = {}
     cc_upper = (country or "").upper()
     active_product_rules: list[tuple[re.Pattern[str], str, str]] = list(COMPILED_PRODUCT_RULES)
     if cc_upper:
@@ -2892,7 +2999,8 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
             if cc_upper in countries_set:
                 active_product_rules.append((regex, l1, l2))
     for regex, l1, l2 in active_product_rules:
-        if regex.search(blob):
+        m_hit = regex.search(blob)
+        if m_hit:
             if l2 in THIRD_PARTY_SENSITIVE_L2 and _product_match_is_third_party_only(regex, blob):
                 continue
             if l2 in NOISE_SENSITIVE_L2 and _product_match_is_recipe_or_press_noise(regex, blob):
@@ -2909,6 +3017,10 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
                 l1_found.append(l1)
             if l2 not in l2_found:
                 l2_found.append(l2)
+            if collect_product_debug and l2 not in product_debug:
+                ctx = _sentence_around_match(blob, m_hit.start(), m_hit.end(), m_hit.group(0), radius=70)
+                ctx_clean = re.sub(r"\s+", " ", ctx).strip()[:130]
+                product_debug[l2] = f"[{debug_source_label}] '{m_hit.group(0)}' -> {ctx_clean}"
 
     l2_found = strip_redundant_generic_products(l2_found)
 
@@ -2968,6 +3080,7 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
     gastro_sample = f"{head_text}\n{text[:30000]}"
     restaurant = _has_onsite_restaurant(gastro_sample)
     buffet = _has_onsite_buffet(gastro_sample)
+    accommodation = _has_onsite_accommodation(gastro_sample)
     has_vending_machine = bool(VENDING_MACHINE_SITE_RE.search(blob))
     self_service_hours = extract_self_service_hours(text)
     is_24_7 = _has_physical_247_match(text) or (self_service_hours == "24/7")
@@ -3004,6 +3117,7 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
         "workshops": workshops,
         "restaurant": restaurant,
         "buffet": buffet,
+        "accommodation": accommodation,
         "site_has_shop": site_has_shop,
         "site_has_farm_shop": site_has_farm_shop,
         "site_is_beekeeper_only": site_is_beekeeper_only,
@@ -3025,6 +3139,8 @@ def extract_from_text(text: str, raw_html: str = "", country: str = "") -> dict[
     }
     if len(addresses) > 1:
         out["addresses"] = addresses
+    if collect_product_debug and product_debug:
+        out["_product_debug"] = product_debug
     return out
 
 
@@ -3050,7 +3166,7 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
 
     for flag in (
         "organic", "gmo_free", "self_service", "pick_your_own", "preorder",
-        "site_has_shop", "site_has_farm_shop", "site_is_beekeeper_only", "tasting", "tours", "workshops", "restaurant", "buffet", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
+        "site_has_shop", "site_has_farm_shop", "site_is_beekeeper_only", "tasting", "tours", "workshops", "restaurant", "buffet", "accommodation", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
     ):
         out[flag] = bool(out.get(flag) or secondary.get(flag))
 
@@ -3118,6 +3234,12 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
                     merged_addrs.append(a)
     if len(merged_addrs) > 1:
         out["addresses"] = merged_addrs[:6]
+    p_dbg = dict(primary.get("_product_debug") or {})
+    for dk, dv in (secondary.get("_product_debug") or {}).items():
+        if dk not in p_dbg:
+            p_dbg[dk] = dv
+    if p_dbg:
+        out["_product_debug"] = p_dbg
     return out
 
 
@@ -3576,7 +3698,7 @@ def fetch_and_analyze(
                             include_diag_snippet=include_diag_snippet,
                         )
 
-            extracted = extract_from_text(text, raw_html, country=country)
+            extracted = extract_from_text(text, raw_html, country=country, collect_product_debug=include_diag_snippet, debug_source_label="main")
             if (
                 not _use_browser_ua
                 and len(text) < 250
@@ -3661,7 +3783,7 @@ def fetch_and_analyze(
                                     stext = html_to_clean_text(shtml)
                                     if is_soft_404(stext, shtml):
                                         continue
-                                    sub_ext = extract_from_text(stext, shtml, country=country)
+                                    sub_ext = extract_from_text(stext, shtml, country=country, collect_product_debug=include_diag_snippet, debug_source_label=urllib.parse.urlparse(sub_url).path or "sub")
                                     extracted = _merge_extracted_dicts(extracted, sub_ext)
                                     combined_text += "\n" + stext[:10000]
                                     combined_html += "\n" + shtml[:10000]
@@ -3699,6 +3821,8 @@ def fetch_and_analyze(
             if include_diag_snippet:
                 snip = re.sub(r"\s+", " ", text).strip()[:320]
                 result["_diag_snippet"] = f"len={len(text)} | {snip}"
+                if extracted.get("_product_debug"):
+                    result["_diag_product_debug"] = extracted.pop("_product_debug")
             return result
     except ParkedDomainError as exc:
         return {
@@ -4232,19 +4356,19 @@ def apply_enrichment_to_point(
     new_am_site: list[str] = []
     if replace_site_data:
         old_am_site_set = set(old_am_site)
-        for am_k in ("tasting", "tours", "workshops", "restaurant", "buffet"):
+        for am_k in ("tasting", "tours", "workshops", "restaurant", "buffet", "accommodation"):
             if ext.get(am_k):
                 if not new_am.get(am_k):
                     new_am[am_k] = True
                     new_am_site.append(am_k)
-                elif am_k in old_am_site_set or am_k in ("workshops", "restaurant", "buffet"):
+                elif am_k in old_am_site_set or am_k in ("workshops", "restaurant", "buffet", "accommodation"):
                     new_am_site.append(am_k)
             else:
                 if am_k in old_am_site_set or (am_k == "workshops" and new_am.get("workshops")):
                     new_am[am_k] = False
     else:
         new_am_site = list(old_am_site)
-        for am_k in ("tasting", "tours", "workshops", "restaurant", "buffet"):
+        for am_k in ("tasting", "tours", "workshops", "restaurant", "buffet", "accommodation"):
             if ext.get(am_k) and not new_am.get(am_k):
                 new_am[am_k] = True
                 if am_k not in new_am_site:
@@ -4949,7 +5073,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.53")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.55")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -5099,7 +5223,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.53: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.55: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -5245,7 +5369,7 @@ def main() -> None:
         rate = checked_now / fetch_elapsed
         pruned = prune_cache(cache, active_urls)
         if not args.dry_run:
-            cache_to_save = {k: {ek: ev for ek, ev in v.items() if ek != "_diag_snippet"} if isinstance(v, dict) else v for k, v in cache.items()}
+            cache_to_save = {k: {ek: ev for ek, ev in v.items() if not ek.startswith("_diag_")} if isinstance(v, dict) else v for k, v in cache.items()}
             save_json(CACHE_FILE, cache_to_save, compact=True)
         print(
             f"  Проверено сейчас: {checked_now} за {fetch_elapsed:.1f}с ({rate:.1f} сайтов/с"
@@ -5472,6 +5596,10 @@ def main() -> None:
                 print(f"  URL: {url} | HTTP={c.get('http_code')} | browser_ua={bool(c.get('browser_ua_fallback'))} | osm_timestamp={p.get('osm_timestamp')} (stale={is_osm_point_stale(p, ref_now)}) | subpages={c.get('subpages') or ([c['subpage']] if c.get('subpage') else [])}", flush=True)
                 if c.get("_diag_snippet"):
                     print(f"  SNIPPET: {c.get('_diag_snippet')}", flush=True)
+                if c.get("_diag_product_debug"):
+                    print("  PRODUCTS_DEBUG:", flush=True)
+                    for pk, pval in c["_diag_product_debug"].items():
+                        print(f"    - {pk}: {pval}", flush=True)
                 if pid_key in url_target_before:
                     b = url_target_before[pid_key]
                     print(f"  BEFORE products_l2={b['products_l2']} (from_site={b['products_from_site']})", flush=True)
