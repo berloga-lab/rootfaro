@@ -142,13 +142,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-2778470939",
-    "name": "Vanellus Brewery",
-    "region_id": "nl-west-randstad",
-    "osm_url": "https://www.openstreetmap.org/node/2778470939",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-2788568340",
     "name": "Cley Distillery",
     "region_id": "nl-west-randstad",
@@ -187,13 +180,6 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-node-2847289799",
-    "name": "Leave Your Sword Kombucha Brewery",
-    "region_id": "nl-west-randstad",
-    "osm_url": "https://www.openstreetmap.org/node/2847289799",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-2853534558",
     "name": "De Brienenshof",
     "region_id": "nl-west-randstad",
@@ -205,7 +191,17 @@
     "name": "Van Sandbergh Bieren (Microbrewery)",
     "region_id": "nl-west-randstad",
     "osm_url": "https://www.openstreetmap.org/node/2856204251",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Hierden",
+      "addr:housenumber": "66",
+      "addr:postcode": "3849PX",
+      "addr:street": "Jonkheer Sandberglaan",
+      "craft": "brewery",
+      "name": "Van Sandbergh Bieren (Microbrewery)",
+      "source": "BAG",
+      "source:date": "2014-05-07"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-2856803949",
@@ -1440,13 +1436,6 @@
       "start_date": "2015"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-785697807",
-    "name": "Bird Brewery",
-    "region_id": "nl-west-randstad",
-    "osm_url": "https://www.openstreetmap.org/way/785697807",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-810506646",

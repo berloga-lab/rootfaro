@@ -1732,13 +1732,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-11591548676",
-    "name": "Smile Kombucha",
-    "region_id": "be-flanders-east",
-    "osm_url": "https://www.openstreetmap.org/node/11591548676",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-11592993166",
     "name": "osm-node-11592993166",
     "region_id": "be-flanders-east",
@@ -2217,13 +2210,6 @@
     "quarantine_reason": "office_not_retail"
   },
   {
-    "id": "osm-node-12738654204",
-    "name": "Stroom Brewery",
-    "region_id": "be-flanders-east",
-    "osm_url": "https://www.openstreetmap.org/node/12738654204",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-12797249558",
     "name": "osm-node-12797249558",
     "region_id": "be-flanders-east",
@@ -2404,13 +2390,6 @@
     "region_id": "be-flanders-east",
     "osm_url": "https://www.openstreetmap.org/node/13452743095",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-13504441675",
-    "name": "SAKO Brewery - Bogaerden",
-    "region_id": "be-flanders-east",
-    "osm_url": "https://www.openstreetmap.org/node/13504441675",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-13546517443",
@@ -2884,13 +2863,6 @@
     "quarantine_reason": "disused_or_closed"
   },
   {
-    "id": "osm-way-170427041",
-    "name": "Brouwerij Rodenbach",
-    "region_id": "be-flanders-east",
-    "osm_url": "https://www.openstreetmap.org/way/170427041",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-176724751",
     "name": "Boer Maarten",
     "region_id": "be-flanders-east",
@@ -3344,13 +3316,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-881980469",
-    "name": "Inova Brewery",
-    "region_id": "be-flanders-east",
-    "osm_url": "https://www.openstreetmap.org/way/881980469",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-888556911",
     "name": "osm-way-888556911",
     "region_id": "be-flanders-east",
@@ -3406,13 +3371,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-961545614",
-    "name": "VBDCK Brewery",
-    "region_id": "be-flanders-east",
-    "osm_url": "https://www.openstreetmap.org/way/961545614",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-1014022683",
     "name": "De koperen ketel",
     "region_id": "be-flanders-east",
@@ -3456,7 +3414,15 @@
     "name": "Lindemans Satellite Brewery",
     "region_id": "be-flanders-east",
     "osm_url": "https://www.openstreetmap.org/way/1051567390",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:housenumber": "2",
+      "addr:street": "Buitenplas",
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Lindemans Satellite Brewery",
+      "operator": "Lindemans"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1081288256",
@@ -3476,13 +3442,6 @@
     "region_id": "be-flanders-east",
     "osm_url": "https://www.openstreetmap.org/way/1092175388",
     "quarantine_reason": "empty_inferred_only_card"
-  },
-  {
-    "id": "osm-way-1117765178",
-    "name": "HUB Brewers",
-    "region_id": "be-flanders-east",
-    "osm_url": "https://www.openstreetmap.org/way/1117765178",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-1132051635",
