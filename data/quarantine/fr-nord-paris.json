@@ -48,7 +48,7 @@
     "name": "Ferme de Cutesson",
     "region_id": "fr-nord-paris",
     "osm_url": "https://www.openstreetmap.org/node/679985219",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-727679616",
@@ -2121,13 +2121,6 @@
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
-    "id": "osm-node-3819491149",
-    "name": "La Cressonnière de Tilques",
-    "region_id": "fr-nord-paris",
-    "osm_url": "https://www.openstreetmap.org/node/3819491149",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-3826059876",
     "name": "osm-node-3826059876",
     "region_id": "fr-nord-paris",
@@ -2831,13 +2824,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-6470303944",
-    "name": "osm-node-6470303944",
-    "region_id": "fr-nord-paris",
-    "osm_url": "https://www.openstreetmap.org/node/6470303944",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-6499371040",
     "name": "Halles aux Fromages",
     "region_id": "fr-nord-paris",
@@ -3207,13 +3193,6 @@
     "name": "Le Vieux Presbytère",
     "region_id": "fr-nord-paris",
     "osm_url": "https://www.openstreetmap.org/node/7707699053",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-7717324385",
-    "name": "Monolith Brewery",
-    "region_id": "fr-nord-paris",
-    "osm_url": "https://www.openstreetmap.org/node/7717324385",
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
@@ -3954,13 +3933,6 @@
     "region_id": "fr-nord-paris",
     "osm_url": "https://www.openstreetmap.org/node/9242953545",
     "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-node-9243491714",
-    "name": "Breweppes",
-    "region_id": "fr-nord-paris",
-    "osm_url": "https://www.openstreetmap.org/node/9243491714",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-9247003926",
@@ -6214,13 +6186,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-11502658224",
-    "name": "Champagne Jacquesson",
-    "region_id": "fr-nord-paris",
-    "osm_url": "https://www.openstreetmap.org/node/11502658224",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-11518982458",
     "name": "Houblons-Nous",
     "region_id": "fr-nord-paris",
@@ -7727,7 +7692,13 @@
     "name": "Westhoek Brewery",
     "region_id": "fr-nord-paris",
     "osm_url": "https://www.openstreetmap.org/node/14113621759",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "contact:instagram": "https://www.instagram.com/westhoekbrewery/",
+      "craft": "brewery",
+      "name": "Westhoek Brewery",
+      "product": "beer"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-14122113801",

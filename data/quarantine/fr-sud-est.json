@@ -152,13 +152,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-1342094962",
-    "name": "Birrificio Pagarì",
-    "region_id": "fr-sud-est",
-    "osm_url": "https://www.openstreetmap.org/node/1342094962",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-1400258120",
     "name": "Le Clos du Mont",
     "region_id": "fr-sud-est",
@@ -2735,13 +2728,6 @@
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
-    "id": "osm-node-6805753947",
-    "name": "Le moulin du Céressou",
-    "region_id": "fr-sud-est",
-    "osm_url": "https://www.openstreetmap.org/node/6805753947",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-6814587617",
     "name": "La Ferme du Breuil",
     "region_id": "fr-sud-est",
@@ -2802,13 +2788,6 @@
     "region_id": "fr-sud-est",
     "osm_url": "https://www.openstreetmap.org/node/6880417732",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-6903490738",
-    "name": "Le chant des vergers BIO",
-    "region_id": "fr-sud-est",
-    "osm_url": "https://www.openstreetmap.org/node/6903490738",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-6904731677",
@@ -3009,13 +2988,6 @@
     "name": "Ferme de Vergloz",
     "region_id": "fr-sud-est",
     "osm_url": "https://www.openstreetmap.org/node/7369373615",
-    "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-node-7369686030",
-    "name": "Coopérative Laitière de Haute Tarentaise",
-    "region_id": "fr-sud-est",
-    "osm_url": "https://www.openstreetmap.org/node/7369686030",
     "quarantine_reason": "empty_products_incomplete"
   },
   {
@@ -4889,13 +4861,6 @@
     "quarantine_reason": "producer_no_contacts_or_address"
   },
   {
-    "id": "osm-node-10959120963",
-    "name": "Brasserie Parallèle 42",
-    "region_id": "fr-sud-est",
-    "osm_url": "https://www.openstreetmap.org/node/10959120963",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-10979709434",
     "name": "Cave Au Vin Vivant",
     "region_id": "fr-sud-est",
@@ -5540,7 +5505,7 @@
     "name": "Beer Company",
     "region_id": "fr-sud-est",
     "osm_url": "https://www.openstreetmap.org/node/12000605246",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "quarantine_reason": "producer_no_contacts_or_address"
   },
   {
     "id": "osm-node-12010227888",
@@ -6421,7 +6386,11 @@
     "name": "Ancien Pressoir",
     "region_id": "fr-sud-est",
     "osm_url": "https://www.openstreetmap.org/node/12898783851",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "winery",
+      "name": "Ancien Pressoir"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-12899614042",
@@ -6635,7 +6604,11 @@
     "name": "Domaine Bonetto Fabrol",
     "region_id": "fr-sud-est",
     "osm_url": "https://www.openstreetmap.org/node/13069227919",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "winery",
+      "name": "Domaine Bonetto Fabrol"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-13072108394",
@@ -7538,13 +7511,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-13875880501",
-    "name": "Brasserie Epicentre Pertuis",
-    "region_id": "fr-sud-est",
-    "osm_url": "https://www.openstreetmap.org/node/13875880501",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-13902771588",
     "name": "Vente à la ferme",
     "region_id": "fr-sud-est",
@@ -8076,6 +8042,20 @@
     "region_id": "fr-sud-est",
     "osm_url": "https://www.openstreetmap.org/node/14520730562",
     "quarantine_reason": "non_farm_vending"
+  },
+  {
+    "id": "osm-node-14531027636",
+    "name": "osm-node-14531027636",
+    "region_id": "fr-sud-est",
+    "osm_url": "https://www.openstreetmap.org/node/14531027636",
+    "quarantine_reason": "non_farm_vending"
+  },
+  {
+    "id": "osm-node-14531181201",
+    "name": "La Lausète - Boutique Paysanne",
+    "region_id": "fr-sud-est",
+    "osm_url": "https://www.openstreetmap.org/node/14531181201",
+    "quarantine_reason": "empty_products_incomplete"
   },
   {
     "id": "osm-way-41406746",

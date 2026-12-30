@@ -75,13 +75,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-1789075155",
-    "name": "Maison du Cresson",
-    "region_id": "fr-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/1789075155",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-1846268535",
     "name": "Ferme de la Roche Martel",
     "region_id": "fr-ouest",
@@ -478,7 +471,7 @@
   },
   {
     "id": "osm-node-3557670116",
-    "name": "La Brasserie Ordinaire",
+    "name": "SIBRA (EX : Les Bières de Charlotte)",
     "region_id": "fr-ouest",
     "osm_url": "https://www.openstreetmap.org/node/3557670116",
     "quarantine_reason": "retail_or_chain_stopword"
@@ -535,13 +528,6 @@
     "region_id": "fr-ouest",
     "osm_url": "https://www.openstreetmap.org/node/3796206024",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-3807133945",
-    "name": "La Ferme du Pressoir",
-    "region_id": "fr-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/3807133945",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-3834689997",
@@ -817,13 +803,6 @@
     "region_id": "fr-ouest",
     "osm_url": "https://www.openstreetmap.org/node/4847735065",
     "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-node-4877838232",
-    "name": "osm-node-4877838232",
-    "region_id": "fr-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/4877838232",
-    "quarantine_reason": "non_farm_vending"
   },
   {
     "id": "osm-node-4908037453",
@@ -1261,13 +1240,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-6311974324",
-    "name": "Pizza sympa",
-    "region_id": "fr-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/6311974324",
-    "quarantine_reason": "non_farm_vending"
-  },
-  {
     "id": "osm-node-6356267098",
     "name": "Le Méridien",
     "region_id": "fr-ouest",
@@ -1605,13 +1577,6 @@
       "name": "Rayon de Miel"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-6815226491",
-    "name": "Arvarus, brasserie incertaine",
-    "region_id": "fr-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/6815226491",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-6818213795",
@@ -3455,13 +3420,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-10056546181",
-    "name": "Cressonière Sainte-Anne",
-    "region_id": "fr-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/10056546181",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-10061533574",
     "name": "osm-node-10061533574",
     "region_id": "fr-ouest",
@@ -3529,13 +3487,6 @@
     "region_id": "fr-ouest",
     "osm_url": "https://www.openstreetmap.org/node/10219789512",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-10271390587",
-    "name": "Cressonières Privat",
-    "region_id": "fr-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/10271390587",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-10281244982",
@@ -4918,7 +4869,11 @@
     "name": "Arvarus",
     "region_id": "fr-ouest",
     "osm_url": "https://www.openstreetmap.org/node/12771857099",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Arvarus"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-12776756237",
@@ -5724,13 +5679,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-13527379501",
-    "name": "Au Fil des Cesson",
-    "region_id": "fr-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/13527379501",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-13529585001",
     "name": "Aux P'tits Oignons",
     "region_id": "fr-ouest",
@@ -6086,32 +6034,11 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-node-14000170872",
-    "name": "Domaine des Cassiers",
-    "region_id": "fr-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/14000170872",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-14000180701",
-    "name": "Pressoir de Henwiel",
-    "region_id": "fr-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/14000180701",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-14001841186",
     "name": "osm-node-14001841186",
     "region_id": "fr-ouest",
     "osm_url": "https://www.openstreetmap.org/node/14001841186",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-14002849707",
-    "name": "Domaine Chauveau",
-    "region_id": "fr-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/14002849707",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-14004017683",
@@ -6495,6 +6422,34 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
+    "id": "osm-node-14527276667",
+    "name": "osm-node-14527276667",
+    "region_id": "fr-ouest",
+    "osm_url": "https://www.openstreetmap.org/node/14527276667",
+    "quarantine_reason": "non_farm_vending"
+  },
+  {
+    "id": "osm-node-14528712823",
+    "name": "Les Casiers du Gâtinais",
+    "region_id": "fr-ouest",
+    "osm_url": "https://www.openstreetmap.org/node/14528712823",
+    "quarantine_reason": "non_farm_vending"
+  },
+  {
+    "id": "osm-node-14529993501",
+    "name": "Chez Peyrut",
+    "region_id": "fr-ouest",
+    "osm_url": "https://www.openstreetmap.org/node/14529993501",
+    "quarantine_reason": "empty_products_incomplete"
+  },
+  {
+    "id": "osm-node-14531695555",
+    "name": "Boucherie Dynamique",
+    "region_id": "fr-ouest",
+    "osm_url": "https://www.openstreetmap.org/node/14531695555",
+    "quarantine_reason": "non_farm_vending"
+  },
+  {
     "id": "osm-way-42585706",
     "name": "Les Fermiers du Net",
     "region_id": "fr-ouest",
@@ -6642,13 +6597,6 @@
       "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010"
     },
     "quarantine_reason": "hospitality_no_contacts_or_takeaway"
-  },
-  {
-    "id": "osm-way-64158382",
-    "name": "The Ginger Cat Brewery",
-    "region_id": "fr-ouest",
-    "osm_url": "https://www.openstreetmap.org/way/64158382",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-64945411",

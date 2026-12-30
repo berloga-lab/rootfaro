@@ -208,7 +208,30 @@
     "name": "Brasserie Vieilledent",
     "region_id": "fr-sud-ouest",
     "osm_url": "https://www.openstreetmap.org/node/1856738753",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "amenity": "bar",
+      "brewery": "Vieilledent",
+      "check_date": "2025-07-14",
+      "check_date:opening_hours": "2025-07-14",
+      "contact:facebook": "https://www.facebook.com/brasserievieilledent",
+      "contact:housenumber": "30",
+      "contact:instagram": "https://www.instagram.com/brasserie_vieilledent/",
+      "contact:street": "Avenue Jules Julien",
+      "craft": "brewery",
+      "indoor_seating": "yes",
+      "microbrewery": "yes",
+      "name": "Brasserie Vieilledent",
+      "name:en": "Oldtooth Brewery",
+      "name:es": "Viejodiente cervecería",
+      "office": "company",
+      "opening_hours": "Sa 16:00-22:00",
+      "operator": "EURL Oldtooth Brewery",
+      "organic": "only",
+      "outdoor_seating": "yes",
+      "product": "beer;sodas",
+      "ref:FR:SIRET": "89104045300013"
+    },
+    "quarantine_reason": "hospitality_no_contacts_or_takeaway"
   },
   {
     "id": "osm-node-1867530668",
@@ -3211,13 +3234,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-7165922117",
-    "name": "Ferme Elizaldia",
-    "region_id": "fr-sud-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/7165922117",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-7235324507",
     "name": "Фермерская лавка",
     "region_id": "fr-sud-ouest",
@@ -3314,13 +3330,6 @@
     "region_id": "fr-sud-ouest",
     "osm_url": "https://www.openstreetmap.org/node/7390711530",
     "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-node-7392225853",
-    "name": "Gaec Casdabat",
-    "region_id": "fr-sud-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/7392225853",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-7393092757",
@@ -4019,13 +4028,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-8475915226",
-    "name": "Fromagerie Les Bessous",
-    "region_id": "fr-sud-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/8475915226",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-8477296570",
     "name": "La Fille du paysan",
     "region_id": "fr-sud-ouest",
@@ -4087,13 +4089,6 @@
     "region_id": "fr-sud-ouest",
     "osm_url": "https://www.openstreetmap.org/node/8640869142",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-node-8655982255",
-    "name": "EARL Fraresso",
-    "region_id": "fr-sud-ouest",
-    "osm_url": "https://www.openstreetmap.org/node/8655982255",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-8669205410",
@@ -8191,6 +8186,13 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
+    "id": "osm-node-14527983780",
+    "name": "Relais de Serrabonne",
+    "region_id": "fr-sud-ouest",
+    "osm_url": "https://www.openstreetmap.org/node/14527983780",
+    "quarantine_reason": "empty_products_incomplete"
+  },
+  {
     "id": "osm-way-41309946",
     "name": "Château de Lacroix",
     "region_id": "fr-sud-ouest",
@@ -8951,13 +8953,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-115530244",
-    "name": "Фермерская лавка",
-    "region_id": "fr-sud-ouest",
-    "osm_url": "https://www.openstreetmap.org/way/115530244",
-    "quarantine_reason": "empty_card_no_data"
-  },
-  {
     "id": "osm-way-122715601",
     "name": "Lerouge Apiculture",
     "region_id": "fr-sud-ouest",
@@ -9000,13 +8995,6 @@
     "region_id": "fr-sud-ouest",
     "osm_url": "https://www.openstreetmap.org/way/124412892",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-way-125881530",
-    "name": "BDQ Taproom & Kitchen",
-    "region_id": "fr-sud-ouest",
-    "osm_url": "https://www.openstreetmap.org/way/125881530",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-127748637",
@@ -11520,13 +11508,6 @@
       "source": "BDOrtho IGN - available 2022 at the latest"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-1058890481",
-    "name": "HopDuck Brewery",
-    "region_id": "fr-sud-ouest",
-    "osm_url": "https://www.openstreetmap.org/way/1058890481",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-1066998818",
