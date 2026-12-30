@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.59 — Online Order Amenity & Hungarian/Taproom Hours Support)
+RootFaro Bot-Enricher (v1.60 — Filter Out 24/7 Commercial Snack/Candy/Vape Vending Kiosks)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.59 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.60 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -330,6 +330,49 @@ HAS_ONSITE_SHOP_RE = re.compile(
     r"vânzare\s+directă|vanzare\s+directa|magazin\s+de\s+fermă|magazin\s+propriu|la\s+poarta\s+fermei|"
     r"prodaja\s+na\s+kućnom\s+pragu|prodaja\s+na\s+kmetiji|talupood|lauku\s+veikals|ūkio\s+parduotuvė"
     r")",
+    re.I,
+)
+
+# Genuine farm / craft producer identity (excludes generic "Verkaufsautomat" and third-party reselling phrases like "vom Bauern")
+REAL_FARM_OR_PRODUCER_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"hofladen|hofverkauf|ab[\s\-]hof|bauernladen|bauernhof|bauernmarkt|hofautomat|milchtankstelle|"
+    r"selbstpflücke|direktvermarktung|landwirtschaft\w*|obsthof|gemüsehof|spargelhof|geflügelhof|hühnerhof|milchhof|"
+    r"bioland|demeter|naturland|weingut|winzerhof|vinothek|imkerei|käserei|hofmetzgerei|hofbäckerei|brauerei|brennerei|destillerie|"
+    r"boerderijwinkel|hoevewinkel|landwinkel|melktap|zelfpluk|kaasboerderij|melkveehouderij|imkerij|brouwerij|"
+    r"boutique\s+à\s+la\s+ferme|magasin\s+(?:à\s+la\s+|de\s+la\s+)?ferme|vente\s+à\s+la\s+ferme|exploitation\s+agricole|caveau\s+de\s+(?:vente|dégustation)|"
+    r"farm\s+shop|pick\s+your\s+own|winery|brewery|distillery|apiary|"
+    r"gårdbutik(?:ken)?|gårdsbutik(?:en)?|gårdsbutikk(?:en)?|gardsbutikk(?:en)?|självplock|tilamyymälä|suoramyyntitila|"
+    r"azienda\s+agricola|spaccio\s+aziendale|frantoio|cantina|vendita\s+diretta|"
+    r"prodej\s+ze\s+dvora|predaj\s+z\s+dvora|gospodarstwo\s+rolne|pasieka|vinařství|vinárstvo|pivovar|"
+    r"фермерськ\w*\s+(?:господарств\w*|лавк\w*)|фермерск\w*\s+(?:хозяйств\w*|лавк\w*)|пасіка|пасека|виноробн\w*|винодельн\w*|сироварн\w*|сыроварн\w*|броварн\w*|пивоварн\w*"
+    r")(?![^\W\d_])",
+    re.I,
+)
+
+# Non-direct / off-format: Commercial 24/7 snack, American candy, soft-drink, vape & cocktail vending kiosks (e.g. Herr Anton, Automatenkiosk, Späti-Automat)
+SNACK_KIOSK_STRONG_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"american\s+(?:candy|sweets|snacks?)|amerikanische\w*\s+(?:süß\w*|suess\w*|nasch\w*|candy|snacks?)|"
+    r"us[\-\s]+(?:candy|sweets|snacks?|süß\w*|suess\w*|getränke|drinks)|"
+    r"automatenkiosk\w*|automaten[\-\s]?späti\w*|automaten[\-\s]?spaeti\w*|24\s*/\s*7[\-\s]?kiosk|kiosk[\-\s]?automat\w*|"
+    r"snack[\-\s]?automat\w*|snack[\-\s]?(?:&|und)\s*getränkeautomat\w*|getränke[\-\s]?(?:&|und)\s*snackautomat\w*|"
+    r"vape[\-\s]?automat\w*|einweg[\-\s]?vapes?|e[\-\s]?zigaretten?|nikotinbeutel|shisha[\-\s]?tabak|elfbar|"
+    r"24\s*/\s*7[\-\s]?(?:mini[\-\s]?markt|mini[\-\s]?market|späti|spaeti|convenience)|"
+    r"automaten[\-\s]?(?:store|shop|supermarkt|laden|markt)|smart[\-\s]?kiosk|unmanned\s+(?:kiosk|convenience|mini[\-\s]?market)"
+    r")(?![^\W\d_])",
+    re.I,
+)
+
+SNACK_KIOSK_CUES_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"special\s+snacks?|snacks?|süßigkeiten|suessigkeiten|süßwaren|suesswaren|candy|knabbereien|chips|schokoriegel|"
+    r"softdrinks?|erfrischungsgetränke|erfrischungsgetraenke|energydrinks?|energy[\-\s]?drinks?|"
+    r"alkoholische\w*\s+(?:mischgetränk\w*|cocktails?|drinks?)|mischgetränke|alkopops?|longdrinks?|"
+    r"ausweis\s+erforderlich|altersverifikation|alterskontrolle|altersprüfung|age\s+verification|id\s+required|"
+    r"vapes?|tabakwaren|zigaretten|drogerieartikel|hygieneartikel|kondome|"
+    r"automaten[\-\s]?standort\w*|aufstellplatz|franchise"
+    r")(?![^\W\d_])",
     re.I,
 )
 
@@ -1464,9 +1507,18 @@ def detect_non_direct_site(text: str, raw_html: str = "", extracted: dict[str, A
     Never excludes producers that have a confirmed on-site shop/cellar/tasting room.
     """
     head = extract_html_head_text(raw_html)
-    sample = f"{head}\n{text[:20000]}"
+    sample = f"{head}\n{text[:45000]}"
     has_onsite = bool(HAS_ONSITE_SHOP_RE.search(sample))
+    has_real_farm_producer = bool(REAL_FARM_OR_PRODUCER_RE.search(sample))
     has_hours = bool((extracted or {}).get("opening_hours") or (extracted or {}).get("self_service_hours"))
+
+    # 0. Commercial 24/7 snack / American candy / soft-drink / vape vending kiosks (not farm/producer sales)
+    if not has_real_farm_producer:
+        if SNACK_KIOSK_STRONG_RE.search(sample):
+            return "snack_kiosk_vending"
+        kiosk_cues = {m.group(0).lower() for m in SNACK_KIOSK_CUES_RE.finditer(sample)}
+        if len(kiosk_cues) >= 3:
+            return "snack_kiosk_vending"
 
     # 1. Aggregator / marketplace / partner stores
     if AGGREGATOR_SITE_RE.search(sample):
@@ -5143,7 +5195,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.59")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.60")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -5302,7 +5354,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.59: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.60: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
