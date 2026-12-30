@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.57 — Czech/EU Diacritics & Hostel Accommodation Detection)
+RootFaro Bot-Enricher (v1.58 — Hyphen-Tolerant --url Matching & Dry-Run Diagnostics)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.57 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.58 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -5094,7 +5094,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.57")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.58")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -5168,7 +5168,16 @@ def main() -> None:
             norm_u = re.sub(r"^https?://", "", url.lower()).removeprefix("www.").rstrip("/")
             norm_u_idna = _to_idna_host(urllib.parse.urlparse(url).hostname or "").removeprefix("www.")
             filter_idna = _to_idna_host(filter_url.split("/", 1)[0]).removeprefix("www.")
-            if filter_url not in norm_u and (not filter_idna or filter_idna not in norm_u_idna):
+            norm_u_compact = re.sub(r"[-_]", "", norm_u_idna)
+            filter_compact = re.sub(r"[-_]", "", filter_idna)
+            cached_redir = str((cache.get(url) or {}).get("redirect_to") or "").lower()
+            matched_url = (
+                (filter_url in norm_u)
+                or bool(filter_idna and filter_idna in norm_u_idna)
+                or bool(filter_compact and len(filter_compact) >= 5 and filter_compact in norm_u_compact)
+                or bool(cached_redir and (filter_url in cached_redir or (filter_compact and filter_compact in re.sub(r"[-_]", "", cached_redir))))
+            )
+            if not matched_url:
                 continue
             url_target_before[str(p.get("id") or url)] = {
                 "name": p.get("name"),
@@ -5244,7 +5253,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.57: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.58: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -5640,6 +5649,8 @@ def main() -> None:
         kept_points.append(p)
 
     if args.dry_run:
+        if filter_url and not url_candidates:
+            print(f"[!] По фильтру --url '{filter_url}' ни одной карточки с таким сайтом не найдено.", flush=True)
         print(
             f"[dry-run] Обогащено карточек: {enriched_points_count} (+{newly_added_products} тегов продуктов). "
             f"Исключено не прямых: {len(excluded_non_direct_points)}. "
