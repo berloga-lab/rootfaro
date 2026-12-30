@@ -1404,7 +1404,7 @@
     "name": "Frutas Selectas Cortijo",
     "region_id": "es-centro-este",
     "osm_url": "https://www.openstreetmap.org/node/7921444577",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "quarantine_reason": "empty_products_incomplete"
   },
   {
     "id": "osm-node-8174077748",
@@ -2036,13 +2036,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-11343242544",
-    "name": "La Maldita",
-    "region_id": "es-centro-este",
-    "osm_url": "https://www.openstreetmap.org/node/11343242544",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-11360973669",
     "name": "Yakka",
     "region_id": "es-centro-este",
@@ -2157,7 +2150,16 @@
     "name": "StoneCastle Brewery",
     "region_id": "es-centro-este",
     "osm_url": "https://www.openstreetmap.org/node/12239005801",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:housenumber": "8",
+      "addr:postcode": "46011",
+      "addr:street": "Carrer de l'Arquitecte Alfaro",
+      "contact:instagram": "stonecastlebrewery",
+      "craft": "brewery",
+      "name": "StoneCastle Brewery",
+      "opening_hours": "Tu-Sa 18:00-00:00"
+    },
+    "quarantine_reason": "hospitality_no_contacts_or_takeaway"
   },
   {
     "id": "osm-node-12289618518",

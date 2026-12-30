@@ -1477,13 +1477,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-5635144660",
-    "name": "Laugar Brewery",
-    "region_id": "es-nord",
-    "osm_url": "https://www.openstreetmap.org/node/5635144660",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-5642011260",
     "name": "osm-node-5642011260",
     "region_id": "es-nord",
@@ -2636,13 +2629,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-9052971440",
-    "name": "Gross Brewery & Taproom",
-    "region_id": "es-nord",
-    "osm_url": "https://www.openstreetmap.org/node/9052971440",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-9140648895",
     "name": "osm-node-9140648895",
     "region_id": "es-nord",
@@ -2794,13 +2780,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-9301070652",
-    "name": "Four Lions Brewery",
-    "region_id": "es-nord",
-    "osm_url": "https://www.openstreetmap.org/node/9301070652",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-9311942430",
     "name": "Vinos Agirre",
     "region_id": "es-nord",
@@ -2813,13 +2792,6 @@
       "name": "Vinos Agirre"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-9341878922",
-    "name": "Redneck Brewery",
-    "region_id": "es-nord",
-    "osm_url": "https://www.openstreetmap.org/node/9341878922",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-9365732685",
@@ -2929,13 +2901,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-9569520281",
-    "name": "Cherry Below Brewery - 90 varas",
-    "region_id": "es-nord",
-    "osm_url": "https://www.openstreetmap.org/node/9569520281",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-9591631616",
     "name": "osm-node-9591631616",
     "region_id": "es-nord",
@@ -2981,13 +2946,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-9698526480",
-    "name": "Jakobsland Brewers",
-    "region_id": "es-nord",
-    "osm_url": "https://www.openstreetmap.org/node/9698526480",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-9749372294",
     "name": "osm-node-9749372294",
     "region_id": "es-nord",
@@ -2995,25 +2953,11 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-9757898795",
-    "name": "Bidassoa Basque Brewery",
-    "region_id": "es-nord",
-    "osm_url": "https://www.openstreetmap.org/node/9757898795",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-9758970976",
     "name": "osm-node-9758970976",
     "region_id": "es-nord",
     "osm_url": "https://www.openstreetmap.org/node/9758970976",
     "quarantine_reason": "non_farm_vending"
-  },
-  {
-    "id": "osm-node-9766333521",
-    "name": "Maresme Brewery Taproom",
-    "region_id": "es-nord",
-    "osm_url": "https://www.openstreetmap.org/node/9766333521",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-9776680591",
@@ -3486,7 +3430,11 @@
     "name": "Medusa Brewery",
     "region_id": "es-nord",
     "osm_url": "https://www.openstreetmap.org/node/10596412879",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Medusa Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-10598376477",
@@ -3660,7 +3608,12 @@
     "name": "La Rúa Brewery",
     "region_id": "es-nord",
     "osm_url": "https://www.openstreetmap.org/node/11114586531",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "contact:facebook": "https://www.facebook.com/fabricadecervezas",
+      "craft": "brewery",
+      "name": "La Rúa Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-11121637783",
@@ -4030,13 +3983,6 @@
     "quarantine_reason": "non_farm_vending"
   },
   {
-    "id": "osm-node-11905052647",
-    "name": "Zidernaut Farm Craft Brewery",
-    "region_id": "es-nord",
-    "osm_url": "https://www.openstreetmap.org/node/11905052647",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-11920629999",
     "name": "Cervecería Mesón O capricho",
     "region_id": "es-nord",
@@ -4340,13 +4286,6 @@
       "nohousenumber": "yes"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-12348642228",
-    "name": "Societat Agrícola i Secció de Crèdit de Valls",
-    "region_id": "es-nord",
-    "osm_url": "https://www.openstreetmap.org/node/12348642228",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-12356069148",
@@ -5237,7 +5176,12 @@
     "name": "Cellers Domenys Blancafort",
     "region_id": "es-nord",
     "osm_url": "https://www.openstreetmap.org/node/13803623101",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:street": "Plaça del Sindicat",
+      "craft": "winery",
+      "name": "Cellers Domenys Blancafort"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-13893730120",
@@ -8719,13 +8663,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-653644259",
-    "name": "Freddo Fox Brewery",
-    "region_id": "es-nord",
-    "osm_url": "https://www.openstreetmap.org/way/653644259",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-654055342",
     "name": "osm-way-654055342",
     "region_id": "es-nord",
@@ -11303,13 +11240,6 @@
       "craft": "winery"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-1304001188",
-    "name": "Bodegas Tamaral",
-    "region_id": "es-nord",
-    "osm_url": "https://www.openstreetmap.org/way/1304001188",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-1304995364",
