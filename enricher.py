@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.56 — Accommodation Subpage Crawling & Nav Detection Across Europe)
+RootFaro Bot-Enricher (v1.57 — Czech/EU Diacritics & Hostel Accommodation Detection)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.56 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.57 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -779,7 +779,8 @@ RESTAURANT_B2B_NOISE_RE = re.compile(
 )
 SITE_ACCOMMODATION_RE = re.compile(
     r"(?<![^\W\d_])(?:"
-    r"ubytování|ubytovani|ubytovanie|ubytovn[aěe]|penzion|penzión|přespat|prespat|"
+    r"ubytov[aá]n[ií]|ubytovanie|ubytovn[aěe]|penzion|penzión|přespat|prespat|nocleh|hostel(?:u|y)?|apartm[aá]n(?:y|ů|ech)?|"
+    r"dvoul[uů][zž]kov\w*\s+pokoj\w*|[cč]ty[rř]l[uů][zž]kov\w*\s+pokoj\w*|v\s+hostelu|"
     r"ferienwohnung(?:en)?|ferienhaus|ferienhäuser|ferienhaeuser|gästezimmer|gaestezimmer|"
     r"gästehaus|gaestehaus|übernachtung(?:en)?|uebernachtung(?:en)?|übernachten|uebernachten|"
     r"urlaub\s+auf\s+dem\s+(?:bauernhof|winzerhof|hof)|bauernhofurlaub|winzerhotel|landhotel|hofhotel|weingutshotel|"
@@ -820,11 +821,11 @@ GASTRO_NAV_LINK_RE = re.compile(
     re.I,
 )
 ACCOMMODATION_NAV_LINK_RE = re.compile(
-    r"(?:ubytovan|penzion|ferienwohnung|fewo|ferienhaus|gästezimmer|gaestezimmer|gästehaus|gaestehaus|"
+    r"(?:ubytov[aá]n|penzi[oó]n|nocleh|hostel|apartm[aá]n|ferienwohnung|fewo|ferienhaus|gästezimmer|gaestezimmer|gästehaus|gaestehaus|"
     r"übernacht|uebernacht|overnacht|vakantiewoning|gastenverblijf|camperplaats|wohnmobil|"
     r"gite|gîte|chambres|hebergement|hébergement|alloggi|pernottamento|nocleg|agroturystyk|"
     r"szallas|szállás|cazare|pensiune|smjestaj|smještaj|smestaj|smeštaj|"
-    r"accommodation|lodging|guesthouse|farm[\-_]?stay|/stay|/rooms|/hotel|/pension|проживан|ночлег)",
+    r"accommodation|lodging|guesthouse|farm[\-_]?stay|/stay\b|/rooms\b|/hotel\b|/pension\b|проживан|ночлег)",
     re.I,
 )
 DIRECTIONS_HINT_RE = re.compile(
@@ -2654,7 +2655,7 @@ SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
     (88, "tasting_visit", re.compile(r"(degustacij|degustacj|degustaz|dégustation|degustar|tasting|verkostung|weinprobe|proeverij|poset|visit|besuch|bezoek|дегустац|экскурс|екскурс|посещ|визит|візит|kóstol|ochutnávk)", re.I)),
     (86, "products", re.compile(r"(tuotteet|produits|épicerie|epicerie|feinkost|delikatessen|dispensa|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|produktübersicht|waren|angebot|unsere[\s\-_]*produkt|unser[\s\-_]*angebot|spezialität|spezialitaet|erzeugnisse|einkaufen|preise|preisliste|bestand|lagerbestand|automatenbestand|vorrat|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|obst|gemüse|gemuese|käse|kaese|milch|eier|honig|wurst|backwaren|kartoffel|spargel|erdbeer|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
     (84, "menu_gastro", re.compile(r"(speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|restaurant|gastronomie|hofcaf[eé]?|bauerncaf[eé]?|küche|kueche|gaststätte|gaststaette|/menu\b|/menue?\b|eetcaf[eé]?|ristorante)", re.I)),
-    (82, "accommodation", re.compile(r"(ubytovan|penzion|ferienwohnung|fewo|ferienhaus|gästezimmer|gaestezimmer|gästehaus|gaestehaus|übernacht|uebernacht|overnacht|vakantiewoning|gastenverblijf|camperplaats|wohnmobil|gite|gîte|chambres|hebergement|hébergement|alloggi|pernottamento|nocleg|agroturystyk|szallas|szállás|cazare|pensiune|smjestaj|smještaj|smestaj|smeštaj|accommodation|lodging|guesthouse|farm[\-_]?stay|/stay\b|/rooms\b|/hotel\b|/pension\b|проживан|ночлег)", re.I)),
+    (82, "accommodation", re.compile(r"(ubytov[aá]n|penzi[oó]n|nocleh|hostel|apartm[aá]n|ferienwohnung|fewo|ferienhaus|gästezimmer|gaestezimmer|gästehaus|gaestehaus|übernacht|uebernacht|overnacht|vakantiewoning|gastenverblijf|camperplaats|wohnmobil|gite|gîte|chambres|hebergement|hébergement|alloggi|pernottamento|nocleg|agroturystyk|szallas|szállás|cazare|pensiune|smjestaj|smještaj|smestaj|smeštaj|accommodation|lodging|guesthouse|farm[\-_]?stay|/stay\b|/rooms\b|/hotel\b|/pension\b|проживан|ночлег)", re.I)),
     (80, "contact", re.compile(r"(kontakt|contact|contatti|contacte|contacto|dove[\s\-_]*siamo|ota[\s\-_]*yhteyttä|yhteystiedot|hitta[\s\-_]*hit|find[\s\-_]*os|anfahrt|standort|adresse|adres|adresa|kapcsolat|контакт|адрес|як[\s\-_]*знайти|как[\s\-_]*найти|unde[\s\-_]*ne|kontaktai|kontakti|επικοινων)", re.I)),
     (65, "legal_contact", re.compile(r"(impressum|mentions[\s\-_]*l[eé]gales|colofon|imprint)", re.I)),
     (40, "about", re.compile(r"(over[\s\-_]*ons|über[\s\-_]*uns|ueber[\s\-_]*uns|om[\s\-_]*os|про[\s\-_]*нас|о[\s\-_]*нас|despre|o[\s\-_]*nas|o[\s\-_]*nás|rólunk|o[\s\-_]*nama|за[\s\-_]*нас|meist|par[\s\-_]*mums|apie[\s\-_]*mus|sobre[\s\-_]*nos|about)", re.I)),
@@ -3092,7 +3093,7 @@ def extract_from_text(
     gastro_sample = f"{head_text}\n{text[:30000]}"
     restaurant = _has_onsite_restaurant(gastro_sample)
     buffet = _has_onsite_buffet(gastro_sample)
-    accommodation = _has_onsite_accommodation(gastro_sample)
+    accommodation = _has_onsite_accommodation(f"{head_text}\n{text}")
     has_vending_machine = bool(VENDING_MACHINE_SITE_RE.search(blob))
     self_service_hours = extract_self_service_hours(text)
     is_24_7 = _has_physical_247_match(text) or (self_service_hours == "24/7")
@@ -3733,7 +3734,7 @@ def fetch_and_analyze(
             # Smart subpage budget: follow product/menu/hours/contact subpages when data is missing or homepage has <3 products
             subpages_used: list[str] = []
             has_gastro_nav = bool(GASTRO_NAV_LINK_RE.search(raw_html[:150000]))
-            has_accom_nav = bool(ACCOMMODATION_NAV_LINK_RE.search(raw_html[:150000]))
+            has_accom_nav = bool(ACCOMMODATION_NAV_LINK_RE.search(raw_html))
             need_products = len(extracted.get("products_l2") or []) < 3
             need_gastro = has_gastro_nav and (not extracted.get("buffet") or not extracted.get("restaurant"))
             need_accommodation = has_accom_nav and not extracted.get("accommodation")
@@ -5093,7 +5094,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.56")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.57")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -5243,7 +5244,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.56: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.57: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
