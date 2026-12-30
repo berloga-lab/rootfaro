@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.58 — Hyphen-Tolerant --url Matching & Dry-Run Diagnostics)
+RootFaro Bot-Enricher (v1.59 — Online Order Amenity & Hungarian/Taproom Hours Support)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.58 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.59 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -828,6 +828,31 @@ ACCOMMODATION_NAV_LINK_RE = re.compile(
     r"accommodation|lodging|guesthouse|farm[\-_]?stay|/stay\b|/rooms\b|/hotel\b|/pension\b|проживан|ночлег)",
     re.I,
 )
+SITE_ONLINE_ORDER_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"webshop|webbshop|webáruház|webaruhaz|online[\-\s]?shop|onlineshop|e[\-\s]?shop|eshop|online\s+store|"
+    r"online\s+bestell\w*|bestel\s+online|order\s+online|commander\s+en\s+ligne|acquista\s+online|kup\s+online|"
+    r"rendelj\s+online|online\s+rendel[eé]s|h[aá]zhozsz[aá]ll[ií]t[aá]s\w*|kisz[aá]ll[ií]t[aá]s\w*|"
+    r"kos[aá]rba|a\s+kos[aá]rba|in\s+den\s+warenkorb|warenkorb|winkelwagen|winkelmand(?:je)?|"
+    r"ajouter\s+au\s+panier|aggiungi\s+al\s+carrello|add\s+to\s+cart|shopping\s+cart|"
+    r"do\s+koszyka|do\s+košíku|do\s+košíka|в\s+корзину|у\s+кошик|до\s+кошика|"
+    r"интернет[\-\s]?магазин|інтернет[\-\s]?магазин|онлайн[\-\s]?заказ|онлайн[\-\s]?замовлення|"
+    r"magazin\s+online|adaug[aă]\s+[îi]n\s+co[șs]|tienda\s+online|loja\s+online|"
+    r"verkkokauppa|nettbutikk|netbutik|click\s*(?:&|and)\s*collect|"
+    r"paketversand|versandkostenfrei|gratis\s+verzending|free\s+shipping"
+    r")(?![^\W\d_])",
+    re.I,
+)
+HTML_ONLINE_SHOP_RE = re.compile(
+    r"(?:woocommerce|wc-block-mini-cart|add_to_cart_button|cdn\.shopify\.com|shopify-section|"
+    r"prestashop|shopware|shoprenter|unas\.hu)",
+    re.I,
+)
+NO_ONLINE_SHOP_RE = re.compile(
+    r"(?:kein(?:en)?\s+(?:online[\-\s]?shop|webshop|versand)|no\s+(?:online\s+shop|webshop|shipping)|"
+    r"geen\s+(?:webshop|online\s+shop)|pas\s+de\s+boutique\s+en\s+ligne)",
+    re.I,
+)
 DIRECTIONS_HINT_RE = re.compile(
     r"((?:gegenüber|tegenover|opposite)\s+(?:hausnummer|nr\.?|nummer|huisnummer)\s*\d+[a-zA-Z]?(?:[^.!?\n]{0,70})?)",
     re.I,
@@ -1541,35 +1566,35 @@ FULL_DAY_TO_OSM = {
     "montag": "Mo", "montags": "Mo", "maandag": "Mo", "maandags": "Mo", "monday": "Mo", "lundi": "Mo", "lunedì": "Mo", "lunedi": "Mo",
     "poniedziałek": "Mo", "poniedzialek": "Mo", "pondělí": "Mo", "pondeli": "Mo", "pondelok": "Mo", "lunes": "Mo", "segunda-feira": "Mo", "segunda": "Mo",
     "mandag": "Mo", "mandage": "Mo", "måndag": "Mo", "måndagar": "Mo", "maanantai": "Mo", "maanantaisin": "Mo", "mánudagur": "Mo",
-    "hétfő": "Mo", "hetfo": "Mo", "ponedjeljak": "Mo", "ponedeljek": "Mo", "ponedeljak": "Mo", "luni": "Mo",
+    "hétfő": "Mo", "hetfo": "Mo", "hétfőtől": "Mo", "hetfotol": "Mo", "hétfőn": "Mo", "hetfon": "Mo", "hétfőig": "Mo", "hetfoig": "Mo", "ponedjeljak": "Mo", "ponedeljek": "Mo", "ponedeljak": "Mo", "luni": "Mo",
     "понеділок": "Mo", "понеділка": "Mo", "понедельник": "Mo", "понедельника": "Mo", "понеделник": "Mo",
     "esmaspäev": "Mo", "esmaspaev": "Mo", "pirmdiena": "Mo", "pirmadienis": "Mo", "δευτέρα": "Mo", "δευτερα": "Mo", "e hënë": "Mo",
 
     "dienstag": "Tu", "dienstags": "Tu", "dinsdag": "Tu", "dinsdags": "Tu", "tuesday": "Tu", "mardi": "Tu", "martedì": "Tu", "martedi": "Tu",
     "wtorek": "Tu", "úterý": "Tu", "utery": "Tu", "utorok": "Tu", "martes": "Tu", "terça-feira": "Tu", "terca-feira": "Tu", "terça": "Tu",
     "tirsdag": "Tu", "tirsdage": "Tu", "tisdag": "Tu", "tisdagar": "Tu", "tiistai": "Tu", "tiistaisin": "Tu", "þriðjudagur": "Tu",
-    "kedd": "Tu", "utorak": "Tu", "torek": "Tu", "marți": "Tu", "marţi": "Tu", "marti": "Tu",
+    "kedd": "Tu", "keddtől": "Tu", "keddtol": "Tu", "kedden": "Tu", "keddig": "Tu", "utorak": "Tu", "torek": "Tu", "marți": "Tu", "marţi": "Tu", "marti": "Tu",
     "вівторок": "Tu", "вівторка": "Tu", "вторник": "Tu", "вторника": "Tu",
     "teisipäev": "Tu", "teisipaev": "Tu", "otrdiena": "Tu", "antradienis": "Tu", "τρίτη": "Tu", "τριτη": "Tu", "e martë": "Tu",
 
     "mittwoch": "We", "mittwochs": "We", "woensdag": "We", "woensdags": "We", "wednesday": "We", "mercredi": "We", "mercoledì": "We", "mercoledi": "We",
     "środa": "We", "sroda": "We", "středa": "We", "streda": "We", "miércoles": "We", "miercoles": "We", "quarta-feira": "We",
     "onsdag": "We", "onsdage": "We", "onsdagar": "We", "keskiviikko": "We", "keskiviikkoisin": "We", "miðvikudagur": "We",
-    "szerda": "We", "srijeda": "We", "sreda": "We", "miercuri": "We",
+    "szerda": "We", "szerdától": "We", "szerdatol": "We", "szerdán": "We", "szerdan": "We", "szerdáig": "We", "szerdaig": "We", "srijeda": "We", "sreda": "We", "miercuri": "We",
     "середа": "We", "середи": "We", "среда": "We", "среды": "We", "сряда": "We",
     "kolmapäev": "We", "kolmapaev": "We", "trešdiena": "We", "tresdiena": "We", "trečiadienis": "We", "treciadienis": "We", "τετάρτη": "We", "τεταρτη": "We", "e mërkurë": "We",
 
     "donnerstag": "Th", "donnerstags": "Th", "donderdag": "Th", "donderdags": "Th", "thursday": "Th", "jeudi": "Th", "giovedì": "Th", "giovedi": "Th",
     "czwartek": "Th", "čtvrtek": "Th", "ctvrtek": "Th", "štvrtok": "Th", "stvrtok": "Th", "jueves": "Th", "quinta-feira": "Th",
     "torsdag": "Th", "torsdage": "Th", "torsdagar": "Th", "torstai": "Th", "torstaisin": "Th", "fimmtudagur": "Th",
-    "csütörtök": "Th", "csutortok": "Th", "četvrtak": "Th", "cetvrtak": "Th", "četrtek": "Th", "cetrtek": "Th", "joi": "Th",
+    "csütörtök": "Th", "csutortok": "Th", "csütörtöktől": "Th", "csutortoktol": "Th", "csütörtökön": "Th", "csutortokon": "Th", "csütörtökig": "Th", "csutortokig": "Th", "četvrtak": "Th", "cetvrtak": "Th", "četrtek": "Th", "cetrtek": "Th", "joi": "Th",
     "четвер": "Th", "четверга": "Th", "четверг": "Th", "четвъртък": "Th",
     "neljapäev": "Th", "neljapaev": "Th", "ceturtdiena": "Th", "ketvirtadienis": "Th", "πέμπτη": "Th", "πεμπτη": "Th", "e enjte": "Th",
 
     "freitag": "Fr", "freitags": "Fr", "vrijdag": "Fr", "vrijdags": "Fr", "friday": "Fr", "vendredi": "Fr", "venerdì": "Fr", "venerdi": "Fr",
     "piątek": "Fr", "piatek": "Fr", "pátek": "Fr", "patek": "Fr", "piatok": "Fr", "viernes": "Fr", "sexta-feira": "Fr",
     "fredag": "Fr", "fredage": "Fr", "fredagar": "Fr", "perjantai": "Fr", "perjantaisin": "Fr", "föstudagur": "Fr",
-    "péntek": "Fr", "pentek": "Fr", "petak": "Fr", "petek": "Fr", "vineri": "Fr",
+    "péntek": "Fr", "pentek": "Fr", "péntektől": "Fr", "pentektol": "Fr", "pénteken": "Fr", "penteken": "Fr", "péntekig": "Fr", "pentekig": "Fr", "petak": "Fr", "petek": "Fr", "vineri": "Fr",
     "п'ятниця": "Fr", "п’ятниця": "Fr", "пʼятниця": "Fr", "пятниця": "Fr", "п'ятниці": "Fr", "пятниці": "Fr",
     "пятница": "Fr", "пятницы": "Fr", "пятницам": "Fr", "петък": "Fr",
     "reede": "Fr", "piektdiena": "Fr", "penktadienis": "Fr", "παρασκευή": "Fr", "παρασκευη": "Fr", "e premte": "Fr",
@@ -1577,21 +1602,21 @@ FULL_DAY_TO_OSM = {
     "samstag": "Sa", "samstags": "Sa", "sonnabend": "Sa", "zaterdag": "Sa", "zaterdags": "Sa", "saturday": "Sa", "samedi": "Sa", "sabato": "Sa",
     "sobota": "Sa", "sábado": "Sa", "sabado": "Sa",
     "lørdag": "Sa", "lørdage": "Sa", "lördag": "Sa", "lördagar": "Sa", "lauantai": "Sa", "lauantaisin": "Sa", "laugardagur": "Sa",
-    "szombat": "Sa", "subota": "Sa", "sâmbătă": "Sa", "sambata": "Sa", "sîmbătă": "Sa", "simbata": "Sa",
+    "szombat": "Sa", "szombattól": "Sa", "szombattol": "Sa", "szombaton": "Sa", "szombatig": "Sa", "subota": "Sa", "sâmbătă": "Sa", "sambata": "Sa", "sîmbătă": "Sa", "simbata": "Sa",
     "субота": "Sa", "суботи": "Sa", "суббота": "Sa", "субботы": "Sa", "събота": "Sa",
     "laupäev": "Sa", "laupaev": "Sa", "sestdiena": "Sa", "šeštadienis": "Sa", "sestadienis": "Sa", "σάββατο": "Sa", "σαββατο": "Sa", "e shtunë": "Sa",
 
     "sonntag": "Su", "sonntags": "Su", "zondag": "Su", "zondags": "Su", "sunday": "Su", "dimanche": "Su", "domenica": "Su",
     "niedziela": "Su", "neděle": "Su", "nedele": "Su", "nedeľa": "Su", "nedela": "Su", "domingo": "Su",
     "søndag": "Su", "søndage": "Su", "söndag": "Su", "söndagar": "Su", "sunnuntai": "Su", "sunnuntaisin": "Su", "sunnudagur": "Su",
-    "vasárnap": "Su", "vasarnap": "Su", "nedjelja": "Su", "nedelja": "Su", "duminică": "Su", "duminica": "Su",
+    "vasárnap": "Su", "vasarnap": "Su", "vasárnaptól": "Su", "vasarnaptol": "Su", "vasárnapig": "Su", "vasarnapig": "Su", "nedjelja": "Su", "nedelja": "Su", "duminică": "Su", "duminica": "Su",
     "неділя": "Su", "неділі": "Su", "воскресенье": "Su", "воскресенья": "Su", "неделя": "Su",
     "pühapäev": "Su", "puhapaev": "Su", "svētdiena": "Su", "svetdiena": "Su", "sekmadienis": "Su", "κυριακή": "Su", "κυριακη": "Su", "e diel": "Su",
 
     "feiertag": "PH", "feiertage": "PH", "feiertags": "PH", "feestdag": "PH", "feestdagen": "PH",
     "holiday": "PH", "holidays": "PH", "helligdage": "PH", "helgdagar": "PH", "святкові дні": "PH", "праздники": "PH", "sărbători": "PH",
 
-    "hverdage": "Mo-Fr", "hverdag": "Mo-Fr", "vardagar": "Mo-Fr", "ukedager": "Mo-Fr", "arkisin": "Mo-Fr",
+    "hverdage": "Mo-Fr", "hverdag": "Mo-Fr", "hétköznap": "Mo-Fr", "hetkoznap": "Mo-Fr", "munkanapokon": "Mo-Fr", "hétvégén": "Sa-Su", "hetvegen": "Sa-Su", "vardagar": "Mo-Fr", "ukedager": "Mo-Fr", "arkisin": "Mo-Fr",
     "werktags": "Mo-Fr", "werkdagen": "Mo-Fr", "weekdays": "Mo-Fr", "будні": "Mo-Fr", "будні дні": "Mo-Fr", "робочі дні": "Mo-Fr", "будни": "Mo-Fr", "будние дни": "Mo-Fr", "делнични дни": "Mo-Fr",
     "täglich": "Mo-Su", "taeglich": "Mo-Su", "dagelijks": "Mo-Su", "daily": "Mo-Su",
     "hver dag": "Mo-Su", "alle dage": "Mo-Su", "alla dagar": "Mo-Su", "joka päivä": "Mo-Su",
@@ -1603,13 +1628,13 @@ FULL_DAY_TO_OSM = {
 
 # Short abbreviations (require uppercase first letter when standalone to avoid "we do", "sam", "dim", "mar", "to", "pe")
 SHORT_DAY_TO_OSM = {
-    "mo": "Mo", "ma": "Mo", "mon": "Mo", "lun": "Mo", "mån": "Mo", "man": "Mo", "пн": "Mo", "пон": "Mo", "pn": "Mo", "pon": "Mo", "po": "Mo", "pr": "Mo",
+    "mo": "Mo", "ma": "Mo", "mon": "Mo", "lun": "Mo", "mån": "Mo", "man": "Mo", "пн": "Mo", "пон": "Mo", "pn": "Mo", "pon": "Mo", "po": "Mo", "pr": "Mo", "hét": "Mo", "het": "Mo",
     "di": "Tu", "tu": "Tu", "tue": "Tu", "mar": "Tu", "ti": "Tu", "tis": "Tu", "tirs": "Tu", "вт": "Tu", "втр": "Tu", "wt": "Tu", "wto": "Tu", "uto": "Tu", "út": "Tu", "ot": "Tu",
-    "mi": "We", "wo": "We", "we": "We", "wed": "We", "mer": "We", "mie": "We", "mié": "We", "ke": "We", "ons": "We", "ср": "We", "срд": "We", "śr": "We", "sr": "We", "śro": "We", "sro": "We", "sri": "We", "sre": "We", "st": "We", "tr": "We",
-    "do": "Th", "th": "Th", "thu": "Th", "jeu": "Th", "gio": "Th", "jue": "Th", "joi": "Th", "to": "Th", "tor": "Th", "tors": "Th", "чт": "Th", "чтв": "Th", "czw": "Th", "čet": "Th", "cet": "Th", "čt": "Th", "ce": "Th",
-    "fr": "Fr", "vr": "Fr", "fri": "Fr", "ven": "Fr", "vie": "Fr", "vin": "Fr", "pe": "Fr", "fre": "Fr", "пт": "Fr", "птн": "Fr", "pt": "Fr", "pią": "Fr", "pia": "Fr", "pet": "Fr", "pá": "Fr", "pk": "Fr",
+    "mi": "We", "wo": "We", "we": "We", "wed": "We", "mer": "We", "mie": "We", "mié": "We", "ke": "We", "ons": "We", "ср": "We", "срд": "We", "śr": "We", "sr": "We", "śro": "We", "sro": "We", "sri": "We", "sre": "We", "st": "We", "tr": "We", "sze": "We",
+    "do": "Th", "th": "Th", "thu": "Th", "jeu": "Th", "gio": "Th", "jue": "Th", "joi": "Th", "to": "Th", "tor": "Th", "tors": "Th", "чт": "Th", "чтв": "Th", "czw": "Th", "čet": "Th", "cet": "Th", "čt": "Th", "ce": "Th", "csüt": "Th", "csut": "Th", "cs": "Th",
+    "fr": "Fr", "vr": "Fr", "fri": "Fr", "ven": "Fr", "vie": "Fr", "vin": "Fr", "pe": "Fr", "fre": "Fr", "пт": "Fr", "птн": "Fr", "pt": "Fr", "pią": "Fr", "pia": "Fr", "pet": "Fr", "pá": "Fr", "pk": "Fr", "pén": "Fr", "pen": "Fr",
     "sa": "Sa", "za": "Sa", "sat": "Sa", "sam": "Sa", "sab": "Sa", "sáb": "Sa", "sâm": "Sa", "sub": "Sa", "la": "Sa", "lör": "Sa", "lør": "Sa", "сб": "Sa", "сбт": "Sa", "sob": "Sa", "szo": "Sa", "se": "Sa",
-    "so": "Su", "zo": "Su", "su": "Su", "sun": "Su", "dim": "Su", "dom": "Su", "dum": "Su", "sön": "Su", "søn": "Su", "вс": "Su", "нд": "Su", "нед": "Su", "ndz": "Su", "nd": "Su", "nie": "Su", "niedz": "Su", "ned": "Su", "ne": "Su", "sv": "Su",
+    "so": "Su", "zo": "Su", "su": "Su", "sun": "Su", "dim": "Su", "dom": "Su", "dum": "Su", "sön": "Su", "søn": "Su", "вс": "Su", "нд": "Su", "нед": "Su", "ndz": "Su", "nd": "Su", "nie": "Su", "niedz": "Su", "ned": "Su", "ne": "Su", "sv": "Su", "vas": "Su",
     "ph": "PH",
 }
 
@@ -1618,13 +1643,13 @@ AMBIGUOUS_LOWERCASE_SHORT = {
     "do", "sam", "dim", "mar", "mer", "lun", "ma", "sa", "so", "mo", "we", "fr", "di", "mi", "tu", "th", "vr", "za", "zo",
     "to", "ti", "ke", "pe", "la", "su", "man", "tor", "ons", "fre",
     "po", "st", "ne", "pr", "ot", "tr", "ce", "se", "sv", "pt", "pn", "wt", "pk",
-    "nie", "nd", "sr", "pia", "pet", "dom", "gio", "vin", "vie", "sub", "mie", "cet",
+    "nie", "nd", "sr", "pia", "pet", "dom", "gio", "vin", "vie", "sub", "mie", "cet", "het", "cs", "pen", "vas",
 }
 
 _DASH = r"[\-\u2010-\u2015\u2212]"
 _DAY_ALT = "|".join(sorted((re.escape(k) for k in ALL_DAY_TO_OSM.keys()), key=len, reverse=True))
 _DAY_TOK = rf"(?:{_DAY_ALT})\.?"
-_TIME_UNIT = r"(?:uhr|uur|h\.?|hrs?|год\.?|ч\.?|час\.?|godz\.?|hod\.?|óra|ora|ore|sati|val\.?|plkst\.?)"
+_TIME_UNIT = r"(?:uhr|uur|h\.?|hrs?|год\.?|ч\.?|час\.?|godz\.?|hod\.?|óráig|oraig|órától|oratol|óra|ora|ore|sati|val\.?|plkst\.?)"
 _TIME_POINT = r"\d{1,2}(?:[:.]\d{2})"
 _TIME_RANGE = rf"{_TIME_POINT}\s*(?:{_DASH}|bis|tot|to|til|till|до|alle|a|do|la)\s*{_TIME_POINT}(?:\s*{_TIME_UNIT})?"
 _TIME_RANGE_SIMPLE = rf"\d{{1,2}}\s*(?:{_DASH}|bis|tot|to|til|till|до|do)\s*\d{{1,2}}\s*{_TIME_UNIT}"
@@ -1634,9 +1659,9 @@ _ANY_TIME_RANGE = rf"(?:{_TIME_RANGE}|{_TIME_RANGE_SIMPLE}|{_TIME_RANGE_CUED}|{_
 
 SITE_HOURS_RULE_RE = re.compile(
     rf"(?<![^\W\d_])"
-    rf"(?P<days>{_DAY_TOK}(?:\s*(?:{_DASH}|t/m|tot\s+en\s+met|bis|tot|to|til|till|по|до|do|/|&|,|\+|und|en|and|og|och|ja|і|и|та|și|si|i|a)\s*{_DAY_TOK}){{0,6}})"
+    rf"(?P<days>{_DAY_TOK}(?:\s*(?:{_DASH}|t/m|tot\s+en\s+met|bis|tot|to|til|till|по|до|do|/|&|,|\+|und|en|and|og|och|ja|és|і|и|та|și|si|i|a)\s*{_DAY_TOK}){{0,6}})"
     rf"\s*[:,.]?\s*"
-    rf"(?:(?:(?:geöffnet|geoeffnet|offen|geopend|open|ouvert|åben|öppen|åpen|avoinna|deschis|открыто|відчинено|працюємо|работаем)\s+)?(?:von|ab|van|vanaf|from|de\s+la|de|fra|kl\.?|klo|dalle|с|з|від|od)\s+)?"
+    rf"(?:(?:nyitva(?:\s+tartás)?\s+)|(?:(?:geöffnet|geoeffnet|offen|geopend|open|ouvert|åben|öppen|åpen|avoinna|deschis|nyitva|открыто|відчинено|працюємо|работаем)\s+)?(?:von|ab|van|vanaf|from|de\s+la|de|fra|kl\.?|klo|dalle|с|з|від|od)\s+)?"
     rf"(?P<times>{_ANY_TIME_RANGE}(?:(?:\s*(?:[,;&+/|]|und|en|and|og|och|ja|e|і|и|și|si)\s*|\s+){_ANY_TIME_RANGE}){{0,2}})",
     re.I,
 )
@@ -1694,7 +1719,7 @@ SEASON_CLOSED_RE = re.compile(
 HOURS_HEADING_RE = re.compile(
     r"(öffnungszeiten|oeffnungszeiten|openingstijden|opening\s+hours|horaires|ladenzeiten|verkaufszeiten|"
     r"hofladenzeiten|orari(?:\s+di\s+apertura)?|godziny\s+otwarcia|otevírací\s+doba|otváracie\s+hodiny|"
-    r"horario|horário|åbningstider|öppettider|åpningstider|aukioloajat|nyitvatartás|radno\s+vrijeme|radno\s+vreme|"
+    r"horario|horário|åbningstider|öppettider|åpningstider|aukioloajat|nyitvatart[aá]s(?:i\s+id[oő])?|nyitva\s+tart[aá]s|radno\s+vrijeme|radno\s+vreme|"
     r"delovni\s+čas|program(?:\s+de\s+(?:lucru|funcționare|functionare))?|orar|"
     r"графік\s+роботи|години\s+роботи|час\s+роботи|робочий\s+час|режим\s+роботи|время\s+работы|рабочее\s+время|часы\s+работы|режим\s+работы|радно\s+време|"
     r"работно\s+време|lahtiolekuajad|darba\s+laiks|darbo\s+laikas|ώρες\s+λειτουργίας|ωράριο|opnunartími|orari\s+i\s+punës)",
@@ -1729,7 +1754,7 @@ def _normalize_site_days(days_raw: str) -> str:
     if low_full in ALL_DAY_TO_OSM:
         return ALL_DAY_TO_OSM[low_full]
     tokens = re.split(
-        rf"(\s*(?:{_DASH}|[/,&+])\s*|\s+(?:t/m|tot\s+en\s+met|bis|tot|to|til|till|по|до|und|en|and|og|och|ja|a|do|i|e|і|и|та|și|si)\s+)",
+        rf"(\s*(?:{_DASH}|[/,&+])\s*|\s+(?:t/m|tot\s+en\s+met|bis|tot|to|til|till|по|до|und|en|and|og|och|ja|és|a|do|i|e|і|и|та|și|si)\s+)",
         days_raw.strip(),
         flags=re.I,
     )
@@ -1902,7 +1927,23 @@ def _compact_hours_entries(entries: list[tuple[str, str]]) -> list[str]:
     return out
 
 
+_HU_TOL_IG_RE = re.compile(
+    r"\b(hétfőtől|hetfotol|keddtől|keddtol|szerdától|szerdatol|csütörtöktől|csutortoktol|péntektől|pentektol|szombattól|szombattol|vasárnaptól|vasarnaptol)"
+    r"\s+(hétfőig|hetfoig|keddig|szerdáig|szerdaig|csütörtökig|csutortokig|péntekig|pentekig|szombatig|vasárnapig|vasarnapig)\b",
+    re.I,
+)
+_HU_SINGLE_DAY_RANGE_RE = re.compile(
+    r"(?<![A-Za-zÄÖÜäöüßÉéÁáÓóÖöŐőÚúÜüŰűÍí])(H|K|Sze|Cs|P|Szo|V)\s*[\-\u2010-\u2015\u2212]\s*(H|K|Sze|Cs|P|Szo|V)(?=\s*[:,]?\s*\d{1,2}[:.]\d{2})",
+)
+_HU_SINGLE_TO_FULL = {"H": "Hétfő", "K": "Kedd", "Sze": "Szerda", "Cs": "Csütörtök", "P": "Péntek", "Szo": "Szombat", "V": "Vasárnap"}
+
+
 def _scan_hours_in_text(segment: str) -> list[str]:
+    segment = _HU_TOL_IG_RE.sub(r"\1 - \2", segment)
+    segment = _HU_SINGLE_DAY_RANGE_RE.sub(
+        lambda m: f"{_HU_SINGLE_TO_FULL[m.group(1)]}-{_HU_SINGLE_TO_FULL[m.group(2)]}",
+        segment,
+    )
     pairs: list[tuple[str, str]] = []
     seen: set[str] = set()
     for m in SITE_HOURS_RULE_RE.finditer(segment):
@@ -2649,14 +2690,14 @@ def _is_trusted_vending_stock_host(host: str) -> bool:
 SUBPAGE_ASSET_EXT_RE = re.compile(r"\.(?:pdf|jpg|jpeg|png|webp|gif|svg|zip|mp4|mp3|doc|docx|xls|xlsx|ics)(?:\?|$)", re.I)
 
 SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
-    (100, "hours", re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires|åbningstider|öppettider|åpningstider|aukioloajat|orari|nyitvatart|schlachttermin|verkaufstermin|termine|графік|график|час[\s\-_]*робот|режим[\s\-_]*робот|program|orar|godziny|oteviraci|otvaracie|radno[\s\-_]*vr|работно[\s\-_]*време|lahtioleku|darba[\s\-_]*laik|darbo[\s\-_]*laik|horario|horário|ωραριο)", re.I)),
+    (100, "hours", re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires|åbningstider|öppettider|åpningstider|aukioloajat|orari|nyitvatart|nyitva[\s\-_]*tart|schlachttermin|verkaufstermin|termine|графік|график|час[\s\-_]*робот|режим[\s\-_]*робот|program|orar|godziny|oteviraci|otvaracie|radno[\s\-_]*vr|работно[\s\-_]*време|lahtioleku|darba[\s\-_]*laik|darbo[\s\-_]*laik|horario|horário|ωραριο)", re.I)),
     (96, "stores", re.compile(r"(nasze[\s\-_]*sklepy|/sklepy\b|/stores\b|sklep[\s\-_]*stacjonarn|punkt[y]?[\s\-_]*sprzeda[zż]|verkaufsstelle|unsere[\s\-_]*l[aä]den|onze[\s\-_]*winkels|nos[\s\-_]*boutiques|punti[\s\-_]*vendita|prodejn[ay]|predajn[ea])", re.I)),
-    (92, "shop", re.compile(r"(hofladen|bauernladen|bauernmarkt|land[\-_]?la?edchen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|verkoop|waar[\s\-_]*te[\s\-_]*koop|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta|крамниц|лавк|магазин|продаж|замовлен|доставк|magazin|vanzar|vânzar|sklep|prodej|predaj|mintabolt|pincebolt|trgovin|tienda|loja|pood|veikals|parduotuv)", re.I)),
-    (88, "tasting_visit", re.compile(r"(degustacij|degustacj|degustaz|dégustation|degustar|tasting|verkostung|weinprobe|proeverij|poset|visit|besuch|bezoek|дегустац|экскурс|екскурс|посещ|визит|візит|kóstol|ochutnávk)", re.I)),
+    (92, "shop", re.compile(r"(hofladen|bauernladen|bauernmarkt|land[\-_]?la?edchen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|verkoop|waar[\s\-_]*te[\s\-_]*koop|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta|крамниц|лавк|магазин|продаж|замовлен|доставк|magazin|vanzar|vânzar|sklep|prodej|predaj|mintabolt|pincebolt|f[oő]zdebolt|s[oö]rbolt|web[aá]ruh[aá]z|trgovin|tienda|loja|pood|veikals|parduotuv)", re.I)),
+    (88, "tasting_visit", re.compile(r"(degustacij|degustacj|degustaz|dégustation|degustar|tasting|verkostung|weinprobe|proeverij|poset|visit|besuch|bezoek|дегустац|экскурс|екскурс|посещ|визит|візит|kóstol|kostol|taproom|s[oö]r[oö]z[oő]|f[oő]zde|l[aá]togat[aá]s|ochutnávk)", re.I)),
     (86, "products", re.compile(r"(tuotteet|produits|épicerie|epicerie|feinkost|delikatessen|dispensa|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|produktübersicht|waren|angebot|unsere[\s\-_]*produkt|unser[\s\-_]*angebot|spezialität|spezialitaet|erzeugnisse|einkaufen|preise|preisliste|bestand|lagerbestand|automatenbestand|vorrat|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|obst|gemüse|gemuese|käse|kaese|milch|eier|honig|wurst|backwaren|kartoffel|spargel|erdbeer|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
     (84, "menu_gastro", re.compile(r"(speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|restaurant|gastronomie|hofcaf[eé]?|bauerncaf[eé]?|küche|kueche|gaststätte|gaststaette|/menu\b|/menue?\b|eetcaf[eé]?|ristorante)", re.I)),
     (82, "accommodation", re.compile(r"(ubytov[aá]n|penzi[oó]n|nocleh|hostel|apartm[aá]n|ferienwohnung|fewo|ferienhaus|gästezimmer|gaestezimmer|gästehaus|gaestehaus|übernacht|uebernacht|overnacht|vakantiewoning|gastenverblijf|camperplaats|wohnmobil|gite|gîte|chambres|hebergement|hébergement|alloggi|pernottamento|nocleg|agroturystyk|szallas|szállás|cazare|pensiune|smjestaj|smještaj|smestaj|smeštaj|accommodation|lodging|guesthouse|farm[\-_]?stay|/stay\b|/rooms\b|/hotel\b|/pension\b|проживан|ночлег)", re.I)),
-    (80, "contact", re.compile(r"(kontakt|contact|contatti|contacte|contacto|dove[\s\-_]*siamo|ota[\s\-_]*yhteyttä|yhteystiedot|hitta[\s\-_]*hit|find[\s\-_]*os|anfahrt|standort|adresse|adres|adresa|kapcsolat|контакт|адрес|як[\s\-_]*знайти|как[\s\-_]*найти|unde[\s\-_]*ne|kontaktai|kontakti|επικοινων)", re.I)),
+    (80, "contact", re.compile(r"(kontakt|contact|contatti|contacte|contacto|dove[\s\-_]*siamo|ota[\s\-_]*yhteyttä|yhteystiedot|hitta[\s\-_]*hit|find[\s\-_]*os|anfahrt|standort|adresse|adres|adresa|kapcsolat|el[eé]rhet[oő]s[eé]g|контакт|адрес|як[\s\-_]*знайти|как[\s\-_]*найти|unde[\s\-_]*ne|kontaktai|kontakti|επικοινων)", re.I)),
     (65, "legal_contact", re.compile(r"(impressum|mentions[\s\-_]*l[eé]gales|colofon|imprint)", re.I)),
     (40, "about", re.compile(r"(over[\s\-_]*ons|über[\s\-_]*uns|ueber[\s\-_]*uns|om[\s\-_]*os|про[\s\-_]*нас|о[\s\-_]*нас|despre|o[\s\-_]*nas|o[\s\-_]*nás|rólunk|o[\s\-_]*nama|за[\s\-_]*нас|meist|par[\s\-_]*mums|apie[\s\-_]*mus|sobre[\s\-_]*nos|about)", re.I)),
 ]
@@ -2739,7 +2780,9 @@ def find_contact_subpage_urls(
                 elif need_hours and bucket == "stores":
                     eff_pts += 18  # 114: guarantees PrestaShop "Nasze sklepy" / "/stores" is crawled for hours
                 elif need_hours and bucket == "tasting_visit":
-                    eff_pts += 12  # 100: guarantees winery tasting/visit page is crawled for hours
+                    eff_pts += 16  # 104: guarantees winery/brewery taproom & visit page is crawled for hours
+                elif need_hours and bucket == "contact":
+                    eff_pts += 12  # 92: ensures contact/kapcsolat page is crawled when hours are missing
                 if need_gastro and bucket == "menu_gastro":
                     eff_pts += 25  # 109: guarantees restaurant/buffet menu is checked
                 if need_accommodation and bucket == "accommodation":
@@ -3094,6 +3137,11 @@ def extract_from_text(
     restaurant = _has_onsite_restaurant(gastro_sample)
     buffet = _has_onsite_buffet(gastro_sample)
     accommodation = _has_onsite_accommodation(f"{head_text}\n{text}")
+    has_no_online = bool(NO_ONLINE_SHOP_RE.search(blob))
+    online_order = (not has_no_online) and (
+        _has_affirmative_match(SITE_ONLINE_ORDER_RE, blob)
+        or bool(raw_html and HTML_ONLINE_SHOP_RE.search(raw_html))
+    )
     has_vending_machine = bool(VENDING_MACHINE_SITE_RE.search(blob))
     self_service_hours = extract_self_service_hours(text)
     is_24_7 = _has_physical_247_match(text) or (self_service_hours == "24/7")
@@ -3131,6 +3179,7 @@ def extract_from_text(
         "restaurant": restaurant,
         "buffet": buffet,
         "accommodation": accommodation,
+        "online_order": online_order,
         "site_has_shop": site_has_shop,
         "site_has_farm_shop": site_has_farm_shop,
         "site_is_beekeeper_only": site_is_beekeeper_only,
@@ -3179,7 +3228,7 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
 
     for flag in (
         "organic", "gmo_free", "self_service", "pick_your_own", "preorder",
-        "site_has_shop", "site_has_farm_shop", "site_is_beekeeper_only", "tasting", "tours", "workshops", "restaurant", "buffet", "accommodation", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
+        "site_has_shop", "site_has_farm_shop", "site_is_beekeeper_only", "tasting", "tours", "workshops", "restaurant", "buffet", "accommodation", "online_order", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
     ):
         out[flag] = bool(out.get(flag) or secondary.get(flag))
 
@@ -4377,19 +4426,19 @@ def apply_enrichment_to_point(
     new_am_site: list[str] = []
     if replace_site_data:
         old_am_site_set = set(old_am_site)
-        for am_k in ("tasting", "tours", "workshops", "restaurant", "buffet", "accommodation"):
+        for am_k in ("tasting", "tours", "workshops", "restaurant", "buffet", "accommodation", "online_order"):
             if ext.get(am_k):
                 if not new_am.get(am_k):
                     new_am[am_k] = True
                     new_am_site.append(am_k)
-                elif am_k in old_am_site_set or am_k in ("workshops", "restaurant", "buffet", "accommodation"):
+                elif am_k in old_am_site_set or am_k in ("workshops", "restaurant", "buffet", "accommodation", "online_order"):
                     new_am_site.append(am_k)
             else:
                 if am_k in old_am_site_set or (am_k == "workshops" and new_am.get("workshops")):
                     new_am[am_k] = False
     else:
         new_am_site = list(old_am_site)
-        for am_k in ("tasting", "tours", "workshops", "restaurant", "buffet", "accommodation"):
+        for am_k in ("tasting", "tours", "workshops", "restaurant", "buffet", "accommodation", "online_order"):
             if ext.get(am_k) and not new_am.get(am_k):
                 new_am[am_k] = True
                 if am_k not in new_am_site:
@@ -5094,7 +5143,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.58")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.59")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -5253,7 +5302,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.58: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.59: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
