@@ -1,139 +1,168 @@
 {
-  "updated_at": "2026-12-30T20:07:04Z",
-  "queue_total": 12113,
-  "queue_remaining": 8928,
-  "checked_this_run": 3185,
-  "ok_this_run": 3093,
+  "updated_at": "2026-12-30T20:54:56Z",
+  "queue_total": 8928,
+  "queue_remaining": 7086,
+  "checked_this_run": 1842,
+  "ok_this_run": 1769,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
-  "non_direct_this_run": 8,
+  "non_direct_this_run": 15,
   "under_construction_this_run": 0,
-  "parked_this_run": 0,
-  "dead_this_run": 4,
-  "ssl_error_this_run": 0,
+  "parked_this_run": 1,
+  "dead_this_run": 3,
+  "ssl_error_this_run": 6,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 80,
+  "error_this_run": 48,
   "total_cached_sites": 18925,
-  "enriched_points": 2172,
-  "added_product_tags": 181,
+  "enriched_points": 1297,
+  "added_product_tags": 237,
   "translated_notes_points": 0,
   "newly_translated_notes": 0,
-  "excluded_non_direct_total": 8,
+  "excluded_non_direct_total": 16,
   "under_construction_sites_total": 0,
   "directory_sites_total": 0,
-  "dead_sites_total": 3,
-  "ssl_sites_total": 0,
-  "pending_recheck_total": 72,
-  "review_broken_with_products_total": 3,
-  "review_broken_with_products_by_category": {
-    "dead_or_abandoned": 3
-  },
-  "review_broken_with_products": [
-    {
-      "id": "osm-node-6296809897",
-      "name": "Domaine Huguenot Père et Fils",
-      "country": "FR",
-      "url": "https://www.domainehuguenot.com/ElementsRubrique.aspx?SITE=SHUGUEN&RUB=1038&MP_SS_RUB=ELEM&MP_ELT=FICHE&PAGE=1&Lang=FR",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-8150709965",
-      "name": "La Ferme du Tilleul",
-      "country": "FR",
-      "url": "https://www.lafermedutilleul-bio.fr/vente-directe/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beef",
-        "flour"
-      ]
-    },
-    {
-      "id": "osm-node-11652261619",
-      "name": "Schumacher-Knepper",
-      "country": "LU",
-      "url": "https://www.schumacher-knepper.lu/index.php/de/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    }
-  ],
+  "dead_sites_total": 1,
+  "ssl_sites_total": 6,
+  "pending_recheck_total": 75,
+  "review_broken_with_products_total": 0,
+  "review_broken_with_products_by_category": {},
+  "review_broken_with_products": [],
   "excluded_non_direct_sample": [
     {
-      "id": "osm-node-12834756696",
-      "name": "Holmegaard Vin og Glamping",
-      "url": "https://www.holmegaardwine.dk/",
-      "reason": "camping_glamping_resort"
-    },
-    {
-      "id": "osm-way-1001550401",
-      "name": "Caves du Père Auguste",
-      "url": "https://www.pereauguste.com/",
-      "reason": "camping_glamping_resort"
-    },
-    {
-      "id": "osm-node-13997678601",
-      "name": "Château Haut-Pradot",
-      "url": "https://www.chateauhautpradot.fr/",
-      "reason": "camping_glamping_resort"
-    },
-    {
-      "id": "osm-node-8701377264",
-      "name": "Conserves Fines-Anne Rozès",
-      "url": "https://www.anne-rozes.com/",
-      "reason": "online_ecommerce_only"
-    },
-    {
-      "id": "osm-node-12559965501",
-      "name": "Maison Barthouil",
-      "url": "https://www.barthouil.fr/fr/",
-      "reason": "online_ecommerce_only"
-    },
-    {
-      "id": "osm-node-8289914826",
-      "name": "Burnside Brewery",
-      "url": "https://www.burnsidebrewery.co.uk/",
+      "id": "osm-node-7776771450",
+      "name": "Noordster",
+      "url": "https://noordster.be",
       "reason": "wide_retail_distribution"
     },
     {
-      "id": "osm-way-321927615",
-      "name": "Agricoccinella",
-      "url": "https://www.agricoccinella.it",
+      "id": "osm-node-11353505505",
+      "name": "Автомат • Bakkerij Lorenzo",
+      "url": "https://www.bakkerij-lorenzo.be/onze-automaten",
+      "reason": "snack_kiosk_vending"
+    },
+    {
+      "id": "osm-node-5924557283",
+      "name": "Paysans-Artisans",
+      "url": "https://paysans-artisans.be",
+      "reason": "multi_branch_chain"
+    },
+    {
+      "id": "osm-node-4011573291",
+      "name": "Автомат • zoells.de GmbH",
+      "url": "https://zoells.de",
+      "reason": "snack_kiosk_vending"
+    },
+    {
+      "id": "osm-node-6738649461",
+      "name": "Automatenkiosk",
+      "url": "https://automatenkiosk.net/",
+      "reason": "snack_kiosk_vending"
+    },
+    {
+      "id": "osm-node-11096772013",
+      "name": "Regio-Box",
+      "url": "https://www.lieblingsplatz-parey.de/gastronomie/regiobox/",
+      "reason": "snack_kiosk_vending"
+    },
+    {
+      "id": "osm-node-13962862471",
+      "name": "Luthopie",
+      "url": "https://luthopie.fr",
+      "reason": "agrochem_or_b2b_industrial"
+    },
+    {
+      "id": "osm-node-12936413037",
+      "name": "Фермерская лавка",
+      "url": "https://laruchequiditoui.fr/fr-FR/assemblies/3227",
+      "reason": "snack_kiosk_vending"
+    },
+    {
+      "id": "osm-way-218339355",
+      "name": "Château Sainte-Marguerite",
+      "url": "https://www.chateausaintemarguerite.com/",
+      "reason": "online_ecommerce_only"
+    },
+    {
+      "id": "osm-way-218338605",
+      "name": "Château Sainte-Marguerite",
+      "url": "https://www.chateausaintemarguerite.com/",
+      "reason": "online_ecommerce_only"
+    },
+    {
+      "id": "osm-node-9446644827",
+      "name": "Les Jardins du Taillefer",
+      "url": "https://www.jardins-du-taillefer.fr/maraichage/",
       "reason": "camping_glamping_resort"
     },
     {
-      "id": "osm-way-368683988",
-      "name": "Agricampeggio Mose",
-      "url": "http://campingmose.com",
+      "id": "osm-node-14405431701",
+      "name": "Domaine des pradels quartironi",
+      "url": "https://pradels-quartironi.com/",
+      "reason": "online_ecommerce_only"
+    },
+    {
+      "id": "osm-node-7394444212",
+      "name": "Ferme du lac d'Estaing",
+      "url": "https://laruchequiditoui.fr/fr-FR/producers/29274/salespoints",
+      "reason": "snack_kiosk_vending"
+    },
+    {
+      "id": "osm-node-4929937223",
+      "name": "Orti di mare",
+      "url": "https://www.ortidimare.it/",
       "reason": "camping_glamping_resort"
+    },
+    {
+      "id": "osm-node-2942996175",
+      "name": "Huttenkloas",
+      "url": "https://huttenkloas.nl/",
+      "reason": "wide_retail_distribution"
+    },
+    {
+      "id": "osm-node-2691934851",
+      "name": "De Jong en zonen",
+      "url": "https://boerderijzuivel.nl/leden/vof-c-q-l-de-jong-en-zonen/",
+      "reason": "wide_retail_distribution"
     }
   ],
   "directory_sites_sample": [],
   "dead_sites_sample": [
     {
-      "id": "osm-node-6296809897",
-      "name": "Domaine Huguenot Père et Fils",
-      "url": "https://www.domainehuguenot.com/ElementsRubrique.aspx?SITE=SHUGUEN&RUB=1038&MP_SS_RUB=ELEM&MP_ELT=FICHE&PAGE=1&Lang=FR"
-    },
-    {
-      "id": "osm-node-8150709965",
-      "name": "La Ferme du Tilleul",
-      "url": "https://www.lafermedutilleul-bio.fr/vente-directe/"
-    },
-    {
-      "id": "osm-node-11652261619",
-      "name": "Schumacher-Knepper",
-      "url": "https://www.schumacher-knepper.lu/index.php/de/"
+      "id": "osm-node-5948274181",
+      "name": "De Fruitben",
+      "url": "https://fruitben.nl/"
     }
   ],
-  "ssl_sites_sample": []
+  "ssl_sites_sample": [
+    {
+      "id": "osm-node-9556581193",
+      "name": "Aazheimerhof",
+      "url": "https://www.schwyn-aazheimerhof.ch/"
+    },
+    {
+      "id": "osm-node-9160384769",
+      "name": "Ammann's Hof",
+      "url": "https://www.ammanns-hof.ch/"
+    },
+    {
+      "id": "osm-node-9997935503",
+      "name": "Azienda Agricola Gianella",
+      "url": "https://www.aziendaagricolagianella.ch"
+    },
+    {
+      "id": "osm-node-9656238822",
+      "name": "Hofladen Einigen",
+      "url": "https://hofladen-einigen.ch/"
+    },
+    {
+      "id": "osm-node-7389883420",
+      "name": "Ferme Cazaux",
+      "url": "https://www.fromage-des-pyrenees.fr"
+    },
+    {
+      "id": "osm-node-6996715149",
+      "name": "Bentley Brook Brewery",
+      "url": "https://www.bentleybrook.co.uk/"
+    }
+  ]
 }
