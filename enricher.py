@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.50 — Camping/Glamping/Holiday-Park Resort Filter, French Lieu-dit Addresses & Preserves)
+RootFaro Bot-Enricher (v1.53 — Polish/EU 3-Letter Weekdays, PrestaShop/Store-Locator Subpages & Legal-Page Exclusions)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.50 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.53 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -101,6 +101,7 @@ CACHE_TTL_HOURS = {
     "blocked_ssrf": 30 * 24,     # 30 days for truly unsafe/internal URLs
 }
 HIDE_LINK_FAIL_THRESHOLD = 2     # Hide dead/SSL links only after 2 consecutive failures
+ERROR_HIDE_THRESHOLD = 3         # Hide persistently unreachable/timing-out links after 3 consecutive errors
 FIRST_FAIL_RETRY_TTL_HOURS = 24  # Re-check 1st dead/SSL failure after 24h before hiding
 DEAD_BACKOFF_THRESHOLD = 3
 DEAD_BACKOFF_TTL_HOURS = 60 * 24
@@ -723,14 +724,18 @@ GMO_FREE_RE = re.compile(
 HTML_GMO_FREE_RE = re.compile(r"ohne[\s\-_]?gentechnik|gentechnikfrei", re.I)
 
 SITE_TASTING_RE = re.compile(
-    r"(?<![a-zäöüßåæø])(?:proeverij(?:en)?|verkostung(?:en)?|weinprobe(?:n)?|bierprobe(?:n)?|"
-    r"dégustation(?:s)?|degustazion[ei]|tasting(?:s)?|vinsmagning|ølsmagning|provsmakning|borkóstoló)(?![a-zäöüßåæø])",
+    r"(?<![^\W\d_])(?:proeverij(?:en)?|verkostung(?:en)?|weinprobe(?:n)?|bierprobe(?:n)?|"
+    r"dégustation(?:s)?|degustazion[ei]|tasting(?:s)?|vinsmagning|ølsmagning|provsmakning|borkóstoló|"
+    r"degustacij\w*|degustacj\w*|degustar[ei]\w*|ochutnávk\w*|ochutnavk\w*|"
+    r"дегустац\w*|дегустаці\w*)(?![^\W\d_])",
     re.I,
 )
 SITE_TOURS_RE = re.compile(
-    r"(?<![a-zäöüßåæø])(?:rondleiding(?:en)?|hofführung(?:en)?|bauernhofführung(?:en)?|"
-    r"betriebsführung(?:en)?|weinbergsführung(?:en)?|farm\s+tours?|visite\s+de\s+la\s+ferme|"
-    r"visita\s+guidata|rundvisning)(?![a-zäöüßåæø])",
+    r"(?<![^\W\d_])(?:rondleiding(?:en)?|hofführung(?:en)?|bauernhofführung(?:en)?|"
+    r"betriebsführung(?:en)?|weinbergsführung(?:en)?|kellerführung(?:en)?|kellereiführung(?:en)?|"
+    r"farm\s+tours?|winery\s+tours?|cellar\s+tours?|visite\s+de\s+la\s+ferme|visite\s+de\s+la\s+cave|"
+    r"visita\s+guidata|rundvisning|obilaz\w*\s+(?:[^\W\d_]+\s+)?(?:podrum\w*|vinarij\w*|imanja|farme)|"
+    r"экскурси\w*|екскурсі\w*|prohlídk\w*|prehliadk\w*|zwiedzani\w*|tur\s+ghidat)(?![^\W\d_])",
     re.I,
 )
 SITE_WORKSHOPS_RE = re.compile(
@@ -1142,6 +1147,8 @@ def is_cache_fresh(
             ttl_hours = FIRST_FAIL_RETRY_TTL_HOURS
         elif status == "dead" and fc >= DEAD_BACKOFF_THRESHOLD:
             ttl_hours = DEAD_BACKOFF_TTL_HOURS
+    elif status == "error" and int(entry.get("error_count") or 0) >= ERROR_HIDE_THRESHOLD:
+        ttl_hours = CACHE_TTL_HOURS["dead"]
     try:
         dt = datetime.strptime(checked_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         ref_now = now or utc_now()
@@ -1542,13 +1549,13 @@ FULL_DAY_TO_OSM = {
 
 # Short abbreviations (require uppercase first letter when standalone to avoid "we do", "sam", "dim", "mar", "to", "pe")
 SHORT_DAY_TO_OSM = {
-    "mo": "Mo", "ma": "Mo", "mon": "Mo", "lun": "Mo", "mån": "Mo", "man": "Mo", "пн": "Mo", "пон": "Mo", "pn": "Mo", "po": "Mo", "pr": "Mo",
-    "di": "Tu", "tu": "Tu", "tue": "Tu", "mar": "Tu", "ti": "Tu", "tis": "Tu", "tirs": "Tu", "вт": "Tu", "втр": "Tu", "wt": "Tu", "út": "Tu", "ot": "Tu",
-    "mi": "We", "wo": "We", "we": "We", "wed": "We", "mer": "We", "ke": "We", "ons": "We", "ср": "We", "срд": "We", "śr": "We", "st": "We", "tr": "We",
-    "do": "Th", "th": "Th", "thu": "Th", "jeu": "Th", "to": "Th", "tor": "Th", "tors": "Th", "чт": "Th", "чтв": "Th", "czw": "Th", "čt": "Th", "ce": "Th",
-    "fr": "Fr", "vr": "Fr", "fri": "Fr", "ven": "Fr", "pe": "Fr", "fre": "Fr", "пт": "Fr", "птн": "Fr", "pt": "Fr", "pá": "Fr", "pk": "Fr",
-    "sa": "Sa", "za": "Sa", "sat": "Sa", "sam": "Sa", "la": "Sa", "lör": "Sa", "lør": "Sa", "сб": "Sa", "сбт": "Sa", "sob": "Sa", "szo": "Sa", "se": "Sa",
-    "so": "Su", "zo": "Su", "su": "Su", "sun": "Su", "dim": "Su", "sön": "Su", "søn": "Su", "вс": "Su", "нд": "Su", "нед": "Su", "ndz": "Su", "ne": "Su", "sv": "Su",
+    "mo": "Mo", "ma": "Mo", "mon": "Mo", "lun": "Mo", "mån": "Mo", "man": "Mo", "пн": "Mo", "пон": "Mo", "pn": "Mo", "pon": "Mo", "po": "Mo", "pr": "Mo",
+    "di": "Tu", "tu": "Tu", "tue": "Tu", "mar": "Tu", "ti": "Tu", "tis": "Tu", "tirs": "Tu", "вт": "Tu", "втр": "Tu", "wt": "Tu", "wto": "Tu", "uto": "Tu", "út": "Tu", "ot": "Tu",
+    "mi": "We", "wo": "We", "we": "We", "wed": "We", "mer": "We", "mie": "We", "mié": "We", "ke": "We", "ons": "We", "ср": "We", "срд": "We", "śr": "We", "sr": "We", "śro": "We", "sro": "We", "sri": "We", "sre": "We", "st": "We", "tr": "We",
+    "do": "Th", "th": "Th", "thu": "Th", "jeu": "Th", "gio": "Th", "jue": "Th", "joi": "Th", "to": "Th", "tor": "Th", "tors": "Th", "чт": "Th", "чтв": "Th", "czw": "Th", "čet": "Th", "cet": "Th", "čt": "Th", "ce": "Th",
+    "fr": "Fr", "vr": "Fr", "fri": "Fr", "ven": "Fr", "vie": "Fr", "vin": "Fr", "pe": "Fr", "fre": "Fr", "пт": "Fr", "птн": "Fr", "pt": "Fr", "pią": "Fr", "pia": "Fr", "pet": "Fr", "pá": "Fr", "pk": "Fr",
+    "sa": "Sa", "za": "Sa", "sat": "Sa", "sam": "Sa", "sab": "Sa", "sáb": "Sa", "sâm": "Sa", "sub": "Sa", "la": "Sa", "lör": "Sa", "lør": "Sa", "сб": "Sa", "сбт": "Sa", "sob": "Sa", "szo": "Sa", "se": "Sa",
+    "so": "Su", "zo": "Su", "su": "Su", "sun": "Su", "dim": "Su", "dom": "Su", "dum": "Su", "sön": "Su", "søn": "Su", "вс": "Su", "нд": "Su", "нед": "Su", "ndz": "Su", "nd": "Su", "nie": "Su", "niedz": "Su", "ned": "Su", "ne": "Su", "sv": "Su",
     "ph": "PH",
 }
 
@@ -1557,6 +1564,7 @@ AMBIGUOUS_LOWERCASE_SHORT = {
     "do", "sam", "dim", "mar", "mer", "lun", "ma", "sa", "so", "mo", "we", "fr", "di", "mi", "tu", "th", "vr", "za", "zo",
     "to", "ti", "ke", "pe", "la", "su", "man", "tor", "ons", "fre",
     "po", "st", "ne", "pr", "ot", "tr", "ce", "se", "sv", "pt", "pn", "wt", "pk",
+    "nie", "nd", "sr", "pia", "pet", "dom", "gio", "vin", "vie", "sub", "mie", "cet",
 }
 
 _DASH = r"[\-\u2010-\u2015\u2212]"
@@ -1634,7 +1642,7 @@ HOURS_HEADING_RE = re.compile(
     r"hofladenzeiten|orari(?:\s+di\s+apertura)?|godziny\s+otwarcia|otevírací\s+doba|otváracie\s+hodiny|"
     r"horario|horário|åbningstider|öppettider|åpningstider|aukioloajat|nyitvatartás|radno\s+vrijeme|radno\s+vreme|"
     r"delovni\s+čas|program(?:\s+de\s+(?:lucru|funcționare|functionare))?|orar|"
-    r"графік\s+роботи|години\s+роботи|час\s+роботи|режим\s+роботи|время\s+работы|часы\s+работы|режим\s+работы|"
+    r"графік\s+роботи|години\s+роботи|час\s+роботи|робочий\s+час|режим\s+роботи|время\s+работы|рабочее\s+время|часы\s+работы|режим\s+работы|радно\s+време|"
     r"работно\s+време|lahtiolekuajad|darba\s+laiks|darbo\s+laikas|ώρες\s+λειτουργίας|ωράριο|opnunartími|orari\s+i\s+punës)",
     re.I,
 )
@@ -1863,12 +1871,37 @@ def _scan_hours_in_text(segment: str) -> list[str]:
     return _compact_hours_entries(pairs)
 
 
+_BARE_TIME_UNIT = r"(?:uhr|uur|h\.?|hrs?|год\.?|ч\.?|час\.?|godz\.?|hod\.?|óra|ora|ore|sati|časova|casova|val\.?|plkst\.?)"
+_BARE_TIME_RANGE_STRICT = re.compile(
+    rf"(?:"
+    rf"\d{{1,2}}:\d{{2}}\s*(?:{_DASH}|bis|tot|to|til|till|до|alle|a|do|la)\s*\d{{1,2}}:\d{{2}}(?:\s*{_BARE_TIME_UNIT})?"
+    rf"|\d{{1,2}}(?:[:.]\d{{2}})?\s*(?:{_DASH}|bis|tot|to|til|till|до|do)\s*\d{{1,2}}(?:[:.]\d{{2}})?\s*{_BARE_TIME_UNIT}"
+    rf")",
+    re.I,
+)
+_PROSE_OPEN_HOURS_RE = re.compile(
+    rf"(?<![^\W\d_])(?:открыт[аоы]?|відчинен[аоі]?|otvoren[ao]?|geöffnet|geoeffnet|geopend|open|ouvert[es]?|apert[oa])"
+    rf"\s+(?:(?:с|з|від|od|von|ab|van|vanaf|from|de\s+la|de|dalle)\s+)?"
+    rf"(?P<times>\d{{1,2}}:\d{{2}}\s*(?:{_DASH}|bis|tot|to|til|till|до|alle|a|do|la)\s*\d{{1,2}}:\d{{2}})",
+    re.I,
+)
+
+
+def _extract_bare_time_range(segment: str) -> str | None:
+    """Extract a concrete time range (e.g. 'od 9:00 do 17:00' -> '09:00-17:00') without matching calendar dates."""
+    matches = [m.group(0) for m in _BARE_TIME_RANGE_STRICT.finditer(segment)]
+    if not matches:
+        return None
+    return _normalize_site_times(", ".join(matches[:2]))
+
+
 def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
     if raw_html:
         jld = extract_jsonld_hours(raw_html)
         if jld:
             return jld
 
+    bare_heading_fallback: str | None = None
     # Prefer matches inside a dedicated Opening Hours section when present (skipping admin/office blocks)
     for hm in HOURS_HEADING_RE.finditer(text):
         before_h = text[max(0, hm.start() - 120): hm.start()]
@@ -1878,13 +1911,30 @@ def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
         scoped = _scan_hours_in_text(window)
         if scoped:
             return _join_rules_safely(scoped)
-        if BY_APPOINTMENT_RE.search(window[:140]):
+        if bare_heading_fallback is None:
+            bare_cand = _extract_bare_time_range(window[:100])
+            if bare_cand:
+                bare_heading_fallback = bare_cand
+        if bare_heading_fallback is None and BY_APPOINTMENT_RE.search(window[:140]):
             return "by appointment"
 
-    # Fallback: scan full page text for concrete hours
+    # Fallback: scan full page text for concrete weekday+time rules
     full_matches = _scan_hours_in_text(text)
     if full_matches:
         return _join_rules_safely(full_matches)
+
+    # Fallback: bare time range directly under an Opening Hours heading (e.g. "RADNO VREME: od 9:00 do 17:00")
+    if bare_heading_fallback:
+        return bare_heading_fallback
+
+    # Fallback: prose "open from HH:MM to HH:MM" (e.g. "Дегустационный зал открыт с 9:00 до 17:00")
+    pm = _PROSE_OPEN_HOURS_RE.search(text[:12000])
+    if pm:
+        before_p = text[max(0, pm.start() - 120): pm.start()]
+        if not DELIVERY_CONTEXT_BEFORE_RE.search(before_p):
+            norm_p = _normalize_site_times(pm.group("times"))
+            if norm_p:
+                return norm_p
 
     # Fallback: standalone "by appointment" cue
     if BY_APPOINTMENT_RE.search(text[:6000]):
@@ -2546,7 +2596,9 @@ SUBPAGE_ASSET_EXT_RE = re.compile(r"\.(?:pdf|jpg|jpeg|png|webp|gif|svg|zip|mp4|m
 
 SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
     (100, "hours", re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires|åbningstider|öppettider|åpningstider|aukioloajat|orari|nyitvatart|schlachttermin|verkaufstermin|termine|графік|график|час[\s\-_]*робот|режим[\s\-_]*робот|program|orar|godziny|oteviraci|otvaracie|radno[\s\-_]*vr|работно[\s\-_]*време|lahtioleku|darba[\s\-_]*laik|darbo[\s\-_]*laik|horario|horário|ωραριο)", re.I)),
+    (96, "stores", re.compile(r"(nasze[\s\-_]*sklepy|/sklepy\b|/stores\b|sklep[\s\-_]*stacjonarn|punkt[y]?[\s\-_]*sprzeda[zż]|verkaufsstelle|unsere[\s\-_]*l[aä]den|onze[\s\-_]*winkels|nos[\s\-_]*boutiques|punti[\s\-_]*vendita|prodejn[ay]|predajn[ea])", re.I)),
     (92, "shop", re.compile(r"(hofladen|bauernladen|bauernmarkt|land[\-_]?la?edchen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|verkoop|waar[\s\-_]*te[\s\-_]*koop|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta|крамниц|лавк|магазин|продаж|замовлен|доставк|magazin|vanzar|vânzar|sklep|prodej|predaj|mintabolt|pincebolt|trgovin|tienda|loja|pood|veikals|parduotuv)", re.I)),
+    (88, "tasting_visit", re.compile(r"(degustacij|degustacj|degustaz|dégustation|degustar|tasting|verkostung|weinprobe|proeverij|poset|visit|besuch|bezoek|дегустац|экскурс|екскурс|посещ|визит|візит|kóstol|ochutnávk)", re.I)),
     (86, "products", re.compile(r"(tuotteet|produits|épicerie|epicerie|feinkost|delikatessen|dispensa|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|produktübersicht|waren|angebot|unsere[\s\-_]*produkt|unser[\s\-_]*angebot|spezialität|spezialitaet|erzeugnisse|einkaufen|preise|preisliste|bestand|lagerbestand|automatenbestand|vorrat|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|obst|gemüse|gemuese|käse|kaese|milch|eier|honig|wurst|backwaren|kartoffel|spargel|erdbeer|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
     (84, "menu_gastro", re.compile(r"(speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|restaurant|gastronomie|hofcaf[eé]?|bauerncaf[eé]?|küche|kueche|gaststätte|gaststaette|/menu\b|/menue?\b|eetcaf[eé]?|ristorante)", re.I)),
     (80, "contact", re.compile(r"(kontakt|contact|contatti|contacte|contacto|dove[\s\-_]*siamo|ota[\s\-_]*yhteyttä|yhteystiedot|hitta[\s\-_]*hit|find[\s\-_]*os|anfahrt|standort|adresse|adres|adresa|kapcsolat|контакт|адрес|як[\s\-_]*знайти|как[\s\-_]*найти|unde[\s\-_]*ne|kontaktai|kontakti|επικοινων)", re.I)),
@@ -2568,6 +2620,7 @@ def find_contact_subpage_urls(
     need_products: bool = False,
     need_gastro: bool = False,
     need_address: bool = False,
+    need_hours: bool = False,
 ) -> list[str]:
     """Pick up to `max_urls` best same-domain subpages, prioritizing product/menu pages when needed."""
     if not raw_html:
@@ -2613,7 +2666,7 @@ def find_contact_subpage_urls(
         link_text = re.sub(r"<[^>]+>", " ", raw_label)
         link_text = html_lib.unescape(link_text)
         haystack = f"{parsed.path} {link_text}"
-        if re.search(r"(datenschutz|privacy|cookie|widerruf|agb|login|cart|warenkorb|checkout|wp-admin|handelsbetingelser|villkor|/archive|/archives|/архів|/архив|/tag/|/category/|/author/|/blog/|/news/|/novyny/|/novosti/|/stiri/|/feed)", haystack, re.I):
+        if re.search(r"(datenschutz|privacy|cookie|widerruf|agb|login|cart|warenkorb|checkout|wp-admin|handelsbetingelser|villkor|regulamin|polityka|zwrot|reklamacj|koszyk|logowanie|rejestracja|moje[\-_]?konto|rodo|gdpr|cgv|obchodni[\-_]?podminky|obchodne[\-_]?podmienky|/archive|/archives|/архів|/архив|/tag/|/category/|/author/|/blog/|/news/|/novyny/|/novosti/|/stiri/|/feed)", haystack, re.I):
             continue
 
         best_pts = 0
@@ -2625,6 +2678,12 @@ def find_contact_subpage_urls(
                     eff_pts += 30  # 116: guarantees product catalog beats hours/contact when homepage has no products
                 elif need_products and bucket == "shop":
                     eff_pts += 15  # 107
+                if need_hours and bucket == "hours":
+                    eff_pts += 20  # 120: guarantees opening hours page is always crawled when hours are missing
+                elif need_hours and bucket == "stores":
+                    eff_pts += 18  # 114: guarantees PrestaShop "Nasze sklepy" / "/stores" is crawled for hours
+                elif need_hours and bucket == "tasting_visit":
+                    eff_pts += 12  # 100: guarantees winery tasting/visit page is crawled for hours
                 if need_gastro and bucket == "menu_gastro":
                     eff_pts += 25  # 109: guarantees restaurant/buffet menu is checked
                 if need_address and bucket == "contact":
@@ -3542,10 +3601,14 @@ def fetch_and_analyze(
             has_gastro_nav = bool(GASTRO_NAV_LINK_RE.search(raw_html[:150000]))
             need_products = len(extracted.get("products_l2") or []) < 3
             need_gastro = has_gastro_nav and (not extracted.get("buffet") or not extracted.get("restaurant"))
+            has_concrete_hours = bool(
+                extracted.get("opening_hours")
+                and str(extracted.get("opening_hours")).strip().lower() != "by appointment"
+            )
             need_subpage = (
                 need_products
                 or need_gastro
-                or not extracted.get("opening_hours")
+                or not has_concrete_hours
                 or not extracted.get("address")
                 or not extracted.get("phone")
                 or (extracted.get("preorder") and not extracted.get("preorder_schedule"))
@@ -3558,6 +3621,7 @@ def fetch_and_analyze(
                     need_products=need_products,
                     need_gastro=need_gastro,
                     need_address=not extracted.get("address"),
+                    need_hours=not has_concrete_hours,
                 )
                 sub_timeout = min(timeout_sec, SUBPAGE_TIMEOUT_SEC)
                 url_budget_sec = max(timeout_sec * 2.0, 14.0)
@@ -3566,9 +3630,13 @@ def fetch_and_analyze(
                         GASTRO_NAV_LINK_RE.search(u) for u in sub_urls[idx:]
                     )
                     still_want_product_subpage = (len(extracted.get("products_l2") or []) < 3) and idx == 0
+                    has_concrete_hours_now = bool(
+                        extracted.get("opening_hours")
+                        and str(extracted.get("opening_hours")).strip().lower() != "by appointment"
+                    )
                     if (
                         extracted.get("products_l2")
-                        and extracted.get("opening_hours")
+                        and has_concrete_hours_now
                         and extracted.get("address")
                         and not has_remaining_gastro
                         and not still_want_product_subpage
@@ -3671,7 +3739,16 @@ def fetch_and_analyze(
     except urllib.error.HTTPError as exc:
         if not _use_browser_ua and exc.code in (403, 406):
             return fetch_and_analyze(url, timeout_sec=timeout_sec, country=country, _use_browser_ua=True, include_diag_snippet=include_diag_snippet)
-        status = "dead" if exc.code in (404, 410) else "error"
+        if exc.code in (525, 526):
+            return {
+                "status": "ssl_error",
+                "http_code": exc.code,
+                "confirmed_fail": True,
+                "error": str(exc),
+                "checked_at": utc_now_iso(),
+                "extracted": {},
+            }
+        status = "dead" if exc.code in (404, 410, 521, 523, 530) else "error"
         return {
             "status": status,
             "http_code": exc.code,
@@ -3680,7 +3757,8 @@ def fetch_and_analyze(
             "extracted": {},
         }
     except (urllib.error.URLError, socket.gaierror) as exc:
-        if isinstance(getattr(exc, "reason", None), ssl.SSLError):
+        reason_obj = getattr(exc, "reason", None)
+        if isinstance(reason_obj, ssl.SSLError):
             return {
                 "status": "ssl_error",
                 "error": str(exc),
@@ -3689,19 +3767,26 @@ def fetch_and_analyze(
                 "extracted": {},
             }
         reason_str = str(exc).lower()
-        if not _use_browser_ua and ("timed out" in reason_str or isinstance(getattr(exc, "reason", None), (TimeoutError, socket.timeout))):
+        if not _use_browser_ua and ("timed out" in reason_str or isinstance(reason_obj, (TimeoutError, socket.timeout))):
             return fetch_and_analyze(url, timeout_sec=timeout_sec, country=country, _use_browser_ua=True)
-        status = (
-            "dead"
-            if ("name or service not known" in reason_str or "nodename nor servname" in reason_str or "getaddrinfo failed" in reason_str)
-            else "error"
+        is_conn_refused = isinstance(reason_obj, ConnectionRefusedError) or "connection refused" in reason_str
+        is_dead_net = (
+            is_conn_refused
+            or "name or service not known" in reason_str
+            or "nodename nor servname" in reason_str
+            or "getaddrinfo failed" in reason_str
+            or "no route to host" in reason_str
+            or "host is down" in reason_str
         )
-        return {
-            "status": status,
+        out_err: dict[str, Any] = {
+            "status": "dead" if is_dead_net else "error",
             "error": str(exc),
             "checked_at": utc_now_iso(),
             "extracted": {},
         }
+        if is_conn_refused:
+            out_err["reason"] = "connection_refused"
+        return out_err
     except Exception as exc:
         if not _use_browser_ua and (isinstance(exc, (TimeoutError, socket.timeout)) or "timed out" in str(exc).lower()):
             return fetch_and_analyze(url, timeout_sec=timeout_sec, country=country, _use_browser_ua=True)
@@ -4321,9 +4406,13 @@ def apply_enrichment_to_point(
     hours = dict(p.get("hours") or {})
     hours_backup = hours.get("osm_backup") if isinstance(hours.get("osm_backup"), dict) else None
     has_osm_hours = bool(hours.get("raw") or hours.get("shop"))
+    osm_hours_is_by_appt = bool(
+        has_osm_hours
+        and str(hours.get("shop") or hours.get("raw") or "").strip().lower() == "by appointment"
+    )
 
     if site_hours:
-        if osm_stale and site_hours_is_concrete:
+        if (osm_stale or osm_hours_is_by_appt) and site_hours_is_concrete:
             # OSM > 1 year old & website has a concrete schedule -> website is primary
             if has_osm_hours and hours_backup is None:
                 hours["osm_backup"] = {
@@ -4860,7 +4949,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.50")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.53")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -5010,7 +5099,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.50: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.53: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -5089,25 +5178,32 @@ def main() -> None:
                     prev_fails = _entry_fail_count(prev_entry)
                     st = res.get("status")
 
+                    prev_err_cnt = int(prev_entry.get("error_count") or (1 if prev_entry.get("status") == "error" else 0))
+
                     if st == "ok":
                         res["fail_count"] = 0
                         res["dead_count"] = 0
+                        res["error_count"] = 0
                         ok_now += 1
                     elif st == "social_redirect":
                         res["fail_count"] = 0
                         res["dead_count"] = 0
+                        res["error_count"] = 0
                         if not res.get("extracted") and prev_ext:
                             res["extracted"] = prev_ext
                         social_now += 1
                     elif st == "directory":
                         res["fail_count"] = 0
+                        res["error_count"] = 0
                         directory_now += 1
                     elif st == "non_direct":
                         res["fail_count"] = 0
+                        res["error_count"] = 0
                         non_direct_now += 1
                     elif st == "dead":
                         step = HIDE_LINK_FAIL_THRESHOLD if res.get("confirmed_fail") else 1
-                        new_fails = max(prev_fails + 1, step)
+                        eff_prev_fails = max(prev_fails, 1 if prev_err_cnt >= 1 else 0)
+                        new_fails = max(eff_prev_fails + 1, step)
                         res["fail_count"] = new_fails
                         res["dead_count"] = int(prev_entry.get("dead_count") or 0) + 1
                         if new_fails < HIDE_LINK_FAIL_THRESHOLD and prev_ext:
@@ -5115,7 +5211,8 @@ def main() -> None:
                         dead_now += 1
                     elif st == "ssl_error":
                         step = HIDE_LINK_FAIL_THRESHOLD if res.get("confirmed_fail") else 1
-                        new_fails = max(prev_fails + 1, step)
+                        eff_prev_fails = max(prev_fails, 1 if prev_err_cnt >= 1 else 0)
+                        new_fails = max(eff_prev_fails + 1, step)
                         res["fail_count"] = new_fails
                         res["dead_count"] = int(prev_entry.get("dead_count") or 0) + 1
                         if new_fails < HIDE_LINK_FAIL_THRESHOLD and prev_ext:
@@ -5131,9 +5228,11 @@ def main() -> None:
                         res["fail_count"] = prev_fails + 1
                         blocked_now += 1
                     else:
+                        new_err_cnt = prev_err_cnt + 1
                         res["fail_count"] = prev_fails
                         res["dead_count"] = int(prev_entry.get("dead_count") or 0)
-                        if not res.get("extracted") and prev_ext:
+                        res["error_count"] = new_err_cnt
+                        if new_err_cnt < ERROR_HIDE_THRESHOLD and not res.get("extracted") and prev_ext:
                             res["extracted"] = prev_ext
                         error_now += 1
 
@@ -5330,8 +5429,28 @@ def main() -> None:
             kept_points.append(p)
             continue
 
-        # Transient error: preserve link AND apply previously cached extracted data if any
+        # Transient error: preserve link on 1-2 glitches, hide broken link after ERROR_HIDE_THRESHOLD consecutive errors
         if st == "error":
+            err_cnt = int(c.get("error_count") or 1)
+            if err_cnt >= ERROR_HIDE_THRESHOLD:
+                dead_site_points.append({"id": p.get("id", ""), "name": p.get("name", ""), "url": url})
+                contacts["website"] = None
+                p["contacts"] = contacts
+                strip_site_enrichment_from_point(p)
+                recompute_data_quality(p)
+                if not str(p.get("source") or "").startswith("manual") and _point_has_non_site_products(p):
+                    review_broken_with_products.append({
+                        "id": p.get("id", ""),
+                        "name": p.get("name", ""),
+                        "country": p.get("country", ""),
+                        "url": url,
+                        "status": st,
+                        "reason": str(c.get("error") or "chronic_error")[:120],
+                        "category": "dead_or_abandoned",
+                        "products_l2": list(p.get("products_l2") or []),
+                    })
+                kept_points.append(p)
+                continue
             ext = c.get("extracted") or {}
             if ext:
                 changed, added_cnt = apply_enrichment_to_point(p, ext, replace_site_data=False)
