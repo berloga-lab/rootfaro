@@ -2203,6 +2203,7 @@
       const INDEX_URL = "./data/index.json";
       const DATA_URL = "./data/all_points.json";
       const FAV_STORAGE_KEY = "rootfaro_favorites_v1";
+      const FAV_COUNTRIES_KEY = "rootfaro_fav_countries_v1";
       const LANG_STORAGE_KEY = "rootfaro_lang_v1";
 
       // Supported European languages (add a new language = drop i18n/<code >.json + add 1 line here)
@@ -2591,6 +2592,7 @@
       let listRenderLimit = 40;
 
       let favorites = loadFavorites();
+      let favCountries = loadFavCountries();
 
       // ================= DOM =================
       const loader = document.getElementById("loader");
@@ -2737,16 +2739,128 @@
         } catch (e) { return new Set(); }
       }
 
-      function saveFavorites() {
-        let saved = false;
+      function loadFavCountries() {
+        try {
+          const raw = localStorage.getItem(FAV_COUNTRIES_KEY);
+          const obj = raw ? JSON.parse(raw) : {};
+          return (obj && typeof obj === "object" && !Array.isArray(obj)) ? obj : {};
+        } catch (e) { return {}; }
+      }
+
+      function persistFavoritesSilent() {
         try {
           localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(favorites)));
-          saved = true;
+          localStorage.setItem(FAV_COUNTRIES_KEY, JSON.stringify(favCountries));
+          return true;
         } catch (e) {
+          return false;
+        }
+      }
+
+      function saveFavorites() {
+        const saved = persistFavoritesSilent();
+        if (!saved) {
           showToast(t("toast_storage_err"));
         }
         updateFavBadge();
         return saved;
+      }
+
+      function reconcileFavoritesWithLoadedData() {
+        if (!dataLoaded || allPoints.length === 0) return false;
+        let dirty = false;
+
+        // Remember country code for every loaded favorite so future boots load its shard directly
+        for (let i = 0; i < allPoints.length; i++) {
+          const pt = allPoints[i];
+          if (favorites.has(pt.id) && pt.country) {
+            const cc = String(pt.country).toUpperCase();
+            if (favCountries[pt.id] !== cc) {
+              favCountries[pt.id] = cc;
+              dirty = true;
+            }
+          }
+        }
+
+        // Only prune missing favorite IDs when EVERY country shard loaded cleanly (no network gaps)
+        if (allShardsLoaded()) {
+          Array.from(favorites).forEach(function (fid) {
+            if (!loadedPointIds.has(fid)) {
+              favorites.delete(fid);
+              if (favCountries[fid]) delete favCountries[fid];
+              dirty = true;
+            }
+          });
+        }
+
+        // Drop orphan entries in favCountries
+        Object.keys(favCountries).forEach(function (fid) {
+          if (!favorites.has(fid)) {
+            delete favCountries[fid];
+            dirty = true;
+          }
+        });
+
+        if (dirty) {
+          persistFavoritesSilent();
+          updateFavBadge();
+        }
+        return dirty;
+      }
+
+      function syncMissingFavoritesInBackground() {
+        if (!shardedMode || !dataLoaded || favorites.size === 0 || favShardSyncPending) return;
+
+        const missingIds = [];
+        favorites.forEach(function (fid) {
+          if (!loadedPointIds.has(fid)) missingIds.push(fid);
+        });
+        if (missingIds.length === 0) {
+          reconcileFavoritesWithLoadedData();
+          return;
+        }
+
+        // First try loading only the known country shards for those missing favorites
+        const knownMissingCountries = [];
+        let hasUnknownCountry = false;
+        missingIds.forEach(function (fid) {
+          const cc = favCountries[fid];
+          if (cc && !loadedCountries.has(cc)) {
+            if (knownMissingCountries.indexOf(cc) === -1) knownMissingCountries.push(cc);
+          } else if (!cc || loadedCountries.has(cc)) {
+            hasUnknownCountry = true;
+          }
+        });
+
+        if (knownMissingCountries.length > 0) {
+          favShardSyncPending = true;
+          ensureCountriesLoaded(knownMissingCountries, true).then(function (added) {
+            favShardSyncPending = false;
+            reconcileFavoritesWithLoadedData();
+            updateFavBadge();
+            if (added > 0) applyFilters(false);
+            if (activeTab === "favorites") renderFavoritesTab();
+            let stillMissing = false;
+            favorites.forEach(function (fid) {
+              if (!loadedPointIds.has(fid)) stillMissing = true;
+            });
+            if (stillMissing && !allShardsLoaded()) {
+              syncMissingFavoritesInBackground();
+            }
+          });
+          return;
+        }
+
+        if (hasUnknownCountry && !allShardsLoaded()) {
+          favShardSyncPending = true;
+          ensureAllCountriesLoaded().then(function () {
+            favShardSyncPending = false;
+            reconcileFavoritesWithLoadedData();
+            updateFavBadge();
+            applyFilters(false);
+            if (activeTab === "favorites") renderFavoritesTab();
+          });
+        }
       }
 
       function isSafeHttpUrl(url) {
@@ -3863,20 +3977,8 @@
 
       let favShardSyncPending = false;
       function renderFavoritesTab() {
-        if (shardedMode && favorites.size > 0 && !allShardsLoaded() && !favShardSyncPending) {
-          let hasUnloadedFav = false;
-          favorites.forEach(function (fid) {
-            if (!loadedPointIds.has(fid)) hasUnloadedFav = true;
-          });
-          if (hasUnloadedFav) {
-            favShardSyncPending = true;
-            ensureAllCountriesLoaded().then(function () {
-              favShardSyncPending = false;
-              updateFavBadge();
-              if (activeTab === "favorites") renderFavoritesTab();
-            });
-          }
-        }
+        reconcileFavoritesWithLoadedData();
+        syncMissingFavoritesInBackground();
         const favPoints = allPoints.filter(function (p) { return favorites.has(p.id); });
         showFavsOnMapBtn.style.display = favPoints.length > 0 ? "inline-flex" : "none";
 
@@ -4737,9 +4839,14 @@
       function toggleFavorite(pointId) {
         if (favorites.has(pointId)) {
           favorites.delete(pointId);
+          delete favCountries[pointId];
           showToast(t("toast_fav_removed"));
         } else {
           favorites.add(pointId);
+          const pMatch = allPoints.find(function (x) { return x.id === pointId; });
+          if (pMatch && pMatch.country) {
+            favCountries[pointId] = String(pMatch.country).toUpperCase();
+          }
           showToast(t("toast_fav_added"));
         }
         saveFavorites();
@@ -5967,6 +6074,7 @@
             updateDateBadgeFromString(updatedAtStr);
 
             dataLoaded = true;
+            reconcileFavoritesWithLoadedData();
             updateFavBadge();
             const hasDeepLink = !deepLinkHandled && window.location.search.indexOf("point=") !== -1;
             applyFilters(!isManualRefresh && !hasDeepLink);
@@ -6014,6 +6122,10 @@
 
             const initialSet = new Set(prevLoaded);
             getCountriesInBounds(map.getBounds(), 0.1).forEach(function (cc) { initialSet.add(cc); });
+            favorites.forEach(function (fid) {
+              const fcc = favCountries[fid];
+              if (fcc) initialSet.add(fcc);
+            });
             if (activeRegion !== "all") {
               const rcc = getRegionMeta(activeRegion).country;
               if (rcc) initialSet.add(rcc);
@@ -6038,6 +6150,7 @@
                 return loadLegacyAllPoints(isManualRefresh);
               }
               dataLoaded = true;
+              reconcileFavoritesWithLoadedData();
               updateFavBadge();
               applyFilters(false);
               if (activeTab === "products") renderProductsTab();
@@ -6045,6 +6158,7 @@
               if (activeSheetId === "settingsSheet") renderSettingsSheetContent();
               loader.classList.add("hidden");
               if (!isManualRefresh) handleDeepLinkPoint();
+              syncMissingFavoritesInBackground();
               if (isManualRefresh) {
                 showToast(t("toast_refreshed", { n: totalCatalogPoints || allPoints.length }));
               }
