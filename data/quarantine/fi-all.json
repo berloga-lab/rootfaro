@@ -113,13 +113,6 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-node-4508877871",
-    "name": "Takatalo & Tompuri Brewery",
-    "region_id": "fi-all",
-    "osm_url": "https://www.openstreetmap.org/node/4508877871",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-4592501042",
     "name": "Ciderberg",
     "region_id": "fi-all",
@@ -197,7 +190,16 @@
     "name": "Kahakka Brewery",
     "region_id": "fi-all",
     "osm_url": "https://www.openstreetmap.org/node/6140600507",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Kokkola",
+      "addr:housenumber": "15",
+      "addr:postcode": "67600",
+      "addr:street": "Indolantie",
+      "craft": "brewery",
+      "fixme": "Tarkista sijainti",
+      "name": "Kahakka Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-6276819774",
@@ -393,13 +395,6 @@
     "quarantine_reason": "retail_or_chain_stopword"
   },
   {
-    "id": "osm-node-9613337351",
-    "name": "Masis Brewery",
-    "region_id": "fi-all",
-    "osm_url": "https://www.openstreetmap.org/node/9613337351",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-9868222530",
     "name": "Mallasseppien Panimo",
     "region_id": "fi-all",
@@ -419,13 +414,6 @@
     "region_id": "fi-all",
     "osm_url": "https://www.openstreetmap.org/node/10586251248",
     "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-node-10919519591",
-    "name": "Rosendal Brewery",
-    "region_id": "fi-all",
-    "osm_url": "https://www.openstreetmap.org/node/10919519591",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-10945769006",
@@ -669,7 +657,12 @@
     "name": "Open Water Brewery",
     "region_id": "fi-all",
     "osm_url": "https://www.openstreetmap.org/node/13954427384",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "check_date": "2026-06-20",
+      "craft": "brewery",
+      "name": "Open Water Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-14032619832",
@@ -792,7 +785,14 @@
     "name": "Kvarken Brewery Oy",
     "region_id": "fi-all",
     "osm_url": "https://www.openstreetmap.org/way/472136454",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "building": "yes",
+      "craft": "brewery",
+      "mml:class": "42261",
+      "name": "Kvarken Brewery Oy",
+      "operator": "Kvarken Brewery Oy"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-481163335",
@@ -817,13 +817,6 @@
       "mml:class": "42261"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-497740036",
-    "name": "Linden Brewery Oy",
-    "region_id": "fi-all",
-    "osm_url": "https://www.openstreetmap.org/way/497740036",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-702128020",

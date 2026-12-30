@@ -46,7 +46,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik med viltkött och närproducerade råvaror.",
     "organic": false,
@@ -68,7 +70,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/220389506"
+    "osm_url": "https://www.openstreetmap.org/way/220389506",
+    "osm_timestamp": "2026-07-25T08:32:44Z"
   },
   {
     "id": "osm-node-10801600328",
@@ -125,7 +128,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Mejeri med försäljning av mjölk i automat samt närproducerad honung, ägg och ibland potatis",
     "organic": false,
@@ -145,7 +150,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10801600328"
+    "osm_url": "https://www.openstreetmap.org/node/10801600328",
+    "osm_timestamp": "2025-11-10T13:57:32Z"
   },
   {
     "id": "osm-way-477995504",
@@ -200,7 +206,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -220,7 +228,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/477995504"
+    "osm_url": "https://www.openstreetmap.org/way/477995504",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-node-8706757839",
@@ -266,7 +275,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -286,7 +297,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8706757839"
+    "osm_url": "https://www.openstreetmap.org/node/8706757839",
+    "osm_timestamp": "2026-07-31T08:30:03Z"
   },
   {
     "id": "osm-node-10967935005",
@@ -332,7 +344,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -352,7 +366,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10967935005"
+    "osm_url": "https://www.openstreetmap.org/node/10967935005",
+    "osm_timestamp": "2026-05-29T09:50:16Z"
   },
   {
     "id": "osm-node-11850024869",
@@ -398,7 +413,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -418,7 +435,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11850024869"
+    "osm_url": "https://www.openstreetmap.org/node/11850024869",
+    "osm_timestamp": "2025-12-07T22:07:35Z"
   },
   {
     "id": "osm-way-344134724",
@@ -464,9 +482,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -484,7 +508,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/344134724"
+    "osm_url": "https://www.openstreetmap.org/way/344134724",
+    "osm_timestamp": "2023-09-11T09:29:22Z"
   },
   {
     "id": "osm-node-2705545489",
@@ -524,7 +549,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -544,7 +571,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2705545489"
+    "osm_url": "https://www.openstreetmap.org/node/2705545489",
+    "osm_timestamp": "2022-05-08T15:02:42Z"
   },
   {
     "id": "osm-node-4754978624",
@@ -584,9 +612,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -604,7 +638,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4754978624"
+    "osm_url": "https://www.openstreetmap.org/node/4754978624",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-node-10076313378",
@@ -644,7 +679,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -664,7 +701,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10076313378"
+    "osm_url": "https://www.openstreetmap.org/node/10076313378",
+    "osm_timestamp": "2025-06-24T10:50:51Z"
   },
   {
     "id": "osm-node-10929392549",
@@ -704,7 +742,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -724,7 +764,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10929392549"
+    "osm_url": "https://www.openstreetmap.org/node/10929392549",
+    "osm_timestamp": "2026-05-29T09:51:01Z"
   },
   {
     "id": "osm-node-11951609272",
@@ -764,7 +805,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -784,7 +827,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11951609272"
+    "osm_url": "https://www.openstreetmap.org/node/11951609272",
+    "osm_timestamp": "2024-06-02T10:19:17Z"
   },
   {
     "id": "osm-node-11960737769",
@@ -824,7 +868,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -844,7 +890,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11960737769"
+    "osm_url": "https://www.openstreetmap.org/node/11960737769",
+    "osm_timestamp": "2024-06-06T12:08:40Z"
   },
   {
     "id": "osm-node-13344637253",
@@ -884,7 +931,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -904,7 +953,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13344637253"
+    "osm_url": "https://www.openstreetmap.org/node/13344637253",
+    "osm_timestamp": "2025-12-10T01:25:10Z"
   },
   {
     "id": "osm-node-13931862152",
@@ -953,7 +1003,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Farm shop selling meat, potatoes, haylage and sheepskins.",
     "organic": false,
@@ -973,7 +1025,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13931862152"
+    "osm_url": "https://www.openstreetmap.org/node/13931862152",
+    "osm_timestamp": "2026-06-12T18:48:42Z"
   },
   {
     "id": "osm-way-1396064655",
@@ -1013,7 +1066,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -1033,7 +1088,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1396064655"
+    "osm_url": "https://www.openstreetmap.org/way/1396064655",
+    "osm_timestamp": "2026-08-19T23:08:58Z"
   },
   {
     "id": "osm-node-14031421382",
@@ -1083,7 +1139,9 @@
       "tasting": false,
       "tours": true,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Besöksdestilleri och bryggeri på Möja med kryddträdgård, gårdsförsäljning, visningar och provningar av egenproducerad gin, aquavit, punsch, öl och andra lokala produkter.",
     "organic": false,
@@ -1105,7 +1163,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14031421382"
+    "osm_url": "https://www.openstreetmap.org/node/14031421382",
+    "osm_timestamp": "2026-08-23T13:31:15Z"
   },
   {
     "id": "osm-way-356741381",
@@ -1151,7 +1210,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -1171,7 +1232,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/356741381"
+    "osm_url": "https://www.openstreetmap.org/way/356741381",
+    "osm_timestamp": "2026-06-13T13:28:13Z"
   },
   {
     "id": "osm-node-1315261774",
@@ -1220,7 +1282,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik med produkter från den egna gården och närbelägna producenter. Ägg, grönsaker, glass och kaffe samt får- och lammskinn och lokalt hantverk.",
     "organic": false,
@@ -1242,7 +1306,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1315261774"
+    "osm_url": "https://www.openstreetmap.org/node/1315261774",
+    "osm_timestamp": "2026-09-15T00:30:56Z"
   },
   {
     "id": "osm-node-14201354908",
@@ -1284,7 +1349,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -1304,7 +1371,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14201354908"
+    "osm_url": "https://www.openstreetmap.org/node/14201354908",
+    "osm_timestamp": "2026-11-20T07:29:28Z"
   },
   {
     "id": "osm-node-2484948277",
@@ -1346,7 +1414,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -1366,7 +1436,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2484948277"
+    "osm_url": "https://www.openstreetmap.org/node/2484948277",
+    "osm_timestamp": "2026-05-29T09:51:01Z"
   },
   {
     "id": "osm-node-12065112258",
@@ -1408,7 +1479,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -1428,7 +1501,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12065112258"
+    "osm_url": "https://www.openstreetmap.org/node/12065112258",
+    "osm_timestamp": "2024-07-20T18:10:46Z"
   },
   {
     "id": "osm-node-628107229",
@@ -1474,7 +1548,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -1494,7 +1570,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/628107229"
+    "osm_url": "https://www.openstreetmap.org/node/628107229",
+    "osm_timestamp": "2026-05-29T09:49:45Z"
   },
   {
     "id": "osm-node-4064423782",
@@ -1534,7 +1611,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -1554,7 +1633,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4064423782"
+    "osm_url": "https://www.openstreetmap.org/node/4064423782",
+    "osm_timestamp": "2025-08-02T09:45:28Z"
   },
   {
     "id": "osm-node-5368329981",
@@ -1594,7 +1674,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -1614,7 +1696,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5368329981"
+    "osm_url": "https://www.openstreetmap.org/node/5368329981",
+    "osm_timestamp": "2025-03-08T09:30:07Z"
   },
   {
     "id": "osm-node-8676910918",
@@ -1660,7 +1743,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -1680,7 +1765,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8676910918"
+    "osm_url": "https://www.openstreetmap.org/node/8676910918",
+    "osm_timestamp": "2022-12-31T02:46:50Z"
   },
   {
     "id": "osm-node-9705028056",
@@ -1726,7 +1812,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -1746,7 +1834,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9705028056"
+    "osm_url": "https://www.openstreetmap.org/node/9705028056",
+    "osm_timestamp": "2022-12-31T02:53:48Z"
   },
   {
     "id": "osm-node-9970720067",
@@ -1786,7 +1875,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -1806,7 +1897,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9970720067"
+    "osm_url": "https://www.openstreetmap.org/node/9970720067",
+    "osm_timestamp": "2026-10-07T16:50:11Z"
   },
   {
     "id": "osm-node-10783836496",
@@ -1852,7 +1944,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -1872,7 +1966,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10783836496"
+    "osm_url": "https://www.openstreetmap.org/node/10783836496",
+    "osm_timestamp": "2023-07-05T03:21:01Z"
   },
   {
     "id": "osm-node-10834475859",
@@ -1918,7 +2013,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -1938,7 +2035,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10834475859"
+    "osm_url": "https://www.openstreetmap.org/node/10834475859",
+    "osm_timestamp": "2023-12-28T11:36:52Z"
   },
   {
     "id": "osm-node-11359876482",
@@ -1978,7 +2076,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -1998,7 +2098,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11359876482"
+    "osm_url": "https://www.openstreetmap.org/node/11359876482",
+    "osm_timestamp": "2023-11-18T15:56:08Z"
   },
   {
     "id": "osm-node-11595297494",
@@ -2044,7 +2145,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -2064,7 +2167,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11595297494"
+    "osm_url": "https://www.openstreetmap.org/node/11595297494",
+    "osm_timestamp": "2026-05-29T09:50:33Z"
   },
   {
     "id": "osm-node-11648649074",
@@ -2110,7 +2214,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -2130,7 +2236,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11648649074"
+    "osm_url": "https://www.openstreetmap.org/node/11648649074",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-node-11951669569",
@@ -2176,7 +2283,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -2196,7 +2305,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11951669569"
+    "osm_url": "https://www.openstreetmap.org/node/11951669569",
+    "osm_timestamp": "2024-06-19T04:40:24Z"
   },
   {
     "id": "osm-node-12104987549",
@@ -2242,7 +2352,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -2262,7 +2374,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12104987549"
+    "osm_url": "https://www.openstreetmap.org/node/12104987549",
+    "osm_timestamp": "2026-05-29T09:51:01Z"
   },
   {
     "id": "osm-node-13039638505",
@@ -2306,7 +2419,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -2326,7 +2441,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13039638505"
+    "osm_url": "https://www.openstreetmap.org/node/13039638505",
+    "osm_timestamp": "2025-09-06T10:56:53Z"
   },
   {
     "id": "osm-node-13787805375",
@@ -2372,7 +2488,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -2392,7 +2510,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13787805375"
+    "osm_url": "https://www.openstreetmap.org/node/13787805375",
+    "osm_timestamp": "2026-05-02T19:02:05Z"
   },
   {
     "id": "osm-way-407274568",
@@ -2438,9 +2557,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -2458,7 +2583,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/407274568"
+    "osm_url": "https://www.openstreetmap.org/way/407274568",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-way-444958755",
@@ -2498,7 +2624,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
     "organic": false,
@@ -2518,7 +2646,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/444958755"
+    "osm_url": "https://www.openstreetmap.org/way/444958755",
+    "osm_timestamp": "2022-05-15T08:19:27Z"
   },
   {
     "id": "osm-way-477628060",
@@ -2564,7 +2693,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -2584,7 +2715,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/477628060"
+    "osm_url": "https://www.openstreetmap.org/way/477628060",
+    "osm_timestamp": "2023-08-06T11:51:49Z"
   },
   {
     "id": "osm-way-596388442",
@@ -2630,7 +2762,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -2650,7 +2784,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/596388442"
+    "osm_url": "https://www.openstreetmap.org/way/596388442",
+    "osm_timestamp": "2026-01-31T11:25:00Z"
   },
   {
     "id": "osm-way-633657416",
@@ -2696,7 +2831,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -2716,7 +2853,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/633657416"
+    "osm_url": "https://www.openstreetmap.org/way/633657416",
+    "osm_timestamp": "2023-07-14T20:58:12Z"
   },
   {
     "id": "osm-way-835369481",
@@ -2762,7 +2900,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -2782,7 +2922,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/835369481"
+    "osm_url": "https://www.openstreetmap.org/way/835369481",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-way-1123155003",
@@ -2828,7 +2969,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -2848,7 +2991,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1123155003"
+    "osm_url": "https://www.openstreetmap.org/way/1123155003",
+    "osm_timestamp": "2025-10-29T23:15:57Z"
   },
   {
     "id": "osm-way-1490673635",
@@ -2894,7 +3038,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -2914,7 +3060,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1490673635"
+    "osm_url": "https://www.openstreetmap.org/way/1490673635",
+    "osm_timestamp": "2026-05-29T09:50:06Z"
   },
   {
     "id": "osm-node-2905283088",
@@ -2954,7 +3101,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -2974,7 +3123,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2905283088"
+    "osm_url": "https://www.openstreetmap.org/node/2905283088",
+    "osm_timestamp": "2023-10-26T00:22:10Z"
   },
   {
     "id": "osm-node-3635859864",
@@ -3014,7 +3164,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -3034,7 +3186,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3635859864"
+    "osm_url": "https://www.openstreetmap.org/node/3635859864",
+    "osm_timestamp": "2019-03-05T15:01:16Z"
   },
   {
     "id": "osm-node-4755034466",
@@ -3074,9 +3227,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -3094,7 +3253,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4755034466"
+    "osm_url": "https://www.openstreetmap.org/node/4755034466",
+    "osm_timestamp": "2018-12-31T20:35:08Z"
   },
   {
     "id": "osm-node-11883681012",
@@ -3134,7 +3294,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -3154,7 +3316,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11883681012"
+    "osm_url": "https://www.openstreetmap.org/node/11883681012",
+    "osm_timestamp": "2026-09-28T05:15:36Z"
   },
   {
     "id": "osm-node-3985568959",
@@ -3197,7 +3360,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -3217,7 +3382,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3985568959"
+    "osm_url": "https://www.openstreetmap.org/node/3985568959",
+    "osm_timestamp": "2026-05-09T16:34:03Z"
   },
   {
     "id": "osm-node-7589625037",
@@ -3266,7 +3432,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Ziegenhof mit Hofladen, v.a. Käse und Brot",
     "organic": false,
@@ -3286,7 +3454,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7589625037"
+    "osm_url": "https://www.openstreetmap.org/node/7589625037",
+    "osm_timestamp": "2022-12-31T02:29:51Z"
   },
   {
     "id": "osm-node-14220440391",
@@ -3329,7 +3498,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -3349,7 +3520,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14220440391"
+    "osm_url": "https://www.openstreetmap.org/node/14220440391",
+    "osm_timestamp": "2026-09-26T20:37:16Z"
   },
   {
     "id": "osm-node-1278543966",
@@ -3395,7 +3567,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -3415,7 +3589,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1278543966"
+    "osm_url": "https://www.openstreetmap.org/node/1278543966",
+    "osm_timestamp": "2024-03-20T06:23:08Z"
   },
   {
     "id": "osm-node-3602641619",
@@ -3455,9 +3630,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -3475,7 +3656,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3602641619"
+    "osm_url": "https://www.openstreetmap.org/node/3602641619",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-node-4754332239",
@@ -3515,9 +3697,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -3535,7 +3723,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4754332239"
+    "osm_url": "https://www.openstreetmap.org/node/4754332239",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-node-4754484486",
@@ -3575,9 +3764,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -3595,7 +3790,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4754484486"
+    "osm_url": "https://www.openstreetmap.org/node/4754484486",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-node-4754749421",
@@ -3635,9 +3831,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": true,
@@ -3655,7 +3857,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4754749421"
+    "osm_url": "https://www.openstreetmap.org/node/4754749421",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-node-4754967334",
@@ -3695,7 +3898,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -3715,7 +3920,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4754967334"
+    "osm_url": "https://www.openstreetmap.org/node/4754967334",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-node-4755008384",
@@ -3755,9 +3961,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -3775,7 +3987,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4755008384"
+    "osm_url": "https://www.openstreetmap.org/node/4755008384",
+    "osm_timestamp": "2023-01-15T06:32:45Z"
   },
   {
     "id": "osm-node-5943864532",
@@ -3821,7 +4034,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -3841,7 +4056,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5943864532"
+    "osm_url": "https://www.openstreetmap.org/node/5943864532",
+    "osm_timestamp": "2026-03-21T12:11:00Z"
   },
   {
     "id": "osm-node-6321894872",
@@ -3887,7 +4103,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -3907,7 +4125,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6321894872"
+    "osm_url": "https://www.openstreetmap.org/node/6321894872",
+    "osm_timestamp": "2026-08-01T11:07:14Z"
   },
   {
     "id": "osm-node-7491871724",
@@ -3953,7 +4172,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -3973,7 +4194,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7491871724"
+    "osm_url": "https://www.openstreetmap.org/node/7491871724",
+    "osm_timestamp": "2022-05-20T17:03:01Z"
   },
   {
     "id": "osm-node-11105559601",
@@ -4013,7 +4235,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -4033,7 +4257,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11105559601"
+    "osm_url": "https://www.openstreetmap.org/node/11105559601",
+    "osm_timestamp": "2026-05-29T09:50:24Z"
   },
   {
     "id": "osm-node-12877484639",
@@ -4073,7 +4298,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -4093,7 +4320,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12877484639"
+    "osm_url": "https://www.openstreetmap.org/node/12877484639",
+    "osm_timestamp": "2025-06-01T09:45:06Z"
   },
   {
     "id": "osm-node-12983356684",
@@ -4139,7 +4367,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -4159,7 +4389,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12983356684"
+    "osm_url": "https://www.openstreetmap.org/node/12983356684",
+    "osm_timestamp": "2026-07-31T08:48:57Z"
   },
   {
     "id": "osm-node-13043068229",
@@ -4199,7 +4430,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -4219,7 +4452,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13043068229"
+    "osm_url": "https://www.openstreetmap.org/node/13043068229",
+    "osm_timestamp": "2026-05-29T09:50:06Z"
   },
   {
     "id": "osm-node-14224717594",
@@ -4259,7 +4493,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -4279,7 +4515,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14224717594"
+    "osm_url": "https://www.openstreetmap.org/node/14224717594",
+    "osm_timestamp": "2026-09-27T17:32:35Z"
   },
   {
     "id": "osm-way-202351525",
@@ -4319,9 +4556,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -4339,7 +4582,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/202351525"
+    "osm_url": "https://www.openstreetmap.org/way/202351525",
+    "osm_timestamp": "2023-09-11T09:14:04Z"
   },
   {
     "id": "osm-way-254091835",
@@ -4379,7 +4623,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -4399,7 +4645,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/254091835"
+    "osm_url": "https://www.openstreetmap.org/way/254091835",
+    "osm_timestamp": "2023-07-03T20:08:41Z"
   },
   {
     "id": "osm-way-313534382",
@@ -4447,7 +4694,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -4467,7 +4716,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/313534382"
+    "osm_url": "https://www.openstreetmap.org/way/313534382",
+    "osm_timestamp": "2026-09-29T10:46:56Z"
   },
   {
     "id": "osm-way-380630962",
@@ -4513,9 +4763,14 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop"
+    },
     "organic": true,
     "gmo_free": false,
     "seasonal": false,
@@ -4533,7 +4788,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/380630962"
+    "osm_url": "https://www.openstreetmap.org/way/380630962",
+    "osm_timestamp": "2024-07-04T16:13:38Z"
   },
   {
     "id": "osm-way-404165607",
@@ -4579,9 +4835,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik med försäljning av bl a färska grönsaker",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen mit Verkauf von u. a. frischen Gemüse"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -4599,7 +4861,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/404165607"
+    "osm_url": "https://www.openstreetmap.org/way/404165607",
+    "osm_timestamp": "2022-11-15T03:54:32Z"
   },
   {
     "id": "osm-way-404166707",
@@ -4645,9 +4908,14 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik med försäljning av bl a färska grönsaker",
+    "notes_i18n": {
+      "de": "Hofladen mit Verkauf von u. a. frischen Gemüse"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -4665,7 +4933,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/404166707"
+    "osm_url": "https://www.openstreetmap.org/way/404166707",
+    "osm_timestamp": "2023-08-06T12:12:30Z"
   },
   {
     "id": "osm-way-475989826",
@@ -4705,9 +4974,14 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": "Grådsbutik",
+    "notes_i18n": {
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -4725,7 +4999,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/475989826"
+    "osm_url": "https://www.openstreetmap.org/way/475989826",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-way-482635362",
@@ -4765,9 +5040,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -4785,7 +5066,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/482635362"
+    "osm_url": "https://www.openstreetmap.org/way/482635362",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-way-482694472",
@@ -4825,9 +5107,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -4845,7 +5133,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/482694472"
+    "osm_url": "https://www.openstreetmap.org/way/482694472",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-node-11128427932",
@@ -4900,7 +5189,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -4920,7 +5211,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11128427932"
+    "osm_url": "https://www.openstreetmap.org/node/11128427932",
+    "osm_timestamp": "2023-08-19T17:13:05Z"
   },
   {
     "id": "osm-node-765348162",
@@ -4966,7 +5258,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -4986,7 +5280,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/765348162"
+    "osm_url": "https://www.openstreetmap.org/node/765348162",
+    "osm_timestamp": "2022-12-31T02:57:06Z"
   },
   {
     "id": "osm-node-1828994900",
@@ -5032,7 +5327,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5052,7 +5349,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1828994900"
+    "osm_url": "https://www.openstreetmap.org/node/1828994900",
+    "osm_timestamp": "2025-11-24T11:14:42Z"
   },
   {
     "id": "osm-node-2640132706",
@@ -5098,7 +5396,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5118,7 +5418,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2640132706"
+    "osm_url": "https://www.openstreetmap.org/node/2640132706",
+    "osm_timestamp": "2022-12-31T02:15:16Z"
   },
   {
     "id": "osm-node-3830529516",
@@ -5164,7 +5465,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5184,7 +5487,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/3830529516"
+    "osm_url": "https://www.openstreetmap.org/node/3830529516",
+    "osm_timestamp": "2022-05-24T20:43:10Z"
   },
   {
     "id": "osm-node-4125593058",
@@ -5230,7 +5534,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5250,7 +5556,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4125593058"
+    "osm_url": "https://www.openstreetmap.org/node/4125593058",
+    "osm_timestamp": "2018-04-13T03:10:31Z"
   },
   {
     "id": "osm-node-5113580969",
@@ -5296,7 +5603,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5316,7 +5625,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5113580969"
+    "osm_url": "https://www.openstreetmap.org/node/5113580969",
+    "osm_timestamp": "2025-11-17T07:03:35Z"
   },
   {
     "id": "osm-node-5113580970",
@@ -5362,7 +5672,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5382,7 +5694,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5113580970"
+    "osm_url": "https://www.openstreetmap.org/node/5113580970",
+    "osm_timestamp": "2023-06-08T13:56:42Z"
   },
   {
     "id": "osm-node-5395644830",
@@ -5428,7 +5741,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5448,7 +5763,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5395644830"
+    "osm_url": "https://www.openstreetmap.org/node/5395644830",
+    "osm_timestamp": "2023-01-14T09:52:02Z"
   },
   {
     "id": "osm-node-5769166605",
@@ -5494,7 +5810,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5514,7 +5832,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5769166605"
+    "osm_url": "https://www.openstreetmap.org/node/5769166605",
+    "osm_timestamp": "2026-07-13T14:15:34Z"
   },
   {
     "id": "osm-node-6544450198",
@@ -5560,7 +5879,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5580,7 +5901,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6544450198"
+    "osm_url": "https://www.openstreetmap.org/node/6544450198",
+    "osm_timestamp": "2019-06-13T09:52:59Z"
   },
   {
     "id": "osm-node-6920511443",
@@ -5626,7 +5948,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5646,7 +5970,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6920511443"
+    "osm_url": "https://www.openstreetmap.org/node/6920511443",
+    "osm_timestamp": "2026-05-29T09:50:09Z"
   },
   {
     "id": "osm-node-8396970264",
@@ -5692,7 +6017,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5712,7 +6039,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8396970264"
+    "osm_url": "https://www.openstreetmap.org/node/8396970264",
+    "osm_timestamp": "2022-12-31T02:29:51Z"
   },
   {
     "id": "osm-node-8607889609",
@@ -5758,7 +6086,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5778,7 +6108,77 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8607889609"
+    "osm_url": "https://www.openstreetmap.org/node/8607889609",
+    "osm_timestamp": "2022-12-31T02:33:12Z"
+  },
+  {
+    "id": "osm-node-10757216423",
+    "name": "Bearded Rabbit Brewery",
+    "name_is_fallback": false,
+    "lat": 57.71309,
+    "lon": 11.993302,
+    "region_id": "se-south",
+    "country": "SE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Norra Ågatan 10",
+      "postcode": null,
+      "city": null,
+      "formatted": "Norra Ågatan 10"
+    },
+    "contacts": {
+      "website": "https://beardedrabbit.com/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/10757216423",
+    "osm_timestamp": "2023-12-13T02:04:49Z"
   },
   {
     "id": "osm-node-11049079010",
@@ -5824,7 +6224,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5844,7 +6246,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11049079010"
+    "osm_url": "https://www.openstreetmap.org/node/11049079010",
+    "osm_timestamp": "2023-08-22T14:10:13Z"
   },
   {
     "id": "osm-node-11196017805",
@@ -5890,7 +6293,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5910,7 +6315,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11196017805"
+    "osm_url": "https://www.openstreetmap.org/node/11196017805",
+    "osm_timestamp": "2023-09-22T12:58:22Z"
   },
   {
     "id": "osm-node-12118207001",
@@ -5950,7 +6356,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -5970,7 +6378,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12118207001"
+    "osm_url": "https://www.openstreetmap.org/node/12118207001",
+    "osm_timestamp": "2024-08-18T09:52:56Z"
   },
   {
     "id": "osm-node-14396802694",
@@ -6016,7 +6425,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -6036,7 +6447,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14396802694"
+    "osm_url": "https://www.openstreetmap.org/node/14396802694",
+    "osm_timestamp": "2026-11-19T18:49:37Z"
   },
   {
     "id": "osm-way-37733167",
@@ -6082,7 +6494,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -6102,7 +6516,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/37733167"
+    "osm_url": "https://www.openstreetmap.org/way/37733167",
+    "osm_timestamp": "2023-11-18T16:04:35Z"
   },
   {
     "id": "osm-way-135905723",
@@ -6148,7 +6563,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -6168,7 +6585,77 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/135905723"
+    "osm_url": "https://www.openstreetmap.org/way/135905723",
+    "osm_timestamp": "2026-12-16T11:29:34Z"
+  },
+  {
+    "id": "osm-way-315714558",
+    "name": "Spike Brewery",
+    "name_is_fallback": false,
+    "lat": 57.728422,
+    "lon": 12.002573,
+    "region_id": "se-south",
+    "country": "SE",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": "Slakthuset",
+      "postcode": "415 02",
+      "city": "Göteborg",
+      "formatted": "Slakthuset, 415 02 Göteborg"
+    },
+    "contacts": {
+      "website": "https://www.spikebrewery.com/",
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/315714558",
+    "osm_timestamp": "2026-10-18T22:16:02Z"
   },
   {
     "id": "osm-way-363884951",
@@ -6217,7 +6704,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik med försäljning av grönsaker från växthus, tomat, gurka, sallat, örter, blommor.",
     "organic": false,
@@ -6237,7 +6726,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/363884951"
+    "osm_url": "https://www.openstreetmap.org/way/363884951",
+    "osm_timestamp": "2025-06-29T22:52:53Z"
   },
   {
     "id": "osm-way-1422714202",
@@ -6283,7 +6773,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -6303,7 +6795,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1422714202"
+    "osm_url": "https://www.openstreetmap.org/way/1422714202",
+    "osm_timestamp": "2025-08-16T19:24:48Z"
   },
   {
     "id": "osm-node-457300586",
@@ -6343,7 +6836,9 @@
       "tasting": false,
       "tours": true,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -6363,7 +6858,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/457300586"
+    "osm_url": "https://www.openstreetmap.org/node/457300586",
+    "osm_timestamp": "2021-10-16T13:55:25Z"
   },
   {
     "id": "osm-node-983277766",
@@ -6403,9 +6899,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -6423,7 +6925,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/983277766"
+    "osm_url": "https://www.openstreetmap.org/node/983277766",
+    "osm_timestamp": "2019-03-26T07:56:15Z"
   },
   {
     "id": "osm-node-4486252411",
@@ -6469,9 +6972,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -6489,7 +6998,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4486252411"
+    "osm_url": "https://www.openstreetmap.org/node/4486252411",
+    "osm_timestamp": "2026-05-29T09:50:36Z"
   },
   {
     "id": "osm-node-6700866273",
@@ -6529,7 +7039,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -6549,7 +7061,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6700866273"
+    "osm_url": "https://www.openstreetmap.org/node/6700866273",
+    "osm_timestamp": "2026-05-13T19:25:25Z"
   },
   {
     "id": "osm-node-6795189914",
@@ -6595,7 +7108,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -6615,7 +7130,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6795189914"
+    "osm_url": "https://www.openstreetmap.org/node/6795189914",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-node-7632513242",
@@ -6655,7 +7171,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -6675,7 +7193,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7632513242"
+    "osm_url": "https://www.openstreetmap.org/node/7632513242",
+    "osm_timestamp": "2023-05-18T22:41:18Z"
   },
   {
     "id": "osm-node-7656591185",
@@ -6715,7 +7234,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -6735,7 +7256,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7656591185"
+    "osm_url": "https://www.openstreetmap.org/node/7656591185",
+    "osm_timestamp": "2023-10-05T17:51:11Z"
   },
   {
     "id": "osm-node-7795448363",
@@ -6781,7 +7303,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -6801,7 +7325,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7795448363"
+    "osm_url": "https://www.openstreetmap.org/node/7795448363",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-node-8783816878",
@@ -6841,7 +7366,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -6861,7 +7388,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/8783816878"
+    "osm_url": "https://www.openstreetmap.org/node/8783816878",
+    "osm_timestamp": "2023-08-19T17:10:51Z"
   },
   {
     "id": "osm-node-9883424641",
@@ -6907,7 +7435,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -6927,7 +7457,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9883424641"
+    "osm_url": "https://www.openstreetmap.org/node/9883424641",
+    "osm_timestamp": "2026-07-17T13:10:34Z"
   },
   {
     "id": "osm-node-12091472383",
@@ -6967,7 +7498,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -6987,7 +7520,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12091472383"
+    "osm_url": "https://www.openstreetmap.org/node/12091472383",
+    "osm_timestamp": "2026-07-18T13:49:54Z"
   },
   {
     "id": "osm-node-12964872768",
@@ -7027,7 +7561,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7047,7 +7583,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12964872768"
+    "osm_url": "https://www.openstreetmap.org/node/12964872768",
+    "osm_timestamp": "2026-07-31T08:30:03Z"
   },
   {
     "id": "osm-node-13866436939",
@@ -7087,7 +7624,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7107,7 +7646,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13866436939"
+    "osm_url": "https://www.openstreetmap.org/node/13866436939",
+    "osm_timestamp": "2026-05-23T13:15:15Z"
   },
   {
     "id": "osm-node-14273268368",
@@ -7147,7 +7687,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7167,7 +7709,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14273268368"
+    "osm_url": "https://www.openstreetmap.org/node/14273268368",
+    "osm_timestamp": "2026-10-11T12:33:17Z"
   },
   {
     "id": "osm-way-531424273",
@@ -7213,7 +7756,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7233,7 +7778,77 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/531424273"
+    "osm_url": "https://www.openstreetmap.org/way/531424273",
+    "osm_timestamp": "2026-05-29T09:50:33Z"
+  },
+  {
+    "id": "osm-node-11962464169",
+    "name": "Thuressons Ekologiska Jordgubbar",
+    "name_is_fallback": false,
+    "lat": 56.07733,
+    "lon": 14.018165,
+    "region_id": "se-south",
+    "country": "SE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "strawberries"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "strawberries"
+    ],
+    "hours": {
+      "shop": "Mo-We, Fr 15:00-19:00; Th, Sa-Su 09:00-15:00",
+      "self_service": null,
+      "raw": "Mo-We, Fr 15:00-19:00; Th, Sa-Su 09:00-15:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Rålambsdalsvägen 50",
+      "postcode": "29193",
+      "city": null,
+      "formatted": "Rålambsdalsvägen 50, 29193"
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": true,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": false,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/11962464169",
+    "osm_timestamp": "2024-06-07T10:01:10Z"
   },
   {
     "id": "osm-node-1963451016",
@@ -7273,7 +7888,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7293,7 +7910,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1963451016"
+    "osm_url": "https://www.openstreetmap.org/node/1963451016",
+    "osm_timestamp": "2025-02-10T18:20:36Z"
   },
   {
     "id": "osm-node-2412501283",
@@ -7333,7 +7951,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7353,7 +7973,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/2412501283"
+    "osm_url": "https://www.openstreetmap.org/node/2412501283",
+    "osm_timestamp": "2021-07-18T15:12:09Z"
   },
   {
     "id": "osm-node-4382594814",
@@ -7393,7 +8014,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7413,7 +8036,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4382594814"
+    "osm_url": "https://www.openstreetmap.org/node/4382594814",
+    "osm_timestamp": "2019-09-17T20:21:42Z"
   },
   {
     "id": "osm-node-5756655067",
@@ -7453,7 +8077,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7473,7 +8099,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5756655067"
+    "osm_url": "https://www.openstreetmap.org/node/5756655067",
+    "osm_timestamp": "2024-10-26T13:54:56Z"
   },
   {
     "id": "osm-node-9938975158",
@@ -7513,7 +8140,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7533,7 +8162,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9938975158"
+    "osm_url": "https://www.openstreetmap.org/node/9938975158",
+    "osm_timestamp": "2026-08-08T11:44:04Z"
   },
   {
     "id": "osm-node-11034001539",
@@ -7573,7 +8203,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7593,7 +8225,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11034001539"
+    "osm_url": "https://www.openstreetmap.org/node/11034001539",
+    "osm_timestamp": "2023-07-08T10:56:30Z"
   },
   {
     "id": "osm-node-11283443503",
@@ -7633,7 +8266,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7653,7 +8288,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11283443503"
+    "osm_url": "https://www.openstreetmap.org/node/11283443503",
+    "osm_timestamp": "2024-03-25T21:28:58Z"
   },
   {
     "id": "osm-node-11349048359",
@@ -7693,7 +8329,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -7713,7 +8351,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11349048359"
+    "osm_url": "https://www.openstreetmap.org/node/11349048359",
+    "osm_timestamp": "2025-05-03T18:05:49Z"
   },
   {
     "id": "osm-node-13283227301",
@@ -7753,7 +8392,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7773,7 +8414,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13283227301"
+    "osm_url": "https://www.openstreetmap.org/node/13283227301",
+    "osm_timestamp": "2026-05-11T18:51:42Z"
   },
   {
     "id": "osm-way-1442435665",
@@ -7813,7 +8455,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7833,7 +8477,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1442435665"
+    "osm_url": "https://www.openstreetmap.org/way/1442435665",
+    "osm_timestamp": "2025-11-05T07:30:47Z"
   },
   {
     "id": "osm-node-1423673675",
@@ -7873,7 +8518,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7893,7 +8540,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/1423673675"
+    "osm_url": "https://www.openstreetmap.org/node/1423673675",
+    "osm_timestamp": "2026-07-22T17:56:30Z"
   },
   {
     "id": "osm-node-9104406332",
@@ -7933,7 +8581,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -7953,7 +8603,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9104406332"
+    "osm_url": "https://www.openstreetmap.org/node/9104406332",
+    "osm_timestamp": "2024-06-21T00:15:51Z"
   },
   {
     "id": "osm-node-9665952331",
@@ -7993,7 +8644,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -8013,7 +8666,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9665952331"
+    "osm_url": "https://www.openstreetmap.org/node/9665952331",
+    "osm_timestamp": "2026-05-29T09:50:02Z"
   },
   {
     "id": "osm-node-10920368174",
@@ -8053,7 +8707,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -8073,7 +8729,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10920368174"
+    "osm_url": "https://www.openstreetmap.org/node/10920368174",
+    "osm_timestamp": "2025-05-05T09:46:12Z"
   },
   {
     "id": "osm-node-12875554214",
@@ -8113,7 +8770,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -8133,7 +8792,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12875554214"
+    "osm_url": "https://www.openstreetmap.org/node/12875554214",
+    "osm_timestamp": "2026-07-28T16:26:33Z"
   },
   {
     "id": "osm-node-13140789847",
@@ -8173,7 +8833,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -8193,7 +8855,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13140789847"
+    "osm_url": "https://www.openstreetmap.org/node/13140789847",
+    "osm_timestamp": "2026-05-29T09:50:24Z"
   },
   {
     "id": "osm-way-467473119",
@@ -8233,9 +8896,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -8253,7 +8922,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/467473119"
+    "osm_url": "https://www.openstreetmap.org/way/467473119",
+    "osm_timestamp": "2026-05-29T09:50:52Z"
   },
   {
     "id": "osm-way-200069061",
@@ -8299,7 +8969,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -8319,7 +8991,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/200069061"
+    "osm_url": "https://www.openstreetmap.org/way/200069061",
+    "osm_timestamp": "2018-11-03T10:51:12Z"
   },
   {
     "id": "osm-node-4017147904",
@@ -8365,7 +9038,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -8385,7 +9060,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4017147904"
+    "osm_url": "https://www.openstreetmap.org/node/4017147904",
+    "osm_timestamp": "2016-02-20T22:05:49Z"
   },
   {
     "id": "osm-node-4554204399",
@@ -8431,7 +9107,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -8451,7 +9129,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4554204399"
+    "osm_url": "https://www.openstreetmap.org/node/4554204399",
+    "osm_timestamp": "2019-03-04T07:34:25Z"
   },
   {
     "id": "osm-node-4643215650",
@@ -8497,7 +9176,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -8517,7 +9198,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4643215650"
+    "osm_url": "https://www.openstreetmap.org/node/4643215650",
+    "osm_timestamp": "2023-10-28T09:27:49Z"
   },
   {
     "id": "osm-node-4754991322",
@@ -8563,9 +9245,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -8583,7 +9271,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4754991322"
+    "osm_url": "https://www.openstreetmap.org/node/4754991322",
+    "osm_timestamp": "2024-03-21T00:35:42Z"
   },
   {
     "id": "osm-node-5260234240",
@@ -8629,7 +9318,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -8649,7 +9340,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5260234240"
+    "osm_url": "https://www.openstreetmap.org/node/5260234240",
+    "osm_timestamp": "2017-12-02T15:47:43Z"
   },
   {
     "id": "osm-node-6319371835",
@@ -8695,7 +9387,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -8715,7 +9409,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6319371835"
+    "osm_url": "https://www.openstreetmap.org/node/6319371835",
+    "osm_timestamp": "2019-03-05T21:59:20Z"
   },
   {
     "id": "osm-node-7249563528",
@@ -8761,7 +9456,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -8781,7 +9478,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7249563528"
+    "osm_url": "https://www.openstreetmap.org/node/7249563528",
+    "osm_timestamp": "2023-06-06T11:38:22Z"
   },
   {
     "id": "osm-node-7651682600",
@@ -8827,7 +9525,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -8847,7 +9547,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7651682600"
+    "osm_url": "https://www.openstreetmap.org/node/7651682600",
+    "osm_timestamp": "2022-05-29T06:16:45Z"
   },
   {
     "id": "osm-node-9124366596",
@@ -8893,7 +9594,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -8913,7 +9616,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9124366596"
+    "osm_url": "https://www.openstreetmap.org/node/9124366596",
+    "osm_timestamp": "2021-10-17T03:47:28Z"
   },
   {
     "id": "osm-node-9687573218",
@@ -8959,7 +9663,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -8979,7 +9685,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9687573218"
+    "osm_url": "https://www.openstreetmap.org/node/9687573218",
+    "osm_timestamp": "2025-05-23T10:05:53Z"
   },
   {
     "id": "osm-node-10763753379",
@@ -9025,7 +9732,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -9045,7 +9754,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10763753379"
+    "osm_url": "https://www.openstreetmap.org/node/10763753379",
+    "osm_timestamp": "2026-06-26T15:35:15Z"
   },
   {
     "id": "osm-node-12824887770",
@@ -9091,7 +9801,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -9111,7 +9823,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12824887770"
+    "osm_url": "https://www.openstreetmap.org/node/12824887770",
+    "osm_timestamp": "2026-05-04T09:48:17Z"
   },
   {
     "id": "osm-node-12889073978",
@@ -9159,7 +9872,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -9179,7 +9894,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12889073978"
+    "osm_url": "https://www.openstreetmap.org/node/12889073978",
+    "osm_timestamp": "2025-06-05T16:15:30Z"
   },
   {
     "id": "osm-node-13929831420",
@@ -9225,7 +9941,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -9245,7 +9963,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13929831420"
+    "osm_url": "https://www.openstreetmap.org/node/13929831420",
+    "osm_timestamp": "2026-06-11T21:07:28Z"
   },
   {
     "id": "osm-node-14154852245",
@@ -9285,7 +10004,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -9305,7 +10026,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14154852245"
+    "osm_url": "https://www.openstreetmap.org/node/14154852245",
+    "osm_timestamp": "2026-09-05T12:23:36Z"
   },
   {
     "id": "osm-node-14165053545",
@@ -9351,7 +10073,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -9371,7 +10095,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14165053545"
+    "osm_url": "https://www.openstreetmap.org/node/14165053545",
+    "osm_timestamp": "2026-09-08T22:02:57Z"
   },
   {
     "id": "osm-way-132450315",
@@ -9417,7 +10142,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -9437,7 +10164,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/132450315"
+    "osm_url": "https://www.openstreetmap.org/way/132450315",
+    "osm_timestamp": "2025-04-11T14:09:06Z"
   },
   {
     "id": "osm-way-201864597",
@@ -9483,7 +10211,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -9503,7 +10233,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/201864597"
+    "osm_url": "https://www.openstreetmap.org/way/201864597",
+    "osm_timestamp": "2023-10-08T03:31:15Z"
   },
   {
     "id": "osm-way-403875152",
@@ -9549,7 +10280,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -9569,7 +10302,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/403875152"
+    "osm_url": "https://www.openstreetmap.org/way/403875152",
+    "osm_timestamp": "2023-08-06T12:12:30Z"
   },
   {
     "id": "osm-way-406160593",
@@ -9615,9 +10349,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -9635,7 +10375,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/406160593"
+    "osm_url": "https://www.openstreetmap.org/way/406160593",
+    "osm_timestamp": "2017-03-25T15:03:49Z"
   },
   {
     "id": "osm-way-555017973",
@@ -9681,9 +10422,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -9701,7 +10448,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/555017973"
+    "osm_url": "https://www.openstreetmap.org/way/555017973",
+    "osm_timestamp": "2018-01-23T02:39:27Z"
   },
   {
     "id": "osm-way-844615005",
@@ -9747,7 +10495,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -9767,7 +10517,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/844615005"
+    "osm_url": "https://www.openstreetmap.org/way/844615005",
+    "osm_timestamp": "2021-09-15T08:44:42Z"
   },
   {
     "id": "osm-way-1092678702",
@@ -9813,7 +10564,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -9833,7 +10586,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1092678702"
+    "osm_url": "https://www.openstreetmap.org/way/1092678702",
+    "osm_timestamp": "2026-02-28T21:03:23Z"
   },
   {
     "id": "osm-way-1305230729",
@@ -9879,9 +10633,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -9899,7 +10659,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1305230729"
+    "osm_url": "https://www.openstreetmap.org/way/1305230729",
+    "osm_timestamp": "2024-08-02T11:16:35Z"
   },
   {
     "id": "osm-node-9221997044",
@@ -9942,7 +10703,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -9962,7 +10725,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9221997044"
+    "osm_url": "https://www.openstreetmap.org/node/9221997044",
+    "osm_timestamp": "2021-11-03T19:40:50Z"
   },
   {
     "id": "osm-node-701552636",
@@ -10008,7 +10772,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -10028,7 +10794,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/701552636"
+    "osm_url": "https://www.openstreetmap.org/node/701552636",
+    "osm_timestamp": "2021-08-08T18:54:08Z"
   },
   {
     "id": "osm-node-11078333487",
@@ -10074,7 +10841,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -10094,7 +10863,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11078333487"
+    "osm_url": "https://www.openstreetmap.org/node/11078333487",
+    "osm_timestamp": "2023-07-31T09:09:26Z"
   },
   {
     "id": "osm-node-12164341348",
@@ -10140,7 +10910,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -10160,7 +10932,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12164341348"
+    "osm_url": "https://www.openstreetmap.org/node/12164341348",
+    "osm_timestamp": "2024-09-08T20:11:38Z"
   },
   {
     "id": "osm-node-4754885677",
@@ -10200,9 +10973,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -10220,7 +10999,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4754885677"
+    "osm_url": "https://www.openstreetmap.org/node/4754885677",
+    "osm_timestamp": "2017-03-25T15:48:30Z"
   },
   {
     "id": "osm-node-5352215415",
@@ -10260,7 +11040,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -10280,7 +11062,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5352215415"
+    "osm_url": "https://www.openstreetmap.org/node/5352215415",
+    "osm_timestamp": "2022-12-26T02:42:45Z"
   },
   {
     "id": "osm-node-6080316673",
@@ -10320,7 +11103,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -10340,7 +11125,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6080316673"
+    "osm_url": "https://www.openstreetmap.org/node/6080316673",
+    "osm_timestamp": "2022-05-12T20:17:44Z"
   },
   {
     "id": "osm-node-6334460672",
@@ -10380,7 +11166,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -10400,7 +11188,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6334460672"
+    "osm_url": "https://www.openstreetmap.org/node/6334460672",
+    "osm_timestamp": "2019-03-12T23:31:00Z"
   },
   {
     "id": "osm-node-6804075215",
@@ -10440,7 +11229,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -10460,7 +11251,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6804075215"
+    "osm_url": "https://www.openstreetmap.org/node/6804075215",
+    "osm_timestamp": "2024-09-07T09:39:03Z"
   },
   {
     "id": "osm-node-7526442223",
@@ -10500,7 +11292,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -10520,7 +11314,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/7526442223"
+    "osm_url": "https://www.openstreetmap.org/node/7526442223",
+    "osm_timestamp": "2025-09-03T17:48:38Z"
   },
   {
     "id": "osm-node-9931690520",
@@ -10560,9 +11355,14 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
-    "notes": null,
+    "notes": "Small scale, daily harvest. Pay with Swish",
+    "notes_i18n": {
+      "en": "Small scale, daily harvest. Pay with Swish"
+    },
     "organic": true,
     "gmo_free": false,
     "seasonal": false,
@@ -10580,7 +11380,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9931690520"
+    "osm_url": "https://www.openstreetmap.org/node/9931690520",
+    "osm_timestamp": "2024-07-14T19:53:04Z"
   },
   {
     "id": "osm-node-10607628235",
@@ -10620,7 +11421,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -10640,7 +11443,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/10607628235"
+    "osm_url": "https://www.openstreetmap.org/node/10607628235",
+    "osm_timestamp": "2023-02-05T07:46:07Z"
   },
   {
     "id": "osm-node-12373429253",
@@ -10680,7 +11484,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -10700,7 +11506,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12373429253"
+    "osm_url": "https://www.openstreetmap.org/node/12373429253",
+    "osm_timestamp": "2024-11-25T10:53:51Z"
   },
   {
     "id": "osm-node-12768381178",
@@ -10740,7 +11547,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -10760,7 +11569,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12768381178"
+    "osm_url": "https://www.openstreetmap.org/node/12768381178",
+    "osm_timestamp": "2025-04-19T12:11:25Z"
   },
   {
     "id": "osm-node-12797811594",
@@ -10800,7 +11610,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -10820,7 +11632,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12797811594"
+    "osm_url": "https://www.openstreetmap.org/node/12797811594",
+    "osm_timestamp": "2025-04-29T12:30:17Z"
   },
   {
     "id": "osm-node-12797957438",
@@ -10860,7 +11673,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -10880,7 +11695,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12797957438"
+    "osm_url": "https://www.openstreetmap.org/node/12797957438",
+    "osm_timestamp": "2025-07-21T23:40:01Z"
   },
   {
     "id": "osm-node-12809111812",
@@ -10920,7 +11736,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -10940,7 +11758,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/12809111812"
+    "osm_url": "https://www.openstreetmap.org/node/12809111812",
+    "osm_timestamp": "2025-05-04T07:51:17Z"
   },
   {
     "id": "osm-node-13013411958",
@@ -10980,7 +11799,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Solberga Gård på Runmarö har också en liten gårdsbutik med ett mindre ekologiskt livsmedelssortiment. Här hittar du bland annat lammkorv och fårfiol, lammskinn, växtfärgade garner, konsthantverk och slöjd, örtvinägrar, Pipers kravgodkända glass m.m.",
     "organic": true,
@@ -11000,7 +11821,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13013411958"
+    "osm_url": "https://www.openstreetmap.org/node/13013411958",
+    "osm_timestamp": "2026-07-10T14:12:52Z"
   },
   {
     "id": "osm-node-14056588659",
@@ -11040,7 +11862,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -11060,7 +11884,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14056588659"
+    "osm_url": "https://www.openstreetmap.org/node/14056588659",
+    "osm_timestamp": "2026-07-28T16:42:59Z"
   },
   {
     "id": "osm-way-257680255",
@@ -11100,7 +11925,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -11120,7 +11947,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/257680255"
+    "osm_url": "https://www.openstreetmap.org/way/257680255",
+    "osm_timestamp": "2025-04-11T07:30:48Z"
   },
   {
     "id": "osm-way-442974431",
@@ -11160,7 +11988,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -11180,7 +12010,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/442974431"
+    "osm_url": "https://www.openstreetmap.org/way/442974431",
+    "osm_timestamp": "2019-12-30T17:06:58Z"
   },
   {
     "id": "osm-way-482635353",
@@ -11220,9 +12051,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -11240,7 +12077,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/482635353"
+    "osm_url": "https://www.openstreetmap.org/way/482635353",
+    "osm_timestamp": "2017-03-25T11:59:40Z"
   },
   {
     "id": "osm-way-482692202",
@@ -11280,9 +12118,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -11300,7 +12144,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/482692202"
+    "osm_url": "https://www.openstreetmap.org/way/482692202",
+    "osm_timestamp": "2017-03-25T16:01:09Z"
   },
   {
     "id": "osm-way-784068043",
@@ -11340,7 +12185,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -11360,7 +12207,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/784068043"
+    "osm_url": "https://www.openstreetmap.org/way/784068043",
+    "osm_timestamp": "2026-09-27T17:32:35Z"
   },
   {
     "id": "osm-way-828226022",
@@ -11400,7 +12248,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -11420,7 +12270,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/828226022"
+    "osm_url": "https://www.openstreetmap.org/way/828226022",
+    "osm_timestamp": "2021-11-07T13:38:03Z"
   },
   {
     "id": "osm-way-1202391639",
@@ -11460,7 +12311,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -11480,7 +12333,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1202391639"
+    "osm_url": "https://www.openstreetmap.org/way/1202391639",
+    "osm_timestamp": "2023-08-26T21:24:53Z"
   },
   {
     "id": "osm-way-554751968",
@@ -11526,9 +12380,15 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "Gårdsbutik",
+    "notes_i18n": {
+      "en": "Farm Shop",
+      "de": "Hofladen"
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -11546,7 +12406,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/554751968"
+    "osm_url": "https://www.openstreetmap.org/way/554751968",
+    "osm_timestamp": "2025-07-05T09:53:21Z"
   },
   {
     "id": "osm-node-698691791",
@@ -11592,7 +12453,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -11612,7 +12475,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/698691791"
+    "osm_url": "https://www.openstreetmap.org/node/698691791",
+    "osm_timestamp": "2012-01-02T13:31:45Z"
   },
   {
     "id": "osm-node-4954716967",
@@ -11652,7 +12516,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -11672,7 +12538,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4954716967"
+    "osm_url": "https://www.openstreetmap.org/node/4954716967",
+    "osm_timestamp": "2017-07-06T12:02:30Z"
   },
   {
     "id": "osm-node-5003787114",
@@ -11712,7 +12579,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -11732,7 +12601,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5003787114"
+    "osm_url": "https://www.openstreetmap.org/node/5003787114",
+    "osm_timestamp": "2017-07-30T20:37:17Z"
   },
   {
     "id": "osm-way-1382407723",
@@ -11780,7 +12650,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -11800,7 +12672,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1382407723"
+    "osm_url": "https://www.openstreetmap.org/way/1382407723",
+    "osm_timestamp": "2025-04-29T22:07:13Z"
   },
   {
     "id": "osm-node-6743620873",
@@ -11846,9 +12719,14 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
-    "notes": null,
+    "notes": "Honey for sale during season. On-site bee hives.",
+    "notes_i18n": {
+      "en": "Honey for sale during season. On-site bee hives."
+    },
     "organic": false,
     "gmo_free": false,
     "seasonal": false,
@@ -11866,7 +12744,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/6743620873"
+    "osm_url": "https://www.openstreetmap.org/node/6743620873",
+    "osm_timestamp": "2019-08-25T08:55:35Z"
   },
   {
     "id": "osm-node-11128432918",
@@ -11912,7 +12791,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -11932,7 +12813,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/11128432918"
+    "osm_url": "https://www.openstreetmap.org/node/11128432918",
+    "osm_timestamp": "2023-08-19T17:18:59Z"
   },
   {
     "id": "osm-node-13662469354",
@@ -11978,7 +12860,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -11998,7 +12882,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13662469354"
+    "osm_url": "https://www.openstreetmap.org/node/13662469354",
+    "osm_timestamp": "2026-03-19T17:20:55Z"
   },
   {
     "id": "osm-node-14273256736",
@@ -12044,7 +12929,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -12064,7 +12951,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14273256736"
+    "osm_url": "https://www.openstreetmap.org/node/14273256736",
+    "osm_timestamp": "2026-10-11T12:19:33Z"
   },
   {
     "id": "osm-way-1382932953",
@@ -12110,7 +12998,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -12130,6 +13020,7 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/1382932953"
+    "osm_url": "https://www.openstreetmap.org/way/1382932953",
+    "osm_timestamp": "2026-02-27T16:56:41Z"
   }
 ]

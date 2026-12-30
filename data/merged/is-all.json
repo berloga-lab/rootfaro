@@ -1,5 +1,143 @@
 [
   {
+    "id": "osm-node-3570378893",
+    "name": "Segull 67 Brewery",
+    "name_is_fallback": false,
+    "lat": 66.150589,
+    "lon": -18.904132,
+    "region_id": "is-all",
+    "country": "IS",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Th-Sa 15:00-22:00",
+      "self_service": null,
+      "raw": "Th-Sa 15:00-22:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Vetrarbraut 8-10",
+      "postcode": "580",
+      "city": "Siglufjörður",
+      "formatted": "Vetrarbraut 8-10, 580 Siglufjörður"
+    },
+    "contacts": {
+      "website": "https://www.segull67.is/",
+      "phone": "+354 863 2120"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/3570378893",
+    "osm_timestamp": "2024-04-20T16:26:13Z"
+  },
+  {
+    "id": "osm-node-5259762524",
+    "name": "Bruggsmiðjan Kaldi",
+    "name_is_fallback": false,
+    "lat": 65.944077,
+    "lon": -18.357812,
+    "region_id": "is-all",
+    "country": "IS",
+    "categories": [
+      "producer"
+    ],
+    "craft": "brewery",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "drinks"
+    ],
+    "products_l2": [
+      "beer"
+    ],
+    "products_confirmed": [
+      "beer"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Th-Sa 11:00-21:00; Su-We 11:00-20:00",
+      "self_service": null,
+      "raw": "Th-Sa 11:00-21:00; Su-We 11:00-20:00"
+    },
+    "payments": [],
+    "address": {
+      "street": "Öldugata 22",
+      "postcode": "621",
+      "city": null,
+      "formatted": "Öldugata 22, 621"
+    },
+    "contacts": {
+      "website": "https://www.bruggsmidjan.is",
+      "phone": "+354 466 2505"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/5259762524",
+    "osm_timestamp": "2024-04-20T16:26:14Z"
+  },
+  {
     "id": "osm-way-304853615",
     "name": "Móðir Jörð",
     "name_is_fallback": false,
@@ -37,7 +175,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": true,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -57,7 +197,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/304853615"
+    "osm_url": "https://www.openstreetmap.org/way/304853615",
+    "osm_timestamp": "2020-04-26T20:36:09Z"
   },
   {
     "id": "osm-node-13244640184",
@@ -101,7 +242,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": true,
@@ -121,7 +264,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13244640184"
+    "osm_url": "https://www.openstreetmap.org/node/13244640184",
+    "osm_timestamp": "2025-10-19T21:15:45Z"
   },
   {
     "id": "osm-node-4035420112",
@@ -167,7 +311,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -187,7 +333,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/4035420112"
+    "osm_url": "https://www.openstreetmap.org/node/4035420112",
+    "osm_timestamp": "2021-03-28T01:37:59Z"
   },
   {
     "id": "osm-way-106469350",
@@ -233,7 +380,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -253,7 +402,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/way/106469350"
+    "osm_url": "https://www.openstreetmap.org/way/106469350",
+    "osm_timestamp": "2026-05-06T07:07:20Z"
   },
   {
     "id": "osm-node-13418211308",
@@ -299,7 +449,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -319,7 +471,8 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/13418211308"
+    "osm_url": "https://www.openstreetmap.org/node/13418211308",
+    "osm_timestamp": "2025-12-30T14:04:03Z"
   },
   {
     "id": "osm-node-9931840656",
@@ -368,7 +521,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": "meat, ice cream",
     "organic": false,
@@ -388,7 +543,8 @@
       "has_confirmed_products": false
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9931840656"
+    "osm_url": "https://www.openstreetmap.org/node/9931840656",
+    "osm_timestamp": "2022-08-23T13:25:38Z"
   },
   {
     "id": "osm-node-14088447620",
@@ -434,7 +590,9 @@
       "tasting": false,
       "tours": false,
       "parking": false,
-      "workshops": false
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
     },
     "notes": null,
     "organic": false,
@@ -454,6 +612,7 @@
       "has_confirmed_products": true
     },
     "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/14088447620"
+    "osm_url": "https://www.openstreetmap.org/node/14088447620",
+    "osm_timestamp": "2026-08-11T20:47:55Z"
   }
 ]

@@ -86,13 +86,6 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-node-10242582952",
-    "name": "Apis LT",
-    "region_id": "lt-all",
-    "osm_url": "https://www.openstreetmap.org/node/10242582952",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-10589471199",
     "name": "Фермерский автомат",
     "region_id": "lt-all",
@@ -100,18 +93,23 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-11151146105",
-    "name": "Bear&Boar Brewery",
-    "region_id": "lt-all",
-    "osm_url": "https://www.openstreetmap.org/node/11151146105",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-11167389511",
     "name": "Bear and Boar - Brewery Taproom",
     "region_id": "lt-all",
     "osm_url": "https://www.openstreetmap.org/node/11167389511",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Vilnius",
+      "addr:contact": "yes",
+      "addr:housenumber": "22",
+      "addr:postcode": "01402",
+      "addr:street": "Vilniaus g.",
+      "check_date": "2025-12-22",
+      "contact:instagram": "bearboar.taproom",
+      "craft": "brewery",
+      "name": "Bear and Boar - Brewery Taproom",
+      "opening_hours": "Mo-Th 18:00-23:00; Fr 18:00-02:00; Sa 16:00-02:00; Su 16:00-00:00"
+    },
+    "quarantine_reason": "hospitality_no_contacts_or_takeaway"
   },
   {
     "id": "osm-node-11964950965",

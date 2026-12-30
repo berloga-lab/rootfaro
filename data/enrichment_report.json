@@ -1,40 +1,53 @@
 {
-  "updated_at": "2026-12-30T11:34:45Z",
-  "queue_total": 570,
+  "updated_at": "2026-12-30T11:46:16Z",
+  "queue_total": 716,
   "queue_remaining": 0,
-  "checked_this_run": 570,
-  "ok_this_run": 518,
+  "checked_this_run": 716,
+  "ok_this_run": 699,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
-  "non_direct_this_run": 1,
+  "non_direct_this_run": 3,
   "under_construction_this_run": 0,
   "parked_this_run": 0,
-  "dead_this_run": 4,
+  "dead_this_run": 7,
   "ssl_error_this_run": 1,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 46,
-  "total_cached_sites": 18909,
-  "enriched_points": 636,
-  "added_product_tags": 351,
-  "translated_notes_points": 24,
+  "error_this_run": 6,
+  "total_cached_sites": 18925,
+  "enriched_points": 849,
+  "added_product_tags": 1836,
+  "translated_notes_points": 99,
   "newly_translated_notes": 0,
-  "excluded_non_direct_total": 3,
-  "under_construction_sites_total": 0,
+  "excluded_non_direct_total": 9,
+  "under_construction_sites_total": 1,
   "directory_sites_total": 0,
-  "dead_sites_total": 68,
-  "ssl_sites_total": 24,
-  "pending_recheck_total": 170,
-  "review_broken_with_products_total": 63,
+  "dead_sites_total": 149,
+  "ssl_sites_total": 28,
+  "pending_recheck_total": 169,
+  "review_broken_with_products_total": 91,
   "review_broken_with_products_by_category": {
-    "dead_or_abandoned": 62,
-    "parked_or_abandoned": 1
+    "dead_or_abandoned": 82,
+    "parked_or_abandoned": 8,
+    "under_construction": 1
   },
   "review_broken_with_products": [
     {
-      "id": "osm-node-3447281063",
-      "name": "Archi cerveza natural",
-      "country": "ES",
-      "url": "http://www.cervezaarchi.com",
+      "id": "osm-node-8811646349",
+      "name": "Abildskær økologiske gårdbutik",
+      "country": "DK",
+      "url": "https://abildskaergaard.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "meat_general"
+      ]
+    },
+    {
+      "id": "osm-node-10935337700",
+      "name": "Bangsbo Brewing Company",
+      "country": "DK",
+      "url": "https://bangsbobrewing.dk/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -43,10 +56,10 @@
       ]
     },
     {
-      "id": "osm-node-11369510238",
-      "name": "Barley & Co",
-      "country": "ES",
-      "url": "https://www.barley-co.com",
+      "id": "osm-node-10801530764",
+      "name": "Beer By Andersen",
+      "country": "DK",
+      "url": "https://www.beerbyandersen.com/f",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -55,718 +68,22 @@
       ]
     },
     {
-      "id": "osm-node-3064960271",
-      "name": "Bodega y Viñedos Gosálbez Orti",
-      "country": "ES",
-      "url": "https://www.qubel.com/",
+      "id": "osm-node-4422966379",
+      "name": "Brogaardens Økologiske Angus",
+      "country": "DK",
+      "url": "http://www.brogaarden.nu/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "wine"
+        "beef"
       ]
     },
     {
-      "id": "osm-node-9169135782",
-      "name": "Bodegas Navarro Lopez",
-      "country": "ES",
-      "url": "https://www.navarrolopez.com/compania.php",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-13524190745",
-      "name": "Bodegas Osborne",
-      "country": "ES",
-      "url": "https://www.tomelloso.es/negocios/www.osborne.es",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10121281010",
-      "name": "Cervezas Enigma",
-      "country": "ES",
-      "url": "http://www.cervezasenigma.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-12747638335",
-      "name": "Con la miel en los labios",
-      "country": "ES",
-      "url": "https://conlamielenloslabios.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-12595769015",
-      "name": "DVT España",
-      "country": "ES",
-      "url": "http://www.dvt.biz/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9272895855",
-      "name": "El Maestro Cervecero",
-      "country": "ES",
-      "url": "http://elmaestrocervecero.es/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-754264014",
-      "name": "José Luis Ferrer",
-      "country": "ES",
-      "url": "https://www.vinosferrer.com/en/contact-us/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9846784005",
-      "name": "La Bicha",
-      "country": "ES",
-      "url": "https://www.cervezaslabicha.com",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-10121268080",
-      "name": "Nómada Brewing",
-      "country": "ES",
-      "url": "https://brewandhub.es/clientes/nomada/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-2100371527",
-      "name": "Porter",
-      "country": "ES",
-      "url": "http://pouetgaleteria.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-12623306360",
-      "name": "Vinícola de Tomelloso",
-      "country": "ES",
-      "url": "https://vinicolatomelloso.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9799842977",
-      "name": "A Cova da Serpe",
-      "country": "ES",
-      "url": "https://www.acovadaserpe.es/",
-      "status": "parked",
-      "reason": "gambling_hijack",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-10657648324",
-      "name": "Administracion",
-      "country": "ES",
-      "url": "https://www.bodegasanmartin.com/es/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9286750721",
-      "name": "Alma del Cerrato",
-      "country": "ES",
-      "url": "https://almadelcerrato.es/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9727117352",
-      "name": "Bienvenido Mr. Marshall",
-      "country": "ES",
-      "url": "https://www.bienvenidomistermarshall.beer/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-13377952883",
-      "name": "Bodegas Bretón Criadores",
-      "country": "ES",
-      "url": "https://www.bodegasbreton.com",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-847340391",
-      "name": "Bodegas Briones Baniandrés",
-      "country": "ES",
-      "url": "http://www.apricus.es/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4680426382",
-      "name": "Bodegas Campo Redonso SL",
-      "country": "ES",
-      "url": "http://www.bodegacamporedondo.es",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9313371570",
-      "name": "Bodegas Hijos de Antonio Polo",
-      "country": "ES",
-      "url": "http://aldealbar.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-490312390",
-      "name": "Bodegas Muntra",
-      "country": "ES",
-      "url": "http://www.bodegasmuntra.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-850682631",
-      "name": "Bodegas Nexus & Frontaura",
-      "country": "ES",
-      "url": "https://www.bodegasfrontaura.com/es/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-244764443",
-      "name": "Bodegas Raso Huete",
-      "country": "ES",
-      "url": "https://www.bodegasrasohuete.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-429630633",
-      "name": "Bodegas San Martin",
-      "country": "ES",
-      "url": "https://www.bodegasanmartin.com/es/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9286735145",
-      "name": "Bresañ Cerveza Artesanal",
-      "country": "ES",
-      "url": "http://bresan.es",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-8237574519",
-      "name": "Casa Patau",
-      "country": "ES",
-      "url": "https://casapatau.com/ca/content/4-about-us",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-8917325228",
-      "name": "Cazurra Brew Pub",
-      "country": "ES",
-      "url": "https://cazurra.beer/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-272060900",
-      "name": "Celler Cooperatiu de La Granada i agrobotiga El racó del celler",
-      "country": "ES",
-      "url": "http://www.cellerlagranada.com/cellercooperatiu_agrobotiga.htm",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9799757951",
-      "name": "Cervexa Aloumiña",
-      "country": "ES",
-      "url": "https://www.aloumiña.gal/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9799666617",
-      "name": "Cervexa San Xoán",
-      "country": "ES",
-      "url": "https://www.sanxoan.beer",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9624579390",
-      "name": "Cervexa Xistral",
-      "country": "ES",
-      "url": "https://www.cervexaxistral.com",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-12296094221",
-      "name": "Cerveza La Cierva",
-      "country": "ES",
-      "url": "https://www.cervezacierva.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9291241436",
-      "name": "Cervezas Bermeja",
-      "country": "ES",
-      "url": "https://www.cervezasbermeja.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9385814089",
-      "name": "Cervezas El Ayla",
-      "country": "ES",
-      "url": "https://www.cervezasayla.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9261421508",
-      "name": "Cervezas Fergar",
-      "country": "ES",
-      "url": "https://www.cervezasfergar.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9286561457",
-      "name": "Cervezas Pato Nero",
-      "country": "ES",
-      "url": "https://www.patonero.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9915324321",
-      "name": "Cervezoya",
-      "country": "ES",
-      "url": "https://www.cervezoya.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-11741706104",
-      "name": "Cierzo Brewing",
-      "country": "ES",
-      "url": "https://cierzobrewing.com",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9893415391",
-      "name": "Den & Luk",
-      "country": "ES",
-      "url": "https://cerveceria-den-luk.negocio.site/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-5592343002",
-      "name": "Formatgeria Mas Alba",
-      "country": "ES",
-      "url": "https://masalba.cat/es/formatgeria/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "cheese"
-      ]
-    },
-    {
-      "id": "osm-node-9699901392",
-      "name": "Galician Brew",
-      "country": "ES",
-      "url": "https://www.galicianbrew.com",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9698993048",
-      "name": "In Peccatum Craft Beer",
-      "country": "ES",
-      "url": "http://inpeccatum.beer",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9690046339",
-      "name": "La Ferrolana",
-      "country": "ES",
-      "url": "https://laferrolana.com",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-850682636",
-      "name": "Manchón & Mieres Bodega",
-      "country": "ES",
-      "url": "https://www.manchonmieres.es/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9900404409",
-      "name": "Mitika Beer",
-      "country": "ES",
-      "url": "https://www.mitika.beer",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9799580702",
-      "name": "Monte Rei",
-      "country": "ES",
-      "url": "http://ecomonterei.com",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9335402701",
-      "name": "Old Skull Beer",
-      "country": "ES",
-      "url": "http://oldskullbeer.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-13355294287",
-      "name": "Pyrene Brewing Co.",
-      "country": "ES",
-      "url": "https://pyrenebeer.com",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-13876577006",
-      "name": "Sacromel",
-      "country": "ES",
-      "url": "https://sacromel.es/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-9442620721",
-      "name": "Txorierri Garagardoak",
-      "country": "ES",
-      "url": "https://txg.eus/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-547107826",
-      "name": "Vins de Taller",
-      "country": "ES",
-      "url": "https://www.vinsdetaller.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-850682637",
-      "name": "Viñas del Jaro",
-      "country": "ES",
-      "url": "https://www.vinosiberian.com/es/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10121299777",
-      "name": "Vulturis",
-      "country": "ES",
-      "url": "https://www.cervezavulturis.com",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9907264387",
-      "name": "Xorta",
-      "country": "ES",
-      "url": "https://www.xorta.net",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-564115752",
-      "name": "Bodegas José Molina",
-      "country": "ES",
-      "url": "http://www.bodegasjosemolina.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-6207844342",
-      "name": "Bodegas mil300",
-      "country": "ES",
-      "url": "https://www.bodegamil300.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9261458961",
-      "name": "Cervezas Besaro",
-      "country": "ES",
-      "url": "https://www.cervezabesaro.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-11901992387",
-      "name": "La Piñonera",
-      "country": "ES",
-      "url": "https://lapinonera.es",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-380690355",
-      "name": "Adega Quintas de Melgaço",
-      "country": "PT",
-      "url": "https://www.quintasdemelgaco.pt/PT/welcome/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-881127603",
-      "name": "Junior Jacques",
-      "country": "PT",
-      "url": "https://juniorjacques.pt/wp/en/homepage/",
+      "id": "osm-node-11854175899",
+      "name": "Brænderiets Krostue",
+      "country": "DK",
+      "url": "https://bllb.dk/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -775,241 +92,1304 @@
       ]
     },
     {
-      "id": "osm-way-759817547",
-      "name": "Quinta das Amendoeiras",
-      "country": "PT",
-      "url": "https://www.negreirostinto.com/",
+      "id": "osm-node-8995668535",
+      "name": "Bølle Æbler",
+      "country": "DK",
+      "url": "https://xn--bllebler-m0a0p.dk/g-rdbutikken",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "apples"
+      ]
+    },
+    {
+      "id": "osm-node-9043670512",
+      "name": "Børkop Bryghus",
+      "country": "DK",
+      "url": "https://fribryg.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9283167395",
+      "name": "DK Kød",
+      "country": "DK",
+      "url": "https://xn--grillkd-v1a.dk/",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "meat_general"
+      ]
+    },
+    {
+      "id": "osm-node-10132660652",
+      "name": "Fantastbryg",
+      "country": "DK",
+      "url": "http://fantastbryg.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-8659214761",
+      "name": "Frugtplantagen Hellas",
+      "country": "DK",
+      "url": "http://hellas-frugt.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-8720094161",
+      "name": "Gikisa",
+      "country": "DK",
+      "url": "https://xn--gikisa-kirsebrsaft-0ub.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "juice"
+      ]
+    },
+    {
+      "id": "osm-node-9339143798",
+      "name": "Hebbelstrup Vingård",
+      "country": "DK",
+      "url": "https://www.hebbelstrupvingaard.dk/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
         "wine"
       ]
+    },
+    {
+      "id": "osm-node-8121277143",
+      "name": "Hegnsholt Friland",
+      "country": "DK",
+      "url": "https://hegnsholtfriland.dk/",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "meat_general"
+      ]
+    },
+    {
+      "id": "osm-node-8643615688",
+      "name": "Hennegaard",
+      "country": "DK",
+      "url": "https://www.henne-gaard.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "meat_general"
+      ]
+    },
+    {
+      "id": "osm-node-4354802333",
+      "name": "Hesselkildegaard",
+      "country": "DK",
+      "url": "http://www.hesselkildegaard.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "fruit",
+        "apples"
+      ]
+    },
+    {
+      "id": "osm-node-10741944194",
+      "name": "Hjort Beer House",
+      "country": "DK",
+      "url": "https://hjortbeer.dk/da_dk/hjort-beer-house/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-10712095956",
+      "name": "Holtensminde Vingaard",
+      "country": "DK",
+      "url": "https://holtensminde.dk/",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-8922357775",
+      "name": "Højbogård",
+      "country": "DK",
+      "url": "https://www.hojbogard.dk/G%C3%A5rdsalg.html",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beef"
+      ]
+    },
+    {
+      "id": "osm-node-8813095387",
+      "name": "Jensens Frilandsgrise",
+      "country": "DK",
+      "url": "https://www.jensensfrilandsgrise.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "pork"
+      ]
+    },
+    {
+      "id": "osm-node-8894788910",
+      "name": "Juels Bryg Karleby bryghus",
+      "country": "DK",
+      "url": "http://juelsbryg.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9157714026",
+      "name": "Kildemarksgården Gårdbutik",
+      "country": "DK",
+      "url": "https://kildemarksgaarden.com/gaardbutik",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "potatoes",
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-9070797996",
+      "name": "Lærkehaven",
+      "country": "DK",
+      "url": "https://xn--lrkehaven-g3a.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-8999781057",
+      "name": "Mad Molly",
+      "country": "DK",
+      "url": "https://www.madmolly.beer/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9206219637",
+      "name": "Marys Vin & Bøf",
+      "country": "DK",
+      "url": "https://xn--marysvinogbf-5jb.dk/",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-9233656652",
+      "name": "Møllevanglimousine",
+      "country": "DK",
+      "url": "https://www.xn--mllevanglimousine-00b.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beef"
+      ]
+    },
+    {
+      "id": "osm-node-6662708462",
+      "name": "Møn Langebæk Biavlerforening Skolebigård",
+      "country": "DK",
+      "url": "https://moen-langebaekbiavlerforening.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-8809516145",
+      "name": "Nagelsbjerg Vin",
+      "country": "DK",
+      "url": "https://nagelsbjergvin.dk/",
+      "status": "under_construction",
+      "reason": "under_construction",
+      "category": "under_construction",
+      "products_l2": [
+        "wine",
+        "cider",
+        "apples"
+      ]
+    },
+    {
+      "id": "osm-node-9053748689",
+      "name": "Nygård",
+      "country": "DK",
+      "url": "https://nygaard24.dk/category/slider-ikke-synlig/koedsalg/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "meat_general"
+      ]
+    },
+    {
+      "id": "osm-node-9325446689",
+      "name": "Næsbydale Vingård",
+      "country": "DK",
+      "url": "https://www.naesbydale.dk/k",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-8996518628",
+      "name": "Nørreløkkegård",
+      "country": "DK",
+      "url": "http://xn--nrrelkkegrden-xfb0ze.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-9270239223",
+      "name": "Oak River Farm",
+      "country": "DK",
+      "url": "https://oakriverfarm.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "sausages"
+      ]
+    },
+    {
+      "id": "osm-node-4536678550",
+      "name": "Olsens",
+      "country": "DK",
+      "url": "http://www.olsenfrugt.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "apples"
+      ]
+    },
+    {
+      "id": "osm-node-8840379583",
+      "name": "Raade fjerkræfarm",
+      "country": "DK",
+      "url": "https://densønderjyskelandkylling.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "poultry"
+      ]
+    },
+    {
+      "id": "osm-node-9043670501",
+      "name": "Ravnsminde",
+      "country": "DK",
+      "url": "https://ravnsminde.com/gaardudsalg/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "poultry",
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-13625288616",
+      "name": "Reinholds snapser",
+      "country": "DK",
+      "url": "http://snapser.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-8646922554",
+      "name": "Samsø Torv Niels Vinther",
+      "country": "DK",
+      "url": "https://www.samsoetorv.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-9278394199",
+      "name": "Sjaiber",
+      "country": "DK",
+      "url": "https://www.sjaiber.net/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-8900721811",
+      "name": "Stald Kærsgård",
+      "country": "DK",
+      "url": "https://skole.lf.dk/besoeg-en-landmand/5000-5999/5700-stald-kaersgaard",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "meat_general"
+      ]
+    },
+    {
+      "id": "osm-node-13017210669",
+      "name": "Stenbakke Vin",
+      "country": "DK",
+      "url": "https://stenbakkevin.dk/",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-9169315726",
+      "name": "Sølager Værksteder Kødformidler",
+      "country": "DK",
+      "url": "https://www.halsnaes.dk/vaerkstederne/landbrug",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "meat_general"
+      ]
+    },
+    {
+      "id": "osm-node-8188121286",
+      "name": "The Cat And Barrel",
+      "country": "DK",
+      "url": "https://www.thecatandbarrel.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-8699670768",
+      "name": "Thorning Bryghus",
+      "country": "DK",
+      "url": "http://thorningbryghus.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9044360311",
+      "name": "Toftegården",
+      "country": "DK",
+      "url": "https://toftegaarden.albertslund.dk/toftegarden/gardbutik/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "meat_general"
+      ]
+    },
+    {
+      "id": "osm-node-3745442453",
+      "name": "Vester Ulslev Vingaard",
+      "country": "DK",
+      "url": "https://www.vesterulslevvin.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-8848947268",
+      "name": "Warpigs Brewpub Bryggeri",
+      "country": "DK",
+      "url": "https://warpigs.dk/eat-drink/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-8899169274",
+      "name": "Warwik Bryghus",
+      "country": "DK",
+      "url": "https://warwik.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9339143766",
+      "name": "Zenas Pedersholt",
+      "country": "DK",
+      "url": "https://zenas.dk/",
+      "status": "parked",
+      "reason": "placeholder_or_unconnected",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "meat_general"
+      ]
+    },
+    {
+      "id": "osm-node-9995236606",
+      "name": "Пасека • Мёд",
+      "country": "DK",
+      "url": "https://bornholmerbi.dk/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-7018672163",
+      "name": "Joenbruu Beer Company",
+      "country": "FI",
+      "url": "https://www.joenbruu.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-12670717474",
+      "name": "Kirkkonummen Mehiläistuote",
+      "country": "FI",
+      "url": "https://mehilaistuote.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-9868222531",
+      "name": "Naantalin Hunaja",
+      "country": "FI",
+      "url": "http://www.naantalinhunaja.fi/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-way-1110764867",
+      "name": "Paloaseman panimo",
+      "country": "FI",
+      "url": "https://www.paloasemanpanimo.fi/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-10544065218",
+      "name": "The Smiling Dutchman Kombucha",
+      "country": "FI",
+      "url": "https://www.smilingdutchman.net/contact",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9124055964",
+      "name": "Thors Gård",
+      "country": "FI",
+      "url": "https://www.thorsgard.fi/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-way-504568991",
+      "name": "Vakka-Suomen Panimo",
+      "country": "FI",
+      "url": "http://www.vasp.fi/fi/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-12670761141",
+      "name": "Vallinmäen tila",
+      "country": "FI",
+      "url": "https://www.vallinmaentila.fi/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-10271206293",
+      "name": "Matilde",
+      "country": "LV",
+      "url": "https://visit.valmiera.lv/objekti/vina-daritava-matilde/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-10983649722",
+      "name": "Užavas alus",
+      "country": "LV",
+      "url": "https://ww.uzavas-alus.lv",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6717821904",
+      "name": "Vecmuižas Alus darītava",
+      "country": "LV",
+      "url": "http://vmuiza.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-293971609",
+      "name": "Ego Brygghus",
+      "country": "NO",
+      "url": "https://www.ego-brygghus.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3958757968",
+      "name": "Eiker ølfabrikk",
+      "country": "NO",
+      "url": "https://www.eikerfab.com/",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3964096191",
+      "name": "Hadeland Håndverksbryggeri",
+      "country": "NO",
+      "url": "http://hadelandhandverksbryggeri.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-7524457947",
+      "name": "Hardanger Handbryggeri",
+      "country": "NO",
+      "url": "http://handbryggeri.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3828919457",
+      "name": "Kofoedbryggeriet",
+      "country": "NO",
+      "url": "https://www.kofoedbryggeriet.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-393494874",
+      "name": "Laagen Bryggeri",
+      "country": "NO",
+      "url": "http://laagenbryggeri.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3987095501",
+      "name": "Lillehammer Bryggeri",
+      "country": "NO",
+      "url": "https://www.lillehammerbryggeri.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-1877857604",
+      "name": "Lofoten Gårdsysteri",
+      "country": "NO",
+      "url": "https://www.lofoten-gardsysteri.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-3986515883",
+      "name": "Lysefjorden Mikrobryggeri",
+      "country": "NO",
+      "url": "https://www.lysefjordenmikrobryggeri.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-11254942992",
+      "name": "Myken destilleri AS",
+      "country": "NO",
+      "url": "https://www.mykendestilleri.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-3992202598",
+      "name": "Oppdal Brygghus",
+      "country": "NO",
+      "url": "http://oppdalbrygghus.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3987059802",
+      "name": "Rena Bryggeri",
+      "country": "NO",
+      "url": "https://renabryggeri.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3844916459",
+      "name": "Skavli Brygghus",
+      "country": "NO",
+      "url": "http://www.skavli.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-5008196787",
+      "name": "Skånaliseter gårdsysteri",
+      "country": "NO",
+      "url": "http://www.skanaliseter.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-3844368712",
+      "name": "Stolt Bryggeri",
+      "country": "NO",
+      "url": "https://stoltbryggeri.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3844929512",
+      "name": "Sundbytunet",
+      "country": "NO",
+      "url": "https://www.sundbytunet.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-224736260",
+      "name": "To Tårn Bryggeri",
+      "country": "NO",
+      "url": "https://www.totaarn.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3842750180",
+      "name": "Tonga Gardsbryggeri",
+      "country": "NO",
+      "url": "https://tongabrygg.no/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4602190639",
+      "name": "Крафтовая пивоварня",
+      "country": "NO",
+      "url": "http://odalsbryggeriet.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4870645443",
+      "name": "Beer Studio",
+      "country": "SE",
+      "url": "https://www.beerstudio.se/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-550893603",
+      "name": "Orsholms brygghus",
+      "country": "SE",
+      "url": "http://orsholmsbrygghus.se/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-555017973",
+      "name": "Björröds Ägg",
+      "country": "SE",
+      "url": "http://www.bjorrodsagg.se/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs"
+      ]
+    },
+    {
+      "id": "osm-node-6319371835",
+      "name": "Carlskrona Bryggeri",
+      "country": "SE",
+      "url": "http://carlskronabryggeri.se/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4754991322",
+      "name": "DalsSpira Mejeri",
+      "country": "SE",
+      "url": "http://www.dalsspira.se/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "dairy_general"
+      ]
+    },
+    {
+      "id": "osm-node-6321894872",
+      "name": "Gårdsbutik Skarhults slott",
+      "country": "SE",
+      "url": "http://skarhult.se/41/skarhult/gardsbutik",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs"
+      ]
+    },
+    {
+      "id": "osm-node-7589625037",
+      "name": "Hojdens Mejeri",
+      "country": "SE",
+      "url": "https://hojdensmejeri.se/",
+      "status": "parked",
+      "reason": "placeholder_or_unconnected",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "cheese",
+        "bread"
+      ]
+    },
+    {
+      "id": "osm-node-4486252411",
+      "name": "Lindgrens Frukt & Grönt AB",
+      "country": "SE",
+      "url": "http://www.lindgrensgronsaker.se/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-way-844615005",
+      "name": "Lustgårdens Biodling HB",
+      "country": "SE",
+      "url": "https://www.lustgarden.biz/sv-SE",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-way-201864597",
+      "name": "Mjöviks Bageri och Gårdsbutik",
+      "country": "SE",
+      "url": "http://mjoviks.weebly.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "bread"
+      ]
+    },
+    {
+      "id": "osm-way-1422714202",
+      "name": "Sandhems Bryggeri",
+      "country": "SE",
+      "url": "http://www.sandhemsbryggeri.se/index.html",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-8607889609",
+      "name": "Uddevalla Bryggeri",
+      "country": "SE",
+      "url": "https://uddevallabryggeri.se/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4125593058",
+      "name": "Västergården Bryggeri AB",
+      "country": "SE",
+      "url": "http://www.vg-bryggeri.se/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
     }
   ],
   "excluded_non_direct_sample": [
     {
-      "id": "osm-node-12232206882",
-      "name": "Fatalist craft beer bar",
-      "url": "https://fatalistbar.com/",
-      "reason": "chain_or_aggregator_delivery"
+      "id": "osm-node-11865918774",
+      "name": "Barley Field",
+      "url": "https://www.barleyfield.dk/",
+      "reason": "b2b_private_label"
     },
     {
-      "id": "osm-way-1503582924",
-      "name": "Agro Vilanoviña",
-      "url": "https://www.agrovilanoviña.es",
-      "reason": "agrochem_or_b2b_industrial"
+      "id": "osm-node-9203374254",
+      "name": "Branderiet",
+      "url": "https://branderiet.dk/",
+      "reason": "b2b_private_label"
     },
     {
-      "id": "osm-way-966044660",
-      "name": "Bodegas Arzuaga",
-      "url": "https://arzuaganavarro.com/index.php/",
-      "reason": "hotel_spa_hospitality"
+      "id": "osm-node-12887509566",
+      "name": "Bryg365",
+      "url": "https://www.bryg365.dk/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-12887721796",
+      "name": "Hadsund Bryghus",
+      "url": "https://www.hadsund-bryghus.dk/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-8691498418",
+      "name": "Skelleris Webshop",
+      "url": "https://www.skelleris.dk/",
+      "reason": "no_retail_b2b_or_online_only"
+    },
+    {
+      "id": "osm-node-12960230271",
+      "name": "Wild Distillery",
+      "url": "https://wilddistillery.dk/",
+      "reason": "b2b_private_label"
+    },
+    {
+      "id": "osm-node-6216331185",
+      "name": "Ølakademiet",
+      "url": "https://ol-akademiet.no",
+      "reason": "industrial_distributor_network"
+    },
+    {
+      "id": "osm-node-9921061100",
+      "name": "Ekogården i Skrike",
+      "url": "https://ekogardeniskrike.se",
+      "reason": "no_retail_b2b_or_online_only"
+    },
+    {
+      "id": "osm-way-835369481",
+      "name": "Beerbliotek",
+      "url": "https://beerbliotek.com/",
+      "reason": "wide_retail_distribution"
     }
   ],
   "directory_sites_sample": [],
   "dead_sites_sample": [
     {
-      "id": "osm-node-3447281063",
-      "name": "Archi cerveza natural",
-      "url": "http://www.cervezaarchi.com"
+      "id": "osm-node-8811646349",
+      "name": "Abildskær økologiske gårdbutik",
+      "url": "https://abildskaergaard.dk/"
     },
     {
-      "id": "osm-node-11369510238",
-      "name": "Barley & Co",
-      "url": "https://www.barley-co.com"
+      "id": "osm-node-10935337700",
+      "name": "Bangsbo Brewing Company",
+      "url": "https://bangsbobrewing.dk/"
     },
     {
-      "id": "osm-node-3064960271",
-      "name": "Bodega y Viñedos Gosálbez Orti",
-      "url": "https://www.qubel.com/"
+      "id": "osm-node-10801530764",
+      "name": "Beer By Andersen",
+      "url": "https://www.beerbyandersen.com/f"
     },
     {
-      "id": "osm-node-9169135782",
-      "name": "Bodegas Navarro Lopez",
-      "url": "https://www.navarrolopez.com/compania.php"
+      "id": "osm-node-4394714265",
+      "name": "Blåbær Gårdbutik & café",
+      "url": "https://blaabaer.dk/content/14-om-blaabaer"
     },
     {
-      "id": "osm-node-13524190745",
-      "name": "Bodegas Osborne",
-      "url": "https://www.tomelloso.es/negocios/www.osborne.es"
+      "id": "osm-node-4422966379",
+      "name": "Brogaardens Økologiske Angus",
+      "url": "http://www.brogaarden.nu/"
     },
     {
-      "id": "osm-node-10121281010",
-      "name": "Cervezas Enigma",
-      "url": "http://www.cervezasenigma.com/"
+      "id": "osm-node-11854175899",
+      "name": "Brænderiets Krostue",
+      "url": "https://bllb.dk/"
     },
     {
-      "id": "osm-node-12747638335",
-      "name": "Con la miel en los labios",
-      "url": "https://conlamielenloslabios.com/"
+      "id": "osm-node-9038229844",
+      "name": "Butik Aftensol",
+      "url": "https://butik-aftensol.dk/"
     },
     {
-      "id": "osm-node-12595769015",
-      "name": "DVT España",
-      "url": "http://www.dvt.biz/"
+      "id": "osm-node-8995668535",
+      "name": "Bølle Æbler",
+      "url": "https://xn--bllebler-m0a0p.dk/g-rdbutikken"
     },
     {
-      "id": "osm-node-9272895855",
-      "name": "El Maestro Cervecero",
-      "url": "http://elmaestrocervecero.es/"
+      "id": "osm-node-9043670512",
+      "name": "Børkop Bryghus",
+      "url": "https://fribryg.dk/"
     },
     {
-      "id": "osm-way-754264014",
-      "name": "José Luis Ferrer",
-      "url": "https://www.vinosferrer.com/en/contact-us/"
+      "id": "osm-node-9283167395",
+      "name": "DK Kød",
+      "url": "https://xn--grillkd-v1a.dk/"
     },
     {
-      "id": "osm-node-9846784005",
-      "name": "La Bicha",
-      "url": "https://www.cervezaslabicha.com"
+      "id": "osm-node-9581808110",
+      "name": "Davrehøj Økobrug",
+      "url": "https://www.ditlandkoeb.dk/davrehoj/"
     },
     {
-      "id": "osm-node-10121268080",
-      "name": "Nómada Brewing",
-      "url": "https://brewandhub.es/clientes/nomada/"
+      "id": "osm-node-10721818810",
+      "name": "Dragsholm Slot - Herskabsstalden",
+      "url": "https://www.dragsholm-slot.dk/dragsholm-slot/en/dragsholm-slot-food-house/"
     },
     {
-      "id": "osm-node-2100371527",
-      "name": "Porter",
-      "url": "http://pouetgaleteria.com/"
+      "id": "osm-node-10132660652",
+      "name": "Fantastbryg",
+      "url": "http://fantastbryg.com/"
     },
     {
-      "id": "osm-node-12623306360",
-      "name": "Vinícola de Tomelloso",
-      "url": "https://vinicolatomelloso.com/"
+      "id": "osm-node-4455804614",
+      "name": "Fru Hansens",
+      "url": "https://www.fru.dk/hansens/"
     },
     {
-      "id": "osm-node-9799842977",
-      "name": "A Cova da Serpe",
-      "url": "https://www.acovadaserpe.es/"
+      "id": "osm-node-8659214761",
+      "name": "Frugtplantagen Hellas",
+      "url": "http://hellas-frugt.dk/"
     },
     {
-      "id": "osm-node-10657648324",
-      "name": "Administracion",
-      "url": "https://www.bodegasanmartin.com/es/"
+      "id": "osm-node-9311471663",
+      "name": "Galgebakkens Hjortefarm",
+      "url": "https://galgebakkens-smedie.dk/hjortekoed/"
     },
     {
-      "id": "osm-node-9286750721",
-      "name": "Alma del Cerrato",
-      "url": "https://almadelcerrato.es/"
+      "id": "osm-node-8720094161",
+      "name": "Gikisa",
+      "url": "https://xn--gikisa-kirsebrsaft-0ub.dk/"
     },
     {
-      "id": "osm-node-9727117352",
-      "name": "Bienvenido Mr. Marshall",
-      "url": "https://www.bienvenidomistermarshall.beer/"
+      "id": "osm-node-4076927187",
+      "name": "Gothenborg Landkøkken",
+      "url": "https://gothenborg.dk/landkoekken"
     },
     {
-      "id": "osm-node-13377952883",
-      "name": "Bodegas Bretón Criadores",
-      "url": "https://www.bodegasbreton.com"
+      "id": "osm-node-9339143798",
+      "name": "Hebbelstrup Vingård",
+      "url": "https://www.hebbelstrupvingaard.dk/"
     },
     {
-      "id": "osm-way-847340391",
-      "name": "Bodegas Briones Baniandrés",
-      "url": "http://www.apricus.es/"
+      "id": "osm-node-8121277143",
+      "name": "Hegnsholt Friland",
+      "url": "https://hegnsholtfriland.dk/"
     }
   ],
   "ssl_sites_sample": [
     {
-      "id": "osm-way-141079076",
-      "name": "Cervezas Artesanas Quijota",
-      "url": "https://www.cervezasquijota.es"
+      "id": "osm-node-8994285250",
+      "name": "Allégårdens Gårdbutik",
+      "url": "https://www.allegaardenskylling.dk/"
     },
     {
-      "id": "osm-node-4530920044",
-      "name": "Picasso CErvecería",
-      "url": "https://cerveceriapicasso.jimdo.com/"
+      "id": "osm-node-9347124623",
+      "name": "Avijll",
+      "url": "https://www.avijll.dk/"
     },
     {
-      "id": "osm-node-4530920043",
-      "name": "Picasso Sur Cervecería",
-      "url": "https://cerveceriapicasso.jimdo.com/"
+      "id": "osm-node-9223556645",
+      "name": "Fjand Gårdbutik",
+      "url": "https://fjand-gaardbutik.dk/"
     },
     {
-      "id": "osm-way-509256312",
-      "name": "Baias Garagardotegia",
-      "url": "https://baiasgaragardotegia.com/"
+      "id": "osm-node-9301553573",
+      "name": "Frugtplantagen Lyby Strand",
+      "url": "https://www.lybyfrugt.dk/"
     },
     {
-      "id": "osm-node-13332745401",
-      "name": "Basabe Garagardoak",
-      "url": "https://www.basabegaragardoak.eus/"
+      "id": "osm-node-9005329865",
+      "name": "Gløvermosegård",
+      "url": "https://www.youreconomicwebsite.com/glovermosegaard"
     },
     {
-      "id": "osm-way-852225307",
-      "name": "Bodega Matarromera",
-      "url": "https://bodegamatarromera.es/"
+      "id": "osm-node-9878609700",
+      "name": "Kobbersted Jordbær",
+      "url": "https://www.kobberstedjordbær.dk/"
     },
     {
-      "id": "osm-node-2511239992",
-      "name": "Bodega Otto Bestué",
-      "url": "https://bodega-ottobestue.com/"
+      "id": "osm-node-9283167392",
+      "name": "Kræmmergaard",
+      "url": "https://www.xn--krmmergrd-c3af.dk/"
     },
     {
-      "id": "osm-way-119226160",
-      "name": "Bodega Sotes",
-      "url": "https://cooperativadesotes.com/"
+      "id": "osm-node-8809600517",
+      "name": "Lerbjerg skov & vingård",
+      "url": "https://www.lerbjergskov.dk/"
     },
     {
-      "id": "osm-node-13946290690",
-      "name": "Bodegas Bohedal",
-      "url": "https://bohedal.com"
+      "id": "osm-node-9344935742",
+      "name": "Mostballaden",
+      "url": "https://mostballaden.dk"
     },
     {
-      "id": "osm-way-434706522",
-      "name": "Bodegas Cosecheros Reunidos",
-      "url": "https://bodegacosecheros.com/"
+      "id": "osm-node-3799555024",
+      "name": "Nordlund Vingård",
+      "url": "https://www.vincenter.dk/"
     },
     {
-      "id": "osm-node-8736825879",
-      "name": "Bodegas Peique",
-      "url": "https://www.bodegaspeique.com/"
+      "id": "osm-node-8994474834",
+      "name": "Ny Møllegård",
+      "url": "https://defynskegaarde.dk/"
     },
     {
-      "id": "osm-node-9698644834",
-      "name": "Cervexa Nós",
-      "url": "https://www.cervexanos.es"
+      "id": "osm-node-8659214749",
+      "name": "Selsø-øko",
+      "url": "https://xn--sels-ko-t1ab.dk/"
     },
     {
-      "id": "osm-way-345729747",
-      "name": "Compañía Cervecera Peregrina S.L.",
-      "url": "https://www.peregrina.eu/"
+      "id": "osm-node-4724723307",
+      "name": "Sneum Vingård",
+      "url": "https://www.sneumvingaard.com/vineri/"
     },
     {
-      "id": "osm-node-4309556159",
-      "name": "Conservas Iturri",
-      "url": "https://www.conservasiturri.es/"
+      "id": "osm-node-4831787023",
+      "name": "Verningelund",
+      "url": "https://verningelund.dk/"
     },
     {
-      "id": "osm-node-9525154266",
-      "name": "Dominio del Águila",
-      "url": "https://www.dominiodelaguila.com/"
+      "id": "osm-node-8809516117",
+      "name": "Vinhuset Gabriel",
+      "url": "https://www.vh-gabriel.dk/"
     },
     {
-      "id": "osm-node-8736825886",
-      "name": "Estévez Bodegas y Viñedos",
-      "url": "https://www.estevezbodegas.com/"
+      "id": "osm-way-249841223",
+      "name": "Virklund Bryghus",
+      "url": "https://www.virklundbryghus.dk/"
     },
     {
-      "id": "osm-node-9757861537",
-      "name": "Gar&Gar",
-      "url": "https://www.garandgar.com"
+      "id": "osm-node-10828041181",
+      "name": "Âvijll - Vådrummet",
+      "url": "https://www.avijll.dk/"
     },
     {
-      "id": "osm-node-10115758715",
-      "name": "Tierra de Cubas",
-      "url": "https://www.tierradecubas.es/"
+      "id": "osm-node-8801116107",
+      "name": "Narva Pruulikoda",
+      "url": "https://www.narvapruulikoda.ee/"
     },
     {
-      "id": "osm-way-208187303",
-      "name": "U més U",
-      "url": "https://umesufantres.com/"
+      "id": "osm-way-1007788854",
+      "name": "Tanker",
+      "url": "https://tankerbrewery.com/"
     },
     {
-      "id": "osm-node-12709328629",
-      "name": "Agrimesa",
-      "url": "https://www.agrimesa.org/"
+      "id": "osm-node-4417332538",
+      "name": "Suutalan mansikkatalo",
+      "url": "https://www.mansikkatalo.fi/"
     }
   ]
 }
