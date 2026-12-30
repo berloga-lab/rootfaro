@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.48 — EXTRACT_VERSION=20 Re-Enrich Queue, Multi-Region Filter, Closed/E-Commerce Filters)
+RootFaro Bot-Enricher (v1.50 — Camping/Glamping/Holiday-Park Resort Filter, French Lieu-dit Addresses & Preserves)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.48 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.50 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -508,6 +508,26 @@ ROOM_BOOKING_RE = re.compile(
 
 BATHHOUSE_LEISURE_CUE_RE = re.compile(
     r"(?<![^\W\d_])(?:баня|банька|лазня|сауна|sauna|чан(?:и|ы)?|котедж\w*|коттедж\w*|будиночк\w*|домик\w*|басейн|бассейн|альтанк\w*|беседк\w*)(?![^\W\d_])",
+    re.I,
+)
+
+CAMPING_CORE_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"camping|campingplatz|campeggio|agricampeggio|glamping|"
+    r"holiday\s+park|ferienpark|vakantiepark|villaggio\s+turistico|"
+    r"кемпинг\w*|глэмпинг\w*|кемпінг\w*|глемпінг\w*"
+    r")(?![^\W\d_])",
+    re.I,
+)
+
+CAMPING_LODGING_EXTRA_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"glamping|tende\s+glamping|safari\s*tents?|safaritent\w*|lodge\s*tents?|"
+    r"area\s+(?:sosta\s+)?camper|sosta\s+camper|camper\s+parking|camperplaats|wohnmobilstellpl[aä]tz\w*|aire\s+de\s+camping[\-\s]?car|"
+    r"appartamenti|apartments?|ferienwohnung\w*|vakantiehuis\w*|bungalows?|mobilhomes?|case\s+mobili|piazzole|"
+    r"prezzi\s*(?:\+|e|&)\s*prenotaz\w*|prenota\s+ora|book\s+your\s+stay|tarifs?\s*(?:&|et)\s*r[eé]servation|"
+    r"апартамент\w*|парковка\s+для\s+кемперов|палатки\s+для\s+глэмпинга"
+    r")(?![^\W\d_])",
     re.I,
 )
 
@@ -1020,14 +1040,14 @@ def _build_extra_site_product_rules() -> list[tuple[re.Pattern[str], str, str]]:
     raw_specs: list[tuple[tuple[str, ...], str]] = [
         # Beef (Ferme de la Gourdaine: viande de boeuf Aubrac; Hukanmäen tila: Highland / naudanliha)
         (("beef", "meat"), r"(?<![a-zäöüßåæø])(?:viande\s+de\s+b(?:oe|œ)uf|b(?:oe|œ)uf\s+(?:aubrac|charolais|limousin|bio)|naudanliha\w*|highland[\s\-–—]+(?:beef|(?:laatu)?liha\w*|nauta\w*|cattle)|oksekød|nötkött|storfekjøtt|carne\s+bovina)(?![a-zäöüßåæø])"),
-        # Preserves / jarred meals (Ferme de la Gourdaine: plats cuisinés, bocaux, conserves)
-        (("preserves", "pantry"), r"(?<![a-zäöüßåæø])(?:plats\s+cuisinés?|bocaux|conserves?\s+(?:fermières?|artisanales?|maison)|eingewecktes?|eingemachtes?)(?![a-zäöüßåæø])"),
+        # Preserves / jarred meals / Mediterranean pantry jars (olives, tapenade, pesto, sauces, sun-dried tomatoes, terrines)
+        (("preserves", "pantry"), r"(?<![a-zäöüßåæø])(?:plats\s+cuisinés?|bocaux|conserves?\s+(?:fermières?|artisanales?|maison)|eingewecktes?|eingemachtes?|tapenade|olives?\s+(?:en\s+saumure|dénoyautées?|noires?|vertes?|marinées?|à\s+l['’]huile)|tomates?\s+séchées?|caviar\s+d['’]aubergines?|sauces?\s+(?:pesto|basilic|tomate|arrabbiata|aubergines?|provençale|corse|maison|artisanale)|pesto|antipasti|sott['’]?olio|terrines?|rillettes?)(?![a-zäöüßåæø])"),
         # Ice cream (Lille Fjordgaard: hjemmelavet is / isbutik / gårdsglass / gelato)
         (("ice_cream", "dairy"), r"(?<![a-zäöüßåæøа-яё])(?:hjemmelavet\s+is|gård[\-\s]?is|isbutik|isbod|gårdsglass|glassbar|gelato\s+artigianale|bauernhofeis|hofeis|boerderij[\-\s]?ijs|glaces?\s+fermières?|домашне\w*\s+морожен\w*|лавк\w*\s+мороженого)(?![a-zäöüßåæøа-яё])"),
         # Eggs (Röe Gård: ägg; Nordic/FI)
         (("eggs",), r"(?<![a-zäöüßåæø])(?:ägg|æg|gårdsägg|kananmun(?:at|ia))(?![a-zäöüßåæø])"),
         # Vegetable / olive / rapeseed oil (Röe Gård: rapsolja; Frantoio Sammartino: olio extravergine)
-        (("oil",), r"(?<![a-zäöüßåæø])(?:rapsolja|rapsolie|rypsiöljy|olio\s+extravergine|olio\s+d['’]oliva|frantoio\s+oleario|kallpressad\s+olja)(?![a-zäöüßåæø])"),
+        (("oil",), r"(?<![a-zäöüßåæø])(?:rapsolja|rapsolie|rypsiöljy|olio\s+extravergine|olio\s+d['’]oliva|frantoio\s+oleario|huile\s+d[\'’]olive|kallpressad\s+olja)(?![a-zäöüßåæø])"),
         # Juice (Ali-Alhan Tila: marjamehu / mehu / соки из ягод; Nordic must/most)
         (("juice",), r"(?<![a-zäöüßåæøа-яё])(?:marjamehu\w*|tuoremehu\w*|omenam?ehu\w*|mehut|äppelmust|æblemost|eplemost|jus\s+de\s+(?:pomme|fruits?)|соки?\s+из\s+[^\n.]{0,30}ягод)(?![a-zäöüßåæøа-яё])"),
         # Cured meat / sausages / smoked pork (Bauernstand Schaschel: Speck, Salami, Selcher, Leberkäse)
@@ -1386,6 +1406,10 @@ def detect_non_direct_site(text: str, raw_html: str = "", extracted: dict[str, A
         bath_hits = {m.group(0).lower() for m in BATHHOUSE_LEISURE_CUE_RE.finditer(sample)}
         if len(bath_hits) >= 2:
             return "hotel_spa_hospitality"
+        if CAMPING_CORE_RE.search(sample):
+            lodging_hits = {m.group(0).lower() for m in CAMPING_LODGING_EXTRA_RE.finditer(sample)}
+            if len(lodging_hits) >= 2 or (CAMPING_CORE_RE.search(head) and len(lodging_hits) >= 1):
+                return "camping_glamping_resort"
 
     # 5. Chain retail / aggregator delivery apps (Glovo, Bolt Food, Wolt + store chain / app)
     if not has_onsite:
@@ -1976,7 +2000,7 @@ PHONE_OFFICE_CUE_RE = re.compile(
 )
 
 ADDRESS_HEADING_RE = re.compile(
-    r"(?<![^\W\d_])(adresse|anschrift|standort|so\s+finden\s+sie\s+uns|kontakt|kontaktinformasjon|contact|contacte|date\s+de\s+contact|"
+    r"(?<![^\W\d_])(adresse|anschrift|standort|so\s+finden\s+sie\s+uns|kontakt|kontaktinformasjon|contactez[\-\s]nous|contact|contacte|date\s+de\s+contact|"
     r"contatti|dove\s+siamo|yhteystiedot|ota\s+yhteyttä|adresa|hofladen|anfahrt|adres|bezoekadres|kapcsolat|"
     r"sede\s+frantoio|wine\s+shop|wine\s+store|stabilimento|address|location|locations|locație|locatie|"
     r"локація|локация|контактна\s+інформація|контакти|контакты|адреса|адрес|місцезнаходження|як\s+нас\s+знайти|бронирование|бронювання|rezervare|rezervări|επικοινωνία)(?![^\W\d_])",
@@ -2018,7 +2042,7 @@ _STREET_SUFFIX = (
 )
 _STREET_SUFFIX_CI = r"(?i:" + _STREET_SUFFIX + r")"
 _STREET_PREFIX_CI = (
-    r"(?i:rue|avenue|av\.|boulevard|bd\.|chemin|route|allée|place|impasse|chaussée|"
+    r"(?i:rue|avenue|av\.|boulevard|bd\.|chemin|route|allée|place|impasse|chaussée|lieu[\-\s]dit|lieudit|hameau|quartier|domaine|cours|montée|traverse|lotissement|"
     r"via|viale|piazza|piazzale|corso|vicolo|largo|contrada|c\.da|località|loc\.|strada|str\.|s\.da|frazione|fraz\.|borgo|"
     r"bulevardul|șoseaua|soseaua|calea|aleea|ul\.|ulica|calle|carrer|rua|estrada|al\.|nám\.|třída|"
     r"вул\.|вулиця|ул\.|улица|просп\.|проспект|пр-т|пров\.|провулок|пер\.|бул\.|пл\.|площа|площадь|шосе|шоссе)"
@@ -2075,7 +2099,7 @@ LEADING_STREET_LABEL_RE = re.compile(
 RURAL_ADDR_RE = re.compile(
     rf"(?<![{_AL}0-9\-])"
     rf"(?P<street>{_RURAL_STREET_PRE}[{_UC}][{_LC}\-']{{2,28}}(?:[ \t]+(?:am|an|im|in|bei|auf|der|den|de|van)?[ \t]*[{_UC}][{_LC}\-']{{2,24}})?(?:[ \t]+\d{{1,4}}(?:[ \t]?[a-zA-Z])?)?)"
-    rf"(?:[ \t]*[,;|·•]?[ \t]*\n?|[ \t]+){_OPT_LOCALITY_LINE}"
+    rf"(?:[ \t]*[,;|·•–\-]?[ \t]*\n?|[ \t]+){_OPT_LOCALITY_LINE}"
     rf"(?P<pc>{_PC_PAT})"
     rf"(?:[ \t]+|[ \t]*\n[ \t]*)"
     rf"(?P<city>{_CITY_PAT})",
@@ -2224,6 +2248,7 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
         r"|0\d{2,3}\s*-\s*\d{5,8}"
         r"|06[\s\-]\d{8}"
         r"|01[567]\d[\s/\-]?\d{7,8}"
+        r"|0\d(?:[\s.\-]\d{2}){4}"
         r"|0\d{2,4}\s+\d{3,4}(?:\s+\d{2,4}){1,2}"
         r"|0\d{2,4}[\s/\-]\d{2,4}[\s\-]\d{2,4}(?:[\s\-]\d{1,4})?"
         r"|04\d{2}\s\d{2,3}\s\d{2,3}"
@@ -2522,7 +2547,7 @@ SUBPAGE_ASSET_EXT_RE = re.compile(r"\.(?:pdf|jpg|jpeg|png|webp|gif|svg|zip|mp4|m
 SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
     (100, "hours", re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires|åbningstider|öppettider|åpningstider|aukioloajat|orari|nyitvatart|schlachttermin|verkaufstermin|termine|графік|график|час[\s\-_]*робот|режим[\s\-_]*робот|program|orar|godziny|oteviraci|otvaracie|radno[\s\-_]*vr|работно[\s\-_]*време|lahtioleku|darba[\s\-_]*laik|darbo[\s\-_]*laik|horario|horário|ωραριο)", re.I)),
     (92, "shop", re.compile(r"(hofladen|bauernladen|bauernmarkt|land[\-_]?la?edchen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|verkoop|waar[\s\-_]*te[\s\-_]*koop|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta|крамниц|лавк|магазин|продаж|замовлен|доставк|magazin|vanzar|vânzar|sklep|prodej|predaj|mintabolt|pincebolt|trgovin|tienda|loja|pood|veikals|parduotuv)", re.I)),
-    (86, "products", re.compile(r"(tuotteet|produits|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|produktübersicht|waren|angebot|unsere[\s\-_]*produkt|unser[\s\-_]*angebot|spezialität|spezialitaet|erzeugnisse|einkaufen|preise|preisliste|bestand|lagerbestand|automatenbestand|vorrat|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|obst|gemüse|gemuese|käse|kaese|milch|eier|honig|wurst|backwaren|kartoffel|spargel|erdbeer|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
+    (86, "products", re.compile(r"(tuotteet|produits|épicerie|epicerie|feinkost|delikatessen|dispensa|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|produktübersicht|waren|angebot|unsere[\s\-_]*produkt|unser[\s\-_]*angebot|spezialität|spezialitaet|erzeugnisse|einkaufen|preise|preisliste|bestand|lagerbestand|automatenbestand|vorrat|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|obst|gemüse|gemuese|käse|kaese|milch|eier|honig|wurst|backwaren|kartoffel|spargel|erdbeer|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
     (84, "menu_gastro", re.compile(r"(speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|restaurant|gastronomie|hofcaf[eé]?|bauerncaf[eé]?|küche|kueche|gaststätte|gaststaette|/menu\b|/menue?\b|eetcaf[eé]?|ristorante)", re.I)),
     (80, "contact", re.compile(r"(kontakt|contact|contatti|contacte|contacto|dove[\s\-_]*siamo|ota[\s\-_]*yhteyttä|yhteystiedot|hitta[\s\-_]*hit|find[\s\-_]*os|anfahrt|standort|adresse|adres|adresa|kapcsolat|контакт|адрес|як[\s\-_]*знайти|как[\s\-_]*найти|unde[\s\-_]*ne|kontaktai|kontakti|επικοινων)", re.I)),
     (65, "legal_contact", re.compile(r"(impressum|mentions[\s\-_]*l[eé]gales|colofon|imprint)", re.I)),
@@ -4835,7 +4860,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.48")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.50")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4985,7 +5010,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.48: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.50: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
