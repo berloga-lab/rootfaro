@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.37 — B2B/No-Private-Sales Filter, Multi-Line Postcode/City Address Support, Domain Pure-Beekeeper Guard)
+RootFaro Bot-Enricher (v1.39 — Dutch t/m Day Ranges & Spaced-Hyphen Phones, Botanical Noise & B2B Filters)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.37 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.39 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -1513,7 +1513,7 @@ _ANY_TIME_RANGE = rf"(?:{_TIME_RANGE}|{_TIME_RANGE_SIMPLE}|{_TIME_RANGE_CUED}|{_
 
 SITE_HOURS_RULE_RE = re.compile(
     rf"(?<![^\W\d_])"
-    rf"(?P<days>{_DAY_TOK}(?:\s*(?:{_DASH}|bis|tot|to|til|till|по|до|do|/|&|,|\+|und|en|and|og|och|ja|і|и|та|și|si|i|a)\s*{_DAY_TOK}){{0,6}})"
+    rf"(?P<days>{_DAY_TOK}(?:\s*(?:{_DASH}|t/m|tot\s+en\s+met|bis|tot|to|til|till|по|до|do|/|&|,|\+|und|en|and|og|och|ja|і|и|та|și|si|i|a)\s*{_DAY_TOK}){{0,6}})"
     rf"\s*[:,.]?\s*"
     rf"(?:(?:(?:geöffnet|geoeffnet|offen|geopend|open|ouvert|åben|öppen|åpen|avoinna|deschis|открыто|відчинено|працюємо|работаем)\s+)?(?:von|ab|van|vanaf|from|de\s+la|de|fra|kl\.?|klo|dalle|с|з|від|od)\s+)?"
     rf"(?P<times>{_ANY_TIME_RANGE}(?:(?:\s*(?:[,;&+/|]|und|en|and|og|och|ja|e|і|и|și|si)\s*|\s+){_ANY_TIME_RANGE}){{0,2}})",
@@ -1608,7 +1608,7 @@ def _normalize_site_days(days_raw: str) -> str:
     if low_full in ALL_DAY_TO_OSM:
         return ALL_DAY_TO_OSM[low_full]
     tokens = re.split(
-        rf"(\s*(?:{_DASH}|[/,&+])\s*|\s+(?:bis|tot|to|til|till|по|до|und|en|and|og|och|ja|a|do|i|e|і|и|та|și|si)\s+)",
+        rf"(\s*(?:{_DASH}|[/,&+])\s*|\s+(?:t/m|tot\s+en\s+met|bis|tot|to|til|till|по|до|und|en|and|og|och|ja|a|do|i|e|і|и|та|și|si)\s+)",
         days_raw.strip(),
         flags=re.I,
     )
@@ -1619,7 +1619,7 @@ def _normalize_site_days(days_raw: str) -> str:
             continue
         if t_clean in ALL_DAY_TO_OSM:
             out.append(ALL_DAY_TO_OSM[t_clean])
-        elif t_clean in ("-", "–", "—", "‐", "‑", "‒", "―", "−", "bis", "tot", "to", "til", "till", "по", "до", "do", "a"):
+        elif t_clean in ("-", "–", "—", "‐", "‑", "‒", "―", "−", "t/m", "tot en met", "bis", "tot", "to", "til", "till", "по", "до", "do", "a"):
             out.append("-")
         else:
             out.append(",")
@@ -2136,7 +2136,8 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
         r"(?:\(\+\d{1,3}\)|\+\d{1,3})(?:[\s./\-()]+\d{1,10}){1,5}"
         r"|\+\d{7,14}"
         r"|0\d{2,4}\s?/\s?\d{4,8}"
-        r"|0\d{2,3}-\d{5,8}"
+        r"|0\d{2,3}\s*-\s*\d{2,4}(?:\s+\d{2,4}){1,2}"
+        r"|0\d{2,3}\s*-\s*\d{5,8}"
         r"|06[\s\-]\d{8}"
         r"|01[567]\d[\s/\-]?\d{7,8}"
         r"|0\d{2,4}\s+\d{3,4}(?:\s+\d{2,4}){1,2}"
@@ -3709,8 +3710,9 @@ def apply_enrichment_to_point(
     if is_pure_alcohol_producer:
         pairing_and_notes_noise = {
             "poultry", "game", "beef", "pork", "fish", "meat_general",
-            "fruit", "apples", "berries", "strawberries",
+            "fruit", "apples", "berries", "strawberries", "herbs",
             "milk", "raw_milk", "dairy_general", "cheese", "butter", "yogurt",
+            "honey",
         }
         ext_l2 = [k for k in ext_l2 if k not in pairing_and_notes_noise]
         if p_craft == "distillery" and "wine" in ext_l2 and "spirits" in (confirmed_set | set(ext_l2)):
@@ -3721,6 +3723,8 @@ def apply_enrichment_to_point(
             ext_l1 = [k for k in ext_l1 if k != "produce"]
         if not any(k in ext_l2 for k in ("raw_milk", "milk", "cheese", "butter", "yogurt", "eggs", "ice_cream", "dairy_general")):
             ext_l1 = [k for k in ext_l1 if k != "dairy_eggs"]
+        if not any(k in ext_l2 for k in ("honey", "jam", "oil", "pasta", "preserves")):
+            ext_l1 = [k for k in ext_l1 if k != "honey_pantry"]
 
     # Pure beekeepers (craft=beekeeper or Imkerei/Пасека/Apiculture without farm_shop & without other OSM products)
     # should not pick up dairy/vegetable/meat/fruit noise from honey serving suggestions ("im Joghurt/Quark")
@@ -4689,7 +4693,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.37")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.39")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4835,7 +4839,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.37: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.39: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )

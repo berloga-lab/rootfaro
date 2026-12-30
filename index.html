@@ -3088,18 +3088,18 @@
         [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(samstag|sonnabend|zaterdag|saturday)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "sa"],
         [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(sonntag|zondag|sunday)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "su"],
         [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(feiertage|feiertag|feestdagen)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "ph"],
-        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(januar|januari|january)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "jan"],
-        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(februar|februari|february)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "feb"],
-        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(märz|maart|march)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "mar"],
-        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(april)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "apr"],
-        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(mai|mei)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "may"],
-        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(juni|june)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "jun"],
-        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(juli|july)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "jul"],
-        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(august|augustus)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "aug"],
-        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(september)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "sep"],
-        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(oktober|october)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "oct"],
-        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(november)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "nov"],
-        [/(^|[^A-Za-zÄÖÜäöüß\u0001\u0002])(dezember|december)(?=[^A-Za-zÄÖÜäöüß]|$)/gi, "dec"]
+        [/(^|[^A-Za-zÄÖÜäöüßéèêàû\u0001\u0002])(januar|januari|january|janvier|gennaio)(?=[^A-Za-zÄÖÜäöüßéèêàû]|$)/gi, "jan"],
+        [/(^|[^A-Za-zÄÖÜäöüßéèêàû\u0001\u0002])(februar|februari|february|février|febbraio)(?=[^A-Za-zÄÖÜäöüßéèêàû]|$)/gi, "feb"],
+        [/(^|[^A-Za-zÄÖÜäöüßéèêàû\u0001\u0002])(märz|maerz|maart|march|mars|marzo)(?=[^A-Za-zÄÖÜäöüßéèêàû]|$)/gi, "mar"],
+        [/(^|[^A-Za-zÄÖÜäöüßéèêàû\u0001\u0002])(april|avril|aprile)(?=[^A-Za-zÄÖÜäöüßéèêàû]|$)/gi, "apr"],
+        [/(^|[^A-Za-zÄÖÜäöüßéèêàû\u0001\u0002])(mai|mei|maj|maggio)(?=[^A-Za-zÄÖÜäöüßéèêàû]|$)/gi, "may"],
+        [/(^|[^A-Za-zÄÖÜäöüßéèêàû\u0001\u0002])(juni|june|juin|giugno)(?=[^A-Za-zÄÖÜäöüßéèêàû]|$)/gi, "jun"],
+        [/(^|[^A-Za-zÄÖÜäöüßéèêàû\u0001\u0002])(juli|july|juillet|luglio)(?=[^A-Za-zÄÖÜäöüßéèêàû]|$)/gi, "jul"],
+        [/(^|[^A-Za-zÄÖÜäöüßéèêàû\u0001\u0002])(august|augustus|augusti|août|agosto)(?=[^A-Za-zÄÖÜäöüßéèêàû]|$)/gi, "aug"],
+        [/(^|[^A-Za-zÄÖÜäöüßéèêàû\u0001\u0002])(september|septembre|settembre)(?=[^A-Za-zÄÖÜäöüßéèêàû]|$)/gi, "sep"],
+        [/(^|[^A-Za-zÄÖÜäöüßéèêàû\u0001\u0002])(oktober|october|octobre|ottobre)(?=[^A-Za-zÄÖÜäöüßéèêàû]|$)/gi, "oct"],
+        [/(^|[^A-Za-zÄÖÜäöüßéèêàû\u0001\u0002])(november|novembre)(?=[^A-Za-zÄÖÜäöüßéèêàû]|$)/gi, "nov"],
+        [/(^|[^A-Za-zÄÖÜäöüßéèêàû\u0001\u0002])(dezember|december|décembre|dicembre)(?=[^A-Za-zÄÖÜäöüßéèêàû]|$)/gi, "dec"]
       ];
 
       function splitOpeningHoursRules(rawStr) {
@@ -4717,7 +4717,7 @@
           hoursHtml += '<div class="inferred-note" style="margin-top:6px;">🚚 ' + escapeHtml(t("delivery_label")) + " <strong>" + escapeHtml(p.delivery_areas.join(", ")) + "</strong>" + escapeHtml(dFee) + "</div>";
         }
         if (p.hours && p.hours.seasonal_note) {
-          hoursHtml += '<div class="inferred-note" style="margin-top:8px;">' + escapeHtml(t("detail_seasonal_window")) + " <strong>" + escapeHtml(p.hours.seasonal_note) + "</strong></div>";
+          hoursHtml += '<div class="inferred-note" style="margin-top:8px;">' + escapeHtml(t("detail_seasonal_window")) + " <strong>" + escapeHtml(formatOpeningHoursLocalized(p.hours.seasonal_note)) + "</strong></div>";
         }
 
         const pays = p.payments || [];
@@ -4799,7 +4799,7 @@
           : "";
 
         const vacationBlock = p.vacation_notice
-          ? '<div class="warn-block"><div class="info-label" style="color:#92400E;">' + escapeHtml(t("detail_vacation_title")) + '</div><div class="info-value" style="font-size:13px;color:#78350F;">' + escapeHtml(p.vacation_notice) + "</div></div>"
+          ? '<div class="warn-block"><div class="info-label" style="color:#92400E;">' + escapeHtml(t("detail_vacation_title")) + '</div><div class="info-value" style="font-size:13px;color:#78350F;">' + escapeHtml(formatOpeningHoursLocalized(p.vacation_notice)) + "</div></div>"
           : "";
 
         sheetBody.innerHTML =
