@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.45 — Discontinued Direct/Private Sales Filter, Verbal/Seasonal Hours Fallback to Notes)
+RootFaro Bot-Enricher (v1.47 — Permanently Closed Farm/Shop/Producer Filter, E-Commerce-Only Shipping Filter)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.45 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.47 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -358,7 +358,8 @@ EXPLICIT_NO_RETAIL_RE = re.compile(
     r"kein(?:en?)?\s+(?:hofladen|direktverkauf|einzelhandel|ladenverkauf|werksverkauf|privatverkauf|verkauf\s+an\s+privat(?:kunden|personen)?)|"
     r"privatverkauf\s+(?:ist\s+)?(?:derzeit\s+|aktuell\s+|momentan\s+)?(?:[^.\n]{0,40})?(?:nicht\s+möglich|ausgeschlossen|eingestellt)|"
     r"(?:direktverkauf|ab[\s\-]hof[\s\-]?verkauf|hofverkauf|verkauf\s+an\s+privat(?:kunden|personen)?|einzelhandel)\s+(?:an\s+privat(?:kunden|personen)?\s+)?(?:[^.\n]{0,60})?(?:einzustellen|eingestellt|beendet|aufgegeben|dauerhaft\s+geschlossen)|"
-    r"(?:hofladen|boerderijwinkel|farm\s+shop)\s+(?:ist\s+|bleibt\s+|wurde\s+|is\s+)?(?:dauerhaft\s+geschlossen|für\s+immer\s+geschlossen|permanently\s+closed|definitief\s+gesloten)|"
+    r"(?:hofladen|boerderijwinkel|kaasboerderij|melkveehouderij|farm\s+shop|bedrijf|zaak|winkel|betrieb|hof|ферм\w*|лавк\w*|магазин)\s+[^.\n]{0,45}?(?:ist\s+|bleibt\s+|wurde\s+|is\s+|sinds\s+|seit\s+)?(?:dauerhaft\s+geschlossen|für\s+immer\s+geschlossen|permanently\s+closed|definitief\s+gesloten|voorgoed\s+gesloten|gestopt\s+(?:met|sinds|vanaf)|закрыт\w*\s+навсегда|закрит\w*\s+назавжди)|"
+    r"(?:(?:kaasboerderij|boerderijwinkel|hofladen|farm\s+shop)\s+[^.\n]{0,35}?)?(?:voorgoed|definitief|permanent)\s+(?:gesloten|geschlossen|closed)|"
     r"(?:stop(?:ped)?|discontinued|ended)\s+(?:direct\s+sales|farm\s+gate\s+sales|selling\s+to\s+private\s+customers)|"
     r"(?:gestopt\s+met|beëindigd)\s+(?:de\s+)?(?:particuliere\s+verkoop|verkoop\s+aan\s+huis|boerderijwinkel)|"
     r"(?:ausschließlich|nur)\s+(?:online|großhandel|b2b|im\s+onlineshop|an\s+(?:gewerbliche\s+kunden|gewerbekunden|wiederverkäufer|fachhandel|händler))|"
@@ -403,6 +404,19 @@ SUPERMARKET_RETAIL_ONLY_RE = re.compile(
     r"(?:erhältlich|zu\s+kaufen)\s+(?:im|in|bei)\s+(?:ihrem\s+|dem\s+)?(?:örtlichen\s+|lokalen\s+)?(?:supermarkt|getränkemarkt|einzelhandel|fachhandel|lebensmittelhandel)|"
     r"available\s+(?:at|in)\s+(?:your\s+)?(?:local\s+)?(?:supermarket|liquor\s+store|bottle\s+shop|grocery\s+store)|"
     r"disponible\s+(?:dans|chez)\s+(?:votre\s+)?(?:supermarché|caviste|grande\s+surface)"
+    r")",
+    re.I,
+)
+ECOMM_SHIPPING_CUES_RE = re.compile(
+    r"(?:"
+    r"free\s+shipping\s+(?:on\s+orders|over|above|from)|"
+    r"gratis\s+verzending\s+(?:vanaf|boven|bij)|"
+    r"(?:kostenloser|versandkostenfreier?)\s+versand\s+(?:ab|bei)|"
+    r"livraison\s+(?:gratuite|offerte)\s+(?:dès|à\s+partir)|"
+    r"orders?\s+(?:are\s+)?processed\s+(?:within|in)\s+\d+\s+(?:working|business)\s+days?|"
+    r"bestellingen\s+worden\s+binnen\s+\d+\s+werkdagen|"
+    r"(?:we\s+ship|wij\s+verzenden)\s+(?:our\s+products\s+)?(?:across|throughout|within|door\s+heel)\s+(?:the\s+)?(?:netherlands|nederland|germany|deutschland|europe|europa|uk|france|belgium|belgië)|"
+    r"shipping\s+is\s+free\s+for\s+orders\s+(?:over|above)"
     r")",
     re.I,
 )
@@ -1421,10 +1435,13 @@ def detect_non_direct_site(text: str, raw_html: str = "", extracted: dict[str, A
             if len(venue_hours_blocks) >= 3:
                 return "multi_branch_chain"
 
-    # 11. Wide distribution / supermarket-only retail without physical on-site shop or hours
+    # 11. Wide distribution / supermarket-only / pure e-commerce shipping without physical on-site shop or hours
     if not has_onsite and not has_hours:
         if SUPERMARKET_RETAIL_ONLY_RE.search(sample):
             return "wide_retail_distribution"
+        ecomm_ship_hits = {m.group(0).lower() for m in ECOMM_SHIPPING_CUES_RE.finditer(sample)}
+        if len(ecomm_ship_hits) >= 2:
+            return "online_ecommerce_only"
         if DISTRIBUTION_LOCATOR_RE.search(sample):
             if DISTRIBUTION_MAP_HTML_RE.search(raw_html) or re.search(r"<select\b", raw_html, re.I):
                 return "wide_retail_distribution"
@@ -4818,7 +4835,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.45")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.47")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -4964,7 +4981,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.45: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.47: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
