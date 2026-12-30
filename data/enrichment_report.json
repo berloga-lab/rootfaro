@@ -1,52 +1,39 @@
 {
-  "updated_at": "2026-12-30T22:58:55Z",
-  "queue_total": 3302,
-  "queue_remaining": 827,
-  "checked_this_run": 2475,
-  "ok_this_run": 2236,
+  "updated_at": "2026-12-30T23:07:57Z",
+  "queue_total": 984,
+  "queue_remaining": 0,
+  "checked_this_run": 984,
+  "ok_this_run": 881,
   "social_redirect_this_run": 0,
-  "directory_this_run": 0,
+  "directory_this_run": 1,
   "non_direct_this_run": 9,
-  "under_construction_this_run": 1,
+  "under_construction_this_run": 0,
   "parked_this_run": 0,
-  "dead_this_run": 26,
-  "ssl_error_this_run": 6,
+  "dead_this_run": 5,
+  "ssl_error_this_run": 3,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 197,
+  "error_this_run": 85,
   "total_cached_sites": 18925,
-  "enriched_points": 1593,
-  "added_product_tags": 623,
+  "enriched_points": 683,
+  "added_product_tags": 196,
   "translated_notes_points": 0,
   "newly_translated_notes": 0,
   "excluded_non_direct_total": 9,
-  "under_construction_sites_total": 1,
-  "directory_sites_total": 0,
-  "dead_sites_total": 23,
-  "ssl_sites_total": 7,
+  "under_construction_sites_total": 0,
+  "directory_sites_total": 1,
+  "dead_sites_total": 5,
+  "ssl_sites_total": 3,
   "pending_recheck_total": 80,
-  "review_broken_with_products_total": 20,
+  "review_broken_with_products_total": 5,
   "review_broken_with_products_by_category": {
-    "dead_or_abandoned": 19,
-    "under_construction": 1
+    "dead_or_abandoned": 5
   },
   "review_broken_with_products": [
     {
-      "id": "osm-node-4840245682",
-      "name": "Wein & Sekt Manufaktur Strohmeier",
-      "country": "AT",
-      "url": "https://www.strohmeier.at/",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-206409408",
-      "name": "Ferme brasserie Maître Hanche",
-      "country": "FR",
-      "url": "https://www.maitrehanche.fr/",
+      "id": "osm-way-1302236335",
+      "name": "Bingley Brewery",
+      "country": "GB",
+      "url": "https://bingleybrewery.co.uk/",
       "status": "dead",
       "reason": "connection_refused",
       "category": "dead_or_abandoned",
@@ -55,46 +42,10 @@
       ]
     },
     {
-      "id": "osm-node-3769737131",
-      "name": "Fromagerie du haut jura",
-      "country": "FR",
-      "url": "https://www.fromagerie-haut-jura.fr",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "cheese"
-      ]
-    },
-    {
-      "id": "osm-node-13952275084",
-      "name": "Domaine Jean & Michel Naudet",
-      "country": "FR",
-      "url": "https://domainenaudet.fr/",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-13923454789",
-      "name": "Domaine du Carrou",
-      "country": "FR",
-      "url": "https://dominique-roger.fr",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-13712266887",
-      "name": "Domani",
-      "country": "FR",
-      "url": "https://maisondomani.fr/",
+      "id": "osm-way-137819594",
+      "name": "Bath Ales",
+      "country": "GB",
+      "url": "https://bathales.com/",
       "status": "dead",
       "reason": "connection_refused",
       "category": "dead_or_abandoned",
@@ -103,98 +54,23 @@
       ]
     },
     {
-      "id": "osm-way-89081225",
-      "name": "Manoir de Lavauguyot",
-      "country": "FR",
-      "url": "https://www.lavauguyot.com",
+      "id": "osm-node-11937176897",
+      "name": "Myrddins Brewery & Distillery Ltd",
+      "country": "GB",
+      "url": "https://www.myrddinsbrewery.com/",
       "status": "dead",
       "reason": "connection_refused",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-6948670803",
-      "name": "Pirates du Clain",
-      "country": "FR",
-      "url": "http://piratesduclain.org/",
-      "status": "under_construction",
-      "reason": "under_construction",
-      "category": "under_construction",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-6990860319",
-      "name": "Vignoble Epiard",
-      "country": "FR",
-      "url": "https://vignoble-epiard.viti.pro/",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-79532876",
-      "name": "Domaine Fond Croze",
-      "country": "FR",
-      "url": "https://www.domaine-fondcroze.com",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-5405170076",
-      "name": "Ferme des Fabrigoules",
-      "country": "FR",
-      "url": "https://paysgourmand.com/carte-des-producteurs-locaux/ferme-fabrigoules",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "dairy_general"
-      ]
-    },
-    {
-      "id": "osm-node-7374323262",
-      "name": "Florence Molling",
-      "country": "FR",
-      "url": "https://paysgourmand.com/carte-des-producteurs-locaux/florence-molling",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables",
-        "fruit",
+        "beer",
         "spirits"
       ]
     },
     {
-      "id": "osm-node-8704471704",
-      "name": "La Boutique des Paysans",
-      "country": "FR",
-      "url": "https://boutique-paysans-bio.com/",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "cheese",
-        "vegetables",
-        "jam"
-      ]
-    },
-    {
-      "id": "osm-node-7904653675",
-      "name": "Les deux font la bière",
-      "country": "FR",
-      "url": "https://lesdeuxfontlabiere.fr",
+      "id": "osm-way-142517138",
+      "name": "Sarah Hughes Brewery",
+      "country": "GB",
+      "url": "http://www.sarahhughesbrewery.co.uk/index.html",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -203,273 +79,123 @@
       ]
     },
     {
-      "id": "osm-way-269679621",
-      "name": "Whispering Angel",
-      "country": "FR",
-      "url": "https://cavesdesclans.fr",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-291980811",
-      "name": "Château Fabre Cordon",
-      "country": "FR",
-      "url": "https://chateaufabrecordon.com/",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-8399966361",
-      "name": "Elevage d'oies des Granges",
-      "country": "FR",
-      "url": "https://www.elevagedesgranges.com",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "preserves",
-        "poultry"
-      ]
-    },
-    {
-      "id": "osm-way-365331314",
-      "name": "Nauera",
-      "country": "FR",
-      "url": "https://nauera.com",
+      "id": "osm-node-9721607544",
+      "name": "Vin Wine Merchants",
+      "country": "GB",
+      "url": "https://www.vinwinemerchants.com/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9275946884",
-      "name": "Vignobles Moncets & Chambrun",
-      "country": "FR",
-      "url": "http://www.moncets.com",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
         "wine"
-      ]
-    },
-    {
-      "id": "osm-node-2759557935",
-      "name": "Café 100 Watt",
-      "country": "NL",
-      "url": "https://100watt.nl/cafe-100-watt/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
       ]
     }
   ],
   "excluded_non_direct_sample": [
     {
-      "id": "osm-node-11212639426",
-      "name": "Hey Horst Automaten",
-      "url": "http://www.heyhorst.de",
+      "id": "osm-node-5907532095",
+      "name": "Stiens Beef",
+      "url": "https://www.stiens-beef.de/",
+      "reason": "no_retail_b2b_or_online_only"
+    },
+    {
+      "id": "osm-node-10807359858",
+      "name": "Herr Anton",
+      "url": "https://herr-anton.com/",
       "reason": "snack_kiosk_vending"
     },
     {
-      "id": "osm-node-3991956036",
-      "name": "Buchele Fruchtsäfte",
-      "url": "https://www.buchele-fruchtsaefte.de/",
-      "reason": "b2b_private_label"
+      "id": "osm-node-13704418436",
+      "name": "Herr Anton",
+      "url": "https://www.herr-anton.com/",
+      "reason": "snack_kiosk_vending"
     },
     {
-      "id": "osm-way-956063187",
-      "name": "Missing Link Brewery",
-      "url": "https://missinglinkbrewing.com/",
-      "reason": "camping_glamping_resort"
+      "id": "osm-node-8842886995",
+      "name": "SimplySnacks",
+      "url": "https://www.simplysnacks.de/",
+      "reason": "snack_kiosk_vending"
     },
     {
-      "id": "osm-node-11033250491",
-      "name": "Singel",
-      "url": "https://www.singel-jubbega.frl/",
-      "reason": "camping_glamping_resort"
+      "id": "osm-node-11150245168",
+      "name": "Herr Anton",
+      "url": "https://www.herr-anton.com",
+      "reason": "snack_kiosk_vending"
     },
     {
-      "id": "osm-node-2805304160",
-      "name": "Фермерская лавка",
-      "url": "https://www.brommels.nl/",
-      "reason": "camping_glamping_resort"
+      "id": "osm-node-9485777272",
+      "name": "Fromagerie Poulet",
+      "url": "https://fromagerie-artisanale-jura.fr",
+      "reason": "multi_branch_chain"
     },
     {
-      "id": "osm-node-9936219382",
-      "name": "Boerderijwinkel De Buytenhof",
-      "url": "https://debuytenhof.nl/voor-bezoekers/boerderijwinkel/",
-      "reason": "no_retail_b2b_or_online_only"
+      "id": "osm-node-12137792674",
+      "name": "Miellerie Le Gall Happy'Cultures",
+      "url": "https://www.mangeons-local.bzh/producteurs/le-gall-happycultures/",
+      "reason": "wide_retail_distribution"
     },
     {
-      "id": "osm-node-2887638000",
-      "name": "De Haarse Gaard",
-      "url": "https://dehaarsegaard.nl/",
-      "reason": "no_retail_b2b_or_online_only"
+      "id": "osm-node-7629495229",
+      "name": "Alveare di Cento",
+      "url": "https://alvearechedicesi.it/it/assemblies/11883",
+      "reason": "snack_kiosk_vending"
     },
     {
-      "id": "osm-node-2833170261",
-      "name": "Kaasboerderij van Harten",
-      "url": "https://www.kaasboerderijvanharten.nl/",
-      "reason": "no_retail_b2b_or_online_only"
-    },
-    {
-      "id": "osm-way-584013554",
-      "name": "Personal Kraft",
-      "url": "https://personallkraft.pl/",
-      "reason": "industrial_distributor_network"
+      "id": "osm-node-12146872515",
+      "name": "Автомат • Vending@Work",
+      "url": "https://vendingatwork.nl",
+      "reason": "snack_kiosk_vending"
     }
   ],
-  "directory_sites_sample": [],
+  "directory_sites_sample": [
+    {
+      "id": "osm-node-5202051020",
+      "name": "Milchtankstelle",
+      "url": "http://www.milchtankstellen.com/"
+    }
+  ],
   "dead_sites_sample": [
     {
-      "id": "osm-node-4840245682",
-      "name": "Wein & Sekt Manufaktur Strohmeier",
-      "url": "https://www.strohmeier.at/"
+      "id": "osm-way-1302236335",
+      "name": "Bingley Brewery",
+      "url": "https://bingleybrewery.co.uk/"
     },
     {
-      "id": "osm-node-11638361399",
-      "name": "La Dauphine",
-      "url": "https://www.ladauphine.ch/"
+      "id": "osm-way-137819594",
+      "name": "Bath Ales",
+      "url": "https://bathales.com/"
     },
     {
-      "id": "osm-way-206409408",
-      "name": "Ferme brasserie Maître Hanche",
-      "url": "https://www.maitrehanche.fr/"
+      "id": "osm-node-11937176897",
+      "name": "Myrddins Brewery & Distillery Ltd",
+      "url": "https://www.myrddinsbrewery.com/"
     },
     {
-      "id": "osm-node-3769737131",
-      "name": "Fromagerie du haut jura",
-      "url": "https://www.fromagerie-haut-jura.fr"
+      "id": "osm-way-142517138",
+      "name": "Sarah Hughes Brewery",
+      "url": "http://www.sarahhughesbrewery.co.uk/index.html"
     },
     {
-      "id": "osm-node-13952275084",
-      "name": "Domaine Jean & Michel Naudet",
-      "url": "https://domainenaudet.fr/"
-    },
-    {
-      "id": "osm-node-13923454789",
-      "name": "Domaine du Carrou",
-      "url": "https://dominique-roger.fr"
-    },
-    {
-      "id": "osm-node-13712266887",
-      "name": "Domani",
-      "url": "https://maisondomani.fr/"
-    },
-    {
-      "id": "osm-way-89081225",
-      "name": "Manoir de Lavauguyot",
-      "url": "https://www.lavauguyot.com"
-    },
-    {
-      "id": "osm-node-6990860319",
-      "name": "Vignoble Epiard",
-      "url": "https://vignoble-epiard.viti.pro/"
-    },
-    {
-      "id": "osm-way-79532876",
-      "name": "Domaine Fond Croze",
-      "url": "https://www.domaine-fondcroze.com"
-    },
-    {
-      "id": "osm-node-5405170076",
-      "name": "Ferme des Fabrigoules",
-      "url": "https://paysgourmand.com/carte-des-producteurs-locaux/ferme-fabrigoules"
-    },
-    {
-      "id": "osm-node-12014713748",
-      "name": "Ferme des Roussets",
-      "url": "https://www.fermedesroussets.org"
-    },
-    {
-      "id": "osm-node-7374323262",
-      "name": "Florence Molling",
-      "url": "https://paysgourmand.com/carte-des-producteurs-locaux/florence-molling"
-    },
-    {
-      "id": "osm-node-8704471704",
-      "name": "La Boutique des Paysans",
-      "url": "https://boutique-paysans-bio.com/"
-    },
-    {
-      "id": "osm-node-7904653675",
-      "name": "Les deux font la bière",
-      "url": "https://lesdeuxfontlabiere.fr"
-    },
-    {
-      "id": "osm-way-269679621",
-      "name": "Whispering Angel",
-      "url": "https://cavesdesclans.fr"
-    },
-    {
-      "id": "osm-node-7391539528",
-      "name": "Atelier artisanal & Boutique Pierre Sajous",
-      "url": "https://pierresajous.com/"
-    },
-    {
-      "id": "osm-way-291980811",
-      "name": "Château Fabre Cordon",
-      "url": "https://chateaufabrecordon.com/"
-    },
-    {
-      "id": "osm-node-8399966361",
-      "name": "Elevage d'oies des Granges",
-      "url": "https://www.elevagedesgranges.com"
-    },
-    {
-      "id": "osm-node-9097001329",
-      "name": "La Bohème - Gaëlle Hicauber",
-      "url": "https://la-boheme-infusions.fr/"
+      "id": "osm-node-9721607544",
+      "name": "Vin Wine Merchants",
+      "url": "https://www.vinwinemerchants.com/"
     }
   ],
   "ssl_sites_sample": [
     {
-      "id": "osm-node-7428764835",
-      "name": "Blackwell",
-      "url": "https://www.blackwellbrewery.ch/"
+      "id": "osm-node-13820688631",
+      "name": "Timm's Erdbeerhof",
+      "url": "https://www.erdbeerhof-timm.de/"
     },
     {
-      "id": "osm-node-8006950937",
-      "name": "Hofladen Junginger",
-      "url": "https://hofladen-junginger.de/"
+      "id": "osm-way-967664637",
+      "name": "Hadham Brewery",
+      "url": "https://hadhambrewery.co.uk/"
     },
     {
-      "id": "osm-node-9309468365",
-      "name": "Domaine des Arbres Blancs",
-      "url": "https://www.domainedesarbresblancs.com/"
-    },
-    {
-      "id": "osm-node-4389779607",
-      "name": "Ferme Attitude",
-      "url": "https://www.fermeattitude.fr/"
-    },
-    {
-      "id": "osm-node-1578742587",
-      "name": "Ferme Attitude",
-      "url": "https://www.fermeattitude.fr/"
-    },
-    {
-      "id": "osm-node-10563334181",
-      "name": "Ferme Bonnamy",
-      "url": "https://www.ferme-bonnamy.fr/"
-    },
-    {
-      "id": "osm-node-10994403530",
-      "name": "Ferme D Cabriolait",
-      "url": "https://fermedcabriolait.wixsite.com/ferme-d-ca-briolait"
+      "id": "osm-way-350122378",
+      "name": "The Norfolk Beef Company",
+      "url": "https://www.norfolkbeefcompany.co.uk/"
     }
   ]
 }
