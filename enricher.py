@@ -85,7 +85,7 @@ ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
 OSM_STALE_DAYS = 365  # When OSM object was last edited > 1 year ago, website becomes primary source
 SITE_PRIMARY_MIN_PRODUCTS = 3  # Minimum website products to treat site catalog as complete without OSM supplement
-EXTRACT_VERSION = 20  # Re-enriches ok entries with v1.39-v1.48 rules (frameset, verbal hours, closed/e-commerce filters)
+EXTRACT_VERSION = 21  # Re-enriches ok entries with v1.49-v1.60 rules (snack kiosks, online_order, accommodation, HU/EU hours)
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
