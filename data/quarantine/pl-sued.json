@@ -4443,7 +4443,13 @@
     "name": "Remeslo Brewery",
     "region_id": "pl-sued",
     "osm_url": "https://www.openstreetmap.org/way/1359385956",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "indoor": "room",
+      "level": "0",
+      "name": "Remeslo Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1425353680",
