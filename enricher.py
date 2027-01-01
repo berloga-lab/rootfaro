@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.64 — Phrase Hours, Parenthesized Address/Directions, Partner-List/Fax Guards, Tasting Spirits Filter & Subpage Diagnostics)
+RootFaro Bot-Enricher (v1.65 — Phrase Hours, Parenthesized Address/Directions, Partner-List/Fax Guards, Tasting Spirits Filter & Subpage Diagnostics)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.64 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.65 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -86,7 +86,7 @@ ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
 OSM_STALE_DAYS = 365  # When OSM object was last edited > 1 year ago, website becomes primary source
 SITE_PRIMARY_MIN_PRODUCTS = 3  # Minimum website products to treat site catalog as complete without OSM supplement
-EXTRACT_VERSION = 23  # Re-enriches ok entries with v1.64 rules (product negations, slow-subpage TTL, SSRF connect check, no-appointment hours bridge, spaced/en-dash phone)
+EXTRACT_VERSION = 23  # Re-enriches ok entries with v1.65 rules (product negations, slow-subpage TTL, SSRF connect check, no-appointment hours bridge, spaced/en-dash phone)
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -950,8 +950,16 @@ SITE_ONLINE_ORDER_RE = re.compile(
     re.I,
 )
 HTML_ONLINE_SHOP_RE = re.compile(
-    r"(?:woocommerce|wc-block-mini-cart|add_to_cart_button|cdn\.shopify\.com|shopify-section|"
-    r"prestashop|shopware|shoprenter|unas\.hu)",
+    r"(?:"
+    r"/plugins/woocommerce/|"
+    r"<meta\b[^>]+content\s*=\s*[\"']WooCommerce\b|"
+    r"\b(?:wc_add_to_cart_params|woocommerce_params|wc-block-mini-cart|add_to_cart_button)\b|"
+    r"class\s*=\s*[\"'][^\"']*\bwoocommerce-(?:no-)?js\b|"
+    r"cdn\.shopify\.com|shopify-section|"
+    r"var\s+prestashop\s*=|/modules/ps_shoppingcart|<meta\b[^>]+content\s*=\s*[\"']PrestaShop\b|"
+    r"shopware-storefront|<meta\b[^>]+content\s*=\s*[\"']Shopware\b|"
+    r"shoprenter\.hu|cdn\.shoprenter\.hu|unas\.hu/shop"
+    r")",
     re.I,
 )
 NO_ONLINE_SHOP_RE = re.compile(
@@ -1067,8 +1075,8 @@ VENDING_MACHINE_SITE_RE = re.compile(
 
 VENDING_HOURS_CUE_RE = re.compile(
     r"(?<![a-zäöüßåæø])(?:flossomat|regiomat|regiobox|verkaufsautomat|hofautomat|milchautomat|"
-    r"eierautomat|automat|selbstbedienungs?[\-\s]?(?:point|hütte|laden|station|automat)?|"
-    r"sb[\-\s]?(?:point|hütte|laden|station|automat)|zelfbediening\w*|melktap|milchtankstelle)(?![a-zäöüßåæø])",
+    r"eierautomat|automat|selbstbedienungs?[\-\s]?(?:point|hütte|laden|station|automat|bereich|raum|zone|shop|markt|verkauf|filiale)?|"
+    r"sb[\-\s]?(?:point|hütte|laden|station|automat|bereich|raum|zone|shop|markt|verkauf|filiale)|zelfbediening\w*|melktap|milchtankstelle)(?![a-zäöüßåæø])",
     re.I,
 )
 
@@ -1742,6 +1750,7 @@ FULL_DAY_TO_OSM = {
     "hverdage": "Mo-Fr", "hverdag": "Mo-Fr", "hétköznap": "Mo-Fr", "hetkoznap": "Mo-Fr", "munkanapokon": "Mo-Fr", "hétvégén": "Sa-Su", "hetvegen": "Sa-Su", "vardagar": "Mo-Fr", "ukedager": "Mo-Fr", "arkisin": "Mo-Fr",
     "werktags": "Mo-Fr", "werkdagen": "Mo-Fr", "weekdays": "Mo-Fr", "будні": "Mo-Fr", "будні дні": "Mo-Fr", "робочі дні": "Mo-Fr", "будни": "Mo-Fr", "будние дни": "Mo-Fr", "делнични дни": "Mo-Fr",
     "täglich": "Mo-Su", "taeglich": "Mo-Su", "dagelijks": "Mo-Su", "daily": "Mo-Su",
+    "an 7 tagen die woche": "Mo-Su", "7 tage die woche": "Mo-Su", "7 dagen per week": "Mo-Su", "7 days a week": "Mo-Su", "7 jours sur 7": "Mo-Su",
     "hver dag": "Mo-Su", "alle dage": "Mo-Su", "alla dagar": "Mo-Su", "joka päivä": "Mo-Su",
     "tutti i giorni": "Mo-Su", "tous les jours": "Mo-Su", "todos los días": "Mo-Su", "todos os dias": "Mo-Su",
     "zilnic": "Mo-Su", "în fiecare zi": "Mo-Su", "in fiecare zi": "Mo-Su", "codziennie": "Mo-Su", "denně": "Mo-Su", "denne": "Mo-Su",
@@ -1806,7 +1815,7 @@ _HOURS_PHRASE_BRIDGE = (
 
 SITE_HOURS_RULE_RE = re.compile(
     rf"(?<![^\W\d_])"
-    rf"(?P<days>{_DAY_TOK}(?:\s*(?:{_DASH}|t/m|tot\s+en\s+met|bis|tot|to|til|till|по|до|do|/|&|,|\+|und|en|and|og|och|ja|és|і|и|та|și|si|i|a)\s*{_DAY_TOK}){{0,6}})"
+    rf"(?P<days>{_DAY_TOK}(?:\s*(?:{_DASH}|t/m|tot\s+en\s+met|bis\s+(?:einschließlich|einschl\.?|inkl\.?|inklusive)|bis|tot|to|til|till|по|до|do|/|&|,\s*(?:auch(?:\s+am)?|inkl\.?|inklusive)|,|\+|und\s+auch|und|en|and|og|och|ja|és|і|и|та|și|si|i|a)\s*{_DAY_TOK}){{0,6}})"
     rf"\s*[:,.]?\s*"
     rf"{_HOURS_PHRASE_BRIDGE}"
     rf"(?:(?:nyitva(?:\s+tartás)?\s+)|(?:(?:geöffnet|geoeffnet|offen|geopend|open|ouvert|åben|öppen|åpen|avoinna|deschis|nyitva|открыто|відчинено|працюємо|работаем)\s+)?(?:von|ab|van|vanaf|from|de\s+la|de|fra|kl\.?|klo|dalle|с|з|від|od)\s+)?"
@@ -1902,23 +1911,26 @@ def _normalize_site_days(days_raw: str) -> str:
     if low_full in ALL_DAY_TO_OSM:
         return ALL_DAY_TO_OSM[low_full]
     tokens = re.split(
-        rf"(\s*(?:{_DASH}|[/,&+])\s*|\s+(?:t/m|tot\s+en\s+met|bis|tot|to|til|till|по|до|und|en|and|og|och|ja|és|a|do|i|e|і|и|та|și|si)\s+)",
+        rf"(\s*(?:{_DASH}|[/,&+]|,\s*(?:auch(?:\s+am)?|inkl\.?|inklusive))\s*|\s+(?:t/m|tot\s+en\s+met|bis\s+(?:einschließlich|einschl\.?|inkl\.?|inklusive)|bis|tot|to|til|till|по|до|und\s+auch|und|en|and|og|och|ja|és|a|do|i|e|і|и|та|și|si)\s+)",
         days_raw.strip(),
         flags=re.I,
     )
     out: list[str] = []
     for tok in tokens:
-        t_clean = tok.strip(" .").lower()
+        t_clean = re.sub(r"\s+", " ", tok.strip(" .").lower())
         if not t_clean:
             continue
         if t_clean in ALL_DAY_TO_OSM:
             out.append(ALL_DAY_TO_OSM[t_clean])
-        elif t_clean in ("-", "–", "—", "‐", "‑", "‒", "―", "−", "t/m", "tot en met", "bis", "tot", "to", "til", "till", "по", "до", "do", "a"):
+        elif t_clean in ("-", "–", "—", "‐", "‑", "‒", "―", "−", "t/m", "tot en met", "bis", "bis einschließlich", "bis einschl", "bis inkl", "bis inklusive", "tot", "to", "til", "till", "по", "до", "do", "a"):
             out.append("-")
         else:
             out.append(",")
     joined = "".join(out)
     joined = re.sub(r",+", ",", joined).strip(",-")
+    if "Mo-Su" in joined.split(","):
+        parts_u = [x for x in joined.split(",") if x == "Mo-Su" or x == "PH"]
+        joined = ",".join(dict.fromkeys(parts_u))
     return joined
 
 
@@ -3505,9 +3517,10 @@ def extract_from_text(
     buffet = _has_onsite_buffet(gastro_sample)
     accommodation = _has_onsite_accommodation(f"{head_text}\n{text}")
     has_no_online = bool(NO_ONLINE_SHOP_RE.search(blob))
+    _html_no_styles = re.sub(r"<style[^>]*>.*?</style>", " ", raw_html, flags=re.I | re.S) if raw_html else ""
     online_order = (not has_no_online) and (
         _has_affirmative_match(SITE_ONLINE_ORDER_RE, blob)
-        or bool(raw_html and HTML_ONLINE_SHOP_RE.search(raw_html))
+        or bool(_html_no_styles and HTML_ONLINE_SHOP_RE.search(_html_no_styles))
     )
     has_vending_machine = bool(VENDING_MACHINE_SITE_RE.search(blob))
     self_service_hours = extract_self_service_hours(text)
@@ -4912,6 +4925,9 @@ def apply_enrichment_to_point(
             p["hours"] = hours
             changed = True
 
+    site_self_hours = ext.get("self_service_hours")
+    name_has_non_247_ratio = bool(re.search(r"(?<!\d)(?:[1-9]|1\d|2[0-3])\s*/\s*7(?!\d)", str(p.get("name") or "")))
+
     if ext.get("is_24_7"):
         if not p.get("site_mentions_24_7"):
             p["site_mentions_24_7"] = True
@@ -4922,9 +4938,12 @@ def apply_enrichment_to_point(
         is_vending_only = ("farm_shop" not in cats and "producer" not in cats)
 
         has_restricted_raw = bool(raw_h) and not EXPLICIT_247_RE.search(raw_h)
-        has_restricted_self = bool(self_h) and not EXPLICIT_247_RE.search(self_h)
+        has_restricted_self = (
+            (bool(self_h) and not EXPLICIT_247_RE.search(self_h))
+            or (bool(site_self_hours) and not EXPLICIT_247_RE.search(str(site_self_hours)))
+        )
 
-        can_promote_247 = (
+        can_promote_247 = (not name_has_non_247_ratio) and (
             (is_vending_only and not has_restricted_raw and not has_restricted_self)
             or (not is_vending_only and bool(ext.get("self_service")) and not has_restricted_self)
         )
@@ -4957,7 +4976,6 @@ def apply_enrichment_to_point(
         changed = True
 
     # 5. Website opening hours, separate vending/self-service hours & seasonal note
-    site_self_hours = ext.get("self_service_hours")
     if site_self_hours:
         hours = dict(p.get("hours") or {})
         existing_shop = str(hours.get("shop") or hours.get("raw") or "").strip()
@@ -5032,6 +5050,23 @@ def apply_enrichment_to_point(
             hours["shop"] = hours_backup.get("shop")
             hours.pop("osm_backup", None)
         p["hours"] = hours
+        changed = True
+
+    # Consistency guard: if all concrete timed schedules on the point are restricted (none is 24/7), clear is_24_7
+    hours_final = p.get("hours") or {}
+    concrete_timed_hours = [
+        str(hours_final.get(hk) or "").strip()
+        for hk in ("self_service", "shop", "raw", "from_site")
+        if re.search(r"\d{1,2}:\d{2}|24\s*/\s*7", str(hours_final.get(hk) or ""))
+    ]
+    if p.get("is_24_7") and concrete_timed_hours and not any(EXPLICIT_247_RE.search(hv) for hv in concrete_timed_hours):
+        p["is_24_7"] = False
+        if "is_24_7" in (p.get("flags_from_site") or []):
+            rem_f = [f for f in p["flags_from_site"] if f != "is_24_7"]
+            if rem_f:
+                p["flags_from_site"] = rem_f
+            else:
+                p.pop("flags_from_site", None)
         changed = True
 
     ps = ext.get("preorder_schedule")
@@ -5536,7 +5571,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.64")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.65")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -5696,7 +5731,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.64: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.65: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )

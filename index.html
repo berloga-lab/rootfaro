@@ -2886,8 +2886,21 @@
         return /^https?:\/\/[^\/\s@]+\.[a-z]{2,}(?:[:\/\?#]|$)/i.test(u);
       }
 
+      const HOURS_247_VAL_RE = /24\s*\/\s*7|00:00\s*[-–]\s*24:00/i;
+      const HOURS_TIMED_VAL_RE = /\d{1,2}:\d{2}/;
+
       function isPoint247(p) {
         if (!p) return false;
+        const h = p.hours || {};
+        const hourVals = [h.self_service, h.shop, h.raw, h.from_site]
+          .map(function (v) { return String(v || "").trim(); })
+          .filter(Boolean);
+        if (hourVals.some(function (v) { return HOURS_247_VAL_RE.test(v); })) {
+          return true;
+        }
+        if (hourVals.some(function (v) { return HOURS_TIMED_VAL_RE.test(v); })) {
+          return false;
+        }
         const cats = p.categories || [];
         return Boolean(p.is_24_7 || cats.indexOf("vending_247") !== -1);
       }
