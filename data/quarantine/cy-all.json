@@ -187,7 +187,17 @@
     "name": "Bes Lofou Microbrewery",
     "region_id": "cy-all",
     "osm_url": "https://www.openstreetmap.org/node/10291853812",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Lofou",
+      "addr:postcode": "4716",
+      "addr:street": "Efsevias & Kalliopis",
+      "alt_name": "BES Beers",
+      "contact:facebook": "https://facebook.com/100067963898461/",
+      "contact:instagram": "bes_beers",
+      "craft": "brewery",
+      "name": "Bes Lofou Microbrewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-10609006396",
@@ -567,13 +577,6 @@
       "note": "Not finished (Mar-2024)"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-1305094361",
-    "name": "πίβο microbrewery",
-    "region_id": "cy-all",
-    "osm_url": "https://www.openstreetmap.org/way/1305094361",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-1435740378",

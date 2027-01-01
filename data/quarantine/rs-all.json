@@ -587,7 +587,14 @@
     "name": "Robocraft Brewery",
     "region_id": "rs-all",
     "osm_url": "https://www.openstreetmap.org/node/13912710940",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:floor": "G",
+      "check_date": "2026-06-05",
+      "craft": "brewery",
+      "level": "0",
+      "name": "Robocraft Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-14060833866",

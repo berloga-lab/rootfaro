@@ -1,185 +1,100 @@
 {
-  "updated_at": "2027-01-01T23:00:59Z",
-  "queue_total": 498,
-  "queue_remaining": 0,
-  "checked_this_run": 498,
-  "ok_this_run": 460,
+  "updated_at": "2027-01-01T23:18:51Z",
+  "queue_total": 2,
+  "queue_remaining": 2,
+  "checked_this_run": 0,
+  "ok_this_run": 0,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
   "non_direct_this_run": 0,
   "under_construction_this_run": 0,
   "parked_this_run": 0,
-  "dead_this_run": 3,
+  "dead_this_run": 0,
   "ssl_error_this_run": 0,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 35,
+  "error_this_run": 0,
   "total_cached_sites": 18955,
-  "enriched_points": 465,
-  "added_product_tags": 303,
-  "translated_notes_points": 68,
+  "enriched_points": 130,
+  "added_product_tags": 69,
+  "translated_notes_points": 5,
   "newly_translated_notes": 0,
-  "excluded_non_direct_total": 8,
+  "excluded_non_direct_total": 7,
   "under_construction_sites_total": 0,
   "directory_sites_total": 0,
-  "dead_sites_total": 78,
-  "ssl_sites_total": 10,
+  "dead_sites_total": 19,
+  "ssl_sites_total": 6,
   "pending_recheck_total": 11,
-  "review_broken_with_products_total": 68,
+  "review_broken_with_products_total": 19,
   "review_broken_with_products_by_category": {
-    "dead_or_abandoned": 60,
-    "parked_or_abandoned": 8
+    "dead_or_abandoned": 18,
+    "parked_or_abandoned": 1
   },
   "review_broken_with_products": [
     {
-      "id": "osm-node-5527338056",
-      "name": "Dos Alamos Winery",
-      "country": "BG",
-      "url": "http://www.dosalamos.net/index.php",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4934047231",
-      "name": "Orbelus Organic winery",
-      "country": "BG",
-      "url": "https://www.orbelus.bg/en/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10747812590",
-      "name": "Вила Враня",
-      "country": "BG",
-      "url": "https://villavranya.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10786948450",
-      "name": "Фамилна бутикова винарска изба \"Кьосев\"",
-      "country": "BG",
-      "url": "https://www.kiossev-wine.eu/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4248961866",
-      "name": "Honey products",
-      "country": "GR",
-      "url": "https://www.honeyproducts.gr/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-10556482133",
-      "name": "Ktima Sabani - Domaine Sabanis",
-      "country": "GR",
-      "url": "https://www.sabanis.gr/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-7195372418",
-      "name": "Lacovino Winery",
-      "country": "GR",
-      "url": "https://lacovino.gr/?lang=en",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4899077119",
-      "name": "MINOS CRETAN WINES SA – Miliarakis Winery",
-      "country": "GR",
-      "url": "http://www.minoswines.gr",
+      "id": "osm-node-2937887980",
+      "name": "Biofarm Reci",
+      "country": "AL",
+      "url": "http://www.biofarm.al/",
       "status": "error",
-      "reason": "Remote end closed connection without response",
+      "reason": "timed out",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-4911491735",
+      "name": "Kantina Kokomani Vineyard",
+      "country": "AL",
+      "url": "http://www.kokomani-winery.com/winery/",
+      "status": "dead",
+      "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
         "wine"
       ]
     },
     {
-      "id": "osm-node-4904489397",
-      "name": "Melintra",
-      "country": "GR",
-      "url": "http://www.melintra.gr",
+      "id": "osm-node-5237135010",
+      "name": "Kantina e Veres \"Enisa\"",
+      "country": "AL",
+      "url": "http://wineroad.al/?page_id=527",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "honey"
+        "wine"
       ]
     },
     {
-      "id": "osm-node-12875832439",
-      "name": "Meteoro Winery & Distillery",
-      "country": "GR",
-      "url": "http://www.meteorowinery.gr",
+      "id": "osm-node-3737018364",
+      "name": "Çobo Winery",
+      "country": "AL",
+      "url": "http://www.cobowineryonline.com/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "wine",
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-756601352",
+      "name": "Naša mala destilerija",
+      "country": "BA",
+      "url": "https://nmdestilerija.com/",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
         "spirits"
       ]
     },
     {
-      "id": "osm-way-770853265",
-      "name": "Nemeion Estate Winery",
-      "country": "GR",
-      "url": "https://vassilioudomaine.gr",
-      "status": "parked",
-      "reason": "gambling_hijack",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4899018739",
-      "name": "Stilianou Winery",
-      "country": "GR",
-      "url": "https://stilianouwines.gr/",
-      "status": "parked",
-      "reason": "gambling_hijack",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-280266831",
-      "name": "Αχάια Κλάους",
-      "country": "GR",
-      "url": "http://www.clauss.gr",
+      "id": "osm-node-3174686690",
+      "name": "Monolithos Winery",
+      "country": "CY",
+      "url": "http://www.monolithos.eu/;http://monolithos.eu/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -188,58 +103,22 @@
       ]
     },
     {
-      "id": "osm-node-9860611341",
-      "name": "Δούρος Αντώνης",
-      "country": "GR",
-      "url": "https://douroswinery.gr/",
+      "id": "osm-way-551439627",
+      "name": "[Under renovation] Aphrodite's Rock Brewing Company",
+      "country": "CY",
+      "url": "https://www.aphroditesrock.com.cy/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "wine"
+        "beer"
       ]
     },
     {
-      "id": "osm-way-947658108",
-      "name": "Ευλαία Ελαιόλαδο",
-      "country": "GR",
-      "url": "http://www.evlaia.gr",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "oil"
-      ]
-    },
-    {
-      "id": "osm-way-1552947715",
-      "name": "Κτήμα Κώστα Λαζαρίδη",
-      "country": "GR",
-      "url": "http://www.domaine-lazaridi.gr/",
-      "status": "parked",
-      "reason": "placeholder_or_unconnected",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-675569138",
-      "name": "Μελισσοκομική Μακεδονίας",
-      "country": "GR",
-      "url": "https://melissokomikimakedonias.gr",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-way-824500489",
-      "name": "Οινοποιία Δερέσκου",
-      "country": "GR",
-      "url": "https://www.domainedereskos.gr",
+      "id": "osm-node-12620587977",
+      "name": "Fabrica de vinuri „Rădăcini”",
+      "country": "MD",
+      "url": "https://radacini.md/",
       "status": "error",
       "reason": "<urlopen error timed out>",
       "category": "dead_or_abandoned",
@@ -248,122 +127,37 @@
       ]
     },
     {
-      "id": "osm-way-298593874",
-      "name": "Οινοποιείο - Κτήμα Μάγγελ",
-      "country": "GR",
-      "url": "https://maggel.gr/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
+      "id": "osm-way-866226320",
+      "name": "Vinăria Hîncești",
+      "country": "MD",
+      "url": "https://vinariahincesti.md/",
+      "status": "dead",
+      "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
         "wine"
       ]
     },
     {
-      "id": "osm-node-12805957710",
-      "name": "σίθων",
-      "country": "GR",
-      "url": "https://www.sithonhoney.gr",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-3625324057",
-      "name": "Agroturizam San Mauro – Sinkovic Wines",
-      "country": "HR",
-      "url": "http://www.sinkovic.hr/",
+      "id": "osm-way-689562993",
+      "name": "Пивной завод «Наше пиво»",
+      "country": "MD",
+      "url": "https://sheriff.md/activities/pivo/",
       "status": "error",
       "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine",
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-1685763444",
-      "name": "Dubrovnik Beer Company",
-      "country": "HR",
-      "url": "https://www.dubrovackapivovara.hr/",
-      "status": "dead",
-      "reason": "soft_404",
       "category": "dead_or_abandoned",
       "products_l2": [
         "beer"
       ]
     },
     {
-      "id": "osm-node-5829876561",
-      "name": "OPG Igor Kocijančić",
-      "country": "HR",
-      "url": "https://www.istriaoliveoil.eu/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4213107837",
-      "name": "OPG Tomislav Petak",
-      "country": "HR",
-      "url": "http://tomekovbreg.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-460730767",
-      "name": "Sibon",
-      "country": "HR",
-      "url": "http://sibon.hr/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-687513901",
-      "name": "Stancija Collis",
-      "country": "HR",
-      "url": "https://www.stancija-collis.com/",
+      "id": "osm-node-11046089585",
+      "name": "World Wines",
+      "country": "ME",
+      "url": "https://worldwines.me",
       "status": "parked",
-      "reason": "gambling_hijack",
+      "reason": "placeholder_or_unconnected",
       "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9104034255",
-      "name": "Trošt",
-      "country": "HR",
-      "url": "http://trost-vina.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-586094223",
-      "name": "Vina Alojz Novak",
-      "country": "HR",
-      "url": "http://www.vina-alojznovak.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
       "products_l2": [
         "wine"
       ]
@@ -371,7 +165,7 @@
     {
       "id": "osm-node-5996411967",
       "name": "Vinarija Antunović",
-      "country": "HR",
+      "country": "RS",
       "url": "https://www.vina-antunovic.hr/.hr",
       "status": "dead",
       "reason": "dead",
@@ -381,24 +175,22 @@
       ]
     },
     {
-      "id": "osm-node-6505015667",
-      "name": "Фермерская лавка • Спаржа, Ягоды",
-      "country": "HR",
-      "url": "https://www.plodovi-kovacevic.hr/samobranje/",
-      "status": "dead",
-      "reason": "dead",
+      "id": "osm-node-7731222330",
+      "name": "Бриндза",
+      "country": "RS",
+      "url": "https://www.vinarijabrindza.com/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "asparagus",
-        "berries",
-        "strawberries"
+        "wine"
       ]
     },
     {
-      "id": "osm-node-3514938165",
-      "name": "Akpedo Kft.",
-      "country": "HU",
-      "url": "https://www.orgovanyisorfozde.hu/",
+      "id": "osm-node-9906912885",
+      "name": "Castlehill",
+      "country": "UA",
+      "url": "https://www.castlehill.beer/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
@@ -407,654 +199,238 @@
       ]
     },
     {
-      "id": "osm-node-11084365263",
-      "name": "Anemona Pálinkaház",
-      "country": "HU",
-      "url": "https://www.anemonapalinka.hu",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
+      "id": "osm-way-761556247",
+      "name": "Броварня \"Гуцульське\"",
+      "country": "UA",
+      "url": "http://menu.hutsulbrew.com/",
+      "status": "dead",
+      "reason": "soft_404",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3920649052",
+      "name": "Кельтський Двір",
+      "country": "UA",
+      "url": "http://keltic-yard.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-6600848409",
+      "name": "Одеська приватна пивоварня",
+      "country": "UA",
+      "url": "https://pivoodessa.od.ua/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-243543260",
+      "name": "Ужгородський коньячний завод",
+      "country": "UA",
+      "url": "http://tysa.ua/",
+      "status": "dead",
+      "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
         "spirits"
       ]
     },
     {
-      "id": "osm-node-6590104995",
-      "name": "Angyal Pince Szent György-hegy",
-      "country": "HU",
-      "url": "http://www.angyalpince.hu/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10208126861",
-      "name": "BDCSNY",
-      "country": "HU",
-      "url": "http://www.raposabor.hu/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-8614567397",
-      "name": "Borháló",
-      "country": "HU",
-      "url": "https://www.borhalo.hu/budakeszi",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-7930646968",
-      "name": "Farkas Pálinka Kft.",
-      "country": "HU",
-      "url": "http://www.youngspirit.hu",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-7566791382",
-      "name": "First craft beer",
-      "country": "HU",
-      "url": "https://firstcraftbeer.com",
+      "id": "osm-node-9211954295",
+      "name": "Черкаська Баварія",
+      "country": "UA",
+      "url": "http://bavaria.ck.ua/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
         "beer"
-      ]
-    },
-    {
-      "id": "osm-node-3578302418",
-      "name": "Gyertyános Serfőzde",
-      "country": "HU",
-      "url": "https://gyertyanos.hu/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-841383306",
-      "name": "Hangavári Pincészet",
-      "country": "HU",
-      "url": "https://hangavari.hu",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9884428380",
-      "name": "Hauzer Pincészet",
-      "country": "HU",
-      "url": "https://hauzer-bormanufaktura.hu/",
-      "status": "parked",
-      "reason": "placeholder_or_unconnected",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-1616677895",
-      "name": "Heimann Pince",
-      "country": "HU",
-      "url": "https://www.heimann.hu/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4894330693",
-      "name": "Homola Pincészet",
-      "country": "HU",
-      "url": "https://homolapinceszet.hu/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-12224170438",
-      "name": "Illés Pince",
-      "country": "HU",
-      "url": "https://illespince.hu",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4892890615",
-      "name": "Kata borház",
-      "country": "HU",
-      "url": "http://www.kataborhaz.hu/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-5784567020",
-      "name": "Kikelet Ízműhely",
-      "country": "HU",
-      "url": "https://tokajkikelet.hu",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-8374845523",
-      "name": "Kovács Borház",
-      "country": "HU",
-      "url": "http://kovacs-borhaz.hu/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-12500582205",
-      "name": "Kőfejtő Pince",
-      "country": "HU",
-      "url": "https://kofejtopince.hu/kofejto-pince-en/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-1253530583",
-      "name": "Nagygombosi Borászat",
-      "country": "HU",
-      "url": "https://nagygombos.com",
-      "status": "parked",
-      "reason": "placeholder_or_unconnected",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-686343423",
-      "name": "Pilis ser vár kézműves sörök",
-      "country": "HU",
-      "url": "http://servar.hu",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-6672574179",
-      "name": "Pántlika pincészet",
-      "country": "HU",
-      "url": "http://pantlikapinceszet.hu/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-6672574178",
-      "name": "Pántlika vendéglő",
-      "country": "HU",
-      "url": "http://pantlikapinceszet.hu/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-5775242757",
-      "name": "Rákóczi Pince",
-      "country": "HU",
-      "url": "http://tokajhetszolo.com/en/rakoczi_cellar_events/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-3547784834",
-      "name": "Stari Kézműves Sörfőzde",
-      "country": "HU",
-      "url": "http://stari.hu/sorfozde/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9597790315",
-      "name": "Szabó Pince",
-      "country": "HU",
-      "url": "https://szabopince.eu/",
-      "status": "parked",
-      "reason": "gambling_hijack",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-3578260883",
-      "name": "Szarvasi Kézműves Sörfőzde",
-      "country": "HU",
-      "url": "http://szarvasisor.hu/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-3554596596",
-      "name": "Szögedi Sörfőzde",
-      "country": "HU",
-      "url": "http://www.szogedisorfozde.hu/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9722540862",
-      "name": "Trunkó pincészet",
-      "country": "HU",
-      "url": "https://www.delbalatonibor.hu/del-balatoni-borut/szolosgyorok/trunko-pinceszet/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-5712966090",
-      "name": "Óvörös Borászbolt",
-      "country": "HU",
-      "url": "https://abor.hu",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10271206293",
-      "name": "Matilde",
-      "country": "LV",
-      "url": "https://visit.valmiera.lv/objekti/vina-daritava-matilde/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10983649722",
-      "name": "Užavas alus",
-      "country": "LV",
-      "url": "https://ww.uzavas-alus.lv",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-6717821904",
-      "name": "Vecmuižas Alus darītava",
-      "country": "LV",
-      "url": "http://vmuiza.com/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-1334197274",
-      "name": "bij. Gulbenes alus darītava",
-      "country": "LV",
-      "url": "https://www.gulbenesbiblioteka.lv/lv/novads/digitalas-izstades/zudusas-industrijas-gulbenes-alus-daritava",
-      "status": "error",
-      "reason": "HTTP Error 405: Not allowed!",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-5212707451",
-      "name": "Автомат • Joiana",
-      "country": "RO",
-      "url": "http://www.joiana.ro/",
-      "status": "error",
-      "reason": "HTTP Error 409: Conflict",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk"
-      ]
-    },
-    {
-      "id": "osm-way-406014943",
-      "name": "Oljarna",
-      "country": "SI",
-      "url": "https://www.bus-vucko.com/buno-olje.html",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "oil"
-      ]
-    },
-    {
-      "id": "osm-node-6745807258",
-      "name": "Pivovarna Rooster",
-      "country": "SI",
-      "url": "https://rooster.si/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-3159096661",
-      "name": "Ptujska klet",
-      "country": "SI",
-      "url": "https://www.pullus.si/",
-      "status": "parked",
-      "reason": "gambling_hijack",
-      "category": "parked_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-452849695",
-      "name": "Sadjarstvo Vode",
-      "country": "SI",
-      "url": "http://www.nadezeli.si/?t=kmetije&category=sadjarstvo&id=37",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "apples"
-      ]
-    },
-    {
-      "id": "osm-way-493390106",
-      "name": "Vinarstvo in vinotoč Mak",
-      "country": "SI",
-      "url": "https://malecnik.si/vinarstvo-in-vinotoc-mak/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine",
-        "spirits"
       ]
     }
   ],
   "excluded_non_direct_sample": [
     {
-      "id": "osm-way-1112522364",
-      "name": "Villa Melnik",
-      "url": "https://villamelnik.com/?lang=en",
-      "reason": "multi_branch_chain"
-    },
-    {
-      "id": "osm-node-4282115838",
-      "name": "Anoskeli винодельня",
-      "url": "https://anoskeli.gr/",
-      "reason": "b2b_private_label"
-    },
-    {
-      "id": "osm-node-6821294600",
-      "name": "Borháló",
-      "url": "https://www.borhalo.com/budaors",
-      "reason": "multi_branch_chain"
-    },
-    {
-      "id": "osm-node-3017347210",
-      "name": "Dolium Pince",
-      "url": "http://www.doliumpince.hu",
-      "reason": "industrial_distributor_network"
-    },
-    {
-      "id": "osm-node-3711099187",
-      "name": "Güns Pince",
-      "url": "http://www.gunspince.hu/",
+      "id": "osm-way-852326161",
+      "name": "Hott's, Хотяніська броварня",
+      "url": "https://www.pivo.kiev.ua/",
       "reason": "hotel_spa_hospitality"
     },
     {
-      "id": "osm-node-12399761046",
-      "name": "Mézkuckó",
-      "url": "https://mezkucko.hu/",
+      "id": "osm-node-13962159849",
+      "name": "Бджолина лавка",
+      "url": "https://bdzho-lav.com.ua/ua/",
       "reason": "beekeeping_equipment_retail"
     },
     {
-      "id": "osm-node-9625835337",
-      "name": "Mézmúzeum",
-      "url": "https://mezesgergo.hu/mezmuzeum/",
+      "id": "osm-node-10143784096",
+      "name": "Кіблер",
+      "url": "https://publo.com.ua/",
+      "reason": "hotel_spa_hospitality"
+    },
+    {
+      "id": "osm-node-6032232345",
+      "name": "Медок",
+      "url": "https://medok.com/",
       "reason": "beekeeping_equipment_retail"
     },
     {
-      "id": "osm-node-5469547490",
-      "name": "Glissando",
-      "url": "https://www.glissando.ro/",
-      "reason": "agrochem_or_b2b_industrial"
+      "id": "osm-node-11056314448",
+      "name": "Пивне Ремесло",
+      "url": "https://pivnoe-remeslo.com.ua",
+      "reason": "chain_or_aggregator_delivery"
+    },
+    {
+      "id": "osm-node-10808103905",
+      "name": "Правда",
+      "url": "https://www.pravda.beer/",
+      "reason": "multi_branch_chain"
+    },
+    {
+      "id": "osm-way-181600832",
+      "name": "Умань Пиво",
+      "url": "https://umanpivo.ua/ua",
+      "reason": "mass_market_alcohol_ecommerce"
     }
   ],
   "directory_sites_sample": [],
   "dead_sites_sample": [
     {
-      "id": "osm-node-5527338056",
-      "name": "Dos Alamos Winery",
-      "url": "http://www.dosalamos.net/index.php"
+      "id": "osm-node-2937887980",
+      "name": "Biofarm Reci",
+      "url": "http://www.biofarm.al/"
     },
     {
-      "id": "osm-node-4934047231",
-      "name": "Orbelus Organic winery",
-      "url": "https://www.orbelus.bg/en/"
+      "id": "osm-node-4911491735",
+      "name": "Kantina Kokomani Vineyard",
+      "url": "http://www.kokomani-winery.com/winery/"
     },
     {
-      "id": "osm-node-10747812590",
-      "name": "Вила Враня",
-      "url": "https://villavranya.com/"
+      "id": "osm-node-5237135010",
+      "name": "Kantina e Veres \"Enisa\"",
+      "url": "http://wineroad.al/?page_id=527"
     },
     {
-      "id": "osm-node-10786948450",
-      "name": "Фамилна бутикова винарска изба \"Кьосев\"",
-      "url": "https://www.kiossev-wine.eu/"
+      "id": "osm-node-3737018364",
+      "name": "Çobo Winery",
+      "url": "http://www.cobowineryonline.com/"
     },
     {
-      "id": "osm-node-9837362437",
-      "name": "Esodeia Agriculture",
-      "url": "https://www.esodeia.gr"
+      "id": "osm-way-756601352",
+      "name": "Naša mala destilerija",
+      "url": "https://nmdestilerija.com/"
     },
     {
-      "id": "osm-node-4248961866",
-      "name": "Honey products",
-      "url": "https://www.honeyproducts.gr/"
+      "id": "osm-node-3174686690",
+      "name": "Monolithos Winery",
+      "url": "http://www.monolithos.eu/;http://monolithos.eu/"
     },
     {
-      "id": "osm-node-10556482133",
-      "name": "Ktima Sabani - Domaine Sabanis",
-      "url": "https://www.sabanis.gr/"
+      "id": "osm-way-551439627",
+      "name": "[Under renovation] Aphrodite's Rock Brewing Company",
+      "url": "https://www.aphroditesrock.com.cy/"
     },
     {
-      "id": "osm-node-7195372418",
-      "name": "Lacovino Winery",
-      "url": "https://lacovino.gr/?lang=en"
+      "id": "osm-node-12620587977",
+      "name": "Fabrica de vinuri „Rădăcini”",
+      "url": "https://radacini.md/"
     },
     {
-      "id": "osm-node-4899077119",
-      "name": "MINOS CRETAN WINES SA – Miliarakis Winery",
-      "url": "http://www.minoswines.gr"
+      "id": "osm-way-866226320",
+      "name": "Vinăria Hîncești",
+      "url": "https://vinariahincesti.md/"
     },
     {
-      "id": "osm-node-4904489397",
-      "name": "Melintra",
-      "url": "http://www.melintra.gr"
+      "id": "osm-way-689562993",
+      "name": "Пивной завод «Наше пиво»",
+      "url": "https://sheriff.md/activities/pivo/"
     },
     {
-      "id": "osm-node-12875832439",
-      "name": "Meteoro Winery & Distillery",
-      "url": "http://www.meteorowinery.gr"
+      "id": "osm-node-11046089585",
+      "name": "World Wines",
+      "url": "https://worldwines.me"
     },
     {
-      "id": "osm-way-770853265",
-      "name": "Nemeion Estate Winery",
-      "url": "https://vassilioudomaine.gr"
+      "id": "osm-node-5996411967",
+      "name": "Vinarija Antunović",
+      "url": "https://www.vina-antunovic.hr/.hr"
     },
     {
-      "id": "osm-node-4899018739",
-      "name": "Stilianou Winery",
-      "url": "https://stilianouwines.gr/"
+      "id": "osm-node-7731222330",
+      "name": "Бриндза",
+      "url": "https://www.vinarijabrindza.com/"
     },
     {
-      "id": "osm-way-280266831",
-      "name": "Αχάια Κλάους",
-      "url": "http://www.clauss.gr"
+      "id": "osm-node-9906912885",
+      "name": "Castlehill",
+      "url": "https://www.castlehill.beer/"
     },
     {
-      "id": "osm-node-9860611341",
-      "name": "Δούρος Αντώνης",
-      "url": "https://douroswinery.gr/"
+      "id": "osm-way-761556247",
+      "name": "Броварня \"Гуцульське\"",
+      "url": "http://menu.hutsulbrew.com/"
     },
     {
-      "id": "osm-way-947658108",
-      "name": "Ευλαία Ελαιόλαδο",
-      "url": "http://www.evlaia.gr"
+      "id": "osm-node-3920649052",
+      "name": "Кельтський Двір",
+      "url": "http://keltic-yard.com"
     },
     {
-      "id": "osm-way-1552947715",
-      "name": "Κτήμα Κώστα Λαζαρίδη",
-      "url": "http://www.domaine-lazaridi.gr/"
+      "id": "osm-node-6600848409",
+      "name": "Одеська приватна пивоварня",
+      "url": "https://pivoodessa.od.ua/"
     },
     {
-      "id": "osm-way-675569138",
-      "name": "Μελισσοκομική Μακεδονίας",
-      "url": "https://melissokomikimakedonias.gr"
+      "id": "osm-way-243543260",
+      "name": "Ужгородський коньячний завод",
+      "url": "http://tysa.ua/"
     },
     {
-      "id": "osm-way-824500489",
-      "name": "Οινοποιία Δερέσκου",
-      "url": "https://www.domainedereskos.gr"
-    },
-    {
-      "id": "osm-way-298593874",
-      "name": "Οινοποιείο - Κτήμα Μάγγελ",
-      "url": "https://maggel.gr/"
+      "id": "osm-node-9211954295",
+      "name": "Черкаська Баварія",
+      "url": "http://bavaria.ck.ua/"
     }
   ],
   "ssl_sites_sample": [
     {
-      "id": "osm-node-8801116107",
-      "name": "Narva Pruulikoda",
-      "url": "https://www.narvapruulikoda.ee/"
+      "id": "osm-way-349835248",
+      "name": "SODAP - Kamanterena Winery",
+      "url": "https://kamanterena.com.cy/"
     },
     {
-      "id": "osm-way-1007788854",
-      "name": "Tanker",
-      "url": "https://tankerbrewery.com/"
+      "id": "osm-node-3469142493",
+      "name": "Sakiškių alus",
+      "url": "https://www.sakiskiualus.lt/"
     },
     {
-      "id": "osm-way-958519161",
-      "name": "Πλάστιγγα",
-      "url": "https://plastiga.gr/"
+      "id": "osm-way-476221803",
+      "name": "Камник Винарија",
+      "url": "https://chateaukamnik.com/"
     },
     {
-      "id": "osm-node-3527742048",
-      "name": "Fóti Kézműves Sörfőzde",
-      "url": "https://www.fotisorfozde.hu/"
+      "id": "osm-node-14095056901",
+      "name": "Pčelar Milojković",
+      "url": "http://www.pcelar-milojkovic.com/"
     },
     {
-      "id": "osm-node-4936564858",
-      "name": "L. Simon Borászat",
-      "url": "https://www.lsimon.hu/"
+      "id": "osm-node-14091328301",
+      "name": "Pčelar Milojković",
+      "url": "http://www.pcelar-milojkovic.com/"
     },
     {
-      "id": "osm-node-13686846935",
-      "name": "Mézes delikát ajándékbolt",
-      "url": "https://mezesdelikat.net"
-    },
-    {
-      "id": "osm-node-9214185309",
-      "name": "Seletye Méhészet - Termelői Méz",
-      "url": "https://seletyemeheszet.freewb.hu"
-    },
-    {
-      "id": "osm-way-106469350",
-      "name": "Ægisgarður",
-      "url": "https://www.aegisgardur.is/"
-    },
-    {
-      "id": "osm-node-13760060422",
-      "name": "Ekološko Čebelarstvo Metelko",
-      "url": "https://cebelarstvo-metelko.eu/"
-    },
-    {
-      "id": "osm-node-1152480975",
-      "name": "Vinotoč Jošt",
-      "url": "https://www.td-kamnica.si/vinotoc-jost/"
+      "id": "osm-way-187160590",
+      "name": "Апатинска пивара",
+      "url": "https://apatinskapivara.rs/"
     }
   ]
 }
