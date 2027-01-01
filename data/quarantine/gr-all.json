@@ -422,13 +422,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-8187051979",
-    "name": "Mani Brewery Nema",
-    "region_id": "gr-all",
-    "osm_url": "https://www.openstreetmap.org/node/8187051979",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-8406452707",
     "name": "Σπίτι μελιού",
     "region_id": "gr-all",
@@ -788,13 +781,6 @@
     "quarantine_reason": "empty_products_incomplete"
   },
   {
-    "id": "osm-node-12804295401",
-    "name": "Septem Microbrewery",
-    "region_id": "gr-all",
-    "osm_url": "https://www.openstreetmap.org/node/12804295401",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-12826035478",
     "name": "Фермерская лавка",
     "region_id": "gr-all",
@@ -852,13 +838,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-13821516601",
-    "name": "Notos Brewery",
-    "region_id": "gr-all",
-    "osm_url": "https://www.openstreetmap.org/node/13821516601",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-13853333360",
     "name": "osm-node-13853333360",
     "region_id": "gr-all",
@@ -896,7 +875,11 @@
     "name": "Seven Seals Brewery",
     "region_id": "gr-all",
     "osm_url": "https://www.openstreetmap.org/node/14059124645",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Seven Seals Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-14060830708",
@@ -936,18 +919,15 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-node-14112132101",
-    "name": "Aprokonas Brewery",
-    "region_id": "gr-all",
-    "osm_url": "https://www.openstreetmap.org/node/14112132101",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-14132888557",
     "name": "Monkey Brewery",
     "region_id": "gr-all",
     "osm_url": "https://www.openstreetmap.org/node/14132888557",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "brewery",
+      "name": "Monkey Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-14157683896",
@@ -1003,6 +983,17 @@
     "region_id": "gr-all",
     "osm_url": "https://www.openstreetmap.org/node/14426757168",
     "quarantine_reason": "empty_card_no_data"
+  },
+  {
+    "id": "osm-node-14527854564",
+    "name": "Μιχάλης Π. Κορωναίος",
+    "region_id": "gr-all",
+    "osm_url": "https://www.openstreetmap.org/node/14527854564",
+    "tags": {
+      "craft": "winery",
+      "name": "Μιχάλης Π. Κορωναίος"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-114578931",
@@ -1151,13 +1142,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-456772431",
-    "name": "Noctua Brewery",
-    "region_id": "gr-all",
-    "osm_url": "https://www.openstreetmap.org/way/456772431",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-471642361",
     "name": "osm-way-471642361",
     "region_id": "gr-all",
@@ -1241,6 +1225,13 @@
       "craft": "winery"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
+  },
+  {
+    "id": "osm-way-491742034",
+    "name": "Κτήμα Παλυβού",
+    "region_id": "gr-all",
+    "osm_url": "https://www.openstreetmap.org/way/491742034",
+    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-504404104",
@@ -1731,13 +1722,6 @@
     "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
-    "id": "osm-way-1091010202",
-    "name": "Siris Craft Brewery",
-    "region_id": "gr-all",
-    "osm_url": "https://www.openstreetmap.org/way/1091010202",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-way-1127576556",
     "name": "Τσιφλίκι ecofarm",
     "region_id": "gr-all",
@@ -2176,12 +2160,5 @@
       "name": "Akova Wines"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-way-491742034",
-    "name": "Κτήμα Παλυβού",
-    "region_id": "gr-all",
-    "osm_url": "https://www.openstreetmap.org/way/491742034",
-    "quarantine_reason": "retail_or_chain_stopword"
   }
 ]

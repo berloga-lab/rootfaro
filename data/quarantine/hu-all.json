@@ -879,7 +879,11 @@
     "name": "Szemenyei Borászat",
     "region_id": "hu-all",
     "osm_url": "https://www.openstreetmap.org/node/5224474901",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "craft": "winery",
+      "name": "Szemenyei Borászat"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-5224515231",
@@ -1188,20 +1192,6 @@
       "name": "Méztermelő"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-6362975923",
-    "name": "Búbos Banka Tanya",
-    "region_id": "hu-all",
-    "osm_url": "https://www.openstreetmap.org/node/6362975923",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
-    "id": "osm-node-6440618627",
-    "name": "Búbos Banka Lovászház",
-    "region_id": "hu-all",
-    "osm_url": "https://www.openstreetmap.org/node/6440618627",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-6479015195",
@@ -2267,13 +2257,6 @@
     "quarantine_reason": "empty_inferred_only_card"
   },
   {
-    "id": "osm-node-9907539884",
-    "name": "Reketye Brewery",
-    "region_id": "hu-all",
-    "osm_url": "https://www.openstreetmap.org/node/9907539884",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-9911288453",
     "name": "osm-node-9911288453",
     "region_id": "hu-all",
@@ -2428,13 +2411,6 @@
       "produce": "honey"
     },
     "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
-    "id": "osm-node-10679496767",
-    "name": "Krois Brewery",
-    "region_id": "hu-all",
-    "osm_url": "https://www.openstreetmap.org/node/10679496767",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-node-10695265135",

@@ -167,16 +167,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-6818102803",
-    "name": "osm-node-6818102803",
-    "region_id": "ro-all",
-    "osm_url": "https://www.openstreetmap.org/node/6818102803",
-    "tags": {
-      "craft": "beekeeper"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
-  },
-  {
     "id": "osm-node-6987569368",
     "name": "Crama Magureni",
     "region_id": "ro-all",
@@ -357,7 +347,14 @@
     "name": "Tomești Hill Crafting Brewery",
     "region_id": "ro-all",
     "osm_url": "https://www.openstreetmap.org/node/9817943843",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Tomești",
+      "addr:postcode": "707515",
+      "addr:street": "Șoseaua Iași - Tomești",
+      "craft": "brewery",
+      "name": "Tomești Hill Crafting Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-node-9846332968",
@@ -623,13 +620,6 @@
     "quarantine_reason": "empty_card_no_data"
   },
   {
-    "id": "osm-node-12706664516",
-    "name": "ANAGRAM BREWERY",
-    "region_id": "ro-all",
-    "osm_url": "https://www.openstreetmap.org/node/12706664516",
-    "quarantine_reason": "retail_or_chain_stopword"
-  },
-  {
     "id": "osm-node-12802698818",
     "name": "Crama Dacilor",
     "region_id": "ro-all",
@@ -703,7 +693,7 @@
     "name": "Fitofarmacie - Magazinul Fermierului",
     "region_id": "ro-all",
     "osm_url": "https://www.openstreetmap.org/node/13592053247",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "quarantine_reason": "empty_card_no_data"
   },
   {
     "id": "osm-node-13626983767",
@@ -807,7 +797,12 @@
     "name": "Fabrica de tescovină Ulei Tabacu",
     "region_id": "ro-all",
     "osm_url": "https://www.openstreetmap.org/node/14490237523",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Bobolia",
+      "craft": "distillery",
+      "name": "Fabrica de tescovină Ulei Tabacu"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-221198177",
@@ -815,13 +810,6 @@
     "region_id": "ro-all",
     "osm_url": "https://www.openstreetmap.org/way/221198177",
     "quarantine_reason": "empty_products_incomplete"
-  },
-  {
-    "id": "osm-way-237386032",
-    "name": "Bârlog Pub & Brewery",
-    "region_id": "ro-all",
-    "osm_url": "https://www.openstreetmap.org/way/237386032",
-    "quarantine_reason": "retail_or_chain_stopword"
   },
   {
     "id": "osm-way-399112892",
@@ -1149,7 +1137,15 @@
     "name": "Player One Brewery",
     "region_id": "ro-all",
     "osm_url": "https://www.openstreetmap.org/way/882374040",
-    "quarantine_reason": "retail_or_chain_stopword"
+    "tags": {
+      "addr:city": "Câmpia Turzii",
+      "addr:housenumber": "12",
+      "addr:street": "Strada Abatorului",
+      "building": "yes",
+      "craft": "brewery",
+      "name": "Player One Brewery"
+    },
+    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-959032699",
@@ -1181,18 +1177,6 @@
     "region_id": "ro-all",
     "osm_url": "https://www.openstreetmap.org/way/1069673558",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-way-1141717390",
-    "name": "osm-way-1141717390",
-    "region_id": "ro-all",
-    "osm_url": "https://www.openstreetmap.org/way/1141717390",
-    "tags": {
-      "building": "industrial",
-      "building:levels": "1",
-      "craft": "winery"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1144979449",
@@ -1283,23 +1267,6 @@
     "region_id": "ro-all",
     "osm_url": "https://www.openstreetmap.org/way/1210957215",
     "quarantine_reason": "empty_card_no_data"
-  },
-  {
-    "id": "osm-way-1230425401",
-    "name": "Винарска изба ''Ново село\"",
-    "region_id": "ro-all",
-    "osm_url": "https://www.openstreetmap.org/way/1230425401",
-    "tags": {
-      "addr:city": "Ново село",
-      "addr:postcode": "3784",
-      "addr:street": "Арх. Илия Попов",
-      "building": "industrial",
-      "building:levels": "2",
-      "craft": "winery",
-      "name": "Винарска изба ''Ново село\"",
-      "operator": "Бен Хън Агро ООД"
-    },
-    "quarantine_reason": "producer_no_contacts_or_hours"
   },
   {
     "id": "osm-way-1278853445",
