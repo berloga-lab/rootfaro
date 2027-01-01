@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.63 — Phrase Hours, Parenthesized Address/Directions, Partner-List/Fax Guards, Tasting Spirits Filter & Subpage Diagnostics)
+RootFaro Bot-Enricher (v1.64 — Phrase Hours, Parenthesized Address/Directions, Partner-List/Fax Guards, Tasting Spirits Filter & Subpage Diagnostics)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.63 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.64 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -86,7 +86,7 @@ ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
 OSM_STALE_DAYS = 365  # When OSM object was last edited > 1 year ago, website becomes primary source
 SITE_PRIMARY_MIN_PRODUCTS = 3  # Minimum website products to treat site catalog as complete without OSM supplement
-EXTRACT_VERSION = 23  # Re-enriches ok entries with v1.63 rules (product negations, slow-subpage TTL, SSRF connect check, no-appointment hours bridge, spaced/en-dash phone)
+EXTRACT_VERSION = 23  # Re-enriches ok entries with v1.64 rules (product negations, slow-subpage TTL, SSRF connect check, no-appointment hours bridge, spaced/en-dash phone)
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -3257,43 +3257,58 @@ def _has_onsite_accommodation(text: str) -> bool:
 _PRODUCT_NEG_BENIGN_PHRASES_RE = re.compile(
     r"(?<![^\W\d_])(?:"
     r"nicht\s+nur|not\s+only|niet\s+alleen|pas\s+seulement|не\s+только|не\s+лише|не\s+тільки|"
+    r"nicht\s+ohne|not\s+without|niet\s+zonder|pas\s+sans|non\s+senza|не\s+без|"
     r"(?:verpassen|vergessen)\s+sie\s+nicht|don['’]?t\s+miss|do\s+not\s+miss|mis\s+niet|ne\s+manquez\s+pas|"
     r"не\s+пропустите|не\s+пропустіть|"
     r"ohne\s+(?:gentechnik|voranmeldung|anmeldung|termin(?:vereinbarung)?|zusatzstoffe|konservierungsstoffe|"
     r"chemie|pestizide|antibiotika|zwischenhändler|zwischenhaendler|plastik|verpackung|zuckerzusatz|kühlung|"
-    r"künstliche\s+\w+|kuenstliche\s+\w+)|"
-    r"without\s+(?:gmo|appointment|booking|additives|preservatives|chemicals|pesticides|antibiotics|plastic|packaging|added\s+sugar)|"
-    r"zonder\s+(?:gmo|afspraak|toevoegingen|conserveermiddelen|bestrijdingsmiddelen|plastic)|"
-    r"sans\s+(?:ogm|rendez[\-\s]?vous|additifs|conservateurs|pesticides|plastique|sucre\s+ajouté)"
+    r"umwege|käfig(?:haltung)?|kaefig(?:haltung)?|massentierhaltung|künstliche\s+\w+|kuenstliche\s+\w+)|"
+    r"without\s+(?:gmo|appointment|booking|additives|preservatives|chemicals|pesticides|antibiotics|plastic|packaging|added\s+sugar|cages?|detours?)|"
+    r"zonder\s+(?:gmo|afspraak|toevoegingen|conserveermiddelen|bestrijdingsmiddelen|plastic|omwegen)|"
+    r"sans\s+(?:ogm|rendez[\-\s]?vous|additifs|conservateurs|pesticides|plastique|sucre\s+ajouté|intermédiaires?)"
     r")(?![^\W\d_])",
     re.I,
 )
 _PRODUCT_NEG_CONTRAST_SPLIT_RE = re.compile(
-    r"[.!?\n;:]|(?<![^\W\d_])(?:aber|jedoch|sondern|dafür|dafuer|hingegen|allerdings|but|however|instead|wel|maar|mais|ma|pero|ale|но|але|однако|проте)(?![^\W\d_])",
+    r"[.!?\n;:–—•|]|\s+-\s+|(?<![^\W\d_])(?:aber|jedoch|sondern|dafür|dafuer|hingegen|allerdings|but|however|instead|wel|maar|mais|ma|pero|ale|но|але|однако|проте)(?![^\W\d_])",
+    re.I,
+)
+_PRODUCT_NEG_AFTER_SPLIT_RE = re.compile(
+    r"[.!?\n;:,–—•|]|\s+-\s+|(?<![^\W\d_])(?:aber|jedoch|sondern|dafür|dafuer|hingegen|allerdings|but|however|instead|wel|maar|mais|ma|pero|ale|но|але|однако|проте)(?![^\W\d_])",
     re.I,
 )
 _PRODUCT_NEG_BEFORE_RE = re.compile(
     r"(?<![^\W\d_])(?:"
-    r"kein|keine|keinen|keiner|keines|keinem|nicht|ohne|"
-    r"no|not|without|never|"
-    r"geen|niet|zonder|"
-    r"pas\s+de|pas\s+d['’]|sans|aucun|aucune|plus\s+de|plus\s+d['’]|"
-    r"ingen|intet|ikke|ej|utan|ei|"
-    r"senza|nessun[oa]?|non\s+(?:vendiamo|abbiamo|offriamo|produciamo)|"
-    r"sin|sem|ning[uú]n[oa]?|no\s+(?:vendemos|tenemos)|não\s+(?:vendemos|temos)|"
-    r"bez|brak|nie\s+(?:sprzedajemy|mamy|oferujemy)|žádn[ýáéě]|nemáme|neprodáváme|nepredávame|"
-    r"без|нет|немає|не\s+(?:прода[её]м|продаємо|производим|виробляємо|предлагаем|пропонуємо)"
+    r"kein|keine|keinen|keiner|keines|keinem|nicht|"
+    r"no|not|never|"
+    r"geen|niet|"
+    r"pas\s+de|pas\s+d['’]|aucun|aucune|plus\s+de|plus\s+d['’]|"
+    r"ingen|intet|ikke|ej|ei|"
+    r"nessun[oa]?|non\s+(?:vendiamo|abbiamo|offriamo|produciamo)|"
+    r"ning[uú]n[oa]?|no\s+(?:vendemos|tenemos)|não\s+(?:vendemos|temos)|"
+    r"brak|nie\s+(?:sprzedajemy|mamy|oferujemy)|žádn[ýáéě]|nemáme|neprodáváme|nepredávame|"
+    r"нет|немає|не\s+(?:прода[её]м|продаємо|производим|виробляємо|предлагаем|пропонуємо)"
     r")(?![^\W\d_])",
     re.I,
 )
+# Prepositional negations ("ohne", "without", "zonder", "sans", etc.) only negate the noun immediately following them
+# (with at most 1-2 determiners/food-adjectives in between), preventing marketing phrases like
+# "Ohne Umwege frische Milch" or "Hühner leben ohne Käfig und legen Eier" from suppressing real products.
+_PRODUCT_NEG_PREP_IMMEDIATE_RE = re.compile(
+    r"(?<![^\W\d_])(?:ohne|without|zonder|sans|senza|sin|sem|bez|utan|без)"
+    r"\s+(?:(?:ein|eine|einen|jegliche[nsr]?|irgendwelche[nsr]?|frische[nsr]?|rohe[nsr]?|tierische[nsr]?|echte[nsr]?|"
+    r"any|added|raw|fresh|animal|dairy|de|du|des|d['’]|la|le|les|het|een|verse|rauwe|frais|fraîche|cru|свеж\w*|сыр\w*|добавления)\s+){0,2}$",
+    re.I,
+)
 _PRODUCT_NEG_AFTER_RE = re.compile(
-    r"^\s*(?:ist|sind|wird|werden|gibt\s+es|haben\s+wir|verkaufen\s+wir|bieten\s+wir|is|are|zijn|er\s+is)?\s*"
-    r"(?:es\s+|hier\s+|bei\s+uns\s+|derzeit\s+|aktuell\s+|momentan\s+|leider\s+|zurzeit\s+)*"
+    r"^\s*(?:ist|sind|wird|werden|gibt\s+es|gibt['’]?s|haben\s+wir|verkaufen\s+wir|bieten\s+wir|führen\s+wir|bekommen\s+sie|is|are|zijn|er\s+is)?\s*"
+    r"(?:es\s+|hier\s+|bei\s+uns\s+|derzeit\s+|aktuell\s+|momentan\s+|im\s+moment\s+|leider\s+|zurzeit\s+|zur\s+zeit\s+|noch\s+)*"
     r"(?:"
     r"nicht\s+mehr(?:\s+im\s+(?:sortiment|angebot))?|nicht\s+im\s+(?:sortiment|angebot)|"
     r"nicht\s+(?:erhältlich|erhaeltlich|zu\s+kaufen|vorrätig)|"
     r"(?:verkaufen|haben|bieten|führen)\s+wir\s+nicht(?:\s+mehr)?|"
-    r"not\s+(?:sold|in\s+stock|carried)|niet\s+verkrijgbaar|pas\s+disponible|"
+    r"(?:kein(?:e[ns]?|s)|nicht)(?:\s+(?:mehr|da|vorrätig|auf\s+lager|im\s+(?:angebot|sortiment)))*\s*$|"
+    r"not\s+(?:sold|in\s+stock|carried)|none\s+(?:left|available)|niet\s+verkrijgbaar|pas\s+disponible|"
     r"не\s+прода[её]м|не\s+продаємо|нет\s+в\s+наличии|немає\s+в\s+наявності"
     r")(?![^\W\d_])",
     re.I,
@@ -3303,10 +3318,23 @@ _NON_PRODUCT_NEG_TARGET_RE = re.compile(
     r"versand|versandkosten|lieferung|porto|onlineshop|online[\-\s]?shop|webshop|"
     r"kartenzahlung|ec[\-\s]?karte|zahlung|mindestbestellwert|"
     r"voranmeldung|anmeldung|termin|ruhetag|problem|parkplatz|hunde?|haustiere?|"
-    r"hofladen|caf[eé]|restaurant|gastronomie|shipping|delivery|card|booking|appointment"
+    r"supermarkt|supermärkte|discounter|großhandel|zwischenhandel|zwischenhändler|zwischenhaendler|"
+    r"massentierhaltung|käfig\w*|kaefig\w*|umwege?|"
+    r"hofladen|caf[eé]|restaurant|gastronomie|shipping|delivery|card|booking|appointment|supermarket|wholesale"
     r")(?![^\W\d_])",
     re.I,
 )
+
+
+def _has_active_before_negation(seg: str) -> bool:
+    """Return True if seg contains a negation that is not already bound to a non-product target (e.g. 'kein Supermarkt')."""
+    for neg_m in _PRODUCT_NEG_BEFORE_RE.finditer(seg):
+        tail = seg[neg_m.end():].strip()
+        first_two = " ".join(tail.split()[:2])
+        if first_two and _NON_PRODUCT_NEG_TARGET_RE.search(first_two):
+            continue
+        return True
+    return False
 
 
 def _product_match_is_negated(blob: str, m: re.Match[str]) -> bool:
@@ -3316,7 +3344,7 @@ def _product_match_is_negated(blob: str, m: re.Match[str]) -> bool:
     clause = _PRODUCT_NEG_BENIGN_PHRASES_RE.sub(" ", clause)
     parts = clause.split(",")
     direct = parts[-1]
-    if _PRODUCT_NEG_BEFORE_RE.search(direct):
+    if _PRODUCT_NEG_PREP_IMMEDIATE_RE.search(direct) or _has_active_before_negation(direct):
         return True
     # Handle negated comma lists like "keine Eier, Milch und Honig" while ignoring "Kein Versand, Eier ab Hof"
     if len(parts) >= 2:
@@ -3330,17 +3358,16 @@ def _product_match_is_negated(blob: str, m: re.Match[str]) -> bool:
         )
         if is_list_continuation:
             prev_seg = parts[-2]
-            if _PRODUCT_NEG_BEFORE_RE.search(prev_seg) and not _NON_PRODUCT_NEG_TARGET_RE.search(prev_seg):
+            if _has_active_before_negation(prev_seg):
                 return True
             if len(parts) >= 3 and len(prev_seg.strip().split()) <= 2:
                 prev2_seg = parts[-3]
-                if _PRODUCT_NEG_BEFORE_RE.search(prev2_seg) and not _NON_PRODUCT_NEG_TARGET_RE.search(prev2_seg):
+                if _has_active_before_negation(prev2_seg):
                     return True
-    after_clause = re.split(r"[.!?\n;,:]", blob[m.end(): m.end() + 55])[0]
+    after_clause = _PRODUCT_NEG_AFTER_SPLIT_RE.split(blob[m.end(): m.end() + 65])[0]
     if NEGATION_AFTER_RE.search(after_clause) or _PRODUCT_NEG_AFTER_RE.search(after_clause):
         return True
     return False
-
 
 def _find_valid_product_match(regex: re.Pattern[str], l2: str, blob: str) -> re.Match[str] | None:
     """Iterate all matches and return the first match that is neither negated nor contextual noise."""
@@ -5509,7 +5536,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.63")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.64")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -5669,7 +5696,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.63: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.64: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )

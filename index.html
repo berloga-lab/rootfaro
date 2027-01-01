@@ -4598,38 +4598,23 @@
         const hasSplitProducts = Array.isArray(p.products_confirmed) || Array.isArray(p.products_inferred) || Array.isArray(p.products_from_site);
         let productsHtml = "";
         if (hasSplitProducts) {
-          const confSet = new Set(p.products_confirmed || []);
-          const rawInfSet = new Set(p.products_inferred || []);
-          const siteList = [];
-          (p.products_from_site || []).forEach(function (k) {
-            if (!confSet.has(k) && siteList.indexOf(k) === -1) siteList.push(k);
-          });
-          (p.products_l2 || []).forEach(function (k) {
-            if (!confSet.has(k) && !rawInfSet.has(k) && siteList.indexOf(k) === -1) siteList.push(k);
-          });
-          const cleanSiteList = filterDisplayL2(siteList, allL2ForClean);
-          const siteSet = new Set(siteList);
-          const infList = filterDisplayL2(
-            (p.products_inferred || []).filter(function (k) { return !confSet.has(k) && !siteSet.has(k); }),
-            allL2ForClean
-          );
-          const confirmedList = filterDisplayL2(p.products_confirmed || [], allL2ForClean);
-          const unifiedList = confirmedList.concat(cleanSiteList.filter(function (k) {
-            return confirmedList.indexOf(k) === -1;
-          }));
+          const orderedRaw = [];
+          const pushUniq = function (arr) {
+            (arr || []).forEach(function (k) {
+              if (k && orderedRaw.indexOf(k) === -1) orderedRaw.push(k);
+            });
+          };
+          pushUniq(p.products_confirmed);
+          pushUniq(p.products_from_site);
+          pushUniq(p.products_l2);
+          pushUniq(p.products_inferred);
+          const unifiedList = filterDisplayL2(orderedRaw, allL2ForClean);
           const unifiedTags = unifiedList.map(function (k) {
             return '<span class="prod-tag">' + escapeHtml(getL2Label(k)) + "</span>";
           });
           const mainTags = l1Tags.concat(unifiedTags);
           if (mainTags.length > 0) {
             productsHtml += '<div class="tag-row">' + mainTags.join("") + "</div>";
-          }
-          if (infList.length > 0) {
-            productsHtml +=
-              '<div class="inferred-note">' + escapeHtml(t("detail_products_inferred")) + "</div>" +
-              '<div class="tag-row">' + infList.map(function (k) {
-                return '<span class="prod-tag-inferred">' + escapeHtml(getL2Label(k)) + "</span>";
-              }).join("") + "</div>";
           }
           if (!productsHtml) {
             productsHtml = '<div class="info-muted">' + escapeHtml(t("detail_products_empty")) + "</div>";
