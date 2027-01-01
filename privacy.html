@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B5E20" />
+  <title>RootFaro — Privacy Policy</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B5E20'/%3E%3Cpath d='M14 34 A18 18 0 0 1 50 34' fill='none' stroke='%23FBBF24' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M32 18 C24.3 18 18 24.3 18 32 C18 41.5 32 54 32 54 C32 54 46 41.5 46 32 C46 24.3 39.7 18 32 18 Z' fill='%23FFFFFF'/%3E%3Cpath d='M32 41 L32 30 M32 34 C27 33 25 28 27 25 C30 26 32 29 32 34 Z M32 33 C37 32 39 27 37 24 C34 25 32 28 32 33 Z' fill='%232E7D32' stroke='%232E7D32' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --green-dark: #144918;
+      --green-main: #2E7D32;
+      --green-soft: #E8F5E9;
+      --bg-cream: #F6F4EC;
+      --surface: #FFFFFF;
+      --text-main: #1A231C;
+      --text-muted: #5C6B60;
+      --border: #E2DFD5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(32px + env(safe-area-inset-bottom, 0px));
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand svg {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+    }
+
+    .lang-bar {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--green-main);
+      color: #FFFFFF;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 4px 16px rgba(20, 40, 22, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      color: var(--green-dark);
+      line-height: 1.25;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 20px;
+    }
+
+    h2 {
+      margin: 22px 0 8px;
+      font-size: 16.5px;
+      color: var(--green-dark);
+    }
+
+    p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+    }
+
+    ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+      font-size: 14.5px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    a {
+      color: var(--green-main);
+    }
+
+    .highlight {
+      background: var(--green-soft);
+      border: 1px solid #C8E6C9;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0 18px;
+      font-size: 14px;
+      color: var(--green-dark);
+    }
+
+    .back-row {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--green-main);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 12px;
+    }
+
+    [data-lang-section] { display: none; }
+    [data-lang-section].active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./index.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#1B5E20"/>
+          <path d="M14 34 A18 18 0 0 1 50 34" fill="none" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M32 18 C24.3 18 18 24.3 18 32 C18 41.5 32 54 32 54 C32 54 46 41.5 46 32 C46 24.3 39.7 18 32 18 Z" fill="#FFFFFF"/>
+          <path d="M32 41 L32 30 M32 34 C27 33 25 28 27 25 C30 26 32 29 32 34 Z M32 33 C37 32 39 27 37 24 C34 25 32 28 32 33 Z" fill="#2E7D32" stroke="#2E7D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>RootFaro</span>
+      </a>
+      <div class="lang-bar" role="tablist" aria-label="Language">
+        <button class="lang-btn active" type="button" data-lang="en">EN</button>
+        <button class="lang-btn" type="button" data-lang="de">DE</button>
+        <button class="lang-btn" type="button" data-lang="ru">RU</button>
+        <button class="lang-btn" type="button" data-lang="uk">UA</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <!-- ENGLISH -->
+      <section data-lang-section="en" class="active">
+        <h1>Privacy Policy</h1>
+        <p class="meta">App: RootFaro (Web &amp; Android) &bull; Effective date: January 1, 2027</p>
+        <div class="highlight">
+          <strong>Short version:</strong> RootFaro does not require an account, does not collect personal data, does not use advertising SDKs, and does not sell or share user data.
+        </div>
+
+        <h2>1. Data We Do Not Collect</h2>
+        <p>RootFaro does not collect, store, or transmit personally identifiable information such as your name, email address, phone number, contacts, or advertising identifiers. No registration or login is required.</p>
+
+        <h2>2. Data Stored Locally on Your Device</h2>
+        <p>To make the app convenient to use, the following preferences are stored strictly locally on your device (using browser/WebView <code>localStorage</code> and cache) and are never uploaded to our servers:</p>
+        <ul>
+          <li>Your saved favorite places (<code>rootfaro_favorites_v1</code>, <code>rootfaro_fav_countries_v1</code>);</li>
+          <li>Your selected interface language (<code>rootfaro_lang_v1</code>);</li>
+          <li>Cached map data files for faster loading and offline access in rural areas.</li>
+        </ul>
+        <p>You can delete all locally stored data at any time by clearing the app/browser storage or uninstalling the application.</p>
+
+        <h2>3. Location (GPS) Permission</h2>
+        <p>Location access is completely optional and is requested only when you tap the GPS button to center the map on your current position and calculate distances to nearby farm shops and vending machines. Your coordinates are processed locally on your device and are never stored on or sent to RootFaro servers.</p>
+
+        <h2>4. Third-Party Services &amp; Data Sources</h2>
+        <p>When using RootFaro, your device connects directly to the following third-party services to display maps, search places, and load the public directory:</p>
+        <ul>
+          <li><strong>OpenStreetMap</strong> (<code>tile.openstreetmap.org</code>): Loads map tiles. Subject to the <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap Foundation Privacy Policy</a>.</li>
+          <li><strong>Photon by Komoot</strong> (<code>photon.komoot.io</code>): Used only when you type a city or postcode into the search bar to resolve geographic coordinates.</li>
+          <li><strong>GitHub Pages</strong> (<code>berloga-lab.github.io</code>): Serves the static public JSON catalog of farm shops and vending machines.</li>
+          <li><strong>External Links &amp; Navigation Apps:</strong> Tapping a farm's website, phone number, or route button (Waze, Google Maps, Apple Maps) opens external websites or apps governed by their respective privacy policies.</li>
+        </ul>
+
+        <h2>5. Children's Privacy</h2>
+        <p>RootFaro is a general-audience map directory and does not knowingly collect any personal information from children or adults.</p>
+
+        <h2>6. Changes &amp; Contact</h2>
+        <p>We may update this Privacy Policy if new features are added to RootFaro. The latest version is always available on this page.</p>
+        <p>Questions or requests regarding privacy or map listings can be submitted via our project page: <a href="https://github.com/berloga-lab/rootfaro/issues" target="_blank" rel="noopener noreferrer">github.com/berloga-lab/rootfaro</a>.</p>
+
+        <div class="back-row">
+          <a class="back-btn" href="./index.html">&larr; Open RootFaro</a>
+        </div>
+      </section>
+
+      <!-- DEUTSCH -->
+      <section data-lang-section="de">
+        <h1>Datenschutzerklärung</h1>
+        <p class="meta">App: RootFaro (Web &amp; Android) &bull; Stand: 1. Januar 2027</p>
+        <div class="highlight">
+          <strong>Kurzfassung:</strong> RootFaro erfordert kein Benutzerkonto, erhebt keine personenbezogenen Daten, enthält keine Werbe-Tracker und verkauft oder teilt keine Nutzerdaten.
+        </div>
+
+        <h2>1. Keine Erhebung personenbezogener Daten</h2>
+        <p>RootFaro erhebt, speichert und übermittelt keine personenbezogenen Daten wie Name, E-Mail-Adresse, Telefonnummer, Kontakte oder Werbe-IDs. Eine Registrierung ist nicht erforderlich.</p>
+
+        <h2>2. Lokale Speicherung auf deinem Gerät</h2>
+        <p>Folgende Einstellungen werden ausschließlich lokal auf deinem Gerät (im <code>localStorage</code> / Cache) gespeichert und niemals an unsere Server übertragen:</p>
+        <ul>
+          <li>Deine gespeicherten Lieblingsorte (<code>rootfaro_favorites_v1</code>, <code>rootfaro_fav_countries_v1</code>);</li>
+          <li>Deine gewählte App-Sprache (<code>rootfaro_lang_v1</code>);</li>
+          <li>Zwischengespeicherte Datenbankdateien für schnelleres Laden und Offline-Nutzung.</li>
+        </ul>
+        <p>Du kannst diese Daten jederzeit über die App-/Browser-Einstellungen löschen oder durch Deinstallation der App vollständig entfernen.</p>
+
+        <h2>3. Standortzugriff (GPS)</h2>
+        <p>Der Zugriff auf den Standort ist freiwillig und erfolgt nur, wenn du aktiv auf die GPS-Schaltfläche tippst, um die Karte zu zentrieren und Entfernungen zu Hofläden und Automaten zu berechnen. Deine Koordinaten werden nur lokal auf dem Gerät verarbeitet und nicht gespeichert oder an RootFaro-Server gesendet.</p>
+
+        <h2>4. Dienste von Drittanbietern &amp; Datenquellen</h2>
+        <ul>
+          <li><strong>OpenStreetMap</strong> (<code>tile.openstreetmap.org</code>): Lädt Kartenkacheln (<a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">Datenschutz der OpenStreetMap Foundation</a>).</li>
+          <li><strong>Photon (Komoot)</strong> (<code>photon.komoot.io</code>): Wird nur genutzt, wenn du einen Ort oder eine Postleitzahl in die Suche eingibst.</li>
+          <li><strong>GitHub Pages</strong> (<code>berloga-lab.github.io</code>): Stellt die statischen öffentlichen JSON-Daten der Hofläden und Automaten bereit.</li>
+          <li><strong>Externe Links &amp; Navigation:</strong> Beim Öffnen von Hof-Websites, Telefonnummern oder Navigations-Apps (Waze, Google Maps, Apple Maps) gelten die Datenschutzbestimmungen der jeweiligen Anbieter.</li>
+        </ul>
+
+        <h2>5. Kontakt &amp; Änderungen</h2>
+        <p>Bei Fragen zum Datenschutz oder zu Einträgen auf der Karte erreichst du uns über die Projektseite: <a href="https://github.com/berloga-lab/rootfaro/issues" target="_blank" rel="noopener noreferrer">github.com/berloga-lab/rootfaro</a>.</p>
+
+        <div class="back-row">
+          <a class="back-btn" href="./index.html">&larr; Zurück zu RootFaro</a>
+        </div>
+      </section>
+
+      <!-- RUSSIAN -->
+      <section data-lang-section="ru">
+        <h1>Политика конфиденциальности</h1>
+        <p class="meta">Приложение: RootFaro (Web и Android) &bull; Дата вступления в силу: 1 января 2027 г.</p>
+        <div class="highlight">
+          <strong>Коротко:</strong> RootFaro не требует регистрации, не собирает личные данные, не использует рекламные трекеры и не передаёт данные пользователей третьим лицам.
+        </div>
+
+        <h2>1. Какие данные мы НЕ собираем</h2>
+        <p>RootFaro не запрашивает и не собирает персональные данные: имя, адрес электронной почты, номер телефона, контакты или рекламные идентификаторы. В приложении нет аккаунтов и авторизации.</p>
+
+        <h2>2. Локальное хранение на вашем устройстве</h2>
+        <p>Для удобства работы следующие настройки хранятся исключительно локально на вашем устройстве (в <code>localStorage</code> и кэше) и никогда не отправляются на наши серверы:</p>
+        <ul>
+          <li>список избранных точек (<code>rootfaro_favorites_v1</code>, <code>rootfaro_fav_countries_v1</code>);</li>
+          <li>выбранный язык интерфейса (<code>rootfaro_lang_v1</code>);</li>
+          <li>кэш публичной базы точек для быстрой работы и офлайн-доступа за городом.</li>
+        </ul>
+        <p>Вы можете в любой момент удалить эти данные, очистив хранилище приложения/браузера или удалив приложение.</p>
+
+        <h2>3. Доступ к геолокации (GPS)</h2>
+        <p>Доступ к местоположению полностью добровольный и запрашивается только при нажатии кнопки GPS — чтобы показать ближайшие фермерские лавки и рассчитать расстояние до них. Координаты обрабатываются локально на устройстве и не сохраняются на серверах RootFaro.</p>
+
+        <h2>4. Сторонние сервисы и источники данных</h2>
+        <ul>
+          <li><strong>OpenStreetMap</strong> (<code>tile.openstreetmap.org</code>) — загрузка тайлов карты (<a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">Политика OpenStreetMap Foundation</a>).</li>
+          <li><strong>Photon (Komoot)</strong> (<code>photon.komoot.io</code>) — поиск городов и почтовых индексов при вводе в строку поиска.</li>
+          <li><strong>GitHub Pages</strong> (<code>berloga-lab.github.io</code>) — раздача статических JSON-файлов с публичной базой ферм и автоматов.</li>
+          <li><strong>Внешние сайты и навигаторы:</strong> переход на сайт хозяйства, звонок по телефону или построение маршрута в Waze, Google Maps и Apple Maps регулируются политиками соответствующих сервисов.</li>
+        </ul>
+
+        <h2>5. Контакты и обновления</h2>
+        <p>По вопросам конфиденциальности или корректировки точек на карте можно обратиться на странице проекта: <a href="https://github.com/berloga-lab/rootfaro/issues" target="_blank" rel="noopener noreferrer">github.com/berloga-lab/rootfaro</a>.</p>
+
+        <div class="back-row">
+          <a class="back-btn" href="./index.html">&larr; Открыть RootFaro</a>
+        </div>
+      </section>
+
+      <!-- UKRAINIAN -->
+      <section data-lang-section="uk">
+        <h1>Політика конфіденційності</h1>
+        <p class="meta">Застосунок: RootFaro (Web та Android) &bull; Дата набрання чинності: 1 січня 2027 р.</p>
+        <div class="highlight">
+          <strong>Коротко:</strong> RootFaro не потребує реєстрації, не збирає особисті дані, не використовує рекламні трекери та не передає дані користувачів третім сторонам.
+        </div>
+
+        <h2>1. Які дані ми НЕ збираємо</h2>
+        <p>RootFaro не збирає та не зберігає персональні дані: ім'я, електронну пошту, номер телефону, контакти або рекламні ідентифікатори. У застосунку немає акаунтів чи авторизації.</p>
+
+        <h2>2. Локальне зберігання на вашому пристрої</h2>
+        <p>Наступні налаштування зберігаються виключно локально на вашому пристрої (у <code>localStorage</code> та кеші) і ніколи не передаються на наші сервери:</p>
+        <ul>
+          <li>список обраних місць (<code>rootfaro_favorites_v1</code>, <code>rootfaro_fav_countries_v1</code>);</li>
+          <li>обрана мова інтерфейсу (<code>rootfaro_lang_v1</code>);</li>
+          <li>кеш публічної бази точок для швидкого завантаження та офлайн-роботи.</li>
+        </ul>
+        <p>Ви можете видалити ці дані будь-коли, очистивши дані застосунку/браузера або видаливши застосунок.</p>
+
+        <h2>3. Доступ до геолокації (GPS)</h2>
+        <p>Доступ до місцезнаходження є добровільним і використовується лише після натискання кнопки GPS — щоб показати найближчі ферми й автомати та порахувати відстань. Координати обробляються локально на пристрої й не зберігаються на серверах RootFaro.</p>
+
+        <h2>4. Сторонні сервіси та джерела даних</h2>
+        <ul>
+          <li><strong>OpenStreetMap</strong> (<code>tile.openstreetmap.org</code>) — завантаження тайлів карти (<a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">Політика OpenStreetMap Foundation</a>).</li>
+          <li><strong>Photon (Komoot)</strong> (<code>photon.komoot.io</code>) — пошук міст та індексів під час введення в рядок пошуку.</li>
+          <li><strong>GitHub Pages</strong> (<code>berloga-lab.github.io</code>) — завантаження статичних JSON-файлів публічної бази ферм та автоматів.</li>
+          <li><strong>Зовнішні сайти та навігатори:</strong> перехід на сайт господарства, дзвінок або відкриття маршруту в Waze, Google Maps чи Apple Maps регулюються політиками відповідних сервісів.</li>
+        </ul>
+
+        <h2>5. Контакти та оновлення</h2>
+        <p>З питань конфіденційності або уточнення точок на карті звертайтеся на сторінку проєкту: <a href="https://github.com/berloga-lab/rootfaro/issues" target="_blank" rel="noopener noreferrer">github.com/berloga-lab/rootfaro</a>.</p>
+
+        <div class="back-row">
+          <a class="back-btn" href="./index.html">&larr; Відкрити RootFaro</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var supported = ["en", "de", "ru", "uk"];
+      function pickLang() {
+        try {
+          var q = new URLSearchParams(window.location.search).get("lang");
+          if (q && supported.indexOf(q.toLowerCase()) !== -1) return q.toLowerCase();
+          var saved = localStorage.getItem("rootfaro_lang_v1");
+          if (saved && supported.indexOf(saved) !== -1) return saved;
+        } catch (e) {}
+        var nav = String(navigator.language || "en").toLowerCase().split("-")[0];
+        return supported.indexOf(nav) !== -1 ? nav : "en";
+      }
+      function setLang(code) {
+        document.documentElement.lang = code;
+        document.querySelectorAll("[data-lang-section]").forEach(function (el) {
+          el.classList.toggle("active", el.getAttribute("data-lang-section") === code);
+        });
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === code);
+        });
+      }
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-lang"));
+        });
+      });
+      setLang(pickLang());
+    })();
+  </script>
+</body>
+</html>
