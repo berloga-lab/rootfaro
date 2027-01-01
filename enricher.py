@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.61 — Phrase Hours, Parenthesized Address/Directions, Partner-List/Fax Guards, Tasting Spirits Filter & Subpage Diagnostics)
+RootFaro Bot-Enricher (v1.62 — Phrase Hours, Parenthesized Address/Directions, Partner-List/Fax Guards, Tasting Spirits Filter & Subpage Diagnostics)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -2517,6 +2517,8 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
     windows: list[tuple[int, str, str]] = []
     for hm in ADDRESS_HEADING_RE.finditer(text):
         windows.append((hm.end(), text[max(0, hm.start() - 30): hm.end()], text[hm.end(): hm.end() + 320]))
+    for bm in BY_APPOINTMENT_RE.finditer(text):
+        windows.append((bm.end(), text[max(0, bm.start() - 30): bm.end()], text[bm.end(): bm.end() + 90]))
     for am in STREET_ADDR_RE.finditer(text):
         windows.append((am.end(), text[max(0, am.start() - 60): am.start()], text[am.end(): am.end() + 160]))
     for rm in RURAL_ADDR_RE.finditer(text):
@@ -3224,7 +3226,7 @@ _PRODUCT_NEG_AFTER_RE = re.compile(
     r"^\s*(?:ist|sind|wird|werden|gibt\s+es|haben\s+wir|verkaufen\s+wir|bieten\s+wir|is|are|zijn|er\s+is)?\s*"
     r"(?:es\s+|hier\s+|bei\s+uns\s+|derzeit\s+|aktuell\s+|momentan\s+|leider\s+|zurzeit\s+)*"
     r"(?:"
-    r"nicht\s+im\s+(?:sortiment|angebot)|nicht\s+mehr\s+im\s+(?:sortiment|angebot)|"
+    r"nicht\s+mehr(?:\s+im\s+(?:sortiment|angebot))?|nicht\s+im\s+(?:sortiment|angebot)|"
     r"nicht\s+(?:erhältlich|erhaeltlich|zu\s+kaufen|vorrätig)|"
     r"(?:verkaufen|haben|bieten|führen)\s+wir\s+nicht(?:\s+mehr)?|"
     r"not\s+(?:sold|in\s+stock|carried)|niet\s+verkrijgbaar|pas\s+disponible|"
@@ -3254,11 +3256,15 @@ def _product_match_is_negated(blob: str, m: re.Match[str]) -> bool:
         return True
     # Handle negated comma lists like "keine Eier, Milch und Honig" while ignoring "Kein Versand, Eier ab Hof"
     if len(parts) >= 2:
+        conj_words = {"und", "oder", "and", "or", "en", "of", "et", "ou", "и", "или", "та", "або"}
         direct_words = direct.strip().split()
-        if len(direct_words) <= 2 and all(
-            w in ("und", "oder", "and", "or", "en", "of", "et", "ou", "и", "или", "та", "або")
-            for w in direct_words
-        ):
+        is_list_continuation = (
+            len(direct_words) == 0
+            or (len(direct_words) <= 2 and all(w in conj_words for w in direct_words))
+            or (len(direct_words) == 2 and direct_words[-1] in conj_words)
+            or (len(direct_words) == 3 and direct_words[-1] in conj_words and direct_words[0] in ("frische", "frischen", "fresh", "verse"))
+        )
+        if is_list_continuation:
             prev_seg = parts[-2]
             if _PRODUCT_NEG_BEFORE_RE.search(prev_seg) and not _NON_PRODUCT_NEG_TARGET_RE.search(prev_seg):
                 return True
@@ -5431,7 +5437,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.61")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.62")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -5590,7 +5596,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.61: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.62: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
