@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v3.17 — Country-Scoped PT leite, Boundary-Safe Short Product Keywords)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.18 — IPv4 Error Preservation, Geofabrik Circuit Breaker & Overpass Cooldown Wait)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import calendar
 import concurrent.futures
+import errno
 import hashlib
 import http.client
 import json
@@ -63,12 +64,19 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.17 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.18 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 35
 HTTP_TIMEOUT = 45
 REGION_DEADLINE_SEC = 90
 PREFETCH_MIN_FREE_BYTES = 6 * 1024 * 1024 * 1024  # Require >=6 GB free disk before prefetching next PBF
 DEAD_MIRROR_COOLDOWN_SEC = 300
+OVERPASS_RATE_LIMIT_COOLDOWN_SEC = 65
+OVERPASS_TIMEOUT_COOLDOWN_SEC = 60
+OVERPASS_MAX_COOLDOWN_WAIT_SEC = 70
+OVERPASS_INTER_REGION_DELAY_SEC = 4.5
+GEOFABRIK_CIRCUIT_BREAKER_THRESHOLD = 2
+
+_IPV6_UNREACHABLE = False
 
 
 def _create_connection_ipv4_first(
@@ -76,12 +84,19 @@ def _create_connection_ipv4_first(
     timeout: Any = socket._GLOBAL_DEFAULT_TIMEOUT,
     source_address: tuple[str, int] | None = None,
 ) -> socket.socket:
-    """Connect trying IPv4 (AF_INET) addresses before IPv6 (AF_INET6) to avoid broken IPv6 routes on CI runners."""
+    """Connect trying IPv4 (AF_INET) first, skipping unreachable IPv6 and preserving real IPv4 errors."""
+    global _IPV6_UNREACHABLE
     host, port = address
     infos = socket.getaddrinfo(host, port, 0, socket.SOCK_STREAM)
-    infos.sort(key=lambda item: 0 if item[0] == socket.AF_INET else 1)
+    ipv4_infos = [item for item in infos if item[0] == socket.AF_INET]
+    other_infos = [item for item in infos if item[0] != socket.AF_INET]
+    ordered_infos = ipv4_infos if (_IPV6_UNREACHABLE and ipv4_infos) else (ipv4_infos + other_infos)
+
+    ipv4_err: OSError | None = None
     last_err: OSError | None = None
-    for af, socktype, proto, _, sa in infos:
+    for af, socktype, proto, _, sa in ordered_infos:
+        if _IPV6_UNREACHABLE and af == socket.AF_INET6 and ipv4_infos:
+            continue
         sock: socket.socket | None = None
         try:
             sock = socket.socket(af, socktype, proto)
@@ -93,8 +108,18 @@ def _create_connection_ipv4_first(
             return sock
         except OSError as exc:
             last_err = exc
+            if af == socket.AF_INET:
+                ipv4_err = exc
+            elif af == socket.AF_INET6 and exc.errno in (
+                errno.ENETUNREACH,
+                errno.EHOSTUNREACH,
+                errno.EADDRNOTAVAIL,
+            ):
+                _IPV6_UNREACHABLE = True
             if sock is not None:
                 sock.close()
+    if ipv4_err is not None:
+        raise ipv4_err
     if last_err is not None:
         raise last_err
     raise OSError("getaddrinfo returns an empty list")
@@ -824,7 +849,7 @@ def build_overpass_query(region: dict[str, Any]) -> str:
     )
 
 
-def _ordered_mirrors() -> list[str]:
+def _get_mirror_lists() -> tuple[list[str], list[str]]:
     now = time.monotonic()
     active: list[str] = []
     cooling: list[str] = []
@@ -840,17 +865,48 @@ def _ordered_mirrors() -> list[str]:
         else:
             active.append(m)
 
+    cooling.sort(key=lambda m: _MIRROR_COOLDOWN_UNTIL.get(m, 0.0))
+    return active, cooling
+
+
+def _ordered_mirrors() -> list[str]:
+    active, cooling = _get_mirror_lists()
     return active if active else cooling
+
+
+def _soonest_mirror_wait_sec() -> float:
+    now = time.monotonic()
+    waits = [max(0.0, _MIRROR_COOLDOWN_UNTIL.get(m, 0.0) - now) for m in OVERPASS_MIRRORS]
+    return min(waits) if waits else 0.0
 
 
 def fetch_overpass(query: str, deadline_sec: int = REGION_DEADLINE_SEC) -> dict[str, Any]:
     global _PREFERRED_MIRROR
     data = urllib.parse.urlencode({"data": query}).encode("utf-8")
     last_err: Exception | None = None
+
+    active, cooling = _get_mirror_lists()
+    if not active and cooling:
+        soonest_wait = _soonest_mirror_wait_sec()
+        if 0.0 < soonest_wait <= OVERPASS_MAX_COOLDOWN_WAIT_SEC:
+            sleep_for = soonest_wait + 0.5
+            print(
+                f"  [wait] Все зеркала Overpass на паузе — ждём {sleep_for:.0f}с до сброса лимита...",
+                flush=True,
+            )
+            time.sleep(sleep_for)
+            active, cooling = _get_mirror_lists()
+        else:
+            raise RuntimeError(
+                f"Все зеркала Overpass временно на паузе (ближайшее через {max(1, int(soonest_wait))}с)"
+            )
+
+    if not active:
+        raise RuntimeError("Нет доступных зеркал Overpass вне паузы")
+
     deadline = time.monotonic() + deadline_sec
 
-    mirrors = _ordered_mirrors()
-    for mirror in mirrors:
+    for mirror in active:
         remaining = deadline - time.monotonic()
         if remaining <= 5:
             raise RuntimeError(f"Истёк лимит времени региона ({deadline_sec}с). Последняя ошибка: {last_err}")
@@ -893,8 +949,11 @@ def fetch_overpass(query: str, deadline_sec: int = REGION_DEADLINE_SEC) -> dict[
                 _MIRROR_COOLDOWN_UNTIL[mirror] = time.monotonic() + DEAD_MIRROR_COOLDOWN_SEC
                 print(f"  [!] Ошибка {mirror}: {exc} (пропускаем зеркало на {DEAD_MIRROR_COOLDOWN_SEC}с)", flush=True)
             elif "429" in err_str:
-                _MIRROR_COOLDOWN_UNTIL[mirror] = time.monotonic() + 60
-                print(f"  [!] Ошибка {mirror}: {exc} (пауза зеркала 60с)", flush=True)
+                _MIRROR_COOLDOWN_UNTIL[mirror] = time.monotonic() + OVERPASS_RATE_LIMIT_COOLDOWN_SEC
+                print(f"  [!] Ошибка {mirror}: {exc} (пауза зеркала {OVERPASS_RATE_LIMIT_COOLDOWN_SEC}с)", flush=True)
+            elif "timed out" in err_str or "timeout" in err_str:
+                _MIRROR_COOLDOWN_UNTIL[mirror] = time.monotonic() + OVERPASS_TIMEOUT_COOLDOWN_SEC
+                print(f"  [!] Ошибка {mirror}: {exc} (пауза зеркала {OVERPASS_TIMEOUT_COOLDOWN_SEC}с)", flush=True)
             else:
                 print(f"  [!] Ошибка {mirror}: {exc}", flush=True)
 
@@ -3130,7 +3189,7 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.17")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.18")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")
@@ -3226,6 +3285,7 @@ def main() -> None:
                     dest = pbf_tmp / f"{idx:03d}_{t_slug.replace('/', '_')}.osm.pbf"
                     return dl_pool.submit(download_geofabrik_pbf, t_slug, dest)
 
+                geofabrik_consec_fails = 0
                 for idx, (cc, slug, country_regions) in enumerate(geofabrik_tasks):
                     print(
                         f"=== [Geofabrik {idx + 1}/{len(geofabrik_tasks)}] Страна {cc} (extract: {slug}, регионов: {len(country_regions)}) ===",
@@ -3234,6 +3294,7 @@ def main() -> None:
                     dl_fut = prefetched.pop(idx, None) or _start_download(idx)
                     try:
                         pbf_path = dl_fut.result()
+                        geofabrik_consec_fails = 0
                     except Exception as exc:
                         print(f"  [!] Сбой загрузки Geofabrik для {cc} ({slug}): {exc}", flush=True)
                         if args.source == "auto":
@@ -3241,6 +3302,30 @@ def main() -> None:
                             overpass_fallback_regions.extend(country_regions)
                         else:
                             failed.extend(r["id"] for r in country_regions)
+                        if "404" not in str(exc):
+                            geofabrik_consec_fails += 1
+                        if geofabrik_consec_fails >= GEOFABRIK_CIRCUIT_BREAKER_THRESHOLD and (idx + 1) < len(geofabrik_tasks):
+                            for pf in prefetched.values():
+                                pf.cancel()
+                            prefetched.clear()
+                            remaining_tasks = geofabrik_tasks[idx + 1:]
+                            if args.source == "auto":
+                                print(
+                                    f"  [circuit-breaker] Geofabrik недоступен ({geofabrik_consec_fails} страны подряд) — "
+                                    f"переводим оставшиеся {len(remaining_tasks)} стран сразу на Overpass.",
+                                    flush=True,
+                                )
+                                for _, _, rem_regions in remaining_tasks:
+                                    overpass_fallback_regions.extend(rem_regions)
+                            else:
+                                print(
+                                    f"  [circuit-breaker] Geofabrik недоступен ({geofabrik_consec_fails} страны подряд) — "
+                                    f"пропускаем оставшиеся {len(remaining_tasks)} стран.",
+                                    flush=True,
+                                )
+                                for _, _, rem_regions in remaining_tasks:
+                                    failed.extend(r["id"] for r in rem_regions)
+                            break
                         continue
 
                     # Overlap network download of next country while osmium processes the current PBF
@@ -3289,8 +3374,10 @@ def main() -> None:
             region, round_no = queue.pop(0)
             if round_no == 2 and not did_round2_pause:
                 did_round2_pause = True
-                print("Пауза 10с перед повторной попыткой неудавшихся регионов...", flush=True)
-                time.sleep(10)
+                soonest = _soonest_mirror_wait_sec()
+                pause_sec = min(OVERPASS_MAX_COOLDOWN_WAIT_SEC, max(15.0, soonest + 1.0)) if soonest > 0 else 15.0
+                print(f"Пауза {pause_sec:.0f}с перед повторной попыткой неудавшихся регионов...", flush=True)
+                time.sleep(pause_sec)
 
             rid = region["id"]
             print(
@@ -3324,7 +3411,7 @@ def main() -> None:
             )
             touched_countries.add(region["country"])
             if queue and queue[0][0]["id"] != rid:
-                time.sleep(1)
+                time.sleep(OVERPASS_INTER_REGION_DELAY_SEC)
 
     if failed:
         print(f"::warning::Не собраны регионы (оставлены прежние данные, если были): {', '.join(failed)}", flush=True)
