@@ -2536,10 +2536,12 @@ def dedupe_points(points: list[dict[str, Any]]) -> list[dict[str, Any]]:
         is_dup = False
         p_norm = re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", pname)).strip()
         p_is_fallback = bool(p.get("name_is_fallback"))
+        cos_lat = max(0.2, math.cos(math.radians(plat)))
+        dy_span = max(2, int(math.ceil(45.0 / ((111320.0 / cell_scale) * cos_lat))))
         for dx in (-1, 0, 1):
             if is_dup:
                 break
-            for dy in (-1, 0, 1):
+            for dy in range(-dy_span, dy_span + 1):
                 for k in grid.get((country, gx + dx, gy + dy), ()):
                     dist = haversine_m(k["lat"], k["lon"], plat, plon)
                     if dist > 45.0:

@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.61 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.62 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -80,12 +80,13 @@ MAX_SUBPAGES = 4
 DEFAULT_TIMEOUT_SEC = 8
 SUBPAGE_TIMEOUT_SEC = 5
 SLOW_HOST_THRESHOLD_SEC = 5.0
+SLOW_SUBPAGES_SKIPPED_TTL_HOURS = 3 * 24  # 3 days when subpages were skipped due to slow main page
 COMPLETE_OK_TTL_HOURS = 90 * 24  # 90 days for already-complete healthy cards
 ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
 OSM_STALE_DAYS = 365  # When OSM object was last edited > 1 year ago, website becomes primary source
 SITE_PRIMARY_MIN_PRODUCTS = 3  # Minimum website products to treat site catalog as complete without OSM supplement
-EXTRACT_VERSION = 22  # Re-enriches ok entries with v1.61 rules (phrase hours, directions hints, partner-list/fax guards, tasting spirits, PT leite fix)
+EXTRACT_VERSION = 23  # Re-enriches ok entries with v1.62 rules (product negations, slow-subpage TTL, SSRF connect check, no-appointment hours bridge, spaced/en-dash phone)
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -1265,7 +1266,10 @@ def is_cache_fresh(
     status = str(entry.get("status") or "error")
     if status == "ok" and int(entry.get("extract_version") or 1) < EXTRACT_VERSION:
         return False
-    ttl_hours = COMPLETE_OK_TTL_HOURS if (status == "ok" and is_complete) else CACHE_TTL_HOURS.get(status, 12)
+    if status == "ok" and entry.get("subpages_skipped_slow"):
+        ttl_hours = SLOW_SUBPAGES_SKIPPED_TTL_HOURS
+    else:
+        ttl_hours = COMPLETE_OK_TTL_HOURS if (status == "ok" and is_complete) else CACHE_TTL_HOURS.get(status, 12)
     if status in ("dead", "ssl_error"):
         fc = _entry_fail_count(entry)
         if fc < HIDE_LINK_FAIL_THRESHOLD:
@@ -1713,7 +1717,19 @@ _TIME_RANGE_CUED = rf"(?:(?:fra|kl\.?|klo|von|ab|from|alle|с|з|від|od|de\s+
 _TIME_RANGE_BARE = rf"\d{{1,2}}\s*{_DASH}\s*\d{{1,2}}(?![.:]\d|\s*(?:mal|x|km|kg|g|ml|l|€|\$|%|грн|lei|zł|kč|ft|eur|jahre|tage|days|дн|міс|рок|let|lat))"
 _ANY_TIME_RANGE = rf"(?:{_TIME_RANGE}|{_TIME_RANGE_SIMPLE}|{_TIME_RANGE_BETWEEN}|{_TIME_RANGE_CUED}|{_TIME_RANGE_BARE})"
 
+_HOURS_NO_APPT_BRIDGE = (
+    r"(?:"
+    r"(?:ohne\s+(?:vor)?anmeldung|ohne\s+termin(?:vereinbarung)?|"
+    r"keine\s+(?:vor)?anmeldung\s+(?:nötig|noetig|erforderlich|notwendig)|"
+    r"(?:vor)?anmeldung\s+nicht\s+(?:nötig|noetig|erforderlich|notwendig)|"
+    r"no\s+(?:prior\s+)?appointment\s+(?:needed|required|necessary)|without\s+appointment|"
+    r"zonder\s+afspraak|sans\s+rendez[\-\s]?vous)"
+    r"\s*[,;:\-–—]?\s*"
+    r")?"
+)
+
 _HOURS_PHRASE_BRIDGE = (
+    _HOURS_NO_APPT_BRIDGE +
     r"(?:(?:immer|jeweils|stets|aktuell|derzeit)\s+)?"
     r"(?:"
     r"findet\s+(?:(?:ein|der|unser)\s+)?(?:werks|brauerei|hof|direkt|laden|ab[\-\s]?hof[\-\s]?|rampe[n]?|keller)?verkauf\s+"
@@ -2071,6 +2087,7 @@ def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
             return jld
 
     bare_heading_fallback: str | None = None
+    by_appt_heading_fallback = False
     # Prefer matches inside a dedicated Opening Hours section when present (skipping admin/office blocks)
     for hm in HOURS_HEADING_RE.finditer(text):
         before_h = text[max(0, hm.start() - 120): hm.start()]
@@ -2085,7 +2102,7 @@ def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
             if bare_cand:
                 bare_heading_fallback = bare_cand
         if bare_heading_fallback is None and BY_APPOINTMENT_RE.search(window[:140]):
-            return "by appointment"
+            by_appt_heading_fallback = True
 
     # Fallback: scan full page text for concrete weekday+time rules
     full_matches = _scan_hours_in_text(text)
@@ -2105,8 +2122,8 @@ def extract_hours_from_text(text: str, raw_html: str = "") -> str | None:
             if norm_p:
                 return norm_p
 
-    # Fallback: standalone "by appointment" cue
-    if BY_APPOINTMENT_RE.search(text[:6000]):
+    # Fallback: standalone "by appointment" cue (only when no concrete hours exist on the page)
+    if by_appt_heading_fallback or BY_APPOINTMENT_RE.search(text[:6000]):
         return "by appointment"
     return None
 
@@ -2203,8 +2220,9 @@ LABELED_PHONE_RE = re.compile(
     r"telefonisch|per\s+telefon|telefon|telefonnummer|telefoon|telefono|tālr\.?|τηλ\.?|"
     r"tlf\.?|puh\.?|puhelin|mobil|mobiltelefon|mobile|cell\.?|cellulare|handy|fon|by\s+phone|phone|par\s+téléphone|tél\.?|gsm|"
     r"telefonicznie|telefonicky|тел\.+|тел|телефон[уа]?|моб(?:\.\s*тел\.?)?|мобільн\w*(?:\s+телефону)?|мобильн\w*(?:\s+телефону)?|по\s+(?:мобільному\s+|мобильному\s+)?телефону|телефоном|номеру|viber|вайбер)"
+    r"(?:\s+(?:vereinbart\s+werden|erreichbar|unter|anfragen|bestellen))?"
     r"\s*[:.(]?\s*"
-    r"((?:\(\+\d{1,3}\)|\+?\d)[\d\s./\-()]{5,24}\d)",
+    r"((?:\(\+\d{1,3}\)|\+?\d)[\d\s./\-–—()]{5,24}\d)",
     re.I,
 )
 FAX_BEFORE_RE = re.compile(
@@ -2391,6 +2409,7 @@ def _clean_phone_candidate(raw: str) -> str | None:
     s = re.sub(r"^tel:\s*", "", s, flags=re.I)
     s = re.sub(r"^\(\+(\d{1,3})\)", r"+\1", s)  # (+39) 327 ... -> +39 327 ...
     s = re.sub(r"\(0\)", "", s)
+    s = re.sub(r"[–—]", "-", s)
     s = re.sub(r"[^\d+\s/\-()]", "", s).strip()
     digits = re.sub(r"\D", "", s)
     if not (7 <= len(digits) <= 15):
@@ -2492,6 +2511,7 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
         r"|0\d{2,4}\s+\d{3,4}(?:\s+\d{2,4}){1,2}"
         r"|0\d{2,4}[\s/\-]\d{2,4}[\s\-]\d{2,4}(?:[\s\-]\d{1,4})?"
         r"|04\d{2}\s\d{2,3}\s\d{2,3}"
+        r"|0\s?\d{2,3}\s?\d\s*[\-–—/]\s*\d(?:[\s\-–—]?\d){5,8}"
         r")(?!\d)"
     )
     windows: list[tuple[int, str, str]] = []
@@ -3167,6 +3187,128 @@ def _has_onsite_accommodation(text: str) -> bool:
     return False
 
 
+
+_PRODUCT_NEG_BENIGN_PHRASES_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"nicht\s+nur|not\s+only|niet\s+alleen|pas\s+seulement|не\s+только|не\s+лише|не\s+тільки|"
+    r"(?:verpassen|vergessen)\s+sie\s+nicht|don['’]?t\s+miss|do\s+not\s+miss|mis\s+niet|ne\s+manquez\s+pas|"
+    r"не\s+пропустите|не\s+пропустіть|"
+    r"ohne\s+(?:gentechnik|voranmeldung|anmeldung|termin(?:vereinbarung)?|zusatzstoffe|konservierungsstoffe|"
+    r"chemie|pestizide|antibiotika|zwischenhändler|zwischenhaendler|plastik|verpackung|zuckerzusatz|kühlung|"
+    r"künstliche\s+\w+|kuenstliche\s+\w+)|"
+    r"without\s+(?:gmo|appointment|booking|additives|preservatives|chemicals|pesticides|antibiotics|plastic|packaging|added\s+sugar)|"
+    r"zonder\s+(?:gmo|afspraak|toevoegingen|conserveermiddelen|bestrijdingsmiddelen|plastic)|"
+    r"sans\s+(?:ogm|rendez[\-\s]?vous|additifs|conservateurs|pesticides|plastique|sucre\s+ajouté)"
+    r")(?![^\W\d_])",
+    re.I,
+)
+_PRODUCT_NEG_CONTRAST_SPLIT_RE = re.compile(
+    r"[.!?\n;:]|(?<![^\W\d_])(?:aber|jedoch|sondern|dafür|dafuer|hingegen|allerdings|but|however|instead|wel|maar|mais|ma|pero|ale|но|але|однако|проте)(?![^\W\d_])",
+    re.I,
+)
+_PRODUCT_NEG_BEFORE_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"kein|keine|keinen|keiner|keines|keinem|nicht|ohne|"
+    r"no|not|without|never|"
+    r"geen|niet|zonder|"
+    r"pas\s+de|pas\s+d['’]|sans|aucun|aucune|plus\s+de|plus\s+d['’]|"
+    r"ingen|intet|ikke|ej|utan|ei|"
+    r"senza|nessun[oa]?|non\s+(?:vendiamo|abbiamo|offriamo|produciamo)|"
+    r"sin|sem|ning[uú]n[oa]?|no\s+(?:vendemos|tenemos)|não\s+(?:vendemos|temos)|"
+    r"bez|brak|nie\s+(?:sprzedajemy|mamy|oferujemy)|žádn[ýáéě]|nemáme|neprodáváme|nepredávame|"
+    r"без|нет|немає|не\s+(?:прода[её]м|продаємо|производим|виробляємо|предлагаем|пропонуємо)"
+    r")(?![^\W\d_])",
+    re.I,
+)
+_PRODUCT_NEG_AFTER_RE = re.compile(
+    r"^\s*(?:ist|sind|wird|werden|gibt\s+es|haben\s+wir|verkaufen\s+wir|bieten\s+wir|is|are|zijn|er\s+is)?\s*"
+    r"(?:es\s+|hier\s+|bei\s+uns\s+|derzeit\s+|aktuell\s+|momentan\s+|leider\s+|zurzeit\s+)*"
+    r"(?:"
+    r"nicht\s+im\s+(?:sortiment|angebot)|nicht\s+mehr\s+im\s+(?:sortiment|angebot)|"
+    r"nicht\s+(?:erhältlich|erhaeltlich|zu\s+kaufen|vorrätig)|"
+    r"(?:verkaufen|haben|bieten|führen)\s+wir\s+nicht(?:\s+mehr)?|"
+    r"not\s+(?:sold|in\s+stock|carried)|niet\s+verkrijgbaar|pas\s+disponible|"
+    r"не\s+прода[её]м|не\s+продаємо|нет\s+в\s+наличии|немає\s+в\s+наявності"
+    r")(?![^\W\d_])",
+    re.I,
+)
+_NON_PRODUCT_NEG_TARGET_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"versand|versandkosten|lieferung|porto|onlineshop|online[\-\s]?shop|webshop|"
+    r"kartenzahlung|ec[\-\s]?karte|zahlung|mindestbestellwert|"
+    r"voranmeldung|anmeldung|termin|ruhetag|problem|parkplatz|hunde?|haustiere?|"
+    r"hofladen|caf[eé]|restaurant|gastronomie|shipping|delivery|card|booking|appointment"
+    r")(?![^\W\d_])",
+    re.I,
+)
+
+
+def _product_match_is_negated(blob: str, m: re.Match[str]) -> bool:
+    """Return True if this specific product mention is negated right before or right after it."""
+    before_raw = blob[max(0, m.start() - 50): m.start()]
+    clause = _PRODUCT_NEG_CONTRAST_SPLIT_RE.split(before_raw)[-1]
+    clause = _PRODUCT_NEG_BENIGN_PHRASES_RE.sub(" ", clause)
+    parts = clause.split(",")
+    direct = parts[-1]
+    if _PRODUCT_NEG_BEFORE_RE.search(direct):
+        return True
+    # Handle negated comma lists like "keine Eier, Milch und Honig" while ignoring "Kein Versand, Eier ab Hof"
+    if len(parts) >= 2:
+        direct_words = direct.strip().split()
+        if len(direct_words) <= 2 and all(
+            w in ("und", "oder", "and", "or", "en", "of", "et", "ou", "и", "или", "та", "або")
+            for w in direct_words
+        ):
+            prev_seg = parts[-2]
+            if _PRODUCT_NEG_BEFORE_RE.search(prev_seg) and not _NON_PRODUCT_NEG_TARGET_RE.search(prev_seg):
+                return True
+            if len(parts) >= 3 and len(prev_seg.strip().split()) <= 2:
+                prev2_seg = parts[-3]
+                if _PRODUCT_NEG_BEFORE_RE.search(prev2_seg) and not _NON_PRODUCT_NEG_TARGET_RE.search(prev2_seg):
+                    return True
+    after_clause = re.split(r"[.!?\n;,:]", blob[m.end(): m.end() + 55])[0]
+    if NEGATION_AFTER_RE.search(after_clause) or _PRODUCT_NEG_AFTER_RE.search(after_clause):
+        return True
+    return False
+
+
+def _find_valid_product_match(regex: re.Pattern[str], l2: str, blob: str) -> re.Match[str] | None:
+    """Iterate all matches and return the first match that is neither negated nor contextual noise."""
+    for m in regex.finditer(blob):
+        if _product_match_is_negated(blob, m):
+            continue
+        if l2 in THIRD_PARTY_SENSITIVE_L2:
+            sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0))
+            if RESOLD_THIRD_PARTY_CONTEXT_RE.search(sentence):
+                continue
+        if l2 in NOISE_SENSITIVE_L2:
+            if _match_in_recipe_section(blob, m.start()):
+                continue
+            sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0), radius=160)
+            if RECIPE_OR_PRESS_NOISE_RE.search(sentence):
+                continue
+        if l2 == "wine":
+            sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0), radius=140)
+            if DISTILLATE_WINE_NOISE_RE.search(sentence):
+                continue
+        if l2 == "bread":
+            sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0), radius=140)
+            if KVASS_BREAD_NOISE_RE.search(sentence) and not BAKERY_CONFIRM_RE.search(sentence):
+                continue
+        if l2 == "milk":
+            sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0), radius=140)
+            if _MILK_STOUT_NOISE_RE.search(sentence) and not _DAIRY_CONFIRM_RE.search(sentence):
+                continue
+        if l2 == "spirits":
+            sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0), radius=150)
+            if not _DISTILLERY_CONFIRM_RE.search(sentence) and (
+                _APITHERAPY_TINCTURE_RE.search(sentence) or _TASTING_SPIRITS_NOISE_RE.search(sentence)
+            ):
+                continue
+        return m
+    return None
+
+
 def extract_from_text(
     text: str,
     raw_html: str = "",
@@ -3191,23 +3333,8 @@ def extract_from_text(
             if cc_upper in countries_set:
                 active_product_rules.append((regex, l1, l2))
     for regex, l1, l2 in active_product_rules:
-        m_hit = regex.search(blob)
+        m_hit = _find_valid_product_match(regex, l2, blob)
         if m_hit:
-            if l2 in THIRD_PARTY_SENSITIVE_L2 and _product_match_is_third_party_only(regex, blob):
-                continue
-            if l2 in NOISE_SENSITIVE_L2 and _product_match_is_recipe_or_press_noise(regex, blob):
-                continue
-            if l2 == "wine" and _wine_match_is_distillate_only(regex, blob):
-                continue
-            if l2 == "bread" and _bread_match_is_kvass_only(regex, blob):
-                continue
-            if l2 == "milk" and _milk_match_is_beer_style_only(regex, blob):
-                continue
-            if l2 == "spirits" and (
-                _spirits_match_is_apitherapy_only(regex, blob)
-                or _spirits_match_is_tasting_only(regex, blob)
-            ):
-                continue
             if l1 not in l1_found:
                 l1_found.append(l1)
             if l2 not in l2_found:
@@ -3638,6 +3765,10 @@ def _create_connection_ipv4_first(
     host, port = address
     infos = socket.getaddrinfo(host, port, 0, socket.SOCK_STREAM)
     infos.sort(key=lambda item: 0 if item[0] == socket.AF_INET else 1)
+    for _, _, _, _, sa in infos:
+        ip_str = str(sa[0]).split("%", 1)[0]
+        if not is_public_ip(ip_str):
+            raise SSRFBlockedError(f"Заблокирован приватный/внутренний IP при подключении: {ip_str}")
     last_err: OSError | None = None
     for af, socktype, proto, _, sa in infos:
         sock: socket.socket | None = None
@@ -3942,7 +4073,8 @@ def fetch_and_analyze(
                 or not extracted.get("phone")
                 or (extracted.get("preorder") and not extracted.get("preorder_schedule"))
             )
-            if need_subpage and main_elapsed <= SLOW_HOST_THRESHOLD_SEC:
+            subpages_skipped_slow = bool(need_subpage and main_elapsed > SLOW_HOST_THRESHOLD_SEC)
+            if need_subpage and not subpages_skipped_slow:
                 sub_urls = find_contact_subpage_urls(
                     final_url,
                     raw_html,
@@ -4036,6 +4168,8 @@ def fetch_and_analyze(
                 result["subpage"] = subpages_used[0]
                 if len(subpages_used) > 1:
                     result["subpages"] = subpages_used
+            if subpages_skipped_slow:
+                result["subpages_skipped_slow"] = True
             if truncated:
                 result["truncated"] = True
             if _use_browser_ua:
