@@ -1,78 +1,53 @@
 {
-  "updated_at": "2027-01-01T20:43:07Z",
-  "queue_total": 5242,
-  "queue_remaining": 1242,
-  "checked_this_run": 4000,
-  "ok_this_run": 3884,
+  "updated_at": "2027-01-01T20:55:12Z",
+  "queue_total": 1242,
+  "queue_remaining": 0,
+  "checked_this_run": 1242,
+  "ok_this_run": 1219,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
   "non_direct_this_run": 2,
   "under_construction_this_run": 0,
   "parked_this_run": 0,
-  "dead_this_run": 5,
-  "ssl_error_this_run": 6,
+  "dead_this_run": 1,
+  "ssl_error_this_run": 1,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 103,
+  "error_this_run": 19,
   "total_cached_sites": 18938,
-  "enriched_points": 1060,
-  "added_product_tags": 440,
+  "enriched_points": 366,
+  "added_product_tags": 71,
   "translated_notes_points": 0,
   "newly_translated_notes": 0,
   "excluded_non_direct_total": 2,
   "under_construction_sites_total": 0,
   "directory_sites_total": 0,
   "dead_sites_total": 0,
-  "ssl_sites_total": 6,
-  "pending_recheck_total": 6,
+  "ssl_sites_total": 1,
+  "pending_recheck_total": 7,
   "review_broken_with_products_total": 0,
   "review_broken_with_products_by_category": {},
   "review_broken_with_products": [],
   "excluded_non_direct_sample": [
     {
-      "id": "osm-node-13062914045",
-      "name": "BIO Weinbau Killmeyer",
-      "url": "https://kleinhaus.at/",
-      "reason": "no_retail_b2b_or_online_only"
+      "id": "osm-node-10797193167",
+      "name": "Bio-Hofladen Daberger",
+      "url": "http://daberger.bayern/",
+      "reason": "agrochem_or_b2b_industrial"
     },
     {
-      "id": "osm-way-268219376",
-      "name": "Weingut Biegler",
-      "url": "http://www.weingut-biegler.at/",
-      "reason": "agrochem_or_b2b_industrial"
+      "id": "osm-node-2705723424",
+      "name": "Brouwerij Blauw",
+      "url": "https://blauwbier.nl/",
+      "reason": "wide_retail_distribution"
     }
   ],
   "directory_sites_sample": [],
   "dead_sites_sample": [],
   "ssl_sites_sample": [
     {
-      "id": "osm-node-12103397328",
-      "name": "Längimoos Hofladen",
-      "url": "https://längimoos.ch/hofladen"
-    },
-    {
-      "id": "osm-node-8857821062",
-      "name": "Brasserie de l'Avenir",
-      "url": "https://www.brasseriedelavenir.ch"
-    },
-    {
-      "id": "osm-node-264186495",
-      "name": "Blaue Maus",
-      "url": "https://www.fleischmann-whisky.de/"
-    },
-    {
-      "id": "osm-node-11381665664",
-      "name": "Dreiburgenland Imkerei",
-      "url": "https://www.imkerei-umlauf.de/"
-    },
-    {
-      "id": "osm-node-9576592308",
-      "name": "Автомат • EierKlaus",
-      "url": "https://www.eier-klaus.de/"
-    },
-    {
-      "id": "osm-node-2644703983",
-      "name": "Winzerwirtschaft DasMeimbergs und Weinkellerei-Meimberg",
-      "url": "https://www.dasmeimbergs.de"
+      "id": "osm-node-8672408467",
+      "name": "Hofladen Chilehof",
+      "url": "http://www.chilehof.ch"
     }
   ]
 }
