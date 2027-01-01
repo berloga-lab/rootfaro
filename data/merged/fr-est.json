@@ -900,6 +900,78 @@
     "osm_timestamp": "2024-05-01T12:45:26Z"
   },
   {
+    "id": "osm-node-14537306331",
+    "name": "Fruitière de Fournets-Commènes",
+    "name_is_fallback": false,
+    "lat": 47.110189,
+    "lon": 6.567672,
+    "region_id": "fr-est",
+    "country": "FR",
+    "categories": [
+      "producer"
+    ],
+    "craft": "cheese",
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "cheese"
+    ],
+    "products_confirmed": [
+      "cheese"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Tu-Fr 16:00-19:00; Sa 08:00-12:00, 16:00-19:00; Su 08:00-12:00",
+      "self_service": null,
+      "raw": "Tu-Fr 16:00-19:00; Sa 08:00-12:00, 16:00-19:00; Su 08:00-12:00"
+    },
+    "payments": [
+      "cash",
+      "card"
+    ],
+    "address": {
+      "street": "Bas de Fournets 1",
+      "postcode": "25390",
+      "city": "Fournets-Luisans",
+      "formatted": "Bas de Fournets 1, 25390 Fournets-Luisans"
+    },
+    "contacts": {
+      "website": "https://www.fruitiere-fournets-commenes.fr/",
+      "phone": "+33 3 81 64 45 47"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": true,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 100,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14537306331",
+    "osm_timestamp": "2026-12-31T18:47:11Z"
+  },
+  {
     "id": "osm-node-5434658288",
     "name": "Rothgerber",
     "name_is_fallback": false,
@@ -18677,10 +18749,10 @@
     },
     "payments": [],
     "address": {
-      "street": "chemin des Alamans 10",
+      "street": "Chemin des Alamans 10",
       "postcode": null,
       "city": null,
-      "formatted": "chemin des Alamans 10"
+      "formatted": "Chemin des Alamans 10"
     },
     "contacts": {
       "website": "https://www.jura-tourism.com/produit-regional/brasserie-lorigine-du-monde",
@@ -18713,7 +18785,7 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/12857497160",
-    "osm_timestamp": "2026-07-22T18:14:26Z"
+    "osm_timestamp": "2026-12-31T18:11:46Z"
   },
   {
     "id": "osm-node-13022400333",
@@ -71400,6 +71472,75 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/14483724416",
     "osm_timestamp": "2026-12-12T14:10:43Z"
+  },
+  {
+    "id": "osm-node-14538037279",
+    "name": "Фермерский автомат • Хлеб",
+    "name_is_fallback": true,
+    "lat": 47.131303,
+    "lon": 6.562568,
+    "region_id": "fr-est",
+    "country": "FR",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "bakery"
+    ],
+    "products_l2": [
+      "bread"
+    ],
+    "products_confirmed": [
+      "bread"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": null,
+      "phone": null
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 25,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": false,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/14538037279",
+    "osm_timestamp": "2026-12-31T20:30:05Z"
   },
   {
     "id": "osm-way-71130469",

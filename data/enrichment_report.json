@@ -1,9 +1,9 @@
 {
-  "updated_at": "2027-01-01T20:55:12Z",
-  "queue_total": 1242,
-  "queue_remaining": 0,
-  "checked_this_run": 1242,
-  "ok_this_run": 1219,
+  "updated_at": "2027-01-01T22:12:03Z",
+  "queue_total": 4643,
+  "queue_remaining": 643,
+  "checked_this_run": 4000,
+  "ok_this_run": 3914,
   "social_redirect_this_run": 0,
   "directory_this_run": 0,
   "non_direct_this_run": 2,
@@ -12,42 +12,3420 @@
   "dead_this_run": 1,
   "ssl_error_this_run": 1,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 19,
-  "total_cached_sites": 18938,
-  "enriched_points": 366,
-  "added_product_tags": 71,
-  "translated_notes_points": 0,
+  "error_this_run": 82,
+  "total_cached_sites": 18939,
+  "enriched_points": 4750,
+  "added_product_tags": 8710,
+  "translated_notes_points": 1130,
   "newly_translated_notes": 0,
-  "excluded_non_direct_total": 2,
-  "under_construction_sites_total": 0,
-  "directory_sites_total": 0,
-  "dead_sites_total": 0,
-  "ssl_sites_total": 1,
-  "pending_recheck_total": 7,
-  "review_broken_with_products_total": 0,
-  "review_broken_with_products_by_category": {},
-  "review_broken_with_products": [],
+  "excluded_non_direct_total": 81,
+  "under_construction_sites_total": 10,
+  "directory_sites_total": 3,
+  "dead_sites_total": 798,
+  "ssl_sites_total": 136,
+  "pending_recheck_total": 8,
+  "review_broken_with_products_total": 554,
+  "review_broken_with_products_by_category": {
+    "dead_or_abandoned": 522,
+    "parked_or_abandoned": 24,
+    "under_construction": 8
+  },
+  "review_broken_with_products": [
+    {
+      "id": "osm-node-6968916338",
+      "name": "Abrle Biovíno",
+      "country": "CZ",
+      "url": "https://www.bio-produkty.cz/index.php/cs/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-4011963593",
+      "name": "Bezděkovský pivovar",
+      "country": "CZ",
+      "url": "http://www.bezdekovsky-pivovar.cz/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-5310976209",
+      "name": "Bobr",
+      "country": "CZ",
+      "url": "http://www.pivovarbobr.cz/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6726096441",
+      "name": "Bojanovské búdy, s.r.o.",
+      "country": "CZ",
+      "url": "https://www.bojanovskebudy.cz/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-2443050242",
+      "name": "Minipivovar Jeseník",
+      "country": "CZ",
+      "url": "http://www.minipivovarjesenik.cz/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4826728169",
+      "name": "Minipivovar Studánka",
+      "country": "CZ",
+      "url": "http://www.minipivovar.eu",
+      "status": "parked",
+      "reason": "placeholder_or_unconnected",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-78249308",
+      "name": "Městský pivovar Domažlice",
+      "country": "CZ",
+      "url": "https://www.idomazlice.cz/cs/kulturnicentrumpivovardomazlice/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-8473501802",
+      "name": "Měšťanský pivovar Klatovy",
+      "country": "CZ",
+      "url": "http://www.klatovskepivo.cz/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-13243994558",
+      "name": "Oharkovi",
+      "country": "CZ",
+      "url": "http://oharkovi.com/",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-6622281477",
+      "name": "Pivovar Kilián",
+      "country": "CZ",
+      "url": "https://www.pivovarkilian.cz/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-11185270838",
+      "name": "Pivovar Olešná",
+      "country": "CZ",
+      "url": "https://www.pivovarolesna.cz",
+      "status": "error",
+      "reason": "<urlopen error [Errno 101] Network is unreachable>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-51166546",
+      "name": "Pivovar Proud",
+      "country": "CZ",
+      "url": "https://www.pivovarproud.cz/",
+      "status": "error",
+      "reason": "<urlopen error [Errno 101] Network is unreachable>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-70855243",
+      "name": "Pivovar Samson",
+      "country": "CZ",
+      "url": "https://www.samson.cz/cs-CZ/samson.html",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3145000468",
+      "name": "Pivovárek Trubadúr",
+      "country": "CZ",
+      "url": "http://www.pivo-trubadur.cz/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-12439530077",
+      "name": "Pres",
+      "country": "CZ",
+      "url": "https://vinarstvipres.cz/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-7243586281",
+      "name": "Prodej medu",
+      "country": "CZ",
+      "url": "http://fotosklo.cz",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-6421517487",
+      "name": "Písecký Hradební Pivovar",
+      "country": "CZ",
+      "url": "https://piseckypivovar.cz/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4552246121",
+      "name": "Rodinný pivovar Vilém",
+      "country": "CZ",
+      "url": "http://www.pivovar-vilem.eu/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6968568698",
+      "name": "Sklep Padesatosm",
+      "country": "CZ",
+      "url": "https://www.padesatosm.cz/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-11432989236",
+      "name": "U mlsné kozy",
+      "country": "CZ",
+      "url": "https://www.farmamlsnakoza.cz/prodejni-automat/",
+      "status": "error",
+      "reason": "HTTP Error 429: Too Many Requests",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "milk"
+      ]
+    },
+    {
+      "id": "osm-way-196287087",
+      "name": "Vendelín",
+      "country": "CZ",
+      "url": "https://www.pivovarvendelin.cz/",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-216629749",
+      "name": "Vinařství Marek Koráb",
+      "country": "CZ",
+      "url": "https://vinarstvimarekkorab.cz/",
+      "status": "error",
+      "reason": "HTTP Error 500: Internal Server Error",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-6972711460",
+      "name": "Vinařství Prágerovi",
+      "country": "CZ",
+      "url": "https://pragerovi-cz.webnode.cz/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-6966801805",
+      "name": "Vinařství Sonberk",
+      "country": "CZ",
+      "url": "https://www.sonberk.cz/cs/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-5981194392",
+      "name": "Vindom Degustační Enoteca",
+      "country": "CZ",
+      "url": "http://www.degustacnienoteca.cz/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-4384347277",
+      "name": "sKřivánek",
+      "country": "CZ",
+      "url": "https://www.ubytovani-pod-palavou.cz/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-4398659661",
+      "name": "Автомат • Vítězslav Škoda",
+      "country": "CZ",
+      "url": "http://www.mlekozvrazkova.cz",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "milk"
+      ]
+    },
+    {
+      "id": "osm-node-11907882651",
+      "name": "Фермерский автомат • Сидр",
+      "country": "CZ",
+      "url": "https://www.altenberkvini.cz/",
+      "status": "error",
+      "reason": "HTTP Error 512: ",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cider"
+      ]
+    },
+    {
+      "id": "osm-node-7625025720",
+      "name": "Aubrac Enon",
+      "country": "FR",
+      "url": "https://www.ecurie-de-la-pierre-enon.com/pages/vente-directe-de-viande-aubrac.html",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "meat_general"
+      ]
+    },
+    {
+      "id": "osm-node-4779992963",
+      "name": "Brasserie Burgonde",
+      "country": "FR",
+      "url": "http://brasserie-burgonde.over-blog.com/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-104308091",
+      "name": "Brasserie Fontaine de Jouvence",
+      "country": "FR",
+      "url": "http://www.fontainesdejouvence.fr.sitew.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-10237903301",
+      "name": "Brasserie d'Yvois",
+      "country": "FR",
+      "url": "http://www.brasseriedyvois.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6532084908",
+      "name": "Brasserie de Sochaux",
+      "country": "FR",
+      "url": "https://brasseriedesochaux.fr",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-202657780",
+      "name": "Brasserie des Trois Épis",
+      "country": "FR",
+      "url": "http://www.brasserietroisepis.fr/",
+      "status": "error",
+      "reason": "HTTP Error 508: Loop Detected",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6529968616",
+      "name": "Brasserie du Territoire OXL",
+      "country": "FR",
+      "url": "https://oxlbiere.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-80783311",
+      "name": "Brasserie du Triangle d'Or",
+      "country": "FR",
+      "url": "https://www.brasserie-du-triangle-dor.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9701042779",
+      "name": "Caveau Nartz",
+      "country": "FR",
+      "url": "http://www.nartz-michel.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-9481414068",
+      "name": "Champagne Laurent Courtillier",
+      "country": "FR",
+      "url": "http://champagne-laurent-courtillier.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-7047564149",
+      "name": "Clos de haute-Combe",
+      "country": "FR",
+      "url": "http://www.closdehautecombe.fr/index.htm",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-185506189",
+      "name": "Coopérative fromagère des Erythrônes",
+      "country": "FR",
+      "url": "https://www.comte-dujura.com/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-11862558830",
+      "name": "Distillerie associative",
+      "country": "FR",
+      "url": "https://arbo-haut-sundgau.com/demo-de-distillation/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-6164168017",
+      "name": "Domaine Bléger",
+      "country": "FR",
+      "url": "https://www.chambres-hotes.fr/chambres-hotes_chambres-d-hotes-francois-bleger_saint-hippolyte_h5911_de.htm",
+      "status": "error",
+      "reason": "HTTP Error 405: Not Allowed",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-6296773552",
+      "name": "Domaine Bruno Clair",
+      "country": "FR",
+      "url": "http://www.bruno-clair.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-6296809895",
+      "name": "Domaine Fougeray de Beauclair",
+      "country": "FR",
+      "url": "https://fougeraydebeauclair.com/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-6296809897",
+      "name": "Domaine Huguenot Père et Fils",
+      "country": "FR",
+      "url": "https://www.domainehuguenot.com/ElementsRubrique.aspx?SITE=SHUGUEN&RUB=1038&MP_SS_RUB=ELEM&MP_ELT=FICHE&PAGE=1&Lang=FR",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-4669940895",
+      "name": "Domaine Kumpf et Meyer",
+      "country": "FR",
+      "url": "http://www.kumpfetmeyer.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-6296809907",
+      "name": "Domaine de l'Université de Bourgogne",
+      "country": "FR",
+      "url": "https://iuvv.u-bourgogne.fr/domaine-de-luniversite.html",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-5960742749",
+      "name": "Don Juliac",
+      "country": "FR",
+      "url": "https://donjuliac.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits",
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-7905733585",
+      "name": "EARL Geschickt",
+      "country": "FR",
+      "url": "https://www.geschickt.fr/",
+      "status": "under_construction",
+      "reason": "under_construction",
+      "category": "under_construction",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-4669940893",
+      "name": "EARL Maetz Christophe",
+      "country": "FR",
+      "url": "http://www.maetz-ch.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-5314661686",
+      "name": "Earl du Pfaffenbach",
+      "country": "FR",
+      "url": "https://www.earldupfaffenbach.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "asparagus",
+        "strawberries",
+        "berries",
+        "apples",
+        "vegetables",
+        "mushrooms",
+        "juice"
+      ]
+    },
+    {
+      "id": "osm-way-206409408",
+      "name": "Ferme brasserie Maître Hanche",
+      "country": "FR",
+      "url": "https://www.maitrehanche.fr/",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-7344480821",
+      "name": "Ferme du Cytise",
+      "country": "FR",
+      "url": "https://www.lafermeducytise.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "meat_general"
+      ]
+    },
+    {
+      "id": "osm-way-79611962",
+      "name": "Fernand Ziegler et Fils",
+      "country": "FR",
+      "url": "http://www.giteziegler.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-130590358",
+      "name": "Fromagerie Brun",
+      "country": "FR",
+      "url": "https://www.fromageries-brun.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-3769737131",
+      "name": "Fromagerie du haut jura",
+      "country": "FR",
+      "url": "https://www.fromagerie-haut-jura.fr",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-way-91100293",
+      "name": "Fruitière à comté",
+      "country": "FR",
+      "url": "https://www.comtemorbierflangebouche.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-14284610972",
+      "name": "GAEC Monnot",
+      "country": "FR",
+      "url": "https://gaec-monnot.wixsite.com/website",
+      "status": "error",
+      "reason": "IncompleteRead(63846 bytes read)",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beef"
+      ]
+    },
+    {
+      "id": "osm-node-2403636457",
+      "name": "GAEC Pardon",
+      "country": "FR",
+      "url": "http://www.gaec-pardon.com/",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-1836506659",
+      "name": "GAEC de la Chèvrerie des Filletières",
+      "country": "FR",
+      "url": "http://www.chevrerie-des-filletieres.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-way-86043045",
+      "name": "Glœckler - Brener",
+      "country": "FR",
+      "url": "https://gloeckler-brenner.fr/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-5614130924",
+      "name": "Gérard Fuchs vigneron",
+      "country": "FR",
+      "url": "http://www.vin-fuchs.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-181087217",
+      "name": "La Ferme des Fruitiers",
+      "country": "FR",
+      "url": "http://terres-lorraines.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "dairy_general",
+        "meat_general",
+        "vegetables",
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-11871666646",
+      "name": "La Ferme du P’tit Ban-Houé",
+      "country": "FR",
+      "url": "https://lafermeduptitbanhoue.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-7487265736",
+      "name": "La Mathilde",
+      "country": "FR",
+      "url": "https://www.la-mathilde.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-9294356642",
+      "name": "La Passerelle",
+      "country": "FR",
+      "url": "https://www.restaurant-la-flamme.fr/notre-microbrasserie/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-52157765",
+      "name": "La Pommeraie",
+      "country": "FR",
+      "url": "http://www.la-pommeraie.com/",
+      "status": "parked",
+      "reason": "placeholder_or_unconnected",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-9932240961",
+      "name": "Le Rucher La Reine des Vosges",
+      "country": "FR",
+      "url": "https://www.lerucherlareinedesvosges.fr/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-7340197713",
+      "name": "Le Verger de Papy",
+      "country": "FR",
+      "url": "http://levergerdepapy1.simplesite.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "apples"
+      ]
+    },
+    {
+      "id": "osm-node-11919711569",
+      "name": "Leipp Leininger",
+      "country": "FR",
+      "url": "https://boutique.leipp-leininger.com/",
+      "status": "under_construction",
+      "reason": "under_construction",
+      "category": "under_construction",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-2453099035",
+      "name": "Miel de Sully",
+      "country": "FR",
+      "url": "http://www.mieldusully.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-way-281022187",
+      "name": "Miellerie Collective",
+      "country": "FR",
+      "url": "https://www.lafabrique-ebe.com/miellerie-collective",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-11818636428",
+      "name": "Miellerie de Baume",
+      "country": "FR",
+      "url": "https://mielleriedebaume.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-12081626754",
+      "name": "Oreli's Distillerie",
+      "country": "FR",
+      "url": "https://lafermedeschanottes.fr/oreli-s-distillerie",
+      "status": "error",
+      "reason": "HTTP Error 429: Too Many Requests",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-7359513240",
+      "name": "Pomazane",
+      "country": "FR",
+      "url": "http://ceciledeblic.com/fruits/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "jam",
+        "juice"
+      ]
+    },
+    {
+      "id": "osm-node-5912705750",
+      "name": "Vigneron Michel Prunier et fille",
+      "country": "FR",
+      "url": "http://www.domainemichelprunieretfille.com",
+      "status": "error",
+      "reason": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error messag",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-4908799627",
+      "name": "Фермерский автомат • Хлеб",
+      "country": "FR",
+      "url": "https://www.ledistrib.eu",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "bread"
+      ]
+    },
+    {
+      "id": "osm-node-8920332020",
+      "name": "Abbaye de Clairmarais",
+      "country": "FR",
+      "url": "https://www.abbayedeclairemarais.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3715631130",
+      "name": "Anciens Entrepots Cappronnier",
+      "country": "FR",
+      "url": "https://lesamisduchaidebreteuil.e-monsite.com/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-7537075099",
+      "name": "Belle Van Belle",
+      "country": "FR",
+      "url": "https://www.benoitvanbelle.fr/fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-12459628201",
+      "name": "Brasserie Delbeke",
+      "country": "FR",
+      "url": "https://www.brasseriedelbeke.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3765529089",
+      "name": "Brasserie La Montreuilloise",
+      "country": "FR",
+      "url": "https://la-montreuilloise.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4464504894",
+      "name": "Brasserie Rabourdin",
+      "country": "FR",
+      "url": "https://biere-de-brie.com/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-10881748933",
+      "name": "Brasserie de Wagnonville",
+      "country": "FR",
+      "url": "https://wagnonville.fr/exploitations-la-brasserie",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-319564583",
+      "name": "Brasserie à la Noye",
+      "country": "FR",
+      "url": "http://www.brasseriealanoye.fr/",
+      "status": "error",
+      "reason": "HTTP Error 500: Internal Server Error",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-13065692397",
+      "name": "BrewBlock",
+      "country": "FR",
+      "url": "https://shop.brewblock.io/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6610943870",
+      "name": "Champagne Hubert Thiébault",
+      "country": "FR",
+      "url": "https://champagne-hubert-thiebault.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-1012736493",
+      "name": "Champagne Le Mesnil",
+      "country": "FR",
+      "url": "https://www.champagnelemesnil.com/fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-4516022071",
+      "name": "Distillerie Guillon",
+      "country": "FR",
+      "url": "https://www.distillerie-guillon.com/single.php",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-3512397640",
+      "name": "Distrikt Beer",
+      "country": "FR",
+      "url": "http://www.distriktbeer.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9325765939",
+      "name": "Famille Mary",
+      "country": "FR",
+      "url": "https://www.famillemary.fr/",
+      "status": "error",
+      "reason": "HTTP Error 426: Upgrade Required",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-11937604609",
+      "name": "Famille Mary",
+      "country": "FR",
+      "url": "https://www.famillemary.fr",
+      "status": "error",
+      "reason": "HTTP Error 426: Upgrade Required",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-5364004194",
+      "name": "Ferme Courcol",
+      "country": "FR",
+      "url": "https://produit-fermier.e-monsite.com/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-10734692924",
+      "name": "Kino Beer",
+      "country": "FR",
+      "url": "http://www.kinobeer.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-11968427517",
+      "name": "La Chope de l’Artois",
+      "country": "FR",
+      "url": "https://campagnesartois.fr/annuaire-general/la-chope-de-lartois/",
+      "status": "error",
+      "reason": "HTTP Error 418: ",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-1056633652",
+      "name": "La Closerie",
+      "country": "FR",
+      "url": "https://lacloserie.net",
+      "status": "under_construction",
+      "reason": "under_construction",
+      "category": "under_construction",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-6443063928",
+      "name": "La Fabriqu' - Brasserie artisanale",
+      "country": "FR",
+      "url": "https://www.brasserielafabriq.fr/",
+      "status": "parked",
+      "reason": "placeholder_or_unconnected",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-3757111125",
+      "name": "La Ferme des Peupliers",
+      "country": "FR",
+      "url": "https://lamottedantan.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "poultry"
+      ]
+    },
+    {
+      "id": "osm-way-251251871",
+      "name": "La Mousse de Bleau",
+      "country": "FR",
+      "url": "https://lamoussedebleau.fr/",
+      "status": "parked",
+      "reason": "placeholder_or_unconnected",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4139006665",
+      "name": "La P'tite Sœur",
+      "country": "FR",
+      "url": "http://www.laptitesœur.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9739230696",
+      "name": "Le Jardin de Deux'main",
+      "country": "FR",
+      "url": "https://www.lejardindedeuxmain.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-way-1254519186",
+      "name": "Le Rucher de l'Abeille Noire",
+      "country": "FR",
+      "url": "https://uibie.com",
+      "status": "error",
+      "reason": "HTTP Error 500: Internal Server Error",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-8128875053",
+      "name": "Le jardin verger Saint-François",
+      "country": "FR",
+      "url": "http://jardinvergersaintfrancois.com/index.php/accueil/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "fruit",
+        "apples"
+      ]
+    },
+    {
+      "id": "osm-node-7384541776",
+      "name": "Le miel de Greg",
+      "country": "FR",
+      "url": "http://www.lemieldegreg.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-9735909464",
+      "name": "Les Vergers de Fumichon",
+      "country": "FR",
+      "url": "https://www.les-vergers-de-fumichon.fr",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cider"
+      ]
+    },
+    {
+      "id": "osm-way-63796844",
+      "name": "Sapeur Brasseur",
+      "country": "FR",
+      "url": "https://www.lesapeurbrasseur.com/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4027751136",
+      "name": "Verger Bio d’Ohain",
+      "country": "FR",
+      "url": "http://www.vergerbiodohain.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese",
+        "apples",
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-9727831782",
+      "name": "Автомат • Ledistribpain",
+      "country": "FR",
+      "url": "https://www.ledistrib.eu",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "bread"
+      ]
+    },
+    {
+      "id": "osm-node-9034361943",
+      "name": "Фермерский автомат • Картофель",
+      "country": "FR",
+      "url": "https://www.distributeur-automatique-pomme-terre.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "potatoes"
+      ]
+    },
+    {
+      "id": "osm-node-5309210152",
+      "name": "AMAP Le Panier Bio Segréen",
+      "country": "FR",
+      "url": "https://lepanierbiosegreen.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "cheese",
+        "meat_general",
+        "vegetables",
+        "fruit",
+        "bread"
+      ]
+    },
+    {
+      "id": "osm-node-11020812094",
+      "name": "Antoine & Laurent Robin",
+      "country": "FR",
+      "url": "https://www.antoineetlaurentrobin.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-7340781607",
+      "name": "ApiNoor - Rucher 'La Gigotière'",
+      "country": "FR",
+      "url": "https://www.leetchi.com/c/un-rucher-pedagogique-au-coeur-de-la-sologne",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-8261974279",
+      "name": "Atelier HASY-Veracruz",
+      "country": "FR",
+      "url": "https://www.bveracruz.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-12866135636",
+      "name": "Aux casiers des champs",
+      "country": "FR",
+      "url": "https://alimentaire.jesoutiensmescommerces.fr/aux-casiers-des-champs/",
+      "status": "error",
+      "reason": "HTTP Error 502: Bad Gateway",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-7391878540",
+      "name": "Brasserie Artisanale Philmore",
+      "country": "FR",
+      "url": "http://philmore.fr/",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-13810711759",
+      "name": "Brasserie La Palisse",
+      "country": "FR",
+      "url": "https://brasserielapalisse.jimdosite.com/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-872593106",
+      "name": "Brasserie Penhors",
+      "country": "FR",
+      "url": "http://brasserie-penhors.com/fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9022756684",
+      "name": "Brasserie de Bel Air",
+      "country": "FR",
+      "url": "http://www.biere-la-bergere.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6495311382",
+      "name": "Brasserie de l'Ombre",
+      "country": "FR",
+      "url": "http://www.brasseriedelombre.com",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-7496917443",
+      "name": "Brasserie du Bout du Monde",
+      "country": "FR",
+      "url": "https://www.terenez.bzh",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9959951923",
+      "name": "Brasserie du Cadran",
+      "country": "FR",
+      "url": "https://www.brasserieducadran.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-14014596785",
+      "name": "Cave Pascal & Pierre Bourgeois",
+      "country": "FR",
+      "url": "https://cavepascal-et-pierre-bourgeois.e-monsite.com/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-11922716330",
+      "name": "Caveau de la Boussinière",
+      "country": "FR",
+      "url": "https://caveaudelaboussiniere.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-6602317814",
+      "name": "Château de la Roulerie",
+      "country": "FR",
+      "url": "https://laroulerie.com/",
+      "status": "error",
+      "reason": "HTTP Error 520: <none>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-10078953080",
+      "name": "Château l'Anglican - Valton frères",
+      "country": "FR",
+      "url": "https://valton-freres-vignoble.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-14053776627",
+      "name": "Chèvrerie Bauduron",
+      "country": "FR",
+      "url": "https://www.chevreriebauduron.com",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-3984954065",
+      "name": "Cidrerie Benoit-Bouvier",
+      "country": "FR",
+      "url": "https://cidreduprest.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cider"
+      ]
+    },
+    {
+      "id": "osm-node-6602317813",
+      "name": "Clos de l'Élu",
+      "country": "FR",
+      "url": "https://www.closdelelu.com/",
+      "status": "error",
+      "reason": "The read operation timed out",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-40028301",
+      "name": "Cluricaume BEOIR BrùPub",
+      "country": "FR",
+      "url": "https://cluricaumcafe.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9952337919",
+      "name": "Difré",
+      "country": "FR",
+      "url": "https://www.brasseriedifre.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-11283209335",
+      "name": "Domaine CLO",
+      "country": "FR",
+      "url": "http://www.domaineclo.com/",
+      "status": "under_construction",
+      "reason": "under_construction",
+      "category": "under_construction",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-6640657249",
+      "name": "Domaine Couet Fontaine",
+      "country": "FR",
+      "url": "http://www.domainecouet.fr/",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-13952275084",
+      "name": "Domaine Jean & Michel Naudet",
+      "country": "FR",
+      "url": "https://domainenaudet.fr/",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-10293100471",
+      "name": "Domaine Jean-Marc Toussaint",
+      "country": "FR",
+      "url": "https://www.domaine-toussaint.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-7559526525",
+      "name": "Domaine La Paonnerie",
+      "country": "FR",
+      "url": "https://www.lapaonnerie.fr/",
+      "status": "parked",
+      "reason": "placeholder_or_unconnected",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-13144040585",
+      "name": "Domaine Maxime Hubert",
+      "country": "FR",
+      "url": "https://domaine-hubert.com/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-14045326459",
+      "name": "Domaine Maxime Hubert",
+      "country": "FR",
+      "url": "https://domaine-hubert.com/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-13942058012",
+      "name": "Domaine Patrick Dezat",
+      "country": "FR",
+      "url": "https://www.sancerre-patrick-dezat.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-13925348865",
+      "name": "Domaine Patrick Raffaitin",
+      "country": "FR",
+      "url": "http://www.patrick-raffaitin.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-14049651909",
+      "name": "Domaine Rousset",
+      "country": "FR",
+      "url": "https://vin-rousset.fr/",
+      "status": "error",
+      "reason": "HTTP Error 500: Internal Server Error",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-9174952043",
+      "name": "Domaine bruno Dufeu",
+      "country": "FR",
+      "url": "https://domainebrunodufeu.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-14010827197",
+      "name": "Domaine de Boisfleury",
+      "country": "FR",
+      "url": "http://www.domainegilleslanglois.com/Mobile/Accueil.aspx",
+      "status": "error",
+      "reason": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error messag",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-12046296313",
+      "name": "Domaine de Montcy",
+      "country": "FR",
+      "url": "https://domainedemontcy.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-13972156121",
+      "name": "Domaine de Sarry",
+      "country": "FR",
+      "url": "https://www.sarry.org",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-9161181895",
+      "name": "Domaine de la Closerie",
+      "country": "FR",
+      "url": "https://mabileaujeanfran.site-solocal.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-11495402198",
+      "name": "Domaine de la Dozonnerie",
+      "country": "FR",
+      "url": "http://www.ladozonnerie.fr/le-domaine/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-441563621",
+      "name": "Domaine des Athénées",
+      "country": "FR",
+      "url": "https://epleanevers.educagri.fr/nos-centres/lycee-viticole-et-agricole-site-de-cosne-sur-loire/exploitation-le-domaine-des-athenees",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-3887873052",
+      "name": "Domaine des Geneves",
+      "country": "FR",
+      "url": "https://www.chablis.fr/visitez/les-maisons-et-domaines/les-maisons-et-domaines/domaine-des-geneves-fleys-89800,1264,6946.html?&args",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-13923454789",
+      "name": "Domaine du Carrou",
+      "country": "FR",
+      "url": "https://dominique-roger.fr",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-12159568337",
+      "name": "Domaine du Haut-Planty",
+      "country": "FR",
+      "url": "http://muscadet-haut-planty.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-11923716162",
+      "name": "Domaine du Viking",
+      "country": "FR",
+      "url": "https://www.domaineduviking.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-11922573763",
+      "name": "Domaine du Vivier",
+      "country": "FR",
+      "url": "http://domvivier.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-13712266887",
+      "name": "Domani",
+      "country": "FR",
+      "url": "https://maisondomani.fr/",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-5248487281",
+      "name": "Dominique Brochard",
+      "country": "FR",
+      "url": "https://www.ferme-bio-brochard.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "poultry"
+      ]
+    },
+    {
+      "id": "osm-node-10866667197",
+      "name": "Dupuy Antoine et Vincent",
+      "country": "FR",
+      "url": "https://www.lesgrappes.com/vignerons/u/antoine-et-vincent-dupuy",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-11077548923",
+      "name": "EARL Hubert et Olivier Sinson",
+      "country": "FR",
+      "url": "http://www.vins-sinson.com/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-2535125830",
+      "name": "Famille Mary",
+      "country": "FR",
+      "url": "https://www.famillemary.fr",
+      "status": "error",
+      "reason": "HTTP Error 426: Upgrade Required",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-3402787761",
+      "name": "Famille Mary",
+      "country": "FR",
+      "url": "https://www.famillemary.fr/magasins/34-famille-mary-tours",
+      "status": "error",
+      "reason": "HTTP Error 426: Upgrade Required",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-5520320942",
+      "name": "Famille Mary",
+      "country": "FR",
+      "url": "https://www.famillemary.fr/",
+      "status": "error",
+      "reason": "HTTP Error 426: Upgrade Required",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-3252793267",
+      "name": "Famille Mary",
+      "country": "FR",
+      "url": "https://www.famillemary.fr/orleans",
+      "status": "error",
+      "reason": "HTTP Error 426: Upgrade Required",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-8417371286",
+      "name": "Famille Mary",
+      "country": "FR",
+      "url": "http://www.familymary.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-12433924446",
+      "name": "Famille Mary",
+      "country": "FR",
+      "url": "https://www.famillemary.fr/",
+      "status": "error",
+      "reason": "HTTP Error 426: Upgrade Required",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-10919438343",
+      "name": "Ferme Farjaud",
+      "country": "FR",
+      "url": "https://ferme-farjaud-conserverie.com/",
+      "status": "error",
+      "reason": "HTTP Error 402: Payment Required",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "sausages",
+        "preserves"
+      ]
+    },
+    {
+      "id": "osm-node-4932163524",
+      "name": "Ferme Les Copains de Jardin",
+      "country": "FR",
+      "url": "https://lescopainsdejardin.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "bread"
+      ]
+    },
+    {
+      "id": "osm-node-10921986947",
+      "name": "Ferme Liligumes",
+      "country": "FR",
+      "url": "https://liligumes03.wixsite.com/liligumes",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-4533211208",
+      "name": "Ferme de Foreschou",
+      "country": "FR",
+      "url": "http://lafermedeforeschou.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "pork"
+      ]
+    },
+    {
+      "id": "osm-node-7340803547",
+      "name": "Ferme de la Brigaudière",
+      "country": "FR",
+      "url": "https://fermedelabrigaudiere.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "poultry",
+        "honey",
+        "jam"
+      ]
+    },
+    {
+      "id": "osm-way-846932799",
+      "name": "Ferme de l’Écheneau",
+      "country": "FR",
+      "url": "https://lecheneaubio.blogspot.com/",
+      "status": "error",
+      "reason": "HTTP Error 429: Too Many Requests",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-9109585892",
+      "name": "Ferme du Vieux Bourg",
+      "country": "FR",
+      "url": "https://fermevalorge.wordpress.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "cheese",
+        "poultry"
+      ]
+    },
+    {
+      "id": "osm-node-11602521752",
+      "name": "Ferme les Herbes Folles (pain, farine)",
+      "country": "FR",
+      "url": "https://fermelesherbesfolles.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "bread",
+        "flour"
+      ]
+    },
+    {
+      "id": "osm-node-7359089157",
+      "name": "Fruit des Prés",
+      "country": "FR",
+      "url": "https://www.fruit-des-pres.fr/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-1908052737",
+      "name": "Glace de la ferme",
+      "country": "FR",
+      "url": "https://glace-ferme-clohars-carnoet.e-monsite.com",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "ice_cream"
+      ]
+    },
+    {
+      "id": "osm-node-13810673767",
+      "name": "Herba Humana",
+      "country": "FR",
+      "url": "https://www.herba-hulana.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "fruit",
+        "preserves"
+      ]
+    },
+    {
+      "id": "osm-node-1389509025",
+      "name": "Huilerie De Neuville",
+      "country": "FR",
+      "url": "http://www.huilerie-batard.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "oil"
+      ]
+    },
+    {
+      "id": "osm-way-312812088",
+      "name": "Jean-Marie Amirault",
+      "country": "FR",
+      "url": "http://www.amiraultjm.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-10590025077",
+      "name": "Jérémie Huchet",
+      "country": "FR",
+      "url": "http://jeremie-huchet-vigneron.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-2086097437",
+      "name": "Kerambleau",
+      "country": "FR",
+      "url": "https://www.vergers-de-kerambleau.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "apples"
+      ]
+    },
+    {
+      "id": "osm-way-182460501",
+      "name": "L'Atelier",
+      "country": "FR",
+      "url": "https://latelier-restaurant-lucon.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-7599690121",
+      "name": "L'atelier des abeilles",
+      "country": "FR",
+      "url": "http://latelierdesabeilles-nantesapiculture.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-4189092488",
+      "name": "L'Ôpain de fraises",
+      "country": "FR",
+      "url": "http://www.lopaindefraises.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "strawberries",
+        "berries"
+      ]
+    },
+    {
+      "id": "osm-node-11077548931",
+      "name": "La Cave de Valençay",
+      "country": "FR",
+      "url": "http://www.cave-valencay.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-11375095926",
+      "name": "La Cave du Broc",
+      "country": "FR",
+      "url": "https://www.lacavedubroc.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-7410357221",
+      "name": "La Ferme de l'Hotié",
+      "country": "FR",
+      "url": "https://www.clictaberouette.com/gaec-la-ferme-de-l-hotie/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese",
+        "apples",
+        "juice"
+      ]
+    },
+    {
+      "id": "osm-node-701734361",
+      "name": "La Ferme des Pâturins",
+      "country": "FR",
+      "url": "https://www.fermedekergrach.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "milk",
+        "beef"
+      ]
+    },
+    {
+      "id": "osm-node-5126810391",
+      "name": "La Ferme du Chat qui Danse",
+      "country": "FR",
+      "url": "http://www.le-chat-qui-danse.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-4961703994",
+      "name": "La Maison de l'Abeille",
+      "country": "FR",
+      "url": "http://www.lamaisondelabeille-morbihan.fr",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-7775039591",
+      "name": "La Nobilienne",
+      "country": "FR",
+      "url": "https://www.lanobilienne.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-7342963284",
+      "name": "La Racinerie",
+      "country": "FR",
+      "url": "https://laracinerie.fr/",
+      "status": "parked",
+      "reason": "gambling_hijack",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "preserves"
+      ]
+    },
+    {
+      "id": "osm-node-8211273096",
+      "name": "La Thouarsaise",
+      "country": "FR",
+      "url": "http://www.lathouarsaise.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-5696827357",
+      "name": "La ferme de Cano",
+      "country": "FR",
+      "url": "https://www.lafermedecano.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-13195268364",
+      "name": "La ferme de mimile - Poulets, Agneaux fermiers",
+      "country": "FR",
+      "url": "https://lafermedemimile.fr/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "poultry"
+      ]
+    },
+    {
+      "id": "osm-node-10294635801",
+      "name": "Lait Douceurs de Saint-Sauveur",
+      "country": "FR",
+      "url": "https://www.laitdouceursdesaintsauveur.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "milk"
+      ]
+    },
+    {
+      "id": "osm-node-7340681512",
+      "name": "Le Rucher des Hermanzo",
+      "country": "FR",
+      "url": "https://lerucherdeshermanzo.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-way-82920454",
+      "name": "Le clos du bois Ménard",
+      "country": "FR",
+      "url": "http://www.leclosduboismenard.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-7379733651",
+      "name": "Le lait des champs",
+      "country": "FR",
+      "url": "http://www.le-lait-des-champs.fr/magasin/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "milk"
+      ]
+    },
+    {
+      "id": "osm-node-13309550326",
+      "name": "Le magasin automatique des legumes de la ferme",
+      "country": "FR",
+      "url": "https://www.leslegumesdelaferme.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-7342627226",
+      "name": "Le potager de la vieille poste",
+      "country": "FR",
+      "url": "https://lepotagerdelavieilleposte.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-7345892584",
+      "name": "Les Bio Semeurs de Sens",
+      "country": "FR",
+      "url": "http://www.les-bio-semeurs-de-sens.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-12159763921",
+      "name": "Les Brassés",
+      "country": "FR",
+      "url": "https://lesbrasses.fr/bieres_bios_atelier_les_brasses/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-12329775386",
+      "name": "Les Jardins d'Andy",
+      "country": "FR",
+      "url": "https://lesjardinsdandy.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-7746859024",
+      "name": "Les Jardins de Maupitet",
+      "country": "FR",
+      "url": "https://jardinsdemaupitet.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-12097770114",
+      "name": "Les volailles d'Amélie",
+      "country": "FR",
+      "url": "https://www.lesvolaillesdamelie.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "poultry"
+      ]
+    },
+    {
+      "id": "osm-node-6813884809",
+      "name": "Malterie-Brasserie Saint-Georges",
+      "country": "FR",
+      "url": "https://www.brasseriesaintgeorges.fr/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-89081225",
+      "name": "Manoir de Lavauguyot",
+      "country": "FR",
+      "url": "https://www.lavauguyot.com",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-10921878611",
+      "name": "Microferme du Bourbonnais",
+      "country": "FR",
+      "url": "https://www.microfermedubourbonnais.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-8163943923",
+      "name": "Miellerie de la Violette",
+      "country": "FR",
+      "url": "http://www.mielleriedelaviolette.sitew.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-12818764301",
+      "name": "Moulin de Keriolet",
+      "country": "FR",
+      "url": "https://www.moulinscapsizun.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "flour"
+      ]
+    },
+    {
+      "id": "osm-node-8671737083",
+      "name": "Olieu - Bière bio de Nevers",
+      "country": "FR",
+      "url": "https://olieu.fr/",
+      "status": "parked",
+      "reason": "placeholder_or_unconnected",
+      "category": "parked_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6503738019",
+      "name": "Philomenn - Brasserie Artisanale Touken",
+      "country": "FR",
+      "url": "http://www.philomenn.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6948670803",
+      "name": "Pirates du Clain",
+      "country": "FR",
+      "url": "http://piratesduclain.org/",
+      "status": "under_construction",
+      "reason": "under_construction",
+      "category": "under_construction",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-7389055917",
+      "name": "Science Infuse",
+      "country": "FR",
+      "url": "https://science-infuse.univ-lr.fr/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-8165808470",
+      "name": "Thirsty Steves",
+      "country": "FR",
+      "url": "https://fr.thirstysteves.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6990860319",
+      "name": "Vignoble Epiard",
+      "country": "FR",
+      "url": "https://vignoble-epiard.viti.pro/",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-10928810239",
+      "name": "Крафтовая пивоварня",
+      "country": "FR",
+      "url": "https://www.lesjardinsdelodie.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-10928742662",
+      "name": "Фермерская лавка • Зелень и травы, Заготовки",
+      "country": "FR",
+      "url": "https://www.lesjardinsdelodie.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "herbs",
+        "preserves"
+      ]
+    },
+    {
+      "id": "osm-node-13152398279",
+      "name": "AMAP du Court Bouillon",
+      "country": "FR",
+      "url": "https://www.amapcourtbouillon.org/",
+      "status": "error",
+      "reason": "HTTP Error 429: Too Many Requests",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "vegetables",
+        "fruit",
+        "bread"
+      ]
+    },
+    {
+      "id": "osm-node-10994270150",
+      "name": "Alpage de la Combe du Villards",
+      "country": "FR",
+      "url": "https://www.savoie-mont-blanc.com/fiches/alpage-de-la-combe-des-villards-651860/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-10994329341",
+      "name": "Alpage les Chalets du Sollier",
+      "country": "FR",
+      "url": "https://www.savoie-mont-blanc.com/randonnees-et-balades/les-chalets-du-sollier-6189586/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-11247728712",
+      "name": "Boc'Arles",
+      "country": "FR",
+      "url": "https://www.conserverie-boc.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "fruit",
+        "preserves"
+      ]
+    },
+    {
+      "id": "osm-node-10959120963",
+      "name": "Brasserie Parallèle 42",
+      "country": "FR",
+      "url": "https://accentsduterroir.fr/producteurs/brasseurs/occitanie/leucate/brasserie-parallele-42/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-738572515",
+      "name": "Brasserie artisanale Les Divers Gens",
+      "country": "FR",
+      "url": "https://biere-artisanale-luberon.fr",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4221229812",
+      "name": "Brasserie du Haut Buech (BHB)",
+      "country": "FR",
+      "url": "https://bhbbrasserieartisanale.blogspot.com/",
+      "status": "error",
+      "reason": "HTTP Error 429: Too Many Requests",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-5100006232",
+      "name": "Canard des rizières",
+      "country": "FR",
+      "url": "https://canard-desrizieres.fr/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "poultry"
+      ]
+    },
+    {
+      "id": "osm-way-80357341",
+      "name": "Cave Coopérative les vignerons de Roaix Séguret",
+      "country": "FR",
+      "url": "https://vignerons-roaix-seguret.fr/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-120962548",
+      "name": "Cave Vinicole",
+      "country": "FR",
+      "url": "https://vigneronsprovenceverte.fr/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-75234096",
+      "name": "Chez Radis",
+      "country": "FR",
+      "url": "https://monmaraicher.wixsite.com/chezradis",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "osm-node-6419609366",
+      "name": "Château Roumanières",
+      "country": "FR",
+      "url": "https://www.chateau-roumanieres.com",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-11809282649",
+      "name": "Château Saint-Hilaire",
+      "country": "FR",
+      "url": "https://www.chateau-saint-hilaire.fr/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-4393359089",
+      "name": "Château de Verargues",
+      "country": "FR",
+      "url": "http://www.chateaudeverargues.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-7256087827",
+      "name": "Château de la Devèze",
+      "country": "FR",
+      "url": "https://www.chateaudeladeveze.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-3984424807",
+      "name": "Chèvrerie La Fontaine du Brusquet",
+      "country": "FR",
+      "url": "http://www.lachevrieredescollines.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese",
+        "milk"
+      ]
+    },
+    {
+      "id": "osm-node-5154192490",
+      "name": "Chèvrerie de la Gabote",
+      "country": "FR",
+      "url": "https://www.chevreriegabote.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-3984522710",
+      "name": "Chèvrerie du Bois d'Amon",
+      "country": "FR",
+      "url": "http://www.chevrerieduboisdamon.fr",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese",
+        "meat_general",
+        "milk",
+        "yogurt"
+      ]
+    },
+    {
+      "id": "osm-node-4928331241",
+      "name": "Coopérative Alimea",
+      "country": "FR",
+      "url": "http://www.alimea.fr",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-8022714029",
+      "name": "Distillerie Janot",
+      "country": "FR",
+      "url": "https://www.distillerie-janot.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-way-536438208",
+      "name": "Distillerie Meunier",
+      "country": "FR",
+      "url": "http://distilleriemeunier.com/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-11492573840",
+      "name": "Domain de Montcalm",
+      "country": "FR",
+      "url": "https://domainedemontcalm.com/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine",
+        "beer",
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-way-79532876",
+      "name": "Domaine Fond Croze",
+      "country": "FR",
+      "url": "https://www.domaine-fondcroze.com",
+      "status": "dead",
+      "reason": "connection_refused",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-7236649996",
+      "name": "Domaine La Croix Saint-Roch",
+      "country": "FR",
+      "url": "http://www.lacroixsaintroch.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-7236993656",
+      "name": "Domaine Les Piochs",
+      "country": "FR",
+      "url": "http://www.lespiochs.fr",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-10617965173",
+      "name": "Domaine Mas Nuy",
+      "country": "FR",
+      "url": "https://domainemasnuy.net/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-9160791399",
+      "name": "Domaine Renouard Scamandre",
+      "country": "FR",
+      "url": "https://www.scarmandre.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-8846020743",
+      "name": "Domaine Rémi et Robert Niero",
+      "country": "FR",
+      "url": "https://www.vins-niero.com/fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-14000584519",
+      "name": "Domaine Terres des Perdrix",
+      "country": "FR",
+      "url": "https://www.domaineverenawyss.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-325335225",
+      "name": "Domaine de Cantarelle",
+      "country": "FR",
+      "url": "https://www.domaine-de-cantarelle.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-95316975",
+      "name": "Domaine de Chasselvin",
+      "country": "FR",
+      "url": "http://www.domainedechasselvins.com",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-10610404508",
+      "name": "Domaine de Cébène",
+      "country": "FR",
+      "url": "http://www.cebene.com/home.html",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-153612450",
+      "name": "Domaine de Lansac",
+      "country": "FR",
+      "url": "https://www.vin-domaine-lansac-tarascon.fr/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-5894926821",
+      "name": "Domaine de Valcolombe",
+      "country": "FR",
+      "url": "https://www.domaine-valcolombe.com",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-3387726306",
+      "name": "Domaine de la Grande Bastide",
+      "country": "FR",
+      "url": "http://www.grandebastide.fr/francais.html",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    }
+  ],
   "excluded_non_direct_sample": [
     {
-      "id": "osm-node-10797193167",
-      "name": "Bio-Hofladen Daberger",
-      "url": "http://daberger.bayern/",
+      "id": "osm-node-7128938765",
+      "name": "Destilérie SVACH",
+      "url": "https://www.svachovka.cz/destilerka",
+      "reason": "hotel_spa_hospitality"
+    },
+    {
+      "id": "osm-way-169252273",
+      "name": "Farmàrský Krámek",
+      "url": "https://ovcarna.eu/",
+      "reason": "multi_branch_chain"
+    },
+    {
+      "id": "osm-node-2693861233",
+      "name": "Glokner Hostinský pivovar",
+      "url": "https://www.svachovka.cz/",
+      "reason": "hotel_spa_hospitality"
+    },
+    {
+      "id": "osm-node-14225060791",
+      "name": "Medumil",
+      "url": "https://www.medumil.cz/",
+      "reason": "beekeeping_equipment_retail"
+    },
+    {
+      "id": "osm-node-12108406129",
+      "name": "Na pergole",
+      "url": "https://napergole.cz/",
+      "reason": "chain_or_aggregator_delivery"
+    },
+    {
+      "id": "osm-node-12664484408",
+      "name": "Trubec.cz",
+      "url": "https://www.trubec.cz/",
+      "reason": "beekeeping_equipment_retail"
+    },
+    {
+      "id": "osm-node-2106290810",
+      "name": "Včelí obchůdek",
+      "url": "https://www.vceliobchudek.cz/",
+      "reason": "beekeeping_equipment_retail"
+    },
+    {
+      "id": "osm-node-2139251094",
+      "name": "Včelí obchůdek",
+      "url": "http://www.vceliobchudek.cz/",
+      "reason": "beekeeping_equipment_retail"
+    },
+    {
+      "id": "osm-node-11976466183",
+      "name": "VšeProVčelařství.cz",
+      "url": "https://www.vseprovcelarstvi.cz/",
+      "reason": "beekeeping_equipment_retail"
+    },
+    {
+      "id": "osm-node-3274753463",
+      "name": "Крафтовая пивоварня",
+      "url": "https://kolstejn.cz/minipivovar/",
+      "reason": "hotel_spa_hospitality"
+    },
+    {
+      "id": "osm-node-10181412372",
+      "name": "Champagne Laurent Etienne",
+      "url": "https://champagne-laurent-etienne.com",
+      "reason": "camping_glamping_resort"
+    },
+    {
+      "id": "osm-node-12894675018",
+      "name": "Domaine La Joyeuse",
+      "url": "https://www.mosl.fr/fr/fiche-sit/qualite-mosl-les-producteurs-agriculteurs-et-maraichers-locaux/f838162087_domaine-la",
+      "reason": "wide_retail_distribution"
+    },
+    {
+      "id": "osm-node-14079272366",
+      "name": "Famille Riche - apiculteur, producteur",
+      "url": "https://www.familleriche.fr/",
+      "reason": "multi_branch_chain"
+    },
+    {
+      "id": "osm-node-9485777272",
+      "name": "Fromagerie Poulet",
+      "url": "https://fromagerie-artisanale-jura.fr",
+      "reason": "multi_branch_chain"
+    },
+    {
+      "id": "osm-way-202610923",
+      "name": "Fruitière de Grande Rivière",
+      "url": "https://www.fromagedujura.com/",
+      "reason": "multi_branch_chain"
+    },
+    {
+      "id": "osm-node-7880051353",
+      "name": "Kūra",
+      "url": "https://www.kuradebourgogne.com/",
+      "reason": "online_ecommerce_only"
+    },
+    {
+      "id": "osm-node-13962862471",
+      "name": "Luthopie",
+      "url": "https://luthopie.fr",
       "reason": "agrochem_or_b2b_industrial"
     },
     {
-      "id": "osm-node-2705723424",
-      "name": "Brouwerij Blauw",
-      "url": "https://blauwbier.nl/",
-      "reason": "wide_retail_distribution"
+      "id": "osm-node-7874794764",
+      "name": "Plaisirs FrOMaJura",
+      "url": "https://www.plaisirsfromajura.com",
+      "reason": "multi_branch_chain"
+    },
+    {
+      "id": "osm-node-7148460438",
+      "name": "Ruchers de Lorraine",
+      "url": "https://www.ruchersdelorraine.com/",
+      "reason": "beekeeping_equipment_retail"
+    },
+    {
+      "id": "osm-node-8571675363",
+      "name": "Une saison aux Abeilles",
+      "url": "https://www.unesaisonauxabeilles.com/",
+      "reason": "beekeeping_equipment_retail"
     }
   ],
-  "directory_sites_sample": [],
-  "dead_sites_sample": [],
+  "directory_sites_sample": [
+    {
+      "id": "osm-node-5309239961",
+      "name": "AMAP La Manne au panier",
+      "url": "https://www.amap44.org/amap-la-manne-au-panier/"
+    },
+    {
+      "id": "osm-node-10017773661",
+      "name": "Amap de Jon'",
+      "url": "https://www.amap44.org/item/amap-de-jon/"
+    },
+    {
+      "id": "osm-node-1865786350",
+      "name": "Ferme de Fons des Ores",
+      "url": "https://www.ferme-biologique.fr/"
+    }
+  ],
+  "dead_sites_sample": [
+    {
+      "id": "osm-node-6968916338",
+      "name": "Abrle Biovíno",
+      "url": "https://www.bio-produkty.cz/index.php/cs/"
+    },
+    {
+      "id": "osm-node-4011963593",
+      "name": "Bezděkovský pivovar",
+      "url": "http://www.bezdekovsky-pivovar.cz/"
+    },
+    {
+      "id": "osm-node-11407719035",
+      "name": "Bio Letná",
+      "url": "https://bioletna.cz"
+    },
+    {
+      "id": "osm-node-5310976209",
+      "name": "Bobr",
+      "url": "http://www.pivovarbobr.cz/"
+    },
+    {
+      "id": "osm-node-6726096441",
+      "name": "Bojanovské búdy, s.r.o.",
+      "url": "https://www.bojanovskebudy.cz/"
+    },
+    {
+      "id": "osm-node-2477829955",
+      "name": "Eva's Naturkostladen",
+      "url": "https://www.evas-naturkostladen.at/"
+    },
+    {
+      "id": "osm-node-2384149089",
+      "name": "Kozí Farma Žofín",
+      "url": "https://www.kozifarma-zofin.cz/"
+    },
+    {
+      "id": "osm-node-7193573982",
+      "name": "La natura",
+      "url": "http://www.e-lanatura.cz"
+    },
+    {
+      "id": "osm-node-2443050242",
+      "name": "Minipivovar Jeseník",
+      "url": "http://www.minipivovarjesenik.cz/"
+    },
+    {
+      "id": "osm-node-4826728169",
+      "name": "Minipivovar Studánka",
+      "url": "http://www.minipivovar.eu"
+    },
+    {
+      "id": "osm-way-78249308",
+      "name": "Městský pivovar Domažlice",
+      "url": "https://www.idomazlice.cz/cs/kulturnicentrumpivovardomazlice/"
+    },
+    {
+      "id": "osm-node-8473501802",
+      "name": "Měšťanský pivovar Klatovy",
+      "url": "http://www.klatovskepivo.cz/"
+    },
+    {
+      "id": "osm-node-13243994558",
+      "name": "Oharkovi",
+      "url": "http://oharkovi.com/"
+    },
+    {
+      "id": "osm-node-6622281477",
+      "name": "Pivovar Kilián",
+      "url": "https://www.pivovarkilian.cz/"
+    },
+    {
+      "id": "osm-node-11185270838",
+      "name": "Pivovar Olešná",
+      "url": "https://www.pivovarolesna.cz"
+    },
+    {
+      "id": "osm-way-51166546",
+      "name": "Pivovar Proud",
+      "url": "https://www.pivovarproud.cz/"
+    },
+    {
+      "id": "osm-way-70855243",
+      "name": "Pivovar Samson",
+      "url": "https://www.samson.cz/cs-CZ/samson.html"
+    },
+    {
+      "id": "osm-node-3145000468",
+      "name": "Pivovárek Trubadúr",
+      "url": "http://www.pivo-trubadur.cz/"
+    },
+    {
+      "id": "osm-node-12439530077",
+      "name": "Pres",
+      "url": "https://vinarstvipres.cz/"
+    },
+    {
+      "id": "osm-node-7243586281",
+      "name": "Prodej medu",
+      "url": "http://fotosklo.cz"
+    }
+  ],
   "ssl_sites_sample": [
     {
-      "id": "osm-node-8672408467",
-      "name": "Hofladen Chilehof",
-      "url": "http://www.chilehof.ch"
+      "id": "osm-way-99009150",
+      "name": "Chateau Bzenec",
+      "url": "https://www.chateaubzenec.cz/"
+    },
+    {
+      "id": "osm-way-256184942",
+      "name": "Helf",
+      "url": "https://www.pivovarhelf.cz/"
+    },
+    {
+      "id": "osm-node-5650404922",
+      "name": "Krásenský pivovar",
+      "url": "https://www.krasenskypivovar.cz/"
+    },
+    {
+      "id": "osm-node-7956313354",
+      "name": "Ovocnářské družstvo - obchod",
+      "url": "https://www.jablka.cz/"
+    },
+    {
+      "id": "osm-node-8473492850",
+      "name": "Pivovar Bizon",
+      "url": "https://ubizona.eu/"
+    },
+    {
+      "id": "osm-way-60691960",
+      "name": "Pivovar Rampušák",
+      "url": "https://www.pivovardobruska.cz/"
+    },
+    {
+      "id": "osm-node-7659280542",
+      "name": "Zelenina Zbuzany",
+      "url": "https://www.zeleninazbuzany.cz/"
+    },
+    {
+      "id": "osm-way-71804456",
+      "name": "Znojemský městský pivovar a.s.",
+      "url": "https://www.pivovarznojmo.cz/"
+    },
+    {
+      "id": "osm-node-12161503450",
+      "name": "Žácký pivovar Auersperg",
+      "url": "https://www.pivovarauersperg.cz/"
+    },
+    {
+      "id": "osm-node-7529999306",
+      "name": "AMAP La Rainette",
+      "url": "https://amaplarainette.fr"
+    },
+    {
+      "id": "osm-node-13009341744",
+      "name": "Au panier de la ferme Aymonin",
+      "url": "https://www.panier-ferme-aymonin.fr/"
+    },
+    {
+      "id": "osm-way-167492457",
+      "name": "Bilo Bilo",
+      "url": "https://bilobilo.atelier-griffonnage.eu"
+    },
+    {
+      "id": "osm-node-4546174323",
+      "name": "Bières artisanales Artzner",
+      "url": "https://www.biereperle.com"
+    },
+    {
+      "id": "osm-way-158604347",
+      "name": "Brasserie BE HERE Factory",
+      "url": "https://www.be-here.fr/"
+    },
+    {
+      "id": "osm-node-8762268374",
+      "name": "Brasserie de la Quiotte",
+      "url": "https://lagroslam.beer/"
+    },
+    {
+      "id": "osm-node-7038471014",
+      "name": "Cave des Grands Crus Blancs",
+      "url": "https://www.lesgrandscrusblancs.com/"
+    },
+    {
+      "id": "osm-node-7809836481",
+      "name": "Ferme de la Grange en Haye",
+      "url": "https://www.ferme-de-la-grange-en-haye.fr/"
+    },
+    {
+      "id": "osm-node-6320933031",
+      "name": "Jul'Un Compagnon des Abeilles",
+      "url": "https://www.apiculture-jura-miel-compagnon.com"
+    },
+    {
+      "id": "osm-way-176603874",
+      "name": "Le Fruitier",
+      "url": "http://www.atoutpom.com/"
+    },
+    {
+      "id": "osm-way-1051293626",
+      "name": "Le Potager Bio",
+      "url": "https://www.lepotagerbio.net"
     }
   ]
 }
