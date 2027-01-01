@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.62 — Phrase Hours, Parenthesized Address/Directions, Partner-List/Fax Guards, Tasting Spirits Filter & Subpage Diagnostics)
+RootFaro Bot-Enricher (v1.63 — Phrase Hours, Parenthesized Address/Directions, Partner-List/Fax Guards, Tasting Spirits Filter & Subpage Diagnostics)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.62 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.63 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -86,7 +86,7 @@ ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
 OSM_STALE_DAYS = 365  # When OSM object was last edited > 1 year ago, website becomes primary source
 SITE_PRIMARY_MIN_PRODUCTS = 3  # Minimum website products to treat site catalog as complete without OSM supplement
-EXTRACT_VERSION = 23  # Re-enriches ok entries with v1.62 rules (product negations, slow-subpage TTL, SSRF connect check, no-appointment hours bridge, spaced/en-dash phone)
+EXTRACT_VERSION = 23  # Re-enriches ok entries with v1.63 rules (product negations, slow-subpage TTL, SSRF connect check, no-appointment hours bridge, spaced/en-dash phone)
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -722,7 +722,9 @@ MASS_ALCOHOL_BRAND_RE = re.compile(
 PAYMENT_SITE_RULES = {
     "card": [
         "ec-karte", "ec karte", "kartenzahlung", "girocard", "kreditkarte",
-        "kontaktlos", "pinnen", "pinbetaling", "pinautomaat", "bancontact",
+        "kontaktlos", "bargeldlos", "contactless", "cashless", "sans contact",
+        "безналичная оплата", "безготівкова оплата",
+        "pinnen", "pinbetaling", "pinautomaat", "bancontact",
         "maestro", "mastercard", "visa", "bancomat", "carta di credito", "carte bancaire",
         "karta płatnicza", "płatność kartą", "platba kartou", "kartou", "tarjeta",
         "multibanco", "dankort", "kortbetaling", "kortbetalning", "korttimaksu",
@@ -768,7 +770,7 @@ GMO_FREE_RE = re.compile(
 HTML_GMO_FREE_RE = re.compile(r"ohne[\s\-_]?gentechnik|gentechnikfrei", re.I)
 
 SITE_TASTING_RE = re.compile(
-    r"(?<![^\W\d_])(?:proeverij(?:en)?|verkostung(?:en)?|weinprobe(?:n)?|bierprobe(?:n)?|"
+    r"(?<![^\W\d_])(?:proeverij(?:en)?|verkostung(?:en)?|verköstigung(?:en)?|probieraktion(?:en)?|kostprobe(?:n)?|weinprobe(?:n)?|bierprobe(?:n)?|"
     r"dégustation(?:s)?|degustazion[ei]|tasting(?:s)?|vinsmagning|ølsmagning|provsmakning|borkóstoló|"
     r"degustacij\w*|degustacj\w*|degustar[ei]\w*|ochutnávk\w*|ochutnavk\w*|"
     r"дегустац\w*|дегустаці\w*)(?![^\W\d_])",
@@ -786,12 +788,71 @@ SITE_WORKSHOPS_RE = re.compile(
     r"(?<![a-zäöüßåæø])(?:workshops?|bauernhofpädagogik|lernort\s+bauernhof|hofkurse?|kinderkurse?|kursangebote?)(?![a-zäöüßåæø])",
     re.I,
 )
+SITE_CAFE_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"hofcaf[eé]|bauerncaf[eé]|bauernkaffee|boerderijcaf[eé]|kaffeestube|kaffeegarten|kaffeehaus|"
+    r"farm\s+caf[eé]|caf[eé]\s+(?:à\s+la\s+ferme|am\s+hof|auf\s+dem\s+hof|im\s+hof)|"
+    r"kaffee\s*(?:&|und|\+)\s*(?:[^\W\d_\-]+\s+){0,2}(?:kuchen|torten?|gebäck|gebaeck|waffeln?)|"
+    r"(?:kuchen|torten?|gebäck|gebaeck|waffeln?)\s*(?:&|und|\+)\s*(?:[^\W\d_\-]+\s+){0,2}kaffee|"
+    r"koffie\s*(?:&|en|\+)\s*(?:[^\W\d_\-]+\s+){0,2}(?:gebak|taart|vlaai|appelgebak)|"
+    r"coffee\s*(?:&|and|\+)\s*(?:[^\W\d_\-]+\s+){0,2}(?:cakes?|pastr(?:y|ies)|scones)|"
+    r"caf[eé]\s*(?:&|et|\+)\s*(?:[^\W\d_\-]+\s+){0,2}(?:gâteaux?|pâtisseries?|tartes?)|"
+    r"кофе\s+и\s+(?:[^\W\d_\-]+\s+){0,2}(?:выпечк\w*|пирог\w*|торт\w*)|"
+    r"кав[аиу]\s+(?:та|і)\s+(?:[^\W\d_\-]+\s+){0,2}випічк\w*"
+    r")(?![^\W\d_])",
+    re.I,
+)
+SITE_PLAYGROUND_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"spielplatz|kinderspielplatz|hofspielplatz|spielecke|spielbereich|spielscheune|spielwiese|"
+    r"strohburg|sandkasten|sandkiste|klettergerüst|klettergeruest|trettraktor(?:en)?|kindertraktor(?:en)?|"
+    r"hüpfburg|huepfburg|matschküche|matschkueche|"
+    r"(?:kinder|kids)[^.\n]{0,55}(?:schaukel\w*|rutsch\w*|buddel\w*|sandkasten|trettraktor\w*)|"
+    r"speeltuin|speelweide|speelhoek|zandbak|traptrekker\w*|"
+    r"playground|play\s+area|children['’]?s?\s+play|play\s+barn|sandpit|"
+    r"aire\s+de\s+jeux|espace\s+jeux|jeux\s+pour\s+enfants|"
+    r"area\s+giochi|parco\s+giochi|spazio\s+bimbi|"
+    r"zona\s+infantil|parque\s+infantil|área\s+infantil|"
+    r"plac\s+zabaw|kącik\s+dla\s+dzieci|dětské\s+hřiště|detské\s+ihrisko|játszótér|"
+    r"dječje\s+igralište|dečije\s+igralište|loc\s+de\s+joacă|"
+    r"детск\w*\s+площадк\w*|дитяч\w*\s+майданчик\w*|"
+    r"качел\w*[^.\n]{0,55}(?:песок|песк|трактор\w*)|педальн\w*\s+трактор\w*"
+    r")(?![^\W\d_])",
+    re.I,
+)
+SITE_ANIMALS_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"streichelzoo|streicheltiere|streichelgehege|kinderbauernhof|schau[\-\s]?bauernhof|freigehege|tiergehege|"
+    r"tiere\s+(?:im\s+freigehege|zum\s+(?:anfassen|streicheln|füttern|beobachten)|hautnah\s+erleben|beobachten)|"
+    r"hoftiere\s+(?:besuchen|streicheln|füttern|beobachten|erleben|kennenlernen)|"
+    r"kinderboerderij|knuffelweide|dieren\s+(?:aaien|voeren|knuffelen|bekijken)|"
+    r"petting\s+zoo|petting\s+farm|meet\s+the\s+animals|feed\s+the\s+animals|"
+    r"ferme\s+pédagogique|caresser\s+les\s+animaux|fattoria\s+didattica|mini[\-\s]?zoo|"
+    r"мини[\-\s]?зоопарк|контактн\w*\s+зоопарк|животн\w*\s+в\s+открыт\w*\s+вольер\w*"
+    r")(?![^\W\d_])",
+    re.I,
+)
+SITE_PARKING_RE = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"(?:kunden|hof|gäste|gaeste|besucher)parkpl[aä]tz(?:e|en)?|"
+    r"parkpl[aä]tz(?:e|en)?\s+(?:direkt\s+)?(?:am|auf\s+dem|vor\s+dem|beim)\s+(?:hof|laden|haus|geschäft|markt)|"
+    r"(?:kostenlos\w*|gratis|ausreichend|genügend|bequem\w*)\s+parkpl[aä]tz(?:e|en)?|"
+    r"(?:bequem\w*|kostenlos\w*|gratis|direkt\w*)\s+parken|"
+    r"parken\s+(?:direkt\s+)?(?:am|auf\s+dem|vor\s+dem)\s+(?:hof|laden|haus|geschäft|markt)|"
+    r"parkeergelegenheid|eigen\s+parkeerterrein|(?:gratis\s+)?parkeren\s+(?:op\s+het\s+erf|voor\s+de\s+deur)|"
+    r"(?:free|customer|on[\-\s]?site|ample)\s+parking|parking\s+(?:on[\-\s]?site|at\s+the\s+farm|available|gratuit|privé)|"
+    r"parcheggio\s+(?:gratuito|privato|riservato)|aparcamiento\s+gratuito|estacionamento\s+gratuito|"
+    r"(?:bezpłatny|własny)\s+parking|parkování\s+(?:u\s+farmy|zdarma)|parkovanie\s+(?:pri\s+farme|zadarmo)|"
+    r"удобн\w*\s+парковк\w*|парковка\s+(?:на\s+ферме|у\s+магазина|возле)|зручн\w*\s+парковк\w*"
+    r")(?![^\W\d_])",
+    re.I,
+)
 SITE_RESTAURANT_RE = re.compile(
     r"(?<![^\W\d_])(?:"
     r"restaurant|hofrestaurant|bauernrestaurant|landrestaurant|gutshofrestaurant|"
-    r"hofcaf[eé]|bauerncaf[eé]|bauernkaffee|bauernstube|hofküche|hofkueche|hofgastronomie|"
+    r"bauernstube|hofküche|hofkueche|hofgastronomie|"
     r"gaststätte|gaststaette|landgasthof|gutsschänke|straußwirtschaft|buschenschank|"
-    r"boerderijrestaurant|boerderijcaf[eé]|eetcaf[eé]|ferme[\s\-]auberge|table\s+d['’]h[ôo]tes|"
+    r"boerderijrestaurant|eetcaf[eé]|ferme[\s\-]auberge|table\s+d['’]h[ôo]tes|"
     r"ristorante|trattoria|osteria|agriturismo\s+con\s+ristorante|"
     r"restauracja|restaurace|reštaurácia|étterem|restoran|ravintola|restaurang|ресторан"
     r")(?![^\W\d_])",
@@ -861,7 +922,8 @@ ACCOMMODATION_NOISE_RE = re.compile(
 )
 GASTRO_NAV_LINK_RE = re.compile(
     r"(?:speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|"
-    r"restaurant|gastronomie|hofcaf|bauerncaf|küche|kueche|menu|menü|menue|eetcaf|ristorante)",
+    r"restaurant|gastronomie|hofcaf|bauerncaf|kaffeestube|küche|kueche|menu|menü|menue|eetcaf|ristorante|"
+    r"spielplatz|streichelzoo|freigehege)",
     re.I,
 )
 ACCOMMODATION_NAV_LINK_RE = re.compile(
@@ -1139,6 +1201,8 @@ def _compile_bounded_keywords(keywords: tuple[str, ...] | list[str]) -> re.Patte
             parts.append(rf"(?<![a-zäöüßåæø]){esc}[ns]?(?![a-zäöüßåæø])")
         elif low == "kontaktlos":
             parts.append(r"(?<![a-zäöüßåæø])kontaktlos(?:e[nsr]?)?(?![a-zäöüßåæø])")
+        elif low == "bargeldlos":
+            parts.append(r"(?<![a-zäöüßåæø])bargeldlos(?:e[nsr]?)?(?![a-zäöüßåæø])")
         elif low == "bio-zertifiziert":
             parts.append(r"(?<![a-zäöüßåæø])bio-zertifiziert(?:e[nrs]?)?(?![a-zäöüßåæø])")
         elif low == "økologisk":
@@ -2829,7 +2893,7 @@ SUBPAGE_ASSET_EXT_RE = re.compile(r"\.(?:pdf|jpg|jpeg|png|webp|gif|svg|zip|mp4|m
 SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
     (100, "hours", re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires|åbningstider|öppettider|åpningstider|aukioloajat|orari|nyitvatart|nyitva[\s\-_]*tart|schlachttermin|verkaufstermin|termine|графік|график|час[\s\-_]*робот|режим[\s\-_]*робот|program|orar|godziny|oteviraci|otvaracie|radno[\s\-_]*vr|работно[\s\-_]*време|lahtioleku|darba[\s\-_]*laik|darbo[\s\-_]*laik|horario|horário|ωραριο)", re.I)),
     (96, "stores", re.compile(r"(nasze[\s\-_]*sklepy|/sklepy\b|/stores\b|sklep[\s\-_]*stacjonarn|punkt[y]?[\s\-_]*sprzeda[zż]|verkaufsstelle|einzelhandel|bezugsquell|wo[\s\-_]*kaufen|/retail\b|unsere[\s\-_]*l[aä]den|onze[\s\-_]*winkels|nos[\s\-_]*boutiques|punti[\s\-_]*vendita|prodejn[ay]|predajn[ea])", re.I)),
-    (92, "shop", re.compile(r"(hofladen|bauernladen|bauernmarkt|land[\-_]?la?edchen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|verkoop|waar[\s\-_]*te[\s\-_]*koop|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta|крамниц|лавк|магазин|продаж|замовлен|доставк|magazin|vanzar|vânzar|sklep|prodej|predaj|mintabolt|pincebolt|f[oő]zdebolt|s[oö]rbolt|web[aá]ruh[aá]z|trgovin|tienda|loja|pood|veikals|parduotuv)", re.I)),
+    (92, "shop", re.compile(r"(hofladen|hofmarkt|biomarkt|bio[\-_]?markt|bauernladen|bauernmarkt|land[\-_]?la?edchen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|verkoop|waar[\s\-_]*te[\s\-_]*koop|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta|крамниц|лавк|магазин|продаж|замовлен|доставк|magazin|vanzar|vânzar|sklep|prodej|predaj|mintabolt|pincebolt|f[oő]zdebolt|s[oö]rbolt|web[aá]ruh[aá]z|trgovin|tienda|loja|pood|veikals|parduotuv)", re.I)),
     (88, "tasting_visit", re.compile(r"(degustacij|degustacj|degustaz|dégustation|degustar|tasting|verkostung|weinprobe|proeverij|poset|visit|besuch|bezoek|дегустац|экскурс|екскурс|посещ|визит|візит|kóstol|kostol|taproom|s[oö]r[oö]z[oő]|f[oő]zde|l[aá]togat[aá]s|ochutnávk)", re.I)),
     (86, "products", re.compile(r"(tuotteet|produits|épicerie|epicerie|feinkost|delikatessen|dispensa|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|produktübersicht|waren|angebot|unsere[\s\-_]*produkt|unser[\s\-_]*angebot|spezialität|spezialitaet|erzeugnisse|einkaufen|preise|preisliste|bestand|lagerbestand|automatenbestand|vorrat|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|obst|gemüse|gemuese|käse|kaese|milch|eier|honig|wurst|backwaren|kartoffel|spargel|erdbeer|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
     (84, "menu_gastro", re.compile(r"(speisekarte|tageskarte|frühstück|fruehstueck|buffet|büfett|büffet|brunch|restaurant|gastronomie|hofcaf[eé]?|bauerncaf[eé]?|küche|kueche|gaststätte|gaststaette|/menu\b|/menue?\b|eetcaf[eé]?|ristorante)", re.I)),
@@ -3406,6 +3470,10 @@ def extract_from_text(
     tours = _has_affirmative_match(SITE_TOURS_RE, blob)
     workshops = _has_affirmative_match(SITE_WORKSHOPS_RE, blob)
     gastro_sample = f"{head_text}\n{text[:30000]}"
+    cafe = _has_affirmative_match(SITE_CAFE_RE, gastro_sample)
+    playground = _has_affirmative_match(SITE_PLAYGROUND_RE, gastro_sample)
+    animals = _has_affirmative_match(SITE_ANIMALS_RE, gastro_sample)
+    parking = _has_affirmative_match(SITE_PARKING_RE, gastro_sample)
     restaurant = _has_onsite_restaurant(gastro_sample)
     buffet = _has_onsite_buffet(gastro_sample)
     accommodation = _has_onsite_accommodation(f"{head_text}\n{text}")
@@ -3450,6 +3518,10 @@ def extract_from_text(
         "tasting": tasting,
         "tours": tours,
         "workshops": workshops,
+        "cafe": cafe,
+        "playground": playground,
+        "animals": animals,
+        "parking": parking,
         "restaurant": restaurant,
         "buffet": buffet,
         "accommodation": accommodation,
@@ -3502,7 +3574,7 @@ def _merge_extracted_dicts(primary: dict[str, Any], secondary: dict[str, Any]) -
 
     for flag in (
         "organic", "gmo_free", "self_service", "pick_your_own", "preorder",
-        "site_has_shop", "site_has_farm_shop", "site_is_beekeeper_only", "tasting", "tours", "workshops", "restaurant", "buffet", "accommodation", "online_order", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
+        "site_has_shop", "site_has_farm_shop", "site_is_beekeeper_only", "tasting", "tours", "workshops", "cafe", "playground", "animals", "parking", "restaurant", "buffet", "accommodation", "online_order", "hospitality_caution", "has_vending_machine", "is_24_7", "seasonal_closed",
     ):
         out[flag] = bool(out.get(flag) or secondary.get(flag))
 
@@ -4064,7 +4136,7 @@ def fetch_and_analyze(
             has_gastro_nav = bool(GASTRO_NAV_LINK_RE.search(raw_html[:150000]))
             has_accom_nav = bool(ACCOMMODATION_NAV_LINK_RE.search(raw_html))
             need_products = len(extracted.get("products_l2") or []) < 3
-            need_gastro = has_gastro_nav and (not extracted.get("buffet") or not extracted.get("restaurant"))
+            need_gastro = has_gastro_nav and (not extracted.get("buffet") or not extracted.get("restaurant") or not extracted.get("cafe") or not extracted.get("playground"))
             need_accommodation = has_accom_nav and not extracted.get("accommodation")
             has_concrete_hours = bool(
                 extracted.get("opening_hours")
@@ -4720,19 +4792,19 @@ def apply_enrichment_to_point(
     new_am_site: list[str] = []
     if replace_site_data:
         old_am_site_set = set(old_am_site)
-        for am_k in ("tasting", "tours", "workshops", "restaurant", "buffet", "accommodation", "online_order"):
+        for am_k in ("tasting", "tours", "workshops", "cafe", "playground", "animals", "parking", "restaurant", "buffet", "accommodation", "online_order"):
             if ext.get(am_k):
                 if not new_am.get(am_k):
                     new_am[am_k] = True
                     new_am_site.append(am_k)
-                elif am_k in old_am_site_set or am_k in ("workshops", "restaurant", "buffet", "accommodation", "online_order"):
+                elif am_k in old_am_site_set or am_k in ("workshops", "cafe", "playground", "animals", "restaurant", "buffet", "accommodation", "online_order"):
                     new_am_site.append(am_k)
             else:
                 if am_k in old_am_site_set or (am_k == "workshops" and new_am.get("workshops")):
                     new_am[am_k] = False
     else:
         new_am_site = list(old_am_site)
-        for am_k in ("tasting", "tours", "workshops", "restaurant", "buffet", "accommodation", "online_order"):
+        for am_k in ("tasting", "tours", "workshops", "cafe", "playground", "animals", "parking", "restaurant", "buffet", "accommodation", "online_order"):
             if ext.get(am_k) and not new_am.get(am_k):
                 new_am[am_k] = True
                 if am_k not in new_am_site:
@@ -5437,7 +5509,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.62")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.63")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -5483,9 +5555,10 @@ def main() -> None:
     cache = load_cache()
     ref_now = utc_now()
 
+    _clean_country_arg = re.sub(r"[\u200b-\u200f\ufeff\u00a0]", "", args.country or "")
     filter_countries = {
         c.strip().upper()
-        for c in re.split(r"[,\s;]+", (args.country or "").strip())
+        for c in re.split(r"[,\s;]+", _clean_country_arg.strip())
         if c.strip()
     }
     filter_regions = {
@@ -5596,7 +5669,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.62: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.63: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
