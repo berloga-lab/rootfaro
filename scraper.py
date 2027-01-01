@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro OSM Data Scraper & Quality Pipeline (v3.16 — Strip Vending-Manufacturer URLs, IPv4-First Network Opener, Boundary-Safe Chain Stopwords)
+RootFaro OSM Data Scraper & Quality Pipeline (v3.17 — Country-Scoped PT leite, Boundary-Safe Short Product Keywords)
 - Fast inline country-bounded Overpass queries (area.c + bbox, without slow farmyard/building polygon scans)
 - Smart mirror failover: 1 attempt per mirror (no 429 retry loops), dead-mirror cooldown, last-working mirror priority
 - Strict European ISO country validation (prevents silent cross-border leakage)
@@ -63,7 +63,7 @@ OVERPASS_MIRRORS = [
     "https://overpass.private.coffee/api/interpreter",
 ]
 
-USER_AGENT = "RootFaro-Scraper/3.16 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Scraper/3.17 (+https://github.com/berloga-lab/rootfaro)"
 OVERPASS_QUERY_TIMEOUT = 35
 HTTP_TIMEOUT = 45
 REGION_DEADLINE_SEC = 90
@@ -357,7 +357,7 @@ DISUSED_PREFIXES = (
 PRODUCT_RULES: list[tuple[list[str], str, str]] = [
     # Dairy & Eggs
     (["rohmilch", "raw_milk", "raw milk", "rauwe melk", "lait cru", "milchtankstelle", "melktap", "latte crudo", "surowe mleko", "syrové mléko", "surové mlieko", "leche cruda", "leite cru", "råmælk", "råmjölk", "raakamaito", "nyers tej", "sirovo mlijeko", "surovo mleko", "lapte crud", "сире молоко", "сырое молоко"], "dairy_eggs", "raw_milk"),
-    (["milch", "milk", "melk", "lait", "laiterie", "milchautomat", "latteria", "mleko", "mlekomat", "mléko", "mlékomat", "mlieko", "mliekomat", "leche", "leite", "mælk", "mjölk", "maito", "tejautomata", "mlijeko", "mljekomat", "lapte", "piim", "piens", "pienas", "молоко", "молокомат", "мляко"], "dairy_eggs", "milk"),
+    (["milch", "milk", "melk", "lait", "laiterie", "milchautomat", "latteria", "mleko", "mlekomat", "mléko", "mlékomat", "mlieko", "mliekomat", "leche", "mælk", "mjölk", "maito", "tejautomata", "mlijeko", "mljekomat", "lapte", "piim", "piens", "pienas", "молоко", "молокомат", "мляко"], "dairy_eggs", "milk"),
     (["eier", "egg", "eggs", "eieren", "oeuf", "oeufs", "œuf", "œufs", "eierautomat", "eierhütte", "eierhof", "uova", "jajka", "jajkomat", "vejce", "vajíčka", "vajcia", "huevos", "ovos", "æg", "ägg", "gårdsägg", "kananmunat", "kananmunia", "tojás", "jajca", "ouă", "munad", "lauku olas", "vistu olas", "kiaušiniai", "яйця", "яйца", "αυγά"], "dairy_eggs", "eggs"),
     (["käse", "kaese", "cheese", "kaas", "fromage", "fromages", "fromagerie", "käserei", "kaasmakerij", "boerenkaas", "formaggio", "formaggi", "caseificio", "sery", "serowarnia", "sýr", "sýry", "sýrárna", "syr", "syry", "syráreň", "queso", "quesería", "queijo", "queijaria", "gårdsost", "getost", "ostbutik", "ostbod", "gårdsmejeri", "juusto", "juustola", "sajtműhely", "sirana", "sirarstvo", "brânză", "cașcaval", "juust", "siers", "sūris", "сир", "сироварня", "сыр", "сыроварня", "сирене", "τυρί"], "dairy_eggs", "cheese"),
     (["butter", "boter", "beurre", "burro", "masło", "máslo", "maslo", "mantequilla", "manteiga", "smør", "smör", "kirnuvoi", "tilavoi", "meijerivoi", "luomuvoi", "maslac", "või", "sviests", "sviestas", "вершкове масло", "сливочное масло"], "dairy_eggs", "butter"),
@@ -978,7 +978,7 @@ _OSM_VENDING_MATCH_RE = re.compile(
 _OSM_VENDING_NAME_RE = re.compile(
     r"milch|melk|eier|kartoffel|hof|boerderij|regiomat|frische|bauern|fleisch|grill|honig|käse|kaas|spargel|erdbeer|"
     r"ferme|lait|fromage|latte|uova|fattoria|frantoio|mlekomat|jajkomat|mlékomat|mliekomat|farmář|farmár|leche|queso|"
-    r"leite|queijo|gårdsbutik|gårdbutik|gårdbod|gårdsutsalg|mjölk|mælk|maito|tilamyynti|tilamyymälä|tilapuoti|suoramyynti|"
+    r"(?<![^\W\d_])leite(?![^\W\d_])|queijo|gårdsbutik|gårdbutik|gårdbod|gårdsutsalg|mjölk|mælk|maito|tilamyynti|tilamyymälä|tilapuoti|suoramyynti|"
     r"mljekomat|tejautomata|kmetija|молокомат|фермерськ|фермерск",
     re.I,
 )
@@ -1494,7 +1494,7 @@ FARM_VENDING_CONTEXT_RE = re.compile(
     r"latte|lattematica|fattoria|azienda\s+agricola|caseificio|frantoio|uova|formaggio|"
     r"mlekomat|jajkomat|gospodarstw|pasiek|serowar|"
     r"mlékomat|mliekomat|farmář|farmár|včelař|včelár|sýr|syr|vejce|vajcia|"
-    r"leche|granja|queso|huevos|leite|quinta|queijo|ovos|"
+    r"leche|granja|queso|huevos|(?<![^\W\d_])leite(?![^\W\d_])|quinta|queijo|ovos|"
     r"gårdsbutik|gårdbutik|gårdbod|gårdsutsalg|mjölk|mælk|maito|tilamyynti|tilamyymälä|tilapuoti|suoramyynti|maatila|"
     r"mljekomat|tejautomata|opg\b|kmetija|piena\s+autom|piimaautomaat|молокомат|фермерськ|фермерск|пасік|пасек|сироварн|сыроварн",
     re.I,
@@ -1688,6 +1688,7 @@ _STRICT_WORD_KEYWORDS = {
     "pâine", "duona", "pastry", "mouka", "harina", "kvarn", "jauhot", "mylly", "malom", "liszt",
     "brašno", "moară", "făină", "milti", "miltai", "miele", "honung", "biavl", "hunaja", "miere",
     "medus", "hillo", "lekvár", "pekmez", "azeite", "winery", "brewery", "pivovar", "panimo",
+    "leche", "leite", "lapte", "maito", "piens", "divin", "skuta", "mûres", "cramă", "țuică", "sidrs",
 }
 
 SPECIFIC_MEAT_L2 = {"beef", "pork", "poultry", "game", "sausages", "bbq_meat"}
@@ -1729,6 +1730,7 @@ COUNTRY_SCOPED_PRODUCT_RULES: list[tuple[frozenset[str], str, str, str]] = [
     (frozenset({"NL", "BE"}), r"(?<![^\W\d_])sap(?![^\W\d_])", "drinks", "juice"),
     (frozenset({"ES", "PT"}), r"(?<![^\W\d_])aves(?![^\W\d_])", "meat", "poultry"),
     (frozenset({"PT"}), r"(?<![^\W\d_])sumo(?![^\W\d_])", "drinks", "juice"),
+    (frozenset({"PT"}), r"(?<![^\W\d_])leite(?![^\W\d_])", "dairy_eggs", "milk"),
     (frozenset({"SE", "NO"}), r"(?<![^\W\d_])vilt(?![^\W\d_])", "meat", "game"),
     (frozenset({"DK"}), r"(?<![^\W\d_])vildt(?![^\W\d_])(?!\s+(?:god|godt|gode|lækkert|lækker|meget|mange|sjovt))", "meat", "game"),
     (frozenset({"GB", "IE"}), r"(?<![^\W\d_])game(?![^\W\d_])(?!\s+(?:room|play|night|show|zone|park|board))", "meat", "game"),
@@ -3126,7 +3128,7 @@ def _process_region_elements(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.16")
+    parser = argparse.ArgumentParser(description="RootFaro OSM Scraper v3.17")
     parser.add_argument("--region", default="", help="ID одного региона для точечного обновления")
     parser.add_argument("--country", default="", help="ISO-код страны или список через запятую (например, DE или NL,BE,LU)")
     parser.add_argument("--source", choices=("auto", "geofabrik", "overpass"), default="auto", help="Источник данных OSM")

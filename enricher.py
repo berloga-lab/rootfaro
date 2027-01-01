@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RootFaro Bot-Enricher (v1.60 — Filter Out 24/7 Commercial Snack/Candy/Vape Vending Kiosks)
+RootFaro Bot-Enricher (v1.61 — Phrase Hours, Parenthesized Address/Directions, Partner-List/Fax Guards, Tasting Spirits Filter & Subpage Diagnostics)
 - Visits farm/producer websites from data/countries/*.json (or all_points.json) with strict SSL validation
 - Best-effort SSRF protection (blocks private/loopback/link-local/reserved IPs, non-HTTP(S) schemes,
   non-standard ports, and caps redirects at 3 hops, validating every hop; DNS cached per run)
@@ -63,7 +63,7 @@ NOTES_CACHE_FILE = DATA_DIR / "notes_i18n_cache.json"
 ENRICH_REPORT_FILE = DATA_DIR / "enrichment_report.json"
 REPORT_FILE = ROOT_DIR / "REPORT.md"
 
-USER_AGENT = "RootFaro-Bot/1.60 (+https://github.com/berloga-lab/rootfaro)"
+USER_AGENT = "RootFaro-Bot/1.61 (+https://github.com/berloga-lab/rootfaro)"
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
@@ -85,7 +85,7 @@ ALLOWED_PORTS = {None, 80, 443}
 ORPHAN_PRUNE_DAYS = 90
 OSM_STALE_DAYS = 365  # When OSM object was last edited > 1 year ago, website becomes primary source
 SITE_PRIMARY_MIN_PRODUCTS = 3  # Minimum website products to treat site catalog as complete without OSM supplement
-EXTRACT_VERSION = 21  # Re-enriches ok entries with v1.49-v1.60 rules (snack kiosks, online_order, accommodation, HU/EU hours)
+EXTRACT_VERSION = 22  # Re-enriches ok entries with v1.61 rules (phrase hours, directions hints, partner-list/fax guards, tasting spirits, PT leite fix)
 
 # Differentiated cache TTL (hours) by status
 CACHE_TTL_HOURS = {
@@ -310,7 +310,7 @@ DIRECTORY_CONTENT_RE = re.compile(
 # Affirmative signals that a physical on-site shop / cellar / direct sale exists at the farm/producer
 HAS_ONSITE_SHOP_RE = re.compile(
     r"(?:"
-    r"hofladen|hofverkauf|ab[\s\-]hof|bauernladen|bauernmarkt|bauernstand|direktverkauf\s+(?:ab\s+hof|vor\s+ort|auf\s+dem\s+hof)|"
+    r"hofladen|hofverkauf|ab[\s\-]hof|werksverkauf|brauereiverkauf|rampenverkauf|fabriksverkauf|bauernladen|bauernmarkt|bauernstand|direktverkauf\s+(?:ab\s+hof|vor\s+ort|auf\s+dem\s+hof)|"
     r"verkaufsautomat|regiomat|milchtankstelle|selbstpflücke|vinothek|"
     r"boerderijwinkel|hoevewinkel|landwinkel|melktap|verkoop\s+aan\s+huis|zelfpluk|"
     r"boutique\s+à\s+la\s+ferme|magasin\s+(?:à\s+la\s+|de\s+la\s+)?ferme|vente\s+à\s+la\s+ferme|"
@@ -897,7 +897,10 @@ NO_ONLINE_SHOP_RE = re.compile(
     re.I,
 )
 DIRECTIONS_HINT_RE = re.compile(
-    r"((?:gegenüber|tegenover|opposite)\s+(?:hausnummer|nr\.?|nummer|huisnummer)\s*\d+[a-zA-Z]?(?:[^.!?\n]{0,70})?)",
+    r"("
+    r"(?:gegenüber|tegenover|opposite)\s+(?:hausnummer|nr\.?|nummer|huisnummer)\s*\d+[a-zA-Z]?(?:[^.!?\n]{0,70})?"
+    r"|\(\s*(?:hinterm?\s+(?:haus|gebäude|gebaeude|hof)|hinter\s+dem\s+(?:haus|gebäude|gebaeude|hof)|im\s+(?:hinter)?hof|eingang\s+(?:rückseite|rueckseite|hinten|hof)|rückseite|achter\s+het\s+(?:huis|gebouw)|behind\s+the\s+(?:building|house))\s*\)"
+    r")",
     re.I,
 )
 
@@ -1703,16 +1706,29 @@ _DAY_ALT = "|".join(sorted((re.escape(k) for k in ALL_DAY_TO_OSM.keys()), key=le
 _DAY_TOK = rf"(?:{_DAY_ALT})\.?"
 _TIME_UNIT = r"(?:uhr|uur|h\.?|hrs?|год\.?|ч\.?|час\.?|godz\.?|hod\.?|óráig|oraig|órától|oratol|óra|ora|ore|sati|val\.?|plkst\.?)"
 _TIME_POINT = r"\d{1,2}(?:[:.]\d{2})"
-_TIME_RANGE = rf"{_TIME_POINT}\s*(?:{_DASH}|bis|tot|to|til|till|до|alle|a|do|la)\s*{_TIME_POINT}(?:\s*{_TIME_UNIT})?"
-_TIME_RANGE_SIMPLE = rf"\d{{1,2}}\s*(?:{_DASH}|bis|tot|to|til|till|до|do)\s*\d{{1,2}}\s*{_TIME_UNIT}"
-_TIME_RANGE_CUED = rf"(?:(?:fra|kl\.?|klo|von|ab|from|alle|с|з|від|od|de\s+la)\s+)\d{{1,2}}(?:[:.]\d{{2}})?\s*(?:{_DASH}|bis|tot|to|til|till|до|do|la)\s*\d{{1,2}}(?:[:.]\d{{2}})?(?:\s*{_TIME_UNIT})?"
+_TIME_RANGE = rf"{_TIME_POINT}(?:\s*{_TIME_UNIT})?\s*(?:{_DASH}|bis|tot|to|til|till|до|alle|a|do|la)\s*{_TIME_POINT}(?:\s*{_TIME_UNIT})?"
+_TIME_RANGE_SIMPLE = rf"\d{{1,2}}(?:\s*{_TIME_UNIT})?\s*(?:{_DASH}|bis|tot|to|til|till|до|do)\s*\d{{1,2}}\s*{_TIME_UNIT}"
+_TIME_RANGE_BETWEEN = rf"(?:(?:zwischen|between|tussen)\s+)\d{{1,2}}(?:[:.]\d{{2}})?(?:\s*{_TIME_UNIT})?\s*(?:und|and|en)\s*\d{{1,2}}(?:[:.]\d{{2}})?(?:\s*{_TIME_UNIT})?"
+_TIME_RANGE_CUED = rf"(?:(?:fra|kl\.?|klo|von|ab|from|alle|с|з|від|od|de\s+la)\s+)\d{{1,2}}(?:[:.]\d{{2}})?(?:\s*{_TIME_UNIT})?\s*(?:{_DASH}|bis|tot|to|til|till|до|do|la)\s*\d{{1,2}}(?:[:.]\d{{2}})?(?:\s*{_TIME_UNIT})?"
 _TIME_RANGE_BARE = rf"\d{{1,2}}\s*{_DASH}\s*\d{{1,2}}(?![.:]\d|\s*(?:mal|x|km|kg|g|ml|l|€|\$|%|грн|lei|zł|kč|ft|eur|jahre|tage|days|дн|міс|рок|let|lat))"
-_ANY_TIME_RANGE = rf"(?:{_TIME_RANGE}|{_TIME_RANGE_SIMPLE}|{_TIME_RANGE_CUED}|{_TIME_RANGE_BARE})"
+_ANY_TIME_RANGE = rf"(?:{_TIME_RANGE}|{_TIME_RANGE_SIMPLE}|{_TIME_RANGE_BETWEEN}|{_TIME_RANGE_CUED}|{_TIME_RANGE_BARE})"
+
+_HOURS_PHRASE_BRIDGE = (
+    r"(?:(?:immer|jeweils|stets|aktuell|derzeit)\s+)?"
+    r"(?:"
+    r"findet\s+(?:(?:ein|der|unser)\s+)?(?:werks|brauerei|hof|direkt|laden|ab[\-\s]?hof[\-\s]?|rampe[n]?|keller)?verkauf\s+"
+    r"|in\s+der\s+zeit\s+"
+    r"|(?:werks|brauerei|hof|direkt|laden)verkauf\s*[:,]?\s+"
+    r"|\((?:werks|brauerei|hof|direkt|laden)verkauf\)\s*[:,]?\s+"
+    r"|(?:haben|sind)\s+wir(?:\s+(?:für\s+sie|für\s+euch))?\s+"
+    r")?"
+)
 
 SITE_HOURS_RULE_RE = re.compile(
     rf"(?<![^\W\d_])"
     rf"(?P<days>{_DAY_TOK}(?:\s*(?:{_DASH}|t/m|tot\s+en\s+met|bis|tot|to|til|till|по|до|do|/|&|,|\+|und|en|and|og|och|ja|és|і|и|та|și|si|i|a)\s*{_DAY_TOK}){{0,6}})"
     rf"\s*[:,.]?\s*"
+    rf"{_HOURS_PHRASE_BRIDGE}"
     rf"(?:(?:nyitva(?:\s+tartás)?\s+)|(?:(?:geöffnet|geoeffnet|offen|geopend|open|ouvert|åben|öppen|åpen|avoinna|deschis|nyitva|открыто|відчинено|працюємо|работаем)\s+)?(?:von|ab|van|vanaf|from|de\s+la|de|fra|kl\.?|klo|dalle|с|з|від|od)\s+)?"
     rf"(?P<times>{_ANY_TIME_RANGE}(?:(?:\s*(?:[,;&+/|]|und|en|and|og|och|ja|e|і|и|și|si)\s*|\s+){_ANY_TIME_RANGE}){{0,2}})",
     re.I,
@@ -1828,10 +1844,16 @@ def _normalize_site_days(days_raw: str) -> str:
 
 def _normalize_site_times(times_raw: str) -> str | None:
     pairs = re.findall(
-        rf"(\d{{1,2}})(?:[:.](\d{{2}}))?\s*(?:{_DASH}|bis|tot|to|til|till|до|alle|a|do|la)\s*(\d{{1,2}})(?:[:.](\d{{2}}))?",
+        rf"(\d{{1,2}})(?:[:.](\d{{2}}))?(?:\s*{_TIME_UNIT})?\s*(?:{_DASH}|bis|tot|to|til|till|до|alle|a|do|la)\s*(\d{{1,2}})(?:[:.](\d{{2}}))?",
         times_raw,
         flags=re.I,
     )
+    if not pairs and re.search(r"\b(?:zwischen|between|tussen)\b", times_raw, re.I):
+        pairs = re.findall(
+            rf"(\d{{1,2}})(?:[:.](\d{{2}}))?(?:\s*{_TIME_UNIT})?\s*(?:und|and|en)\s*(\d{{1,2}})(?:[:.](\d{{2}}))?",
+            times_raw,
+            flags=re.I,
+        )
     if not pairs:
         return None
     has_minutes_or_unit = bool(re.search(r"[:.]\d{2}|(?:uhr|uur|h\.?|hrs?|год\.?|ч\.?|час\.?|godz\.?|hod\.?|óra|ora|ore|sati|val\.?|kl\.?|klo)", times_raw, re.I))
@@ -2185,7 +2207,22 @@ LABELED_PHONE_RE = re.compile(
     r"((?:\(\+\d{1,3}\)|\+?\d)[\d\s./\-()]{5,24}\d)",
     re.I,
 )
-FAX_BEFORE_RE = re.compile(r"(?:tele)?fax\s*[:.]?\s*$", re.I)
+FAX_BEFORE_RE = re.compile(
+    r"(?:(?:tele)?fax(?:[\s\-]?(?:nr\.?|nummer|no\.?))?|факс)\s*[:.\-–—]*\s*$",
+    re.I,
+)
+
+PARTNER_LIST_START_RE = re.compile(
+    r"(?:"
+    r"(?:auch\s+)?(?:in|bei)\s+folgenden\s+(?:geschäften|geschaeften|läden|laeden|märkten|maerkten|gastronomien|restaurants?|bars?|partnern|händlern|haendlern|verkaufsstellen)|"
+    r"(?:erhältlich|erhaeltlich|zu\s+kaufen|gibt\s+es)\s+(?:auch\s+)?(?:in|bei)\s+folgenden|"
+    r"unsere\s+(?:verkaufspartner|handelspartner|wiederverkäufer|wiederverkaeufer|händler|haendler|bezugsquellen)|"
+    r"(?:also\s+available|available\s+at)\s+(?:the\s+following\s+)?(?:stores|shops|stockists|restaurants)|"
+    r"(?:ook\s+)?verkrijgbaar\s+(?:bij|in)\s+(?:de\s+volgende|onderstaande)|"
+    r"(?:également\s+)?disponible\s+(?:dans|chez)\s+(?:les\s+)?(?:magasins|points\s+de\s+vente|partenaires)"
+    r")",
+    re.I,
+)
 
 PHONE_SHOP_CUE_RE = re.compile(
     r"(?:shop|wine\s*shop|wine\s*store|hofladen|butik|laden|boutique|vendita|cantina|frantoio|spaccio|direkt|direct|крамниц|лавк|магазин)",
@@ -2211,7 +2248,7 @@ AGENCY_OR_LEGAL_BEFORE_RE = re.compile(
 )
 SHOP_ADDR_CUE_RE = re.compile(
     r"(?:wine\s+shop|wine\s+store|sede\s+frantoio|frantoio|cantina|stabilimento|spaccio|punto\s+vendita|"
-    r"hofladen|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|boutique|bezoekadres|besuchsadresse|dove\s+siamo)",
+    r"hofladen|werksverkauf|brauereiverkauf|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|boutique|bezoekadres|besuchsadresse|dove\s+siamo)",
     re.I,
 )
 LEGAL_HQ_CUE_RE = re.compile(
@@ -2268,7 +2305,7 @@ _PC_CORE = r"(?:\d{4}[ \t]?[A-Z]{2}(?![A-Za-z])|\d{3}[ \t]\d{2}|\d{2}-\d{3}|\d{4
 _PC_PAT = rf"{_PC_PREFIX}{_PC_CORE}"
 
 # Optional intermediate hamlet/locality line (e.g. "Hjortdalvej 227\nVester Svenstrup\nDK-9690 Fjerritslev")
-_OPT_LOCALITY_LINE = rf"(?:\n[{_UC}][{_AL}\- ]{{2,30}}\n)?"
+_OPT_LOCALITY_LINE = rf"(?:(?:\n[{_UC}][{_AL}\- ]{{2,30}}\n)|(?:\s*\([^\n()]{{2,40}}\)[ \t]*,?[ \t]*\n?))?"
 
 _HOUSE_NO = r"(?:[ \t]*,?[ \t]*(?:s\.?n\.?c\.?|(?:n\.?[ \t]*)?\d{1,4}(?:[ \t]?[-/][ \t]?\d{1,4})?(?:[ \t]?[a-zA-Z])?))"
 
@@ -2393,6 +2430,8 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
     """Extract best phone number, preferring Shop/Cantina/Frantoio numbers over Office/Ufficio numbers."""
     candidates: list[tuple[int, str]] = []
     seen_digits: set[str] = set()
+    partner_m = PARTNER_LIST_START_RE.search(text)
+    partner_cut = partner_m.start() if partner_m else None
 
     def _add_cand(raw_val: str, base_score: int, context: str = "") -> None:
         cleaned = _clean_phone_candidate(raw_val)
@@ -2425,7 +2464,7 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
     if raw_html:
         for m in TEL_LINK_RE.finditer(raw_html):
             before = raw_html[max(0, m.start() - 80): m.start()]
-            if re.search(r"fax", before, re.I):
+            if re.search(r"(?:tele)?fax", before, re.I):
                 continue
             _add_cand(m.group(1), 40, before)
 
@@ -2433,7 +2472,11 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
         before = text[max(0, m.start() - 60): m.start()]
         if FAX_BEFORE_RE.search(before):
             continue
-        _add_cand(m.group(1), 35, text[max(0, m.start() - 60): m.start() + 25])
+        ctx_str = text[max(0, m.start() - 60): m.start() + 25]
+        base_sc = 35
+        if partner_cut is not None and m.start() > partner_cut and not PHONE_SHOP_CUE_RE.search(ctx_str):
+            base_sc -= 60
+        _add_cand(m.group(1), base_sc, ctx_str)
 
     # Fallback: clean unlabeled European phone right after an address, contact heading, or email
     unlabeled_re = re.compile(
@@ -2451,26 +2494,32 @@ def extract_phone_from_text(text: str, raw_html: str = "") -> str | None:
         r"|04\d{2}\s\d{2,3}\s\d{2,3}"
         r")(?!\d)"
     )
-    windows: list[tuple[str, str]] = []
+    windows: list[tuple[int, str, str]] = []
     for hm in ADDRESS_HEADING_RE.finditer(text):
-        windows.append((text[max(0, hm.start() - 30): hm.end()], text[hm.end(): hm.end() + 320]))
+        windows.append((hm.end(), text[max(0, hm.start() - 30): hm.end()], text[hm.end(): hm.end() + 320]))
     for am in STREET_ADDR_RE.finditer(text):
-        windows.append((text[max(0, am.start() - 60): am.start()], text[am.end(): am.end() + 160]))
+        windows.append((am.end(), text[max(0, am.start() - 60): am.start()], text[am.end(): am.end() + 160]))
     for rm in RURAL_ADDR_RE.finditer(text):
-        windows.append((text[max(0, rm.start() - 60): rm.start()], text[rm.end(): rm.end() + 160]))
+        windows.append((rm.end(), text[max(0, rm.start() - 60): rm.start()], text[rm.end(): rm.end() + 160]))
     for em in re.finditer(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", text):
-        windows.append((text[max(0, em.start() - 260): em.start()], text[max(0, em.start() - 260): em.end() + 160]))
-    for hdr_ctx, win in windows:
+        w_start = max(0, em.start() - 260)
+        windows.append((w_start, text[w_start: em.start()], text[w_start: em.end() + 160]))
+    for win_pos, hdr_ctx, win in windows:
         for um in unlabeled_re.finditer(win):
-            before = win[max(0, um.start() - 30): um.start()]
+            before = win[max(0, um.start() - 45): um.start()]
             if FAX_BEFORE_RE.search(before):
                 continue
-            _add_cand(um.group(1), 20, f"{hdr_ctx} {before}")
+            ctx_str = f"{hdr_ctx} {before}"
+            base_sc = 20
+            if partner_cut is not None and (win_pos + um.start()) > partner_cut and not PHONE_SHOP_CUE_RE.search(ctx_str):
+                base_sc -= 60
+            _add_cand(um.group(1), base_sc, ctx_str)
 
-    if not candidates:
+    valid_cands = [c for c in candidates if c[0] > -35]
+    if not valid_cands:
         return None
-    candidates.sort(key=lambda kv: kv[0], reverse=True)
-    return candidates[0][1]
+    valid_cands.sort(key=lambda kv: kv[0], reverse=True)
+    return valid_cands[0][1]
 
 
 def _normalize_postcode(pc_raw: str) -> str:
@@ -2521,12 +2570,18 @@ def _trim_city_tail(city_raw: str, country: str = "") -> str:
 
 def _extract_nearby_phone(segment: str, pos_end: int) -> str | None:
     tail = segment[pos_end: pos_end + 180]
-    m = LABELED_PHONE_RE.search(tail)
-    if m and not FAX_BEFORE_RE.search(tail[max(0, m.start() - 20): m.start()]):
-        return _clean_phone_candidate(m.group(1))
-    um = re.search(r"(?<!\d)((?:\(\+\d{1,3}\)|\+\d{1,3})(?:[\s./\-()]+\d{1,10}){1,5}|\+\d{7,14})(?!\d)", tail)
-    if um and not FAX_BEFORE_RE.search(tail[max(0, um.start() - 20): um.start()]):
-        return _clean_phone_candidate(um.group(1))
+    for m in LABELED_PHONE_RE.finditer(tail):
+        if FAX_BEFORE_RE.search(tail[max(0, m.start() - 40): m.start()]):
+            continue
+        cleaned = _clean_phone_candidate(m.group(1))
+        if cleaned:
+            return cleaned
+    for um in re.finditer(r"(?<!\d)((?:\(\+\d{1,3}\)|\+\d{1,3})(?:[\s./\-()]+\d{1,10}){1,5}|\+\d{7,14})(?!\d)", tail):
+        if FAX_BEFORE_RE.search(tail[max(0, um.start() - 40): um.start()]):
+            continue
+        cleaned = _clean_phone_candidate(um.group(1))
+        if cleaned:
+            return cleaned
     return None
 
 
@@ -2594,6 +2649,9 @@ def _collect_address_candidates(text: str, raw_html: str = "", country: str = ""
             if street and city:
                 _add(street, pc, city, 70, nearby_phone=tel_clean)
 
+    partner_m = PARTNER_LIST_START_RE.search(text)
+    partner_cut = partner_m.start() if partner_m else None
+
     # 2. Scan street addresses and rural/hamlet addresses across full text
     def _scan_with_regex(regex: re.Pattern[str], base_score: int, check_rural_stop: bool) -> None:
         for m in regex.finditer(text):
@@ -2621,6 +2679,8 @@ def _collect_address_candidates(text: str, raw_html: str = "", country: str = ""
             after_short = text[m.end(): m.end() + 70]
             if re.search(r"(?:p\.?\s*iva|partita\s+iva|codice\s+rea|c\.f\.)", after_short, re.I) and not SHOP_ADDR_CUE_RE.search(before[-90:]):
                 score -= 20
+            if partner_cut is not None and m.start() > partner_cut and not SHOP_ADDR_CUE_RE.search(before[-90:]):
+                score -= 70
 
             nearby_phone = _extract_nearby_phone(text, m.end())
             _add(street, m.group("pc"), m.group("city"), score, nearby_phone=nearby_phone)
@@ -2641,6 +2701,8 @@ def _collect_address_candidates(text: str, raw_html: str = "", country: str = ""
         street = _clean_street_candidate(m.group("street"))
         if street and not RURAL_STREET_STOP_RE.search(street):
             score = 25 - (40 if LEGAL_HQ_CUE_RE.search(before[-80:]) else 0)
+            if partner_cut is not None and m.start() > partner_cut and not SHOP_ADDR_CUE_RE.search(before[-80:]):
+                score -= 70
             _add(street, m.group("pc"), m.group("city"), score, nearby_phone=_extract_nearby_phone(text, m.end()))
 
     # 4. Fallback for Italian Località/Contrada without postcode on the same line (e.g. "Località San Giuliano, 1 - Simaxis (OR)")
@@ -2684,6 +2746,7 @@ def _collect_address_candidates(text: str, raw_html: str = "", country: str = ""
                     score -= 55
                 _add(m.group("street"), m.group("pc") or "", m.group("city"), score, nearby_phone=_extract_nearby_phone(text, m.end()))
 
+    cands = [d for d in cands if d["_score"] >= 0]
     cands.sort(key=lambda d: d["_score"], reverse=True)
     cleaned_out: list[dict[str, Any]] = []
     for d in cands[:6]:
@@ -2743,7 +2806,7 @@ SUBPAGE_ASSET_EXT_RE = re.compile(r"\.(?:pdf|jpg|jpeg|png|webp|gif|svg|zip|mp4|m
 
 SUBPAGE_PRIORITY_PATTERNS: list[tuple[int, str, re.Pattern[str]]] = [
     (100, "hours", re.compile(r"(öffnungszeit|oeffnungszeit|openingstijd|opening[\s\-_]*hours|horaires|åbningstider|öppettider|åpningstider|aukioloajat|orari|nyitvatart|nyitva[\s\-_]*tart|schlachttermin|verkaufstermin|termine|графік|график|час[\s\-_]*робот|режим[\s\-_]*робот|program|orar|godziny|oteviraci|otvaracie|radno[\s\-_]*vr|работно[\s\-_]*време|lahtioleku|darba[\s\-_]*laik|darbo[\s\-_]*laik|horario|horário|ωραριο)", re.I)),
-    (96, "stores", re.compile(r"(nasze[\s\-_]*sklepy|/sklepy\b|/stores\b|sklep[\s\-_]*stacjonarn|punkt[y]?[\s\-_]*sprzeda[zż]|verkaufsstelle|unsere[\s\-_]*l[aä]den|onze[\s\-_]*winkels|nos[\s\-_]*boutiques|punti[\s\-_]*vendita|prodejn[ay]|predajn[ea])", re.I)),
+    (96, "stores", re.compile(r"(nasze[\s\-_]*sklepy|/sklepy\b|/stores\b|sklep[\s\-_]*stacjonarn|punkt[y]?[\s\-_]*sprzeda[zż]|verkaufsstelle|einzelhandel|bezugsquell|wo[\s\-_]*kaufen|/retail\b|unsere[\s\-_]*l[aä]den|onze[\s\-_]*winkels|nos[\s\-_]*boutiques|punti[\s\-_]*vendita|prodejn[ay]|predajn[ea])", re.I)),
     (92, "shop", re.compile(r"(hofladen|bauernladen|bauernmarkt|land[\-_]?la?edchen|boerderijwinkel|ab[\s\-_]*hof|direktverkauf|verkauf|verkoop|waar[\s\-_]*te[\s\-_]*koop|bestell|liefer|abholung|automat|regiomat|besøg[\s\-_]*butik|/butik\b|gårdbutik|gårdsbutik|gårdsbutikk|tilamyymälä|suoramyynti|boutique|spaccio|wine[\s\-_]*shop|vendita[\s\-_]*diretta|крамниц|лавк|магазин|продаж|замовлен|доставк|magazin|vanzar|vânzar|sklep|prodej|predaj|mintabolt|pincebolt|f[oő]zdebolt|s[oö]rbolt|web[aá]ruh[aá]z|trgovin|tienda|loja|pood|veikals|parduotuv)", re.I)),
     (88, "tasting_visit", re.compile(r"(degustacij|degustacj|degustaz|dégustation|degustar|tasting|verkostung|weinprobe|proeverij|poset|visit|besuch|bezoek|дегустац|экскурс|екскурс|посещ|визит|візит|kóstol|kostol|taproom|s[oö]r[oö]z[oő]|f[oő]zde|l[aá]togat[aá]s|ochutnávk)", re.I)),
     (86, "products", re.compile(r"(tuotteet|produits|épicerie|epicerie|feinkost|delikatessen|dispensa|prodotti|produse|produkty|productos|produtos|proizvodi|izdelki|termékek|tooted|produktai|προϊόντα|sortiment|produkte|produktübersicht|waren|angebot|unsere[\s\-_]*produkt|unser[\s\-_]*angebot|spezialität|spezialitaet|erzeugnisse|einkaufen|preise|preisliste|bestand|lagerbestand|automatenbestand|vorrat|schwein|geflügel|gefluegel|hühner|huehner|fleisch|rind|obst|gemüse|gemuese|käse|kaese|milch|eier|honig|wurst|backwaren|kartoffel|spargel|erdbeer|direktvermarktung|продукц|товар|асортимент|каталог|прайс|ціни|цены)", re.I)),
@@ -3047,6 +3110,27 @@ def _spirits_match_is_apitherapy_only(regex: re.Pattern[str], blob: str) -> bool
     return found_any
 
 
+_TASTING_SPIRITS_NOISE_RE = re.compile(
+    r"(?:"
+    r"(?:bier|beer|brauerei|craft[\-\s]?bier|wein|wine)\s*(?:&|und|\+|and)\s*(?:whisky|whiskey|rum|gin|zigarre|käse|schokolade)|"
+    r"(?:whisky|whiskey|rum|gin)[\s\-]+(?:tasting|verkostung|probe|event|abend|seminar)|"
+    r"(?:tasting|verkostung|event|jga|junggesellenabschied|gruppenevent|firmenevent)[^.\n]{0,60}(?:whisky|whiskey|rum|gin)"
+    r")",
+    re.I,
+)
+
+
+def _spirits_match_is_tasting_only(regex: re.Pattern[str], blob: str) -> bool:
+    """Return True if every 'spirits' match appears only in a tasting/event pairing without distillery cues."""
+    found_any = False
+    for m in regex.finditer(blob):
+        found_any = True
+        sentence = _sentence_around_match(blob, m.start(), m.end(), m.group(0), radius=150)
+        if _DISTILLERY_CONFIRM_RE.search(sentence) or not _TASTING_SPIRITS_NOISE_RE.search(sentence):
+            return False
+    return found_any
+
+
 def _has_onsite_restaurant(text: str) -> bool:
     """Detect an on-site farm restaurant/café while ignoring B2B 'we supply restaurants' mentions and negations."""
     for m in SITE_RESTAURANT_RE.finditer(text):
@@ -3119,7 +3203,10 @@ def extract_from_text(
                 continue
             if l2 == "milk" and _milk_match_is_beer_style_only(regex, blob):
                 continue
-            if l2 == "spirits" and _spirits_match_is_apitherapy_only(regex, blob):
+            if l2 == "spirits" and (
+                _spirits_match_is_apitherapy_only(regex, blob)
+                or _spirits_match_is_tasting_only(regex, blob)
+            ):
                 continue
             if l1 not in l1_found:
                 l1_found.append(l1)
@@ -3208,8 +3295,10 @@ def extract_from_text(
     addresses = _collect_address_candidates(text, raw_html, country=country)
     address = addresses[0] if addresses else None
     vacation_notice = extract_vacation_notice(text)
-    dir_m = DIRECTIONS_HINT_RE.search(text)
-    directions_hint = re.sub(r"\s+", " ", dir_m.group(1)).strip() if dir_m else None
+    _dir_partner_m = PARTNER_LIST_START_RE.search(text)
+    _dir_scope = text[: _dir_partner_m.start()] if _dir_partner_m else text
+    dir_m = DIRECTIONS_HINT_RE.search(_dir_scope)
+    directions_hint = re.sub(r"\s+", " ", dir_m.group(1)).strip(" ()") if dir_m else None
 
     out: dict[str, Any] = {
         "products_l1": l1_found,
@@ -3834,6 +3923,7 @@ def fetch_and_analyze(
 
             # Smart subpage budget: follow product/menu/hours/contact subpages when data is missing or homepage has <3 products
             subpages_used: list[str] = []
+            subpages_diag: list[str] = []
             has_gastro_nav = bool(GASTRO_NAV_LINK_RE.search(raw_html[:150000]))
             has_accom_nav = bool(ACCOMMODATION_NAV_LINK_RE.search(raw_html))
             need_products = len(extracted.get("products_l2") or []) < 3
@@ -3903,15 +3993,25 @@ def fetch_and_analyze(
                                     except LookupError:
                                         shtml = sbytes.decode("utf-8", errors="replace")
                                     stext = html_to_clean_text(shtml)
-                                    if is_soft_404(stext, shtml):
+                                    is_s404 = is_soft_404(stext, shtml)
+                                    if include_diag_snippet:
+                                        s_snip = re.sub(r"\s+", " ", stext).strip()[:200]
+                                        s_flag = " [soft-404]" if is_s404 else ""
+                                        subpages_diag.append(
+                                            f"{sub_url} | HTTP={sresp.status}{s_flag} | len={len(stext)} | {s_snip}"
+                                        )
+                                    if is_s404:
                                         continue
                                     sub_ext = extract_from_text(stext, shtml, country=country, collect_product_debug=include_diag_snippet, debug_source_label=urllib.parse.urlparse(sub_url).path or "sub")
                                     extracted = _merge_extracted_dicts(extracted, sub_ext)
                                     combined_text += "\n" + stext[:10000]
                                     combined_html += "\n" + shtml[:10000]
                                     subpages_used.append(sub_url)
-                    except Exception:
-                        pass
+                            elif include_diag_snippet:
+                                subpages_diag.append(f"{sub_url} | HTTP={sresp.status} | non-html ({sctype})")
+                    except Exception as sub_exc:
+                        if include_diag_snippet:
+                            subpages_diag.append(f"{sub_url} | ERR={sub_exc}")
 
             # Re-check non-direct classification AFTER checking subpages (so e.g. /pages/butik saves Nordisk Brænderi!)
             non_direct_reason = detect_non_direct_site(combined_text, combined_html, extracted=extracted)
@@ -3943,6 +4043,8 @@ def fetch_and_analyze(
             if include_diag_snippet:
                 snip = re.sub(r"\s+", " ", text).strip()[:320]
                 result["_diag_snippet"] = f"len={len(text)} | {snip}"
+                if subpages_diag:
+                    result["_diag_subpages"] = subpages_diag
                 if extracted.get("_product_debug"):
                     result["_diag_product_debug"] = extracted.pop("_product_debug")
             return result
@@ -4014,7 +4116,7 @@ def fetch_and_analyze(
             }
         reason_str = str(exc).lower()
         if not _use_browser_ua and ("timed out" in reason_str or isinstance(reason_obj, (TimeoutError, socket.timeout))):
-            return fetch_and_analyze(url, timeout_sec=timeout_sec, country=country, _use_browser_ua=True)
+            return fetch_and_analyze(url, timeout_sec=timeout_sec, country=country, _use_browser_ua=True, include_diag_snippet=include_diag_snippet)
         is_conn_refused = isinstance(reason_obj, ConnectionRefusedError) or "connection refused" in reason_str
         is_dead_net = (
             is_conn_refused
@@ -4035,7 +4137,7 @@ def fetch_and_analyze(
         return out_err
     except Exception as exc:
         if not _use_browser_ua and (isinstance(exc, (TimeoutError, socket.timeout)) or "timed out" in str(exc).lower()):
-            return fetch_and_analyze(url, timeout_sec=timeout_sec, country=country, _use_browser_ua=True)
+            return fetch_and_analyze(url, timeout_sec=timeout_sec, country=country, _use_browser_ua=True, include_diag_snippet=include_diag_snippet)
         return {
             "status": "error",
             "error": str(exc),
@@ -5195,7 +5297,7 @@ def _point_has_non_site_products(p: dict[str, Any]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.60")
+    parser = argparse.ArgumentParser(description="RootFaro Website Bot-Enricher v1.61")
     parser.add_argument("--limit", type=int, default=250, help="Максимум новых сайтов за один запуск")
     parser.add_argument("--workers", type=int, default=16, help="Количество потоков")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SEC, help="Таймаут HTTP-запроса (сек)")
@@ -5354,7 +5456,7 @@ def main() -> None:
     remaining_queue = max(0, total_queue - len(to_fetch))
 
     print(
-        f"=== RootFaro Bot-Enricher v1.60: в очереди {total_queue}, берём {len(to_fetch)}, "
+        f"=== RootFaro Bot-Enricher v1.61: в очереди {total_queue}, берём {len(to_fetch)}, "
         f"останется {remaining_queue} (в кэше: {len(cache)}, пропущено полных свежих: {skipped_complete_fresh}) ===",
         flush=True,
     )
@@ -5727,6 +5829,10 @@ def main() -> None:
                 print(f"  URL: {url} | HTTP={c.get('http_code')} | browser_ua={bool(c.get('browser_ua_fallback'))} | osm_timestamp={p.get('osm_timestamp')} (stale={is_osm_point_stale(p, ref_now)}) | subpages={c.get('subpages') or ([c['subpage']] if c.get('subpage') else [])}", flush=True)
                 if c.get("_diag_snippet"):
                     print(f"  SNIPPET: {c.get('_diag_snippet')}", flush=True)
+                if c.get("_diag_subpages"):
+                    print("  SUBPAGES_DEBUG:", flush=True)
+                    for sp_line in c["_diag_subpages"]:
+                        print(f"    - {sp_line}", flush=True)
                 if c.get("_diag_product_debug"):
                     print("  PRODUCTS_DEBUG:", flush=True)
                     for pk, pval in c["_diag_product_debug"].items():
@@ -5744,7 +5850,7 @@ def main() -> None:
                 print(f"  AFTER  delivery_areas={p.get('delivery_areas')} | delivery_fee={p.get('delivery_fee')}", flush=True)
                 print(f"  AFTER  order_methods={p.get('order_methods')}", flush=True)
                 print(f"  AFTER  payments={p.get('payments')} | site_payments_checked={p.get('site_payments_checked')}", flush=True)
-                print(f"  AFTER  phone={(p.get('contacts') or {}).get('phone')} | addr={(p.get('address') or {}).get('formatted')}", flush=True)
+                print(f"  AFTER  phone={(p.get('contacts') or {}).get('phone')} | addr={(p.get('address') or {}).get('formatted')} | directions_hint={p.get('directions_hint')}", flush=True)
                 print(f"  AFTER  amenities={p.get('amenities')} | takeaway_uncertain={p.get('takeaway_uncertain')}", flush=True)
                 print(f"  AFTER  data_quality={p.get('data_quality')}", flush=True)
         kept_points.append(p)
