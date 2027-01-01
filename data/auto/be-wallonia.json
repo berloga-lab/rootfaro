@@ -1843,69 +1843,6 @@
     "osm_timestamp": "2020-04-03T15:37:03Z"
   },
   {
-    "id": "osm-node-5924557283",
-    "name": "Paysans-Artisans",
-    "name_is_fallback": false,
-    "lat": 50.466721,
-    "lon": 4.863978,
-    "region_id": "be-wallonia",
-    "country": "BE",
-    "categories": [
-      "farm_shop"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": false,
-    "products_l1": [],
-    "products_l2": [],
-    "products_confirmed": [],
-    "products_inferred": [],
-    "hours": {
-      "shop": "Mo 12:00-18:30; Tu-Fr 10:30-18:30; Sa 09:00-18:30",
-      "self_service": null,
-      "raw": "Mo 12:00-18:30; Tu-Fr 10:30-18:30; Sa 09:00-18:30"
-    },
-    "payments": [],
-    "address": {
-      "street": "Rue des Carmes 42",
-      "postcode": "5000",
-      "city": "Namur",
-      "formatted": "Rue des Carmes 42, 5000 Namur"
-    },
-    "contacts": {
-      "website": "https://paysans-artisans.be",
-      "phone": "+32 81 34 46 70"
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false,
-      "restaurant": false,
-      "buffet": false
-    },
-    "notes": null,
-    "organic": true,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": false,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 75,
-      "has_address": true,
-      "has_hours": true,
-      "has_contact": true,
-      "has_confirmed_products": false
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/5924557283",
-    "osm_timestamp": "2026-12-29T15:31:09Z"
-  },
-  {
     "id": "osm-node-8375338128",
     "name": "Réseau Paysan",
     "name_is_fallback": false,
@@ -2282,6 +2219,69 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/way/508007579",
     "osm_timestamp": "2024-11-24T03:15:37Z"
+  },
+  {
+    "id": "osm-way-683606111",
+    "name": "Paysans-Artisans",
+    "name_is_fallback": false,
+    "lat": 50.466711,
+    "lon": 4.864042,
+    "region_id": "be-wallonia",
+    "country": "BE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [],
+    "products_l2": [],
+    "products_confirmed": [],
+    "products_inferred": [],
+    "hours": {
+      "shop": "Mo-Fr 10:00-18:30; Sa 09:00-18:30",
+      "self_service": null,
+      "raw": "Mo-Fr 10:00-18:30; Sa 09:00-18:30"
+    },
+    "payments": [],
+    "address": {
+      "street": "Rue des Carmes 40;42",
+      "postcode": null,
+      "city": null,
+      "formatted": "Rue des Carmes 40;42"
+    },
+    "contacts": {
+      "website": "https://paysans-artisans.be",
+      "phone": "+32 81 34 46 70"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": true,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": false,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 75,
+      "has_address": true,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/683606111",
+    "osm_timestamp": "2026-12-30T20:34:17Z"
   },
   {
     "id": "osm-way-754233735",
@@ -16576,7 +16576,7 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/11277488905",
-    "osm_timestamp": "2025-01-26T15:29:24Z"
+    "osm_timestamp": "2026-12-30T22:06:03Z"
   },
   {
     "id": "osm-node-14004113784",

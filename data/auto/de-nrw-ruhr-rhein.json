@@ -19128,6 +19128,75 @@
     "osm_timestamp": "2024-11-06T23:06:32Z"
   },
   {
+    "id": "osm-way-1597543093",
+    "name": "Scheibers Hofbox",
+    "name_is_fallback": false,
+    "lat": 51.152338,
+    "lon": 6.415332,
+    "region_id": "de-nrw-ruhr-rhein",
+    "country": "DE",
+    "categories": [
+      "farm_shop"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": false,
+    "products_l1": [
+      "produce"
+    ],
+    "products_l2": [
+      "vegetables"
+    ],
+    "products_confirmed": [],
+    "products_inferred": [
+      "vegetables"
+    ],
+    "hours": {
+      "shop": "Mo-Su,PH 05:00-23:00",
+      "self_service": null,
+      "raw": "Mo-Su,PH 05:00-23:00"
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://bauernladen-scheiber.de/",
+      "phone": "+49 2166 30452"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": "Kleiner Shop mit Verkaufsautomaten - Zugang nur mit EC Karte oder als registrierter Kunde siehe Webseite)",
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 60,
+      "has_address": false,
+      "has_hours": true,
+      "has_contact": true,
+      "has_confirmed_products": false
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/way/1597543093",
+    "osm_timestamp": "2026-12-30T08:59:12Z"
+  },
+  {
     "id": "osm-node-2779154453",
     "name": "Fischers Hofladen",
     "name_is_fallback": false,
@@ -23205,7 +23274,7 @@
     },
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/345533454",
-    "osm_timestamp": "2025-08-14T18:21:32Z"
+    "osm_timestamp": "2026-12-30T08:59:12Z"
   },
   {
     "id": "osm-node-415339258",
@@ -32149,6 +32218,75 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/7550614209",
     "osm_timestamp": "2020-05-23T06:31:49Z"
+  },
+  {
+    "id": "osm-node-9513936259",
+    "name": "Автомат • Bauernladen Scheiber",
+    "name_is_fallback": true,
+    "lat": 51.152399,
+    "lon": 6.41532,
+    "region_id": "de-nrw-ruhr-rhein",
+    "country": "DE",
+    "categories": [
+      "vending"
+    ],
+    "craft": null,
+    "is_24_7": false,
+    "is_vending": true,
+    "products_l1": [
+      "dairy_eggs"
+    ],
+    "products_l2": [
+      "eggs"
+    ],
+    "products_confirmed": [
+      "eggs"
+    ],
+    "products_inferred": [],
+    "hours": {
+      "shop": null,
+      "self_service": null,
+      "raw": null
+    },
+    "payments": [],
+    "address": {
+      "street": null,
+      "postcode": null,
+      "city": null,
+      "formatted": null
+    },
+    "contacts": {
+      "website": "https://bauernladen-scheiber.de/",
+      "phone": "+49 2166 30452"
+    },
+    "amenities": {
+      "tasting": false,
+      "tours": false,
+      "parking": false,
+      "workshops": false,
+      "restaurant": false,
+      "buffet": false
+    },
+    "notes": null,
+    "organic": false,
+    "gmo_free": false,
+    "seasonal": false,
+    "self_service": true,
+    "own_production": false,
+    "pick_your_own": false,
+    "preorder": false,
+    "takeaway_uncertain": false,
+    "photos": [],
+    "data_quality": {
+      "score": 50,
+      "has_address": false,
+      "has_hours": false,
+      "has_contact": true,
+      "has_confirmed_products": true
+    },
+    "source": "osm",
+    "osm_url": "https://www.openstreetmap.org/node/9513936259",
+    "osm_timestamp": "2026-12-30T08:59:12Z"
   },
   {
     "id": "osm-node-10284993983",
@@ -48666,75 +48804,6 @@
     "source": "osm",
     "osm_url": "https://www.openstreetmap.org/node/9496624442",
     "osm_timestamp": "2022-02-10T21:46:02Z"
-  },
-  {
-    "id": "osm-node-9513936259",
-    "name": "Автомат • Bauernladen Scheiber",
-    "name_is_fallback": true,
-    "lat": 51.152406,
-    "lon": 6.415313,
-    "region_id": "de-nrw-ruhr-rhein",
-    "country": "DE",
-    "categories": [
-      "vending"
-    ],
-    "craft": null,
-    "is_24_7": false,
-    "is_vending": true,
-    "products_l1": [
-      "dairy_eggs"
-    ],
-    "products_l2": [
-      "eggs"
-    ],
-    "products_confirmed": [
-      "eggs"
-    ],
-    "products_inferred": [],
-    "hours": {
-      "shop": null,
-      "self_service": null,
-      "raw": null
-    },
-    "payments": [],
-    "address": {
-      "street": null,
-      "postcode": null,
-      "city": null,
-      "formatted": null
-    },
-    "contacts": {
-      "website": null,
-      "phone": null
-    },
-    "amenities": {
-      "tasting": false,
-      "tours": false,
-      "parking": false,
-      "workshops": false,
-      "restaurant": false,
-      "buffet": false
-    },
-    "notes": null,
-    "organic": false,
-    "gmo_free": false,
-    "seasonal": false,
-    "self_service": true,
-    "own_production": false,
-    "pick_your_own": false,
-    "preorder": false,
-    "takeaway_uncertain": false,
-    "photos": [],
-    "data_quality": {
-      "score": 25,
-      "has_address": false,
-      "has_hours": false,
-      "has_contact": false,
-      "has_confirmed_products": true
-    },
-    "source": "osm",
-    "osm_url": "https://www.openstreetmap.org/node/9513936259",
-    "osm_timestamp": "2026-12-28T11:24:50Z"
   },
   {
     "id": "osm-node-9587565634",
