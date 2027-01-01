@@ -1,1376 +1,66 @@
 {
-  "updated_at": "2026-12-31T16:45:00Z",
-  "queue_total": 1216,
+  "updated_at": "2027-01-01T05:28:10Z",
+  "queue_total": 200,
   "queue_remaining": 0,
-  "checked_this_run": 1216,
-  "ok_this_run": 303,
+  "checked_this_run": 200,
+  "ok_this_run": 68,
   "social_redirect_this_run": 0,
-  "directory_this_run": 1,
+  "directory_this_run": 0,
   "non_direct_this_run": 0,
   "under_construction_this_run": 0,
   "parked_this_run": 0,
-  "dead_this_run": 71,
-  "ssl_error_this_run": 3,
+  "dead_this_run": 10,
+  "ssl_error_this_run": 0,
   "blocked_ssrf_this_run": 0,
-  "error_this_run": 838,
+  "error_this_run": 122,
   "total_cached_sites": 18935,
-  "enriched_points": 249,
-  "added_product_tags": 160,
+  "enriched_points": 59,
+  "added_product_tags": 51,
   "translated_notes_points": 0,
   "newly_translated_notes": 0,
   "excluded_non_direct_total": 0,
   "under_construction_sites_total": 0,
-  "directory_sites_total": 3,
-  "dead_sites_total": 759,
-  "ssl_sites_total": 3,
-  "pending_recheck_total": 12,
-  "review_broken_with_products_total": 535,
+  "directory_sites_total": 0,
+  "dead_sites_total": 133,
+  "ssl_sites_total": 0,
+  "pending_recheck_total": 0,
+  "review_broken_with_products_total": 107,
   "review_broken_with_products_by_category": {
-    "dead_or_abandoned": 535
+    "dead_or_abandoned": 107
   },
   "review_broken_with_products": [
     {
-      "id": "osm-node-2937887980",
-      "name": "Biofarm Reci",
-      "country": "AL",
-      "url": "http://www.biofarm.al/",
-      "status": "error",
-      "reason": "timed out",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "cheese"
-      ]
-    },
-    {
-      "id": "osm-node-9280344254",
-      "name": "Bachl's Feldgemüse",
-      "country": "AT",
-      "url": "https://www.bachls-feldgemuese.at",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-node-4805493763",
-      "name": "Franz Hahnekamp",
-      "country": "AT",
-      "url": "http://www.franz.bkf.at",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-11745027466",
-      "name": "Imkerei Hintsteiner",
-      "country": "AT",
-      "url": "https://www.imkerei-hintsteiner.at/impressum/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-9803781742",
-      "name": "Kartoffelladen Popp",
-      "country": "AT",
-      "url": "http://www.popp.lachsfeld.at/",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "potatoes"
-      ]
-    },
-    {
-      "id": "osm-node-1167791095",
-      "name": "Lenikus",
-      "country": "AT",
-      "url": "http://weingutlenikus.at/",
-      "status": "error",
-      "reason": "HTTP Error 409: Conflict",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-6000925038",
-      "name": "Mio's Bienenwelt",
-      "country": "AT",
-      "url": "https://www.miosbienenwelt.at/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-7314828701",
-      "name": "Perger Kürbiskernöl und Gewürze",
-      "country": "AT",
-      "url": "https://www.xn--perger-krbiskernl-f0b9h.at/",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-node-6404549881",
-      "name": "Privatweingut Richard Stierschneider",
-      "country": "AT",
-      "url": "http://www.pwg-stierschneider.at",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-6434163900",
-      "name": "Römerbräu",
-      "country": "AT",
-      "url": "https://www.römerbräu.at",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-243671813",
-      "name": "Scheiner Wein",
-      "country": "AT",
-      "url": "https://www.scheinerwein.at/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-7694808025",
-      "name": "Weingut & Heuriger Karl Proidl (proidl.at)",
-      "country": "AT",
-      "url": "https://proidl.at/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-7389899678",
-      "name": "Weingut FJ Gritsch",
-      "country": "AT",
-      "url": "https://www.gritsch.at/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-7389899674",
-      "name": "Weingut Kalmuck",
-      "country": "AT",
-      "url": "http://www.kalmuck.at/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10315838013",
-      "name": "Weingut Leithner",
-      "country": "AT",
-      "url": "https://www.thomas-leithner.at/vvm/",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-7995550733",
-      "name": "Weingut Roth",
-      "country": "AT",
-      "url": "http://www.rothwein.at/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10763154879",
-      "name": "Weingut Weber",
-      "country": "AT",
-      "url": "https://www.weber-weine.at/",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-13065127997",
-      "name": "Winzerhof Eminger",
-      "country": "AT",
-      "url": "http://winzerhof-eminger.at/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4761920382",
-      "name": "Winzerhof Geppel",
-      "country": "AT",
-      "url": "http://www.winzerhof-geppel.at",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-6404549880",
-      "name": "Winzerhof Mörtinger",
-      "country": "AT",
-      "url": "http://members.aon.at/moertingerol20/index.htm",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4761715812",
-      "name": "Winzerhof Zeilinger",
-      "country": "AT",
-      "url": "http://www.winzerhof-zeilinger.at",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-356525284",
-      "name": "Floriani Ölmühle",
-      "country": "AT",
-      "url": "https://www.floriani-kernoel.at/kontakt/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "oil"
-      ]
-    },
-    {
-      "id": "osm-node-8168289217",
-      "name": "Imkerei Burger",
-      "country": "AT",
-      "url": "https://www.feentau.at/",
-      "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-way-279165219",
-      "name": "Kürbishof Koller",
-      "country": "AT",
-      "url": "https://kuerbisatelier.at/",
-      "status": "error",
-      "reason": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error messag",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-way-208830147",
-      "name": "Obsthof Dietrich",
-      "country": "AT",
-      "url": "https://www.obsthof-dietrich.at/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "fruit"
-      ]
-    },
-    {
-      "id": "osm-way-476089515",
-      "name": "Weingut Johann Reicher",
-      "country": "AT",
-      "url": "https://www.reicher-weine.at/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10685856505",
-      "name": "Biersiederei",
-      "country": "AT",
-      "url": "https://www.biersiederei.at/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-13110097771",
-      "name": "Keilschrank",
-      "country": "AT",
-      "url": "https://www.keilhof.at/keilschrank",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "eggs",
-        "yogurt",
-        "pasta"
-      ]
-    },
-    {
-      "id": "osm-node-4248241002",
-      "name": "Weingut Flür",
-      "country": "AT",
-      "url": "https://www.weingut-fluer.at",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-756601352",
-      "name": "Naša mala destilerija",
-      "country": "BA",
-      "url": "https://nmdestilerija.com/",
-      "status": "dead",
-      "reason": "connection_refused",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-13028306762",
-      "name": "Bijen- en vlindertuin/Imkerij Zoetemoendje",
+      "id": "osm-node-6367817222",
+      "name": "Ferme du Gasi",
       "country": "BE",
-      "url": "https://www.zoetemoendje.be/",
+      "url": "https://www.lafermedugasi.be/",
       "status": "error",
       "reason": "HTTP Error 403: Forbidden",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-13504403453",
-      "name": "Brouwerij Eylenbosch",
-      "country": "BE",
-      "url": "https://www.eylenboschbeer.be/",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-170427041",
-      "name": "Brouwerij Rodenbach",
-      "country": "BE",
-      "url": "https://cheers.rodenbach.be/nl",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-3164260089",
-      "name": "De Struise Brouwers",
-      "country": "BE",
-      "url": "https://struise.com/",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-881980469",
-      "name": "Inova Brewery",
-      "country": "BE",
-      "url": "https://innovabrewery.be/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-6122210693",
-      "name": "Le potager d'Elise",
-      "country": "BE",
-      "url": "http://www.lepotagerdelise.be",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-node-3271168487",
-      "name": "Brasserie Sainte-Hélène",
-      "country": "BE",
-      "url": "http://sainte-helene.be",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-1122638797",
-      "name": "La Binchoise",
-      "country": "BE",
-      "url": "https://www.labinchoise.be",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-751825329",
-      "name": "La Tête Chargée",
-      "country": "BE",
-      "url": "http://tetechargee.be/",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-1115981353",
-      "name": "Le Cellier du Baudet",
-      "country": "BE",
-      "url": "https://www.lecellierdubaudet.be",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9796291149",
-      "name": "Le Maraîcher de Franchimont",
-      "country": "BE",
-      "url": "https://www.maraicherdefranchimont.be/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables",
-        "herbs",
-        "fruit"
-      ]
-    },
-    {
-      "id": "osm-node-9481221617",
-      "name": "Les Fraises du Village",
-      "country": "BE",
-      "url": "https://www.fraisesduvillage.be/",
-      "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "strawberries"
-      ]
-    },
-    {
-      "id": "osm-node-10786948450",
-      "name": "Фамилна бутикова винарска изба \"Кьосев\"",
-      "country": "BG",
-      "url": "https://www.kiossev-wine.eu/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4257873256",
-      "name": "Agriturismo Alpe Zalto",
-      "country": "CH",
-      "url": "https://www.agriturismo.ch/agriturismo/alpe_zalto",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "cheese"
-      ]
-    },
-    {
-      "id": "osm-node-12983053882",
-      "name": "Alpenkalb",
-      "country": "CH",
-      "url": "https://www.alpenkalb.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "meat_general"
-      ]
-    },
-    {
-      "id": "osm-node-10293341941",
-      "name": "Bio- & Hofladen Bachmattlihof",
-      "country": "CH",
-      "url": "https://bachmattlihof.ch/",
-      "status": "error",
-      "reason": "HTTP Error 401: Unauthorized",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "eggs",
-        "yogurt",
-        "vegetables",
-        "preserves"
-      ]
-    },
-    {
-      "id": "osm-node-7040689683",
-      "name": "Bio-Bauernhof Löwenstein",
-      "country": "CH",
-      "url": "https://www.altra-sh.ch/produktion-und-montage/bio-bauernhof-loewenstein",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "meat_general",
-        "vegetables",
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-7331087210",
-      "name": "Brennerei zum Tröpfli",
-      "country": "CH",
-      "url": "https://www.troepfli.ch",
-      "status": "error",
-      "reason": "HTTP Error 400: Bad Request",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-6779018793",
-      "name": "Brennerei zum Tröpfli GmbH",
-      "country": "CH",
-      "url": "https://www.troepfli.ch/",
-      "status": "error",
-      "reason": "HTTP Error 400: Bad Request",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-3246949477",
-      "name": "Caseificio del Gottardo",
-      "country": "CH",
-      "url": "https://www.caseificiodelgottardo.ch/chiosco-caseificio",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "cheese"
-      ]
-    },
-    {
-      "id": "osm-node-4083124886",
-      "name": "Colle d'Avrà",
-      "country": "CH",
-      "url": "http://www.colledavra.ch",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10212826981",
-      "name": "Hofladen Lindenhof",
-      "country": "CH",
-      "url": "https://www.lindenhofdirekt.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "cheese",
-        "meat_general",
-        "vegetables",
-        "fruit",
-        "bread",
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-7460712218",
-      "name": "Osterhalder Erdbeeren",
-      "country": "CH",
-      "url": "https://www.osterhaldererdbeeren.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "strawberries",
-        "berries"
-      ]
-    },
-    {
-      "id": "osm-way-91788384",
-      "name": "Sihlhalden Beef-Farm",
-      "country": "CH",
-      "url": "http://www.sihlhalden-beef-farm.ch/raeumlichkeiten/direktverkauf.html",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "yogurt",
-        "beef",
-        "potatoes",
-        "apples",
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-node-3784740839",
-      "name": "Weingut Schloss Teufen",
-      "country": "CH",
-      "url": "https://www.weingutschloss-zh.ch/de",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-8112296022",
-      "name": "Weingut Stoll",
-      "country": "CH",
-      "url": "https://www.weingut-stoll.ch/",
-      "status": "error",
-      "reason": "HTTP Error 429: Too Many Requests",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-13409240925",
-      "name": "Автомат • Ziegen Gais",
-      "country": "CH",
-      "url": "https://ziegen-gais.jimdosite.com/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "cheese"
-      ]
-    },
-    {
-      "id": "osm-node-10110610591",
-      "name": "Молокомат",
-      "country": "CH",
-      "url": "https://www.xn--hohbeler-95a.ch/hoflaedeli/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk"
-      ]
-    },
-    {
-      "id": "osm-node-4949543460",
-      "name": "Andlauerhof",
-      "country": "CH",
-      "url": "https://www.hofgut-birseck.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "vegetables",
-        "wine",
-        "juice"
-      ]
-    },
-    {
-      "id": "osm-node-5249415461",
-      "name": "Asphof",
-      "country": "CH",
-      "url": "https://www.vomasphof.ch/",
-      "status": "error",
-      "reason": "HTTP Error 401: Unauthorized",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "apples",
-        "fruit",
-        "bread",
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-14409185142",
-      "name": "Encavage de l'Etat",
-      "country": "CH",
-      "url": "https://www.ne.ch/themes/economie-et-emploi/agriculture-et-viticulture/encavage-de-letat",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4935931425",
-      "name": "Grossmatthof",
-      "country": "CH",
-      "url": "https://www.grossmatthof.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "beef"
-      ]
-    },
-    {
-      "id": "osm-node-4957376301",
-      "name": "Hof Andreas Neyerlin",
-      "country": "CH",
-      "url": "https://www.farm-neyerlin.ch/",
-      "status": "error",
-      "reason": "HTTP Error 429: Too Many Requests",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beef",
-        "fruit",
-        "bread",
-        "jam",
-        "preserves"
-      ]
-    },
-    {
-      "id": "osm-node-4950821777",
-      "name": "Hof Dieter Bürgi",
-      "country": "CH",
-      "url": "https://www.buergis-obst.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "apples",
-        "vegetables",
-        "fruit",
-        "bread",
-        "jam",
-        "wine",
-        "cider",
-        "juice"
-      ]
-    },
-    {
-      "id": "osm-node-5030318852",
-      "name": "Hof Lüthi",
-      "country": "CH",
-      "url": "https://www.luethi-obstbau.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "beef",
-        "pork",
-        "apples",
-        "vegetables",
-        "fruit",
-        "honey",
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-4958407666",
-      "name": "Hof Rohrberg",
-      "country": "CH",
-      "url": "http://www.rohrberg.ch/",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "cheese",
-        "beef",
-        "fruit",
-        "jam"
-      ]
-    },
-    {
-      "id": "osm-node-4958190734",
-      "name": "Hof Waldenstein",
-      "country": "CH",
-      "url": "http://www.hof-waldenstein.ch/",
-      "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "sausages",
         "berries",
-        "jam"
-      ]
-    },
-    {
-      "id": "osm-node-7211638542",
-      "name": "Hossli's Engadinerhof",
-      "country": "CH",
-      "url": "https://www.byhossli.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "sausages",
         "vegetables",
-        "preserves",
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-way-635786665",
-      "name": "Molkerei Gstaad",
-      "country": "CH",
-      "url": "https://www.molkerei-gstaad.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "cheese"
-      ]
-    },
-    {
-      "id": "osm-node-4949226567",
-      "name": "Neuhof",
-      "country": "CH",
-      "url": "https://www.neuhof-reinach.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "raw_milk",
-        "milk",
-        "eggs"
-      ]
-    },
-    {
-      "id": "osm-node-4952580186",
-      "name": "Neuhof",
-      "country": "CH",
-      "url": "https://www.neuhof.website/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "poultry",
-        "apples",
         "fruit"
       ]
     },
     {
-      "id": "osm-node-4936130728",
-      "name": "Weinbau Gschwind",
-      "country": "CH",
-      "url": "https://www.gschwindweinbau.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "apples",
-        "bread",
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4700028127",
-      "name": "Wyyguet Rinklin",
-      "country": "CH",
-      "url": "http://www.schlipfer.ch",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey",
-        "wine",
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-4914933757",
-      "name": "dear.beer",
-      "country": "CH",
-      "url": "https://dear.beer",
+      "id": "osm-node-7905525240",
+      "name": "Автомат • La Ferme des Monts",
+      "country": "BE",
+      "url": "https://www.lafermedesmonts.be/distributeur/",
       "status": "dead",
       "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-5841424908",
-      "name": "Öpfelhüsli",
-      "country": "CH",
-      "url": "https://www.luethi-obstbau.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "beef",
-        "pork",
-        "apples",
-        "vegetables",
-        "fruit",
-        "honey",
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-14128940061",
-      "name": "Автомат • Melchenbühlgut",
-      "country": "CH",
-      "url": "https://www.melchenbuehlgut.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "ice_cream",
-        "meat_general",
-        "bread",
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-14128940060",
-      "name": "Автомат • Melchenbühlgut",
-      "country": "CH",
-      "url": "https://www.melchenbuehlgut.ch/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk"
-      ]
-    },
-    {
-      "id": "osm-node-3174686690",
-      "name": "Monolithos Winery",
-      "country": "CY",
-      "url": "http://www.monolithos.eu/;http://monolithos.eu/",
-      "status": "dead",
-      "reason": "dead",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-5310976209",
-      "name": "Bobr",
-      "country": "CZ",
-      "url": "http://www.pivovarbobr.cz/",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-6421517487",
-      "name": "Písecký Hradební Pivovar",
-      "country": "CZ",
-      "url": "https://piseckypivovar.cz/",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-11432989236",
-      "name": "U mlsné kozy",
-      "country": "CZ",
-      "url": "https://www.farmamlsnakoza.cz/prodejni-automat/",
-      "status": "error",
-      "reason": "HTTP Error 429: Too Many Requests",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk"
-      ]
-    },
-    {
-      "id": "osm-way-216629749",
-      "name": "Vinařství Marek Koráb",
-      "country": "CZ",
-      "url": "https://vinarstvimarekkorab.cz/",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-11907882651",
-      "name": "Фермерский автомат • Сидр",
-      "country": "CZ",
-      "url": "https://www.altenberkvini.cz/",
-      "status": "error",
-      "reason": "HTTP Error 512: ",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "cider"
-      ]
-    },
-    {
-      "id": "osm-node-3326783615",
-      "name": "Adlerbrennerei M. Pircher",
-      "country": "DE",
-      "url": "https://www.adlerbrennerei.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-11247689739",
-      "name": "Blüten.Gold",
-      "country": "DE",
-      "url": "http://www.blüten.gold",
-      "status": "error",
-      "reason": "HTTP Error 409: Conflict",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-5287188596",
-      "name": "Brauhof Rattelsdorf",
-      "country": "DE",
-      "url": "https://www.brauhof-rattelsdorf.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-13112181688",
-      "name": "Der Maußer Hof Hofautomat",
-      "country": "DE",
-      "url": "https://dermausserhof.de/wordpress/der-24-h-automat/",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs"
-      ]
-    },
-    {
-      "id": "osm-way-83045487",
-      "name": "Dorn Bräu",
-      "country": "DE",
-      "url": "https://ammerndorfer-bier.de/",
-      "status": "error",
-      "reason": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error messag",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9903479621",
-      "name": "Hofladen Familie Hümmer",
-      "country": "DE",
-      "url": "https://foodahoo.com/hofladen/bad-staffelstein/hofladen-familie-hummer/7984",
-      "status": "error",
-      "reason": "HTTP Error 502: Bad Gateway",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "potatoes",
-        "apples",
-        "vegetables",
-        "fruit",
-        "honey",
-        "jam",
-        "pasta",
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-way-801318870",
-      "name": "Hofmark Brauerei",
-      "country": "DE",
-      "url": "https://hofmark.com/",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-4118249243",
-      "name": "Milchtankstelle",
-      "country": "DE",
-      "url": "http://www.milchtankstellen.com/cms/front_content.php?idart=6&kd=20182",
-      "status": "error",
-      "reason": "HTTP Error 400: Bad Request",
-      "category": "dead_or_abandoned",
-      "products_l2": [
         "milk",
-        "raw_milk"
-      ]
-    },
-    {
-      "id": "osm-node-9972555703",
-      "name": "Steimkers hofladen",
-      "country": "DE",
-      "url": "https://www.steimkershof.de/hofladen",
-      "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-way-314586481",
-      "name": "Weingut Gebrüder Müller",
-      "country": "DE",
-      "url": "http://www.weingut-gebrueder-mueller.de",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Temporarily Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-3565670139",
-      "name": "Weingut Winzermännle",
-      "country": "DE",
-      "url": "http://www.weingut-winzermaennle.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-491794085",
-      "name": "Anna´s Milchtankstelle",
-      "country": "DE",
-      "url": "http://annas-milchtankstelle.de/",
-      "status": "error",
-      "reason": "HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error messag",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "raw_milk",
-        "eggs",
-        "cheese",
         "butter"
       ]
     },
     {
-      "id": "osm-node-2357752417",
-      "name": "Beim Joche - Automat",
-      "country": "DE",
-      "url": "https://beim-joche.de/",
-      "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "raw_milk",
-        "milk"
-      ]
-    },
-    {
-      "id": "osm-node-12877774827",
-      "name": "Biohof Königsfeld",
-      "country": "DE",
-      "url": "https://www.biohof-koenigsfeld.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "ice_cream",
-        "milk",
-        "meat_general",
-        "vegetables",
-        "flour"
-      ]
-    },
-    {
-      "id": "osm-node-2952389134",
-      "name": "Flötzinger Bräu Rosenheim",
-      "country": "DE",
-      "url": "http://www.floetzinger.de/",
-      "status": "error",
-      "reason": "HTTP Error 420: ",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-1527835484",
-      "name": "Gmias-Oim",
-      "country": "DE",
-      "url": "https://www.mirtlhof-ellmosen.de/hofladen/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "potatoes",
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-node-10108117027",
-      "name": "Huaba Eier",
-      "country": "DE",
-      "url": "https://www.huaba-eier.de/",
-      "status": "error",
-      "reason": "HTTP Error 420: ",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs"
-      ]
-    },
-    {
-      "id": "osm-way-1088344130",
-      "name": "Kartoffelhütte",
-      "country": "DE",
-      "url": "https://kartoffeln-grabler-1.jimdosite.com",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "potatoes"
-      ]
-    },
-    {
-      "id": "osm-node-12758504045",
-      "name": "Kymsee Whisky",
-      "country": "DE",
-      "url": "https://www.kymsee-whisky.de/",
-      "status": "error",
-      "reason": "HTTP Error 420: ",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-9814296988",
-      "name": "Milchtankstelle® Familie Gasteiger",
-      "country": "DE",
-      "url": "http://www.milchtankstellen.com/cms/front_content.php?idart=6&kd=20143",
-      "status": "error",
-      "reason": "HTTP Error 400: Bad Request",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "eggs",
-        "raw_milk"
-      ]
-    },
-    {
-      "id": "osm-way-110071828",
-      "name": "Schlossbrauerei Maxlrain",
-      "country": "DE",
-      "url": "https://www.maxlrain.de/de/",
+      "id": "osm-node-6227973601",
+      "name": "Brauerei Erusbacher & Paul AG",
+      "country": "CH",
+      "url": "https://erusbacher.ch/",
       "status": "error",
       "reason": "HTTP Error 403: Forbidden",
       "category": "dead_or_abandoned",
@@ -1379,431 +69,82 @@
       ]
     },
     {
-      "id": "osm-node-561224309",
-      "name": "Urban Chestnut - Hallertauer Brauerei",
-      "country": "DE",
-      "url": "https://www.urbanchestnut.de/",
+      "id": "osm-node-6726096441",
+      "name": "Bojanovské búdy, s.r.o.",
+      "country": "CZ",
+      "url": "https://www.bojanovskebudy.cz/",
       "status": "error",
-      "reason": "HTTP Error 520: <none>",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-2443050242",
+      "name": "Minipivovar Jeseník",
+      "country": "CZ",
+      "url": "http://www.minipivovarjesenik.cz/",
+      "status": "dead",
+      "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
         "beer"
       ]
     },
     {
-      "id": "osm-node-5616943870",
-      "name": "Автомат • Kellerhof",
-      "country": "DE",
-      "url": "https://www.kellerhof-buchendorf.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "potatoes",
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-5653962756",
-      "name": "Фермерский автомат • Мясо для гриля",
-      "country": "DE",
-      "url": "http://www.wirgrillen.es",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "bbq_meat"
-      ]
-    },
-    {
-      "id": "osm-way-90626454",
-      "name": "Badisch Brauhaus",
-      "country": "DE",
-      "url": "https://www.badisch-brauhaus.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-276447816",
-      "name": "Brachhold",
-      "country": "DE",
-      "url": "https://www.imkerei-brachhold.de/kontakt.html",
+      "id": "osm-node-8473501802",
+      "name": "Měšťanský pivovar Klatovy",
+      "country": "CZ",
+      "url": "http://www.klatovskepivo.cz/",
       "status": "error",
       "reason": "<urlopen error timed out>",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "honey"
+        "beer"
       ]
     },
     {
-      "id": "osm-node-12187910607",
-      "name": "GUBIS BIENENPRODUKTE",
-      "country": "DE",
-      "url": "https://www.gubis-bienenprodukte.de/",
+      "id": "osm-node-6622281477",
+      "name": "Pivovar Kilián",
+      "country": "CZ",
+      "url": "https://www.pivovarkilian.cz/",
       "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-3624082798",
-      "name": "Hofgut Maxau - Hofladen&Cafe",
-      "country": "DE",
-      "url": "https://www.hofgutmaxau.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-node-8953110099",
-      "name": "Hofladen Ziegenhof Kohl",
-      "country": "DE",
-      "url": "https://www.ziegenhof-kohl.de",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-way-124441924",
-      "name": "Mathildenhof",
-      "country": "DE",
-      "url": "http://www.mathildenhof-winnenden.de/",
-      "status": "error",
-      "reason": "HTTP Error 423: Locked",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4730740744",
-      "name": "Pfinzhof Hauth",
-      "country": "DE",
-      "url": "https://pfinzhof.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "potatoes",
-        "strawberries",
-        "berries",
-        "apples",
-        "vegetables",
-        "fruit",
-        "flour",
-        "juice"
-      ]
-    },
-    {
-      "id": "osm-way-303680741",
-      "name": "Riedbacher FRANKEN BRÄU",
-      "country": "DE",
-      "url": "https://riedbacher.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
+      "reason": "<urlopen error timed out>",
       "category": "dead_or_abandoned",
       "products_l2": [
         "beer"
       ]
     },
     {
-      "id": "osm-node-8953110104",
-      "name": "SB-Lädle Ziegehof Kohl",
-      "country": "DE",
-      "url": "https://www.ziegenhof-kohl.de",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-node-5956938754",
-      "name": "Spargel Decker",
-      "country": "DE",
-      "url": "https://www.spargel-decker.de/",
-      "status": "error",
-      "reason": "HTTP Error 444: <none>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "asparagus"
-      ]
-    },
-    {
-      "id": "osm-node-9788450134",
-      "name": "Spargelhof Heneka",
-      "country": "DE",
-      "url": "http://www.spargelhof-heneka.de",
+      "id": "osm-node-11185270838",
+      "name": "Pivovar Olešná",
+      "country": "CZ",
+      "url": "https://www.pivovarolesna.cz",
       "status": "error",
       "reason": "<urlopen error [Errno 101] Network is unreachable>",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "asparagus",
-        "strawberries"
-      ]
-    },
-    {
-      "id": "osm-way-192060065",
-      "name": "Stadtbrauhaus Herrmannsbräu",
-      "country": "DE",
-      "url": "http://www.stadtbrauhaus.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
         "beer"
       ]
     },
     {
-      "id": "osm-node-12626327739",
-      "name": "Wein- & Sektgut Bernd Grimm",
-      "country": "DE",
-      "url": "https://weingut-grimm.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-5327522997",
-      "name": "Weingut Andreashof",
-      "country": "DE",
-      "url": "http://wein-andreashof.de",
+      "id": "osm-way-51166546",
+      "name": "Pivovar Proud",
+      "country": "CZ",
+      "url": "https://www.pivovarproud.cz/",
       "status": "error",
       "reason": "<urlopen error [Errno 101] Network is unreachable>",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4885612318",
-      "name": "Weingut Antony",
-      "country": "DE",
-      "url": "https://www.weingut-antony.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4885675331",
-      "name": "Weingut Gieg",
-      "country": "DE",
-      "url": "http://www.weingut-gieg.de",
-      "status": "error",
-      "reason": "HTTP Error 502: Bad Gateway",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-5219310612",
-      "name": "Weingut Marienhof",
-      "country": "DE",
-      "url": "https://weingut-marienhof.de/index.php?p=1",
-      "status": "error",
-      "reason": "HTTP Error 400: Bad Request",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-12394886647",
-      "name": "Weingut Schreieck",
-      "country": "DE",
-      "url": "https://schreieck-wein.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-474451889",
-      "name": "Weingut Sommer",
-      "country": "DE",
-      "url": "http://www.weingut-sommer-haberschlacht.de",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-8431736994",
-      "name": "Weingut Staib",
-      "country": "DE",
-      "url": "https://www.weingut-staib.de/bio-weine/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-982980994",
-      "name": "Weinhaus Ludwig Wagner & Sohn",
-      "country": "DE",
-      "url": "http://www.weingutludwigwagnerundsohn.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4405786825",
-      "name": "ei-o-mat und Kartoffelhütte",
-      "country": "DE",
-      "url": "https://www.ei-o-mat.info",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "potatoes"
-      ]
-    },
-    {
-      "id": "osm-node-3817874062",
-      "name": "Автомат • Link",
-      "country": "DE",
-      "url": "https://www.link-derkartoffelmacher.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "potatoes"
-      ]
-    },
-    {
-      "id": "osm-node-5943302362",
-      "name": "Biolandhof Clemens Hund",
-      "country": "DE",
-      "url": "https://www.biohof-hund.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "apples",
-        "juice"
-      ]
-    },
-    {
-      "id": "osm-node-8635641356",
-      "name": "Gemüsehof Wetzel",
-      "country": "DE",
-      "url": "https://biohof-wetzel.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-node-12717078305",
-      "name": "Hinn",
-      "country": "DE",
-      "url": "https://www.straussibatzenhäusle.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-12830362292",
-      "name": "Matzes Streuobsthuehner",
-      "country": "DE",
-      "url": "https://streuobsthuehner.jimdosite.com/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "apples"
-      ]
-    },
-    {
-      "id": "osm-node-10719660339",
-      "name": "Rimmeles Hühnerhof",
-      "country": "DE",
-      "url": "https://rimmeleshuehnerhof.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "poultry"
-      ]
-    },
-    {
-      "id": "osm-node-9022270162",
-      "name": "Rössle Bräu",
-      "country": "DE",
-      "url": "https://www.roessle-bier-ehingen.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
         "beer"
       ]
     },
     {
-      "id": "osm-node-14184582501",
-      "name": "Saftbox",
-      "country": "DE",
-      "url": "https://fruchtpresse-tübingen.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "juice"
-      ]
-    },
-    {
-      "id": "osm-node-9451273789",
-      "name": "Schnaps-Müller",
-      "country": "DE",
-      "url": "https://www.schnaps-mueller.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-way-623766069",
-      "name": "Singener Stadtimkerin",
-      "country": "DE",
-      "url": "https://singen-stadtimkerin.jimdofree.com/",
+      "id": "osm-node-7243586281",
+      "name": "Prodej medu",
+      "country": "CZ",
+      "url": "http://fotosklo.cz",
       "status": "error",
       "reason": "HTTP Error 403: Forbidden",
       "category": "dead_or_abandoned",
@@ -1812,10 +153,10 @@
       ]
     },
     {
-      "id": "osm-node-7547893458",
-      "name": "Weingut Grotz",
-      "country": "DE",
-      "url": "http://weingut-grotz.de",
+      "id": "osm-node-6966801805",
+      "name": "Vinařství Sonberk",
+      "country": "CZ",
+      "url": "https://www.sonberk.cz/cs/",
       "status": "error",
       "reason": "HTTP Error 403: Forbidden",
       "category": "dead_or_abandoned",
@@ -1824,34 +165,10 @@
       ]
     },
     {
-      "id": "osm-node-3375137034",
-      "name": "Weingut Hechinger",
-      "country": "DE",
-      "url": "https://www.weingut-hechinger.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-6402040651",
-      "name": "Weingut Kublin",
-      "country": "DE",
-      "url": "https://www.weingut-kublin.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-296896829",
-      "name": "Weinkeller & Vinothek Zeller-Abtsberg",
-      "country": "DE",
-      "url": "http://www.zeller-abtsberg.de",
+      "id": "osm-node-5981194392",
+      "name": "Vindom Degustační Enoteca",
+      "country": "CZ",
+      "url": "http://www.degustacnienoteca.cz/",
       "status": "error",
       "reason": "<urlopen error timed out>",
       "category": "dead_or_abandoned",
@@ -1860,171 +177,34 @@
       ]
     },
     {
-      "id": "osm-node-4700028127",
-      "name": "Wyyguet Rinklin",
+      "id": "osm-node-13314336397",
+      "name": "Schlüsselbräu",
       "country": "DE",
-      "url": "http://www.schlipfer.ch",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey",
-        "wine",
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-way-161124421",
-      "name": "Ölmühle Kaiser",
-      "country": "DE",
-      "url": "https://oelmuehle-kaiser.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "oil"
-      ]
-    },
-    {
-      "id": "osm-node-9929522373",
-      "name": "Автомат • Schaf trifft Huhn",
-      "country": "DE",
-      "url": "https://www.schaftriffthuhn.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-14286108301",
-      "name": "Buschhütter Brauwerkstatt",
-      "country": "DE",
-      "url": "https://buschhuetter-brauwerkstatt.de",
-      "status": "error",
-      "reason": "The read operation timed out",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9029105897",
-      "name": "Die Fähre",
-      "country": "DE",
-      "url": "https://www.brennerei-an-der-weser.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-9156351523",
-      "name": "Heide-Wiesen-Ei",
-      "country": "DE",
-      "url": "https://www.heide-wiesen-ei.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs"
-      ]
-    },
-    {
-      "id": "osm-node-5274001852",
-      "name": "Hofkiosk Tierfairbrik",
-      "country": "DE",
-      "url": "http://www.tierfairbrik.de",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "pork"
-      ]
-    },
-    {
-      "id": "osm-node-5265649444",
-      "name": "Hofladen Fam. Bersch/Mähn",
-      "country": "DE",
-      "url": "https://www.hofladen-bischofsheim.de/",
+      "url": "https://www.schluesselbraeu.de/",
       "status": "error",
       "reason": "HTTP Error 503: Service Temporarily Unavailable",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-node-863986369",
-      "name": "Hopfünf",
-      "country": "DE",
-      "url": "https://hopfuenf.de/",
-      "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
         "beer"
       ]
     },
     {
-      "id": "osm-node-6372197658",
-      "name": "Mühlenladen",
+      "id": "osm-way-331040672",
+      "name": "Hofgut Gönnheim",
       "country": "DE",
-      "url": "http://www.knecht-muehle.de/",
+      "url": "http://www.hofgut-goennheim.de",
       "status": "error",
-      "reason": "HTTP Error 502: Bad Gateway",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "flour"
+        "wine"
       ]
     },
     {
-      "id": "osm-node-12133528301",
-      "name": "Solawi Gemüseinsel",
+      "id": "osm-way-440178169",
+      "name": "Weingut August Ziegler",
       "country": "DE",
-      "url": "http://www.solawi-gemueseinsel.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-node-8322444541",
-      "name": "Spessart-Brauerei GmbH",
-      "country": "DE",
-      "url": "https://spessart-brauerei.de/",
-      "status": "error",
-      "reason": "HTTP Error 401: Unauthorized",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-6743183796",
-      "name": "Tannenhof",
-      "country": "DE",
-      "url": "https://www.straussenfarm-tannenhof.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "meat_general"
-      ]
-    },
-    {
-      "id": "osm-node-9638527993",
-      "name": "Weingut und Gästehaus Breth",
-      "country": "DE",
-      "url": "http://www.weingut-breth.de",
+      "url": "https://www.august-ziegler.de",
       "status": "error",
       "reason": "HTTP Error 403: Forbidden",
       "category": "dead_or_abandoned",
@@ -2033,358 +213,96 @@
       ]
     },
     {
-      "id": "osm-node-12083615822",
-      "name": "Автомат • Biohof Raffenberg",
+      "id": "osm-node-7846603188",
+      "name": "Hofkäserei Heggelbach",
       "country": "DE",
-      "url": "http://www.biohof-raffenberg.de",
+      "url": "http://www.heggelbachhof.de",
       "status": "error",
       "reason": "HTTP Error 503: Service Temporarily Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "potatoes",
-        "oil"
-      ]
-    },
-    {
-      "id": "osm-node-7058056548",
-      "name": "Автомат • Kreis GbR",
-      "country": "DE",
-      "url": "https://www.kreis-gbr.com",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs"
-      ]
-    },
-    {
-      "id": "osm-node-5197167159",
-      "name": "Bienen Schäferei T. Dammann",
-      "country": "DE",
-      "url": "http://bienenschaeferei.de",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Temporarily Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-way-242941097",
-      "name": "Hinricus Noyte's",
-      "country": "DE",
-      "url": "https://www.hinricusnoyte.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Temporarily Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-way-203257416",
-      "name": "Hof Eichwerder",
-      "country": "DE",
-      "url": "https://www.eichwerder.de/hofladen",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beef",
-        "pork"
-      ]
-    },
-    {
-      "id": "osm-way-233692786",
-      "name": "Inselkäserei Usedom",
-      "country": "DE",
-      "url": "https://www.inselkaese.de/",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
       "category": "dead_or_abandoned",
       "products_l2": [
         "cheese"
       ]
     },
     {
-      "id": "osm-node-5238549110",
-      "name": "Kartoffelhof Möller",
+      "id": "osm-node-11925646293",
+      "name": "Twenty47 Markt Ebnet",
       "country": "DE",
-      "url": "https://www.kartoffelhof-moeller.de/",
+      "url": "https://www.marktplatz-twenty47ebnet.de",
       "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "potatoes"
-      ]
-    },
-    {
-      "id": "osm-node-9558378710",
-      "name": "Kleine Schäferei",
-      "country": "DE",
-      "url": "https://www.kleine-schaeferei.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "meat_general"
-      ]
-    },
-    {
-      "id": "osm-node-6955976659",
-      "name": "Moorweidenhof",
-      "country": "DE",
-      "url": "https://moorweidenhof.de/",
-      "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
+      "reason": "IncompleteRead(0 bytes read)",
       "category": "dead_or_abandoned",
       "products_l2": [
         "milk",
         "eggs",
         "butter",
         "yogurt",
-        "meat_general",
-        "potatoes",
-        "honey",
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9076435869",
-      "name": "Satower Mosterei - Hofladen",
-      "country": "DE",
-      "url": "https://www.satower-mosterei.de/hofladen/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "cider"
-      ]
-    },
-    {
-      "id": "osm-node-13725555727",
-      "name": "Diekamps Fietzenstop",
-      "country": "DE",
-      "url": "https://www.diekamps-fietzenstop.de",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
         "sausages",
-        "vegetables"
+        "potatoes",
+        "fruit",
+        "beer",
+        "pastry"
       ]
     },
     {
-      "id": "osm-way-1007788682",
-      "name": "Edelkorn-Brennerei Jos. Rosche GmbH & Co. KG",
+      "id": "osm-node-12881802090",
+      "name": "Det lütte Eierhuus",
       "country": "DE",
-      "url": "https://www.rosche.de/",
+      "url": "https://www.datluetteeierhuus.de/",
       "status": "error",
-      "reason": "IncompleteRead(99225 bytes read)",
+      "reason": "IncompleteRead(63744 bytes read)",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "spirits"
+        "milk",
+        "eggs",
+        "cheese",
+        "sausages"
       ]
     },
     {
-      "id": "osm-node-12898830387",
-      "name": "Gartenimkerei",
+      "id": "osm-node-5069845801",
+      "name": "Biohof Loben",
       "country": "DE",
-      "url": "http://homemadehoney.de/",
-      "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-2438805371",
-      "name": "Gourmetkartoffeln von der Küste",
-      "country": "DE",
-      "url": "http://gourmetkartoffeln.de",
+      "url": "https://www.biohof-loben.de/",
       "status": "error",
       "reason": "HTTP Error 503: Service Temporarily Unavailable",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "potatoes"
-      ]
-    },
-    {
-      "id": "osm-node-6605852178",
-      "name": "Hahnenfelder Hof",
-      "country": "DE",
-      "url": "https://www.hahnenfelde.de/",
-      "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
         "eggs",
-        "poultry",
-        "sausages",
-        "potatoes",
-        "vegetables",
-        "fruit",
-        "flour",
+        "meat_general",
+        "apples",
         "juice"
       ]
     },
     {
-      "id": "osm-node-2916093789",
-      "name": "Herzapfelhof",
+      "id": "osm-node-7667717327",
+      "name": "Helmuth Kessen",
       "country": "DE",
-      "url": "http://www.herzapfelhof.de/",
+      "url": "http://bienenvoelker.de/",
       "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "apples"
+        "honey"
       ]
     },
     {
-      "id": "osm-node-9700479932",
-      "name": "Herzapfelhof",
+      "id": "osm-node-8612572383",
+      "name": "Agrar Dippe Kartoffel Verkauf",
       "country": "DE",
-      "url": "http://www.herzapfelhof.de/",
+      "url": "https://www.agrar-dippe.de/",
       "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "apples"
-      ]
-    },
-    {
-      "id": "osm-node-6594342783",
-      "name": "Hof Vollmers",
-      "country": "DE",
-      "url": "https://www.hof-vollmers.de/",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
+      "reason": "The read operation timed out",
       "category": "dead_or_abandoned",
       "products_l2": [
         "potatoes"
       ]
     },
     {
-      "id": "osm-node-4095446266",
-      "name": "Milchtankstelle Automat",
+      "id": "osm-way-189653814",
+      "name": "Imkerfachgeschäft Lieberam",
       "country": "DE",
-      "url": "http://www.milchtankstellen.com/cms/front_content.php?idart=6&kd=20228",
-      "status": "error",
-      "reason": "HTTP Error 400: Bad Request",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "raw_milk"
-      ]
-    },
-    {
-      "id": "osm-node-6753172023",
-      "name": "Mosterei Oevermann, Südfelder Apfelsaft und Pflaumenmus",
-      "country": "DE",
-      "url": "http://mosterei-oevermann.de/",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "apples",
-        "fruit",
-        "cider",
-        "juice"
-      ]
-    },
-    {
-      "id": "osm-node-13969357641",
-      "name": "OLDENBräu",
-      "country": "DE",
-      "url": "https://www.oldenbrew.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-way-747370046",
-      "name": "Obst und Gemüsediele Steege",
-      "country": "DE",
-      "url": "https://www.obst-und-gemüsediele-steege.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables",
-        "fruit"
-      ]
-    },
-    {
-      "id": "osm-node-9582927313",
-      "name": "Private Kornbrennerei Heydt",
-      "country": "DE",
-      "url": "https://www.heydt.de/",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-4803509013",
-      "name": "Spargel- & Erdbeerhof Kaufmann",
-      "country": "DE",
-      "url": "https://www.spargelhof-kaufmann.de/",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "asparagus",
-        "strawberries"
-      ]
-    },
-    {
-      "id": "osm-node-7071860221",
-      "name": "Spargelgut Meyer",
-      "country": "DE",
-      "url": "http://www.spargelgut-meyer.de",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "asparagus"
-      ]
-    },
-    {
-      "id": "osm-node-4158161754",
-      "name": "Автомат • Familie Beneker",
-      "country": "DE",
-      "url": "http://www.milchtankstellen.com/cms/front_content.php?idart=6&kd=20220",
-      "status": "error",
-      "reason": "HTTP Error 400: Bad Request",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk"
-      ]
-    },
-    {
-      "id": "osm-node-3402173153",
-      "name": "Автомат • Siebenhäuser Milchwirtschaft",
-      "country": "DE",
-      "url": "http://www.milchtankstellen.com/front_content.php?idart=11&id=16",
-      "status": "error",
-      "reason": "HTTP Error 400: Bad Request",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk"
-      ]
-    },
-    {
-      "id": "osm-node-10220193371",
-      "name": "Hofimkerei",
-      "country": "DE",
-      "url": "https://www.hofimkerei.de/",
+      "url": "http://www.koehler-huette.de/",
       "status": "error",
       "reason": "<urlopen error timed out>",
       "category": "dead_or_abandoned",
@@ -2393,399 +311,940 @@
       ]
     },
     {
-      "id": "osm-node-10270274185",
-      "name": "Imkerei Schmutzler",
+      "id": "osm-node-8596669906",
+      "name": "Dalgaard & Jordan",
       "country": "DE",
-      "url": "https://www.imkereischmutzler.de",
+      "url": "http://dalgaardundjordan.de/",
       "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-11563617476",
-      "name": "Walberberger Hexenbräu",
-      "country": "DE",
-      "url": "https://walberberger-hexenbraeu.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-2327235595",
-      "name": "Winzerhof Gilles",
-      "country": "DE",
-      "url": "http://www.klosterhof-gilles.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
+      "reason": "HTTP Error 429: Too Many Requests",
       "category": "dead_or_abandoned",
       "products_l2": [
         "wine"
       ]
     },
     {
-      "id": "osm-node-9497338217",
-      "name": "Büffelhof Kragemann",
+      "id": "osm-way-111250426",
+      "name": "Vintage Weinkeller GmbH",
       "country": "DE",
-      "url": "https://www.bueffelhof-kragemann.de",
+      "url": "http://www.vintage-weinkeller.de/",
       "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
+      "reason": "<urlopen error timed out>",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "milk",
-        "cheese",
-        "meat_general"
+        "wine"
       ]
     },
     {
-      "id": "osm-node-4921079304",
-      "name": "GrenzLandeis",
+      "id": "osm-node-4356128179",
+      "name": "Weingut Beitzel-Römer",
       "country": "DE",
-      "url": "http://www.grenzlandeis.de/",
+      "url": "http://www.beitzel-roemer.de/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-11761374260",
+      "name": "Stupps",
+      "country": "DE",
+      "url": "http://www.stupps-bier.de/",
       "status": "error",
       "reason": "HTTP Error 503: Service Temporarily Unavailable",
       "category": "dead_or_abandoned",
       "products_l2": [
-        "milk",
-        "ice_cream",
-        "meat_general",
-        "flour"
+        "beer"
       ]
     },
     {
-      "id": "osm-node-4609615638",
-      "name": "Hofladen Bauer Graaf",
-      "country": "DE",
-      "url": "https://www.bauer-graaf.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables",
-        "pastry",
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-6482535138",
-      "name": "Hühner WG",
-      "country": "DE",
-      "url": "https://hof-lampe-bohmte.de/",
+      "id": "osm-node-4421226640",
+      "name": "Fredbogårdbutikken",
+      "country": "DK",
+      "url": "http://www.fredbogaard.dk/",
       "status": "error",
       "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "poultry"
-      ]
-    },
-    {
-      "id": "osm-node-7309405143",
-      "name": "Kökelsumer Milchtankstelle",
-      "country": "DE",
-      "url": "http://www.hof-ellertmann.de/",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "raw_milk"
-      ]
-    },
-    {
-      "id": "osm-node-7553232334",
-      "name": "Spargelhof Gut Holsterfeld",
-      "country": "DE",
-      "url": "https://www.gut-holsterfeld.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "asparagus"
-      ]
-    },
-    {
-      "id": "osm-node-10879530542",
-      "name": "Spargelhof Matthias Hussmann",
-      "country": "DE",
-      "url": "https://www.hof-hussmann.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "asparagus"
-      ]
-    },
-    {
-      "id": "osm-node-9675329332",
-      "name": "Автомат • Land Allerlei",
-      "country": "DE",
-      "url": "https://www.landallerlei.de/landomat.html",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "eggs",
-        "bbq_meat",
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-10655473173",
-      "name": "Автомат • LandOmat",
-      "country": "DE",
-      "url": "https://www.landallerlei.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "eggs"
-      ]
-    },
-    {
-      "id": "osm-node-8796215124",
-      "name": "Charly's Erdbeerhof",
-      "country": "DE",
-      "url": "https://charlys-erdbeerhof.de/",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "strawberries",
-        "berries"
-      ]
-    },
-    {
-      "id": "osm-node-10942151513",
-      "name": "Hofladen Wilms",
-      "country": "DE",
-      "url": "https://hofladenwilms.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs"
-      ]
-    },
-    {
-      "id": "osm-node-7218264259",
-      "name": "Imkerei Keinhörster",
-      "country": "DE",
-      "url": "https://imkerei-keinhoerster.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-12213744730",
-      "name": "Imkerei Nitsche",
-      "country": "DE",
-      "url": "https://nitsche24.de",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-3722590874",
-      "name": "Milchtankstelle",
-      "country": "DE",
-      "url": "http://www.milchtankstellen.com/cms/front_content.php?idart=6&kd=20196",
-      "status": "error",
-      "reason": "HTTP Error 400: Bad Request",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "eggs",
-        "raw_milk"
-      ]
-    },
-    {
-      "id": "osm-node-1907040887",
-      "name": "Obsthof Pilters",
-      "country": "DE",
-      "url": "https://obsthof-pilters.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-way-243535437",
-      "name": "Spargel vom Hoppe Hof",
-      "country": "DE",
-      "url": "https://spargel-hoppehof.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "asparagus"
-      ]
-    },
-    {
-      "id": "osm-node-4197080987",
-      "name": "Spargelgarten - Gut Norbisrath",
-      "country": "DE",
-      "url": "http://spargelgarten.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "asparagus"
-      ]
-    },
-    {
-      "id": "osm-node-10598754011",
-      "name": "Spargelhof Pasch",
-      "country": "DE",
-      "url": "https://www.spargelhof-pasch.de",
-      "status": "error",
-      "reason": "HTTP Error 502: Bad Gateway",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "asparagus"
-      ]
-    },
-    {
-      "id": "osm-node-11597568858",
-      "name": "Villemont",
-      "country": "DE",
-      "url": "https://www.villemont.de",
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "potatoes",
-        "strawberries",
-        "berries"
-      ]
-    },
-    {
-      "id": "osm-node-3665769426",
-      "name": "Walter Bräu Büderich",
-      "country": "DE",
-      "url": "https://www.walterbrau.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-9772555817",
-      "name": "Автомат • Jakobs Landei",
-      "country": "DE",
-      "url": "https://www.jakobslandei.net/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs"
-      ]
-    },
-    {
-      "id": "osm-node-12207129178",
-      "name": "Автомат • Mario Rampérez",
-      "country": "DE",
-      "url": "https://www.heven-ei.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs"
-      ]
-    },
-    {
-      "id": "osm-node-11990392438",
-      "name": "Berlin Distillery",
-      "country": "DE",
-      "url": "https://berlindistillery.de/",
-      "status": "error",
-      "reason": "HTTP Error 520: <none>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-10107184205",
-      "name": "BrauSerei",
-      "country": "DE",
-      "url": "https://www.brauserei-gommern.de/",
-      "status": "error",
-      "reason": "The read operation timed out",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "beer"
-      ]
-    },
-    {
-      "id": "osm-node-8911763119",
-      "name": "Fisch-Reinhardt",
-      "country": "DE",
-      "url": "https://www.fisch-reinhardt.de/standorte",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "fish"
-      ]
-    },
-    {
-      "id": "osm-node-9283887768",
-      "name": "Highland Cattle vom Langer Horst",
-      "country": "DE",
-      "url": "https://www.hc-vom-langer-horst.de",
-      "status": "error",
-      "reason": "<urlopen error _ssl.c:1001: The handshake operation timed out>",
       "category": "dead_or_abandoned",
       "products_l2": [
         "beef"
       ]
     },
     {
-      "id": "osm-node-11916534771",
-      "name": "Imkerei HonigBär",
-      "country": "DE",
-      "url": "https://honigbaer24.de/",
+      "id": "osm-node-13512377382",
+      "name": "Hedevin",
+      "country": "DK",
+      "url": "https://hedevin.dk/",
+      "status": "error",
+      "reason": "HTTP Error 454: ",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-13060988247",
+      "name": "Koruplund Vingård",
+      "country": "DK",
+      "url": "https://koruplund.dk/",
+      "status": "error",
+      "reason": "HTTP Error 454: ",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-9005212971",
+      "name": "Lindgaards Frugt og Grønt",
+      "country": "DK",
+      "url": "http://lindgaards.dk/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "vegetables",
+        "fruit"
+      ]
+    },
+    {
+      "id": "osm-node-8942533415",
+      "name": "Urup Dam Oksen",
+      "country": "DK",
+      "url": "https://urupdamoksen.dk/",
+      "status": "error",
+      "reason": "HTTP Error 500: Internal Server Error",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beef"
+      ]
+    },
+    {
+      "id": "osm-way-481667605",
+      "name": "Bodegas Alto Landon",
+      "country": "ES",
+      "url": "https://altolandon.com/",
       "status": "error",
       "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-12609725067",
+      "name": "Bodegas Glomol",
+      "country": "ES",
+      "url": "http://www.glomol.com/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-12610259239",
+      "name": "Bodegas San José",
+      "country": "ES",
+      "url": "http://laveredilla.com/",
+      "status": "error",
+      "reason": "HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error messag",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-10115087374",
+      "name": "Cerveza Monesterio",
+      "country": "ES",
+      "url": "https://www.lacervezademipueblo.com/",
+      "status": "error",
+      "reason": "HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error messag",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-500876736",
+      "name": "Cervezas La Cibeles",
+      "country": "ES",
+      "url": "https://cervezaslacibeles.com",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-11347181773",
+      "name": "Cervezas Monkey",
+      "country": "ES",
+      "url": "https://cervezasmonkey.es/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6380287216",
+      "name": "Cervezas Villa de Madrid",
+      "country": "ES",
+      "url": "https://www.cervezaschula.com/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9120437854",
+      "name": "Mel i Salut",
+      "country": "ES",
+      "url": "https://melisalut.es/",
+      "status": "error",
+      "reason": "Remote end closed connection without response",
       "category": "dead_or_abandoned",
       "products_l2": [
         "honey"
       ]
     },
     {
-      "id": "osm-node-4456723868",
-      "name": "Kartoffel - Landhof",
-      "country": "DE",
-      "url": "http://www.kartoffellandhof.de/",
+      "id": "osm-node-9757898795",
+      "name": "Bidassoa Basque Brewery",
+      "country": "ES",
+      "url": "https://bidassoa.es",
       "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
+      "reason": "HTTP Error 405: Not Allowed",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-7953022119",
+      "name": "Bodega Renacimiento",
+      "country": "ES",
+      "url": "https://bodegarento.es/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-970506237",
+      "name": "Bodega Valdelosfrailes",
+      "country": "ES",
+      "url": "https://valdelosfrailes.es/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-1172626009",
+      "name": "Bodegas Marcos",
+      "country": "ES",
+      "url": "https://bodegasmarcos.com/nuestra-bodega",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-73564568",
+      "name": "Bodegas Protos",
+      "country": "ES",
+      "url": "https://www.bodegasprotos.com/es/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-1117705192",
+      "name": "Bodegas Protos",
+      "country": "ES",
+      "url": "https://www.bodegasprotos.com/es/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-3586613380",
+      "name": "Bodegas Sierra",
+      "country": "ES",
+      "url": "https://bodegassierra.com/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-823982783",
+      "name": "Bodegas Trus",
+      "country": "ES",
+      "url": "https://bodegastrus.com/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-3965462826",
+      "name": "Brew Pub Le Sec",
+      "country": "ES",
+      "url": "http://brewpublesec.com",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4703399104",
+      "name": "Can Feixes",
+      "country": "ES",
+      "url": "https://canfeixes.com/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-4206438898",
+      "name": "Caves Gibert",
+      "country": "ES",
+      "url": "http://www.cavagibert.com",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-4206560330",
+      "name": "Celler Santmartí",
+      "country": "ES",
+      "url": "https://cellersanmarti.com",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-9335431294",
+      "name": "Cerveza Ribada",
+      "country": "ES",
+      "url": "https://www.laoricera.es/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-5774071579",
+      "name": "Cerveza Smach",
+      "country": "ES",
+      "url": "https://www.smach.es/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9900350726",
+      "name": "Cervezas Brew & Roll",
+      "country": "ES",
+      "url": "https://cervezasbrewandroll.com",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9301012231",
+      "name": "Cervezas Kadabra",
+      "country": "ES",
+      "url": "http://www.kadabra.es",
+      "status": "error",
+      "reason": "The read operation timed out",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9757853474",
+      "name": "Mala Gissona",
+      "country": "ES",
+      "url": "https://www.malagissona.beer/",
+      "status": "error",
+      "reason": "HTTP Error 405: Not Allowed",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9698573386",
+      "name": "Meiga",
+      "country": "ES",
+      "url": "https://meiga.gal",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9907304138",
+      "name": "Naparbier",
+      "country": "ES",
+      "url": "https://www.naparbier.com",
+      "status": "error",
+      "reason": "HTTP Error 405: Not Allowed",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-10118963997",
+      "name": "Pagoa garagardotegia",
+      "country": "ES",
+      "url": "http://pagoa.eus/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-9152807890",
+      "name": "Quesería Vega de Ario",
+      "country": "ES",
+      "url": "https://queseriavegadeario.misquesosasturianos.com/il.com",
+      "status": "error",
+      "reason": "HTTP Error 500: Internal Server Error",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-6389546598",
+      "name": "Quesos Benabarre",
+      "country": "ES",
+      "url": "http://www.quesosbenabarre.es",
+      "status": "error",
+      "reason": "HTTP Error 500: Internal Server Error",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "osm-node-9900336250",
+      "name": "Sesma Brewing",
+      "country": "ES",
+      "url": "https://www.sesmabrewing.com/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-636962061",
+      "name": "Bodegas Argüeso - San Lucas",
+      "country": "ES",
+      "url": "https://herederosdeargueso.com/",
+      "status": "error",
+      "reason": "HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error messag",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-9723260885",
+      "name": "Bonvivant Beer",
+      "country": "ES",
+      "url": "https://bonvivant.beer",
+      "status": "error",
+      "reason": "HTTP Error 500: Internal Server Error",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-5014278969",
+      "name": "Centro de interpretación del vino Sangre de Ronda",
+      "country": "ES",
+      "url": "https://www.bodegaslasangrederonda.es/",
+      "status": "error",
+      "reason": "HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error messag",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-14284610972",
+      "name": "GAEC Monnot",
+      "country": "FR",
+      "url": "https://gaec-monnot.wixsite.com/website",
+      "status": "error",
+      "reason": "IncompleteRead(63846 bytes read)",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beef"
+      ]
+    },
+    {
+      "id": "osm-node-9294356642",
+      "name": "La Passerelle",
+      "country": "FR",
+      "url": "https://www.restaurant-la-flamme.fr/notre-microbrasserie/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6495311382",
+      "name": "Brasserie de l'Ombre",
+      "country": "FR",
+      "url": "http://www.brasseriedelombre.com",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4221229812",
+      "name": "Brasserie du Haut Buech (BHB)",
+      "country": "FR",
+      "url": "https://bhbbrasserieartisanale.blogspot.com/",
+      "status": "error",
+      "reason": "HTTP Error 429: Too Many Requests",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-1453113099",
+      "name": "Acorn Brewery",
+      "country": "GB",
+      "url": "https://acorn-brewery.co.uk/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-8732110009",
+      "name": "Leeds Brewery",
+      "country": "GB",
+      "url": "https://www.leedsbrewery.co.uk/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-247076928",
+      "name": "Moulin Brewery",
+      "country": "GB",
+      "url": "https://www.moulininn.co.uk/moulin_brewery/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer",
+        "flour"
+      ]
+    },
+    {
+      "id": "osm-way-429848449",
+      "name": "Camden Town Brewery",
+      "country": "GB",
+      "url": "https://camdentownbrewery.com/pages/visit-us",
+      "status": "error",
+      "reason": "IncompleteRead(86508 bytes read)",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-703184325",
+      "name": "Goachers Brewery",
+      "country": "GB",
+      "url": "https://www.goachers.com/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-137899635",
+      "name": "Isle of Purbeck Brewery",
+      "country": "GB",
+      "url": "http://www.bankesarms.com/micro.html",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-13777278689",
+      "name": "Loud Shirt Brewing Co",
+      "country": "GB",
+      "url": "https://loudshirtbeer.co.uk/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-4899077119",
+      "name": "MINOS CRETAN WINES SA – Miliarakis Winery",
+      "country": "GR",
+      "url": "http://www.minoswines.gr",
+      "status": "error",
+      "reason": "Remote end closed connection without response",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-824500489",
+      "name": "Οινοποιία Δερέσκου",
+      "country": "GR",
+      "url": "https://www.domainedereskos.gr",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-298593874",
+      "name": "Οινοποιείο - Κτήμα Μάγγελ",
+      "country": "GR",
+      "url": "https://maggel.gr/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-3625324057",
+      "name": "Agroturizam San Mauro – Sinkovic Wines",
+      "country": "HR",
+      "url": "http://www.sinkovic.hr/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine",
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-11084365263",
+      "name": "Anemona Pálinkaház",
+      "country": "HU",
+      "url": "https://www.anemonapalinka.hu",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-7930646968",
+      "name": "Farkas Pálinka Kft.",
+      "country": "HU",
+      "url": "http://www.youngspirit.hu",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-3578302418",
+      "name": "Gyertyános Serfőzde",
+      "country": "HU",
+      "url": "https://gyertyanos.hu/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-way-841383306",
+      "name": "Hangavári Pincészet",
+      "country": "HU",
+      "url": "https://hangavari.hu",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-4894330693",
+      "name": "Homola Pincészet",
+      "country": "HU",
+      "url": "https://homolapinceszet.hu/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-12224170438",
+      "name": "Illés Pince",
+      "country": "HU",
+      "url": "https://illespince.hu",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-5784567020",
+      "name": "Kikelet Ízműhely",
+      "country": "HU",
+      "url": "https://tokajkikelet.hu",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-6672574179",
+      "name": "Pántlika pincészet",
+      "country": "HU",
+      "url": "http://pantlikapinceszet.hu/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-6672574178",
+      "name": "Pántlika vendéglő",
+      "country": "HU",
+      "url": "http://pantlikapinceszet.hu/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-5712966090",
+      "name": "Óvörös Borászbolt",
+      "country": "HU",
+      "url": "https://abor.hu",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-794548839",
+      "name": "50&50",
+      "country": "IT",
+      "url": "https://50e50.beer/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-8117189796",
+      "name": "Cantina Seiterre Rizzi",
+      "country": "IT",
+      "url": "http://www.cantinaseiterre.com/",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-12620587977",
+      "name": "Fabrica de vinuri „Rădăcini”",
+      "country": "MD",
+      "url": "https://radacini.md/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-689562993",
+      "name": "Пивной завод «Наше пиво»",
+      "country": "MD",
+      "url": "https://sheriff.md/activities/pivo/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-2695644977",
+      "name": "'t Piepertje",
+      "country": "NL",
+      "url": "http://streekshoppen.nl/streekshops/bekijk/boerderijwinkel-t-piepertje",
+      "status": "dead",
+      "reason": "dead",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "eggs",
+        "cheese",
+        "potatoes",
+        "apples"
+      ]
+    },
+    {
+      "id": "osm-node-2693294125",
+      "name": "Boerderij Valkenrouw",
+      "country": "NL",
+      "url": "http://streekshoppen.nl/streekshops/bekijk/boerderijwinkel-valkenrouw",
+      "status": "dead",
+      "reason": "dead",
       "category": "dead_or_abandoned",
       "products_l2": [
         "potatoes"
       ]
     },
     {
-      "id": "osm-way-28535453",
-      "name": "Kirchers Brauhaus GmbH",
-      "country": "DE",
-      "url": "https://kircher-brauhaus.de/",
+      "id": "osm-way-183429232",
+      "name": "Browar Jurand",
+      "country": "PL",
+      "url": "https://mazurskamanufaktura.pl/",
+      "status": "error",
+      "reason": "HTTP Error 503: ",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-475387253",
+      "name": "Pasieka",
+      "country": "PL",
+      "url": "http://sklep.wzp-krakow.pl",
+      "status": "error",
+      "reason": "HTTP Error 500: Internal Server Error",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-node-12347748875",
+      "name": "Pszczelarz Kozacki",
+      "country": "PL",
+      "url": "https://pszczelarz-kozacki.pl/",
+      "status": "error",
+      "reason": "<urlopen error timed out>",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "honey"
+      ]
+    },
+    {
+      "id": "osm-way-479364466",
+      "name": "Browar Osowa Góra",
+      "country": "PL",
+      "url": "http://browarbydgoski.pl/",
       "status": "error",
       "reason": "HTTP Error 403: Forbidden",
       "category": "dead_or_abandoned",
@@ -2794,543 +1253,194 @@
       ]
     },
     {
-      "id": "osm-node-12921299360",
-      "name": "Lichtenrader Brauhaus",
-      "country": "DE",
-      "url": "https://lichtenrader-revier.berlin/landhaus/",
+      "id": "osm-way-409804488",
+      "name": "Винокурня",
+      "country": "PL",
+      "url": "https://urbexy.pl/miejsce/opuszczona-gorzelnia-zarzysko-wszechswiete/",
       "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-way-238119851",
+      "name": "Винокурня",
+      "country": "PL",
+      "url": "https://polska-org.pl/7769696,Goscikowo,Gorzelnia.html",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits"
+      ]
+    },
+    {
+      "id": "osm-node-4348623097",
+      "name": "PT WineHouse",
+      "country": "PT",
+      "url": "https://ptwinehouse.com/",
+      "status": "error",
+      "reason": "HTTP Error 503: Service Temporarily Unavailable",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-node-14031421382",
+      "name": "Långviks Krydderi & Handel",
+      "country": "SE",
+      "url": "https://krydderi.nu/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "spirits",
+        "beer"
+      ]
+    },
+    {
+      "id": "osm-node-6745807258",
+      "name": "Pivovarna Rooster",
+      "country": "SI",
+      "url": "https://rooster.si/",
+      "status": "error",
+      "reason": "HTTP Error 403: Forbidden",
       "category": "dead_or_abandoned",
       "products_l2": [
         "beer"
       ]
     },
     {
-      "id": "osm-node-1852530628",
-      "name": "Privatbrennerei Geller",
-      "country": "DE",
-      "url": "http://www.brennerei-im-schlaubetal.de/",
+      "id": "osm-node-8757477919",
+      "name": "Pivnica u Gunárovcov",
+      "country": "SK",
+      "url": "https://vinohradnik.sk/wordpress/?page_id=326",
+      "status": "error",
+      "reason": "HTTP Error 500: Internal Server Error",
+      "category": "dead_or_abandoned",
+      "products_l2": [
+        "wine"
+      ]
+    },
+    {
+      "id": "osm-way-1103407211",
+      "name": "Prelika Prešov",
+      "country": "SK",
+      "url": "https://www.prelika.sk/",
       "status": "error",
       "reason": "HTTP Error 403: Forbidden",
       "category": "dead_or_abandoned",
       "products_l2": [
         "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-9837004272",
-      "name": "Ölmühle Katerbow",
-      "country": "DE",
-      "url": "https://www.luisenhof-katerbow.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "oil"
-      ]
-    },
-    {
-      "id": "osm-node-1922348207",
-      "name": "Пасека • Мёд",
-      "country": "DE",
-      "url": "http://www.imkerei-trautvetter.de/",
-      "status": "error",
-      "reason": "Remote end closed connection without response",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-4061999023",
-      "name": "BIO-Weingut Leyendecker",
-      "country": "DE",
-      "url": "https://bioweingut-mosel.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-9297039768",
-      "name": "Brennerei Konter",
-      "country": "DE",
-      "url": "http://www.fremersdorf.de/typo3/gewerbe/brennerei-a-konter/",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits",
-        "cider",
-        "fruit"
-      ]
-    },
-    {
-      "id": "osm-node-3756151843",
-      "name": "Burgschenke Altes Winzerhaus",
-      "country": "DE",
-      "url": "http://www.burgschenke-beilstein.de/",
-      "status": "error",
-      "reason": "Remote end closed connection without response",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-7291530783",
-      "name": "Domus Vini",
-      "country": "DE",
-      "url": "http://www.domus-vini.com/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-13678952634",
-      "name": "Dorfautomat Oberneisen",
-      "country": "DE",
-      "url": "https://dorfautomaten.chayns.site/",
-      "status": "error",
-      "reason": "IncompleteRead(52126 bytes read)",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "eggs",
-        "bread"
-      ]
-    },
-    {
-      "id": "osm-node-349061659",
-      "name": "Edelobstbrennerei + Viez Klimmes",
-      "country": "DE",
-      "url": "https://www.klimmes.de/",
-      "status": "error",
-      "reason": "The read operation timed out",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits",
-        "cider"
-      ]
-    },
-    {
-      "id": "osm-node-4361825934",
-      "name": "Ferienweingut Otto Lenz",
-      "country": "DE",
-      "url": "http://www.lenz-otto.de/",
-      "status": "error",
-      "reason": "Remote end closed connection without response",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4356128142",
-      "name": "Ferienweingut Weber-Theo Weber",
-      "country": "DE",
-      "url": "http://www.ferienweingut-weber.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-565666201",
-      "name": "Gutsschänke Sennerhof",
-      "country": "DE",
-      "url": "https://weingutwpersch.de/gutsschaenke/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10763959229",
-      "name": "Hallgartener Weinkeller eG",
-      "country": "DE",
-      "url": "https://www.hallgartener-wein.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-6605266055",
-      "name": "Hanfer Hof",
-      "country": "DE",
-      "url": "https://hanferhofgemuese.de",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "milk",
-        "vegetables"
-      ]
-    },
-    {
-      "id": "osm-node-820820890",
-      "name": "Keglerstübchen",
-      "country": "DE",
-      "url": "http://www.xn--keglerstbchen-briedel-gic.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Temporarily Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits"
-      ]
-    },
-    {
-      "id": "osm-node-3747355243",
-      "name": "Marys Destille",
-      "country": "DE",
-      "url": "https://www.marys-destille.de/",
-      "status": "error",
-      "reason": "HTTP Error 500: Internal Server Error",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "spirits",
-        "cider"
-      ]
-    },
-    {
-      "id": "osm-node-4079048921",
-      "name": "Riesling-Weingut Walter Gerlach",
-      "country": "DE",
-      "url": "http://www.weingut-gerlach.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-695910685",
-      "name": "Schlossschänke Reinhardshausen",
-      "country": "DE",
-      "url": "https://www.schloss-reinhartshausen.com/",
-      "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-12093522827",
-      "name": "Wachsmanufaktur & Soziale Stadtimkerei",
-      "country": "DE",
-      "url": "https://wachsmanufakturmainz.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "honey"
-      ]
-    },
-    {
-      "id": "osm-node-4119474242",
-      "name": "Wein- & Gästehaus \"St. Maximin\" Riesling-Weingut Alfons Stoffel",
-      "country": "DE",
-      "url": "http://www.weingut-stoffel.de/",
-      "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4119441369",
-      "name": "Wein- und Sektgut Day",
-      "country": "DE",
-      "url": "http://www.weingut-day.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-5041909044",
-      "name": "Wein- und Sektgut Goswin Lambrich",
-      "country": "DE",
-      "url": "http://www.weingut-lambrich.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-3371678666",
-      "name": "Wein- und Sektgut Schuster",
-      "country": "DE",
-      "url": "http://www.weingutschuster.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Temporarily Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-341433552",
-      "name": "WeinGut Edgar Gales",
-      "country": "DE",
-      "url": "http://www.weingut-gales.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-5041909045",
-      "name": "Weinbau Toni Theis",
-      "country": "DE",
-      "url": "http://toniwein.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4123891961",
-      "name": "Weingut Dietmar Sturm",
-      "country": "DE",
-      "url": "https://www.weingutsturm.com/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-210361442",
-      "name": "Weingut Egon Müller - Scharzhof",
-      "country": "DE",
-      "url": "http://www.scharzhof.de/",
-      "status": "error",
-      "reason": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error messag",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-way-685270469",
-      "name": "Weingut Erbes Henn",
-      "country": "DE",
-      "url": "http://www.erbes-henn.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-10834171098",
-      "name": "Weingut Friedel Russler",
-      "country": "DE",
-      "url": "https://friedelrussler.de",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-2984420185",
-      "name": "Weingut Heimfarth",
-      "country": "DE",
-      "url": "http://www.weingut-heimfarth.de/",
-      "status": "error",
-      "reason": "HTTP Error 503: Service Temporarily Unavailable",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-4357665035",
-      "name": "Weingut Helmut Kaufmann",
-      "country": "DE",
-      "url": "http://www.moselweingut-kaufmann.de/",
-      "status": "error",
-      "reason": "HTTP Error 403: Forbidden",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
-      ]
-    },
-    {
-      "id": "osm-node-7932055871",
-      "name": "Weingut Himmeroderhof",
-      "country": "DE",
-      "url": "http://www.weinlicht.com/",
-      "status": "error",
-      "reason": "HTTP Error 401: Unauthorized",
-      "category": "dead_or_abandoned",
-      "products_l2": [
-        "wine"
       ]
     }
   ],
   "excluded_non_direct_sample": [],
-  "directory_sites_sample": [
-    {
-      "id": "osm-node-537798274",
-      "name": "Автомат • Geile Warenautomaten GmbH",
-      "url": "https://www.geile-warenautomaten.de"
-    },
-    {
-      "id": "osm-node-6985644486",
-      "name": "Автомат • Geile Warenautomaten GmbH",
-      "url": "https://www.geile-warenautomaten.de"
-    },
-    {
-      "id": "osm-node-14101734619",
-      "name": "Автомат • Geile Warenautomaten GmbH",
-      "url": "https://www.geile-warenautomaten.de"
-    }
-  ],
+  "directory_sites_sample": [],
   "dead_sites_sample": [
     {
-      "id": "osm-node-2937887980",
-      "name": "Biofarm Reci",
-      "url": "http://www.biofarm.al/"
+      "id": "osm-node-13096442413",
+      "name": "Zeitlos",
+      "url": "https://www.gsundeheimat.com/zeitlos"
     },
     {
-      "id": "osm-node-374284890",
-      "name": "24/7 SHOP N' GO",
-      "url": "https://www.rosenberger.cc/de/restaurants/details/24-7-st-poelten.html"
+      "id": "osm-node-14448753115",
+      "name": "CSA De Hoezekouter",
+      "url": "https://www.dehoezekouter.be/"
     },
     {
-      "id": "osm-node-9280344254",
-      "name": "Bachl's Feldgemüse",
-      "url": "https://www.bachls-feldgemuese.at"
+      "id": "osm-node-6367817222",
+      "name": "Ferme du Gasi",
+      "url": "https://www.lafermedugasi.be/"
     },
     {
-      "id": "osm-node-5809276040",
-      "name": "Biohof Prohaska",
-      "url": "https://biohofprohaska.at/"
+      "id": "osm-node-7905525240",
+      "name": "Автомат • La Ferme des Monts",
+      "url": "https://www.lafermedesmonts.be/distributeur/"
     },
     {
-      "id": "osm-node-2014194358",
-      "name": "Das Dirndl",
-      "url": "https://www.dasdirndl.at/"
+      "id": "osm-node-6227973601",
+      "name": "Brauerei Erusbacher & Paul AG",
+      "url": "https://erusbacher.ch/"
     },
     {
-      "id": "osm-node-4805493763",
-      "name": "Franz Hahnekamp",
-      "url": "http://www.franz.bkf.at"
+      "id": "osm-node-11641994109",
+      "name": "Ferme Bourgeois",
+      "url": "https://www.famille-bourgeois.ch/"
     },
     {
-      "id": "osm-node-11745027466",
-      "name": "Imkerei Hintsteiner",
-      "url": "https://www.imkerei-hintsteiner.at/impressum/"
+      "id": "osm-way-1468087008",
+      "name": "Hof-Keller",
+      "url": "https://hof-keller.ch"
     },
     {
-      "id": "osm-node-9803781742",
-      "name": "Kartoffelladen Popp",
-      "url": "http://www.popp.lachsfeld.at/"
+      "id": "osm-node-11407719035",
+      "name": "Bio Letná",
+      "url": "https://bioletna.cz"
     },
     {
-      "id": "osm-node-1167791095",
-      "name": "Lenikus",
-      "url": "http://weingutlenikus.at/"
+      "id": "osm-node-6726096441",
+      "name": "Bojanovské búdy, s.r.o.",
+      "url": "https://www.bojanovskebudy.cz/"
     },
     {
-      "id": "osm-node-6000925038",
-      "name": "Mio's Bienenwelt",
-      "url": "https://www.miosbienenwelt.at/"
+      "id": "osm-node-2443050242",
+      "name": "Minipivovar Jeseník",
+      "url": "http://www.minipivovarjesenik.cz/"
     },
     {
-      "id": "osm-node-7314828701",
-      "name": "Perger Kürbiskernöl und Gewürze",
-      "url": "https://www.xn--perger-krbiskernl-f0b9h.at/"
+      "id": "osm-node-8473501802",
+      "name": "Měšťanský pivovar Klatovy",
+      "url": "http://www.klatovskepivo.cz/"
     },
     {
-      "id": "osm-node-6404549881",
-      "name": "Privatweingut Richard Stierschneider",
-      "url": "http://www.pwg-stierschneider.at"
+      "id": "osm-node-6622281477",
+      "name": "Pivovar Kilián",
+      "url": "https://www.pivovarkilian.cz/"
     },
     {
-      "id": "osm-node-6434163900",
-      "name": "Römerbräu",
-      "url": "https://www.römerbräu.at"
+      "id": "osm-node-11185270838",
+      "name": "Pivovar Olešná",
+      "url": "https://www.pivovarolesna.cz"
     },
     {
-      "id": "osm-way-243671813",
-      "name": "Scheiner Wein",
-      "url": "https://www.scheinerwein.at/"
+      "id": "osm-way-51166546",
+      "name": "Pivovar Proud",
+      "url": "https://www.pivovarproud.cz/"
     },
     {
-      "id": "osm-node-7694808025",
-      "name": "Weingut & Heuriger Karl Proidl (proidl.at)",
-      "url": "https://proidl.at/"
+      "id": "osm-node-7243586281",
+      "name": "Prodej medu",
+      "url": "http://fotosklo.cz"
     },
     {
-      "id": "osm-node-7389899678",
-      "name": "Weingut FJ Gritsch",
-      "url": "https://www.gritsch.at/"
+      "id": "osm-node-6966801805",
+      "name": "Vinařství Sonberk",
+      "url": "https://www.sonberk.cz/cs/"
     },
     {
-      "id": "osm-node-7389899674",
-      "name": "Weingut Kalmuck",
-      "url": "http://www.kalmuck.at/"
+      "id": "osm-node-5981194392",
+      "name": "Vindom Degustační Enoteca",
+      "url": "http://www.degustacnienoteca.cz/"
     },
     {
-      "id": "osm-node-10315838013",
-      "name": "Weingut Leithner",
-      "url": "https://www.thomas-leithner.at/vvm/"
+      "id": "osm-node-13314336397",
+      "name": "Schlüsselbräu",
+      "url": "https://www.schluesselbraeu.de/"
     },
     {
-      "id": "osm-node-7995550733",
-      "name": "Weingut Roth",
-      "url": "http://www.rothwein.at/"
+      "id": "osm-way-331040672",
+      "name": "Hofgut Gönnheim",
+      "url": "http://www.hofgut-goennheim.de"
     },
     {
-      "id": "osm-node-10763154879",
-      "name": "Weingut Weber",
-      "url": "https://www.weber-weine.at/"
+      "id": "osm-way-440178169",
+      "name": "Weingut August Ziegler",
+      "url": "https://www.august-ziegler.de"
     }
   ],
-  "ssl_sites_sample": [
-    {
-      "id": "osm-node-12815056753",
-      "name": "bioritz",
-      "url": "https://www.bioritz.ch/"
-    },
-    {
-      "id": "osm-node-7489729814",
-      "name": "Brasserie du Baril",
-      "url": "http://www.brasseriedubaril.com/"
-    },
-    {
-      "id": "osm-node-4978050758",
-      "name": "Château Beaulé",
-      "url": "http://www.chateau-la-guillaumette.com"
-    }
-  ]
+  "ssl_sites_sample": []
 }
